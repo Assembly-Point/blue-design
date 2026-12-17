@@ -11,8 +11,10 @@ import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build, createServer } from 'vite';
 import { writeBlogFeed } from './blog-feed.mjs';
+import { writeLicenses } from './licenses.mjs';
 import { REDIRECTS, ROUTES } from './routes.mjs';
 import { seoFiles } from './seo-files.mjs';
+import { writeSharePages } from './share-pages.mjs';
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/design', { recursive: true });
@@ -49,6 +51,9 @@ for (const [base, routes] of Object.entries(ROUTES)) {
   }
 }
 
+// Each page gets its own og:/twitter: tags and share card (share-pages.mjs), after the page files exist.
+await writeSharePages(ROUTES);
+
 // The blog's RSS feed for readers who follow by feed reader (the site posts are the source).
 await writeBlogFeed('dist/design/blog');
 
@@ -70,4 +75,7 @@ try {
 } catch {}
 const v = { sha, built: new Date().toISOString() };
 writeFileSync('dist/design/version.json', JSON.stringify(v));
+
+// Third-party licences, read from the installed packages, for /about/licenses.
+writeLicenses('dist/design/licenses.json');
 console.log(`built ${v.sha} at ${v.built}`);

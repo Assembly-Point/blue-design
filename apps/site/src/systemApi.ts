@@ -45,6 +45,8 @@ export interface ServiceRow {
   page: string | null;
   uptime24h: number | null;
   history: ServiceState[];
+  /** Outages in the last 48 h, newest first. Missing on reports cached before this field existed. */
+  incidents?: { start: number; end: number; state: 'warn' | 'down' }[];
 }
 export interface StatusReport {
   state: ServiceState;

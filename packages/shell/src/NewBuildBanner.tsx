@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { fetchBuildSha, isNewBuild, VERSION_URL } from './build-live';
+import { useT } from './catalog';
 import { UpdateStrip } from './Update';
+import { canReload } from './unsaved-guard';
 
 /**
  * Bottom strip that appears when the deployed build changes while the page is open.
@@ -17,6 +19,7 @@ export function NewBuildBanner({
   const [baseline, setBaseline] = useState<string | null>(null);
   const [latest, setLatest] = useState<string | null>(null);
   const [dismissed, setDismissed] = useState<string | null>(null);
+  const t = useT();
 
   useEffect(() => {
     let stop = false;
@@ -41,7 +44,14 @@ export function NewBuildBanner({
   if (latest === null || !isNewBuild(baseline, latest) || dismissed === latest) return null;
   return (
     <div style={{ position: 'fixed', insetInline: 0, bottom: 0, zIndex: 50 }}>
-      <UpdateStrip info={{ version: latest }} onDismiss={() => setDismissed(latest)} />
+      <UpdateStrip
+        info={{ version: latest }}
+        onReload={() => {
+          if (canReload((m) => window.confirm(m), t('Shell.Reload.Unsaved.Confirm')))
+            location.reload();
+        }}
+        onDismiss={() => setDismissed(latest)}
+      />
     </div>
   );
 }

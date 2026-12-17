@@ -20,6 +20,7 @@ import {
   formatEta,
   isActive,
 } from './ci-progress';
+import { canReload } from './unsaved-guard';
 import './shell.css';
 
 /** Polls `fetcher` every `everyMs` only while a run is queued or running (idle: one check, then rests). */
@@ -71,7 +72,13 @@ const LABEL: Record<CiRun['status'], MsgKey> = {
 export function CiPill({ fetcher, everyMs }: { fetcher: CiFetcher; everyMs?: number }) {
   const t = useT();
   const { run, past, now, refresh } = useCiRun(fetcher, everyMs);
+  const [sawActive, setSawActive] = useState(false);
+  useEffect(() => {
+    if (isActive(run)) setSawActive(true);
+  }, [run]);
   if (!run) return null;
+  // a build that was running in this page and is now done is live: offer a reload
+  const live = run.status === 'done' && sawActive;
   const p = ciProgress(run, past, now);
   const eta = formatEta(ciEtaSeconds(run, past, now));
   const tone = run.status === 'done' ? 'ok' : run.status === 'failed' ? 'bad' : undefined;
@@ -97,6 +104,20 @@ export function CiPill({ fetcher, everyMs }: { fetcher: CiFetcher; everyMs?: num
       {eta && <span className="aps-mute">{eta}</span>}
       {run.status !== 'done' && run.status !== 'failed' && (
         <i style={{ width: `${Math.round(p * 100)}%` }} />
+      )}
+      {live && (
+        <button
+          type="button"
+          className="aps-ghost"
+          onClick={() => {
+            if (canReload((m) => window.confirm(m), t('Shell.Reload.Unsaved.Confirm')))
+              location.reload();
+          }}
+          aria-label={t('Shell.Ci.Live.Refresh')}
+          title={t('Shell.Ci.Live.Refresh')}
+        >
+          <RefreshCw size={14} aria-hidden />
+        </button>
       )}
       <button
         type="button"
