@@ -58,7 +58,7 @@ function Segmented<T extends string | number | boolean>({
               onClick={() => onChange(o.value)}
               className="apc-focus rounded-[6px] px-2 py-1 text-xs"
               style={{
-                background: on ? 'var(--ap-accent)' : 'transparent',
+                background: on ? 'var(--ap-accent-solid)' : 'transparent',
                 color: on ? 'var(--ap-accent-text)' : 'var(--ap-text)',
               }}
             >

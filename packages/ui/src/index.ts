@@ -49,6 +49,7 @@ export {
   type SpinnerTone,
 } from './Spinner';
 export { SpinnerGallery } from './SpinnerGallery';
+export { useFlip } from './useFlip';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { ThemeToggle } from './ThemeToggle';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';

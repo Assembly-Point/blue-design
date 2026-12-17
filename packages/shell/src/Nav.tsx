@@ -1,3 +1,15 @@
+/**
+ * Nav.tsx: the two navigation patterns of APDS apps, a phone bottom bar and a tab strip.
+ *
+ * Context: an app has more sections than fit on a small screen. The shell offers two answers:
+ * on a phone, a bottom bar with the most used items plus a "more" sheet for the rest; on a
+ * desktop, a row of tabs (also called dock tabs) where the ones that do not fit move into an
+ * overflow menu. Both come from one list of items, so the app defines its sections once.
+ * What it implements: MobileNav (the pinned items as a bottom bar, with a sheet for the others),
+ * Tabs (the tab strip, measured to decide which tabs fit, using visibleTabs from layout-math.ts),
+ * and DockTabs, an alias of Tabs for the dock position.
+ * Gotcha: only items marked pinned take a place in the bottom bar, up to maxBar of them.
+ */
 import { ChevronDown, MoreHorizontal, X } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { type TabDef, visibleTabs } from './layout-math';

@@ -1,3 +1,14 @@
+/**
+ * version.ts: reads the app's version file and decides whether a version is newer.
+ *
+ * Context: every APDS build writes a small version.json next to the app (the version, the build
+ * time and optional release notes). The About screen shows it, and Update.tsx uses it to notice a
+ * newer release while the user is still in the app.
+ * What it implements: VersionInfo (the shape of that file), isNewer (compares dotted versions part by
+ * part, numbers as numbers and text as text, so 1.10.0 is newer than 1.9.0), and fetchVersion
+ * (downloads the file without the cache, and returns null on any failure instead of throwing).
+ * Gotcha: a missing or broken version file is treated as "no information", never as an error.
+ */
 export interface VersionInfo {
   version: string;
   /** ISO build time */

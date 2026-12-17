@@ -2,6 +2,9 @@ import { cn } from '@apds/ui';
 import { Check, Minus, X } from 'lucide-react';
 import { Antd } from './demos/Antd';
 import { MoreComponents } from './demos/MoreComponents';
+import { OthersMore } from './demos/OthersMore';
+import { ShadcnData } from './demos/ShadcnData';
+import { ShadcnOverlays } from './demos/ShadcnOverlays';
 import { Mui } from './demos/Mui';
 import { LiveDemos } from './LiveDemos';
 
@@ -139,8 +142,11 @@ export function Comparisons() {
 
       <LiveDemos />
       <MoreComponents />
+      <ShadcnOverlays />
+      <ShadcnData />
       <Mui />
       <Antd />
+      <OthersMore />
 
       <h2 className="mb-2 mt-9 text-xl font-semibold">When to pick which</h2>
       <ul className="m-0 list-none p-0">

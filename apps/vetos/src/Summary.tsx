@@ -1,3 +1,15 @@
+/**
+ * Summary.tsx: the summary view of Vetos, a table of every variant with its verdict, ready to export.
+ *
+ * Where it lives: apps/vetos/src, one of the four views of App.tsx.
+ * Problem: after reviewing, the team needs one table to read and to share in a message or in
+ * a document, with the decision on each variant and a comment when there is one.
+ * What it does: rowsFor turns the variants into export rows (component, variant, verdict, note).
+ * The view then offers a copy to the clipboard and a download as JSON or Markdown, using the
+ * shared exporters from @apds/variants.
+ * Gotcha: the export reads the saved decisions, not the text on screen, so an unsaved change
+ * shows up only after the store has written it.
+ */
 import { copyText } from '@apds/ui';
 import {
   componentsOf,

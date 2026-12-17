@@ -1,3 +1,16 @@
+/**
+ * layout-math.ts: the sizing rules of the app shell, as plain functions with no React.
+ *
+ * Context: AppShell (Layout.tsx) and Nav.tsx need to decide how wide a sidebar is, when a widget is
+ * compact, and which tabs fit on the bar. The decisions are here, so they behave the same everywhere
+ * and can be tested with numbers alone.
+ * What it implements: clamp (keeps a number inside a range, and treats NaN as the minimum),
+ * sizeForWidth (compact or expanded, by a width threshold of 280 px by default), resizePanel (a
+ * new size after a drag, kept inside min and max), and visibleTabs (splits tabs into those that fit
+ * and those that overflow into a menu).
+ * Gotcha: resizePanel works from the starting size plus the drag distance, so the caller must keep
+ * the start size from the moment the drag began.
+ */
 export const clamp = (n: number, lo: number, hi: number): number =>
   Math.min(hi, Math.max(lo, Number.isFinite(n) ? n : lo));
 

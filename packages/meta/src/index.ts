@@ -5,6 +5,7 @@ export {
   type CardTokens,
   darkSkin,
   lightSkin,
+  renderPanel,
   wrapText,
 } from './card.js';
 export { escapeHtml, metaToHtml, rewriteHead, tagToHtml } from './html.js';

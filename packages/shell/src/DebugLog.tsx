@@ -1,3 +1,14 @@
+/**
+ * DebugLog.tsx: an on-screen view of the app's log, with level filters and a copy-for-AI button.
+ *
+ * Context: when something goes wrong on a user's device, a developer needs the log without asking
+ * the user to open dev tools. Every APDS app writes to the shared log in debug-log.ts, and this
+ * panel shows it in Settings (or wherever the app mounts it).
+ * What it implements: DebugLog reads the log with useSyncExternalStore, so new lines appear live,
+ * filters them by level (debug, info, warn, error), clears the log, and copies the visible lines
+ * as one text block, with the context the app passes in, ready to paste into an assistant.
+ * Gotcha: the log keeps only the most recent lines (500 by default), so older lines drop off.
+ */
 import { useCopy } from '@apds/ui';
 import { Check, ClipboardCopy, Trash2 } from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';

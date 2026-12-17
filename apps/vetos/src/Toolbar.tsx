@@ -1,3 +1,13 @@
+/**
+ * Toolbar.tsx: the top bar of Vetos, with the view switch, filters, language and theme, and the save status.
+ *
+ * Where it lives: apps/vetos/src, above the views in App.tsx.
+ * Problem: a reviewer must switch views, filter the variants and check that their decisions are
+ * saved, all without losing their place.
+ * What it does: draws the view tabs, the frame and theme controls, the language switch, and
+ * SyncBadge, which shows whether the decisions are pending, saving, saved or offline (from store.ts).
+ * Gotcha: each control writes to the URL, not to local state, so the toolbar always matches a link.
+ */
 import { Button } from '@apds/ui';
 import {
   Cloud,
@@ -6,6 +16,7 @@ import {
   Languages,
   Layers,
   LoaderCircle,
+  LogIn,
   Monitor,
   Moon,
   Palette,
@@ -62,10 +73,25 @@ const SYNC_ICON: Record<SyncState, ReactNode> = {
   pending: <RefreshCw size={16} aria-hidden="true" />,
   saving: <LoaderCircle size={16} aria-hidden="true" className="v-spin" />,
   offline: <CloudOff size={16} aria-hidden="true" />,
+  signin: <LogIn size={16} aria-hidden="true" />,
 };
 
 export function SyncBadge({ sync, lang }: { sync: SyncState; lang: UrlState['lang'] }) {
   if (sync === 'idle') return null;
+  if (sync === 'signin') {
+    const returnTo = encodeURIComponent(location.pathname + location.search);
+    return (
+      <a
+        className="v-sync"
+        data-sync={sync}
+        role="status"
+        href={`/design/api/auth/login?returnTo=${returnTo}`}
+      >
+        {SYNC_ICON[sync]}
+        {t(lang, 'signin')}
+      </a>
+    );
+  }
   return (
     <span className="v-sync" data-sync={sync} role="status">
       {SYNC_ICON[sync]}
@@ -157,6 +183,14 @@ export function Toolbar({
         onClick={() => set({ undecided: !ui.undecided })}
       >
         {say('undecided')}
+      </Button>
+      <Button
+        className="v-chip"
+        icon={<Layers size={px} aria-hidden="true" />}
+        aria-pressed={ui.single}
+        onClick={() => set({ single: !ui.single })}
+      >
+        {say('singles')}
       </Button>
     </div>
   );
