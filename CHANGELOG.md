@@ -1,5 +1,8 @@
 # Changelog
 
+- Added a Soundboard drum rack at the top of the audio page, with pads for click, tap, toggle on and toggle off.
+  fr: Ajout d’une table de batterie Soundboard en haut de la page audio, avec des tampons pour clic, tap, bascule activée et bascule désactivée.
+
 - The side panel shows an eye to hide each item and a grip to drag items into order on desktop. The Wiki entry opens into its pages.
   fr: Le panneau latéral affiche un œil pour masquer chaque élément et une poignée pour les réordonner sur ordinateur. L'entrée Wiki s'ouvre sur ses pages.
 - The Builder, the demo, the charts, the 3D viewport and more wiki pages are now fully translated and follow the page language; the hard-coded text check now covers the apps too.
