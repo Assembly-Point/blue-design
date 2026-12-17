@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@apds/core": "*",
+    "@apds/variants": "*",
+    "zod": "^4.6.6"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./variants": "./src/variants.ts"
+  },
+  "name": "@apds/specs",
+  "peerDependencies": {
+    "react": "*"
+  },
+  "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "type": "module",
+  "version": "0.2.0"
+}

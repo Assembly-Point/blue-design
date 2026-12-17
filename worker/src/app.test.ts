@@ -1,8 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { app, BASE } from './app';
 import type { SystemEnv } from './lib/system/env';
-import { createSession } from './lib/system/sessions';
 import { fakeEnv } from './lib/system/testing';
 
 let env: SystemEnv;
@@ -79,7 +77,6 @@ describe('CSRF', () => {
     const evil = { origin: 'https://evil.test', 'content-type': 'application/json' };
     for (const [path, method] of [
       ['/items', 'POST'],
-      ['/vetos', 'POST'],
       ['/auth/logout', 'POST'],
       ['/account/sessions/revoke-all', 'POST'],
       ['/roadmap/x/vote', 'PUT'],
@@ -95,36 +92,6 @@ describe('CSRF', () => {
       headers: { 'content-type': 'application/json', 'sec-fetch-site': 'cross-site' },
     });
     expect(res.status).toBe(403);
-  });
-});
-
-describe('vetos write access', () => {
-  const decision = { id: 'a', kind: 'variant', verdict: null, comment: '', updatedAt: 1 };
-  const write = async (email: string) => {
-    env = await fakeEnv({ ADMIN_EMAILS: 'owner@x.test' });
-    const ddl = readFileSync(new URL('../migrations/0100_vetos.sql', import.meta.url), 'utf8');
-    await env.DB.prepare(ddl).run();
-    const { cookie } = await createSession(
-      env,
-      { sub: email, email, name: 'T', picture: null },
-      null,
-      undefined,
-    );
-    return call('/vetos', {
-      method: 'POST',
-      headers: { origin: ORIGIN, 'content-type': 'application/json', cookie: `apds_session=${cookie}` },
-      body: JSON.stringify({ decisions: [decision] }),
-    });
-  };
-  it('refuses a signed-in visitor who is not on the admin list', async () => {
-    expect((await write('visitor@x.test')).status).toBe(403);
-  });
-  it('stores the decisions of the owner and shows them in the list', async () => {
-    const res = await write('owner@x.test');
-    expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ saved: 1 });
-    const list = (await (await call('/vetos')).json()) as { decisions: { id: string }[] };
-    expect(list.decisions.map((d) => d.id)).toEqual(['a']);
   });
 });
 

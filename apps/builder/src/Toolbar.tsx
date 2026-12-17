@@ -11,6 +11,7 @@
  * before it can overwrite the page. Each button shows its keyboard shortcut in its tooltip.
  */
 import { EconomyButton } from '@apds/adaptive';
+import { BuildCi } from '@apds/shell';
 import {
   Check,
   CloudOff,

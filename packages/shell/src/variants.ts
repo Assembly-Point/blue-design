@@ -19,7 +19,7 @@ import {
   DemoShell,
   DemoSplash,
   DemoUpdate,
-} from './componentDemos';
+} from './demos/componentDemos';
 
 export interface VariantMeta {
   id: string;

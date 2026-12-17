@@ -9,7 +9,7 @@
 
 import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { build } from 'vite';
+import { build, createServer } from 'vite';
 import { REDIRECTS, ROUTES } from './routes.mjs';
 import { writeBlogFeed } from './blog-feed.mjs';
 import { seoFiles } from './seo-files.mjs';
@@ -18,8 +18,20 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/design', { recursive: true });
 
 // Order matters: the site build empties dist/design, the demo build adds dist/design/demo.
-for (const app of ['site', 'demo', 'vetos', 'builder']) {
+for (const app of ['site', 'demo', 'builder']) {
   await build({ root: `apps/${app}`, configFile: `apps/${app}/vite.config.ts`, logLevel: 'warn' });
+}
+
+// The component catalogue is generated from the specs in @apds/specs (never hand-written).
+{
+  const vite = await createServer({
+    server: { middlewareMode: true },
+    appType: 'custom',
+    logLevel: 'silent',
+  });
+  const { componentsManifest } = await vite.ssrLoadModule('/packages/specs/src/manifest.ts');
+  writeFileSync('dist/design/components.json', JSON.stringify(componentsManifest, null, 2));
+  await vite.close();
 }
 
 // The roadmap has one source of truth: site/roadmap.json.

@@ -15,6 +15,7 @@ export const LAYERS = {
   tokens: 0,
   variants: 0,
   ui: 1,
+  specs: 1,
   'system-client': 1,
   meta: 1,
   commands: 2,
