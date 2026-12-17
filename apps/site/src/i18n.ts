@@ -112,7 +112,7 @@ export const siteMessages = registerCatalog(
       'Site.Page.Elements.Title': 'Éléments',
       'Site.Page.Components.Title': 'Composants',
       'Site.Page.Systems.Title': 'Systèmes',
-      'Site.Page.Magic.Title': 'Magie',
+      'Site.Page.Particles.Title': 'Particules',
       'Site.Page.Audio.Title': 'Audio',
       'Site.Page.Microphone.Title': 'Microphone',
       'Site.Microphone.Lead':
@@ -382,7 +382,7 @@ export const siteMessages = registerCatalog(
       'Site.Page.Elements.Title': 'Elements',
       'Site.Page.Components.Title': 'Components',
       'Site.Page.Systems.Title': 'Systems',
-      'Site.Page.Magic.Title': 'Magic',
+      'Site.Page.Particles.Title': 'Particles',
       'Site.Page.Audio.Title': 'Audio',
       'Site.Page.Microphone.Title': 'Microphone',
       'Site.Microphone.Lead':

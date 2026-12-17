@@ -2,6 +2,8 @@
  * SectionPage.tsx: the page a side panel folder opens when you click it.
  * It lists the folder's children as cards, so every folder is a real page with its own URL.
  */
+
+import { useLocale } from '@apds/i18n';
 import type { SidePanelNode } from '@apds/ui';
 import { Link } from '@tanstack/react-router';
 import { useSiteT } from './i18n';
@@ -17,7 +19,8 @@ const find = (nodes: SidePanelNode[], id: string): SidePanelNode | undefined => 
 
 export function SectionPage({ id }: { id: string }) {
   const t = useSiteT();
-  const node = find(navTree(t), id);
+  const { locale } = useLocale();
+  const node = find(navTree(t, locale === 'fr' ? 'fr' : 'en'), id);
   if (!node) return null;
   return (
     <>

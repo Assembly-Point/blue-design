@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { useAppT } from './catalog.app';
 import { SaveBackup } from './SaveBackup';
 import { itemsStore, useItems } from './store';
 import { UndoQueue } from './undoQueue';
@@ -32,6 +33,7 @@ function useServerSync() {
 }
 
 function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void }) {
+  const t = useAppT();
   const pending = useItems((s) => s.outbox.some((op) => op.id === item.id));
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(item.title);
@@ -48,12 +50,12 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
     setEditing(true);
   };
   const save = () => {
-    const t = draft.trim();
-    if (!t) {
-      setError('This field is required');
+    const text = draft.trim();
+    if (!text) {
+      setError(t('Demo.Sync.Field.Required.Error'));
       return;
     }
-    if (t !== item.title) itemsStore.getState().update(item.id, { title: t });
+    if (text !== item.title) itemsStore.getState().update(item.id, { title: text });
     setEditing(false);
   };
   const onKey = (e: KeyboardEvent) => {
@@ -72,7 +74,9 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
       <Button
         variant="ghost"
         className="px-1.5"
-        aria-label={item.done ? 'Mark as not done' : 'Mark as done'}
+        aria-label={
+          item.done ? t('Demo.Sync.Item.MarkNotDone.Label') : t('Demo.Sync.Item.MarkDone.Label')
+        }
         icon={
           item.done ? (
             <CheckCircle2 className="size-5 text-ok" />
@@ -87,7 +91,7 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
           <Input
             ref={input}
             className="min-w-0 flex-1"
-            label="Edit title"
+            label={t('Demo.Sync.Item.EditTitle.Label')}
             value={draft}
             error={error || undefined}
             onChange={(e) => {
@@ -99,14 +103,14 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
           <Button
             variant="primary"
             className="px-1.5"
-            aria-label="Save"
+            aria-label={t('Demo.Sync.Item.Save.Label')}
             icon={<Save className="size-4" />}
             onClick={save}
           />
           <Button
             variant="ghost"
             className="px-1.5"
-            aria-label="Cancel editing"
+            aria-label={t('Demo.Sync.Item.Cancel.Label')}
             icon={<X className="size-4" />}
             onClick={() => setEditing(false)}
           />
@@ -115,7 +119,7 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
         <>
           <button
             type="button"
-            title="Edit"
+            title={t('Demo.Sync.Item.Edit.Tooltip')}
             onClick={start}
             className={cn(
               'flex-1 cursor-text break-words border-0 bg-transparent p-0 text-left text-inherit',
@@ -127,25 +131,25 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
           {pending && (
             <span
               className="flex items-center gap-1 text-xs text-warn"
-              title="Waiting to sync"
+              title={t('Demo.Sync.Item.Pending.Tooltip')}
               role="status"
             >
               <CloudUpload className="size-4" aria-hidden />
-              pending
-              <span className="sr-only">Waiting to sync</span>
+              {t('Demo.Sync.Item.Pending.Label')}
+              <span className="sr-only">{t('Demo.Sync.Item.Pending.Tooltip')}</span>
             </span>
           )}
           <Button
             variant="ghost"
             className="px-1.5"
-            aria-label={`Edit ${item.title}`}
+            aria-label={t('Demo.Sync.Item.Edit.Label', { title: item.title })}
             icon={<Pencil className="size-4" />}
             onClick={start}
           />
           <Button
             variant="ghost"
             className="px-1.5"
-            aria-label={`Delete ${item.title}`}
+            aria-label={t('Demo.Sync.Item.Delete.Label', { title: item.title })}
             icon={<Trash2 className="size-4" />}
             onClick={() => onDelete(item)}
           />
@@ -157,6 +161,7 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
 
 export function SyncDemo() {
   useServerSync();
+  const t = useAppT();
   const [title, setTitle] = useState('');
   const [addError, setAddError] = useState('');
   const [hidden, setHidden] = useState<Set<string>>(new Set());
@@ -210,19 +215,19 @@ export function SyncDemo() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const t = title.trim();
-    if (!t) {
-      setAddError('This field is required');
+    const text = title.trim();
+    if (!text) {
+      setAddError(t('Demo.Sync.Field.Required.Error'));
       return;
     }
     setAddError('');
-    itemsStore.getState().add({ title: t, done: false });
+    itemsStore.getState().add({ title: text, done: false });
     setTitle('');
   };
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="m-0 text-3xl font-bold tracking-tight">Offline list</h1>
+      <h1 className="m-0 text-3xl font-bold tracking-tight">{t('Demo.Sync.Title')}</h1>
 
       <div className="flex flex-wrap items-center gap-3 rounded-apds border border-line bg-panel p-3 text-sm">
         <Button
@@ -230,18 +235,19 @@ export function SyncDemo() {
           icon={online ? <Wifi className="size-4" /> : <WifiOff className="size-4" />}
           onClick={() => itemsStore.getState().setOnline(!online)}
         >
-          {online ? 'Online' : 'Offline'}
+          {online ? t('Demo.Sync.Network.Online.Label') : t('Demo.Sync.Network.Offline.Label')}
         </Button>
         <Button
           icon={<RefreshCw className="size-4" />}
           onClick={() => void itemsStore.getState().refresh()}
           disabled={!online}
         >
-          Refresh
+          {t('Demo.Sync.Refresh.Action')}
         </Button>
         <span className="text-mute">
-          {queued} queued
-          {lastSyncedAt && ` · synced ${new Date(lastSyncedAt).toLocaleTimeString()}`}
+          {t('Demo.Sync.Queue.Count', { n: queued })}
+          {lastSyncedAt &&
+            ` · ${t('Demo.Sync.Synced.Label', { time: new Date(lastSyncedAt).toLocaleTimeString() })}`}
         </span>
         {lastError && <span className="text-bad">{lastError}</span>}
       </div>
@@ -251,8 +257,8 @@ export function SyncDemo() {
       <form onSubmit={submit} className="flex flex-wrap items-start gap-2 sm:flex-nowrap">
         <Input
           className="flex-1"
-          label="New item"
-          placeholder="Buy milk"
+          label={t('Demo.Sync.Add.Item.Label')}
+          placeholder={t('Demo.Sync.Add.Item.Placeholder')}
           value={title}
           error={addError || undefined}
           onChange={(e) => {
@@ -266,12 +272,12 @@ export function SyncDemo() {
           className="mt-6 max-sm:w-full"
           icon={<Plus className="size-4" />}
         >
-          Add
+          {t('Demo.Sync.Add.Action')}
         </Button>
       </form>
 
       {list.length === 0 ? (
-        <p className="text-mute">Nothing yet. Add an item, then try going offline.</p>
+        <p className="text-mute">{t('Demo.Sync.List.Empty')}</p>
       ) : (
         <ul ref={listRef} className="relative m-0 list-none p-0">
           {list.map((item) => (
@@ -286,9 +292,11 @@ export function SyncDemo() {
           className="fixed bottom-4 left-1/2 z-50 flex max-w-[92vw] -translate-x-1/2 items-center gap-3 rounded-apds border border-line bg-panel px-4 py-2 text-sm shadow-lg"
         >
           <Trash2 className="size-4 shrink-0 text-mute" aria-hidden />
-          <span className="min-w-0 break-words">Deleted "{undoable.title}"</span>
+          <span className="min-w-0 break-words">
+            {t('Demo.Sync.Undo.Title', { title: undoable.title })}
+          </span>
           <Button variant="primary" icon={<Undo2 className="size-4" />} onClick={undoDelete}>
-            Undo
+            {t('Demo.Sync.Undo.Action')}
           </Button>
         </div>
       )}

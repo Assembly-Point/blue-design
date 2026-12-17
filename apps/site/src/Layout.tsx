@@ -79,7 +79,7 @@ export function Layout() {
     };
   }, [open]);
 
-  const tree = navTree(t);
+  const tree = navTree(t, locale === 'fr' ? 'fr' : 'en');
 
   const commands: PaletteItem[] = [
     ...pageEntries(t).map((e) => ({
@@ -127,7 +127,7 @@ export function Layout() {
         />
         <span className="flex items-center gap-2.5 font-semibold">
           <i className="block size-4.5 rounded-full bg-acc" />
-          APDS
+          APDS{/* i18n-ignore: brand name */}
         </span>
         <span className="ml-auto flex items-center gap-1">
           <Button
@@ -220,7 +220,9 @@ export function Layout() {
               {!rail && (
                 <>
                   {t('Site.Search.Label')}
-                  <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
+                  <kbd className="pointer-coarse:hidden">
+                    {'Ctrl+K' /* i18n-ignore: key name */}
+                  </kbd>
                 </>
               )}
             </button>
