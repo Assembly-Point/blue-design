@@ -13,6 +13,7 @@
   fr: Chaque page a maintenant son propre aperçu de lien (titre, description, adresse, carte 1200 x 630 et manifeste web installable), pour qu'un lien collé affiche la bonne carte. Les références à Philosophie, Systèmes et Vetos sont retirées.
 
 ## 2026-12-17
+
 - The node editor now selects several nodes: Shift-click or Shift-drag a box, Ctrl+A selects all, Ctrl+C, Ctrl+V and Ctrl+D copy, paste and duplicate, Delete removes the selection. A shortcut line under the toolbar lists them.
   fr: L’éditeur de nœuds sélectionne maintenant plusieurs nœuds : Maj-clic ou Maj-glisser un cadre, Ctrl+A sélectionne tout, Ctrl+C, Ctrl+V et Ctrl+D copient, collent et dupliquent, Suppr efface la sélection. Une ligne de raccourcis sous la barre d’outils les liste.
 
