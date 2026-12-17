@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17
+- The footer now floats over the bottom of every page with a details panel (version, build time, commit, connection and each health check) and clickable version and status. Pages no longer scroll into empty space sideways, and the component catalogue no longer stretches past the screen.
+  fr: Le pied de page flotte maintenant en bas de chaque page avec un panneau de détails (version, date de compilation, révision, connexion et chaque vérification) et des éléments cliquables. Les pages ne défilent plus vers un espace vide sur le côté, et le catalogue des composants ne dépasse plus l'écran.
+
 - New History page lists every change to your profile settings, with filters, a side-by-side compare and a restore with Undo. The Status page now lists past incidents.
   fr: Nouvelle page Historique : elle liste chaque changement de votre profil, avec filtres, comparaison côte à côte et restauration avec Annuler. La page État affiche maintenant les incidents passés.
 
