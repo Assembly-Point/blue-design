@@ -1,0 +1,150 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { createContext, createElement, type ReactNode, useContext, useMemo } from 'react';
+import { createSystemClient, type SystemClient } from './client';
+import type { Me, RoadmapList, RoadmapStatusValue } from './types';
+
+const ClientContext = createContext<SystemClient | null>(null);
+
+export function SystemClientProvider(props: {
+  client?: SystemClient;
+  base?: string;
+  children: ReactNode;
+}) {
+  const client = useMemo(
+    () => props.client ?? createSystemClient(props.base),
+    [props.client, props.base],
+  );
+  return createElement(ClientContext.Provider, { value: client }, props.children);
+}
+
+export function useSystemClient(): SystemClient {
+  return useContext(ClientContext) ?? DEFAULT;
+}
+const DEFAULT = createSystemClient();
+
+export const systemKeys = {
+  me: ['system', 'me'] as const,
+  sessions: ['system', 'sessions'] as const,
+  roadmap: (status?: RoadmapStatusValue) => ['system', 'roadmap', status ?? 'all'] as const,
+  status: ['system', 'status'] as const,
+  build: ['system', 'build'] as const,
+};
+
+export const useMe = () => {
+  const c = useSystemClient();
+  return useQuery({ queryKey: systemKeys.me, queryFn: () => c.me(), staleTime: 30_000 });
+};
+
+export const useSessions = () => {
+  const c = useSystemClient();
+  return useQuery({ queryKey: systemKeys.sessions, queryFn: () => c.sessions() });
+};
+
+/** After any account change every account-scoped query is stale, and voting state with it. */
+function useInvalidateAccount() {
+  const qc = useQueryClient();
+  return () => Promise.all([qc.invalidateQueries({ queryKey: ['system'] })]);
+}
+
+export const useLogout = () => {
+  const c = useSystemClient();
+  const done = useInvalidateAccount();
+  return useMutation({ mutationFn: () => c.logout(), onSuccess: done });
+};
+export const useSwitchAccount = () => {
+  const c = useSystemClient();
+  const done = useInvalidateAccount();
+  return useMutation({ mutationFn: (sid: string) => c.switchAccount(sid), onSuccess: done });
+};
+export const useRevokeSession = () => {
+  const c = useSystemClient();
+  const done = useInvalidateAccount();
+  return useMutation({ mutationFn: (id: string) => c.revokeSession(id), onSuccess: done });
+};
+export const useRevokeAllSessions = () => {
+  const c = useSystemClient();
+  const done = useInvalidateAccount();
+  return useMutation({ mutationFn: () => c.revokeAllSessions(), onSuccess: done });
+};
+export const useSetDisplayName = () => {
+  const c = useSystemClient();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (name: string | null) => c.setDisplayName(name),
+    onSuccess: () => qc.invalidateQueries({ queryKey: systemKeys.me }),
+  });
+};
+
+export const useRoadmap = (status?: RoadmapStatusValue) => {
+  const c = useSystemClient();
+  return useQuery({ queryKey: systemKeys.roadmap(status), queryFn: () => c.roadmap(status) });
+};
+
+/** Optimistic vote: flips at once, rolls back on error, then settles on the server's count. */
+export const useVote = () => {
+  const c = useSystemClient();
+  const qc = useQueryClient();
+  const prefix = ['system', 'roadmap'] as const;
+  return useMutation({
+    mutationFn: (v: { id: string; voted: boolean }) => c.vote(v.id, v.voted),
+    onMutate: async (v) => {
+      await qc.cancelQueries({ queryKey: prefix });
+      const before = qc.getQueriesData<RoadmapList>({ queryKey: prefix });
+      qc.setQueriesData<RoadmapList>(
+        { queryKey: prefix },
+        (old) =>
+          old && {
+            ...old,
+            items: old.items.map((i) =>
+              i.id === v.id
+                ? { ...i, voted: v.voted, votes: Math.max(0, i.votes + (v.voted ? 1 : -1)) }
+                : i,
+            ),
+          },
+      );
+      return { before };
+    },
+    onError: (_e, _v, ctx) => {
+      for (const [key, data] of ctx?.before ?? []) qc.setQueryData(key, data);
+    },
+    onSuccess: (r) => {
+      qc.setQueriesData<RoadmapList>(
+        { queryKey: prefix },
+        (old) =>
+          old && { ...old, items: old.items.map((i) => (i.id === r.id ? { ...i, ...r } : i)) },
+      );
+    },
+  });
+};
+
+export const useSetItemStatus = () => {
+  const c = useSystemClient();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (v: { id: string; status: RoadmapStatusValue }) => c.setItemStatus(v.id, v.status),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['system', 'roadmap'] }),
+  });
+};
+
+/** The server caches 60 s, so polling faster is pointless. */
+export const useServiceStatus = () => {
+  const c = useSystemClient();
+  return useQuery({
+    queryKey: systemKeys.status,
+    queryFn: () => c.status(),
+    staleTime: 60_000,
+    refetchInterval: 60_000,
+  });
+};
+
+/** Polls faster while a run is active so the ETA moves. */
+export const useBuild = () => {
+  const c = useSystemClient();
+  return useQuery({
+    queryKey: systemKeys.build,
+    queryFn: () => c.build(),
+    refetchInterval: (q) => (q.state.data?.run?.state === 'running' ? 15_000 : 60_000),
+  });
+};
+
+export type { Me };

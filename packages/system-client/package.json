@@ -1,0 +1,15 @@
+{
+  "name": "@apds/system-client",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.8"
+  },
+  "peerDependencies": {
+    "react": "*"
+  }
+}
