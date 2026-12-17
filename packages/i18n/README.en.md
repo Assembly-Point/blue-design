@@ -13,12 +13,12 @@ const messages = defineMessages(
   {
     'save.label': 'Enregistrer',
     'files.count': '{n, plural, =0 {Aucun fichier} one {# fichier} other {# fichiers}}',
-    'greeting': 'Bonjour {name} !',
+    greeting: 'Bonjour {name} !',
   },
   {
     'save.label': 'Save',
     'files.count': '{n, plural, =0 {No files} one {# file} other {# files}}',
-    'greeting': 'Hello {name}!',
+    greeting: 'Hello {name}!',
   },
 );
 
