@@ -38,19 +38,26 @@ export async function writeSharePages(routes, distRoot = 'dist') {
   try {
     const { buildMeta } = await vite.ssrLoadModule('/packages/meta/src/build.ts');
     const { tagToHtml } = await vite.ssrLoadModule('/packages/meta/src/html.ts');
-    const { pageMeta, pageCardText, shareSlug, SHARE_APP } = await vite.ssrLoadModule(
+    const { pageMeta, pageCardText, shareSlug, webManifest, SHARE_APP } = await vite.ssrLoadModule(
       '/packages/meta/src/share-pages.ts',
     );
     const { darkSkin, renderPoster } = await vite.ssrLoadModule('/packages/meta/src/card.ts');
     const { svgToPng } = await vite.ssrLoadModule('/packages/meta/src/render.ts');
     for (const [base, pages] of Object.entries(routes)) {
+      if (existsSync(`${distRoot}${base}/index.html`)) {
+        writeFileSync(`${distRoot}${base}/manifest.webmanifest`, webManifest(base));
+      }
       for (const route of ['', ...pages]) {
         const dir = route ? `${distRoot}${base}/${route}` : `${distRoot}${base}`;
         const file = `${dir}/index.html`;
         if (!existsSync(file)) continue;
         const tags = buildMeta(pageMeta(base, route)).map(tagToHtml);
         writeFileSync(file, withShareHead(readFileSync(file, 'utf8'), tags));
-        const svg = renderPoster({ ...pageCardText(route), app: SHARE_APP, colors: darkSkin });
+        const svg = renderPoster({
+          ...pageCardText(route, 'fr', base),
+          app: SHARE_APP,
+          colors: darkSkin,
+        });
         mkdirSync(`${distRoot}${base}/og`, { recursive: true });
         writeFileSync(
           `${distRoot}${base}/og/${shareSlug(route)}.png`,

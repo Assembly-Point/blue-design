@@ -12,7 +12,7 @@
  * GanttBar.offset counts days from the range start, and span is at least 1 day.
  */
 /** Pure Gantt geometry: day offsets and bar spans. No React import. */
-import { parseIso } from './board-model';
+import { addDays, isoDate, parseIso } from './board-model';
 
 export interface GanttTask {
   id: string;
@@ -61,6 +61,32 @@ export function ganttRange(tasks: readonly GanttTask[]): { start: Date; days: nu
   return { start, days: daysBetween(start, end) + 1 };
 }
 
+/** Which end of a bar a resize drags: its first day or its last day. */
+export type BarEdge = 'start' | 'end';
+
+/** Shift a task by whole days, keeping its length. Zero days returns the same task object. */
+export function moveBar(task: GanttTask, days: number): GanttTask {
+  const n = Math.round(days);
+  if (n === 0 || !Number.isFinite(n)) return task;
+  const next: GanttTask = { ...task, start: isoDate(addDays(parseIso(task.start), n)) };
+  if (task.end) next.end = isoDate(addDays(parseIso(task.end), n));
+  return next;
+}
+
+/** Drag one edge by whole days. The other edge stays put and the bar never shrinks below one day. */
+export function resizeBar(task: GanttTask, edge: BarEdge, days: number): GanttTask {
+  const n = Math.round(days);
+  if (n === 0 || !Number.isFinite(n)) return task;
+  const start = parseIso(task.start);
+  const end = parseIso(task.end ?? task.start);
+  if (edge === 'start') {
+    const moved = addDays(start, n);
+    return { ...task, start: isoDate(moved.getTime() > end.getTime() ? end : moved) };
+  }
+  const moved = addDays(end, n);
+  return { ...task, end: isoDate(moved.getTime() < start.getTime() ? start : moved) };
+}
+
 export function ganttBars(tasks: readonly GanttTask[], rangeStart: Date): GanttBar[] {
   return tasks.map((t) => {
     const s = parseIso(t.start);
@@ -74,4 +100,42 @@ export function ganttBars(tasks: readonly GanttTask[], rangeStart: Date): GanttB
       tone: t.tone ?? 'acc',
     };
   });
+}
+
+export interface GanttTick {
+  /** Pixels from the left edge of the timeline. */
+  offset: number;
+  /** ISO date of the day, YYYY-MM-DD. */
+  label: string;
+}
+
+/** Local YYYY-MM-DD, so a date never shifts by a day across time zones. */
+function isoOf(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** A tick every 7 days across the range, starting on the range start. */
+export function ganttTicks(range: { start: Date; days: number }, dayWidth: number): GanttTick[] {
+  const ticks: GanttTick[] = [];
+  for (let day = 0; day < range.days; day += 7) {
+    const date = new Date(
+      range.start.getFullYear(),
+      range.start.getMonth(),
+      range.start.getDate() + day,
+    );
+    ticks.push({ offset: day * dayWidth, label: isoOf(date) });
+  }
+  return ticks;
+}
+
+/** Pixels from the left edge to today's column, or null when today is outside the range. */
+export function ganttTodayOffset(
+  range: { start: Date; days: number },
+  today: Date,
+  dayWidth: number,
+): number | null {
+  const day = daysBetween(range.start, today);
+  if (day < 0 || day >= range.days) return null;
+  return day * dayWidth;
 }

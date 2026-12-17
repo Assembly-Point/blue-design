@@ -13,7 +13,9 @@ import {
   Cloud,
   Database,
   FileText,
+  Gamepad2,
   GitBranch,
+  Keyboard,
   type LucideIcon,
   Mail,
   MessageSquare,
@@ -37,6 +39,7 @@ export const DEMO_PAGES: DemoPage[] = [
   { slug: 'assistant', key: 'Site.Demo.Page.Assistant.Title', Icon: MessageSquare },
   { slug: 'audio', key: 'Site.Demo.Page.Audio.Title', Icon: Volume2 },
   { slug: 'camera', key: 'Site.Demo.Page.Camera.Title', Icon: Camera },
+  { slug: 'inputs', key: 'Site.Demo.Page.Inputs.Title', Icon: Keyboard },
   { slug: 'data', key: 'Site.Demo.Page.Data.Title', Icon: Database },
   { slug: 'settings', key: 'Site.Demo.Page.Settings.Title', Icon: Settings },
   { slug: 'issues', key: 'Site.Demo.Page.Issues.Title', Icon: Ticket },
@@ -45,6 +48,7 @@ export const DEMO_PAGES: DemoPage[] = [
   { slug: 'sheets', key: 'Site.Demo.Page.Sheets.Title', Icon: Sheet },
   { slug: 'docs', key: 'Site.Demo.Page.Docs.Title', Icon: FileText },
   { slug: '3d', key: 'Site.Demo.Page.ThreeD.Title', Icon: Boxes },
+  { slug: 'mini-unity', key: 'Site.Demo.Page.MiniUnity.Title', Icon: Gamepad2 },
 ];
 
 /** The router path of a demo page. */

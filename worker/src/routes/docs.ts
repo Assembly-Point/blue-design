@@ -16,6 +16,16 @@ const DocSchema = z.object({
   updatedAt: z.number().int().nonnegative(),
 });
 const ErrorSchema = z.object({ error: z.string() });
+const VersionsSchema = z.object({
+  versions: z.array(
+    z.object({
+      updatedAt: z.number().int().nonnegative(),
+      name: z.string(),
+      size: z.number().int().nonnegative(),
+    }),
+  ),
+});
+const VERSIONS_KEPT = 30;
 const tags = ['Docs'];
 
 interface Row {
@@ -92,8 +102,55 @@ docs.openapi(
     )
       .bind(owner, id)
       .first<Row>();
+    if (row && row.updated_at === body.updatedAt) {
+      // Keep the newest VERSIONS_KEPT versions of this document, one per save time.
+      await c.env.DB.batch([
+        c.env.DB.prepare(
+          `insert or ignore into doc_versions (owner, id, updated_at, name, data) values (?1, ?2, ?3, ?4, ?5)`,
+        ).bind(owner, id, row.updated_at, row.name, row.data),
+        c.env.DB.prepare(
+          `delete from doc_versions where owner = ?1 and id = ?2 and updated_at not in
+             (select updated_at from doc_versions where owner = ?1 and id = ?2
+              order by updated_at desc limit ?3)`,
+        ).bind(owner, id, VERSIONS_KEPT),
+      ]);
+    }
     return c.json(
       row ? { id: row.id, name: row.name, data: row.data, updatedAt: row.updated_at } : body,
+      200,
+    );
+  },
+);
+
+docs.openapi(
+  createRoute({
+    method: 'get',
+    path: '/{id}/versions',
+    tags,
+    summary: 'List the last saved versions of one of your documents, newest first',
+    request: { params: IdParam },
+    responses: {
+      200: {
+        description: 'Versions (no data; load one through GET /docs/:id)',
+        ...json(VersionsSchema),
+      },
+      401: { description: 'Not signed in', ...json(ErrorSchema) },
+    },
+  }),
+  async (c) => {
+    const owner = await ownerOf(c);
+    if (!owner) return c.json({ error: 'Not signed in' }, 401);
+    const { id } = c.req.valid('param');
+    const { results } = await c.env.DB.prepare(
+      `select updated_at, name, length(data) as size from doc_versions
+       where owner = ?1 and id = ?2 order by updated_at desc limit ?3`,
+    )
+      .bind(owner, id, VERSIONS_KEPT)
+      .all<{ updated_at: number; name: string; size: number }>();
+    return c.json(
+      {
+        versions: results.map((r) => ({ updatedAt: r.updated_at, name: r.name, size: r.size })),
+      },
       200,
     );
   },

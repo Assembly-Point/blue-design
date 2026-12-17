@@ -1,5 +1,5 @@
-import { GitCommitHorizontal, Hammer, Tag } from 'lucide-react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { ChevronUp, GitCommitHorizontal, Hammer, Tag } from 'lucide-react';
+import { type ReactNode, useEffect, useId, useState } from 'react';
 import { cn } from './cn';
 import {
   type HealthReply,
@@ -23,7 +23,20 @@ export function readBuildInfo() {
   };
 }
 
-const LABELS: Record<Lang, Record<StatusLevel | 'version' | 'built' | 'checked', string>> = {
+type FooterKey =
+  | StatusLevel
+  | 'version'
+  | 'built'
+  | 'checked'
+  | 'commit'
+  | 'details'
+  | 'hide'
+  | 'checks'
+  | 'partOk'
+  | 'partDown'
+  | 'connection';
+
+const LABELS: Record<Lang, Record<FooterKey, string>> = {
   en: {
     ok: 'All systems working',
     degraded: 'Partly working',
@@ -33,6 +46,13 @@ const LABELS: Record<Lang, Record<StatusLevel | 'version' | 'built' | 'checked',
     version: 'Version',
     built: 'Built',
     checked: 'Checked',
+    commit: 'Commit',
+    details: 'Details',
+    hide: 'Hide details',
+    checks: 'Checks',
+    partOk: 'Working',
+    partDown: 'Failing',
+    connection: 'Connection',
   },
   fr: {
     ok: 'Tout fonctionne',
@@ -43,6 +63,13 @@ const LABELS: Record<Lang, Record<StatusLevel | 'version' | 'built' | 'checked',
     version: 'Version',
     built: 'Compilé',
     checked: 'Vérifié',
+    commit: 'Révision',
+    details: 'Détails',
+    hide: 'Masquer les détails',
+    checks: 'Vérifications',
+    partOk: 'Fonctionne',
+    partDown: 'En panne',
+    connection: 'Connexion',
   },
 };
 
@@ -116,6 +143,10 @@ export interface FooterProps {
   /** Health endpoint to poll. Without it the status only follows the browser being online. */
   healthUrl?: string;
   healthIntervalMs?: number;
+  /** Makes the version chip a link, e.g. to the changelog. */
+  changelogHref?: string;
+  /** Makes the status chip a link, e.g. to the status page. */
+  statusHref?: string;
   lang?: Lang;
   links?: FooterLink[];
   /** Extra content on the right, e.g. a language switcher. */
@@ -123,19 +154,43 @@ export interface FooterProps {
   className?: string;
 }
 
-function Chip({ icon, title, children }: { icon: ReactNode; title?: string; children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap" title={title}>
+function Chip({
+  icon,
+  title,
+  href,
+  children,
+}: {
+  icon: ReactNode;
+  title?: string;
+  href?: string;
+  children: ReactNode;
+}) {
+  const inner = (
+    <>
       <span aria-hidden="true" className="inline-flex text-[var(--ap-text-muted)]">
         {icon}
       </span>
       {children}
+    </>
+  );
+  const base = 'inline-flex items-center gap-1.5 whitespace-nowrap';
+  if (href) {
+    return (
+      <a className={cn(base, 'hover:text-[var(--ap-accent)]')} title={title} href={href}>
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <span className={base} title={title}>
+      {inner}
     </span>
   );
 }
 
 /**
- * Page footer: version, how long ago it was built, commit, and live app status.
+ * Page footer, pinned over the bottom of its container: version, build age, commit and live status.
+ * The details button opens a panel above the bar with the full facts and every health check.
  * Colours follow the --ap-* tokens, so skins and light/dark apply on their own.
  */
 export function Footer({
@@ -145,6 +200,8 @@ export function Footer({
   commitUrl,
   healthUrl,
   healthIntervalMs,
+  changelogHref,
+  statusHref,
   lang = 'en',
   links,
   actions,
@@ -156,6 +213,8 @@ export function Footer({
   const sha = commit ?? injected.commit;
   const t = LABELS[lang];
   const status = useAppStatus(healthUrl, healthIntervalMs);
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
 
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -164,23 +223,96 @@ export function Footer({
   }, []);
 
   const builtAgo = built ? relativeTime(built, now, lang) : '';
-  const failing = Object.entries(status.parts)
-    .filter(([, ok]) => !ok)
-    .map(([name]) => name);
+  const parts = Object.entries(status.parts);
+  const failing = parts.filter(([, ok]) => !ok).map(([name]) => name);
   const statusText = failing.length ? `${t[status.level]}: ${failing.join(', ')}` : t[status.level];
-  const checkedTitle = status.checkedAt
-    ? `${t.checked} ${relativeTime(status.checkedAt, now, lang)}`
-    : undefined;
+  const checkedAgo = status.checkedAt ? relativeTime(status.checkedAt, now, lang) : '';
+  const checkedTitle = checkedAgo ? `${t.checked} ${checkedAgo}` : undefined;
+  const statusTitle = parts.length
+    ? parts.map(([name, ok]) => `${name}: ${ok ? t.partOk : t.partDown}`).join('\n')
+    : checkedTitle;
 
   return (
     <footer
       className={cn(
-        'flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--ap-border)] px-4 py-3 text-xs text-[var(--ap-text-muted)]',
+        'relative flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--ap-border)] bg-[var(--ap-bg)]/90 px-4 py-3 text-xs text-[var(--ap-text-muted)] backdrop-blur-md',
         className,
       )}
     >
+      {open && (
+        <div
+          id={panelId}
+          role="region"
+          aria-label={t.details}
+          className="absolute inset-x-0 bottom-full max-h-[60vh] overflow-y-auto border-t border-[var(--ap-border)] bg-[var(--ap-bg)] px-4 py-3 backdrop-blur-md"
+        >
+          <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2">
+            {v && (
+              <>
+                <dt>{t.version}</dt>
+                <dd className="font-mono text-[var(--ap-text)]">v{v}</dd>
+              </>
+            )}
+            {built && (
+              <>
+                <dt>{t.built}</dt>
+                <dd title={new Date(built).toLocaleString(lang)} className="text-[var(--ap-text)]">
+                  {new Date(built).toLocaleString(lang)}
+                </dd>
+              </>
+            )}
+            {sha && (
+              <>
+                <dt>{t.commit}</dt>
+                <dd>
+                  {commitUrl ? (
+                    <a
+                      className="font-mono text-[var(--ap-text)] hover:text-[var(--ap-accent)]"
+                      href={`${commitUrl}${sha}`}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      {sha}
+                    </a>
+                  ) : (
+                    <span className="font-mono text-[var(--ap-text)]">{sha}</span>
+                  )}
+                </dd>
+              </>
+            )}
+            <dt>{t.connection}</dt>
+            <dd className="text-[var(--ap-text)]">{t[status.level]}</dd>
+            {parts.length > 0 && (
+              <>
+                <dt>{t.checks}</dt>
+                <dd>
+                  <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">
+                    {parts.map(([name, ok]) => (
+                      <li key={name} className="inline-flex items-center gap-1.5">
+                        <span
+                          aria-hidden="true"
+                          className="size-2 rounded-full"
+                          style={{ background: ok ? 'var(--ap-ok)' : 'var(--ap-danger)' }}
+                        />
+                        <span className="font-mono text-[var(--ap-text)]">{name}</span>
+                        <span>{ok ? t.partOk : t.partDown}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </>
+            )}
+            {checkedAgo && (
+              <>
+                <dt>{t.checked}</dt>
+                <dd>{checkedAgo}</dd>
+              </>
+            )}
+          </dl>
+        </div>
+      )}
       {v && (
-        <Chip icon={<Tag size={13} />} title={t.version}>
+        <Chip icon={<Tag size={13} />} title={t.version} href={changelogHref}>
           <span className="font-mono">v{v}</span>
         </Chip>
       )}
@@ -190,7 +322,7 @@ export function Footer({
         </Chip>
       )}
       {sha && (
-        <Chip icon={<GitCommitHorizontal size={13} />} title={t.version}>
+        <Chip icon={<GitCommitHorizontal size={13} />} title={t.commit}>
           {commitUrl ? (
             <a
               className="font-mono hover:text-[var(--ap-accent)]"
@@ -207,7 +339,7 @@ export function Footer({
       )}
       <span
         role="status"
-        title={checkedTitle}
+        title={statusTitle}
         className="inline-flex items-center gap-1.5 whitespace-nowrap text-[var(--ap-text)]"
       >
         <span
@@ -215,7 +347,13 @@ export function Footer({
           className="size-2 rounded-full"
           style={{ background: DOT[status.level] }}
         />
-        {statusText}
+        {statusHref ? (
+          <a className="hover:text-[var(--ap-accent)]" href={statusHref}>
+            {statusText}
+          </a>
+        ) : (
+          statusText
+        )}
       </span>
       <span className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2">
         {links?.map((l) => (
@@ -224,6 +362,21 @@ export function Footer({
           </a>
         ))}
         {actions}
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={open ? t.hide : t.details}
+          title={open ? t.hide : t.details}
+          onClick={() => setOpen((o) => !o)}
+          className="inline-flex size-8 cursor-pointer items-center justify-center rounded-apds-sm border-0 bg-transparent text-[var(--ap-text-muted)] hover:bg-[var(--ap-text)]/10 hover:text-[var(--ap-text)]"
+        >
+          <ChevronUp
+            size={14}
+            aria-hidden="true"
+            className={cn('transition-transform', open && 'rotate-180')}
+          />
+        </button>
       </span>
     </footer>
   );

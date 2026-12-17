@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { type GanttTask, ganttBars, ganttRange } from './gantt-model';
+import {
+  type GanttTask,
+  ganttBars,
+  ganttRange,
+  ganttTicks,
+  ganttTodayOffset,
+  moveBar,
+  resizeBar,
+} from './gantt-model';
 
 const tasks: GanttTask[] = [
   { id: 'a', title: 'Design', start: '2026-01-05', end: '2026-01-09', progress: 0.5 },
@@ -25,6 +33,51 @@ describe('ganttRange', () => {
   });
 });
 
+describe('moveBar', () => {
+  const task: GanttTask = { id: 'a', title: 'Design', start: '2026-01-05', end: '2026-01-09' };
+
+  it('shifts both dates by whole days and keeps the length', () => {
+    expect(moveBar(task, 3)).toMatchObject({ start: '2026-01-08', end: '2026-01-12' });
+    expect(moveBar(task, -5)).toMatchObject({ start: '2025-12-31', end: '2026-01-04' });
+  });
+
+  it('is a no-op for zero days, returning the same task', () => {
+    expect(moveBar(task, 0)).toBe(task);
+  });
+
+  it('moves a task without end and keeps it without end', () => {
+    expect(moveBar({ id: 'x', title: 'One', start: '2026-03-01' }, 2)).toEqual({
+      id: 'x',
+      title: 'One',
+      start: '2026-03-03',
+    });
+  });
+});
+
+describe('resizeBar', () => {
+  const task: GanttTask = { id: 'a', title: 'Design', start: '2026-01-05', end: '2026-01-09' };
+
+  it('moves the end edge and keeps the start', () => {
+    expect(resizeBar(task, 'end', 2)).toMatchObject({ start: '2026-01-05', end: '2026-01-11' });
+    expect(resizeBar(task, 'end', -2)).toMatchObject({ start: '2026-01-05', end: '2026-01-07' });
+  });
+
+  it('moves the start edge and keeps the end', () => {
+    expect(resizeBar(task, 'start', 2)).toMatchObject({ start: '2026-01-07', end: '2026-01-09' });
+    expect(resizeBar(task, 'start', -1)).toMatchObject({ start: '2026-01-04', end: '2026-01-09' });
+  });
+
+  it('never makes the end come before the start', () => {
+    expect(resizeBar(task, 'end', -10)).toMatchObject({ start: '2026-01-05', end: '2026-01-05' });
+    expect(resizeBar(task, 'start', 10)).toMatchObject({ start: '2026-01-09', end: '2026-01-09' });
+  });
+
+  it('is a no-op for zero days, returning the same task', () => {
+    expect(resizeBar(task, 'start', 0)).toBe(task);
+    expect(resizeBar(task, 'end', 0)).toBe(task);
+  });
+});
+
 describe('ganttBars', () => {
   const range = ganttRange(tasks);
   const bars = ganttBars(tasks, range?.start ?? new Date(2026, 0, 1));
@@ -46,5 +99,34 @@ describe('ganttBars', () => {
 
   it('keeps the task id and title', () => {
     expect(bars[1]).toMatchObject({ id: 'b', title: 'Build' });
+  });
+});
+
+describe('ganttTicks', () => {
+  const range = { start: new Date(2026, 0, 5), days: 21 };
+
+  it('puts a tick every 7 days, with an ISO date label', () => {
+    expect(ganttTicks(range, 24)).toEqual([
+      { offset: 0, label: '2026-01-05' },
+      { offset: 7 * 24, label: '2026-01-12' },
+      { offset: 14 * 24, label: '2026-01-19' },
+    ]);
+  });
+
+  it('returns no ticks for an empty range', () => {
+    expect(ganttTicks({ start: new Date(2026, 0, 5), days: 0 }, 24)).toEqual([]);
+  });
+});
+
+describe('ganttTodayOffset', () => {
+  const range = { start: new Date(2026, 0, 5), days: 21 };
+
+  it('places the today line at its day column inside the range', () => {
+    expect(ganttTodayOffset(range, new Date(2026, 0, 8, 15), 24)).toBe(3 * 24);
+  });
+
+  it('is null when today is outside the range', () => {
+    expect(ganttTodayOffset(range, new Date(2026, 0, 4), 24)).toBeNull();
+    expect(ganttTodayOffset(range, new Date(2026, 0, 26), 24)).toBeNull();
   });
 });

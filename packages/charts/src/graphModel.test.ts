@@ -6,11 +6,14 @@ import {
   detailAt,
   fitView,
   type Graph,
+  groupNodes,
   history,
   redo,
   removeNodes,
   topoOrder,
   undo,
+  ungroup,
+  validateGraph,
   wouldCycle,
 } from './graphModel';
 
@@ -86,6 +89,109 @@ describe('graph helpers', () => {
     expect(detailAt(0.3)).toBe('dot');
     expect(detailAt(0.8)).toBe('title');
     expect(detailAt(1.5)).toBe('full');
+  });
+});
+
+describe('typed pins', () => {
+  const typed = (id: string, outTypes: string[], inTypes: string[]): Graph['nodes'][number] => ({
+    ...n(id),
+    inTypes,
+    outTypes,
+  });
+  const g: Graph = {
+    nodes: [
+      typed('src', ['audio'], []),
+      typed('mix', ['any'], ['audio']),
+      typed('txt', [], ['text']),
+    ],
+    edges: [],
+  };
+  it('connects matching types and any on either side', () => {
+    expect(connect(g, P('src'), P('mix'), 'e1').ok).toBe(true);
+  });
+  it('refuses a mismatched type with a reason', () => {
+    expect(connect(g, P('src'), P('txt'), 'e1')).toEqual({
+      ok: false,
+      reason: 'Pin types do not match',
+      reasonKey: 'Charts.NodeEditor.Error.Type',
+    });
+  });
+  it('flags a mismatched wire that was loaded from data', () => {
+    const bad: Graph = { ...g, edges: [{ id: 'x', from: P('src'), to: P('txt') }] };
+    const issues = validateGraph(bad);
+    expect(issues[0]).toMatchObject({ code: 'type-mismatch', level: 'error', node: 'txt' });
+  });
+});
+
+describe('validateGraph', () => {
+  it('reports a cycle as an error and sorts errors first', () => {
+    const bad: Graph = {
+      nodes: g0.nodes,
+      edges: [
+        { id: '1', from: P('a'), to: P('b') },
+        { id: '2', from: P('b'), to: P('a') },
+      ],
+    };
+    const issues = validateGraph(bad);
+    expect(issues[0]).toMatchObject({ code: 'cycle', level: 'error' });
+    expect(issues.at(-1)?.level).toBe('warn');
+  });
+  it('warns about unwired inputs and isolated nodes, but not sources', () => {
+    const issues = validateGraph(ok(connect(g0, P('a'), P('b'), 'e1')));
+    expect(issues).toContainEqual(
+      expect.objectContaining({ code: 'unwired-input', node: 'a', pin: 0 }),
+    );
+    expect(issues.some((i) => i.code === 'isolated-node' && i.node === 'c')).toBe(true);
+    const src: Graph = { nodes: [{ ...n('s'), kind: 'source', inputs: [] }], edges: [] };
+    expect(validateGraph(src).map((i) => i.code)).toEqual(['isolated-node']);
+    const alone = validateGraph({ nodes: [n('z')], edges: [] });
+    expect(alone.map((i) => i.code)).toEqual(['unwired-input', 'isolated-node']);
+  });
+  it('reports wires to missing nodes and missing pins', () => {
+    const bad: Graph = {
+      nodes: g0.nodes,
+      edges: [
+        { id: 'm', from: P('a'), to: P('gone') },
+        { id: 'p', from: { node: 'a', pin: 4 }, to: P('b') },
+      ],
+    };
+    const codes = validateGraph(bad).map((i) => i.code);
+    expect(codes).toContain('missing-node');
+    expect(codes).toContain('bad-pin');
+  });
+  it('has no errors for a valid chain', () => {
+    const chain = ok(connect(ok(connect(g0, P('a'), P('b'), 'e1')), P('b'), P('c'), 'e2'));
+    expect(validateGraph(chain).filter((i) => i.level === 'error')).toEqual([]);
+  });
+});
+
+describe('groups', () => {
+  it('groups known nodes and ignores unknown ones', () => {
+    const r = groupNodes(g0, ['a', 'b', 'nope', 'a'], 'Audio', 'g1');
+    expect(r.groups).toEqual([{ id: 'g1', label: 'Audio', members: ['a', 'b'] }]);
+  });
+  it('returns the graph unchanged when nothing known is selected', () => {
+    expect(groupNodes(g0, ['nope'], 'X', 'g1')).toBe(g0);
+  });
+  it('moves a node out of its old group into the new one', () => {
+    const first = groupNodes(g0, ['a', 'b'], 'One', 'g1');
+    const second = groupNodes(first, ['b', 'c'], 'Two', 'g2');
+    expect(second.groups?.map((grp) => [grp.id, grp.members])).toEqual([
+      ['g1', ['a']],
+      ['g2', ['b', 'c']],
+    ]);
+  });
+  it('ungroups and keeps the nodes', () => {
+    const grouped = groupNodes(g0, ['a', 'b'], 'One', 'g1');
+    const r = ungroup(grouped, 'g1');
+    expect(r.groups).toEqual([]);
+    expect(r.nodes).toHaveLength(3);
+  });
+  it('drops a removed node from its group and removes empty groups', () => {
+    const grouped = groupNodes(g0, ['a', 'b'], 'One', 'g1');
+    const r = removeNodes(grouped, new Set(['a']));
+    expect(r.groups).toEqual([{ id: 'g1', label: 'One', members: ['b'] }]);
+    expect(removeNodes(grouped, new Set(['a', 'b'])).groups).toEqual([]);
   });
 });
 

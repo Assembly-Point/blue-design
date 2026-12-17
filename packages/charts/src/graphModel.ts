@@ -21,6 +21,15 @@ export interface GNode {
   y: number;
   inputs: string[];
   outputs: string[];
+  /** Optional pin type per input / output index. A missing type is 'any' and matches everything. */
+  inTypes?: string[];
+  outTypes?: string[];
+}
+/** A named set of nodes, drawn as one frame. A node belongs to at most one group. */
+export interface Group {
+  id: string;
+  label: string;
+  members: string[];
 }
 export interface PinRef {
   node: string;
@@ -34,7 +43,16 @@ export interface GEdge {
 export interface Graph {
   nodes: GNode[];
   edges: GEdge[];
+  groups?: Group[];
 }
+
+/** Type of a pin, 'any' when the node does not declare one. */
+export function pinType(n: GNode, side: 'in' | 'out', pin: number): string {
+  return (side === 'out' ? n.outTypes : n.inTypes)?.[pin] ?? 'any';
+}
+/** Two pin types connect when equal or when either side is 'any'. */
+export const typesMatch = (out: string, input: string) =>
+  out === input || out === 'any' || input === 'any';
 
 export const NODE_W = 150;
 const HEAD = 26;
@@ -70,6 +88,7 @@ export type ConnectReasonKey =
   | 'Charts.NodeEditor.Error.Unknown'
   | 'Charts.NodeEditor.Error.Direction'
   | 'Charts.NodeEditor.Error.Duplicate'
+  | 'Charts.NodeEditor.Error.Type'
   | 'Charts.NodeEditor.Error.Loop';
 
 export type ConnectResult =
@@ -93,6 +112,12 @@ export function connect(g: Graph, from: PinRef, to: PinRef, id = `e${Date.now()}
       reason: 'Already connected',
       reasonKey: 'Charts.NodeEditor.Error.Duplicate',
     };
+  if (!typesMatch(pinType(a, 'out', from.pin), pinType(b, 'in', to.pin)))
+    return {
+      ok: false,
+      reason: 'Pin types do not match',
+      reasonKey: 'Charts.NodeEditor.Error.Type',
+    };
   const rest = g.edges.filter((e) => !same(e.to, to));
   if (wouldCycle({ ...g, edges: rest }, from.node, to.node))
     return {
@@ -105,10 +130,136 @@ export function connect(g: Graph, from: PinRef, to: PinRef, id = `e${Date.now()}
 const same = (a: PinRef, b: PinRef) => a.node === b.node && a.pin === b.pin;
 
 export function removeNodes(g: Graph, ids: Set<string>): Graph {
-  return {
+  const next: Graph = {
     nodes: g.nodes.filter((n) => !ids.has(n.id)),
     edges: g.edges.filter((e) => !ids.has(e.from.node) && !ids.has(e.to.node)),
   };
+  if (g.groups) next.groups = pruneGroups(g.groups, (m) => !ids.has(m));
+  return next;
+}
+
+/** Keep only members that pass `keep`, and drop groups left empty. */
+function pruneGroups(groups: Group[], keep: (member: string) => boolean): Group[] {
+  return groups
+    .map((grp) => ({ ...grp, members: grp.members.filter(keep) }))
+    .filter((grp) => grp.members.length > 0);
+}
+
+/**
+ * Put nodes into a new group. Unknown and duplicate ids are ignored; a node already in another
+ * group moves to the new one. Returns the graph unchanged when no known node is selected.
+ */
+export function groupNodes(g: Graph, ids: string[], label: string, id = `g${Date.now()}`): Graph {
+  const known = new Set(g.nodes.map((n) => n.id));
+  const members = [...new Set(ids)].filter((m) => known.has(m));
+  if (members.length === 0) return g;
+  const taken = new Set(members);
+  const others = pruneGroups(g.groups ?? [], (m) => !taken.has(m));
+  return { ...g, groups: [...others, { id, label, members }] };
+}
+
+/** Dissolve a group; its nodes stay where they are. */
+export function ungroup(g: Graph, groupId: string): Graph {
+  if (!g.groups?.some((grp) => grp.id === groupId)) return g;
+  return { ...g, groups: g.groups.filter((grp) => grp.id !== groupId) };
+}
+
+export type IssueCode =
+  | 'missing-node'
+  | 'bad-pin'
+  | 'type-mismatch'
+  | 'cycle'
+  | 'unwired-input'
+  | 'isolated-node'
+  | 'stale-group-member';
+
+export interface ValidationIssue {
+  code: IssueCode;
+  level: 'error' | 'warn';
+  /** English fallback; the UI translates from `code`. */
+  message: string;
+  node?: string;
+  pin?: number;
+  edge?: string;
+}
+
+/** Problems in a graph, errors first. Loaded data can break rules that connect() enforces. */
+export function validateGraph(g: Graph): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  const byId = new Map(g.nodes.map((n) => [n.id, n]));
+  const wired = new Set<string>();
+  for (const e of g.edges) {
+    const a = byId.get(e.from.node);
+    const b = byId.get(e.to.node);
+    if (!a || !b) {
+      const bad = a ? e.to.node : e.from.node;
+      issues.push({
+        code: 'missing-node',
+        level: 'error',
+        message: `Wire ${e.id} points to a missing node (${bad})`,
+        edge: e.id,
+        node: bad,
+      });
+      continue;
+    }
+    wired.add(a.id);
+    wired.add(b.id);
+    if (e.from.pin >= a.outputs.length || e.to.pin >= b.inputs.length) {
+      issues.push({
+        code: 'bad-pin',
+        level: 'error',
+        message: `Wire ${e.id} uses a pin that does not exist`,
+        edge: e.id,
+        node: e.from.pin >= a.outputs.length ? a.id : b.id,
+      });
+      continue;
+    }
+    if (!typesMatch(pinType(a, 'out', e.from.pin), pinType(b, 'in', e.to.pin))) {
+      issues.push({
+        code: 'type-mismatch',
+        level: 'error',
+        message: `${a.label} sends a different type than ${b.label} expects`,
+        edge: e.id,
+        node: b.id,
+        pin: e.to.pin,
+      });
+    }
+  }
+  if (topoOrder(g) === null)
+    issues.push({ code: 'cycle', level: 'error', message: 'The flow has a loop' });
+  for (const n of g.nodes) {
+    if (n.kind !== 'source')
+      n.inputs.forEach((_, pin) => {
+        if (!g.edges.some((e) => e.to.node === n.id && e.to.pin === pin))
+          issues.push({
+            code: 'unwired-input',
+            level: 'warn',
+            message: `${n.label} has an input with no wire`,
+            node: n.id,
+            pin,
+          });
+      });
+    if (!wired.has(n.id))
+      issues.push({
+        code: 'isolated-node',
+        level: 'warn',
+        message: `${n.label} is not connected to anything`,
+        node: n.id,
+      });
+  }
+  for (const grp of g.groups ?? [])
+    for (const m of grp.members)
+      if (!byId.has(m))
+        issues.push({
+          code: 'stale-group-member',
+          level: 'warn',
+          message: `Group ${grp.label} lists a node that no longer exists`,
+          node: m,
+        });
+  return [
+    ...issues.filter((i) => i.level === 'error'),
+    ...issues.filter((i) => i.level === 'warn'),
+  ];
 }
 export const removeEdge = (g: Graph, id: string): Graph => ({
   ...g,

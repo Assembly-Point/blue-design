@@ -85,9 +85,14 @@ check('icon link', link('icon') || link('apple-touch-icon'));
 check('manifest link', link('manifest'));
 
 // Image: reachable, a PNG or JPEG, real dimensions 1200x630, under 8 MB (Facebook limit).
+// A local run (localhost) fetches the card from the same local server, since production may not have it yet.
+const local = ['localhost', '127.0.0.1'].includes(new URL(url).hostname);
+const imageUrl = local
+  ? m('og:image').replace(/^https:\/\/[^/]+/, new URL(url).origin)
+  : m('og:image');
 if (/^https:\/\//.test(m('og:image'))) {
   try {
-    const img = await fetch(m('og:image'), { headers: { 'user-agent': UA } });
+    const img = await fetch(imageUrl, { headers: { 'user-agent': UA } });
     const buf = new Uint8Array(await img.arrayBuffer());
     const ct = img.headers.get('content-type') ?? '';
     check('image reachable (200)', img.status === 200, `status ${img.status}`);
