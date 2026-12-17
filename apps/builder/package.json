@@ -9,6 +9,8 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@apds/adaptive": "*",
+    "@apds/feedback": "*",
     "@apds/ui": "*",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",

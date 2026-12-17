@@ -1,3 +1,6 @@
+import '@apds/adaptive/adaptive.css';
+import { connectAdaptiveToFeedback, startAdaptive } from '@apds/adaptive';
+import { ToastHost } from '@apds/feedback';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
@@ -8,11 +11,15 @@ import.meta.glob(['../../../packages/*/src/*.css', '!../../../packages/{tokens,u
   eager: true,
 });
 
+startAdaptive();
+connectAdaptiveToFeedback();
+
 const root = document.getElementById('root');
 if (root) {
   createRoot(root).render(
     <StrictMode>
       <App />
+      <ToastHost />
     </StrictMode>,
   );
 }

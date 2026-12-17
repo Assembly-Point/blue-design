@@ -1,3 +1,5 @@
+import { EconomyButton } from '@apds/adaptive';
+import { ToastHost } from '@apds/feedback';
 import { Button, CommandPalette, cn, openCommandPalette, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { ExternalLink, Menu, Search, X } from 'lucide-react';
@@ -78,7 +80,7 @@ export function Layout() {
 
   return (
     <div className="flex h-dvh">
-      <header className="fixed inset-x-0 top-0 z-30 flex h-(--apds-bar) items-center gap-2 border-b border-line bg-panel px-3 md:hidden">
+      <header className="fixed inset-x-0 top-0 z-30 flex h-(--ap-bar) items-center gap-2 border-b border-line bg-panel px-3 md:hidden">
         <Button
           id="site-menu"
           variant="ghost"
@@ -99,6 +101,7 @@ export function Layout() {
             aria-label="Search pages"
             onClick={openCommandPalette}
           />
+          <EconomyButton />
           <ThemeToggle />
         </span>
       </header>
@@ -120,7 +123,7 @@ export function Layout() {
         aria-label="Wiki pages"
         className={cn(
           'fixed bottom-0 left-0 z-20 flex w-64 flex-col gap-0.5 overflow-auto border-r border-line bg-panel p-3 transition-transform',
-          'top-(--apds-bar) md:static md:top-auto md:translate-x-0',
+          'top-(--ap-bar) md:static md:top-auto md:translate-x-0',
           open ? 'translate-x-0' : 'max-md:invisible -translate-x-full',
         )}
       >
@@ -147,6 +150,7 @@ export function Layout() {
         </a>
         <div className="mt-auto hidden items-center gap-1.5 px-1.5 pt-3 md:flex">
           <ThemeToggle />
+          <EconomyButton />
           <button
             type="button"
             onClick={openCommandPalette}
@@ -160,13 +164,14 @@ export function Layout() {
       </nav>
       <main
         inert={open || undefined}
-        className="min-w-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--apds-bar)+1rem)] pb-10 md:pt-10"
+        className="min-w-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-10 md:pt-10"
       >
         <div className="mx-auto max-w-[72rem]">
           <Outlet />
         </div>
       </main>
       <CommandPalette commands={commands} placeholder="Go to a page" />
+      <ToastHost />
     </div>
   );
 }

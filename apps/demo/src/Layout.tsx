@@ -1,3 +1,4 @@
+import { EconomyButton } from '@apds/adaptive';
 import { announce, NotificationBell, ToastHost } from '@apds/feedback';
 import {
   Button,
@@ -8,7 +9,7 @@ import {
   useTheme,
 } from '@apds/ui';
 import { Link, Outlet, useNavigate } from '@tanstack/react-router';
-import { Bell, BookOpen, ListChecks, Moon, Search, Shapes, Sparkles, WifiOff } from 'lucide-react';
+import { Bell, BookOpen, ListChecks, Moon, Search, Shapes, Sparkles, Volume2, WifiOff } from 'lucide-react';
 import { itemsStore } from './store';
 
 export function Layout() {
@@ -94,6 +95,7 @@ export function Layout() {
           >
             <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
           </Button>
+          <EconomyButton />
           <NotificationBell />
           <ThemeToggle />
         </span>
