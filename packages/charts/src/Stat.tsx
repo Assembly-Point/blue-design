@@ -12,6 +12,7 @@
  * Gotcha: a sparkline is decorative, so always pair it with a text value for screen readers.
  */
 import { AlertTriangle, CheckCircle2, OctagonAlert } from 'lucide-react';
+import { type ChartsMsgKey, useT } from './catalog';
 import { extent, linearScale } from './scale';
 
 /** Points for a sparkline polyline in a w x h box with `pad` px inset. */
@@ -36,10 +37,10 @@ export function levelFor(v: number, warn: number, bad: number): Level {
 }
 
 const LEVEL = {
-  good: { color: 'var(--ap-ok)', label: 'OK', Icon: CheckCircle2 },
-  warn: { color: 'var(--ap-warn)', label: 'Warning', Icon: AlertTriangle },
-  bad: { color: 'var(--ap-danger)', label: 'Critical', Icon: OctagonAlert },
-} as const;
+  good: { color: 'var(--ap-ok)', labelKey: 'Charts.Stat.Good.Label', Icon: CheckCircle2 },
+  warn: { color: 'var(--ap-warn)', labelKey: 'Charts.Stat.Warn.Label', Icon: AlertTriangle },
+  bad: { color: 'var(--ap-danger)', labelKey: 'Charts.Stat.Bad.Label', Icon: OctagonAlert },
+} as const satisfies Record<Level, { color: string; labelKey: ChartsMsgKey; Icon: unknown }>;
 
 /** 2px line, end dot with a surface ring, no axes. Decorative: pair it with a text value. */
 export function Sparkline({
@@ -106,6 +107,7 @@ export function StatTile({
   deltaGoodWhen?: 'up' | 'down';
   trend?: number[];
 }) {
+  const t = useT();
   const good = delta === undefined ? null : delta >= 0 === (deltaGoodWhen === 'up');
   return (
     <div className="flex min-w-[8rem] flex-col gap-1 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3">
@@ -125,7 +127,10 @@ export function StatTile({
           style={{ color: good ? 'var(--ap-ok)' : 'var(--ap-danger)' }}
         >
           {delta >= 0 ? '▲' : '▼'} {Math.abs(delta).toFixed(1)}%
-          <span className="sr-only"> {good ? 'better' : 'worse'} than the previous period</span>
+          <span className="sr-only">
+            {' '}
+            {good ? t('Charts.Stat.Delta.Better') : t('Charts.Stat.Delta.Worse')}
+          </span>
         </span>
       )}
     </div>
@@ -148,6 +153,7 @@ export function Meter({
   bad?: number;
   format?: (v: number) => string;
 }) {
+  const t = useT();
   const level = warn !== undefined && bad !== undefined ? levelFor(value, warn, bad) : null;
   const pct = Math.max(0, Math.min(1, max > 0 ? value / max : 0)) * 100;
   const L = level ? LEVEL[level] : null;
@@ -158,7 +164,7 @@ export function Meter({
         <span className="inline-flex items-center gap-1 tabular-nums text-[var(--ap-text-muted)]">
           {L && <L.Icon size={12} aria-hidden="true" style={{ color: L.color }} />}
           {format(value)}
-          {L && <span className="sr-only"> {L.label}</span>}
+          {L && <span className="sr-only"> {t(L.labelKey)}</span>}
         </span>
       </div>
       <div aria-hidden="true" className="h-2 overflow-hidden rounded-[4px] bg-[var(--ap-border)]">

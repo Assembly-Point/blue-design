@@ -11,10 +11,11 @@
 
 import { I18nProvider, type Locale } from '@apds/i18n/core';
 import { BarChart3, Settings as Cog, FileText, Home, Users } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { CreditsCarousel, CreditsRoll, Licenses } from '../About';
 import { type Bus, MixerList, MixerStrips, useMixer } from '../AudioMixer';
 import { CiPill } from '../CiPill';
+import { useT } from '../catalog';
 import type { CiFetcher } from '../ci-progress';
 import { AppShell, Widget } from '../Layout';
 import { MobileNav, type NavItem, Tabs } from '../Nav';
@@ -23,15 +24,25 @@ import { Splash } from '../Splash';
 import type { SectionId } from '../settings-nav';
 import { UpdateChangelog, UpdatePill, UpdateStrip } from '../Update';
 
-const NAV: NavItem[] = [
-  { id: 'home', label: 'Accueil', icon: <Home size={20} />, pinned: true },
-  { id: 'stats', label: 'Stats', icon: <BarChart3 size={20} />, pinned: true },
-  { id: 'team', label: 'Équipe', icon: <Users size={20} />, pinned: true },
-  { id: 'docs', label: 'Docs', icon: <FileText size={20} /> },
-  { id: 'set', label: 'Réglages', icon: <Cog size={20} /> },
-];
+type ShellT = ReturnType<typeof useT>;
+
+function navItems(t: ShellT): NavItem[] {
+  return [
+    { id: 'home', label: t('Shell.Demo.Nav.Home.Label'), icon: <Home size={20} />, pinned: true },
+    {
+      id: 'stats',
+      label: t('Shell.Demo.Nav.Stats.Label'),
+      icon: <BarChart3 size={20} />,
+      pinned: true,
+    },
+    { id: 'team', label: t('Shell.Demo.Nav.Team.Label'), icon: <Users size={20} />, pinned: true },
+    { id: 'docs', label: t('Shell.Demo.Nav.Docs.Label'), icon: <FileText size={20} /> },
+    { id: 'set', label: t('Shell.Demo.Nav.Settings.Label'), icon: <Cog size={20} /> },
+  ];
+}
 
 export function DemoShell() {
+  const t = useT();
   const [nav, setNav] = useState('home');
   const [tab, setTab] = useState('a');
   return (
@@ -44,44 +55,47 @@ export function DemoShell() {
       }}
     >
       <AppShell
-        title="APDS"
-        sidebar={<div style={{ padding: 12 }}>Sidebar</div>}
-        inspector={<div style={{ padding: 12 }}>Inspecteur</div>}
+        title="APDS" // i18n-ignore
+        sidebar={<div style={{ padding: 12 }}>{t('Shell.Demo.App.Sidebar.Label')}</div>}
+        inspector={<div style={{ padding: 12 }}>{t('Shell.Demo.App.Inspector.Label')}</div>}
         dock={
           <Tabs
-            label="Dock"
+            label={t('Shell.Demo.App.Dock.Label')}
             active={tab}
             onSelect={setTab}
             tabs={[
               {
                 id: 'a',
-                label: 'Journal',
+                label: t('Shell.Demo.App.Journal.Title'),
                 icon: <FileText size={16} />,
                 priority: 0,
-                panel: <p style={{ padding: 8 }}>Journal</p>,
+                panel: <p style={{ padding: 8 }}>{t('Shell.Demo.App.Journal.Title')}</p>,
               },
               {
                 id: 'b',
-                label: 'Sorties',
+                label: t('Shell.Demo.App.Output.Title'),
                 icon: <BarChart3 size={16} />,
                 priority: 1,
-                panel: <p style={{ padding: 8 }}>Sorties</p>,
+                panel: <p style={{ padding: 8 }}>{t('Shell.Demo.App.Output.Title')}</p>,
               },
               {
                 id: 'c',
-                label: 'Équipe',
+                label: t('Shell.Demo.App.Team.Title'),
                 icon: <Users size={16} />,
                 priority: 2,
-                panel: <p style={{ padding: 8 }}>Équipe</p>,
+                panel: <p style={{ padding: 8 }}>{t('Shell.Demo.App.Team.Title')}</p>,
               },
             ]}
           />
         }
-        mobileNav={<MobileNav items={NAV} active={nav} onSelect={setNav} />}
+        mobileNav={<MobileNav items={navItems(t)} active={nav} onSelect={setNav} />}
       >
         <div style={{ padding: 12, display: 'grid', gap: 12 }}>
-          <Widget title="Widget" compact={<p>Résumé</p>}>
-            <p>Détails visibles en mode étendu.</p>
+          <Widget
+            title={t('Shell.Demo.App.Widget.Title')}
+            compact={<p>{t('Shell.Demo.App.Widget.Compact.Description')}</p>}
+          >
+            <p>{t('Shell.Demo.App.Widget.Details.Description')}</p>
           </Widget>
         </div>
       </AppShell>
@@ -89,14 +103,17 @@ export function DemoShell() {
   );
 }
 
-const ABOUT = {
-  name: 'APDS',
-  version: '0.2.0',
-  builtAt: '2026-12-17T14:00:00Z',
-  links: [{ label: 'Site', href: 'https://alderoberge.com/design' }],
-};
+function aboutInfo(t: ShellT) {
+  return {
+    name: 'APDS',
+    version: '0.2.0',
+    builtAt: '2026-12-17T14:00:00Z',
+    links: [{ label: t('Shell.Demo.About.Site.Label'), href: 'https://alderoberge.com/design' }],
+  };
+}
 
 export function DemoSettings({ variant }: { variant: SettingsProps['variant'] }) {
+  const t = useT();
   const [section, setSection] = useState<SectionId>('appearance');
   const [lang, setLang] = useState<Locale>('fr');
   return (
@@ -107,7 +124,7 @@ export function DemoSettings({ variant }: { variant: SettingsProps['variant'] })
         onSection={setSection}
         lang={lang}
         onLang={setLang}
-        about={ABOUT}
+        about={aboutInfo(t)}
         shortcuts={[{ action: 'Palette', keys: 'Ctrl+K' }]}
         wipe={{ databases: ['apds'], localKeyPrefixes: ['ap.'] }}
       />
@@ -115,15 +132,21 @@ export function DemoSettings({ variant }: { variant: SettingsProps['variant'] })
   );
 }
 
-const INFO = { version: '0.3.0', notes: ['Nouveau panneau'], changelogUrl: '#changelog' };
-export const DemoUpdate = ({ kind }: { kind: 'strip' | 'pill' | 'log' }) =>
-  kind === 'strip' ? (
-    <UpdateStrip info={INFO} onDismiss={() => undefined} />
+export function DemoUpdate({ kind }: { kind: 'strip' | 'pill' | 'log' }) {
+  const t = useT();
+  const info = {
+    version: '0.3.0',
+    notes: [t('Shell.Demo.Update.Note.Description')],
+    changelogUrl: '#changelog',
+  };
+  return kind === 'strip' ? (
+    <UpdateStrip info={info} onDismiss={() => undefined} />
   ) : kind === 'pill' ? (
-    <UpdatePill info={INFO} />
+    <UpdatePill info={info} />
   ) : (
-    <UpdateChangelog info={INFO} />
+    <UpdateChangelog info={info} />
   );
+}
 
 let started = Date.now();
 const fakeCi: CiFetcher = async () => {
@@ -136,24 +159,29 @@ const fakeCi: CiFetcher = async () => {
 };
 export const DemoCi = () => <CiPill fetcher={fakeCi} />;
 
-const BUSES: Bus[] = [
-  { id: 'music', label: 'Musique' },
-  { id: 'sfx', label: 'Effets' },
-  { id: 'voice', label: 'Voix' },
-];
+function demoBuses(t: ShellT): Bus[] {
+  return [
+    { id: 'music', label: t('Shell.Demo.Mixer.Music.Label') },
+    { id: 'sfx', label: t('Shell.Demo.Mixer.Sfx.Label') },
+    { id: 'voice', label: t('Shell.Demo.Mixer.Voice.Label') },
+  ];
+}
 export function DemoMixer({ strips }: { strips: boolean }) {
-  const [s, set] = useMixer(BUSES);
+  const t = useT();
+  const buses = useMemo(() => demoBuses(t), [t]);
+  const [s, set] = useMixer(buses);
   return strips ? (
-    <MixerStrips buses={BUSES} state={s} onState={set} />
+    <MixerStrips buses={buses} state={s} onState={set} />
   ) : (
-    <MixerList buses={BUSES} state={s} onState={set} />
+    <MixerList buses={buses} state={s} onState={set} />
   );
 }
 
 export const DemoCredits = ({ roll }: { roll: boolean }) => {
+  const t = useT();
   const credits = [
-    { name: 'Alexandre', role: 'Direction' },
-    { name: 'Claude', role: 'Construction' },
+    { name: 'Alexandre', role: t('Shell.Demo.Credits.Lead.Label') },
+    { name: 'Claude', role: t('Shell.Demo.Credits.Build.Label') },
   ];
   return roll ? <CreditsRoll credits={credits} /> : <CreditsCarousel credits={credits} />;
 };
@@ -166,15 +194,16 @@ export const DemoLicenses = () => (
   />
 );
 export const DemoSplash = () => {
+  const t = useT();
   const [ready, setReady] = useState(false);
   return (
     <Splash
       ready={ready}
       delayMs={0}
-      title="APDS"
+      title="APDS" // i18n-ignore
       logo={
         <button type="button" onClick={() => setReady(true)}>
-          ready
+          {t('Shell.Demo.Splash.Ready.Action')}
         </button>
       }
     />

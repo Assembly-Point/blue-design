@@ -6,9 +6,10 @@
 import type { SystemEnv } from './env';
 
 export async function deleteUserAccount(env: SystemEnv, sub: string): Promise<number> {
-  const [sessions] = await env.DB.batch([
+  const results = await env.DB.batch([
     env.DB.prepare('DELETE FROM system_sessions WHERE user_sub = ?').bind(sub),
     env.DB.prepare('DELETE FROM system_users WHERE sub = ?').bind(sub),
   ]);
-  return sessions.meta.changes ?? 0;
+  // The batch always returns one result per statement; the session delete is first.
+  return results[0]?.meta.changes ?? 0;
 }

@@ -40,6 +40,7 @@ describe('connect', () => {
     expect(connect(g, P('c'), P('a'), 'e3')).toEqual({
       ok: false,
       reason: 'That would create a loop',
+      reasonKey: 'Charts.NodeEditor.Error.Loop',
     });
   });
   it('replaces the wire on an occupied input', () => {
@@ -49,7 +50,11 @@ describe('connect', () => {
   it('rejects bad pins and duplicates', () => {
     expect(connect(g0, { node: 'a', pin: 3 }, P('b')).ok).toBe(false);
     const g = ok(connect(g0, P('a'), P('b'), 'e1'));
-    expect(connect(g, P('a'), P('b'))).toEqual({ ok: false, reason: 'Already connected' });
+    expect(connect(g, P('a'), P('b'))).toEqual({
+      ok: false,
+      reason: 'Already connected',
+      reasonKey: 'Charts.NodeEditor.Error.Duplicate',
+    });
   });
 });
 
