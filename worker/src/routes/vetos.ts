@@ -1,10 +1,14 @@
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
+import { getCookie } from 'hono/cookie';
 import {
   type Decision,
   PostVetosSchema,
   VetosResponseSchema,
 } from '../../../packages/variants/src/schemas';
 import type { Env } from '../env';
+import type { SystemEnv } from '../lib/system/env';
+import { isAdmin } from '../lib/system/google';
+import { resolveSession, SESSION_COOKIE } from '../lib/system/sessions';
 
 const json = <S extends z.ZodType>(schema: S) => ({ content: { 'application/json': { schema } } });
 
@@ -49,9 +53,19 @@ vetos.openapi(
     request: { body: { required: true, ...json(PostVetosSchema) } },
     responses: {
       200: { description: 'How many were stored', ...json(z.object({ saved: z.number() })) },
+      401: { description: 'Not signed in', ...json(z.object({ error: z.string() })) },
+      403: { description: 'Not an admin', ...json(z.object({ error: z.string() })) },
     },
   }),
   async (c) => {
+    // Only a signed-in admin may write: the owner's verdicts must not be editable by visitors.
+    const session = await resolveSession(
+      c.env as unknown as SystemEnv,
+      getCookie(c, SESSION_COOKIE),
+    );
+    if (!session.active) return c.json({ error: 'Not signed in' }, 401);
+    if (!isAdmin(c.env as unknown as SystemEnv, session.active.email))
+      return c.json({ error: 'Admins only' }, 403);
     const { decisions } = c.req.valid('json');
     const stmt = c.env.DB.prepare(
       `insert into vetos (id, kind, verdict, comment, updated_at) values (?1, ?2, ?3, ?4, ?5)
