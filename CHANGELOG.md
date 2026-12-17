@@ -1,4 +1,6 @@
 # Changelog
+- The glass style now blurs the panels behind it: the Appearance panel is frosted, not see-through, so its text is easy to read.
+  fr: Le style verre floute maintenant ce qui se trouve derrière les panneaux : le panneau Apparence est givré, et non transparent, donc son texte se lit facilement.
 - Audio now has a microphone: hear yourself through a loopback, see its level, and send it to the master with reverb, on the Audio page and on the new Audio > Microphone page. A new webcam component (with a demo page) previews the camera and takes photos.
   fr: L’audio a maintenant un microphone : entendez-vous en boucle de retour, voyez son niveau et envoyez-le au principal avec de la réverbération, sur la page Audio et sur la nouvelle page Audio > Microphone. Un nouveau composant de caméra (avec une page de démo) affiche l’aperçu et prend des photos.
 
