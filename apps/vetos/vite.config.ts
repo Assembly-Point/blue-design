@@ -19,6 +19,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   base: '/design/vetos/',
   plugins: [react(), tailwindcss(), stableMode()],
+  define: buildDefines(new URL('./package.json', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
   // The site build runs first and owns dist/design, so this build must not empty it.
   build: { outDir: '../../dist/design/vetos', emptyOutDir: false },
   server: { port: 5176, proxy: { '/design/api': 'http://localhost:8787' } },

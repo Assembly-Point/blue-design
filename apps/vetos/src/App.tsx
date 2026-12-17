@@ -11,7 +11,7 @@
  * restores exactly what was on screen.
  */
 import { type PaletteItem, SpotlightPalette } from '@apds/commands';
-import { Button, cn, Dialog, SidePanel, type SidePanelNode } from '@apds/ui';
+import { Button, cn, Dialog, Footer, SidePanel, type SidePanelNode } from '@apds/ui';
 import {
   collectVariants,
   componentsOf,

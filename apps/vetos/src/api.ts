@@ -1,12 +1,3 @@
-import {
-  type Decision,
-  type PostVetos,
-  PostVetosSchema,
-  VetosResponseSchema,
-} from '@apds/variants/schemas';
-
-const URL_VETOS = '/design/api/vetos';
-
 /**
  * api.ts: the two network calls Vetos makes to save and load decisions, typed and checked.
  *
@@ -19,6 +10,15 @@ const URL_VETOS = '/design/api/vetos';
  * Gotcha: both calls throw on a network or schema failure. The store catches that, marks the
  * state offline, and keeps the local copy, so nothing is lost.
  */
+import {
+  type Decision,
+  type PostVetos,
+  PostVetosSchema,
+  VetosResponseSchema,
+} from '@apds/variants/schemas';
+
+const URL_VETOS = '/design/api/vetos';
+
 /** Typed client for GET /design/api/vetos. Throws on a network or schema failure. */
 export async function fetchVetos(): Promise<Decision[]> {
   const res = await fetch(URL_VETOS, { headers: { accept: 'application/json' } });

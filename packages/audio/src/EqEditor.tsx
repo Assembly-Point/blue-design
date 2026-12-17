@@ -8,10 +8,11 @@
 
 import { cn } from '@apds/ui';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { bandType, eqResponseDb, freqToPos, posToFreq } from './eqmath';
 import type { AudioEngine } from './engine';
+import { bandType, eqResponseDb, freqToPos, posToFreq } from './eqmath';
 import { type Lang, t } from './messages';
 import {
+  applyPreset,
   clamp,
   EQ_FREQ_MAX,
   EQ_FREQ_MIN,
@@ -20,13 +21,13 @@ import {
   EQ_Q_MIN,
   EQ_RANGE,
   type EqBand,
-  applyPreset,
 } from './settings';
 
 const W = 600;
 const POINTS = 160;
 const GRID_F = [50, 100, 200, 500, 1000, 2000, 5000, 10000];
-const fmtF = (f: number) => (f >= 1000 ? `${+(f / 1000).toFixed(f >= 10000 ? 0 : 1)}k` : `${Math.round(f)}`);
+const fmtF = (f: number) =>
+  f >= 1000 ? `${+(f / 1000).toFixed(f >= 10000 ? 0 : 1)}k` : `${Math.round(f)}`;
 
 export function EqEditor({
   bands,
@@ -56,7 +57,10 @@ export function EqEditor({
     const pts: [number, number][] = [];
     for (let i = 0; i <= POINTS; i++) {
       const f = posToFreq(i / POINTS);
-      pts.push([(i / POINTS) * W, y(clamp(eqResponseDb(bands, f), -EQ_RANGE * 1.5, EQ_RANGE * 1.5))]);
+      pts.push([
+        (i / POINTS) * W,
+        y(clamp(eqResponseDb(bands, f), -EQ_RANGE * 1.5, EQ_RANGE * 1.5)),
+      ]);
     }
     const line = pts.map(([a, b], i) => `${i ? 'L' : 'M'}${a.toFixed(1)} ${b.toFixed(1)}`).join('');
     return { line, fill: `${line}L${W} ${H / 2}L0 ${H / 2}Z` };
@@ -111,8 +115,10 @@ export function EqEditor({
     const step = e.shiftKey ? 3 : 0.5;
     if (e.key === 'ArrowUp') set(i, { g: clamp(b.g + step, -EQ_RANGE, EQ_RANGE) });
     else if (e.key === 'ArrowDown') set(i, { g: clamp(b.g - step, -EQ_RANGE, EQ_RANGE) });
-    else if (e.key === 'ArrowLeft') set(i, { f: clamp(b.f / 2 ** (step / 6), EQ_FREQ_MIN, EQ_FREQ_MAX) });
-    else if (e.key === 'ArrowRight') set(i, { f: clamp(b.f * 2 ** (step / 6), EQ_FREQ_MIN, EQ_FREQ_MAX) });
+    else if (e.key === 'ArrowLeft')
+      set(i, { f: clamp(b.f / 2 ** (step / 6), EQ_FREQ_MIN, EQ_FREQ_MAX) });
+    else if (e.key === 'ArrowRight')
+      set(i, { f: clamp(b.f * 2 ** (step / 6), EQ_FREQ_MIN, EQ_FREQ_MAX) });
     else return;
     e.preventDefault();
   };
@@ -223,7 +229,9 @@ export function EqEditor({
             min={EQ_FREQ_MIN}
             max={EQ_FREQ_MAX}
             value={Math.round(b.f)}
-            onChange={(e) => set(sel, { f: clamp(Number(e.target.value) || b.f, EQ_FREQ_MIN, EQ_FREQ_MAX) })}
+            onChange={(e) =>
+              set(sel, { f: clamp(Number(e.target.value) || b.f, EQ_FREQ_MIN, EQ_FREQ_MAX) })
+            }
           />
         </label>
         <label className="flex items-center gap-1">
@@ -236,7 +244,9 @@ export function EqEditor({
             min={-EQ_RANGE}
             max={EQ_RANGE}
             value={b.g}
-            onChange={(e) => set(sel, { g: clamp(Number(e.target.value) || 0, -EQ_RANGE, EQ_RANGE) })}
+            onChange={(e) =>
+              set(sel, { g: clamp(Number(e.target.value) || 0, -EQ_RANGE, EQ_RANGE) })
+            }
           />
         </label>
         <label className="flex items-center gap-1">
@@ -249,7 +259,9 @@ export function EqEditor({
             min={EQ_Q_MIN}
             max={EQ_Q_MAX}
             value={+b.q.toFixed(2)}
-            onChange={(e) => set(sel, { q: clamp(Number(e.target.value) || b.q, EQ_Q_MIN, EQ_Q_MAX) })}
+            onChange={(e) =>
+              set(sel, { q: clamp(Number(e.target.value) || b.q, EQ_Q_MIN, EQ_Q_MAX) })
+            }
           />
         </label>
         <span className="ml-auto flex flex-wrap gap-1">

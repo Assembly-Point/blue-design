@@ -11,8 +11,8 @@
 import { Button, cn } from '@apds/ui';
 import {
   Activity,
-  AudioLines,
   ArrowRightToLine,
+  AudioLines,
   Mic,
   Music,
   Pause,
@@ -26,8 +26,9 @@ import type { ReactNode } from 'react';
 import { EqEditor } from './EqEditor';
 import type { AudioEngine } from './engine';
 import { getAudio, useAudioSettings } from './hooks';
-import { detectLang, type Lang, type MsgKey, t } from './messages';
 import { Meter } from './Meter';
+import { detectLang, type Lang, type MsgKey, t } from './messages';
+import { Spectrogram } from './Spectrogram';
 import {
   BPM_MAX,
   BPM_MIN,
@@ -38,7 +39,6 @@ import {
   type SendState,
   SYNC_GRIDS,
 } from './settings';
-import { Spectrogram } from './Spectrogram';
 
 interface Props {
   engine?: AudioEngine;

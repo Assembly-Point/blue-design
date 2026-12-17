@@ -38,9 +38,6 @@ const DEFS: Def[] = [
   { to: '/docs', label: 'palette.docs', keywords: 'palette.docs.kw', icon: BookOpen },
 ];
 
-/** Every key the entries use. Keeps the translation call typed. */
-export const PAGE_ENTRY_KEYS = DEFS.flatMap((d) => [d.label, d.keywords]);
-
 /** Builds the entries. `t` translates a key from i18n.ts; keyword strings are comma separated. */
 export function pageEntries(t: (key: never) => string): PageEntry[] {
   const tr = t as unknown as (key: string) => string;

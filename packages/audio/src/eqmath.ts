@@ -6,7 +6,7 @@
  * Because it is plain maths it works before the audio context exists and can be tested in Node.
  */
 
-import { EQ_BANDS, type EqBand, EQ_FREQ_MAX, EQ_FREQ_MIN } from './settings';
+import { EQ_BANDS, EQ_FREQ_MAX, EQ_FREQ_MIN, type EqBand } from './settings';
 
 export type BandType = 'lowshelf' | 'peaking' | 'highshelf';
 export const bandType = (i: number): BandType =>
@@ -48,16 +48,22 @@ export function bandResponseDb(b: EqBand, type: BandType, hz: number, rate = 480
     }
   }
   const w = (2 * Math.PI * hz) / rate;
-  const c1 = Math.cos(w), s1 = Math.sin(w), c2 = Math.cos(2 * w), s2 = Math.sin(2 * w);
-  const nr = b0 + b1 * c1 + b2 * c2, ni = -(b1 * s1 + b2 * s2);
-  const dr = a0 + a1 * c1 + a2 * c2, di = -(a1 * s1 + a2 * s2);
+  const c1 = Math.cos(w),
+    s1 = Math.sin(w),
+    c2 = Math.cos(2 * w),
+    s2 = Math.sin(2 * w);
+  const nr = b0 + b1 * c1 + b2 * c2,
+    ni = -(b1 * s1 + b2 * s2);
+  const dr = a0 + a1 * c1 + a2 * c2,
+    di = -(a1 * s1 + a2 * s2);
   return 10 * Math.log10((nr * nr + ni * ni) / (dr * dr + di * di));
 }
 
 /** Total gain in dB of all bands at `hz`. */
 export function eqResponseDb(bands: EqBand[], hz: number, rate = 48000): number {
   let db = 0;
-  for (let i = 0; i < bands.length; i++) db += bandResponseDb(bands[i] as EqBand, bandType(i), hz, rate);
+  for (let i = 0; i < bands.length; i++)
+    db += bandResponseDb(bands[i] as EqBand, bandType(i), hz, rate);
   return db;
 }
 

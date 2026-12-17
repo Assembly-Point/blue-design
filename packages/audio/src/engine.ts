@@ -10,6 +10,7 @@
 
 import { BeatClock } from './clock';
 import { type DomOptions, installDom } from './dom';
+import { bandType } from './eqmath';
 import { Emitter, type Handler } from './events';
 import { MusicPlayer } from './music';
 import { Narrator } from './narrator';
@@ -19,15 +20,14 @@ import {
   channelGain,
   clamp,
   type EqBand,
-  SEND_COUNT,
   loadSettings,
   type MixerChannel,
   patchSettings,
+  SEND_COUNT,
   type StorageLike,
   type SyncGrid,
   saveSettings,
 } from './settings';
-import { bandType } from './eqmath';
 import { SYNTH_SOUNDS, type SynthFn } from './synth';
 
 /** One named sound. Give it a `synth` function, `samples` (urls), or both: the mixer chooses which to play. */
@@ -247,7 +247,8 @@ export class AudioEngine {
         f.type = bandType(i);
         return f;
       });
-      for (let i = 1; i < bands.length; i++) (bands[i - 1] as BiquadFilterNode).connect(bands[i] as BiquadFilterNode);
+      for (let i = 1; i < bands.length; i++)
+        (bands[i - 1] as BiquadFilterNode).connect(bands[i] as BiquadFilterNode);
       return {
         input: bands[0] as BiquadFilterNode,
         output: bands[bands.length - 1] as BiquadFilterNode,
@@ -342,7 +343,9 @@ export class AudioEngine {
     for (const b of BUS_NAMES) {
       const bus = gr.buses[b];
       ramp(bus.toMain.gain, s[b].toMain ? 1 : 0);
-      bus.sends.forEach((sg, i) => ramp(sg.gain, s[b].send[i] ?? 0));
+      bus.sends.forEach((sg, i) => {
+        ramp(sg.gain, s[b].send[i] ?? 0);
+      });
     }
     const applyEq = (chain: EqChain, bands: EqBand[]) =>
       chain.bands.forEach((f, i) => {

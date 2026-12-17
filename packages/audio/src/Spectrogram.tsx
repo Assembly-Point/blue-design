@@ -7,8 +7,8 @@
  */
 
 import { useEffect, useRef } from 'react';
-import { freqToPos, posToFreq } from './eqmath';
 import type { AudioEngine } from './engine';
+import { freqToPos, posToFreq } from './eqmath';
 import { type Lang, t } from './messages';
 
 const W = 720;
@@ -59,7 +59,10 @@ export function Spectrogram({ engine, lang }: { engine: AudioEngine; lang: Lang 
           const f0 = posToFreq(1 - (row + 1) / H);
           const f1 = posToFreq(1 - row / H);
           const b0 = Math.floor((f0 / (rate / 2)) * data.length);
-          const b1 = Math.max(b0, Math.min(data.length - 1, Math.ceil((f1 / (rate / 2)) * data.length)));
+          const b1 = Math.max(
+            b0,
+            Math.min(data.length - 1, Math.ceil((f1 / (rate / 2)) * data.length)),
+          );
           let m = FLOOR;
           for (let b = b0; b <= b1; b++) if ((data[b] as number) > m) m = data[b] as number;
           level = Math.min(1, Math.max(0, (m - FLOOR) / (CEIL - FLOOR)));

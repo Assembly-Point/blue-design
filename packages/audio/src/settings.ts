@@ -113,7 +113,8 @@ export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.ma
 export const sliderToGain = (v: number) => clamp(v, 0, 1) ** 2;
 
 /** Effective gain of a channel (mute wins). */
-export const channelGain = (c: Pick<ChannelState, 'volume' | 'muted'>) => (c.muted ? 0 : sliderToGain(c.volume));
+export const channelGain = (c: Pick<ChannelState, 'volume' | 'muted'>) =>
+  c.muted ? 0 : sliderToGain(c.volume);
 
 const num = (v: unknown, fallback: number, lo: number, hi: number) =>
   typeof v === 'number' && Number.isFinite(v) ? clamp(v, lo, hi) : fallback;

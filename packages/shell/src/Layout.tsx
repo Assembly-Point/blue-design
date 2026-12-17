@@ -107,6 +107,7 @@ export function AppShell({
         )}
         <strong style={{ flex: 1, minWidth: 0 }}>{title}</strong>
         {topActions}
+        <EconomyButton />
         {inspector && (
           <Btn
             className="aps-ghost"
