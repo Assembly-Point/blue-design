@@ -1,1 +1,33 @@
-{"name":"@apds/demo","version":"0.2.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"@apds/adaptive":"*","@apds/audio":"*","@apds/commands":"*","@apds/core":"*","@apds/data":"*","@apds/feedback":"*","@apds/i18n":"*","@apds/shell":"*","@apds/systems":"*","@apds/three":"*","@apds/tokens":"*","@apds/ui":"*","@react-three/drei":"^10.7.9","@react-three/fiber":"^9.8.2","@tanstack/react-query":"^5.108.8","@tanstack/react-router":"^1.171.0","lucide-react":"^1.94.0","react":"^19.3.1","react-dom":"^19.3.1","three":"^0.187.0"}}
+{
+  "name": "@apds/demo",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@apds/adaptive": "*",
+    "@apds/audio": "*",
+    "@apds/commands": "*",
+    "@apds/core": "*",
+    "@apds/data": "*",
+    "@apds/feedback": "*",
+    "@apds/i18n": "*",
+    "@apds/shell": "*",
+    "@apds/system-client": "*",
+    "@apds/systems": "*",
+    "@apds/three": "*",
+    "@apds/tokens": "*",
+    "@apds/ui": "*",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@tanstack/react-query": "^5.108.8",
+    "@tanstack/react-router": "^1.171.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  }
+}

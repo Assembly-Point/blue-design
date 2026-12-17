@@ -13,6 +13,7 @@ import {
   ListChecks,
   Moon,
   Search,
+  Settings,
   Shapes,
   Sparkles,
   Volume2,
@@ -108,6 +109,11 @@ export function Layout() {
         <Link to="/data" className="no-underline">
           <Button variant="ghost" icon={<CalendarRange className="size-4" />}>
             Data
+          </Button>
+        </Link>
+        <Link to="/settings" className="no-underline">
+          <Button variant="ghost" icon={<Settings className="size-4" />}>
+            Settings
           </Button>
         </Link>
         <a href="/design/" className="no-underline">

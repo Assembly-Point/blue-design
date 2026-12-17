@@ -47,6 +47,7 @@ export { resizePanel, sizeForWidth, type TabDef, visibleTabs } from './layout-ma
 export { type Lang, LangContext, messages, useT } from './messages';
 export { effectiveGain, loadMixer, type MixerState, saveMixer } from './mixer';
 export { DockTabs, MobileNav, type NavItem, type TabItem, Tabs } from './Nav';
+export { type NotFoundRoute, SmartNotFound, suggestRoutes } from './NotFound';
 export { Btn, Row, Switch } from './parts';
 export { SecurityPanel } from './SecurityPanel';
 export { type SettingsProps, SettingsWindow, settingsIndex } from './Settings';

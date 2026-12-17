@@ -27,7 +27,12 @@ for (const f of ['site/index.html', 'site/404.html'])
 console.log(`ok: ${r.items.length} roadmap items`);
 
 // One token namespace, and no public name owned by two packages.
-for (const script of ['scripts/check-tokens.mjs', 'scripts/check-exports.mjs', 'scripts/check-footer.mjs']) {
+for (const script of [
+  'scripts/check-tokens.mjs',
+  'scripts/check-exports.mjs',
+  'scripts/check-footer.mjs',
+  'scripts/check-requirements.mjs',
+]) {
   const r = spawnSync(process.execPath, [script], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);
 }

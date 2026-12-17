@@ -14,3 +14,4 @@
 2026-12-17 claude: vetos press and hover-on-selected states (apps/vetos/src/styles.css)
 2026-12-17 | claude | add setup-github-runners.bat (canonical copy) | setup-github-runners.bat
 2026-12-17 claude: useFlip hook for smooth list reorder, used in Sync demo (packages/ui/src/useFlip.ts, apps/demo/src/SyncDemo.tsx)
+2026-12-17 claude: global and local timescale (setTimescale, data-timescale, TimescaleControl); packages/tokens/src/{timescale.ts,TimescaleControl.tsx}, particleEngine.ts, three heroes/showcase

@@ -1,3 +1,13 @@
+/**
+ * MoreComponents.tsx: extra side-by-side examples (button variants, inputs, sliders, spinners) against shadcn/ui.
+ *
+ * Where it lives: apps/site/src/demos, a section of the Comparisons page.
+ * Problem: the first comparison rows cover only the basics. Readers also want to see variants,
+ * form fields, loading states and sound feedback, next to the shadcn/ui look.
+ * What it does: lists each control in its variants, each row a Pair of APDS (left) and a shadcn-style
+ * lookalike (right), using the shared Pair layout and the shadcn look's theme class.
+ * Gotcha: NAME and THEME at the top of the file are the labels and CSS class used for every row. Change them there.
+ */
 import { Button, Input, Slider, Spinner } from '@apds/ui';
 import { Check, Loader2, Mail, Plus, Search, Trash2, Volume2 } from 'lucide-react';
 import { useState } from 'react';

@@ -1,3 +1,15 @@
+/**
+ * i18n.ts: the small French and English label set for the command kit, and the hook that follows the language
+ *
+ * Context: the command kit is shared by every app and can be dropped into a page that has no
+ * i18n provider at all. So it carries its own few dozen labels (Search, Undo, Close, Keyboard
+ * shortcuts and so on) instead of depending on @apds/i18n. Each label is a pair { fr, en }.
+ * What it implements: Text and Lang describe a bilingual label, and pick() chooses the right side.
+ * useLang() returns the current language and keeps following <html lang> through a MutationObserver,
+ * so the kit switches language the moment the app does. detectLang() reads the same signal once.
+ * MSG is the catalog of labels; it is checked with `satisfies`, so every entry is a bilingual pair.
+ * Gotcha: when a language is passed in (forced), it wins and the observer is not started.
+ */
 import { useEffect, useState } from 'react';
 
 export type Lang = 'fr' | 'en';

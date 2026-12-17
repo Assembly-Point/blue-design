@@ -19,6 +19,7 @@ import {
   Heart,
   Info,
   ListChecks,
+  Newspaper,
   Scale,
   Sparkles,
   Square,
@@ -39,6 +40,7 @@ export const NAV = [
   { to: '/status', key: 'page.status', Icon: Activity },
   { to: '/wiki', key: 'page.wiki', Icon: BookOpen },
   { to: '/docs', key: 'page.docs', Icon: Code2 },
+  { to: '/blog', key: 'page.blog', Icon: Newspaper },
   { to: '/about', key: 'page.about', Icon: Info },
 ] as const;
 
@@ -84,7 +86,7 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     ]),
     folder('reference', tr('nav.reference'), FolderTree, [leafT('/urls'), leafT('/comparisons')]),
     folder('project', tr('nav.project'), ListChecks, [leafT('/roadmap'), leafT('/status')]),
-    folder('help', tr('nav.help'), BookOpen, [leafT('/wiki'), leafT('/docs'), leafT('/about')]),
+    folder('help', tr('nav.help'), BookOpen, [leafT('/wiki'), leafT('/docs'), leafT('/blog'), leafT('/about')]),
     {
       id: 'demo',
       label: tr('demo.label'),
