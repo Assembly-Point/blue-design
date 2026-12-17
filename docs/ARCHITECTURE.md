@@ -1,0 +1,20 @@
+# Architecture
+
+## Data fetching
+
+Decision: **TanStack Query owns server state; `@apds/core` sync owns only the optimistic mutation queue and its reconciliation.** Apps never hand-write `fetch`.
+
+| Concern | Owner | Where |
+| --- | --- | --- |
+| Fetch wrapper, `ApiError`, same-origin cookies | `createApiCall` | `packages/core/src/api.ts` |
+| Types shared with the Worker | Zod schemas, inferred with `z.infer` | `worker/src/lib/system/schemas.ts`, `packages/core/src/schemas.ts`, re-exported by `packages/system-client/src/types.ts` |
+| Typed client per API group | `createSystemClient` | `packages/system-client/src/client.ts` |
+| Server cache, refetch, polling, invalidation | TanStack Query hooks | `packages/system-client/src/hooks.ts` |
+| Offline outbox, retry with backoff, prediction, rollback, reconciliation | `createSyncStore` | `packages/core/src/sync.ts` |
+| Both together for a list the user edits | `useSyncedQuery(store, key)` | `packages/system-client/src/synced.ts` |
+
+Rules:
+- Read-mostly data (me, roadmap, status, build): `useQuery` hooks. Simple one-shot optimistic edits (a vote): `useMutation` with `onMutate` and rollback, as in `voteMutationOptions`.
+- Data the user edits offline (a list of items): a sync store, read through `useSyncedQuery`. The query fetches the server list into the store (`refresh`), the store replays queued changes on top, and every store change is mirrored into the query cache, so components only ever read the cache.
+- Types come from the Zod schemas. Add a field in the schema and both Worker and client see it; the OpenAPI document (`/design/api/openapi.json`) is generated from the same schemas, and a test fails when a mounted route is missing from it.
+- The Worker enforces what the client cannot: voter identity comes from a server-issued cookie, never a header; writes check `Origin`; vote and auth routes are rate limited.

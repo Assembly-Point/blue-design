@@ -1,3 +1,4 @@
+import { ApiError, createApiCall } from '@apds/core/api';
 import type {
   Build,
   Me,
@@ -10,14 +11,7 @@ import type {
 
 export const DEFAULT_BASE = '/design/api';
 
-export class ApiError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
-    super(message);
-  }
-}
+export { ApiError };
 
 export interface SystemClient {
   me(): Promise<Me>;
@@ -40,21 +34,7 @@ export function createSystemClient(
   base = DEFAULT_BASE,
   f: typeof fetch = (...a) => fetch(...a),
 ): SystemClient {
-  async function call<T>(path: string, init?: RequestInit & { json?: unknown }): Promise<T> {
-    const { json, ...rest } = init ?? {};
-    const res = await f(`${base}${path}`, {
-      credentials: 'same-origin',
-      ...rest,
-      ...(json === undefined
-        ? {}
-        : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(json) }),
-    });
-    if (!res.ok) {
-      const body = (await res.json().catch(() => null)) as { error?: string } | null;
-      throw new ApiError(res.status, body?.error ?? `Request failed (${res.status})`);
-    }
-    return (await res.json()) as T;
-  }
+  const call = createApiCall(base, f);
   return {
     me: () => call('/auth/me'),
     loginUrl: (returnTo) =>

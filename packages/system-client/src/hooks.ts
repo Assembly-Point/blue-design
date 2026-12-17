@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { type QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, createElement, type ReactNode, useContext, useMemo } from 'react';
 import { createSystemClient, type SystemClient } from './client';
-import type { Me, RoadmapList, RoadmapStatusValue } from './types';
+import type { Me, RoadmapList, RoadmapStatusValue, VoteResult } from './types';
 
 const ClientContext = createContext<SystemClient | null>(null);
 
@@ -75,19 +75,19 @@ export const useSetDisplayName = () => {
   });
 };
 
-export const useRoadmap = (status?: RoadmapStatusValue) => {
-  const c = useSystemClient();
-  return useQuery({ queryKey: systemKeys.roadmap(status), queryFn: () => c.roadmap(status) });
-};
+export const roadmapQuery = (c: SystemClient, status?: RoadmapStatusValue) => ({
+  queryKey: systemKeys.roadmap(status),
+  queryFn: () => c.roadmap(status),
+});
+export const useRoadmap = (status?: RoadmapStatusValue) =>
+  useQuery(roadmapQuery(useSystemClient(), status));
 
 /** Optimistic vote: flips at once, rolls back on error, then settles on the server's count. */
-export const useVote = () => {
-  const c = useSystemClient();
-  const qc = useQueryClient();
+export const voteMutationOptions = (c: SystemClient, qc: QueryClient) => {
   const prefix = ['system', 'roadmap'] as const;
-  return useMutation({
+  return {
     mutationFn: (v: { id: string; voted: boolean }) => c.vote(v.id, v.voted),
-    onMutate: async (v) => {
+    onMutate: async (v: { id: string; voted: boolean }) => {
       await qc.cancelQueries({ queryKey: prefix });
       const before = qc.getQueriesData<RoadmapList>({ queryKey: prefix });
       qc.setQueriesData<RoadmapList>(
@@ -104,18 +104,23 @@ export const useVote = () => {
       );
       return { before };
     },
-    onError: (_e, _v, ctx) => {
+    onError: (
+      _e: unknown,
+      _v: unknown,
+      ctx: { before: [readonly unknown[], RoadmapList | undefined][] } | undefined,
+    ) => {
       for (const [key, data] of ctx?.before ?? []) qc.setQueryData(key, data);
     },
-    onSuccess: (r) => {
+    onSuccess: (r: VoteResult) => {
       qc.setQueriesData<RoadmapList>(
         { queryKey: prefix },
         (old) =>
           old && { ...old, items: old.items.map((i) => (i.id === r.id ? { ...i, ...r } : i)) },
       );
     },
-  });
+  };
 };
+export const useVote = () => useMutation(voteMutationOptions(useSystemClient(), useQueryClient()));
 
 export const useSetItemStatus = () => {
   const c = useSystemClient();

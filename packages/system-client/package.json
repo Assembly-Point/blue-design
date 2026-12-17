@@ -7,6 +7,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@apds/core": "*",
     "@tanstack/react-query": "^5.108.8"
   },
   "peerDependencies": {
