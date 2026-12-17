@@ -9,19 +9,22 @@
  * state: pearl is a prop on any button, the outline wraps any field, shimmer marks a working state,
  * glass is a theme, and a popup blurs the page behind it.
  * Gotcha: every example uses the real @apds/ui components, so a change there shows here at once.
+ * Text comes from catalog.landing.ts; no literal sentence lives in this file.
  */
 import { Button, Dialog, Dropdown, Glass, Input, Outline, Shimmer } from '@apds/ui';
 import { Check, Circle, Download, Mic, MicOff, Sparkles, Wand2 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import { useLandingT } from './catalog.landing';
 
 function Card({ title, link, children }: { title: string; link?: string; children: ReactNode }) {
+  const t = useLandingT();
   return (
     <section className="flex flex-col gap-4 rounded-apds border border-line bg-panel p-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="m-0 text-base font-semibold">{title}</h2>
         {link && (
           <a className="text-sm text-acc no-underline hover:underline" href={link}>
-            Details
+            {t('Site.Landing.Details.Action')}
           </a>
         )}
       </div>
@@ -31,6 +34,7 @@ function Card({ title, link, children }: { title: string; link?: string; childre
 }
 
 export function Landing() {
+  const t = useLandingT();
   const [pearl, setPearl] = useState(false);
   const [voice, setVoice] = useState(false);
   const [working, setWorking] = useState(false);
@@ -39,22 +43,21 @@ export function Landing() {
   return (
     <>
       <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
-        Assembly Point Design System
+        {t('Site.Landing.Title')}
       </h1>
-      <p className="m-0 mb-7 max-w-[48rem] text-[1.0625rem] text-mute">
-        Buttons, fields, popups and effects, all live. Press them, change them, and see the theme
-        follow.
-      </p>
+      <p className="m-0 mb-7 max-w-[48rem] text-[1.0625rem] text-mute">{t('Site.Landing.Lead')}</p>
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3.5">
-        <Card title="Button" link="/components">
+        <Card title={t('Site.Landing.Card.Button')} link="/components">
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" icon={<Check className="size-4" />}>
-              Primary
+              {t('Site.Landing.Button.Primary')}
             </Button>
-            <Button icon={<Download className="size-4" />}>Secondary</Button>
+            <Button icon={<Download className="size-4" />}>
+              {t('Site.Landing.Button.Secondary')}
+            </Button>
             <Button variant="ghost" icon={<Wand2 className="size-4" />}>
-              Ghost
+              {t('Site.Landing.Button.Ghost')}
             </Button>
           </div>
           <Button
@@ -63,96 +66,109 @@ export function Landing() {
             icon={<Sparkles className="size-4" />}
             onClick={() => setPearl((v) => !v)}
           >
-            {pearl ? 'Pearl on' : 'Pearl off'}
+            {pearl ? t('Site.Landing.Button.Pearl.On') : t('Site.Landing.Button.Pearl.Off')}
           </Button>
         </Card>
 
-        <Card title="Outline">
+        <Card title={t('Site.Landing.Card.Outline')}>
           <Outline active={voice}>
-            <Input label="Describe the photo" placeholder="Type or use your voice" />
+            <Input
+              label={t('Site.Landing.Outline.Label')}
+              placeholder={t('Site.Landing.Outline.Placeholder')}
+            />
           </Outline>
           <Button
             aria-pressed={voice}
-            aria-label={voice ? 'Stop voice' : 'Start voice'}
+            aria-label={
+              voice ? t('Site.Landing.Voice.Stop.Label') : t('Site.Landing.Voice.Start.Label')
+            }
             variant={voice ? 'primary' : 'secondary'}
             icon={voice ? <MicOff className="size-4" /> : <Mic className="size-4" />}
             onClick={() => setVoice((v) => !v)}
           >
-            {voice ? 'Stop' : 'Voice'}
+            {voice ? t('Site.Landing.Voice.Stop.Action') : t('Site.Landing.Voice.Start.Action')}
           </Button>
         </Card>
 
-        <Card title="Shimmer">
+        <Card title={t('Site.Landing.Card.Shimmer')}>
           <p className="m-0 text-xl font-bold tracking-tight">
-            <Shimmer active={working}>{working ? 'Writing your description' : 'Done'}</Shimmer>
+            <Shimmer active={working}>
+              {working ? t('Site.Landing.Shimmer.Working') : t('Site.Landing.Shimmer.Done')}
+            </Shimmer>
           </p>
           <Button
             aria-pressed={working}
             icon={<Wand2 className="size-4" />}
             onClick={() => setWorking((v) => !v)}
           >
-            {working ? 'Finish' : 'Start working'}
+            {working
+              ? t('Site.Landing.Shimmer.Finish.Action')
+              : t('Site.Landing.Shimmer.Start.Action')}
           </Button>
         </Card>
 
-        <Card title="Glass" link="/settings/appearance">
+        <Card title={t('Site.Landing.Card.Glass')} link="/settings/appearance">
           <Glass className="p-4">
-            <p className="m-0 text-sm font-medium">Photo metadata</p>
-            <p className="m-0 mt-1 text-sm text-mute">
-              Glass is a theme: pick the Glass skin to see it on every panel.
-            </p>
+            <p className="m-0 text-sm font-medium">{t('Site.Landing.Glass.Title')}</p>
+            <p className="m-0 mt-1 text-sm text-mute">{t('Site.Landing.Glass.Text')}</p>
           </Glass>
         </Card>
 
-        <Card title="Popup and blur">
-          <p className="m-0 text-sm text-mute">
-            Popups open over the page and blur what is behind them, in every theme.
-          </p>
+        <Card title={t('Site.Landing.Card.Popup')}>
+          <p className="m-0 text-sm text-mute">{t('Site.Landing.Popup.Text')}</p>
           <Button
             variant="primary"
             icon={<Circle className="size-4" />}
             onClick={() => setPopup(true)}
           >
-            Open a popup
+            {t('Site.Landing.Popup.Open.Action')}
           </Button>
           <Dialog
             open={popup}
             onClose={() => setPopup(false)}
-            title="Photo metadata"
+            title={t('Site.Landing.Popup.Title')}
             footer={
               <>
                 <Button variant="ghost" onClick={() => setPopup(false)}>
-                  Later
+                  {t('Site.Landing.Popup.Later.Action')}
                 </Button>
                 <Button
                   variant="primary"
                   icon={<Check className="size-4" />}
                   onClick={() => setPopup(false)}
                 >
-                  Review
+                  {t('Site.Landing.Popup.Review.Action')}
                 </Button>
               </>
             }
           >
-            <p className="m-0 text-sm text-mute">12 photos described. 3 waiting for you.</p>
+            <p className="m-0 text-sm text-mute">{t('Site.Landing.Popup.Body')}</p>
           </Dialog>
         </Card>
 
-        <Card title="Menu" link="/components">
+        <Card title={t('Site.Landing.Card.Menu')} link="/components">
           <Dropdown
-            label="Menu"
+            label={t('Site.Landing.Menu.Label')}
             icon={<Circle className="size-4" />}
             items={[
-              { id: 'a', label: 'First', icon: <Circle className="size-4" />, onSelect: () => {} },
-              { id: 'b', label: 'Second', icon: <Circle className="size-4" />, onSelect: () => {} },
+              {
+                id: 'a',
+                label: t('Site.Landing.Menu.First'),
+                icon: <Circle className="size-4" />,
+                onSelect: () => {},
+              },
+              {
+                id: 'b',
+                label: t('Site.Landing.Menu.Second'),
+                icon: <Circle className="size-4" />,
+                onSelect: () => {},
+              },
             ]}
           />
         </Card>
 
-        <Card title="Particles" link="/particles">
-          <p className="m-0 text-sm text-mute">
-            Sparkles, confetti, fireflies, bubbles and embers. One system, local or full screen.
-          </p>
+        <Card title={t('Site.Landing.Card.Particles')} link="/particles">
+          <p className="m-0 text-sm text-mute">{t('Site.Landing.Particles.Text')}</p>
         </Card>
       </div>
     </>
