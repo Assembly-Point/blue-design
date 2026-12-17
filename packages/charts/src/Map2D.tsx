@@ -75,6 +75,7 @@ export function Map2D({
               stroke={hot === s.id ? 'var(--ap-text)' : 'var(--ap-border)'}
               strokeWidth={hot === s.id ? 2 : 1}
               tabIndex={0}
+              role="img"
               aria-label={`${s.name}: ${s.value}${unit}`}
               onPointerEnter={() => setHot(s.id)}
               onPointerLeave={() => setHot(null)}

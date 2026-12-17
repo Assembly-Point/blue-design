@@ -168,33 +168,35 @@ export function Tabs({
   const current = tabs.find((x) => x.id === active);
   return (
     <div className="aps">
-      <div
-        className="aps-tabs"
-        role="tablist"
-        aria-label={label}
-        ref={strip}
-        onKeyDown={onKey}
-        style={{ position: 'relative' }}
-      >
-        {tabs.map((x) => (
-          <Btn
-            key={x.id}
-            role="tab"
-            data-tab={x.id}
-            className="aps-tab aps-ghost"
-            icon={x.icon}
-            label={x.label}
-            aria-selected={x.id === active}
-            tabIndex={x.id === active ? 0 : -1}
-            active={x.id === active}
-            style={
-              visible.includes(x.id)
-                ? undefined
-                : { position: 'absolute', visibility: 'hidden', pointerEvents: 'none' }
-            }
-            onClick={() => onSelect(x.id)}
-          />
-        ))}
+      <div className="aps-tabbar">
+        <div
+          className="aps-tabs"
+          role="tablist"
+          aria-label={label}
+          ref={strip}
+          onKeyDown={onKey}
+          style={{ position: 'relative' }}
+        >
+          {tabs.map((x) => (
+            <Btn
+              key={x.id}
+              role="tab"
+              data-tab={x.id}
+              className="aps-tab aps-ghost"
+              icon={x.icon}
+              label={x.label}
+              aria-selected={x.id === active}
+              tabIndex={x.id === active ? 0 : -1}
+              active={x.id === active}
+              style={
+                visible.includes(x.id)
+                  ? undefined
+                  : { position: 'absolute', visibility: 'hidden', pointerEvents: 'none' }
+              }
+              onClick={() => onSelect(x.id)}
+            />
+          ))}
+        </div>
         {overflow.length > 0 && (
           <>
             <Btn
@@ -203,7 +205,6 @@ export function Tabs({
               aria-label={t('Menu.Nav.More.Label')}
               aria-expanded={menu}
               onClick={() => setMenu((v) => !v)}
-              style={{ marginLeft: 'auto' }}
             />
             {menu && (
               <div className="aps-menu" role="menu">

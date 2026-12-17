@@ -87,7 +87,7 @@ function LookAlert({ p }: { p: string }) {
   return (
     <div className={`${p}-alert`} role="alert">
       <span>Could not save changes: network unreachable.</span>
-      <button type="button" aria-label="Dismiss alert" onClick={() => setOpen(false)}>
+      <button type="button" aria-label="Close alert" onClick={() => setOpen(false)}>
         Close
       </button>
     </div>

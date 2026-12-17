@@ -145,6 +145,7 @@ export function Heatmap({
                     stroke={active ? 'var(--ap-text)' : 'none'}
                     strokeWidth={2}
                     tabIndex={d === 0 && h === 0 ? 0 : -1}
+                    role="img"
                     aria-label={`${DAYS[d]} ${hh(h)}: ${grid[d]?.[h] ?? 0}${unit}`}
                     onPointerEnter={() => setHot([d, h])}
                     onPointerLeave={() => setHot(null)}

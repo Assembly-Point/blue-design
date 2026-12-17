@@ -87,6 +87,7 @@ export function Donut({
               opacity={hot && hot !== d.id ? 0.5 : 1}
               tabIndex={0}
               className="apc-focus"
+              role="img"
               aria-label={`${d.label}: ${d.value}`}
               onPointerEnter={() => setHot(d.id)}
               onPointerLeave={() => setHot(null)}

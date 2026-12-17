@@ -114,7 +114,12 @@ export function Comparisons() {
         ))}
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-line bg-bg">
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be keyboard reachable (axe scrollable-region-focusable) */}
+      <div
+        role="region"
+        tabIndex={0}
+        className="overflow-x-auto rounded-lg border border-line bg-bg"
+      >
         <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
           <caption className="sr-only">
             Feature comparison of APDS and four common design systems
