@@ -3,6 +3,14 @@
 - New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
   fr: Nouvelles pièces communes de formulaire et de retour : une case à cocher, un champ de texte multiligne avec compteur de caractères, une alerte en quatre tons et un squelette de chargement.
 
+- The Roadmap now tracks the verification findings (accessibility, phone layout, link previews, French, voice chat) and shows mobile, French and link previews as in progress instead of done.
+  fr: La feuille de route suit maintenant les constats de vérification (accessibilité, mobile, aperçus de liens, français, clavardage vocal) et affiche mobile, français et aperçus de liens comme en cours.
+
+- New History page lists every change to your profile settings, with filters, a side-by-side compare and a restore with Undo. The Status page now lists past incidents.
+  fr: Nouvelle page Historique : elle liste chaque changement de votre profil, avec filtres, comparaison côte à côte et restauration avec Annuler. La page État affiche maintenant les incidents passés.
+
+- Saves now go to IndexedDB with autosave, the delete-all dialog shows a receipt of what was erased, the splash only shows on a cold start, each page has its own share card text, and the blog can be written in markdown.
+  fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des données affiche un reçu de ce qui a été effacé, l'écran de démarrage n'apparaît qu'à froid, chaque page a son propre texte de carte de partage, et le blogue peut s'écrire en markdown.
 - Audio now has a microphone: hear yourself through a loopback, see its level, and send it to the master with reverb, on the Audio page and on the new Audio > Microphone page. A new webcam component (with a demo page) previews the camera and takes photos.
   fr: L’audio a maintenant un microphone : entendez-vous en boucle de retour, voyez son niveau et envoyez-le au principal avec de la réverbération, sur la page Audio et sur la nouvelle page Audio > Microphone. Un nouveau composant de caméra (avec une page de démo) affiche l’aperçu et prend des photos.
 
