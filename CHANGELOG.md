@@ -1,4 +1,6 @@
 # Changelog
+- Settings: the demo has a Settings window (/design/demo/settings) with a profile section (name, colour, language and theme applied at once), audio and security. The profile section can be reset, and the last change can be undone.
+  fr: Réglages : la démo a une fenêtre Réglages (/design/demo/settings) avec une section profil (nom, couleur, langue et thème appliqués tout de suite), audio et sécurité. La section profil se réinitialise, et la dernière modification peut être annulée.
 - Blog: the wiki has a Blog (/blog) with a page per post and an RSS feed (/design/blog/rss.xml) for feed readers.
   fr: Blogue : le wiki a un blogue (/blog) avec une page par billet et un flux RSS (/design/blog/rss.xml) pour les lecteurs de flux.
 - New speed dial: one global timescale (and per-area data-timescale) slows down or speeds up CSS animations, particles and 3D scenes. Try the Speed slider above the spinners on the demo Components page.
