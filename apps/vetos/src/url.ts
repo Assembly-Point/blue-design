@@ -2,7 +2,7 @@ import { SCALES, SKINS } from '@apds/tokens';
 import { useCallback, useEffect, useState } from 'react';
 import type { Lang } from './i18n';
 
-export type View = 'gallery' | 'summary' | 'decisions';
+export type View = 'gallery' | 'summary' | 'decisions' | 'changelog';
 export type Frame = 'fit' | 'phone' | 'tablet' | 'desktop';
 
 export { SCALES, SKINS };
@@ -34,7 +34,7 @@ export function parseUrl(search: string): UrlState {
   const p = new URLSearchParams(search);
   const scale = Number(p.get('scale'));
   return {
-    view: pick(p.get('view'), ['gallery', 'summary', 'decisions'], 'gallery'),
+    view: pick(p.get('view'), ['gallery', 'summary', 'decisions', 'changelog'], 'gallery'),
     component: p.get('c') ?? '',
     layer: p.get('layer') ?? '',
     undecided: p.get('undecided') === '1',

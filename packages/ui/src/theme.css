@@ -75,7 +75,11 @@ body {
   -webkit-appearance: none;
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--apds-acc) var(--p, 50%), var(--apds-line) var(--p, 50%));
+  background: linear-gradient(
+    to right,
+    var(--apds-acc) var(--p, 50%),
+    var(--apds-line) var(--p, 50%)
+  );
   cursor: pointer;
 }
 .apds-range::-webkit-slider-thumb {

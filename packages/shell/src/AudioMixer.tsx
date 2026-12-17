@@ -105,7 +105,7 @@ export function MixerStrips({ buses, state, onState }: MixerProps) {
   );
 }
 
-const range = { width: '100%', accentColor: 'var(--ap-acc, #2f81f7)' } as const;
+const range = { width: '100%', accentColor: 'var(--ap-accent)' } as const;
 const rowGrid = {
   display: 'grid',
   gridTemplateColumns: 'auto 1fr',

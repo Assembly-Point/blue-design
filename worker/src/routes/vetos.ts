@@ -27,6 +27,7 @@ vetos.openapi(
   createRoute({
     method: 'get',
     path: '/',
+    tags: ['Vetos'],
     summary: 'All saved variant and cross-app decisions',
     responses: { 200: { description: 'Decisions', ...json(VetosResponseSchema) } },
   }),
@@ -49,6 +50,7 @@ vetos.openapi(
   createRoute({
     method: 'post',
     path: '/',
+    tags: ['Vetos'],
     summary: 'Save decisions (an older write never replaces a newer one)',
     request: { body: { required: true, ...json(PostVetosSchema) } },
     responses: {

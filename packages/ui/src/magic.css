@@ -1,13 +1,13 @@
 /* APDS Magic: sparkle, pearl, liquid glass, glimmer. Import after theme.css: @import "@apds/ui/magic.css"; */
-@property --apds-magic-angle {
+@property --ap-magic-angle {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
 }
 
 :root {
-  --apds-pearl-stops: #ff9ad5, #ffd29a, #fff59a, #9affc8, #9ad5ff, #c59aff, #ff9ad5;
-  --apds-pearl: conic-gradient(from var(--apds-magic-angle), var(--apds-pearl-stops));
+  --ap-pearl-stops: #ff9ad5, #ffd29a, #fff59a, #9affc8, #9ad5ff, #c59aff, #ff9ad5;
+  --ap-pearl: conic-gradient(from var(--ap-magic-angle), var(--ap-pearl-stops));
 }
 
 /* Ripple: rings are drawn by ripple.ts inside a clipped layer */
@@ -42,7 +42,7 @@
 /* Magic outline: one canvas drawn by MagicOutline.tsx (turning pearl ring, voice ripples, sparkles) */
 .apds-magic {
   position: relative;
-  border-radius: var(--apds-radius-sm);
+  border-radius: var(--ap-radius-sm);
 }
 .apds-magic-canvas {
   position: absolute;
@@ -51,7 +51,7 @@
 }
 @keyframes apds-magic-spin {
   to {
-    --apds-magic-angle: 360deg;
+    --ap-magic-angle: 360deg;
   }
 }
 
@@ -66,8 +66,8 @@
     inset 0 -1px 0 rgba(120, 100, 170, 0.18),
     0 1px 8px rgba(197, 154, 255, 0.35);
   transition:
-    background-position 700ms var(--apds-ease),
-    box-shadow var(--apds-normal);
+    background-position 700ms var(--ap-ease),
+    box-shadow var(--ap-dur);
 }
 .apds-pearl:hover {
   background-position: 100% 0;
@@ -80,11 +80,11 @@
 /* Liquid glass: blur, a bright rim and a highlight that follows the pointer */
 .apds-glass-surface,
 .apds-glass {
-  --apds-glass-alpha: 35%;
-  color: var(--apds-fg);
+  --ap-glass-alpha: 35%;
+  color: var(--ap-text);
   background:
     linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 40%),
-    color-mix(in srgb, var(--apds-panel) var(--apds-glass-alpha), transparent);
+    color-mix(in srgb, var(--ap-surface) var(--ap-glass-alpha), transparent);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.28);
@@ -95,14 +95,14 @@
 }
 /* Popups (dialogs, menus) stay more opaque so text is always readable. */
 .apds-glass-surface {
-  --apds-glass-alpha: 62%;
+  --ap-glass-alpha: 62%;
 }
 .apds-glass {
   --mx: 30%;
   --my: 0%;
   position: relative;
   overflow: hidden;
-  border-radius: calc(var(--apds-radius) + 6px);
+  border-radius: calc(var(--ap-radius-md) + 6px);
 }
 .apds-glass::before {
   content: "";
@@ -114,14 +114,14 @@
     rgba(255, 255, 255, 0.4),
     transparent 70%
   );
-  transition: opacity var(--apds-normal);
+  transition: opacity var(--ap-dur);
 }
 
 /* Shimmer: a pearl glint passes over text */
 .apds-shimmer {
   color: transparent;
   background:
-    linear-gradient(100deg, var(--apds-fg) 38%, #ff9ad5 46%, #9ad5ff 54%, var(--apds-fg) 62%) 100% 0
+    linear-gradient(100deg, var(--ap-text) 38%, #ff9ad5 46%, #9ad5ff 54%, var(--ap-text) 62%) 100% 0
     / 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -147,7 +147,7 @@
   outline: 2px solid transparent;
   outline-offset: 2px;
   box-shadow:
-    0 0 0 2px var(--apds-bg),
+    0 0 0 2px var(--ap-bg),
     0 0 0 4px #c59aff,
     0 0 12px 3px rgba(255, 154, 213, 0.55),
     0 0 22px 6px rgba(154, 213, 255, 0.35);
@@ -170,7 +170,7 @@
   position: absolute;
   inset: -22%;
   border-radius: inherit;
-  background: var(--apds-pearl);
+  background: var(--ap-pearl);
   filter: blur(22px);
   opacity: calc(var(--lvl) * 0.9);
   transform: scale(calc(0.8 + var(--lvl) * 0.5));
@@ -183,7 +183,7 @@
   background:
     radial-gradient(circle at 32% 26%, #fff 0, rgba(255, 255, 255, 0.55) 14%, transparent 38%),
     radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.35), transparent 45%),
-    var(--apds-pearl);
+    var(--ap-pearl);
   box-shadow:
     inset 0 -8px 18px rgba(80, 60, 140, 0.28),
     inset 0 2px 6px rgba(255, 255, 255, 0.7);
@@ -191,8 +191,8 @@
   opacity: 0.7;
   transform: scale(calc(1 + var(--lvl) * 0.16));
   transition:
-    filter 500ms var(--apds-ease),
-    opacity 500ms var(--apds-ease);
+    filter 500ms var(--ap-ease),
+    opacity 500ms var(--ap-ease);
 }
 .apds-orb[data-on="true"] > .apds-orb-core {
   filter: none;

@@ -97,8 +97,8 @@ export function Viewport3D({
       style={{
         position: 'relative',
         height,
-        border: '1px solid var(--apds-line, #262e38)',
-        borderRadius: 'var(--apds-radius, 10px)',
+        border: '1px solid var(--ap-border)',
+        borderRadius: 'var(--ap-radius-md)',
         overflow: 'hidden',
       }}
     >
@@ -153,10 +153,10 @@ function ToolButton({
       style={{
         padding: '4px 10px',
         font: '12px system-ui, sans-serif',
-        color: pressed ? 'var(--apds-acc-fg, #fff)' : 'var(--apds-fg, #e6edf3)',
-        background: pressed ? 'var(--apds-acc, #2f81f7)' : 'var(--apds-panel, #151b23)',
-        border: '1px solid var(--apds-line, #262e38)',
-        borderRadius: 'var(--apds-radius-sm, 8px)',
+        color: pressed ? 'var(--ap-accent-text)' : 'var(--ap-text)',
+        background: pressed ? 'var(--ap-accent)' : 'var(--ap-surface)',
+        border: '1px solid var(--ap-border)',
+        borderRadius: 'var(--ap-radius-sm)',
         cursor: 'pointer',
       }}
     >

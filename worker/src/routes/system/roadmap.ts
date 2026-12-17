@@ -1,5 +1,6 @@
 import { OpenAPIHono, z } from '@hono/zod-openapi';
 import { getCookie, setCookie } from 'hono/cookie';
+import { rateLimit } from '../../lib/security';
 import { isAdmin } from '../../lib/system/google';
 import {
   chooseVoter,
@@ -30,6 +31,7 @@ import {
 
 export const roadmapRouter = new OpenAPIHono<SysEnv>();
 roadmapRouter.use('*', sameOrigin);
+roadmapRouter.use('/roadmap/:id/vote', rateLimit('vote', 60, 60, ['PUT']));
 
 /** The voter is the signed-in user or a server-issued anonymous cookie, never a client header. */
 async function voterFor(c: Ctx) {

@@ -2,12 +2,12 @@
 
 :root {
   /* Height of the phone top bar. About 44 px on a landscape phone (short screen). */
-  --apds-bar: 3.5rem;
+  --ap-bar: 3.5rem;
 }
 
 @media (max-height: 479px) {
   :root {
-    --apds-bar: 2.75rem;
+    --ap-bar: 2.75rem;
   }
 }
 

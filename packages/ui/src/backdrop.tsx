@@ -23,7 +23,7 @@ const clamp = (n: number, min: number, max: number) =>
 export function backdropVars(blur: number, dim: number): Record<string, string> {
   const b = clamp(blur, BACKDROP_LIMITS.blur.min, BACKDROP_LIMITS.blur.max);
   const d = clamp(dim, BACKDROP_LIMITS.dim.min, BACKDROP_LIMITS.dim.max);
-  return { '--apds-backdrop-blur': `${b}px`, '--apds-backdrop-dim': String(d / 100) };
+  return { '--ap-backdrop-blur': `${b}px`, '--ap-backdrop-dim': String(d / 100) };
 }
 
 function apply(blur: number, dim: number) {

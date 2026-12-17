@@ -12,7 +12,7 @@ interface Props {
   store?: ToastStore;
   /** Most toasts shown at once for the `toast` variant, newest first. */
   max?: number;
-  /** CSS length under the top bar. Defaults to the `--apds-topbar-h` variable (3.5rem). */
+  /** CSS length under the top bar. Defaults to the `--ap-topbar-h` variable (3.5rem). */
   top?: string;
   lang?: Lang;
 }
@@ -86,7 +86,7 @@ export function ToastHost({
   const list = variant === 'toast' ? [...all].reverse().slice(0, max) : all;
   const place = {
     toast:
-      'inset-x-3 items-stretch sm:inset-x-auto sm:right-4 sm:items-end top-[calc(env(safe-area-inset-top,0px)+var(--apds-topbar-h,3.5rem)+0.5rem)]',
+      'inset-x-3 items-stretch sm:inset-x-auto sm:right-4 sm:items-end top-[calc(env(safe-area-inset-top,0px)+var(--ap-topbar-h)+0.5rem)]',
     snackbar: 'inset-x-0 bottom-4 items-center px-3',
     rail: 'inset-x-0 top-0 items-stretch',
   }[variant];

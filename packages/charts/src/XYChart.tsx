@@ -178,7 +178,7 @@ export function XYChart({
                       )}
                       fill={seriesColor(i)}
                       fillOpacity={kind === 'area' ? 0.28 : 1}
-                      stroke={kind === 'area' ? seriesColor(i) : 'var(--apds-chart-gap)'}
+                      stroke={kind === 'area' ? seriesColor(i) : 'var(--ap-chart-gap)'}
                       strokeWidth={kind === 'area' ? 2 : 2}
                     />
                   ),
@@ -196,7 +196,7 @@ export function XYChart({
                         cy={y(yy)}
                         r={4}
                         fill={seriesColor(i)}
-                        stroke="var(--apds-panel)"
+                        stroke="var(--ap-surface)"
                         strokeWidth={2}
                       />
                     );

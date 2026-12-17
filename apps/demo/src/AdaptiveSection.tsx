@@ -46,8 +46,8 @@ function Preview() {
       <div
         className="rounded-apds border border-line p-4 text-sm"
         style={{
-          background: 'color-mix(in srgb, var(--apds-panel) 60%, transparent)',
-          backdropFilter: 'blur(var(--apds-backdrop-blur, 12px))',
+          background: 'color-mix(in srgb, var(--ap-surface) 60%, transparent)',
+          backdropFilter: 'blur(var(--ap-backdrop-blur))',
           boxShadow: '0 8px 24px rgb(0 0 0 / 0.35)',
         }}
       >

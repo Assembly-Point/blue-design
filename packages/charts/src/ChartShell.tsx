@@ -55,7 +55,7 @@ export function Legend({
               aria-pressed={!off}
               disabled={!onToggle}
               onClick={() => onToggle?.(it.id)}
-              className="apc-focus inline-flex items-center gap-1.5 rounded px-1 py-0.5 text-xs text-[var(--apds-fg)] hover:bg-[var(--apds-line)]"
+              className="apc-focus inline-flex items-center gap-1.5 rounded px-1 py-0.5 text-xs text-[var(--ap-text)] hover:bg-[var(--ap-border)]"
               style={{ opacity: off ? 0.45 : 1 }}
             >
               <MarkerGlyph index={i} color={it.color} />
@@ -86,10 +86,10 @@ export function ChartShell({
   const id = useId();
   return (
     <figure
-      className={`m-0 flex flex-col gap-2 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3 ${className ?? ''}`}
+      className={`m-0 flex flex-col gap-2 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3 ${className ?? ''}`}
     >
       <div className="flex items-start justify-between gap-2">
-        <figcaption className="text-sm font-medium text-[var(--apds-fg)]">{title}</figcaption>
+        <figcaption className="text-sm font-medium text-[var(--ap-text)]">{title}</figcaption>
         {table && (
           <button
             type="button"
@@ -97,8 +97,8 @@ export function ChartShell({
             aria-controls={id}
             aria-label={`Data table: ${title}`}
             onClick={() => setOpen((o) => !o)}
-            className="apc-focus rounded p-1 text-[var(--apds-mute)] hover:text-[var(--apds-fg)]"
-            style={{ background: open ? 'var(--apds-line)' : 'transparent' }}
+            className="apc-focus rounded p-1 text-[var(--ap-text-muted)] hover:text-[var(--ap-text)]"
+            style={{ background: open ? 'var(--ap-border)' : 'transparent' }}
           >
             <Table2 size={16} aria-hidden="true" />
           </button>

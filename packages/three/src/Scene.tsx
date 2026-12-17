@@ -59,7 +59,7 @@ export interface SceneProps {
   /** 'auto' follows the GPU probe, the player's Quality panel and the fps advisor. A tier is fixed. */
   quality?: QualityTier | 'auto';
   camera?: { position: [number, number, number]; fov?: number };
-  /** Stay transparent over the page instead of drawing the --apds-bg colour (no post effects). */
+  /** Stay transparent over the page instead of drawing the --ap-bg colour (no post effects). */
   transparent?: boolean;
   /** Show the fps and draw-call overlay. */
   stats?: boolean;
@@ -161,7 +161,7 @@ export function Scene({
             inset: 0,
             display: 'grid',
             placeItems: 'center',
-            color: 'var(--apds-mute, #8b949e)',
+            color: 'var(--ap-text-muted)',
             font: '13px system-ui, sans-serif',
           }}
         >

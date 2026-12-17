@@ -30,7 +30,7 @@
 
 /* Blur: the token goes to 0 and any stray backdrop-filter is removed. */
 :root[data-perf-blur="off"] {
-  --apds-backdrop-blur: 0px;
+  --ap-backdrop-blur: 0px;
   --ap-blur: 0px;
 }
 :root[data-perf-blur="off"] *,
@@ -54,10 +54,10 @@
   flex-direction: column;
   gap: var(--ap-space-4, 12px);
   padding: var(--ap-space-4, 16px);
-  border: 1px solid var(--apds-line, var(--ap-border));
-  border-radius: var(--apds-radius, var(--ap-radius-lg, 10px));
-  background: var(--apds-panel, var(--ap-surface));
-  color: var(--apds-fg, var(--ap-text));
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-md);
+  background: var(--ap-surface);
+  color: var(--ap-text);
   max-width: 40rem;
   width: 100%;
 }
@@ -77,17 +77,17 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--apds-acc, var(--ap-accent)) 16%, transparent);
-  color: var(--apds-acc, var(--ap-accent));
+  background: color-mix(in srgb, var(--ap-accent) 16%, transparent);
+  color: var(--ap-accent);
   flex: none;
 }
 .apds-adp[data-mode="economy"] .apds-adp__icon {
-  background: color-mix(in srgb, var(--apds-ok, var(--ap-ok)) 18%, transparent);
-  color: var(--apds-ok, var(--ap-ok));
+  background: color-mix(in srgb, var(--ap-ok) 18%, transparent);
+  color: var(--ap-ok);
 }
 .apds-adp__sub,
 .apds-adp__mute {
-  color: var(--apds-mute, var(--ap-text-muted));
+  color: var(--ap-text-muted);
   font-size: 0.8125rem;
 }
 .apds-adp__seg {
@@ -95,9 +95,9 @@
   grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
   gap: 6px;
   padding: 4px;
-  border: 1px solid var(--apds-line, var(--ap-border));
-  border-radius: var(--apds-radius, 10px);
-  background: var(--apds-bg, var(--ap-bg));
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-md);
+  background: var(--ap-bg);
 }
 .apds-adp__btn {
   display: inline-flex;
@@ -107,30 +107,30 @@
   min-height: 2.5rem;
   padding: 0 12px;
   border: 1px solid transparent;
-  border-radius: var(--apds-radius-sm, 8px);
+  border-radius: var(--ap-radius-sm);
   background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 .apds-adp__btn:hover {
-  background: color-mix(in srgb, var(--apds-fg, var(--ap-text)) 8%, transparent);
+  background: color-mix(in srgb, var(--ap-text) 8%, transparent);
 }
 .apds-adp__btn:has(input:checked),
 .apds-adp__btn[aria-pressed="true"] {
-  background: var(--apds-acc, var(--ap-accent));
-  color: var(--apds-acc-fg, #fff);
+  background: var(--ap-accent);
+  color: var(--ap-accent-text);
 }
 /* biome-ignore lint/style/noDescendingSpecificity: component rules, grouped by part */
 .apds-adp__btn:focus-visible,
 .apds-adp__btn:has(input:focus-visible),
 .apds-adp__toggle input:focus-visible,
 .apds-adp summary:focus-visible {
-  outline: 2px solid var(--apds-acc, var(--ap-focus));
+  outline: 2px solid var(--ap-accent);
   outline-offset: 2px;
 }
 .apds-adp__btn--line {
-  border-color: var(--apds-line, var(--ap-border));
+  border-color: var(--ap-border);
 }
 .apds-adp__list {
   display: flex;
@@ -154,17 +154,17 @@
   width: 0.625rem;
   height: 0.625rem;
   border-radius: 999px;
-  background: var(--apds-ok, var(--ap-ok));
+  background: var(--ap-ok);
   flex: none;
 }
 .apds-adp__dot[data-level="warn"] {
-  background: var(--apds-warn, var(--ap-warn));
+  background: var(--ap-warn);
 }
 .apds-adp__dot[data-level="bad"] {
-  background: var(--apds-bad, var(--ap-danger));
+  background: var(--ap-danger);
 }
 .apds-adp__dot[data-level="unknown"] {
-  background: var(--apds-line, var(--ap-border-strong));
+  background: var(--ap-border);
 }
 .apds-adp__toggle {
   display: flex;
@@ -177,7 +177,7 @@
 .apds-adp__toggle input {
   width: 1.125rem;
   height: 1.125rem;
-  accent-color: var(--apds-acc, var(--ap-accent));
+  accent-color: var(--ap-accent);
 }
 .apds-adp__undo {
   display: flex;
@@ -185,8 +185,8 @@
   gap: 10px;
   flex-wrap: wrap;
   padding: 8px 12px;
-  border-radius: var(--apds-radius-sm, 8px);
-  background: color-mix(in srgb, var(--apds-warn, var(--ap-warn)) 16%, transparent);
+  border-radius: var(--ap-radius-sm);
+  background: color-mix(in srgb, var(--ap-warn) 16%, transparent);
 }
 .apds-adp__actions {
   display: flex;
@@ -210,23 +210,23 @@
   gap: 6px;
   min-height: 2.25rem;
   padding: 0 12px 0 8px;
-  border: 1px solid color-mix(in srgb, var(--apds-ok, var(--ap-ok)) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ap-ok) 50%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--apds-ok, var(--ap-ok)) 14%, transparent);
-  color: var(--apds-fg, var(--ap-text));
+  background: color-mix(in srgb, var(--ap-ok) 14%, transparent);
+  color: var(--ap-text);
   font: inherit;
   font-size: 0.8125rem;
   cursor: pointer;
 }
 .apds-econ:hover {
-  background: color-mix(in srgb, var(--apds-ok, var(--ap-ok)) 26%, transparent);
+  background: color-mix(in srgb, var(--ap-ok) 26%, transparent);
 }
 .apds-econ:focus-visible {
-  outline: 2px solid var(--apds-acc, var(--ap-focus));
+  outline: 2px solid var(--ap-accent);
   outline-offset: 2px;
 }
 .apds-econ svg {
-  color: var(--apds-ok, var(--ap-ok));
+  color: var(--ap-ok);
 }
 .apds-econ--icon {
   width: 2.5rem;
@@ -238,7 +238,7 @@
   background: transparent;
 }
 .apds-econ--icon[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--apds-ok, var(--ap-ok)) 18%, transparent);
+  background: color-mix(in srgb, var(--ap-ok) 18%, transparent);
 }
 .apds-adp__pop {
   position: absolute;

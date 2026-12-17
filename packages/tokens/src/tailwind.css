@@ -9,6 +9,7 @@
   --color-ap-text: var(--ap-text);
   --color-ap-muted: var(--ap-text-muted);
   --color-ap-accent: var(--ap-accent);
+  --color-ap-accent-solid: var(--ap-accent-solid);
   --color-ap-accent-text: var(--ap-accent-text);
   --color-ap-accent-soft: var(--ap-accent-soft);
   --color-ap-hover: var(--ap-hover);

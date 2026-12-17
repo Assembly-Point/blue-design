@@ -59,8 +59,8 @@ function Timeline({
                 y={y(f.ms)}
                 width={Math.max(1, bw - 1)}
                 height={h - 2 - y(f.ms)}
-                fill={slow ? 'var(--apds-bad)' : over ? 'var(--apds-warn)' : 'var(--apds-chart-1)'}
-                stroke={i === selected ? 'var(--apds-fg)' : 'none'}
+                fill={slow ? 'var(--ap-danger)' : over ? 'var(--ap-warn)' : 'var(--ap-chart-1)'}
+                stroke={i === selected ? 'var(--ap-text)' : 'none'}
                 onClick={() => onSelect(i)}
               />
             );
@@ -137,7 +137,7 @@ function Flame({ frame }: { frame: FrameRecord | undefined }) {
       {zoomed && (
         <button
           type="button"
-          className="apc-focus mt-1 rounded px-1 text-xs text-[var(--apds-acc)]"
+          className="apc-focus mt-1 rounded px-1 text-xs text-[var(--ap-accent)]"
           onClick={() => setFocus([0, 1])}
         >
           Reset zoom
@@ -205,7 +205,7 @@ export function PerfPanel({
   const banner = notice && (
     <div
       role="status"
-      className="flex items-center justify-between gap-2 rounded-[var(--apds-radius-sm)] border border-[var(--apds-line)] bg-[var(--apds-bg)] px-2 py-1.5 text-xs text-[var(--apds-fg)]"
+      className="flex items-center justify-between gap-2 rounded-[var(--ap-radius-sm)] border border-[var(--ap-border)] bg-[var(--ap-bg)] px-2 py-1.5 text-xs text-[var(--ap-text)]"
     >
       <span className="inline-flex items-center gap-1.5">
         <Zap size={14} aria-hidden="true" />
@@ -213,7 +213,7 @@ export function PerfPanel({
       </span>
       <button
         type="button"
-        className="apc-focus inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[var(--apds-acc)] hover:bg-[var(--apds-line)]"
+        className="apc-focus inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[var(--ap-accent)] hover:bg-[var(--ap-border)]"
         onClick={() => {
           const a = advisor.current;
           if (a?.undo(Date.now())) {
@@ -232,7 +232,7 @@ export function PerfPanel({
     return (
       <section
         aria-label="Performance"
-        className="flex flex-col gap-2 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3"
+        className="flex flex-col gap-2 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
       >
         {banner}
         <Meter label="FPS" value={s.fps} max={120} format={(v) => `${Math.round(v)} fps`} />
@@ -261,17 +261,17 @@ export function PerfPanel({
   return (
     <section
       aria-label="Performance"
-      className="flex flex-col gap-3 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3"
+      className="flex flex-col gap-3 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
     >
       {banner}
       {kpis}
       <Timeline frames={frames} selected={idx} onSelect={setPick} />
-      <div className="text-xs text-[var(--apds-mute)]">
+      <div className="text-xs text-[var(--ap-text-muted)]">
         Frame {idx + 1} of {frames.length}: {frame ? frame.ms.toFixed(1) : 0} ms
         {pick !== null && (
           <button
             type="button"
-            className="apc-focus ml-2 rounded px-1 text-[var(--apds-acc)]"
+            className="apc-focus ml-2 rounded px-1 text-[var(--ap-accent)]"
             onClick={() => setPick(null)}
           >
             Show slowest

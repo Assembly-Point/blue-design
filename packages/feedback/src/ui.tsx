@@ -5,16 +5,16 @@ import type { Level } from './store';
 export const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');
 
 export const surface =
-  'bg-[var(--apds-panel,var(--ap-surface,#ffffff))] text-[var(--apds-fg,var(--ap-text,#18181b))] border border-[var(--apds-line,var(--ap-border,#d4d4d8))]';
-export const muted = 'text-[var(--apds-mute,var(--ap-text-muted,#52525b))]';
+  'bg-[var(--ap-surface)] text-[var(--ap-text)] border border-[var(--ap-border)]';
+export const muted = 'text-[var(--ap-text-muted)]';
 
-export const hoverBg = 'hover:bg-[color-mix(in_srgb,var(--apds-fg,#18181b)_8%,transparent)]';
+export const hoverBg = 'hover:bg-[color-mix(in_srgb,var(--ap-text)_8%,transparent)]';
 
 export const levelColor: Record<Level, string> = {
-  info: 'var(--apds-acc,var(--ap-info,#2563eb))',
-  success: 'var(--apds-ok,var(--ap-success,#15803d))',
-  warning: 'var(--apds-warn,var(--ap-warning,#b45309))',
-  error: 'var(--apds-bad,var(--ap-danger,#b91c1c))',
+  info: 'var(--ap-accent)',
+  success: 'var(--ap-ok)',
+  warning: 'var(--ap-warn)',
+  error: 'var(--ap-danger)',
 };
 
 export const levelIcon = {
@@ -40,11 +40,11 @@ interface BtnProps extends ComponentProps<'button'> {
 
 const tones = {
   plain:
-    'border-[var(--apds-line,var(--ap-border,#d4d4d8))] bg-transparent text-[var(--apds-fg,var(--ap-text,#18181b))] hover:bg-[color-mix(in_srgb,var(--apds-fg,#18181b)_8%,transparent)]',
+    'border-[var(--ap-border)] bg-transparent text-[var(--ap-text)] hover:bg-[color-mix(in_srgb,var(--ap-text)_8%,transparent)]',
   primary:
-    'border-transparent bg-[var(--apds-acc,var(--ap-accent,#2563eb))] text-[var(--apds-acc-fg,var(--ap-on-accent,#ffffff))] hover:brightness-110',
+    'border-transparent bg-[var(--ap-accent)] text-[var(--ap-accent-text)] hover:brightness-110',
   danger:
-    'border-transparent bg-[var(--apds-bad,var(--ap-danger,#b91c1c))] text-[var(--apds-acc-fg,var(--ap-on-accent,#ffffff))] hover:brightness-110',
+    'border-transparent bg-[var(--ap-danger)] text-[var(--ap-accent-text)] hover:brightness-110',
 } as const;
 
 /** Every button carries an icon. Colour changes on hover, never size. */
@@ -55,7 +55,7 @@ export function Btn({ icon, tone = 'plain', iconOnly, className, children, ...re
       {...rest}
       className={cx(
         'inline-flex min-h-9 items-center justify-center gap-2 rounded-md border px-3 text-sm font-medium',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--apds-acc,var(--ap-accent,#2563eb))]',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-accent)]',
         'disabled:cursor-not-allowed disabled:opacity-50',
         iconOnly && 'min-w-9 px-0',
         tones[tone],

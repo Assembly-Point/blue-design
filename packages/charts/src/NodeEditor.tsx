@@ -63,7 +63,7 @@ function Minimap({
       height={H}
       role="img"
       aria-label="Minimap. Click to move the view."
-      className="absolute bottom-2 right-2 rounded border border-[var(--apds-line)] bg-[var(--apds-bg)]"
+      className="absolute bottom-2 right-2 rounded border border-[var(--ap-border)] bg-[var(--ap-bg)]"
       style={{ opacity: 0.92 }}
       onPointerDown={(e) => {
         e.stopPropagation();
@@ -89,7 +89,7 @@ function Minimap({
         width={(size.width / view.k) * s}
         height={(size.height / view.k) * s}
         fill="none"
-        stroke="var(--apds-fg)"
+        stroke="var(--ap-text)"
         strokeWidth={1.5}
       />
     </svg>
@@ -149,7 +149,7 @@ export function NodeEditor({
       y: (cy - (r?.top ?? 0) - view.y) / view.k,
     };
   };
-  const colorOf = (n: GNode) => (tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--apds-mute)');
+  const colorOf = (n: GNode) => (tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--ap-text-muted)');
 
   const tryConnect = (from: PinRef, to: PinRef) => {
     const r = connect(g, from, to, `e${Date.now().toString(36)}`);
@@ -185,7 +185,7 @@ export function NodeEditor({
   const nodeById = (id: string) => (drag ? nodes.find((n) => n.id === id) : byId.get(id));
 
   const btn =
-    'apc-focus inline-flex h-7 w-7 items-center justify-center rounded text-[var(--apds-fg)] enabled:hover:bg-[var(--apds-line)] disabled:opacity-40';
+    'apc-focus inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center gap-1" role="toolbar" aria-label="Graph tools">
@@ -220,14 +220,14 @@ export function NodeEditor({
         <button type="button" className={btn} aria-label="Fit to view" onClick={fit}>
           <Maximize2 size={15} aria-hidden="true" />
         </button>
-        <span role="status" className="ml-2 text-xs text-[var(--apds-mute)]">
+        <span role="status" className="ml-2 text-xs text-[var(--ap-text-muted)]">
           {pending ? 'Pick an input pin to finish the wire (Esc cancels)' : msg}
         </span>
       </div>
       <ZoomPan
         label="Node graph"
         zoomed
-        className="overflow-hidden rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-bg)]"
+        className="overflow-hidden rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-bg)]"
         onZoom={(f, ax, ay) => setView((v) => zoomAt(v, ax * size.width, ay * height, f))}
         onPan={(dx, dy) =>
           setView((v) => ({ ...v, x: v.x - dx * size.width, y: v.y - dy * height }))
@@ -285,10 +285,10 @@ export function NodeEditor({
                         fill="none"
                         stroke={
                           on
-                            ? 'var(--apds-acc)'
+                            ? 'var(--ap-accent)'
                             : tone === 'colored'
                               ? KIND_COLOR[a.kind]
-                              : 'var(--apds-mute)'
+                              : 'var(--ap-text-muted)'
                         }
                         strokeWidth={(on ? 3 : 2) / Math.max(0.6, view.k)}
                       />
@@ -313,7 +313,7 @@ export function NodeEditor({
                       wireTo,
                     )}
                     fill="none"
-                    stroke="var(--apds-acc)"
+                    stroke="var(--ap-accent)"
                     strokeDasharray="5 4"
                     strokeWidth={2 / view.k}
                   />
@@ -328,8 +328,8 @@ export function NodeEditor({
                         cx={n.x + NODE_W / 2}
                         cy={n.y + h / 2}
                         r={22}
-                        fill={tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--apds-mute)'}
-                        stroke={on ? 'var(--apds-fg)' : 'none'}
+                        fill={tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--ap-text-muted)'}
+                        stroke={on ? 'var(--ap-text)' : 'none'}
                         strokeWidth={3}
                         tabIndex={0}
                         aria-label={n.label}
@@ -380,8 +380,8 @@ export function NodeEditor({
                         width={NODE_W}
                         height={h}
                         rx={8}
-                        fill="var(--apds-panel)"
-                        stroke={on ? 'var(--apds-acc)' : 'var(--apds-line)'}
+                        fill="var(--ap-surface)"
+                        stroke={on ? 'var(--ap-accent)' : 'var(--ap-border)'}
                         strokeWidth={on ? 2 : 1}
                       />
                       <path
@@ -420,8 +420,8 @@ export function NodeEditor({
                           cx={0}
                           cy={HEAD_H + i * 18 + 9}
                           r={6}
-                          fill={pending ? 'var(--apds-acc)' : 'var(--apds-bg)'}
-                          stroke="var(--apds-mute)"
+                          fill={pending ? 'var(--ap-accent)' : 'var(--ap-bg)'}
+                          stroke="var(--ap-text-muted)"
                           strokeWidth={1.5}
                           tabIndex={readOnly ? -1 : 0}
                           role="button"
@@ -445,10 +445,10 @@ export function NodeEditor({
                           r={6}
                           fill={
                             pending?.node === n.id && pending.pin === i
-                              ? 'var(--apds-acc)'
-                              : 'var(--apds-mute)'
+                              ? 'var(--ap-accent)'
+                              : 'var(--ap-text-muted)'
                           }
-                          stroke="var(--apds-bg)"
+                          stroke="var(--ap-bg)"
                           strokeWidth={1.5}
                           tabIndex={readOnly ? -1 : 0}
                           role="button"

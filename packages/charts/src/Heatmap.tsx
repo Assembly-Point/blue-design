@@ -111,7 +111,7 @@ export function Heatmap({
                       width={cw - 2}
                       height={ch - 2}
                       rx={3}
-                      fill={t > 0 ? heatColor(0.12 + t * 0.88) : 'var(--apds-line)'}
+                      fill={t > 0 ? heatColor(0.12 + t * 0.88) : 'var(--ap-border)'}
                       fillOpacity={t > 0 ? 1 : 0.4}
                     />
                   ) : (
@@ -119,7 +119,7 @@ export function Heatmap({
                       cx={x + cw / 2}
                       cy={y + ch / 2}
                       r={t > 0 ? 2 + Math.sqrt(t) * 7.5 : 1.5}
-                      fill={t > 0 ? heatColor(0.35 + t * 0.65) : 'var(--apds-line)'}
+                      fill={t > 0 ? heatColor(0.35 + t * 0.65) : 'var(--ap-border)'}
                     />
                   )}
                   <rect
@@ -131,7 +131,7 @@ export function Heatmap({
                     width={cw}
                     height={ch}
                     fill="transparent"
-                    stroke={active ? 'var(--apds-fg)' : 'none'}
+                    stroke={active ? 'var(--ap-text)' : 'none'}
                     strokeWidth={2}
                     tabIndex={d === 0 && h === 0 ? 0 : -1}
                     aria-label={`${DAYS[d]} ${hh(h)}: ${grid[d]?.[h] ?? 0}${unit}`}

@@ -9,7 +9,17 @@ import {
   useTheme,
 } from '@apds/ui';
 import { Link, Outlet, useNavigate } from '@tanstack/react-router';
-import { Bell, BookOpen, ListChecks, Moon, Search, Shapes, Sparkles, Volume2, WifiOff } from 'lucide-react';
+import {
+  Bell,
+  BookOpen,
+  ListChecks,
+  Moon,
+  Search,
+  Shapes,
+  Sparkles,
+  Volume2,
+  WifiOff,
+} from 'lucide-react';
 import { itemsStore } from './store';
 
 export function Layout() {
@@ -34,6 +44,12 @@ export function Layout() {
       label: 'Go to assistant',
       icon: <Sparkles className="size-4" />,
       run: () => void navigate({ to: '/assistant' }),
+    },
+    {
+      id: 'audio',
+      label: 'Go to audio',
+      icon: <Volume2 className="size-4" />,
+      run: () => void navigate({ to: '/audio' }),
     },
     { id: 'theme', label: 'Toggle theme', icon: <Moon className="size-4" />, run: toggleTheme },
     {
@@ -79,6 +95,11 @@ export function Layout() {
         <Link to="/assistant" className="no-underline">
           <Button variant="ghost" icon={<Sparkles className="size-4" />}>
             Assistant
+          </Button>
+        </Link>
+        <Link to="/audio" className="no-underline">
+          <Button variant="ghost" icon={<Volume2 className="size-4" />}>
+            Audio
           </Button>
         </Link>
         <a href="/design/" className="no-underline">

@@ -139,9 +139,9 @@ function Label({ text }: { text: string }) {
         zIndex: 3,
         padding: '2px 8px',
         font: '12px system-ui, sans-serif',
-        color: 'var(--apds-fg, #e6edf3)',
-        background: 'color-mix(in srgb, var(--apds-panel, #151b23) 88%, transparent)',
-        border: '1px solid var(--apds-line, #262e38)',
+        color: 'var(--ap-text)',
+        background: 'color-mix(in srgb, var(--ap-surface) 88%, transparent)',
+        border: '1px solid var(--ap-border)',
         borderRadius: 6,
       }}
     >

@@ -90,9 +90,9 @@ export function MapExtrusion({
                   style={{
                     padding: '2px 8px',
                     font: '12px system-ui, sans-serif',
-                    color: 'var(--apds-fg, #e6edf3)',
-                    background: 'var(--apds-panel, #151b23)',
-                    border: '1px solid var(--apds-line, #262e38)',
+                    color: 'var(--ap-text)',
+                    background: 'var(--ap-surface)',
+                    border: '1px solid var(--ap-border)',
                     borderRadius: 6,
                     whiteSpace: 'nowrap',
                   }}

@@ -20,7 +20,7 @@ startAdaptive(); // once, at boot: sets <html data-perf="full|balanced|economy">
 const { pixelRatioCap, shadows, chartAnimation, pollingMultiplier } = usePerfProfile();
 ```
 
-CSS does the rest in economy: no transitions, no looping motion, `--apds-backdrop-blur: 0px`, no shadows. Use `data-perf-loop` on looping animations and `data-perf-pausable` on media so they stop.
+CSS does the rest in economy: no transitions, no looping motion, `--ap-backdrop-blur: 0px`, no shadows. Use `data-perf-loop` on looping animations and `data-perf-pausable` on media so they stop.
 
 ## Pieces
 

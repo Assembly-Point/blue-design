@@ -15,11 +15,11 @@ const FALLBACK: Record<string, string> = {
 
 /** Token reference: --ap-* first, then the shipped --apds-* theme, then a literal. */
 export function tk(name: keyof typeof FALLBACK | string): string {
-  return `var(--ap-${name}, var(--apds-${name}, ${FALLBACK[name] ?? 'currentColor'}))`;
+  return `var(--ap-${name}, var(--apds-${name}))`;
 }
 
 export const frosted: CSSProperties = {
-  background: 'color-mix(in srgb, var(--ap-panel, var(--apds-panel, #151b23)) 78%, transparent)',
+  background: 'color-mix(in srgb, var(--ap-surface) 78%, transparent)',
   backdropFilter: 'blur(14px) saturate(1.3)',
   WebkitBackdropFilter: 'blur(14px) saturate(1.3)',
   border: `1px solid ${tk('line')}`,
@@ -28,7 +28,7 @@ export const frosted: CSSProperties = {
 export const card: CSSProperties = {
   background: tk('panel'),
   border: `1px solid ${tk('line')}`,
-  borderRadius: 'var(--ap-radius, var(--apds-radius, 10px))',
+  borderRadius: 'var(--ap-radius-md)',
   color: tk('fg'),
   padding: 12,
 };
@@ -55,7 +55,7 @@ export function Btn({ icon, primary, pressed, children, style, ...rest }: BtnPro
         minHeight: 36,
         minWidth: 36,
         justifyContent: 'center',
-        borderRadius: 'var(--ap-radius-sm, var(--apds-radius-sm, 8px))',
+        borderRadius: 'var(--ap-radius-sm, var(--ap-radius-sm))',
         border: `1px solid ${on ? 'transparent' : tk('line')}`,
         background: on ? tk('acc') : 'transparent',
         color: on ? tk('acc-fg') : tk('fg'),

@@ -25,7 +25,7 @@ export function applyToRoot(root: RootLike, profile: PerfProfile, pref: PerfPref
   else root.setAttribute('data-perf-blur', 'off');
   if (profile.shadows) root.removeAttribute('data-perf-shadows');
   else root.setAttribute('data-perf-shadows', 'off');
-  root.style?.setProperty('--apds-animation-scale', String(profile.animationScale));
+  root.style?.setProperty('--ap-animation-scale', String(profile.animationScale));
   setBlur(root, profile.blur);
 }
 
@@ -36,13 +36,13 @@ function setBlur(root: RootLike, on: boolean): void {
   const st = root.style;
   if (!st) return;
   if (!on) {
-    if (!savedBlur.has(root)) savedBlur.set(root, st.getPropertyValue('--apds-backdrop-blur'));
-    st.setProperty('--apds-backdrop-blur', '0px');
+    if (!savedBlur.has(root)) savedBlur.set(root, st.getPropertyValue('--ap-backdrop-blur'));
+    st.setProperty('--ap-backdrop-blur', '0px');
   } else if (savedBlur.has(root)) {
     const v = savedBlur.get(root) ?? '';
     savedBlur.delete(root);
-    if (v) st.setProperty('--apds-backdrop-blur', v);
-    else st.removeProperty('--apds-backdrop-blur');
+    if (v) st.setProperty('--ap-backdrop-blur', v);
+    else st.removeProperty('--ap-backdrop-blur');
   }
 }
 

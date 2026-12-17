@@ -30,7 +30,7 @@ export function DemoShell() {
         height: 420,
         position: 'relative',
         overflow: 'hidden',
-        border: '1px solid var(--ap-line, #262e38)',
+        border: '1px solid var(--ap-border)',
       }}
     >
       <AppShell

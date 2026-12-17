@@ -21,10 +21,10 @@ export function DataTable({
   const [sort, setSort] = useState<{ key: string; dir: SortDir } | null>(null);
   const sorted = useMemo(() => (sort ? sortRows(rows, sort.key, sort.dir) : rows), [rows, sort]);
   return (
-    <div className="max-h-64 overflow-auto rounded-[var(--apds-radius-sm)] border border-[var(--apds-line)]">
+    <div className="max-h-64 overflow-auto rounded-[var(--ap-radius-sm)] border border-[var(--ap-border)]">
       <table className="w-full border-collapse text-xs">
         <caption className="sr-only">{caption}</caption>
-        <thead className="sticky top-0 bg-[var(--apds-panel)]">
+        <thead className="sticky top-0 bg-[var(--ap-surface)]">
           <tr>
             {columns.map((c) => {
               const active = sort?.key === c.key;
@@ -39,7 +39,7 @@ export function DataTable({
                   <button
                     type="button"
                     onClick={() => setSort((s) => nextSort(s, c.key))}
-                    className="apc-focus inline-flex w-full items-center gap-1 px-2 py-1.5 text-[var(--apds-mute)] hover:text-[var(--apds-fg)]"
+                    className="apc-focus inline-flex w-full items-center gap-1 px-2 py-1.5 text-[var(--ap-text-muted)] hover:text-[var(--ap-text)]"
                     style={{ justifyContent: c.numeric ? 'flex-end' : 'flex-start' }}
                   >
                     {c.label}
@@ -53,7 +53,7 @@ export function DataTable({
         <tbody>
           {sorted.map((r, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: rows have no stable id
-            <tr key={i} className="border-t border-[var(--apds-line)]">
+            <tr key={i} className="border-t border-[var(--ap-border)]">
               {columns.map((c) => (
                 <td
                   key={c.key}

@@ -1,8 +1,9 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from './cn';
+import { ripple } from './ripple';
 import { Spinner } from './Spinner';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'pearl';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -16,6 +17,7 @@ const variants: Record<ButtonVariant, string> = {
   secondary: 'bg-bg text-fg border-line hover:border-acc hover:text-acc',
   ghost: 'bg-transparent text-fg border-transparent hover:bg-fg/10',
   danger: 'bg-bad/10 text-bad border-bad/40 hover:bg-bad/20',
+  pearl: 'apds-pearl border-white/70',
 };
 
 export function Button({
@@ -26,6 +28,8 @@ export function Button({
   className,
   children,
   type = 'button',
+  onPointerDown,
+  onClick,
   ...rest
 }: ButtonProps) {
   return (
@@ -33,8 +37,17 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
+      // Magic: every press ripples from where it landed; keyboard presses ripple from the centre.
+      onPointerDown={(e) => {
+        ripple(e.currentTarget, e.clientX, e.clientY);
+        onPointerDown?.(e);
+      }}
+      onClick={(e) => {
+        if (e.detail === 0) ripple(e.currentTarget);
+        onClick?.(e);
+      }}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-apds-sm border px-3 py-1.5 text-sm font-medium',
+        'relative inline-flex items-center justify-center gap-2 rounded-apds-sm border px-3 py-1.5 text-sm font-medium',
         'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
         'disabled:cursor-not-allowed disabled:opacity-50',
         variants[variant],

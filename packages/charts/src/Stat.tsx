@@ -24,9 +24,9 @@ export function levelFor(v: number, warn: number, bad: number): Level {
 }
 
 const LEVEL = {
-  good: { color: 'var(--apds-ok)', label: 'OK', Icon: CheckCircle2 },
-  warn: { color: 'var(--apds-warn)', label: 'Warning', Icon: AlertTriangle },
-  bad: { color: 'var(--apds-bad)', label: 'Critical', Icon: OctagonAlert },
+  good: { color: 'var(--ap-ok)', label: 'OK', Icon: CheckCircle2 },
+  warn: { color: 'var(--ap-warn)', label: 'Warning', Icon: AlertTriangle },
+  bad: { color: 'var(--ap-danger)', label: 'Critical', Icon: OctagonAlert },
 } as const;
 
 /** 2px line, end dot with a surface ring, no axes. Decorative: pair it with a text value. */
@@ -58,18 +58,18 @@ export function Sparkline({
       {area && pts.length > 1 && (
         <path
           d={`${d}L${width - 3},${height}L3,${height}Z`}
-          fill="var(--apds-chart-1)"
+          fill="var(--ap-chart-1)"
           fillOpacity={0.18}
         />
       )}
-      <path d={d} fill="none" stroke="var(--apds-chart-1)" strokeWidth={2} strokeLinejoin="round" />
+      <path d={d} fill="none" stroke="var(--ap-chart-1)" strokeWidth={2} strokeLinejoin="round" />
       {end && (
         <circle
           cx={end[0]}
           cy={end[1]}
           r={3}
-          fill="var(--apds-chart-1)"
-          stroke="var(--apds-panel)"
+          fill="var(--ap-chart-1)"
+          stroke="var(--ap-surface)"
           strokeWidth={2}
         />
       )}
@@ -96,13 +96,13 @@ export function StatTile({
 }) {
   const good = delta === undefined ? null : delta >= 0 === (deltaGoodWhen === 'up');
   return (
-    <div className="flex min-w-[8rem] flex-col gap-1 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3">
-      <span className="text-xs text-[var(--apds-mute)]">{label}</span>
+    <div className="flex min-w-[8rem] flex-col gap-1 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3">
+      <span className="text-xs text-[var(--ap-text-muted)]">{label}</span>
       <div className="flex items-end justify-between gap-2">
-        <span className="text-2xl font-semibold leading-none tabular-nums text-[var(--apds-fg)]">
+        <span className="text-2xl font-semibold leading-none tabular-nums text-[var(--ap-text)]">
           {value}
           {unit && (
-            <span className="ml-0.5 text-sm font-normal text-[var(--apds-mute)]">{unit}</span>
+            <span className="ml-0.5 text-sm font-normal text-[var(--ap-text-muted)]">{unit}</span>
           )}
         </span>
         {trend && <Sparkline values={trend} />}
@@ -110,7 +110,7 @@ export function StatTile({
       {delta !== undefined && (
         <span
           className="text-xs tabular-nums"
-          style={{ color: good ? 'var(--apds-ok)' : 'var(--apds-bad)' }}
+          style={{ color: good ? 'var(--ap-ok)' : 'var(--ap-danger)' }}
         >
           {delta >= 0 ? '▲' : '▼'} {Math.abs(delta).toFixed(1)}%
           <span className="sr-only"> {good ? 'better' : 'worse'} than the previous period</span>
@@ -142,8 +142,8 @@ export function Meter({
   return (
     <div className="flex flex-col gap-1">
       <div className="flex items-center justify-between text-xs">
-        <span className="text-[var(--apds-fg)]">{label}</span>
-        <span className="inline-flex items-center gap-1 tabular-nums text-[var(--apds-mute)]">
+        <span className="text-[var(--ap-text)]">{label}</span>
+        <span className="inline-flex items-center gap-1 tabular-nums text-[var(--ap-text-muted)]">
           {L && <L.Icon size={12} aria-hidden="true" style={{ color: L.color }} />}
           {format(value)}
           {L && <span className="sr-only"> {L.label}</span>}
@@ -155,11 +155,11 @@ export function Meter({
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={value}
-        className="h-2 overflow-hidden rounded-[4px] bg-[var(--apds-line)]"
+        className="h-2 overflow-hidden rounded-[4px] bg-[var(--ap-border)]"
       >
         <div
           className="h-full rounded-[4px]"
-          style={{ width: `${pct}%`, background: L ? L.color : 'var(--apds-chart-1)' }}
+          style={{ width: `${pct}%`, background: L ? L.color : 'var(--ap-chart-1)' }}
         />
       </div>
     </div>

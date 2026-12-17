@@ -6,7 +6,8 @@ const args = process.argv.slice(2);
 const mine = [];
 let check = true;
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--mine') while (args[i + 1] && !args[i + 1].startsWith('--')) mine.push(args[++i]);
+  if (args[i] === '--mine')
+    while (args[i + 1] && !args[i + 1].startsWith('--')) mine.push(args[++i]);
   else if (args[i] === '--no-check') check = false;
 }
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
@@ -25,10 +26,13 @@ for (let attempt = 1; attempt <= 3; attempt++) {
     .map((l) => l.slice(3).replace(/^"|"$/g, ''));
   const incoming = git('diff', '--name-only', 'HEAD', 'origin/main').split('\n').filter(Boolean);
   const clash = dirty.filter((f) => incoming.includes(f) && !mine.some((m) => f.startsWith(m)));
-  if (clash.length) fail(`incoming changes touch files that are not yours:\n  ${clash.join('\n  ')}`);
+  if (clash.length)
+    fail(`incoming changes touch files that are not yours:\n  ${clash.join('\n  ')}`);
   if (!tryGit('merge', '--ff-only', 'origin/main') && !tryGit('merge', 'origin/main')) {
     const conflicts = git('diff', '--name-only', '--diff-filter=U');
-    fail(`merge conflicts, resolve each on its merits (never take a whole side):\n  ${conflicts.split('\n').join('\n  ')}`);
+    fail(
+      `merge conflicts, resolve each on its merits (never take a whole side):\n  ${conflicts.split('\n').join('\n  ')}`,
+    );
   }
   if (check && !tryGit('--version')) fail('git missing');
   if (check) {

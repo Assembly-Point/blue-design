@@ -73,7 +73,7 @@ export function DeleteAllDialog({
       <div className="aps" style={{ display: 'grid', gap: 12 }}>
         <p style={{ margin: 0 }}>{t('deleteBody')}</p>
         {failed.length > 0 && (
-          <p role="alert" style={{ margin: 0, color: 'var(--ap-bad, #f85149)' }}>
+          <p role="alert" style={{ margin: 0, color: 'var(--ap-danger)' }}>
             {t('deleteFailed')}: {failed.join(', ')}
           </p>
         )}

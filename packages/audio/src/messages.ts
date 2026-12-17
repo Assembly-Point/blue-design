@@ -1,0 +1,44 @@
+export type Lang = 'fr' | 'en';
+
+export const MSG = {
+  mixer: { fr: 'Console de mixage', en: 'Mixer' },
+  main: { fr: 'Principal', en: 'Main' },
+  sfx: { fr: 'Effets', en: 'SFX' },
+  music: { fr: 'Musique', en: 'Music' },
+  narrator: { fr: 'Narrateur', en: 'Narrator' },
+  mute: { fr: 'Couper le son', en: 'Mute' },
+  unmute: { fr: 'Rétablir le son', en: 'Unmute' },
+  volume: { fr: 'Volume', en: 'Volume' },
+  eq: { fr: 'Égaliseur', en: 'EQ' },
+  low: { fr: 'Graves', en: 'Low' },
+  mid: { fr: 'Médiums', en: 'Mid' },
+  high: { fr: 'Aigus', en: 'High' },
+  reverb: { fr: 'Réverbération', en: 'Reverb' },
+  mix: { fr: 'Dosage', en: 'Mix' },
+  room: { fr: 'Salle', en: 'Room' },
+  sync: { fr: 'Synchro rythmique', en: 'Rhythm sync' },
+  off: { fr: 'Aucune', en: 'Off' },
+  bar: { fr: 'Mesure', en: 'Bar' },
+  tempo: { fr: 'Tempo', en: 'Tempo' },
+  source: { fr: 'Source des effets', en: 'SFX source' },
+  synth: { fr: 'Générés', en: 'Generated' },
+  samples: { fr: 'Échantillons', en: 'Samples' },
+  duck: { fr: 'Baisser pendant la narration', en: 'Duck while narrating' },
+  play: { fr: 'Lire la musique', en: 'Play music' },
+  stop: { fr: 'Arrêter la musique', en: 'Stop music' },
+  metronome: { fr: 'Métronome', en: 'Metronome' },
+  style: { fr: 'Style', en: 'Style' },
+  chill: { fr: 'Détente', en: 'Chill' },
+  ambient: { fr: 'Ambiance', en: 'Ambient' },
+  pulse: { fr: 'Pulsation', en: 'Pulse' },
+  reset: { fr: 'Réinitialiser', en: 'Reset' },
+} as const;
+
+export type MsgKey = keyof typeof MSG;
+
+export function detectLang(): Lang {
+  if (typeof document === 'undefined') return 'en';
+  return document.documentElement.lang.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+}
+
+export const t = (key: MsgKey, lang: Lang) => MSG[key][lang];

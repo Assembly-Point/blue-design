@@ -16,7 +16,8 @@
   --ap-border: light-dark(#6c727b, #0b0d10);
   --ap-border-strong: light-dark(#2b2f35, #000000);
   --ap-accent: light-dark(#1d3f9a, #8fb0ff);
-  --ap-accent-text: light-dark(#ffffff, #0c1530);
+  --ap-accent-solid: light-dark(#1d3f9a, #3b5bc4);
+  --ap-accent-text: #ffffff;
   --ap-accent-soft: light-dark(#c3cdea, #1f2b4d);
   --ap-border-width: 2px;
   --ap-bevel:
@@ -40,7 +41,8 @@
   --ap-surface-2: light-dark(rgb(255 255 255 / 0.4), rgb(40 52 80 / 0.5));
   --ap-border: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.14));
   --ap-accent: light-dark(#0a64c8, #7db7ff);
-  --ap-accent-text: light-dark(#ffffff, #07182e);
+  --ap-accent-solid: light-dark(#0a64c8, #0a64c8);
+  --ap-accent-text: #ffffff;
   --ap-accent-soft: light-dark(rgb(10 100 200 / 0.14), rgb(125 183 255 / 0.18));
   --ap-blur: 18px;
   --ap-shadow-md: 0 8px 28px light-dark(rgb(30 60 110 / 0.18), rgb(0 0 0 / 0.5));
@@ -60,7 +62,8 @@
   --ap-surface-2: light-dark(#e4e0da, #302f35);
   --ap-border: light-dark(#e0dbd3, #36353b);
   --ap-accent: light-dark(#8a5a3b, #e6b48f);
-  --ap-accent-text: light-dark(#ffffff, #2a1a0e);
+  --ap-accent-solid: light-dark(#8a5a3b, #8a5a3b);
+  --ap-accent-text: #ffffff;
   --ap-accent-soft: light-dark(#eadccf, #3d2e22);
   --ap-border-width: 0px;
   --ap-shadow-sm: 0 2px 6px light-dark(rgb(90 70 50 / 0.12), rgb(0 0 0 / 0.4));
@@ -83,7 +86,8 @@
   --ap-border: light-dark(#ffc2dc, #54305e);
   --ap-border-strong: light-dark(#ff8fc0, #7c4a8a);
   --ap-accent: light-dark(#d6177a, #ff7ac0);
-  --ap-accent-text: light-dark(#ffffff, #33001b);
+  --ap-accent-solid: light-dark(#d6177a, #c4126d);
+  --ap-accent-text: #ffffff;
   --ap-accent-soft: light-dark(#ffd6ea, #4a1e3c);
   --ap-border-width: 2px;
   --ap-shadow-md: 0 6px 0 light-dark(#ffc2dc, #54305e);

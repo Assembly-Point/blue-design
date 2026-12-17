@@ -1,16 +1,16 @@
 /* APDS shell. Tokens only: --ap-* with fallbacks. Mobile first. */
 .aps {
-  --_bg: var(--ap-bg, var(--apds-bg, #0d1117));
-  --_panel: var(--ap-panel, var(--apds-panel, #151b23));
-  --_line: var(--ap-line, var(--apds-line, #262e38));
-  --_fg: var(--ap-fg, var(--apds-fg, #e6edf3));
-  --_mute: var(--ap-mute, var(--apds-mute, #8b949e));
-  --_acc: var(--ap-acc, var(--apds-acc, #2f81f7));
-  --_ok: var(--ap-ok, var(--apds-ok, #3fb950));
-  --_warn: var(--ap-warn, var(--apds-warn, #d29922));
-  --_bad: var(--ap-bad, var(--apds-bad, #f85149));
-  --_r: var(--ap-radius, var(--apds-radius, 10px));
-  --_rs: var(--ap-radius-sm, var(--apds-radius-sm, 8px));
+  --_bg: var(--ap-bg, var(--ap-bg));
+  --_panel: var(--ap-surface);
+  --_line: var(--ap-border);
+  --_fg: var(--ap-text);
+  --_mute: var(--ap-text-muted);
+  --_acc: var(--ap-accent);
+  --_ok: var(--ap-ok, var(--ap-ok));
+  --_warn: var(--ap-warn, var(--ap-warn));
+  --_bad: var(--ap-danger);
+  --_r: var(--ap-radius-md);
+  --_rs: var(--ap-radius-sm, var(--ap-radius-sm));
   --_touch: var(--ap-touch, 44px);
   color: var(--_fg);
   box-sizing: border-box;

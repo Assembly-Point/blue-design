@@ -26,13 +26,13 @@ function Segmented<T extends string | number | boolean>({
   const id = useId();
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <span id={id} className="text-sm text-[var(--apds-fg)]">
+      <span id={id} className="text-sm text-[var(--ap-text)]">
         {label}
       </span>
       <div
         role="radiogroup"
         aria-labelledby={id}
-        className="inline-flex rounded-[var(--apds-radius-sm)] border border-[var(--apds-line)] p-0.5"
+        className="inline-flex rounded-[var(--ap-radius-sm)] border border-[var(--ap-border)] p-0.5"
       >
         {options.map((o) => {
           const on = o.value === value;
@@ -46,8 +46,8 @@ function Segmented<T extends string | number | boolean>({
               onClick={() => onChange(o.value)}
               className="apc-focus rounded-[6px] px-2 py-1 text-xs"
               style={{
-                background: on ? 'var(--apds-acc)' : 'transparent',
-                color: on ? 'var(--apds-acc-fg)' : 'var(--apds-fg)',
+                background: on ? 'var(--ap-accent)' : 'transparent',
+                color: on ? 'var(--ap-accent-text)' : 'var(--ap-text)',
               }}
             >
               {o.label}
@@ -91,7 +91,7 @@ export function GraphicsQuality({
   return (
     <section
       aria-label="Graphics quality"
-      className="flex flex-col gap-3 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3"
+      className="flex flex-col gap-3 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
     >
       <Segmented<Preset>
         label="Quality"
@@ -104,7 +104,7 @@ export function GraphicsQuality({
         ]}
         onChange={(preset) => onChange({ ...prefs, preset })}
       />
-      <p role="status" className="m-0 text-xs text-[var(--apds-mute)]">
+      <p role="status" className="m-0 text-xs text-[var(--ap-text-muted)]">
         {r.reason}, {r.settings.antialias ? 'smooth edges' : 'no smoothing'},{' '}
         {r.settings.shadows ? 'shadows on' : 'shadows off'}
         {r.overridden.length > 0 && `, ${r.overridden.length} custom`}
@@ -148,7 +148,7 @@ export function GraphicsQuality({
         type="button"
         disabled={isDefaultPrefs(prefs)}
         onClick={() => onChange(DEFAULT_PREFS)}
-        className="apc-focus inline-flex items-center gap-1.5 self-start rounded px-2 py-1 text-xs text-[var(--apds-fg)] enabled:hover:bg-[var(--apds-line)] disabled:opacity-40"
+        className="apc-focus inline-flex items-center gap-1.5 self-start rounded px-2 py-1 text-xs text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40"
       >
         <RotateCcw size={12} aria-hidden="true" />
         Reset

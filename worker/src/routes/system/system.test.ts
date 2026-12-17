@@ -61,6 +61,7 @@ async function idToken(claims: Record<string, unknown>) {
 async function signIn(
   identity: { sub: string; email: string },
   jarIn: Record<string, string> = {},
+  opts: { nonce?: string } = {},
 ) {
   const login = await call('/auth/login?returnTo=/design/account', {}, header(jarIn));
   expect(login.status).toBe(302);
@@ -74,7 +75,9 @@ async function signIn(
     'fetch',
     vi.fn(async (url: string) => {
       if (url.includes('/certs')) return Response.json({ keys: [{ ...jwk, kid: KID }] });
-      return Response.json({ id_token: await idToken({ ...identity, nonce, name: 'Alex' }) });
+      return Response.json({
+        id_token: await idToken({ ...identity, nonce: opts.nonce ?? nonce, name: 'Alex' }),
+      });
     }),
   );
   const cb = await call(`/auth/callback?code=abc&state=${state}`, {}, header(afterLogin));
@@ -134,6 +137,23 @@ describe('google sign-in', () => {
     const login = await call('/auth/login');
     const state = new URL(login.headers.get('location') as string).searchParams.get('state');
     const cb = await call(`/auth/callback?code=abc&state=${state}`);
+    expect(cb.headers.get('location')).toBe('/design/?signin=failed');
+  });
+
+  it('rejects an identity token whose nonce does not match the login', async () => {
+    const { cb, jar: j } = await signIn(
+      { sub: 's1', email: 'a@x.test' },
+      {},
+      { nonce: 'replayed' },
+    );
+    expect(cb.headers.get('location')).toBe('/design/?signin=failed');
+    expect(j.apds_session).toBeUndefined();
+  });
+
+  it('rejects a tampered state value even with the right cookie', async () => {
+    const login = await call('/auth/login');
+    const state = new URL(login.headers.get('location') as string).searchParams.get('state');
+    const cb = await call(`/auth/callback?code=abc&state=${state}x`, {}, header(jar(login)));
     expect(cb.headers.get('location')).toBe('/design/?signin=failed');
   });
 
@@ -232,6 +252,28 @@ describe('accounts and sessions', () => {
 const put = (voted: boolean): RequestInit => ({ ...jsonBody({ voted }), method: 'PUT' });
 const patch = (status: string): RequestInit => ({ ...jsonBody({ status }), method: 'PATCH' });
 type Item = { id: string; status: string; votes: number };
+
+describe('session lifetime', () => {
+  it('stops accepting an expired session', async () => {
+    const { jar: j } = await signIn({ sub: 's1', email: 'a@x.test' });
+    expect(
+      ((await (await call('/auth/me', {}, header(j))).json()) as { signedIn: boolean }).signedIn,
+    ).toBe(true);
+    await env.DB.prepare('UPDATE system_sessions SET expires_at = ?')
+      .bind(Date.now() - 1)
+      .run();
+    expect(
+      ((await (await call('/auth/me', {}, header(j))).json()) as { signedIn: boolean }).signedIn,
+    ).toBe(false);
+  });
+
+  it('stops accepting a revoked session on the very next call', async () => {
+    const { jar: j } = await signIn({ sub: 's1', email: 'a@x.test' });
+    const out = await call('/account/sessions/revoke-all', { method: 'POST' }, header(j));
+    expect(out.status).toBe(200);
+    expect((await call('/account/sessions', {}, header(j))).status).toBe(401);
+  });
+});
 
 describe('roadmap', () => {
   it('seeds from roadmap.json and votes as a server-issued anonymous voter', async () => {

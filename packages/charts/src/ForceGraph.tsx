@@ -84,14 +84,14 @@ export function ForceGraph({
   };
 
   const toggle =
-    'apc-focus inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-[var(--apds-fg)]';
+    'apc-focus inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-[var(--ap-text)]';
   return (
     <section
       aria-label={title}
-      className="flex flex-col gap-2 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3"
+      className="flex flex-col gap-2 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
     >
       <div className="flex items-center justify-between">
-        <h3 className="m-0 text-sm font-medium text-[var(--apds-fg)]">{title}</h3>
+        <h3 className="m-0 text-sm font-medium text-[var(--ap-text)]">{title}</h3>
         <div role="radiogroup" aria-label="View" className="inline-flex gap-1">
           {(['graph', 'list'] as const).map((v) => (
             <button
@@ -100,7 +100,7 @@ export function ForceGraph({
               role="radio"
               aria-checked={view === v}
               className={toggle}
-              style={{ background: view === v ? 'var(--apds-line)' : 'transparent' }}
+              style={{ background: view === v ? 'var(--ap-border)' : 'transparent' }}
               onClick={() => setView(v)}
             >
               {v === 'graph' ? (
@@ -145,7 +145,7 @@ export function ForceGraph({
                     y1={a.y}
                     x2={b.x}
                     y2={b.y}
-                    stroke="var(--apds-chart-axis)"
+                    stroke="var(--ap-chart-axis)"
                     strokeWidth={1.5}
                     opacity={dim ? 0.25 : 1}
                   />
@@ -183,7 +183,7 @@ export function ForceGraph({
                     <circle
                       r={6 + Math.min(8, deg * 1.5)}
                       fill={seriesColor(n.group ?? 0)}
-                      stroke="var(--apds-panel)"
+                      stroke="var(--ap-surface)"
                       strokeWidth={2}
                     />
                     <text y={-12 - Math.min(8, deg * 1.5)} textAnchor="middle" className="apc-ink">

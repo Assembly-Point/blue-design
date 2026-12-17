@@ -58,7 +58,7 @@ function Marked({ text, hits }: { text: string; hits: number[] }) {
         return on ? (
           <mark
             key={key}
-            className="rounded-sm bg-[color-mix(in_srgb,var(--apds-acc,#2563eb)_30%,transparent)] text-inherit"
+            className="rounded-sm bg-[color-mix(in_srgb,var(--ap-accent)_30%,transparent)] text-inherit"
           >
             {chunk}
           </mark>
@@ -90,10 +90,10 @@ function Chip({
       {...rest}
       className={cx(
         'inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium',
-        'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--apds-acc,#2563eb)]',
+        'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ap-accent)]',
         on
-          ? 'border-transparent bg-[var(--apds-acc,#2563eb)] text-[var(--apds-acc-fg,#fff)]'
-          : cx('border-[var(--apds-line,#d4d4d8)]', hoverBg),
+          ? 'border-transparent bg-[var(--ap-accent)] text-[var(--ap-accent-text)]'
+          : cx('border-[var(--ap-border)]', hoverBg),
       )}
     >
       {icon}
@@ -219,7 +219,7 @@ export function NotificationBell({
           : 'fixed inset-0 z-50 sm:inset-y-0 sm:right-0 sm:left-auto sm:w-96',
       )}
     >
-      <header className="flex items-center gap-2 border-b border-[var(--apds-line,#d4d4d8)] p-2">
+      <header className="flex items-center gap-2 border-b border-[var(--ap-border)] p-2">
         <h2 className="flex-1 px-1 text-sm font-semibold">
           {t('notifications')}
           {unread > 0 && (
@@ -254,7 +254,7 @@ export function NotificationBell({
       </header>
 
       {list.length > 0 && (
-        <div className="flex flex-col gap-2 border-b border-[var(--apds-line,#d4d4d8)] p-2">
+        <div className="flex flex-col gap-2 border-b border-[var(--ap-border)] p-2">
           <label className="relative block">
             <span className="sr-only">{t('search')}</span>
             <Search
@@ -272,7 +272,7 @@ export function NotificationBell({
                   rowButtons()[0]?.focus();
                 }
               }}
-              className="h-9 w-full rounded-md border border-[var(--apds-line,#d4d4d8)] bg-transparent pr-8 pl-8 text-sm [&::-webkit-search-cancel-button]:hidden focus-visible:outline-2 focus-visible:outline-[var(--apds-acc,#2563eb)]"
+              className="h-9 w-full rounded-md border border-[var(--ap-border)] bg-transparent pr-8 pl-8 text-sm [&::-webkit-search-cancel-button]:hidden focus-visible:outline-2 focus-visible:outline-[var(--ap-accent)]"
             />
             {filter.query && (
               <button
@@ -353,7 +353,7 @@ export function NotificationBell({
                 {g.rows.map(({ item: n, titleHits }) => (
                   <li
                     key={n.id}
-                    className="flex items-start gap-1 border-b border-[var(--apds-line,#e4e4e7)] pr-1 last:border-b-0"
+                    className="flex items-start gap-1 border-b border-[var(--ap-border)] pr-1 last:border-b-0"
                   >
                     <button
                       type="button"
@@ -363,7 +363,7 @@ export function NotificationBell({
                       className={cx(
                         'flex min-w-0 flex-1 items-start gap-3 p-3 text-left',
                         hoverBg,
-                        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--apds-acc,#2563eb)]',
+                        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--ap-accent)]',
                       )}
                     >
                       <LevelIcon level={n.level} className="mt-0.5 size-4" />
@@ -384,7 +384,7 @@ export function NotificationBell({
                           )}
                         >
                           {n.source && (
-                            <span className="rounded border border-[var(--apds-line,#d4d4d8)] px-1.5">
+                            <span className="rounded border border-[var(--ap-border)] px-1.5">
                               {n.source}
                             </span>
                           )}
@@ -397,7 +397,7 @@ export function NotificationBell({
                         <span
                           role="img"
                           aria-label={t('unreadOnly')}
-                          className="mt-1.5 size-2 shrink-0 rounded-full bg-[var(--apds-acc,#2563eb)]"
+                          className="mt-1.5 size-2 shrink-0 rounded-full bg-[var(--ap-accent)]"
                         />
                       )}
                     </button>
@@ -455,16 +455,16 @@ export function NotificationBell({
         aria-haspopup="dialog"
         onClick={() => setOpen((o) => !o)}
         className={cx(
-          'relative inline-flex size-10 items-center justify-center rounded-md border border-[var(--apds-line,#d4d4d8)]',
+          'relative inline-flex size-10 items-center justify-center rounded-md border border-[var(--ap-border)]',
           hoverBg,
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--apds-acc,#2563eb)]',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-accent)]',
         )}
       >
         <BellIcon className="size-5" aria-hidden />
         {unread > 0 && (
           <span
             aria-hidden
-            className="absolute -top-1.5 -right-1.5 min-w-5 rounded-full bg-[var(--apds-bad,#b91c1c)] px-1 text-center text-xs leading-5 font-semibold text-white"
+            className="absolute -top-1.5 -right-1.5 min-w-5 rounded-full bg-[var(--ap-danger)] px-1 text-center text-xs leading-5 font-semibold text-white"
           >
             {unread > 99 ? '99+' : unread}
           </span>

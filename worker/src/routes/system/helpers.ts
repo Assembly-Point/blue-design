@@ -1,5 +1,5 @@
 import { createRoute, type z } from '@hono/zod-openapi';
-import type { Context, MiddlewareHandler } from 'hono';
+import type { Context } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import type { SystemEnv } from '../../lib/system/env';
 import { type Resolved, resolveSession, SESSION_COOKIE } from '../../lib/system/sessions';
@@ -29,11 +29,4 @@ export const clearSessionCookie = (c: Ctx) =>
 export const sessionOf = (c: Ctx): Promise<Resolved> =>
   resolveSession(c.env, getCookie(c, SESSION_COOKIE));
 
-/** Blocks cross-site writes: a browser always sends Origin on them, and it must be ours. */
-export const sameOrigin: MiddlewareHandler<SysEnv> = async (c, next) => {
-  if (['GET', 'HEAD', 'OPTIONS'].includes(c.req.method)) return next();
-  const origin = c.req.header('origin');
-  if (origin && origin !== new URL(c.req.url).origin)
-    return c.json({ error: 'Cross-site request refused' }, 403);
-  return next();
-};
+export { csrf as sameOrigin } from '../../lib/security';

@@ -22,5 +22,6 @@
   "kv_namespaces": [
     { "binding": "CACHE", "id": "bea16aad417d46eaa7158afcc324b6c8" }
   ],
+  "triggers": { "crons": ["*/5 * * * *"] },
   "observability": { "enabled": true }
 }

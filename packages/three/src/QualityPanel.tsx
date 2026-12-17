@@ -44,9 +44,9 @@ function copy() {
 }
 
 const box: React.CSSProperties = {
-  background: 'color-mix(in srgb, var(--apds-panel, #151b23) 92%, transparent)',
-  border: '1px solid var(--apds-line, #262e38)',
-  color: 'var(--apds-fg, #e6edf3)',
+  background: 'color-mix(in srgb, var(--ap-surface) 92%, transparent)',
+  border: '1px solid var(--ap-border)',
+  color: 'var(--ap-text)',
   borderRadius: 8,
   font: '12px/1.4 system-ui, sans-serif',
 };
@@ -64,7 +64,7 @@ function Seg<V extends string | number>({
 }) {
   return (
     <div style={{ display: 'grid', gap: 4 }}>
-      <span style={{ color: 'var(--apds-mute, #8b949e)' }}>{label}</span>
+      <span style={{ color: 'var(--ap-text-muted)' }}>{label}</span>
       <fieldset
         aria-label={label}
         style={{ display: 'flex', flexWrap: 'wrap', gap: 4, border: 0, margin: 0, padding: 0 }}
@@ -83,9 +83,9 @@ function Seg<V extends string | number>({
                 borderRadius: 6,
                 cursor: 'pointer',
                 font: 'inherit',
-                border: `1px solid ${sel ? 'var(--apds-acc, #2f81f7)' : 'var(--apds-line, #262e38)'}`,
-                background: sel ? 'var(--apds-acc, #2f81f7)' : 'transparent',
-                color: sel ? 'var(--apds-bg, #0d1117)' : 'inherit',
+                border: `1px solid ${sel ? 'var(--ap-accent)' : 'var(--ap-border)'}`,
+                background: sel ? 'var(--ap-accent)' : 'transparent',
+                color: sel ? 'var(--ap-bg)' : 'inherit',
               }}
             >
               {o.text}
@@ -235,7 +235,7 @@ export function QualityToast(): ReactNode {
           padding: '2px 8px',
           minHeight: 28,
           cursor: 'pointer',
-          color: 'var(--apds-acc, #2f81f7)',
+          color: 'var(--ap-accent)',
         }}
       >
         {T.undo}

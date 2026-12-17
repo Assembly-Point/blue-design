@@ -15,8 +15,8 @@ const sample = (id: string, name: string, radius: string, note: string): Registe
     <button
       type="button"
       style={{
-        background: 'var(--ap-acc, #2f81f7)',
-        color: 'var(--ap-acc-fg, #fff)',
+        background: 'var(--ap-accent)',
+        color: 'var(--ap-accent-text)',
         border: 0,
         padding: '0.6em 1.2em',
         borderRadius: radius,
@@ -30,6 +30,6 @@ const sample = (id: string, name: string, radius: string, note: string): Registe
 
 export const SAMPLE_VARIANTS: RegisteredVariant[] = [
   sample('square', 'Square', '2px', 'Sharp corners.'),
-  sample('rounded', 'Rounded', 'var(--ap-radius, 10px)', 'The radius of the active skin.'),
+  sample('rounded', 'Rounded', 'var(--ap-radius-md)', 'The radius of the active skin.'),
   sample('pill', 'Pill', '999px', 'Fully round ends.'),
 ];

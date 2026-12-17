@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@apds/ui": "*",
+    "lucide-react": "^1.94.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core.ts"
+  },
+  "name": "@apds/audio",
+  "peerDependencies": {
+    "react": "*",
+    "react-dom": "*"
+  },
+  "private": true,
+  "type": "module",
+  "version": "0.2.0"
+}

@@ -18,6 +18,11 @@ const routeTree = rootRoute.addChildren([
   createRoute({ getParentRoute: () => rootRoute, path: '/assistant', component: Assistant }),
   createRoute({
     getParentRoute: () => rootRoute,
+    path: '/audio',
+    component: lazyRouteComponent(() => import('./AudioDemo')),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
     path: '/3d',
     component: lazyRouteComponent(() => import('./Scene3D')),
   }),

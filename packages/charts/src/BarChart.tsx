@@ -60,7 +60,7 @@ export function BarChart({
                 <g key={b.id}>
                   <path
                     d={`M${x0},${y(0)}V${y(0) - h + r}Q${x0},${y(0) - h} ${x0 + r},${y(0) - h}H${x0 + band.width - r}Q${x0 + band.width},${y(0) - h} ${x0 + band.width},${y(0) - h + r}V${y(0)}Z`}
-                    fill="var(--apds-chart-1)"
+                    fill="var(--ap-chart-1)"
                     opacity={hot === null || hot === i ? 1 : 0.55}
                   />
                   {/* hit target wider than the mark */}
@@ -126,9 +126,9 @@ export function BarList({
       <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
         {data.map((d) => (
           <li key={d.id} className="flex flex-col gap-0.5 text-xs">
-            <div className="flex items-baseline justify-between gap-2 text-[var(--apds-fg)]">
+            <div className="flex items-baseline justify-between gap-2 text-[var(--ap-text)]">
               <span>{d.label}</span>
-              <span className="tabular-nums text-[var(--apds-mute)]">{format(d.value)}</span>
+              <span className="tabular-nums text-[var(--ap-text-muted)]">{format(d.value)}</span>
             </div>
             <div
               role="img"
@@ -137,7 +137,7 @@ export function BarList({
               style={{
                 width: `${(d.value / max) * 100}%`,
                 minWidth: d.value > 0 ? 4 : 0,
-                background: 'var(--apds-chart-1)',
+                background: 'var(--ap-chart-1)',
               }}
             />
           </li>
