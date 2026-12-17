@@ -4,6 +4,8 @@
 
 - The footer now floats over the bottom of every page with a details panel (version, build time, commit, connection and each health check) and clickable version and status. Pages no longer scroll into empty space sideways, and the component catalogue no longer stretches past the screen.
   fr: Le pied de page flotte maintenant en bas de chaque page avec un panneau de détails (version, date de compilation, révision, connexion et chaque vérification) et des éléments cliquables. Les pages ne défilent plus vers un espace vide sur le côté, et le catalogue des composants ne dépasse plus l'écran.
+- Buttons keep their size when their label changes (Copy for AI becoming Copied): the text shrinks or is cut instead, so the buttons around it no longer jump.
+  fr: Les boutons gardent leur taille quand leur texte change (Copier pour l’IA devenant Copié) : le texte rétrécit ou est coupé au lieu de faire bouger les boutons autour.
 - Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
   fr: L’accueil est maintenant sa propre page (/onboarding, une page par étape) au lieu d’une carte par-dessus chaque page, et chaque étape a un bouton Précédent à côté de Suivant.
 
