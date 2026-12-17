@@ -29,4 +29,5 @@
   2026-12-17 claude: import charts.css in the site so chart axis labels use theme text colour (readable in dark mode). apps/site/src/styles.css
 - 2026-12-17 claude: Chakra-style Switch, new Badge and Tabs in @apds/ui, demoed in Slider and Switch section (packages/ui/src/{Switch,Badge,Tabs}.tsx)
 2026-12-17 claude: side panel folders with href are links, About folder no longer duplicated (packages/ui/src/SidePanel.tsx, apps/site/src/nav.tsx)
+2026-12-17 claude: every side panel folder opens a /section/<id> page (SectionPage.tsx, nav.tsx, router.tsx, scripts/routes.mjs)
 2026-12-17 claude: agents now work on agent/<slug> branches and merge by PR (no push to main): CLAUDE.md, AGENTS.md

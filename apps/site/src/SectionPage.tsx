@@ -1,0 +1,41 @@
+/**
+ * SectionPage.tsx: the page a side panel folder opens when you click it.
+ * It lists the folder's children as cards, so every folder is a real page with its own URL.
+ */
+import type { SidePanelNode } from '@apds/ui';
+import { Link } from '@tanstack/react-router';
+import { useSiteT } from './i18n';
+import { navTree } from './nav';
+
+const find = (nodes: SidePanelNode[], id: string): SidePanelNode | undefined => {
+  for (const n of nodes) {
+    if (n.id === id) return n;
+    const hit = n.children && find(n.children, id);
+    if (hit) return hit;
+  }
+};
+
+export function SectionPage({ id }: { id: string }) {
+  const t = useSiteT();
+  const node = find(navTree(t), id);
+  if (!node) return null;
+  return (
+    <>
+      <h1 className="m-0 mb-6 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
+        {node.label}
+      </h1>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3.5">
+        {node.children?.map((c) => (
+          <Link
+            key={c.id}
+            to={c.href ?? '/'}
+            className="flex items-center gap-3 rounded-apds border border-line bg-panel p-[18px] font-semibold text-fg no-underline hover:border-acc"
+          >
+            <span className="text-acc">{c.icon}</span>
+            {c.label}
+          </Link>
+        ))}
+      </div>
+    </>
+  );
+}

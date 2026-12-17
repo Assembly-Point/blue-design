@@ -79,6 +79,7 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     id,
     label,
     children,
+    href: `/section/${id}`,
     icon: <Icon className="size-4 shrink-0" aria-hidden />,
   });
   return [
@@ -116,16 +117,19 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
         page('/settings/audio', tr('Site.Palette.Audio.Title'), Volume2),
       ]),
     ]),
-    folder(
-      'demo',
-      tr('Site.Demo.Label'),
-      FlaskConical,
-      DEMO_PAGES.map((p) => ({
-        id: `demo:${p.slug || 'components'}`,
-        label: tr(p.key),
-        href: demoHref(p),
-        icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
-      })),
-    ),
+    {
+      ...folder(
+        'demo',
+        tr('Site.Demo.Label'),
+        FlaskConical,
+        DEMO_PAGES.filter((p) => p.slug).map((p) => ({
+          id: `demo:${p.slug || 'components'}`,
+          label: tr(p.key),
+          href: demoHref(p),
+          icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
+        })),
+      ),
+      href: '/demo',
+    },
   ];
 }
