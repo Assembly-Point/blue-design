@@ -18,7 +18,7 @@
   color-scheme: dark;
 }
 
-:root[data-theme='light'] {
+:root[data-theme="light"] {
   --apds-bg: #ffffff;
   --apds-panel: #f6f8fa;
   --apds-line: #d8dee4;
@@ -44,7 +44,7 @@
   --color-bad: var(--apds-bad);
   --radius-apds: var(--apds-radius);
   --radius-apds-sm: var(--apds-radius-sm);
-  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html,

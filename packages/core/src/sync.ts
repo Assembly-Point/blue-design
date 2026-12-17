@@ -1,5 +1,5 @@
-import { createStore, type StoreApi } from 'zustand/vanilla';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { createStore, type StoreApi } from 'zustand/vanilla';
 
 export interface Entity {
   id: string;
@@ -42,7 +42,7 @@ export interface SyncState<T extends Entity, C, U> {
   lastSyncedAt: number | null;
 }
 
-export interface SyncActions<T extends Entity, C, U> {
+export interface SyncActions<C, U> {
   add(input: C): string;
   update(id: string, patch: U): void;
   remove(id: string): void;
@@ -54,9 +54,7 @@ export interface SyncActions<T extends Entity, C, U> {
   isPending(id: string): boolean;
 }
 
-export type SyncStore<T extends Entity, C, U> = StoreApi<
-  SyncState<T, C, U> & SyncActions<T, C, U>
->;
+export type SyncStore<T extends Entity, C, U> = StoreApi<SyncState<T, C, U> & SyncActions<C, U>>;
 
 export interface SyncOptions<T extends Entity, C, U> {
   /** Storage key, one per list. */
@@ -108,7 +106,7 @@ export function createSyncStore<T extends Entity, C, U>(o: SyncOptions<T, C, U>)
   let timer: ReturnType<typeof setTimeout> | undefined;
   let running = false;
 
-  const store = createStore<SyncState<T, C, U> & SyncActions<T, C, U>>()(
+  const store = createStore<SyncState<T, C, U> & SyncActions<C, U>>()(
     persist(
       (set, get) => {
         const schedule = () => {
@@ -240,7 +238,10 @@ export function createSyncStore<T extends Entity, C, U>(o: SyncOptions<T, C, U>)
       },
       {
         name: `apds:${o.name}`,
-        storage: createJSONStorage(() => o.storage ?? (globalThis as { localStorage?: Storage }).localStorage ?? memoryStorage()),
+        storage: createJSONStorage(
+          () =>
+            o.storage ?? (globalThis as { localStorage?: Storage }).localStorage ?? memoryStorage(),
+        ),
         partialize: (s) => ({ items: s.items, confirmed: s.confirmed, outbox: s.outbox }),
         onRehydrateStorage: () => (state) => {
           if (state?.outbox.length) void state.flush(true);

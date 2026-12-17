@@ -5,6 +5,13 @@
     "jsx": "react-jsx",
     "types": ["vite/client", "node"]
   },
-  "include": ["packages", "apps", "scripts/*.ts", "vitest.config.ts", "playwright.config.ts", "e2e"],
+  "include": [
+    "packages",
+    "apps",
+    "scripts/*.ts",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "e2e"
+  ],
   "exclude": ["node_modules", "dist"]
 }

@@ -23,6 +23,7 @@ export function Dialog({ open, onClose, title, children, className }: DialogProp
   }, [open]);
 
   return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: Escape already closes the native dialog
     <dialog
       ref={ref}
       aria-label={title}
@@ -40,7 +41,12 @@ export function Dialog({ open, onClose, title, children, className }: DialogProp
         <div className="p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="m-0 text-lg font-semibold">{title}</h2>
-            <Button variant="ghost" icon={<X className="size-4" />} aria-label="Close" onClick={onClose} />
+            <Button
+              variant="ghost"
+              icon={<X className="size-4" />}
+              aria-label="Close"
+              onClick={onClose}
+            />
           </div>
           {children}
         </div>

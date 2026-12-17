@@ -75,7 +75,7 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
         <ChevronDown className="size-4" aria-hidden />
       </Button>
       {open && (
-        <ul
+        <div
           id={listId}
           role="menu"
           className={cn(
@@ -84,24 +84,23 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
           )}
         >
           {items.map((item, i) => (
-            <li key={item.id} role="none">
-              <button
-                type="button"
-                role="menuitem"
-                onMouseEnter={() => setActive(i)}
-                onClick={() => choose(item)}
-                className={cn(
-                  'flex w-full cursor-pointer items-center gap-2 rounded-apds-sm border-0 bg-transparent px-2.5 py-1.5 text-left text-sm',
-                  item.danger ? 'text-bad' : 'text-fg',
-                  i === active && 'bg-fg/10',
-                )}
-              >
-                {item.icon}
-                {item.label}
-              </button>
-            </li>
+            <button
+              key={item.id}
+              type="button"
+              role="menuitem"
+              onMouseEnter={() => setActive(i)}
+              onClick={() => choose(item)}
+              className={cn(
+                'flex w-full cursor-pointer items-center gap-2 rounded-apds-sm border-0 bg-transparent px-2.5 py-1.5 text-left text-sm',
+                item.danger ? 'text-bad' : 'text-fg',
+                i === active && 'bg-fg/10',
+              )}
+            >
+              {item.icon}
+              {item.label}
+            </button>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

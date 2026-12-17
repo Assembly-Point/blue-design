@@ -1,5 +1,5 @@
 import type { CreateItem, Item, UpdateItem } from './schemas';
-import { createSyncStore, TransportError, type SyncOptions, type Transport } from './sync';
+import { createSyncStore, type SyncOptions, type Transport, TransportError } from './sync';
 
 /** fetch-based transport for the Worker's /items API. */
 export function itemsTransport(
@@ -17,12 +17,17 @@ export function itemsTransport(
       throw new TransportError('Network unreachable', true);
     }
     if (res.ok) return (res.status === 204 ? undefined : await res.json()) as R;
-    throw new TransportError(`Server answered ${res.status}`, res.status >= 500 || res.status === 429);
+    throw new TransportError(
+      `Server answered ${res.status}`,
+      res.status >= 500 || res.status === 429,
+    );
   }
   return {
     list: () => call<Item[]>('/items'),
-    create: (id, input) => call<Item>('/items', { method: 'POST', body: JSON.stringify({ ...input, id }) }),
-    update: (id, patch) => call<Item>(`/items/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
+    create: (id, input) =>
+      call<Item>('/items', { method: 'POST', body: JSON.stringify({ ...input, id }) }),
+    update: (id, patch) =>
+      call<Item>(`/items/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
     remove: (id) => call<void>(`/items/${id}`, { method: 'DELETE' }),
   };
 }

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-17
+
 - Add the chosen stack, offline-first, optimistic updates, notifications, fuzzy search and the all-features demo app to the roadmap.
   fr: Ajout de la pile technique choisie, du hors-ligne, des mises à jour optimistes, des notifications, de la recherche floue et de l’appli de démo complète à la feuille de route.
 - Launch the Assembly Point Design System site at alderoberge.com/design with Philosophy, Elements, Components, Systems, Roadmap and Status pages.

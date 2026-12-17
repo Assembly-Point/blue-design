@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { memoryStorage, createSyncStore, TransportError, backoffDelay, type Transport } from './sync';
+import {
+  backoffDelay,
+  createSyncStore,
+  memoryStorage,
+  type Transport,
+  TransportError,
+} from './sync';
 
 interface Todo {
   id: string;

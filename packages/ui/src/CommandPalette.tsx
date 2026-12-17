@@ -68,7 +68,6 @@ export function CommandPalette({ commands, placeholder = 'Type a command' }: Com
       <div className="flex items-center gap-2 rounded-apds-sm border border-line bg-bg px-2.5 focus-within:border-acc">
         <Search className="size-4 text-mute" aria-hidden />
         <input
-          // biome-ignore lint/a11y/noAutofocus: a palette exists to be typed in at once
           autoFocus
           value={query}
           placeholder={placeholder}
@@ -92,12 +91,13 @@ export function CommandPalette({ commands, placeholder = 'Type a command' }: Com
           className="min-w-0 flex-1 border-0 bg-transparent py-2 text-sm text-fg outline-none placeholder:text-mute"
         />
       </div>
-      <ul className="m-0 mt-2 max-h-72 list-none overflow-auto p-0" role="listbox">
+      <ul className="m-0 mt-2 max-h-72 list-none overflow-auto p-0">
         {results.length === 0 && <li className="px-2 py-3 text-sm text-mute">No match</li>}
         {results.map((r, i) => (
-          <li key={r.item.id} role="option" aria-selected={i === active}>
+          <li key={r.item.id}>
             <button
               type="button"
+              aria-current={i === active || undefined}
               onMouseEnter={() => setActive(i)}
               onClick={() => run(r.item)}
               className={cn(

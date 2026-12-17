@@ -84,7 +84,10 @@ function ToastItem({ toast }: { toast: Notice }) {
 export function Toaster() {
   const toasts = useNotifications((s) => s.toasts);
   return (
-    <div className="pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col gap-2" aria-live="polite">
+    <div
+      className="pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col gap-2"
+      aria-live="polite"
+    >
       {toasts.map((t) => (
         <ToastItem key={t.id} toast={t} />
       ))}
