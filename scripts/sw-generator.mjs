@@ -49,6 +49,31 @@ self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (e) {
+    payload = {};
+  }
+  const title = payload.title || 'APDS';
+  const options = { body: payload.body || '', data: { url: payload.url || SCOPE } };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  let target = new URL((event.notification.data && event.notification.data.url) || SCOPE, self.location.origin);
+  if (target.origin !== self.location.origin) target = new URL(SCOPE, self.location.origin);
+  const href = target.href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      const open = clients.find((client) => client.url === href && 'focus' in client);
+      return open ? open.focus() : self.clients.openWindow(href);
+    }),
+  );
+});
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;

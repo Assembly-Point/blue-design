@@ -14,7 +14,7 @@ const LEVEL_CLASS: Record<LogEntry['level'], string> = {
 };
 
 /** Clears the console buffer and offers Undo for a few seconds; Undo puts the lines back. */
-function clearWithUndo(title: string, undoLabel: string): void {
+export function clearWithUndo(title: string, undoLabel: string): void {
   const saved = consoleBuffer.entries();
   if (saved.length === 0) return;
   consoleBuffer.clear();

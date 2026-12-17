@@ -29,6 +29,7 @@ export function useShortcutSync(): void {
   const bindings = useShortcuts();
   const id = profileIdOf(profile.profile.name);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: every bindings change must re-run the sync
   useEffect(() => {
     if (!signedIn) return;
     let cancelled = false;
@@ -36,7 +37,6 @@ export function useShortcutSync(): void {
     return () => {
       cancelled = true;
     };
-    // bindings is a dependency on purpose: every change re-runs the sync.
   }, [signedIn, id, bindings]);
 }
 

@@ -9,6 +9,7 @@
 
 const RECORD_SIZE = 4096;
 const enc = new TextEncoder();
+type EcdhKeyDeriveParams = Parameters<SubtleCrypto['deriveBits']>[0];
 
 /** Decodes a base64url string (with or without padding) into bytes. */
 export function b64uToBytes(s: string): Uint8Array {
@@ -35,7 +36,9 @@ function concat(...parts: Uint8Array[]): Uint8Array {
 }
 
 async function hkdf(salt: Uint8Array, ikm: Uint8Array, info: Uint8Array, length: number) {
-  const key = await crypto.subtle.importKey('raw', ikm as BufferSource, 'HKDF', false, ['deriveBits']);
+  const key = await crypto.subtle.importKey('raw', ikm as BufferSource, 'HKDF', false, [
+    'deriveBits',
+  ]);
   const bits = await crypto.subtle.deriveBits(
     { name: 'HKDF', hash: 'SHA-256', salt: salt as BufferSource, info: info as BufferSource },
     key,
@@ -67,20 +70,26 @@ export async function encryptPayload(
 ): Promise<Uint8Array> {
   const uaPublic = b64uToBytes(keys.p256dh);
   const authSecret = b64uToBytes(keys.auth);
-  const ecdh = { name: 'ECDH', namedCurve: 'P-256' };
+  const ecdh = { name: 'ECDH', namedCurve: 'P-256' } as const;
 
   let local = options.local;
   if (!local) {
     const pair = (await crypto.subtle.generateKey(ecdh, true, ['deriveBits'])) as CryptoKeyPair;
     local = {
       privateKey: pair.privateKey,
-      publicRaw: new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)),
+      publicRaw: new Uint8Array(
+        (await crypto.subtle.exportKey('raw', pair.publicKey)) as ArrayBuffer,
+      ),
     };
   }
 
   const uaKey = await crypto.subtle.importKey('raw', uaPublic as BufferSource, ecdh, false, []);
   const ecdhSecret = new Uint8Array(
-    await crypto.subtle.deriveBits({ name: 'ECDH', public: uaKey }, local.privateKey, 256),
+    await crypto.subtle.deriveBits(
+      { name: 'ECDH', public: uaKey } as unknown as EcdhKeyDeriveParams,
+      local.privateKey,
+      256,
+    ),
   );
 
   const keyInfo = concat(enc.encode('WebPush: info\0'), uaPublic, local.publicRaw);
@@ -90,10 +99,16 @@ export async function encryptPayload(
   const cek = await hkdf(salt, ikm, enc.encode('Content-Encoding: aes128gcm\0'), 16);
   const nonce = await hkdf(salt, ikm, enc.encode('Content-Encoding: nonce\0'), 12);
 
-  const aesKey = await crypto.subtle.importKey('raw', cek as BufferSource, 'AES-GCM', false, ['encrypt']);
+  const aesKey = await crypto.subtle.importKey('raw', cek as BufferSource, 'AES-GCM', false, [
+    'encrypt',
+  ]);
   const padded = concat(plaintext, new Uint8Array([0x02]));
   const ciphertext = new Uint8Array(
-    await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce as BufferSource }, aesKey, padded as BufferSource),
+    await crypto.subtle.encrypt(
+      { name: 'AES-GCM', iv: nonce as BufferSource },
+      aesKey,
+      padded as BufferSource,
+    ),
   );
 
   const rs = new Uint8Array(4);

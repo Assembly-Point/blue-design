@@ -1,5 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { app, BASE } from '../app';
+import { b64uToBytes, bytesToB64u } from '../lib/push/encrypt';
+import { vapidAuthorization } from '../lib/push/vapid';
 import type { SystemEnv } from '../lib/system/env';
 import { fakeEnv } from '../lib/system/testing';
 import { subscriptionKey } from './push';
@@ -49,15 +51,16 @@ describe('POST /push/subscribe', () => {
 
 /* Route tests for the send side: a real P-256 pair signs the VAPID token, and fetch is faked per endpoint. */
 async function vapidKeys() {
-  const pair = (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, [
-    'sign',
-    'verify',
-  ])) as CryptoKeyPair;
+  const pair = (await crypto.subtle.generateKey(
+    { name: 'ECDSA', namedCurve: 'P-256' } as const,
+    true,
+    ['sign', 'verify'],
+  )) as CryptoKeyPair;
   const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
-  const pub = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey));
+  const pub = new Uint8Array((await crypto.subtle.exportKey('raw', pair.publicKey)) as ArrayBuffer);
   return {
-    publicKey: Buffer.from(pub).toString('base64url'),
-    privateKey: jwk.d as string,
+    publicKey: bytesToB64u(pub),
+    privateKey: (jwk as JsonWebKey).d as string,
     pair,
   };
 }
@@ -147,31 +150,61 @@ describe('POST /push/send', () => {
     const res = await send('admin-token');
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ sent: 1, removed: 1, failed: 1 });
-    expect(calls.map((c) => c.url).sort()).toEqual(Object.values(subs).map((s) => s.endpoint).sort());
+    expect(calls.map((c) => c.url).sort()).toEqual(
+      Object.values(subs)
+        .map((s) => s.endpoint)
+        .sort(),
+    );
 
     const ok = calls.find((c) => c.url.endsWith('/ok'));
     const headers = ok?.init.headers as Record<string, string>;
     expect(headers['content-encoding']).toBe('aes128gcm');
     expect(headers.authorization).toMatch(/^vapid t=[\w-]+\.[\w-]+\.[\w-]+, k=/);
     expect(await env.CACHE.get(await subscriptionKey(subs.gone.endpoint))).toBeNull();
-    expect(await env.CACHE.get(await subscriptionKey(subs.broken.endpoint), 'json')).toEqual(subs.broken);
+    expect(await env.CACHE.get(await subscriptionKey(subs.broken.endpoint), 'json')).toEqual(
+      subs.broken,
+    );
   });
 
   it('signs the VAPID token with the configured key', async () => {
     const keys = await vapidKeys();
-    const { signedVapidCheck } = await import('./push.vapid-check');
-    expect(await signedVapidCheck(keys)).toBe(true);
+    const auth = await vapidAuthorization(
+      'https://push.example.test/x',
+      {
+        publicKey: keys.publicKey,
+        privateKey: keys.privateKey,
+        subject: 'mailto:ops@example.test',
+      },
+      1000,
+    );
+    const [header = '', claims = '', signature = ''] = auth
+      .slice('vapid t='.length, auth.indexOf(', k='))
+      .split('.');
+    const valid = await crypto.subtle.verify(
+      { name: 'ECDSA', hash: 'SHA-256' },
+      keys.pair.publicKey,
+      b64uToBytes(signature),
+      new TextEncoder().encode(`${header}.${claims}`),
+    );
+    expect(valid).toBe(true);
+    expect(JSON.parse(new TextDecoder().decode(b64uToBytes(claims)))).toEqual({
+      aud: 'https://push.example.test',
+      exp: 1000 + 12 * 60 * 60,
+      sub: 'mailto:ops@example.test',
+    });
   });
 });
 
 /** Subscription keys for a fake browser: a real P-256 point, and a 16-byte auth secret. */
 async function subscriptionKeysFor() {
-  const pair = (await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, [
-    'deriveBits',
-  ])) as CryptoKeyPair;
-  const raw = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey));
+  const pair = (await crypto.subtle.generateKey(
+    { name: 'ECDH', namedCurve: 'P-256' } as const,
+    true,
+    ['deriveBits'],
+  )) as CryptoKeyPair;
+  const raw = new Uint8Array((await crypto.subtle.exportKey('raw', pair.publicKey)) as ArrayBuffer);
   return {
-    p256dh: Buffer.from(raw).toString('base64url'),
-    auth: Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString('base64url'),
+    p256dh: bytesToB64u(raw),
+    auth: bytesToB64u(crypto.getRandomValues(new Uint8Array(16))),
   };
 }

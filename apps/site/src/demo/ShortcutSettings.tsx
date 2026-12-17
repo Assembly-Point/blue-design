@@ -5,6 +5,7 @@
  * Context: the bindings live in shortcutStore.ts and are read by the global listeners, so a change
  * applies at once. Esc cancels a recording, so Esc itself cannot be bound.
  */
+import { toasts } from '@apds/feedback';
 import { Button } from '@apds/ui';
 import { Keyboard, RotateCcw, Undo2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -21,6 +22,12 @@ import {
   useCanUndoShortcutReset,
   useShortcuts,
 } from '../shortcutStore';
+
+/** Resets now and offers Undo in a toast; Undo puts back the bindings from before the reset. */
+function resetWithUndo(title: string, undoLabel: string, action?: ShortcutAction): void {
+  resetShortcut(action);
+  toasts.undoable({ title, label: undoLabel, onUndo: undoShortcutReset });
+}
 
 export function ShortcutSettings() {
   const t = useShortcutT();
@@ -71,7 +78,10 @@ export function ShortcutSettings() {
               {t('record')}
             </Button>
             {isShortcutCustom(action) && (
-              <Button icon={<RotateCcw size={16} />} onClick={() => resetShortcut(action)}>
+              <Button
+                icon={<RotateCcw size={16} />}
+                onClick={() => resetWithUndo(t('Shortcut.Reset.Done'), t('reset.undo'), action)}
+              >
                 {t('reset')}
               </Button>
             )}
@@ -80,7 +90,10 @@ export function ShortcutSettings() {
       ))}
       {SHORTCUT_ACTIONS.some(isShortcutCustom) && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          <Button icon={<RotateCcw size={16} />} onClick={() => resetShortcut()}>
+          <Button
+            icon={<RotateCcw size={16} />}
+            onClick={() => resetWithUndo(t('Shortcut.Reset.Done'), t('reset.undo'))}
+          >
             {t('reset.all')}
           </Button>
         </div>

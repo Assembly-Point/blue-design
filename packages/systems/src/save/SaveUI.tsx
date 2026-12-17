@@ -24,9 +24,10 @@ import {
 } from 'lucide-react';
 import { useStore } from 'zustand';
 import { Btn, card, type Lang, tk } from '../kit';
+import { mergeHistory } from './history-merge';
 import type { SaveManager } from './manager';
 import { SAVE_LABEL_KEY, type SaveMsgKey, saveLabel, useT } from './status';
-import type { TargetKind } from './types';
+import type { RemoteRevision, TargetKind } from './types';
 
 const TONE = { ok: 'ok', warn: 'warn', bad: 'bad', busy: 'mute' } as const;
 
@@ -113,30 +114,39 @@ const KIND_LABEL: Record<TargetKind, SaveMsgKey> = {
 
 export interface HistoryListProps extends SaveStatusProps {
   onRestore?: (docData: string) => void;
+  /** Server versions, shown with the local ones when the person is signed in. */
+  remote?: RemoteRevision[];
 }
 
 /** Version history, newest first. A restore never loads silently: the app decides in `onRestore`. */
-export function HistoryList({ manager, lang = 'fr', onRestore }: HistoryListProps) {
+export function HistoryList({ manager, lang = 'fr', onRestore, remote = [] }: HistoryListProps) {
   const t = useT(lang);
   const history = useStore(manager.store, (s) => s.history);
-  if (history.length === 0)
+  const rows = mergeHistory(
+    history.map((h) => ({ id: h.id, savedAt: h.savedAt, size: h.size })),
+    remote,
+  );
+  if (rows.length === 0)
     return <p style={{ color: tk('mute'), fontSize: 13 }}>{t('Save.History.Empty')}</p>;
   return (
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 }}>
-      {history.map((h) => (
+      {rows.map((r) => (
         <li
-          key={h.id}
+          key={r.key}
           style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'space-between' }}
         >
           <span style={{ fontSize: 13 }}>
             <History size={14} aria-hidden style={{ verticalAlign: -2, marginRight: 6 }} />
-            {new Date(h.savedAt).toLocaleString(lang)} · {h.size} o
+            {new Date(r.savedAt).toLocaleString(lang)} · {r.size} o ·{' '}
+            {t(r.source === 'server' ? 'Save.History.Source.Server' : 'Save.History.Source.Local')}
           </span>
-          <Btn
-            icon={<RotateCcw size={14} />}
-            aria-label={t('Save.History.Restore.Label')}
-            onClick={() => onRestore?.(h.doc.data)}
-          />
+          {r.localId && (
+            <Btn
+              icon={<RotateCcw size={14} />}
+              aria-label={t('Save.History.Restore.Label')}
+              onClick={() => onRestore?.(manager.restore(r.localId as string)?.data ?? '')}
+            />
+          )}
         </li>
       ))}
       {manager.dropped > 0 && (
@@ -151,6 +161,7 @@ export interface BackupPanelProps extends SaveStatusProps {
   onExport?: () => void;
   onConnect?: (kind: TargetKind) => void;
   onRestore?: (docData: string) => void;
+  remote?: RemoteRevision[];
   /** "stacked" shows history under the targets; "compact" hides it behind a details toggle. */
   layout?: 'stacked' | 'compact';
 }
@@ -163,12 +174,15 @@ export function BackupPanel({
   onExport,
   onConnect,
   onRestore,
+  remote,
   layout = 'stacked',
 }: BackupPanelProps) {
   const t = useT(lang);
   const targets = useStore(manager.store, (s) => s.targets);
   const kinds = (['local', 'cloud', 'drive'] as TargetKind[]).filter((k) => targets[k]);
-  const history = <HistoryList manager={manager} lang={lang} onRestore={onRestore} />;
+  const history = (
+    <HistoryList manager={manager} lang={lang} onRestore={onRestore} remote={remote} />
+  );
   return (
     <section aria-label={t('Save.Backup.Title')} style={{ ...card, display: 'grid', gap: 12 }}>
       <header

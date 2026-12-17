@@ -20,6 +20,7 @@ import {
   revokeSessions,
   updateDisplayName,
 } from '../../lib/system/sessions';
+import { revokeGoogleGrants, revokeGoogleGrantsForUser } from '../../lib/system/token-vault';
 import {
   clearSessionCookie,
   json,
@@ -88,6 +89,7 @@ accountRouter.openapi(
     const { id } = c.req.valid('param');
     const mine = await listUserSessions(c.env, s.active.sub, s.active.sid);
     if (!mine.some((m) => m.id === id)) return c.json({ error: 'Session not found' }, 404);
+    await revokeGoogleGrants(c.env, [id]);
     const revoked = await revokeSessions(c.env, [id]);
     if (id === s.active.sid) {
       const rest = s.accounts.filter((a) => a.sid !== id);
@@ -113,6 +115,7 @@ accountRouter.openapi(
   async (c) => {
     const s = await sessionOf(c);
     if (!s.active) return c.json({ error: 'Not signed in' }, 401);
+    await revokeGoogleGrantsForUser(c.env, s.active.sub);
     const revoked = await revokeAllForUser(c.env, s.active.sub);
     const rest = s.accounts.filter((a) => a.sub !== s.active?.sub);
     const cookie = await cookieFor(c.env, rest, rest[0]?.sid ?? '');

@@ -28,6 +28,7 @@ import { type MsgKey, useT } from './catalog';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { GoogleSignInButton } from './GoogleSignIn';
 import { Btn } from './parts';
+import { ConnectedServices, NewDeviceBanner, SignInHistory } from './SecurityExtras';
 import './security.css';
 
 /** Account, accounts on this browser, and every session with revoke. Mobile first, tokens only. */
@@ -52,6 +53,7 @@ export function SecurityPanel() {
   }
   return (
     <section className="aps-security" aria-label={t('Menu.Settings.Security.Title')}>
+      <NewDeviceBanner t={t} />
       <Group icon={<ShieldCheck size={16} />} title={t('Menu.Settings.Security.Account.Title')}>
         <AccountRow account={data.account} t={t} />
       </Group>
@@ -66,6 +68,8 @@ export function SecurityPanel() {
         </Group>
       )}
       <SessionsGroup t={t} />
+      <SignInHistory t={t} />
+      <ConnectedServices t={t} />
       <div className="aps-security-actions">
         <SignOutButton t={t} />
         <DeleteAccountButton t={t} />

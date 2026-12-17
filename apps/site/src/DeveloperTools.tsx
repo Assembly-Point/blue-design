@@ -14,7 +14,9 @@
 import { Badge, Button, Switch } from '@apds/ui';
 import { Link } from '@tanstack/react-router';
 import { useState, useSyncExternalStore } from 'react';
+import { clearWithUndo } from './ConsolePanel';
 import { consoleBuffer, entriesToText, LOG_LEVELS, type LogLevel } from './debugLog';
+import { useSiteT } from './i18n';
 import { setShowIds, useLabs } from './labs';
 import { useLabsT } from './labs.i18n';
 
@@ -30,6 +32,7 @@ function copy(text: string): void {
 
 export function DeveloperToolsPage() {
   const t = useLabsT();
+  const siteT = useSiteT();
   const labs = useLabs();
   const entries = useSyncExternalStore(
     consoleBuffer.subscribe,
@@ -115,7 +118,12 @@ export function DeveloperToolsPage() {
           <Button variant="ghost" onClick={() => copy(entriesToText(shown))}>
             {t('labs.log.copy')}
           </Button>
-          <Button variant="ghost" onClick={() => consoleBuffer.clear()}>
+          <Button
+            variant="ghost"
+            onClick={() =>
+              clearWithUndo(siteT('Site.Tests.Console.Cleared'), siteT('Site.Tests.Console.Undo'))
+            }
+          >
             {t('labs.log.clear')}
           </Button>
         </div>

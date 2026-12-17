@@ -10,6 +10,9 @@
   inset-block-start: 0;
   inset-inline-start: 0;
   z-index: 9999;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 0 3px;
   font:
     10px / 1.4 ui-monospace,

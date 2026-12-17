@@ -52,6 +52,12 @@ function stamp(root: ParentNode): void {
       text: el.textContent ?? '',
     });
     el.dataset.idAuto = '';
+    // The label is absolute: anchor it to its own element. position: relative with no offsets
+    // does not move anything, so the layout stays the same.
+    if (getComputedStyle(el).position === 'static') {
+      el.style.position = 'relative';
+      el.dataset.idPos = '';
+    }
   }
 }
 
@@ -66,6 +72,10 @@ export function applyShowIds(on: boolean): void {
     for (const el of document.querySelectorAll<HTMLElement>('[data-id-auto]')) {
       delete el.dataset.id;
       delete el.dataset.idAuto;
+    }
+    for (const el of document.querySelectorAll<HTMLElement>('[data-id-pos]')) {
+      el.style.position = '';
+      delete el.dataset.idPos;
     }
     return;
   }

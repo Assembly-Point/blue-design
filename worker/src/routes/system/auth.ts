@@ -14,10 +14,12 @@ import {
   finishGoogleSignIn,
   isAdmin,
   isConfigured,
+  isPopupState,
   NotAllowedError,
   SignInError,
   startGoogleSignIn,
 } from '../../lib/system/google';
+import { popupResultPage, type SignInStatus } from '../../lib/system/popup';
 import { ErrorBody, MeSchema, OkSchema, SwitchBodySchema } from '../../lib/system/schemas';
 import {
   cookieFor,
@@ -26,6 +28,8 @@ import {
   SESSION_COOKIE,
   STATE_COOKIE,
 } from '../../lib/system/sessions';
+import { revokeGoogleGrants, saveGrant } from '../../lib/system/token-vault';
+import { recordSignInFor } from './device';
 import {
   COOKIE_PATH,
   clearSessionCookie,
@@ -49,7 +53,15 @@ authRouter.openapi(
     path: '/auth/login',
     tags: ['Auth'],
     summary: 'Start Google sign-in (redirects to Google; PKCE, state cookie)',
-    request: { query: z.object({ returnTo: z.string().optional() }) },
+    request: {
+      query: z.object({
+        returnTo: z.string().optional(),
+        /** "1" runs the sign-in in a popup that reports back to the opener. */
+        popup: z.string().optional(),
+        /** "1" shows the account chooser and asks consent (Add account). */
+        addAccount: z.string().optional(),
+      }),
+    },
     responses: {
       302: { description: 'Redirect to Google' },
       503: { description: 'Sign-in is not configured', ...json(ErrorBody) },
@@ -58,10 +70,12 @@ authRouter.openapi(
   async (c) => {
     if (!isConfigured(c.env))
       return c.json({ error: 'Sign-in is not set up on the server yet' }, 503);
+    const q = c.req.valid('query');
     const { location, state } = await startGoogleSignIn(
       c.env,
       new URL(c.req.url).origin,
-      c.req.valid('query').returnTo ?? null,
+      q.returnTo ?? null,
+      { popup: q.popup === '1', addAccount: q.addAccount === '1' },
     );
     setCookie(c, STATE_COOKIE, state, {
       httpOnly: true,
@@ -88,22 +102,29 @@ authRouter.openapi(
     const url = new URL(c.req.url);
     const stateCookie = getCookie(c, STATE_COOKIE) ?? '';
     deleteCookie(c, STATE_COOKIE, { path: `${COOKIE_PATH}/auth` });
+    const popup = await isPopupState(c.env, url.searchParams.get('state'));
+    /** A popup cannot redirect its opener, so it answers with a page that posts the result back. */
+    const finish = (status: SignInStatus, redirectTo: string) =>
+      popup
+        ? c.html(popupResultPage(url.origin, status), 200, { 'Cache-Control': 'no-store' })
+        : c.redirect(redirectTo, 302);
     try {
-      const { identity, ret } = await finishGoogleSignIn(c.env, url, stateCookie);
-      const { cookie } = await createSession(
+      const { identity, ret, grant } = await finishGoogleSignIn(c.env, url, stateCookie);
+      const { cookie, sid } = await createSession(
         c.env,
         identity,
         c.req.header('user-agent') ?? null,
         getCookie(c, SESSION_COOKIE),
       );
       setSessionCookie(c, cookie);
-      return c.redirect(ret, 302);
+      await recordSignInFor(c, identity.sub);
+      // Keeps the Google grant on the session row (encrypted). Skipped without SESSION_ENC_KEY.
+      await saveGrant(c.env, sid, grant);
+      return finish('ok', ret);
     } catch (e) {
       if (!(e instanceof NotAllowedError) && !(e instanceof SignInError)) console.error(e);
-      return c.redirect(
-        `/design/?signin=${e instanceof NotAllowedError ? 'denied' : 'failed'}`,
-        302,
-      );
+      const status: SignInStatus = e instanceof NotAllowedError ? 'denied' : 'failed';
+      return finish(status, `/design/?signin=${status}`);
     }
   },
 );
@@ -169,6 +190,7 @@ authRouter.openapi(
       clearSessionCookie(c);
       return c.json({ ok: true as const, revoked: 0 }, 200);
     }
+    await revokeGoogleGrants(c.env, [s.active.sid]);
     const revoked = await revokeSessions(c.env, [s.active.sid]);
     const rest = s.accounts.filter((a) => a.sid !== s.active?.sid);
     const cookie = await cookieFor(c.env, rest, rest[0]?.sid ?? '');

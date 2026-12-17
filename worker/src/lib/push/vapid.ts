@@ -53,7 +53,11 @@ export async function vapidAuthorization(
     ['sign'],
   );
   const signature = new Uint8Array(
-    await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, enc.encode(`${header}.${claims}`)),
+    await crypto.subtle.sign(
+      { name: 'ECDSA', hash: 'SHA-256' },
+      key,
+      enc.encode(`${header}.${claims}`),
+    ),
   );
   return `vapid t=${header}.${claims}.${bytesToB64u(signature)}, k=${config.publicKey}`;
 }

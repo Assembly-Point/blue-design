@@ -148,3 +148,30 @@ export const BuildSchema = z
     runUnavailable: z.string().nullable().describe('Why `run` is null, when it is'),
   })
   .openapi('Build');
+
+export const SignInListSchema = z
+  .object({
+    signIns: z.array(
+      z.object({
+        id: z.string(),
+        at: z.number(),
+        device: z.string(),
+        isNewDevice: z.boolean(),
+      }),
+    ),
+    alert: z.boolean(),
+    alertId: z.string().nullable(),
+  })
+  .openapi('SignInList');
+export const ConnectionListSchema = z
+  .object({
+    connections: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        scopes: z.array(z.string()),
+        connectedAt: z.number(),
+      }),
+    ),
+  })
+  .openapi('ConnectionList');

@@ -50,6 +50,7 @@ export {
   showSystemNotification,
 } from './push';
 export {
+  PUSH_API_BASE,
   type PushManagerLike,
   type PushSub,
   type PushSubscriptionJSON,
@@ -80,4 +81,13 @@ export {
   type ToastStore,
   toasts,
 } from './toasts';
+export {
+  createUndoStore,
+  type JsonValue,
+  MAX_UNDOS,
+  registerUndoHandler,
+  UNDO_TTL_MS,
+  type UndoEntry,
+  type UndoStore,
+} from './undoStore';
 export { type PushStatus, usePushSubscription } from './usePushSubscription';

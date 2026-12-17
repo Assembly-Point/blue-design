@@ -40,7 +40,7 @@ export function Layout() {
 
   // Closes the drawer on each route change. The title and og/twitter tags come from <Meta> below.
   useEffect(() => {
-    setOpen(false);
+    if (path) setOpen(false);
   }, [path]);
 
   // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.

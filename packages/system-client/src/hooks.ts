@@ -38,6 +38,8 @@ const DEFAULT = createSystemClient();
 export const systemKeys = {
   me: ['system', 'me'] as const,
   sessions: ['system', 'sessions'] as const,
+  signIns: ['system', 'sign-ins'] as const,
+  connections: ['system', 'connections'] as const,
   roadmap: (status?: RoadmapStatusValue) => ['system', 'roadmap', status ?? 'all'] as const,
   status: ['system', 'status'] as const,
   build: ['system', 'build'] as const,
@@ -51,6 +53,16 @@ export const useMe = () => {
 export const useSessions = () => {
   const c = useSystemClient();
   return useQuery({ queryKey: systemKeys.sessions, queryFn: () => c.sessions() });
+};
+
+export const useSignIns = () => {
+  const c = useSystemClient();
+  return useQuery({ queryKey: systemKeys.signIns, queryFn: () => c.signIns() });
+};
+
+export const useConnections = () => {
+  const c = useSystemClient();
+  return useQuery({ queryKey: systemKeys.connections, queryFn: () => c.connections() });
 };
 
 /** After any account change every account-scoped query is stale, and voting state with it. */
@@ -175,3 +187,10 @@ export const useBuild = () => {
 };
 
 export type { Me };
+
+/** Disconnects a service, then refreshes every account-scoped query (signing out, for Google). */
+export const useDisconnect = () => {
+  const c = useSystemClient();
+  const done = useInvalidateAccount();
+  return useMutation({ mutationFn: (id: string) => c.disconnect(id), onSuccess: done });
+};

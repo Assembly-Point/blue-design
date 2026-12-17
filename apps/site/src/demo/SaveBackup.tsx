@@ -1,19 +1,54 @@
 import { idbKeyValue } from '@apds/core/storage';
 import { useLocale } from '@apds/i18n';
 import { registerUnsavedGuard } from '@apds/shell';
-import { BackupPanel, createCloudTarget, createIdbTarget, createSaveManager } from '@apds/systems';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import {
+  BackupPanel,
+  createCloudTarget,
+  createDriveAuth,
+  createDriveTarget,
+  createGoogleDriveApi,
+  createIdbTarget,
+  createSaveManager,
+  DriveConnect,
+  type GisGoogle,
+  type RemoteRevision,
+  readDriveClientId,
+} from '@apds/systems';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type Autosave, createAutosave } from './autosave';
+import { exportSnapshotBlob, snapshotOf } from './saveSnapshot';
 import { itemsStore } from './store';
 
 const DOC_ID = 'demo-items';
 const AUTOSAVE_MS = 800;
+const GIS_SRC = 'https://accounts.google.com/gsi/client';
 
 /** This device's copy lives in IndexedDB, so large lists do not hit the localStorage quota. */
 const idbTarget = createIdbTarget(idbKeyValue('apds-demo-saves', 'docs'));
 
+/** Loads Google Identity Services once; only called when the build has a Drive client id. */
+function loadGis(): Promise<GisGoogle> {
+  const w = window as unknown as { google?: GisGoogle };
+  if (w.google) return Promise.resolve(w.google);
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = GIS_SRC;
+    s.async = true;
+    s.onload = () => (w.google ? resolve(w.google) : reject(new Error('GIS unavailable')));
+    s.onerror = () => reject(new Error('GIS unavailable'));
+    document.head.append(s);
+  });
+}
+
+/** Google Drive is a save place only when the build has VITE_GOOGLE_CLIENT_ID. */
+const driveAuth = createDriveAuth({
+  clientId: readDriveClientId(import.meta.env),
+  loadGoogle: loadGis,
+});
+
 /** The document every backup target stores: a snapshot of the list. */
 function snapshot(): string {
-  return JSON.stringify(Object.values(itemsStore.getState().items));
+  return snapshotOf(itemsStore.getState().items);
 }
 
 /** Puts a saved list back into the store. Only used when the store is empty (for example after a cleared localStorage). */
@@ -28,13 +63,40 @@ function restore(data: string) {
 /** Local (IndexedDB) and cloud saves of the demo list: reload on open, autosave on change, export to a file. */
 export function SaveBackup() {
   const { locale } = useLocale();
+  const lang = locale === 'fr' ? 'fr' : 'en';
   const manager = useMemo(
     () =>
       createSaveManager({
-        targets: [idbTarget, createCloudTarget({ baseUrl: '/design/api' })],
+        targets: [
+          idbTarget,
+          createCloudTarget({ baseUrl: '/design/api' }),
+          ...(driveAuth.configured
+            ? [
+                createDriveTarget({
+                  api: createGoogleDriveApi({ token: () => driveAuth.requireToken() }),
+                  hasAccess: () => driveAuth.token() !== null,
+                }),
+              ]
+            : []),
+        ],
       }),
     [],
   );
+
+  /** Server versions of this document; empty when the person is not signed in to the cloud. */
+  const [remote, setRemote] = useState<RemoteRevision[]>([]);
+  const refreshRemote = useCallback(async () => {
+    try {
+      const res = await fetch(`/design/api/docs/${DOC_ID}/versions`, { credentials: 'include' });
+      if (!res.ok) return setRemote([]);
+      const body = (await res.json()) as { versions: { updatedAt: number; size: number }[] };
+      setRemote(
+        body.versions.map((v) => ({ id: String(v.updatedAt), savedAt: v.updatedAt, size: v.size })),
+      );
+    } catch {
+      setRemote([]);
+    }
+  }, []);
 
   /** True from the first edit until a save completes, so a reload asks before losing the list. */
   const unsaved = useRef(false);
@@ -43,13 +105,13 @@ export function SaveBackup() {
     const data = snapshot();
     await manager.save({ id: DOC_ID, name: DOC_ID, data, updatedAt: Date.now() });
     if (snapshot() === data) unsaved.current = false;
-  }, [manager]);
+    await refreshRemote();
+  }, [manager, refreshRemote]);
 
   useEffect(() => registerUnsavedGuard(() => unsaved.current), []);
 
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let unsubscribe: (() => void) | undefined;
+    let autosave: Autosave | undefined;
     let stopped = false;
     void (async () => {
       const stored = await idbTarget.load?.(DOC_ID);
@@ -61,21 +123,27 @@ export function SaveBackup() {
           // a damaged copy is ignored; the next change overwrites it
         }
       }
-      unsubscribe = itemsStore.subscribe(() => {
-        unsaved.current = true;
-        clearTimeout(timer);
-        timer = setTimeout(backup, AUTOSAVE_MS);
+      autosave = createAutosave({
+        subscribe: (listener) => itemsStore.subscribe(listener),
+        save: backup,
+        delayMs: AUTOSAVE_MS,
+        onDirty: () => {
+          unsaved.current = true;
+        },
       });
     })();
     return () => {
       stopped = true;
-      clearTimeout(timer);
-      unsubscribe?.();
+      autosave?.dispose();
     };
   }, [backup]);
 
+  useEffect(() => {
+    void refreshRemote();
+  }, [refreshRemote]);
+
   const exportJson = () => {
-    const url = URL.createObjectURL(new Blob([snapshot()], { type: 'application/json' }));
+    const url = URL.createObjectURL(exportSnapshotBlob(itemsStore.getState().items));
     const a = document.createElement('a');
     a.href = url;
     a.download = `${DOC_ID}.json`;
@@ -84,12 +152,16 @@ export function SaveBackup() {
   };
 
   return (
-    <BackupPanel
-      manager={manager}
-      lang={locale === 'fr' ? 'fr' : 'en'}
-      onBackup={backup}
-      onExport={exportJson}
-      layout="compact"
-    />
+    <>
+      <DriveConnect auth={driveAuth} lang={lang} onSignedIn={() => void backup()} />
+      <BackupPanel
+        manager={manager}
+        lang={lang}
+        onBackup={backup}
+        onExport={exportJson}
+        remote={remote}
+        layout="compact"
+      />
+    </>
   );
 }

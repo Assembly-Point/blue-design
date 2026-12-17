@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useMemo, useRef, useState } from 'react';
 import { About, type AboutProps } from './About';
+import { SectionUndo } from './SectionUndo';
 import { type MsgKey, useT } from './catalog';
 import { DeleteAllDialog, ExportAllDialog } from './DataDialogs';
 import { DebugLog } from './DebugLog';
@@ -88,6 +89,8 @@ export interface SettingsProps {
   shortcuts?: { action: string; keys: string }[];
   exportSources?: readonly DataSource[];
   wipe?: WipeTargets;
+  /** Erases the signed-in person's cloud documents too. Pass it only when signed in. */
+  deleteCloud?: () => Promise<{ docs: number }>;
   /** App-supplied content. Replaces a built-in section, or adds one (profile, audio, security). */
   extra?: Partial<Record<SectionId, ReactNode>>;
   /** Sections that get a "reset this section" button. */
@@ -244,7 +247,14 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
             app={p.about.name}
             sources={p.exportSources ?? []}
           />
-          {p.wipe && <DeleteAllDialog open={del} onClose={() => setDel(false)} targets={p.wipe} />}
+          {p.wipe && (
+            <DeleteAllDialog
+              open={del}
+              onClose={() => setDel(false)}
+              targets={p.wipe}
+              deleteCloud={p.deleteCloud}
+            />
+          )}
         </div>
       );
     case 'experimental':
@@ -275,6 +285,18 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
     case 'about':
       return <About {...p.about} />;
   }
+}
+
+/** Sections whose changes are live settings: each change gets an Undo toast. Data (wipe), security and profile (own undo) are not wrapped. */
+const UNDOABLE: readonly SectionId[] = ['appearance', 'performance', 'language', 'shortcuts', 'experimental', 'debug', 'audio'];
+
+function SectionBody({ id, p }: { id: SectionId; p: SettingsProps }) {
+  if (!UNDOABLE.includes(id)) return <Section id={id} p={p} />;
+  return (
+    <SectionUndo>
+      <Section id={id} p={p} />
+    </SectionUndo>
+  );
 }
 
 /** Settings window body in three variants: sidebar, tabs or one long scroll. Section is controlled (URL). */
@@ -349,7 +371,7 @@ export function SettingsWindow(p: SettingsProps) {
             <h3 className="aps-h" id={`h-${id}`}>
               {t(SECTION_KEY[id])}
             </h3>
-            <Section id={id} p={p} />
+            <SectionBody id={id} p={p} />
           </section>
         ))}
       </div>
@@ -394,7 +416,7 @@ export function SettingsWindow(p: SettingsProps) {
                 onClick={() => p.onReset?.(p.section)}
               />
             )}
-            <Section id={p.section} p={p} />
+            <SectionBody id={p.section} p={p} />
           </>
         )}
       </div>

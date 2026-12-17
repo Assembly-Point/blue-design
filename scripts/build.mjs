@@ -12,6 +12,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync
 import { build, createServer } from 'vite';
 import { writeBlogFeed } from './blog-feed.mjs';
 import { writeLicenses } from './licenses.mjs';
+import { buildProps } from './props.mjs';
 import { REDIRECTS, ROUTES } from './routes.mjs';
 import { seoFiles } from './seo-files.mjs';
 import { writeSharePages } from './share-pages.mjs';
@@ -34,6 +35,7 @@ for (const app of ['site', 'builder']) {
   });
   const { componentsManifest } = await vite.ssrLoadModule('/packages/specs/src/manifest.ts');
   writeFileSync('dist/design/components.json', JSON.stringify(componentsManifest, null, 2));
+  writeFileSync('dist/design/props.json', JSON.stringify(buildProps(), null, 2));
   await vite.close();
 }
 

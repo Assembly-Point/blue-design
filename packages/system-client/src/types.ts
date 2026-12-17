@@ -13,12 +13,14 @@ import type { z } from '@hono/zod-openapi';
 import type {
   AccountSchema,
   BuildSchema,
+  ConnectionListSchema,
   MeSchema,
   RoadmapItemSchema,
   RoadmapListSchema,
   RoadmapStatus,
   ServiceRowSchema,
   SessionInfoSchema,
+  SignInListSchema,
   StatusReportSchema,
   VoteResultSchema,
 } from '../../../worker/src/lib/system/schemas';
@@ -26,6 +28,8 @@ import type {
 export type Account = z.infer<typeof AccountSchema>;
 export type Me = z.infer<typeof MeSchema>;
 export type SessionInfo = z.infer<typeof SessionInfoSchema>;
+export type SignInList = z.infer<typeof SignInListSchema>;
+export type Connection = z.infer<typeof ConnectionListSchema>['connections'][number];
 export type RoadmapItem = z.infer<typeof RoadmapItemSchema>;
 export type RoadmapList = z.infer<typeof RoadmapListSchema>;
 export type RoadmapStatusValue = z.infer<typeof RoadmapStatus>;

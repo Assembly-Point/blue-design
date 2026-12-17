@@ -9,10 +9,12 @@
 import { AudioSettingsPage } from '@apds/audio';
 import { useLocale } from '@apds/i18n';
 import { type SectionId, SecurityPanel, SettingsWindow, sectionFromSearch } from '@apds/shell';
+import { useMe, useSystemClient } from '@apds/system-client';
 import { defaultPreferences } from '@apds/systems';
 import { useTheme } from '@apds/tokens';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { ProfileSettings, toThemeMode } from './ProfileSettings';
+import { PushNotifications } from './PushNotifications';
 import { resetProfilePreferences } from './profileStore';
 import { ShortcutSettings } from './ShortcutSettings';
 
@@ -35,6 +37,11 @@ export function SettingsRoute() {
   const searchStr = useRouterState({ select: (s) => s.location.searchStr });
   const section = sectionFromSearch(searchStr) ?? 'appearance';
   const lang = locale === 'en' ? 'en' : 'fr';
+  const me = useMe();
+  const client = useSystemClient();
+  // Cloud deletion is offered only to a signed-in person.
+  const signedIn = me.data?.signedIn === true && !!me.data.account;
+  const deleteCloud = signedIn ? () => client.deleteMyData() : undefined;
 
   const onSection = (s: SectionId) => {
     void navigate({ to: '/demo/settings', search: { settings: s } });
@@ -57,8 +64,14 @@ export function SettingsRoute() {
       about={ABOUT}
       shortcuts={[{ action: 'Palette', keys: 'Ctrl+K' }]}
       wipe={{ databases: ['apds'], localKeyPrefixes: ['apds:'] }}
+      deleteCloud={deleteCloud}
       extra={{
-        profile: <ProfileSettings />,
+        profile: (
+          <>
+            <ProfileSettings />
+            <PushNotifications />
+          </>
+        ),
         shortcuts: <ShortcutSettings />,
         audio: <AudioSettingsPage />,
         security: <SecurityPanel />,

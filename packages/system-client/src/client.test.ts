@@ -26,4 +26,19 @@ describe('system client', () => {
       '/design/api/auth/login?returnTo=%2Fdesign%2Faccount',
     );
   });
+
+  it('deletes the signed-in cloud data with DELETE /me/data and returns the count', async () => {
+    const f = vi.fn(async () => Response.json({ docs: 4 }));
+    const c = createSystemClient('/design/api', f as unknown as typeof fetch);
+    expect(await c.deleteMyData()).toEqual({ docs: 4 });
+    const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('/design/api/me/data');
+    expect(init.method).toBe('DELETE');
+  });
+
+  it('rejects with the status when signed out', async () => {
+    const f = vi.fn(async () => Response.json({ error: 'Not signed in' }, { status: 401 }));
+    const c = createSystemClient('/design/api', f as unknown as typeof fetch);
+    await expect(c.deleteMyData()).rejects.toMatchObject({ status: 401 });
+  });
 });

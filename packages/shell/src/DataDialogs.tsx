@@ -88,22 +88,32 @@ export function DeleteAllDialog({
   onClose,
   targets,
   reload = () => location.reload(),
+  deleteCloud,
 }: {
   open: boolean;
   onClose: () => void;
   targets: WipeTargets;
   reload?: () => void;
+  /** Set only when the person is signed in: erases their cloud documents too. */
+  deleteCloud?: () => Promise<{ docs: number }>;
 }) {
   const t = useT();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string[]>([]);
   // Null until the wipe ends; then it lists every database and key that was really removed.
   const [receipt, setReceipt] = useState<string[] | null>(null);
+  // Cloud documents erased by deleteCloud, or null when it was not run.
+  const [cloudDocs, setCloudDocs] = useState<number | null>(null);
   if (receipt !== null) {
     return (
       <Dialog open={open} onClose={onClose} title={t('Menu.Settings.Data.Delete.Receipt.Title')}>
         <div className="aps" style={{ display: 'grid', gap: 12 }}>
-          {receipt.length === 0 ? (
+          {cloudDocs !== null && (
+            <p className="aps-mute" style={{ margin: 0 }}>
+              {t('Menu.Settings.Data.Delete.Cloud.Count')}: {cloudDocs}
+            </p>
+          )}
+          {receipt.length === 0 && cloudDocs === null ? (
             <p className="aps-mute" style={{ margin: 0 }}>
               {t('Menu.Settings.Data.Delete.Receipt.Empty')}
             </p>
@@ -135,6 +145,9 @@ export function DeleteAllDialog({
     <Dialog open={open} onClose={onClose} title={t('Menu.Settings.Data.Delete.Title')}>
       <div className="aps" style={{ display: 'grid', gap: 12 }}>
         <p style={{ margin: 0 }}>{t('Menu.Settings.Data.Delete.Description')}</p>
+        {deleteCloud && (
+          <p style={{ margin: 0 }}>{t('Menu.Settings.Data.Delete.Cloud.Label')}</p>
+        )}
         <div style={{ margin: 0 }}>
           <p style={{ margin: '0 0 4px' }}>{t('Menu.Settings.Data.Delete.WillRemove')}</p>
           <ul className="aps-mute" style={{ margin: 0, paddingInlineStart: 20 }}>
@@ -173,6 +186,13 @@ export function DeleteAllDialog({
               const fails = await wipeAll(targets, () => {}, {
                 onDeleted: (name) => removed.push(name),
               });
+              if (deleteCloud) {
+                try {
+                  setCloudDocs((await deleteCloud()).docs);
+                } catch {
+                  fails.push(t('Menu.Settings.Data.Delete.Cloud.Label'));
+                }
+              }
               setFailed(fails);
               setReceipt(removed);
               setBusy(false);
