@@ -5,14 +5,19 @@ import {
   CheckCircle2,
   Circle,
   CloudUpload,
+  Pencil,
   Plus,
   RefreshCw,
+  Save,
   Trash2,
+  Undo2,
   Wifi,
   WifiOff,
+  X,
 } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { itemsStore, useItems } from './store';
+import { UndoQueue } from './undoQueue';
 
 function useServerSync() {
   // TanStack Query owns the pull; the store owns the data and the queued changes.
@@ -26,8 +31,42 @@ function useServerSync() {
   });
 }
 
-function Row({ item }: { item: Item }) {
+function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void }) {
   const pending = useItems((s) => s.outbox.some((op) => op.id === item.id));
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(item.title);
+  const [error, setError] = useState('');
+  const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (editing) input.current?.select();
+  }, [editing]);
+
+  const start = () => {
+    setDraft(item.title);
+    setError('');
+    setEditing(true);
+  };
+  const save = () => {
+    const t = draft.trim();
+    if (!t) {
+      setError('This field is required');
+      return;
+    }
+    if (t !== item.title) itemsStore.getState().update(item.id, { title: t });
+    setEditing(false);
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      save();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      setEditing(false);
+    }
+  };
+
   return (
     <li className="flex items-center gap-2 border-b border-line py-2">
       <Button
@@ -43,25 +82,75 @@ function Row({ item }: { item: Item }) {
         }
         onClick={() => itemsStore.getState().update(item.id, { done: !item.done })}
       />
-      <span className={cn('flex-1 break-words', item.done && 'text-mute line-through')}>
-        {item.title}
-      </span>
-      {pending && (
-        <span
-          className="flex items-center gap-1 text-xs text-warn"
-          title="Waiting to reach the server"
-        >
-          <CloudUpload className="size-4" aria-hidden />
-          pending
-        </span>
+      {editing ? (
+        <>
+          <Input
+            ref={input}
+            className="min-w-0 flex-1"
+            label="Edit title"
+            value={draft}
+            error={error || undefined}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              setError('');
+            }}
+            onKeyDown={onKey}
+          />
+          <Button
+            variant="primary"
+            className="px-1.5"
+            aria-label="Save"
+            icon={<Save className="size-4" />}
+            onClick={save}
+          />
+          <Button
+            variant="ghost"
+            className="px-1.5"
+            aria-label="Cancel editing"
+            icon={<X className="size-4" />}
+            onClick={() => setEditing(false)}
+          />
+        </>
+      ) : (
+        <>
+          <button
+            type="button"
+            title="Edit"
+            onClick={start}
+            className={cn(
+              'flex-1 cursor-text break-words border-0 bg-transparent p-0 text-left text-inherit',
+              item.done && 'text-mute line-through',
+            )}
+          >
+            {item.title}
+          </button>
+          {pending && (
+            <span
+              className="flex items-center gap-1 text-xs text-warn"
+              title="Waiting to sync"
+              role="status"
+            >
+              <CloudUpload className="size-4" aria-hidden />
+              pending
+              <span className="sr-only">Waiting to sync</span>
+            </span>
+          )}
+          <Button
+            variant="ghost"
+            className="px-1.5"
+            aria-label={`Edit ${item.title}`}
+            icon={<Pencil className="size-4" />}
+            onClick={start}
+          />
+          <Button
+            variant="ghost"
+            className="px-1.5"
+            aria-label={`Delete ${item.title}`}
+            icon={<Trash2 className="size-4" />}
+            onClick={() => onDelete(item)}
+          />
+        </>
       )}
-      <Button
-        variant="ghost"
-        className="px-1.5"
-        aria-label="Delete"
-        icon={<Trash2 className="size-4" />}
-        onClick={() => itemsStore.getState().remove(item.id)}
-      />
     </li>
   );
 }
@@ -69,18 +158,61 @@ function Row({ item }: { item: Item }) {
 export function SyncDemo() {
   useServerSync();
   const [title, setTitle] = useState('');
+  const [addError, setAddError] = useState('');
+  const [hidden, setHidden] = useState<Set<string>>(new Set());
+  const [undoable, setUndoable] = useState<Item | null>(null);
+  const undo = useRef(new UndoQueue(6000));
   const items = useItems((s) => s.items);
   const online = useItems((s) => s.online);
   const queued = useItems((s) => s.outbox.length);
   const lastError = useItems((s) => s.lastError);
   const lastSyncedAt = useItems((s) => s.lastSyncedAt);
 
-  const list = Object.values(items).sort((a, b) => a.updatedAt - b.updatedAt);
+  const list = Object.values(items)
+    .filter((i) => !hidden.has(i.id))
+    .sort((a, b) => a.updatedAt - b.updatedAt);
+
+  // Leaving the page commits the deletes still waiting for an undo.
+  useEffect(() => {
+    const q = undo.current;
+    return () => q.flush();
+  }, []);
+
+  const unhide = (id: string) =>
+    setHidden((h) => {
+      const next = new Set(h);
+      next.delete(id);
+      return next;
+    });
+
+  // The item disappears at once; the real delete runs after 6 s unless Undo is pressed.
+  const requestDelete = (item: Item) => {
+    setHidden((h) => new Set(h).add(item.id));
+    setUndoable(item);
+    undo.current.schedule(
+      item.id,
+      () => itemsStore.getState().remove(item.id),
+      () => {
+        unhide(item.id);
+        setUndoable((u) => (u?.id === item.id ? null : u));
+      },
+    );
+  };
+  const undoDelete = () => {
+    if (!undoable) return;
+    undo.current.undo(undoable.id);
+    unhide(undoable.id);
+    setUndoable(null);
+  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const t = title.trim();
-    if (!t) return;
+    if (!t) {
+      setAddError('This field is required');
+      return;
+    }
+    setAddError('');
     itemsStore.getState().add({ title: t, done: false });
     setTitle('');
   };
@@ -111,15 +243,24 @@ export function SyncDemo() {
         {lastError && <span className="text-bad">{lastError}</span>}
       </div>
 
-      <form onSubmit={submit} className="flex items-end gap-2">
+      <form onSubmit={submit} className="flex flex-wrap items-start gap-2 sm:flex-nowrap">
         <Input
           className="flex-1"
           label="New item"
           placeholder="Buy milk"
           value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          error={addError || undefined}
+          onChange={(e) => {
+            setTitle(e.target.value);
+            setAddError('');
+          }}
         />
-        <Button type="submit" variant="primary" icon={<Plus className="size-4" />}>
+        <Button
+          type="submit"
+          variant="primary"
+          className="mt-6 max-sm:w-full"
+          icon={<Plus className="size-4" />}
+        >
           Add
         </Button>
       </form>
@@ -129,9 +270,22 @@ export function SyncDemo() {
       ) : (
         <ul className="m-0 list-none p-0">
           {list.map((item) => (
-            <Row key={item.id} item={item} />
+            <Row key={item.id} item={item} onDelete={requestDelete} />
           ))}
         </ul>
+      )}
+
+      {undoable && (
+        <div
+          role="status"
+          className="fixed bottom-4 left-1/2 z-50 flex max-w-[92vw] -translate-x-1/2 items-center gap-3 rounded-apds border border-line bg-panel px-4 py-2 text-sm shadow-lg"
+        >
+          <Trash2 className="size-4 shrink-0 text-mute" aria-hidden />
+          <span className="min-w-0 break-words">Deleted "{undoable.title}"</span>
+          <Button variant="primary" icon={<Undo2 className="size-4" />} onClick={undoDelete}>
+            Undo
+          </Button>
+        </div>
       )}
     </div>
   );

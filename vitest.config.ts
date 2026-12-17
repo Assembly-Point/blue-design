@@ -8,6 +8,7 @@ export default defineConfig({
       'worker/**/*.test.ts',
       'apps/vetos/**/*.test.ts',
       'apps/builder/**/*.test.ts',
+      'apps/demo/**/*.test.ts',
     ],
   },
 });
