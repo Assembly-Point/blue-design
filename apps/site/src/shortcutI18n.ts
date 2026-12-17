@@ -14,6 +14,7 @@ export const shortcutMessages = registerCatalog(
       recording: 'Appuyez sur une touche. Échap annule.',
       reset: 'Réinitialiser',
       'reset.all': 'Tout réinitialiser',
+      'reset.undo': 'Annuler',
     },
     {
       title: 'Keyboard shortcuts',
@@ -22,6 +23,7 @@ export const shortcutMessages = registerCatalog(
       recording: 'Press a key. Esc cancels.',
       reset: 'Reset',
       'reset.all': 'Reset all',
+      'reset.undo': 'Undo',
     },
   ),
 );

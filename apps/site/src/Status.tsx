@@ -12,6 +12,7 @@
 import { cn } from '@apds/ui';
 import { usePagesT } from './catalog.pages';
 import { useHealth, useVersion } from './data';
+import { IncidentHistory } from './IncidentHistory';
 import { useSiteT } from './i18n';
 import { ServiceStatus } from './ServiceStatus';
 
@@ -87,6 +88,7 @@ export function Status() {
       <Row ok={h?.db} pending={health.isPending} name={t('Site.Status.Database.Label')} />
       <Row ok={h?.kv} pending={health.isPending} name={t('Site.Status.Cache.Label')} />
       <ServiceStatus />
+      <IncidentHistory />
     </>
   );
 }

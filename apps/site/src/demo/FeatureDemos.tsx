@@ -10,8 +10,8 @@
  * Gotcha: the sample items are bilingual data (fr and en) and follow the language of the page,
  * using the same useLang() as the rest of the commands package. Screen text comes from the catalog.
  */
-import { fold, rank, SearchBox, useLang } from '@apds/commands';
-import { darkSkin, metaToHtml, renderPanel } from '@apds/meta';
+import { fold, type Lang, rank, SearchBox, useLang } from '@apds/commands';
+import { darkSkin, metaToHtml, pageCardText, pageMeta, renderPanel } from '@apds/meta';
 import { Button } from '@apds/ui';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDemosT } from './catalog.demos';
@@ -32,35 +32,18 @@ const SAMPLE_ITEMS: { fr: string; en: string; tags: string }[] = [
 export function ShareCardDemo() {
   const t = useDemosT();
   const lang = useLang();
-  const subtitle = t('Demo.Features.Share.Card.Subtitle');
-  const svg = useMemo(
-    () =>
-      renderPanel({
-        title: SAMPLE_CARD_TITLE,
-        subtitle,
-        app: 'APDS',
-        colors: darkSkin,
-      }),
-    [subtitle],
-  );
+  // The same card and tags the build writes for this page (share-pages.mjs): the demo shows the real output.
+  const card = pageCardText('demo', lang);
+  const svg = renderPanel({ ...card, app: 'APDS', colors: darkSkin });
   const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  const tags = metaToHtml({
-    app: 'APDS',
-    description: t('Demo.Features.Share.Meta.Description'),
-    url: 'https://alderoberge.com/design/demo',
-    image: {
-      url: 'https://alderoberge.com/design/demo/og.png',
-      alt: SAMPLE_CARD_TITLE,
-    },
-    locale: lang === 'fr' ? 'fr_CA' : 'en_CA',
-  });
+  const tags = metaToHtml(pageMeta('/design', 'demo', lang));
 
   return (
     <div className="flex w-full flex-col gap-3">
       <p className="m-0 text-sm text-mute">{t('Demo.Features.Share.Description')}</p>
       <img
         src={src}
-        alt={SAMPLE_CARD_TITLE}
+        alt={card.title}
         width={1200}
         height={630}
         className="aspect-[1200/630] w-full max-w-xl rounded-apds"
