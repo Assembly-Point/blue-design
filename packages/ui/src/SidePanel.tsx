@@ -221,7 +221,34 @@ export function SidePanel({
               <GripVertical className="size-3.5 shrink-0 cursor-grab text-mute" aria-hidden />
             )}
             <div className="min-w-0 flex-1">
-              {section ? (
+              {section && n.href ? (
+                <div className="flex min-w-0 items-center gap-0.5">
+                  <div
+                    className="min-w-0 flex-1"
+                    role="presentation"
+                    onClickCapture={() => {
+                      if (!open) toggle('closed', n.id);
+                    }}
+                  >
+                    {leaf(n, depth === 0 && !rail ? 'font-semibold' : '')}
+                  </div>
+                  {!rail && (
+                    <button
+                      type="button"
+                      className={cn(tool, 'size-7')}
+                      aria-expanded={open}
+                      aria-label={n.label}
+                      onClick={() => toggle('closed', n.id)}
+                    >
+                      {open ? (
+                        <ChevronDown className="size-4" aria-hidden />
+                      ) : (
+                        <ChevronRight className="size-4" aria-hidden />
+                      )}
+                    </button>
+                  )}
+                </div>
+              ) : section ? (
                 <button
                   type="button"
                   aria-expanded={open}
