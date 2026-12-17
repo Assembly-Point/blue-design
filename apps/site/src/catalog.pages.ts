@@ -68,6 +68,90 @@ export const pagesMessages = registerCatalog(
         'Un bon site est un arbre qu’on peut deviner. Cliquez sur un chemin pour voir ce qui s’y trouve.',
       'Site.Urls.Tree.Label': 'Arbre d’URL recommandé',
       'Site.Urls.Rules.Title': 'Règles pour chaque application',
+      'Site.Urls.Rule1':
+        'Chemins réels, jamais #. Chaque page, onglet, filtre et élément ouvert a sa propre URL.',
+      'Site.Urls.Rule2':
+        'Mots en minuscules séparés par des traits d’union. Court, lisible, stable.',
+      'Site.Urls.Rule3':
+        'Une URL canonique par page. Une page renommée garde une redirection permanente.',
+      'Site.Urls.Rule4':
+        'Les URL inconnues renvoient un vrai statut 404, avec une page qui suggère le bon endroit.',
+      'Site.Urls.Rule5':
+        'Langue par ?lang=fr ou en, avec la langue du navigateur par défaut. Même chemin dans les deux langues.',
+      'Site.Urls.Rule6':
+        'Le chemin de base appartient à l’application. Ne jamais toucher une autre application ni la zone partagée.',
+      'Site.Urls.Rule7':
+        'Chaque page publique a un titre « Nom de l’application · Page », une description et une image de partage.',
+      'Site.Urls.Node.Root.Why':
+        'Page d’accueil : ce qu’est l’application, une action principale, un lien vers l’application.',
+      'Site.Urls.Node.Root.Rule1': 'Balises og: et twitter: riches, avec une image de 1200x630.',
+      'Site.Urls.Node.Root.Rule2': 'Ne redirige jamais un premier visiteur ailleurs.',
+      'Site.Urls.Node.App.Why':
+        'L’application elle-même. Chaque vue, onglet, filtre et élément ouvert a son adresse, donc un lien la restaure.',
+      'Site.Urls.Node.App.Rule1':
+        'L’état va dans le chemin ou la requête : /app/projects/42?tab=history&q=roof.',
+      'Site.Urls.Node.App.Rule2':
+        'Les fenêtres et les volets d’inspection sont aussi dans l’URL (?open=42).',
+      'Site.Urls.Node.AppSection.Why': 'Une page par grande section (calendrier, tableau, carte).',
+      'Site.Urls.Node.AppItem.Why':
+        'Un élément. Partageable, et l’aperçu du lien affiche sa propre carte.',
+      'Site.Urls.Node.Blog.Why':
+        'Nouvelles, notes de version et tutoriels. Chaque application devrait en avoir un : il explique le produit, nourrit les moteurs de recherche et donne une raison de revenir.',
+      'Site.Urls.Node.Blog.Rule1':
+        'Du plus récent au plus ancien, un billet par URL, un court résumé dans la liste.',
+      'Site.Urls.Node.Blog.Rule2': 'Chaque billet a sa propre og:image et sa propre description.',
+      'Site.Urls.Node.BlogSlug.Why':
+        'Un billet. Mots en minuscules reliés par des traits d’union, sans date dans le segment.',
+      'Site.Urls.Node.BlogTag.Why': 'Les billets d’un même sujet.',
+      'Site.Urls.Node.BlogRss.Why':
+        'Flux pour les lecteurs et pour le bandeau « quoi de neuf » de l’application.',
+      'Site.Urls.Node.Wiki.Why':
+        'Le guide d’utilisation : comment se servir de l’application, écrit pour les gens.',
+      'Site.Urls.Node.WikiTopic.Why':
+        'Une tâche ou un concept par page, relié depuis l’application par une icône d’aide.',
+      'Site.Urls.Node.Docs.Why':
+        'La documentation développeur : comment l’application fonctionne sous le capot.',
+      'Site.Urls.Node.DocsArchitecture.Why': 'Couches, flux de données, stockage, synchronisation.',
+      'Site.Urls.Node.DocsApi.Why': 'Guide humain de l’API, à côté de la référence générée.',
+      'Site.Urls.Node.DocsContributing.Why': 'Comment l’exécuter, la tester et la livrer.',
+      'Site.Urls.Node.Search.Why':
+        'Page des résultats de recherche globale. Ctrl+K ouvre la même recherche en fenêtre.',
+      'Site.Urls.Node.Search.Rule1': '/search?q=terme est une vraie URL, qu’on peut partager.',
+      'Site.Urls.Node.Roadmap.Why': 'Ce qui est prévu et ce qui est en cours, avec des votes.',
+      'Site.Urls.Node.Roadmap.Rule1':
+        'Les votes sont liés à un utilisateur connecté ou à un identifiant émis par le serveur, jamais à un en-tête envoyé par le client.',
+      'Site.Urls.Node.Changelog.Why': 'Chaque changement, en clair, du plus récent au plus ancien.',
+      'Site.Urls.Node.Status.Why':
+        'Est-ce que ça fonctionne ? Services propres et tiers, avec une phrase de verdict.',
+      'Site.Urls.Node.Tests.Why':
+        'Résultats des tests visibles : réussis et échoués, avec le build sur lequel ils ont tourné.',
+      'Site.Urls.Node.Settings.Why':
+        'Préférences et compte. S’ouvre en fenêtre par-dessus l’application quand c’est possible ; l’URL fonctionne aussi seule.',
+      'Site.Urls.Node.SettingsAppearance.Why':
+        'Thème, clair ou sombre, filtre jaune, échelle de l’interface, unités.',
+      'Site.Urls.Node.SettingsLanguage.Why': 'Français ou anglais.',
+      'Site.Urls.Node.SettingsAudio.Why':
+        'Musique et effets sonores : activés ou non, avec un curseur de volume pour chacun.',
+      'Site.Urls.Node.SettingsShortcuts.Why': 'Raccourcis clavier réassignables.',
+      'Site.Urls.Node.SettingsSecurity.Why': 'Compte, sessions et appareils, déconnexion partout.',
+      'Site.Urls.Node.SettingsData.Why':
+        'Exporter toutes mes données, supprimer toutes mes données, cibles de sauvegarde.',
+      'Site.Urls.Node.SettingsAbout.Why':
+        'Version et heure du build, vérification des mises à jour, crédits, licences.',
+      'Site.Urls.Node.About.Why': 'Qui l’a fait, et pourquoi.',
+      'Site.Urls.Node.AboutCredits.Why': 'Personnes, outils et ressources.',
+      'Site.Urls.Node.AboutBrand.Why': 'Logo, couleurs et fichiers SVG et PNG téléchargeables.',
+      'Site.Urls.Node.AboutLicenses.Why': 'La licence de cette application et les avis des tiers.',
+      'Site.Urls.Node.Privacy.Why': 'Ce qui est conservé, et pourquoi.',
+      'Site.Urls.Node.Terms.Why': 'Conditions d’utilisation.',
+      'Site.Urls.Node.Api.Why': 'L’API Worker, sur la même origine, donc aucun CORS à gérer.',
+      'Site.Urls.Node.ApiHealth.Why': 'Vérification légère pour les moniteurs.',
+      'Site.Urls.Node.ApiDocs.Why':
+        'Référence interactive (Scalar), générée à partir de la spécification OpenAPI.',
+      'Site.Urls.Node.ApiOpenapi.Why': 'La spécification elle-même.',
+      'Site.Urls.Node.OgImage.Why': 'Cartes de partage générées pour les aperçus de liens.',
+      'Site.Urls.Node.Sitemap.Why': 'Chaque URL publique, pour les moteurs de recherche.',
+      'Site.Urls.Node.Robots.Why': 'Ce que les robots d’indexation peuvent lire.',
     },
     {
       'Site.Audio.Description':
@@ -132,6 +216,80 @@ export const pagesMessages = registerCatalog(
         'A good site is a tree people can guess. Click a path to see what lives there.',
       'Site.Urls.Tree.Label': 'Recommended URL tree',
       'Site.Urls.Rules.Title': 'Rules for every app',
+      'Site.Urls.Rule1':
+        'Real paths, never #. Every page, tab, filter and open item has its own URL.',
+      'Site.Urls.Rule2': 'Lowercase words separated by hyphens. Short, readable, stable.',
+      'Site.Urls.Rule3': 'One canonical URL per page. Renamed pages keep a permanent redirect.',
+      'Site.Urls.Rule4':
+        'Unknown URLs return a real 404 status with a page that suggests the right place.',
+      'Site.Urls.Rule5':
+        'Language by ?lang=fr or en, with the browser language as the default. Same path in both.',
+      'Site.Urls.Rule6':
+        'The base path belongs to the app. Never touch another app or the shared zone.',
+      'Site.Urls.Rule7':
+        'Every public page has title "App name · Page", a description and a share image.',
+      'Site.Urls.Node.Root.Why':
+        'Landing page: what the app is, one primary action, a link into the app.',
+      'Site.Urls.Node.Root.Rule1': 'Rich og: and twitter: tags with a 1200x630 image.',
+      'Site.Urls.Node.Root.Rule2': 'Never redirects a first-time visitor away.',
+      'Site.Urls.Node.App.Why':
+        'The app itself. Every view, tab, filter and open item is in the URL, so a link restores it.',
+      'Site.Urls.Node.App.Rule1':
+        'State in the path or query: /app/projects/42?tab=history&q=roof.',
+      'Site.Urls.Node.App.Rule2': 'Popups and inspectors are URL state too (?open=42).',
+      'Site.Urls.Node.AppSection.Why': 'One page per top-level area (calendar, table, map).',
+      'Site.Urls.Node.AppItem.Why': 'One item. Shareable, and the link previews with its own card.',
+      'Site.Urls.Node.Blog.Why':
+        'News, release notes and how-tos. Every app should have one: it explains the product, feeds search engines and gives people a reason to come back.',
+      'Site.Urls.Node.Blog.Rule1': 'Newest first, one post per URL, a short summary on the list.',
+      'Site.Urls.Node.Blog.Rule2': 'Each post has its own og:image and description.',
+      'Site.Urls.Node.BlogSlug.Why': 'A post. Lowercase words with hyphens, no dates in the slug.',
+      'Site.Urls.Node.BlogTag.Why': 'Posts for one topic.',
+      'Site.Urls.Node.BlogRss.Why': 'Feed for readers and for the in-app "what is new" banner.',
+      'Site.Urls.Node.Wiki.Why': 'The user guide: how to use the app, written for people.',
+      'Site.Urls.Node.WikiTopic.Why':
+        'One task or concept per page, linked from the app with a help icon.',
+      'Site.Urls.Node.Docs.Why': 'The developer docs: how it works under the hood.',
+      'Site.Urls.Node.DocsArchitecture.Why': 'Layers, data flow, storage, sync.',
+      'Site.Urls.Node.DocsApi.Why': 'Human guide to the API, next to the generated reference.',
+      'Site.Urls.Node.DocsContributing.Why': 'How to run, test and ship it.',
+      'Site.Urls.Node.Search.Why':
+        'Global search results page. Ctrl+K opens the same search as a popup.',
+      'Site.Urls.Node.Search.Rule1': '/search?q=term is a real, shareable URL.',
+      'Site.Urls.Node.Roadmap.Why': 'What is next and in progress, with votes.',
+      'Site.Urls.Node.Roadmap.Rule1':
+        'Votes are tied to a signed-in user or a server-issued id, never a client header.',
+      'Site.Urls.Node.Changelog.Why': 'Every change in plain words, newest first.',
+      'Site.Urls.Node.Status.Why':
+        'Is it up? Own services and third-party ones, with a verdict sentence.',
+      'Site.Urls.Node.Tests.Why':
+        'Visible test results: passing and failing, with the build they ran on.',
+      'Site.Urls.Node.Settings.Why':
+        'Preferences and account. Opens as a popup over the app when possible; the URL still works on its own.',
+      'Site.Urls.Node.SettingsAppearance.Why':
+        'Skin, light or dark, yellow filter, UI scale, units.',
+      'Site.Urls.Node.SettingsLanguage.Why': 'French or English.',
+      'Site.Urls.Node.SettingsAudio.Why':
+        'Music and sound effects: on or off, with a volume slider for each.',
+      'Site.Urls.Node.SettingsShortcuts.Why': 'Rebindable keyboard shortcuts.',
+      'Site.Urls.Node.SettingsSecurity.Why': 'Account, sessions and devices, sign out everywhere.',
+      'Site.Urls.Node.SettingsData.Why': 'Export all my data, delete all my data, save targets.',
+      'Site.Urls.Node.SettingsAbout.Why':
+        'Build version and time, update check, credits, licences.',
+      'Site.Urls.Node.About.Why': 'Who made it and why.',
+      'Site.Urls.Node.AboutCredits.Why': 'People, tools and assets.',
+      'Site.Urls.Node.AboutBrand.Why': 'Logo, colours and downloadable PNG and SVG files.',
+      'Site.Urls.Node.AboutLicenses.Why': 'The licence this app uses and third-party notices.',
+      'Site.Urls.Node.Privacy.Why': 'What is stored and why.',
+      'Site.Urls.Node.Terms.Why': 'Terms of use.',
+      'Site.Urls.Node.Api.Why': 'The Worker API, on the same origin so there is no CORS to manage.',
+      'Site.Urls.Node.ApiHealth.Why': 'Cheap check for monitors.',
+      'Site.Urls.Node.ApiDocs.Why':
+        'Interactive reference (Scalar) generated from the OpenAPI spec.',
+      'Site.Urls.Node.ApiOpenapi.Why': 'The spec itself.',
+      'Site.Urls.Node.OgImage.Why': 'Generated share cards for link previews.',
+      'Site.Urls.Node.Sitemap.Why': 'Every public URL, for search engines.',
+      'Site.Urls.Node.Robots.Why': 'What crawlers may read.',
     },
   ),
 );

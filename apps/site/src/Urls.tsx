@@ -12,153 +12,118 @@
 import { cn, SplitPane } from '@apds/ui';
 import { ChevronRight, File, Folder, FolderOpen } from 'lucide-react';
 import { useState } from 'react';
-import { usePagesT } from './catalog.pages';
+import { type pagesMessages, usePagesT } from './catalog.pages';
 import { useSiteT } from './i18n';
 
+type PagesKey = keyof typeof pagesMessages.fr;
+
+/** A node's text is a catalog key pair: `Why` always, `Rule1..n` when it has rules. */
 type Node = {
   path: string;
-  why: string;
-  rules?: string[];
+  why: PagesKey;
+  rules?: PagesKey[];
   children?: Node[];
 };
 
 // One recommended URL tree for an Assembly Point app. Paths are relative to the app's own base.
 const TREE: Node = {
   path: '/',
-  why: 'Landing page: what the app is, one primary action, a link into the app.',
-  rules: [
-    'Rich og: and twitter: tags with a 1200x630 image.',
-    'Never redirects a first-time visitor away.',
-  ],
+  why: 'Site.Urls.Node.Root.Why',
+  rules: ['Site.Urls.Node.Root.Rule1', 'Site.Urls.Node.Root.Rule2'],
   children: [
     {
       path: '/app',
-      why: 'The app itself. Every view, tab, filter and open item is in the URL, so a link restores it.',
-      rules: [
-        'State in the path or query: /app/projects/42?tab=history&q=roof.',
-        'Popups and inspectors are URL state too (?open=42).',
-      ],
+      why: 'Site.Urls.Node.App.Why',
+      rules: ['Site.Urls.Node.App.Rule1', 'Site.Urls.Node.App.Rule2'],
       children: [
-        { path: '/app/<section>', why: 'One page per top-level area (calendar, table, map).' },
-        {
-          path: '/app/<section>/<id>',
-          why: 'One item. Shareable, and the link previews with its own card.',
-        },
+        { path: '/app/<section>', why: 'Site.Urls.Node.AppSection.Why' },
+        { path: '/app/<section>/<id>', why: 'Site.Urls.Node.AppItem.Why' },
       ],
     },
     {
       path: '/blog',
-      why: 'News, release notes and how-tos. Every app should have one: it explains the product, feeds search engines and gives people a reason to come back.',
-      rules: [
-        'Newest first, one post per URL, a short summary on the list.',
-        'Each post has its own og:image and description.',
-      ],
+      why: 'Site.Urls.Node.Blog.Why',
+      rules: ['Site.Urls.Node.Blog.Rule1', 'Site.Urls.Node.Blog.Rule2'],
       children: [
-        {
-          path: '/blog/<slug>',
-          why: 'A post. Lowercase words with hyphens, no dates in the slug.',
-        },
-        { path: '/blog/tag/<tag>', why: 'Posts for one topic.' },
-        { path: '/blog/rss.xml', why: 'Feed for readers and for the in-app "what is new" banner.' },
+        { path: '/blog/<slug>', why: 'Site.Urls.Node.BlogSlug.Why' },
+        { path: '/blog/tag/<tag>', why: 'Site.Urls.Node.BlogTag.Why' },
+        { path: '/blog/rss.xml', why: 'Site.Urls.Node.BlogRss.Why' },
       ],
     },
     {
       path: '/wiki',
-      why: 'The user guide: how to use the app, written for people.',
-      children: [
-        {
-          path: '/wiki/<topic>',
-          why: 'One task or concept per page, linked from the app with a help icon.',
-        },
-      ],
+      why: 'Site.Urls.Node.Wiki.Why',
+      children: [{ path: '/wiki/<topic>', why: 'Site.Urls.Node.WikiTopic.Why' }],
     },
     {
       path: '/docs',
-      why: 'The developer docs: how it works under the hood.',
+      why: 'Site.Urls.Node.Docs.Why',
       children: [
-        { path: '/docs/architecture', why: 'Layers, data flow, storage, sync.' },
-        { path: '/docs/api', why: 'Human guide to the API, next to the generated reference.' },
-        { path: '/docs/contributing', why: 'How to run, test and ship it.' },
+        { path: '/docs/architecture', why: 'Site.Urls.Node.DocsArchitecture.Why' },
+        { path: '/docs/api', why: 'Site.Urls.Node.DocsApi.Why' },
+        { path: '/docs/contributing', why: 'Site.Urls.Node.DocsContributing.Why' },
       ],
     },
     {
       path: '/search',
-      why: 'Global search results page. Ctrl+K opens the same search as a popup.',
-      rules: ['/search?q=term is a real, shareable URL.'],
+      why: 'Site.Urls.Node.Search.Why',
+      rules: ['Site.Urls.Node.Search.Rule1'],
     },
     {
       path: '/roadmap',
-      why: 'What is next and in progress, with votes.',
-      rules: ['Votes are tied to a signed-in user or a server-issued id, never a client header.'],
+      why: 'Site.Urls.Node.Roadmap.Why',
+      rules: ['Site.Urls.Node.Roadmap.Rule1'],
     },
-    { path: '/changelog', why: 'Every change in plain words, newest first.' },
-    {
-      path: '/status',
-      why: 'Is it up? Own services and third-party ones, with a verdict sentence.',
-    },
-    {
-      path: '/tests',
-      why: 'Visible test results: passing and failing, with the build they ran on.',
-    },
+    { path: '/changelog', why: 'Site.Urls.Node.Changelog.Why' },
+    { path: '/status', why: 'Site.Urls.Node.Status.Why' },
+    { path: '/tests', why: 'Site.Urls.Node.Tests.Why' },
     {
       path: '/settings',
-      why: 'Preferences and account. Opens as a popup over the app when possible; the URL still works on its own.',
+      why: 'Site.Urls.Node.Settings.Why',
       children: [
-        {
-          path: '/settings/appearance',
-          why: 'Skin, light or dark, yellow filter, UI scale, units.',
-        },
-        { path: '/settings/language', why: 'French or English.' },
-        {
-          path: '/settings/audio',
-          why: 'Music and sound effects: on or off, with a volume slider for each.',
-        },
-        { path: '/settings/shortcuts', why: 'Rebindable keyboard shortcuts.' },
-        { path: '/settings/security', why: 'Account, sessions and devices, sign out everywhere.' },
-        { path: '/settings/data', why: 'Export all my data, delete all my data, save targets.' },
-        {
-          path: '/settings/about',
-          why: 'Build version and time, update check, credits, licences.',
-        },
+        { path: '/settings/appearance', why: 'Site.Urls.Node.SettingsAppearance.Why' },
+        { path: '/settings/language', why: 'Site.Urls.Node.SettingsLanguage.Why' },
+        { path: '/settings/audio', why: 'Site.Urls.Node.SettingsAudio.Why' },
+        { path: '/settings/shortcuts', why: 'Site.Urls.Node.SettingsShortcuts.Why' },
+        { path: '/settings/security', why: 'Site.Urls.Node.SettingsSecurity.Why' },
+        { path: '/settings/data', why: 'Site.Urls.Node.SettingsData.Why' },
+        { path: '/settings/about', why: 'Site.Urls.Node.SettingsAbout.Why' },
       ],
     },
     {
       path: '/about',
-      why: 'Who made it and why.',
+      why: 'Site.Urls.Node.About.Why',
       children: [
-        { path: '/about/credits', why: 'People, tools and assets.' },
-        { path: '/about/brand', why: 'Logo, colours and downloadable PNG and SVG files.' },
-        { path: '/about/licenses', why: 'The licence this app uses and third-party notices.' },
+        { path: '/about/credits', why: 'Site.Urls.Node.AboutCredits.Why' },
+        { path: '/about/brand', why: 'Site.Urls.Node.AboutBrand.Why' },
+        { path: '/about/licenses', why: 'Site.Urls.Node.AboutLicenses.Why' },
       ],
     },
-    { path: '/privacy', why: 'What is stored and why.' },
-    { path: '/terms', why: 'Terms of use.' },
+    { path: '/privacy', why: 'Site.Urls.Node.Privacy.Why' },
+    { path: '/terms', why: 'Site.Urls.Node.Terms.Why' },
     {
       path: '/api',
-      why: 'The Worker API, on the same origin so there is no CORS to manage.',
+      why: 'Site.Urls.Node.Api.Why',
       children: [
-        { path: '/api/health', why: 'Cheap check for monitors.' },
-        {
-          path: '/api/docs',
-          why: 'Interactive reference (Scalar) generated from the OpenAPI spec.',
-        },
-        { path: '/api/openapi.json', why: 'The spec itself.' },
+        { path: '/api/health', why: 'Site.Urls.Node.ApiHealth.Why' },
+        { path: '/api/docs', why: 'Site.Urls.Node.ApiDocs.Why' },
+        { path: '/api/openapi.json', why: 'Site.Urls.Node.ApiOpenapi.Why' },
       ],
     },
-    { path: '/og/<page>.png', why: 'Generated share cards for link previews.' },
-    { path: '/sitemap.xml', why: 'Every public URL, for search engines.' },
-    { path: '/robots.txt', why: 'What crawlers may read.' },
+    { path: '/og/<page>.png', why: 'Site.Urls.Node.OgImage.Why' },
+    { path: '/sitemap.xml', why: 'Site.Urls.Node.Sitemap.Why' },
+    { path: '/robots.txt', why: 'Site.Urls.Node.Robots.Why' },
   ],
 };
 
-const RULES = [
-  'Real paths, never #. Every page, tab, filter and open item has its own URL.',
-  'Lowercase words separated by hyphens. Short, readable, stable.',
-  'One canonical URL per page. Renamed pages keep a permanent redirect.',
-  'Unknown URLs return a real 404 status with a page that suggests the right place.',
-  'Language by ?lang=fr or en, with the browser language as the default. Same path in both.',
-  'The base path belongs to the app. Never touch another app or the shared zone.',
-  'Every public page has title "App name · Page", a description and a share image.',
+const RULES: PagesKey[] = [
+  'Site.Urls.Rule1',
+  'Site.Urls.Rule2',
+  'Site.Urls.Rule3',
+  'Site.Urls.Rule4',
+  'Site.Urls.Rule5',
+  'Site.Urls.Rule6',
+  'Site.Urls.Rule7',
 ];
 
 function Row({
@@ -252,11 +217,11 @@ export function Urls() {
         end={
           <div className="self-start rounded-lg border border-line bg-panel p-4 md:sticky md:top-0">
             <code className="text-acc">{sel.path}</code>
-            <p className="mb-2 mt-2">{sel.why}</p>
+            <p className="mb-2 mt-2">{t(sel.why)}</p>
             {sel.rules?.length ? (
               <ul className="m-0 pl-5 text-sm text-mute">
                 {sel.rules.map((r) => (
-                  <li key={r}>{r}</li>
+                  <li key={r}>{t(r)}</li>
                 ))}
               </ul>
             ) : null}
@@ -267,7 +232,7 @@ export function Urls() {
       <ul className="m-0 pl-5">
         {RULES.map((r) => (
           <li key={r} className="mb-1.5">
-            {r}
+            {t(r)}
           </li>
         ))}
       </ul>

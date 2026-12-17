@@ -1,5 +1,7 @@
 # Changelog
 
+- French: the URL structure page (/urls) now reads fully in French: every node description, the rules and the tree labels come from the catalog.
+  fr: La page Structure des URL (/urls) se lit maintenant entièrement en français : chaque description de nœud, les règles et les libellés de l’arbre viennent du catalogue.
 - Each page now has its own link preview (title, description, address, 1200 x 630 card and an installable web manifest), so a pasted link shows the right card. Philosophy, Systems and Vetos references are removed.
   fr: Chaque page a maintenant son propre aperçu de lien (titre, description, adresse, carte 1200 x 630 et manifeste web installable), pour qu'un lien collé affiche la bonne carte. Les références à Philosophie, Systèmes et Vetos sont retirées.
 
