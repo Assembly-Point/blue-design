@@ -83,7 +83,7 @@ function OnboardingCard() {
   return (
     <section
       aria-labelledby="onboarding-title"
-      className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-[32rem] rounded-xl border border-line bg-panel p-4 shadow-lg"
+      className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-40 mx-auto md:bottom-3 max-w-[32rem] rounded-xl border border-line bg-panel p-4 shadow-lg"
     >
       <div className="flex items-start justify-between gap-3">
         <h2 id="onboarding-title" className="text-base font-semibold">

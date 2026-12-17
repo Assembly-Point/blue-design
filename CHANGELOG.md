@@ -1,5 +1,8 @@
 # Changelog
 
+- On a phone the site has a bottom bar (Elements, Components, Roadmap, Wiki and More), popups rise as bottom sheets, and buttons, links, switches and checkboxes are at least 44 px to tap.
+  fr: Sur téléphone, le site a maintenant une barre du bas (Éléments, Composants, Feuille de route, Wiki et Plus), les fenêtres montent du bas de l’écran, et les boutons, liens, interrupteurs et cases font au moins 44 px pour le toucher.
+
 - New History page lists every change to your profile settings, with filters, a side-by-side compare and a restore with Undo. The Status page now lists past incidents.
   fr: Nouvelle page Historique : elle liste chaque changement de votre profil, avec filtres, comparaison côte à côte et restauration avec Annuler. La page État affiche maintenant les incidents passés.
 

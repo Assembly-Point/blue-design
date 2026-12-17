@@ -2,7 +2,7 @@ import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { NotificationBell, ToastHost } from '@apds/feedback';
 import { useLocale } from '@apds/i18n';
-import { BuildBanner, BuildCi } from '@apds/shell';
+import { BuildBanner, BuildCi, MobileNav, type NavItem } from '@apds/shell';
 import { BlueLightFilter } from '@apds/tokens';
 import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
@@ -13,6 +13,10 @@ import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
 import { NAV, navLabel, navTree } from './nav';
 import { OnboardingGate } from './Onboarding';
+
+/** Pages on the phone bottom bar; the others wait in the More sheet. */
+const MOBILE_PINNED = ['/elements', '/components', '/roadmap', '/wiki'];
+
 import { pageEntries } from './paletteEntries';
 import { matchesShortcut } from './shortcutStore';
 
@@ -80,6 +84,14 @@ export function Layout() {
   }, [open]);
 
   const tree = navTree(t);
+  /** Phone bottom bar: the four most used pages, the rest of NAV in the More sheet. */
+  const mobileItems: NavItem[] = NAV.map((n) => ({
+    id: n.to,
+    label: navLabel(t, n),
+    icon: <n.Icon className="size-5" aria-hidden />,
+    pinned: MOBILE_PINNED.includes(n.to),
+  }));
+  const activePath = path.replace(/\/+$/, '') || '/';
 
   const commands: PaletteItem[] = [
     ...pageEntries(t).map((e) => ({
@@ -229,7 +241,7 @@ export function Layout() {
       />
       <main
         inert={open || undefined}
-        className="min-w-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-10 md:pt-10"
+        className="min-w-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px)+1rem)] md:pt-10 md:pb-10"
       >
         <div className="mx-auto max-w-[72rem]">
           <Outlet />
@@ -241,6 +253,12 @@ export function Layout() {
           />
         </div>
       </main>
+      <MobileNav
+        items={mobileItems}
+        active={activePath}
+        onSelect={(id) => void navigate({ to: id })}
+        maxBar={4}
+      />
       <PaletteHost
         items={commands}
         placeholder={t('Site.Search.Placeholder')}

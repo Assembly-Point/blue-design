@@ -229,8 +229,8 @@
   color: var(--ap-ok);
 }
 .apds-econ--icon {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   min-height: 0;
   padding: 0;
   justify-content: center;
@@ -264,4 +264,22 @@
 }
 .apds-adp__seg {
   margin: 0;
+}
+
+/* Touch screens and phones: economy controls keep a 44 px target. */
+@media (pointer: coarse), (max-width: 767px) {
+  .apds-econ,
+  .apds-adp__btn {
+    min-height: 44px;
+  }
+  .apds-adp__btn {
+    min-width: 44px;
+  }
+  .apds-adp__why > summary {
+    min-height: 44px;
+  }
+  .apds-adp__toggle input {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
