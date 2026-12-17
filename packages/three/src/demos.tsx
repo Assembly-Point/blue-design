@@ -46,7 +46,7 @@ export function HeroDemo({ kind }: { kind: 'dot' | 'fold' | 'hex' }) {
         )}
         {kind === 'hex' && (
           <>
-            <StudioFloor y={-0.05} kind="brushed" animated />
+            <StudioFloor y={-0.05} kind="floor" />
             <HexTerrainHero />
           </>
         )}
@@ -57,9 +57,12 @@ export function HeroDemo({ kind }: { kind: 'dot' | 'fold' | 'hex' }) {
 
 export function ViewportDemo({ grid }: { grid: boolean }) {
   return (
-    <Viewport3D grid={grid} camera={{ position: [5, 4, 6], fov: 45 }}>
+    <Viewport3D
+      grid={grid}
+      floor={{ y: -1.1, radius: 14, kind: 'floor' }}
+      camera={{ position: [5, 4, 6], fov: 45 }}
+    >
       <FoldCardHero />
-      <StudioFloor y={-1.1} kind="floor" radius={14} />
       <mesh position={[3, 0.5, 1]} castShadow receiveShadow>
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial color="#2f81f7" />
@@ -102,7 +105,12 @@ export function PickerDemo({ gizmo }: { gizmo: boolean }) {
 
 export function MapDemo({ colorMode }: { colorMode: 'value' | 'category' }) {
   return (
-    <Viewport3D grid={false} height={340} camera={{ position: [0, 6, 7], fov: 40 }}>
+    <Viewport3D
+      grid={false}
+      height={340}
+      floor={{ y: -0.02, radius: 12, kind: 'floor' }}
+      camera={{ position: [0, 6, 7], fov: 40 }}
+    >
       <MapExtrusion colorMode={colorMode} />
     </Viewport3D>
   );
@@ -110,7 +118,12 @@ export function MapDemo({ colorMode }: { colorMode: 'value' | 'category' }) {
 
 export function MaterialDemo() {
   return (
-    <Viewport3D grid={false} height={380} camera={{ position: [0, 3.2, 7], fov: 40 }}>
+    <Viewport3D
+      grid={false}
+      height={380}
+      floor={{ kind: 'floor', radius: 9, repeat: 5 }}
+      camera={{ position: [0, 5.2, 7.5], fov: 40 }}
+    >
       <MaterialShowcase />
     </Viewport3D>
   );

@@ -74,6 +74,18 @@ export function luminance([r, g, b]: [number, number, number]): number {
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 }
 
+/** Linear blend of two colours by `t` (0 = a, 1 = b); returns `a` when either does not parse. */
+export function mixColors(a: string, b: string, t: number): string {
+  const ca = parseColor(a);
+  const cb = parseColor(b);
+  if (!ca || !cb) return a;
+  return toHex([
+    ca[0] + (cb[0] - ca[0]) * t,
+    ca[1] + (cb[1] - ca[1]) * t,
+    ca[2] + (cb[2] - ca[2]) * t,
+  ]);
+}
+
 export type StyleReader = (name: string) => string;
 
 /** Builds tokens from a reader of CSS variables. Falls back per token to defaults. */

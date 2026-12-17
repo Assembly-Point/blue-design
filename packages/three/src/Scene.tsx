@@ -7,7 +7,7 @@ import { Lighting } from './Lighting';
 import { QualityToast } from './QualityPanel';
 import type { QualityTier } from './quality';
 import { ADVISOR_START, advise } from './qualityPrefs';
-import { applyAutoDowngrade } from './qualityStore';
+import { applyAutoDowngrade, useQualityState } from './qualityStore';
 import { StatsOverlay, StatsProbe, useStatsState } from './stats';
 
 export type { SceneEnv };
@@ -90,6 +90,7 @@ export function Scene({
   const host = useRef<HTMLDivElement>(null);
   const tokens = useSceneTokens();
   const quality = useQuality(qualitySetting);
+  const { prefs } = useQualityState();
   const reducedMotion = useReducedMotion();
   const inView = useInView(host);
   const [generation, setGeneration] = useState(0);
@@ -99,6 +100,9 @@ export function Scene({
   const onCreated = useCallback(({ gl }: { gl: { domElement: HTMLCanvasElement } }) => {
     const el = gl.domElement;
     el.addEventListener('webglcontextlost', (ev) => {
+      // A quality change remounts the canvas and R3F then force-loses the old, detached context:
+      // not a real GPU loss (same lesson as Hexalt's graphics panel).
+      if (!el.isConnected) return;
       ev.preventDefault();
       setLost(true);
     });
@@ -112,6 +116,8 @@ export function Scene({
   const env: SceneEnv = { tokens, quality, reducedMotion, active };
   const post = !transparent && needsComposer(quality);
   const auto = qualitySetting === 'auto';
+  // An explicit preset is the player's choice: the advisor only steps in while the preset is Auto.
+  const advisor = auto && prefs.preset === 'auto';
 
   return (
     <div
@@ -126,7 +132,7 @@ export function Scene({
         key={`${generation}-${quality.antialias}-${quality.powerPreference}`}
         frameloop={active ? 'always' : 'never'}
         dpr={quality.dpr}
-        shadows={quality.shadows ? (quality.shadowSoft ? 'soft' : 'percentage') : false}
+        shadows={quality.shadows ? 'percentage' : false}
         camera={camera}
         gl={{
           antialias: quality.antialias,
@@ -141,7 +147,7 @@ export function Scene({
           {children}
           <ShadowSync enabled={quality.shadows} />
           {post && <Effects quality={quality} exposure={tokens.dark ? 1 : 0.9} />}
-          {auto && <FpsAdvisor tier={quality.tier} active={active} />}
+          {advisor && <FpsAdvisor tier={quality.tier} active={active} />}
           {stats && <StatsProbe onStats={setPerf} />}
         </EnvCtx.Provider>
       </Canvas>

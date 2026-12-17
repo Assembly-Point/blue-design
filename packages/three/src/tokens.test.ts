@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { luminance, parseColor, readTokens, TOKEN_DEFAULTS, toHex } from './tokens';
+import { luminance, mixColors, parseColor, readTokens, TOKEN_DEFAULTS, toHex } from './tokens';
 
 describe('parseColor', () => {
   it('parses hex and rgb forms', () => {
@@ -39,5 +39,12 @@ describe('readTokens', () => {
   });
   it('luminance orders black below white', () => {
     expect(luminance([0, 0, 0])).toBeLessThan(luminance([255, 255, 255]));
+  });
+});
+
+describe('mixColors', () => {
+  it('blends channels and returns the first colour when one does not parse', () => {
+    expect(mixColors('#000000', '#ffffff', 0.5)).toBe('#808080');
+    expect(mixColors('#102030', 'nope', 0.5)).toBe('#102030');
   });
 });

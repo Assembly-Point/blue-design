@@ -9,6 +9,7 @@ import {
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { QualityPanel } from './QualityPanel';
 import { Scene, type SceneProps, useSceneEnv } from './Scene';
+import { StudioFloor, type StudioFloorProps } from './StudioFloor';
 
 type FitFn = () => void;
 
@@ -58,6 +59,8 @@ export interface Viewport3DProps extends Omit<SceneProps, 'children'> {
   toolbar?: boolean;
   /** Show the Quality panel (auto, presets and per-key overrides). */
   qualityPanel?: boolean;
+  /** A textured studio floor under the content. Kept out of the fit-to-content bounds. */
+  floor?: StudioFloorProps;
   height?: number | string;
 }
 
@@ -70,6 +73,7 @@ export function Viewport3D({
   grid: gridProp = true,
   toolbar = true,
   qualityPanel = true,
+  floor,
   height = 360,
   ...scene
 }: Viewport3DProps) {
@@ -103,6 +107,7 @@ export function Viewport3D({
           <FitBridge register={register} />
           {children}
         </Bounds>
+        {floor && <StudioFloor {...floor} />}
         <Furniture grid={grid} />
         <OrbitControls
           makeDefault

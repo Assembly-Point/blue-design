@@ -43,7 +43,7 @@ export function Effects({ quality, exposure }: { quality: QualitySettings; expos
       aoPass.blendIntensity = 1;
       c.addPass(aoPass);
     }
-    if (quality.bloom) c.addPass(new UnrealBloomPass(new Vector2(512, 512), 0.22, 0.6, 0.92));
+    if (quality.bloom) c.addPass(new UnrealBloomPass(new Vector2(512, 512), 0.22, 0.6, 1.0));
     c.addPass(new OutputPass());
     let smaaPass: SMAAPass | null = null;
     if (quality.aa === 'smaa') {

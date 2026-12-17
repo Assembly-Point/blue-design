@@ -1,5 +1,6 @@
+import { Scene, StudioFloor } from '@apds/three';
 import { OrbitControls } from '@react-three/drei';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Mesh } from 'three';
 
@@ -12,20 +13,20 @@ function Knot() {
     }
   });
   return (
-    <mesh ref={ref}>
+    <mesh ref={ref} position={[0, 0.2, 0]} castShadow receiveShadow>
       <torusKnotGeometry args={[0.7, 0.25, 128, 16]} />
       <meshStandardMaterial color="#2f81f7" metalness={0.3} roughness={0.35} />
     </mesh>
   );
 }
 
+/** The showcase 3D area: same lighting, shadows and quality rig as the /3d page. */
 export default function Spinner3D() {
   return (
-    <Canvas camera={{ position: [0, 0, 4] }}>
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[3, 3, 3]} intensity={2} />
+    <Scene label="Spinning knot" camera={{ position: [0, 1.6, 4.5], fov: 45 }}>
+      <StudioFloor y={-1.2} radius={8} kind="floor" />
       <Knot />
       <OrbitControls enableZoom={false} />
-    </Canvas>
+    </Scene>
   );
 }

@@ -19,7 +19,7 @@ export interface QualitySettings {
   shadows: boolean;
   /** Edge length of the key light shadow map. */
   shadowMapSize: number;
-  /** PCF is crisp, PCFSoft blurs the edge. */
+  /** Wider shadow-radius blur (three 0.187 has one PCF map type; softness comes from the radius). */
   shadowSoft: boolean;
   ao: boolean;
   /** GTAO samples per pixel. */
@@ -27,7 +27,6 @@ export interface QualitySettings {
   bloom: boolean;
   /** Generated environment (image based lighting). */
   ibl: boolean;
-  contactShadows: boolean;
   /** Edge length of the generated PBR textures. */
   textureSize: number;
   anisotropy: number;
@@ -50,7 +49,6 @@ const PRESET_BODY: Record<QualityTier, Preset> = {
     aoSamples: 0,
     bloom: false,
     ibl: false,
-    contactShadows: false,
     textureSize: 128,
     anisotropy: 1,
   },
@@ -67,7 +65,6 @@ const PRESET_BODY: Record<QualityTier, Preset> = {
     aoSamples: 0,
     bloom: false,
     ibl: true,
-    contactShadows: true,
     textureSize: 256,
     anisotropy: 4,
   },
@@ -84,7 +81,6 @@ const PRESET_BODY: Record<QualityTier, Preset> = {
     aoSamples: 8,
     bloom: false,
     ibl: true,
-    contactShadows: true,
     textureSize: 512,
     anisotropy: 8,
   },
@@ -101,7 +97,6 @@ const PRESET_BODY: Record<QualityTier, Preset> = {
     aoSamples: 16,
     bloom: true,
     ibl: true,
-    contactShadows: true,
     textureSize: 1024,
     anisotropy: 16,
   },

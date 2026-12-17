@@ -4,6 +4,7 @@ import type { Group } from 'three';
 import { useSceneEnv } from './env';
 import { StudioFloor } from './StudioFloor';
 import type { SurfaceKind } from './textures';
+import { mixColors } from './tokens';
 import { usePbrMaps } from './usePbr';
 
 function Piece({
@@ -49,10 +50,16 @@ export function MaterialShowcase() {
   });
   return (
     <>
-      <StudioFloor kind="floor" radius={9} repeat={5} />
       <group ref={root}>
         <Piece kind="brushed" color={tokens.mute} metalness={0.9} x={-2.4} shape="torus" seed={3} />
-        <Piece kind="paper" color={tokens.fg} metalness={0} x={-0.8} shape="box" seed={5} />
+        <Piece
+          kind="paper"
+          color={mixColors(tokens.panel, tokens.fg, tokens.dark ? 0.7 : 0.14)}
+          metalness={0}
+          x={-0.8}
+          shape="box"
+          seed={5}
+        />
         <Piece kind="floor" color={tokens.acc} metalness={0.1} x={0.8} shape="sphere" seed={9} />
         <Piece kind="tiles" color={tokens.ok} metalness={0.05} x={2.4} shape="cone" seed={11} />
       </group>
@@ -73,7 +80,14 @@ export function ComparisonRig() {
       <StudioFloor kind="tiles" radius={9} repeat={4} />
       <Piece kind="brushed" color={tokens.mute} metalness={0.9} x={-1.6} shape="torus" seed={3} />
       <Piece kind="floor" color={tokens.acc} metalness={0.1} x={0} shape="sphere" seed={9} />
-      <Piece kind="paper" color={tokens.fg} metalness={0} x={1.6} shape="box" seed={5} />
+      <Piece
+        kind="paper"
+        color={mixColors(tokens.panel, tokens.fg, tokens.dark ? 0.7 : 0.14)}
+        metalness={0}
+        x={1.6}
+        shape="box"
+        seed={5}
+      />
     </>
   );
 }

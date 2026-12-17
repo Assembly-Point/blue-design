@@ -93,7 +93,6 @@ export function applyPrefs(base: QualitySettings, prefs: QualityPrefs): QualityS
     shadows,
     ao,
     aoSamples: ao ? Math.max(start.aoSamples, 8) : 0,
-    contactShadows: start.contactShadows && !(shadows && start.tier === 'ultra'),
     bloom,
     dpr,
     reason: prefs.preset === 'auto' ? start.reason : `user-${tier}`,
