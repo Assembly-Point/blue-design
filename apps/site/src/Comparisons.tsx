@@ -132,8 +132,6 @@ const BEHIND: WikiKey[] = [
 ];
 
 export function Comparisons() {
-  const t = useWikiT();
-  const site = useSiteT();
   return (
     <LibrariesProvider>
       <ComparisonsBody />
@@ -142,6 +140,8 @@ export function Comparisons() {
 }
 
 function ComparisonsBody() {
+  const t = useWikiT();
+  const site = useSiteT();
   return (
     <>
       <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">
