@@ -13,6 +13,7 @@
 import { Copy, Move, SlidersHorizontal, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ZodType } from 'zod';
+import { useT } from './catalog';
 import { findNode } from './model';
 import { type ComponentDef, getComponent, resolveProps } from './registry';
 import { useBuilder } from './store';
@@ -71,6 +72,7 @@ function FieldRow({
   onChange: (v: unknown) => void;
 }) {
   const id = `f-${f.key}`;
+  const tr = useT();
   let control: ReactNode;
   const t = f.type;
   if (t.kind === 'string') {
@@ -88,7 +90,7 @@ function FieldRow({
         {t.min !== undefined && t.max !== undefined && (
           <input
             type="range"
-            aria-label={`${f.label} slider`}
+            aria-label={tr('Builder.Inspector.Slider.Label', { label: f.label })}
             min={t.min}
             max={t.max}
             value={n}
@@ -137,16 +139,17 @@ export function Inspector() {
   const { project, selected, setProps, setPos, patchNode, remove, duplicate, meta } = useBuilder();
   const node = selected ? findNode(project.root, selected) : undefined;
   const def = node ? getComponent(node.type) : undefined;
+  const t = useT();
 
   if (!node) {
     return (
-      <section className="ab-panel" aria-label="Inspector">
+      <section className="ab-panel" aria-label={t('Builder.Inspector.Label')}>
         <header className="ab-panel-head">
-          <SlidersHorizontal size={14} aria-hidden /> Page
+          <SlidersHorizontal size={14} aria-hidden /> {t('Builder.Inspector.Page.Title')}
         </header>
         <div className="ab-scroll ab-form">
           <div className="ab-field">
-            <label htmlFor="pg-name">Name</label>
+            <label htmlFor="pg-name">{t('Builder.Inspector.Page.Name.Label')}</label>
             <input
               id="pg-name"
               value={project.name}
@@ -154,7 +157,7 @@ export function Inspector() {
             />
           </div>
           <div className="ab-field">
-            <label htmlFor="pg-skin">Skin</label>
+            <label htmlFor="pg-skin">{t('Builder.Inspector.Page.Skin.Label')}</label>
             <select
               id="pg-skin"
               value={project.skin}
@@ -165,7 +168,7 @@ export function Inspector() {
               ))}
             </select>
           </div>
-          <p className="ab-muted">Select a layer to edit its properties.</p>
+          <p className="ab-muted">{t('Builder.Inspector.Empty.Title')}</p>
         </div>
       </section>
     );
@@ -173,14 +176,14 @@ export function Inspector() {
 
   const props = def ? resolveProps(def, node.props) : node.props;
   return (
-    <section className="ab-panel" aria-label="Inspector">
+    <section className="ab-panel" aria-label={t('Builder.Inspector.Label')}>
       <header className="ab-panel-head">
         <SlidersHorizontal size={14} aria-hidden /> {def?.name ?? node.type}
         <span className="ab-spacer" />
         <button
           type="button"
           className="ab-icon-btn"
-          aria-label="Duplicate"
+          aria-label={t('Builder.Inspector.Duplicate.Label')}
           onClick={() => duplicate(node.id)}
         >
           <Copy size={14} aria-hidden />
@@ -188,7 +191,7 @@ export function Inspector() {
         <button
           type="button"
           className="ab-icon-btn"
-          aria-label="Delete"
+          aria-label={t('Builder.Inspector.Delete.Label')}
           onClick={() => remove(node.id)}
         >
           <Trash2 size={14} aria-hidden />
@@ -196,7 +199,7 @@ export function Inspector() {
       </header>
       <div className="ab-scroll ab-form" data-testid="inspector">
         <div className="ab-field">
-          <label htmlFor="n-name">Layer name</label>
+          <label htmlFor="n-name">{t('Builder.Inspector.LayerName.Label')}</label>
           <input
             id="n-name"
             value={node.name ?? ''}
@@ -207,7 +210,7 @@ export function Inspector() {
         {node.pos ? (
           <div className="ab-field">
             <label htmlFor="n-x">
-              <Move size={12} aria-hidden /> X, Y
+              <Move size={12} aria-hidden /> {t('Builder.Inspector.Position.Label')}
             </label>
             <span className="ab-num">
               <input
@@ -219,7 +222,7 @@ export function Inspector() {
                 }
               />
               <input
-                aria-label="Y"
+                aria-label={t('Builder.Inspector.Y.Label')}
                 type="number"
                 value={Math.round(node.pos.y)}
                 onChange={(e) =>
@@ -238,7 +241,7 @@ export function Inspector() {
               onChange={(v) => setProps(node.id, { [f.key]: v })}
             />
           ))}
-        {!def && <p className="ab-muted">This component is not registered.</p>}
+        {!def && <p className="ab-muted">{t('Builder.Inspector.Unregistered.Error')}</p>}
       </div>
     </section>
   );

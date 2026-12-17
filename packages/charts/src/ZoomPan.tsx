@@ -11,6 +11,7 @@
  */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { type KeyboardEvent, type ReactNode, useEffect, useRef } from 'react';
+import { useT } from './catalog';
 import { pinchDistance, wheelFactor, wheelZooms, zoomKey } from './zoom';
 
 export interface ZoomPanHandlers {
@@ -40,6 +41,7 @@ export function ZoomPan({
   /** Runs first; return true when the key was handled. */
   onKey?: (e: KeyboardEvent) => boolean;
 }) {
+  const t = useT();
   const el = useRef<HTMLDivElement>(null);
   const hRef = useRef(h);
   hRef.current = h;
@@ -113,7 +115,7 @@ export function ZoomPan({
     <div
       ref={el}
       role="group"
-      aria-label={`${label}. Ctrl and wheel to zoom, arrows to pan, 0 to reset.`}
+      aria-label={t('Charts.Zoom.Hint.Label', { label })}
       tabIndex={0}
       className={`apc-focus ${className ?? ''}`}
       style={{ touchAction: zoomed ? 'none' : 'pan-y', cursor: zoomed ? 'grab' : undefined }}

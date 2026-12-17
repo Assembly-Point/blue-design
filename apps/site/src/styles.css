@@ -1,11 +1,12 @@
 @import "tailwindcss";
 @import "@apds/ui/theme.css";
-@import "@apds/ui/magic.css";
+@import "@apds/ui/effects.css";
 @import "@apds/ui/responsive.css";
 @import "@apds/charts/charts.css";
 @source "../../../packages/ui/src";
 @source "../../../packages/feedback/src";
 @source "../../../packages/audio/src";
+@source "../../../packages/tokens/src";
 
 body {
   margin: 0;

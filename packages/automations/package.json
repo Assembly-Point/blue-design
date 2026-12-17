@@ -1,0 +1,25 @@
+{
+  "name": "@apds/automations",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@apds/commands": "*",
+    "@apds/core": "*",
+    "@apds/feedback": "*",
+    "@apds/i18n": "*",
+    "@apds/ui": "*",
+    "lucide-react": "^1.94.0",
+    "zod": "^4.6.6"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-dom": "*"
+  }
+}

@@ -36,6 +36,8 @@ export interface SystemClient {
   sessions(): Promise<SessionInfo[]>;
   revokeSession(id: string): Promise<void>;
   revokeAllSessions(): Promise<void>;
+  /** Erases the signed-in account on the server. The caller must pass the typed confirmation word. */
+  deleteAccount(confirm: 'DELETE' | 'SUPPRIMER'): Promise<void>;
   roadmap(status?: RoadmapStatusValue): Promise<RoadmapList>;
   vote(id: string, voted: boolean): Promise<VoteResult>;
   setItemStatus(id: string, status: RoadmapStatusValue): Promise<void>;
@@ -62,6 +64,8 @@ export function createSystemClient(
       void (await call(`/account/sessions/${encodeURIComponent(id)}`, { method: 'DELETE' })),
     revokeAllSessions: async () =>
       void (await call('/account/sessions/revoke-all', { method: 'POST' })),
+    deleteAccount: async (confirm) =>
+      void (await call('/account/delete', { method: 'POST', json: { confirm } })),
     roadmap: (status) => call(`/roadmap${status ? `?status=${status}` : ''}`),
     vote: (id, voted) =>
       call(`/roadmap/${encodeURIComponent(id)}/vote`, { method: 'PUT', json: { voted } }),
