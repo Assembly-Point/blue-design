@@ -45,17 +45,12 @@ const pages = {
   },
   wiki: {
     title: 'APDS Wiki',
-    subtitle: 'Philosophy, elements, components and systems with variants to veto.',
+    subtitle: 'Philosophy, elements, components and systems.',
     app: 'APDS',
   },
   builder: {
     title: 'APDS Builder',
     subtitle: 'Compose pages from APDS components, then export clean standalone HTML.',
-    app: 'APDS',
-  },
-  vetos: {
-    title: 'APDS Vetos',
-    subtitle: 'Review every design option: keep, veto or decide later.',
     app: 'APDS',
   },
 };

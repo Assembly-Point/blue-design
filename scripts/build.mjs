@@ -18,7 +18,7 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/design', { recursive: true });
 
 // Order matters: the site build empties dist/design, the demo build adds dist/design/demo.
-for (const app of ['site', 'demo', 'vetos', 'builder']) {
+for (const app of ['site', 'demo', 'builder']) {
   await build({ root: `apps/${app}`, configFile: `apps/${app}/vite.config.ts`, logLevel: 'warn' });
 }
 

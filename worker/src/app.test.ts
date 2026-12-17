@@ -79,7 +79,6 @@ describe('CSRF', () => {
     const evil = { origin: 'https://evil.test', 'content-type': 'application/json' };
     for (const [path, method] of [
       ['/items', 'POST'],
-      ['/vetos', 'POST'],
       ['/auth/logout', 'POST'],
       ['/account/sessions/revoke-all', 'POST'],
       ['/roadmap/x/vote', 'PUT'],

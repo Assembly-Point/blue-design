@@ -35,4 +35,3 @@ export function TopicPage({ topic }: { topic: DocTopic }) {
     </article>
   );
 }
-

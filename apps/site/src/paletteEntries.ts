@@ -26,7 +26,12 @@ interface Def {
 }
 
 const DEFS: Def[] = [
-  { to: '/settings/appearance', label: 'palette.appearance', keywords: 'palette.appearance.kw', icon: Settings },
+  {
+    to: '/settings/appearance',
+    label: 'palette.appearance',
+    keywords: 'palette.appearance.kw',
+    icon: Settings,
+  },
   { to: '/settings/audio', label: 'palette.audio', keywords: 'palette.audio.kw', icon: Settings },
   { to: '/about', label: 'palette.about', keywords: 'palette.about.kw', icon: Info },
   { to: '/about/credits', label: 'palette.credits', keywords: 'palette.credits.kw', icon: Info },

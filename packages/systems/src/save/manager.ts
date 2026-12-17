@@ -1,3 +1,18 @@
+/**
+ * manager.ts: saves one document to every place at once, keeps snapshots, and reports the state
+ *
+ * Context: this is the engine behind the save status. When the person edits, the app calls save(doc),
+ * and the manager fans that out to every target (browser, cloud, Drive) without letting one slow or
+ * failing place block the others. It also keeps a history of snapshots so an earlier version can be
+ * restored.
+ * What it implements: createSaveManager(options) starts a Zustand store with the browser state, the
+ * per-target statuses and the snapshot history. save(doc) writes to every target, waits until all have
+ * settled, and never throws, so the UI keeps working. Each target's result goes into its status (saved,
+ * error, needs access), and a snapshot is added unless it equals the last one (dedupe). restore(id)
+ * returns a snapshot's document. The dropped count shows how many old snapshots were trimmed.
+ * Gotcha: a target that needs access is reported as needs-access, not as an error, so the person is
+ * asked to grant it rather than told something broke.
+ */
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import type { SaveTargets } from './status';
 import {

@@ -1,3 +1,14 @@
+/**
+ * variants.tsx: the save system's design options (status line, status pill, backup panel) for the gallery
+ *
+ * Context: the team compares the save status looks in the gallery and votes on them in the Vetos page. The
+ * gallery needs saves that happen without a network, so this file runs a real save manager over fake targets
+ * (local, cloud with a delay, and Drive, which can be made to need access).
+ * What it implements: demo() builds a manager with three fake targets, saves one small sample document, and
+ * returns the manager. Two prepared demos are made: a normal one and one where Drive needs access. The
+ * VariantMeta entries then render the status line, pill and backup panel with them.
+ * Gotcha: the sample document is "demo" with a tiny payload, never real content.
+ */
 import type { VariantMeta } from '../kit';
 import { createFakeTarget } from './adapters';
 import { createSaveManager } from './manager';

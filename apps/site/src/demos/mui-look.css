@@ -223,3 +223,30 @@
   background: var(--mui-primary);
   color: var(--mui-on-primary);
 }
+
+/* More comparisons: tabs, alert, table, progress */
+.mui-x-tabs { display: flex; border-bottom: 1px solid var(--mui-line); }
+.mui-x-tabs button {
+  min-width: 90px; padding: 12px 16px; border: 0; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--mui-mute); font: inherit; font-size: 0.875rem;
+  font-weight: 500; letter-spacing: 0.02857em; text-transform: uppercase; cursor: pointer;
+}
+.mui-x-tabs button:hover { background: var(--mui-hover); }
+.mui-x-tabs button[aria-selected="true"] { color: var(--mui-primary); border-bottom-color: var(--mui-primary); }
+.mui-x-tabs button:focus-visible { outline: 2px solid var(--mui-primary); outline-offset: -2px; }
+.mui-x-panel { padding: 16px 0 0; font-size: 0.875rem; }
+.mui-x-alert {
+  display: flex; align-items: center; gap: 12px; padding: 6px 16px; border-radius: 4px;
+  background: light-dark(#fdeded, #160b0b); color: light-dark(#5f2120, #f4c7c3);
+  font-size: 0.875rem; line-height: 1.43;
+}
+.mui-x-alert button { margin-left: auto; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 500; text-transform: uppercase; cursor: pointer; padding: 6px 8px; border-radius: 4px; }
+.mui-x-alert button:hover { background: rgba(211, 47, 47, 0.12); }
+.mui-x-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.mui-x-table th, .mui-x-table td { padding: 16px; text-align: left; border-bottom: 1px solid light-dark(rgba(224, 224, 224, 1), rgba(81, 81, 81, 1)); }
+.mui-x-table th { font-weight: 500; line-height: 1.5; }
+.mui-x-table td[data-n], .mui-x-table th[data-n] { text-align: right; }
+.mui-x-table tbody tr:hover { background: var(--mui-hover); }
+.mui-x-bar { height: 4px; overflow: hidden; background: light-dark(#bbdefb, #1c3b57); }
+.mui-x-bar span { display: block; height: 100%; background: var(--mui-primary); transition: width 0.4s linear; }
+.mui-x-bar-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.875rem; color: var(--mui-mute); }
