@@ -22,6 +22,7 @@ import { demoRoutes } from './demo/routes';
 import { ALL_TOPICS, topicPath } from './docTopics';
 import { Layout } from './Layout';
 import { Magic } from './Magic';
+import { Microphone } from './Microphone';
 import { NotFound } from './NotFound';
 import { Components, Elements, Philosophy } from './pages';
 import { Roadmap } from './Roadmap';
@@ -43,6 +44,7 @@ const routeTree = rootRoute.addChildren([
   page('/systems', Systems),
   page('/magic', Magic),
   page('/audio', Audio),
+  page('/audio/microphone', Microphone),
   page('/roadmap', Roadmap),
   page('/status', Status),
   page('/tests', Tests),

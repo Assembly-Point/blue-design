@@ -9,6 +9,7 @@
  */
 import {
   Boxes,
+  Camera,
   Cloud,
   Database,
   FileText,
@@ -35,6 +36,7 @@ export const DEMO_PAGES: DemoPage[] = [
   { slug: 'sync', key: 'Site.Demo.Page.Sync.Title', Icon: Cloud },
   { slug: 'assistant', key: 'Site.Demo.Page.Assistant.Title', Icon: MessageSquare },
   { slug: 'audio', key: 'Site.Demo.Page.Audio.Title', Icon: Volume2 },
+  { slug: 'camera', key: 'Site.Demo.Page.Camera.Title', Icon: Camera },
   { slug: 'data', key: 'Site.Demo.Page.Data.Title', Icon: Database },
   { slug: 'settings', key: 'Site.Demo.Page.Settings.Title', Icon: Settings },
   { slug: 'issues', key: 'Site.Demo.Page.Issues.Title', Icon: Ticket },
