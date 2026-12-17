@@ -1,3 +1,12 @@
+/**
+ * RoadmapVotes.tsx: the "vote for what you want next" list shown under the roadmap.
+ *
+ * Where it lives: apps/site/src, a section at the bottom of Roadmap.tsx.
+ * Problem: the team needs to hear which roadmap items people care about most, without accounts.
+ * What it does: loads the live vote list from the Worker (useVoteList) and lets each visitor vote
+ * once per item (useSetVote). Counts and errors are shown in the page's own language.
+ * Gotcha: the one-vote-per-item rule is enforced on the server, not here. The page only shows what the server accepts.
+ */
 import { cn } from '@apds/ui';
 import { AlertTriangle, ThumbsUp } from 'lucide-react';
 import { useSiteT } from './i18n';

@@ -26,7 +26,7 @@ Sign-in is closed unless the first three are set. The owner sets these five as W
 | `GOOGLE_CLIENT_ID`     | OAuth web client id                                                       |
 | `GOOGLE_CLIENT_SECRET` | OAuth web client secret                                                   |
 | `SESSION_SECRET`       | At least 32 random characters. Signs session and state cookies            |
-| `ADMIN_EMAILS`         | Comma separated: who may change roadmap statuses and write vetos          |
+| `ADMIN_EMAILS`         | Comma separated: who may change roadmap statuses          |
 | `ALLOWED_EMAILS`       | Comma separated: who may sign in. Empty means any verified Google account |
 
 Run `.\setup-secrets.bat` (calls `scripts\setup-worker-secrets.ps1`): it prompts for each value without echo, pipes it to `wrangler secret put`, and is resumable (secrets already set are skipped; answer `y` to replace). The Google redirect URI to register is `https://alderoberge.com/design/api/auth/callback`.
@@ -40,7 +40,7 @@ Other settings:
 
 ### Layout
 
-`src/app.ts` only mounts: `routes/health.ts`, `routes/items.ts`, `routes/vetos.ts`, and `routes/system/{auth,account,roadmap,status}.ts`. `src/index.ts` adds the `scheduled` cron (`*/5 * * * *` in `wrangler.jsonc`) that records the uptime history.
+`src/app.ts` only mounts: `routes/health.ts`, `routes/items.ts`, and `routes/system/{auth,account,roadmap,status}.ts`. `src/index.ts` adds the `scheduled` cron (`*/5 * * * *` in `wrangler.jsonc`) that records the uptime history.
 
 ### Security
 

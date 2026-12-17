@@ -1,3 +1,15 @@
+/**
+ * SearchBox.tsx: the one search field used in lists, palettes and panels across APDS
+ *
+ * Context: every list that can be filtered (the palette, the roadmap, the wiki, the command panels)
+ * needs a search field that looks and behaves the same. Rather than each screen styling its own
+ * input, they all use this one, which already meets the touch and mobile rules of the design system.
+ * What it implements: a controlled input (value and onChange) with a search icon, a placeholder
+ * taken from the translated catalog when none is given, and a clear button that appears once the
+ * field has text. It is 44 px tall, with 16 px text so iOS does not zoom the page when focused.
+ * Gotcha: it is controlled, so the parent owns the value. Pass onKeyDown to handle arrow keys or
+ * Enter in a palette-style list.
+ */
 import { Search, X } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
 import { type Lang, MSG, pick, useLang } from './i18n';

@@ -1,3 +1,15 @@
+/**
+ * DataTable.tsx: the main table of @apds/data, built for large lists that must stay fast.
+ *
+ * Context: apps show lists of records (people, orders, tasks, ledgers). This is the full table:
+ * sort, search, filters, grouping, inline editing, a column menu, and a body that only draws the
+ * rows on screen, so 10,000 rows scroll smoothly.
+ * What it implements: DataTable renders the toolbar (TableToolbar), the sticky header (SortHeader),
+ * and a virtualised body (useVirtual, using virtualWindow from table-model.ts). The state itself
+ * lives in use-data-table.ts, so the other views (CardGrid, SheetTable) share it.
+ * Gotcha: rows are fixed-height (ROW_H, 36 px), which is what makes the windowing cheap. A taller
+ * row will misplace the scroll window, so keep cell content on one line or wrap inside the height.
+ */
 import { useState } from 'react';
 import { virtualWindow } from './table-model';
 import {

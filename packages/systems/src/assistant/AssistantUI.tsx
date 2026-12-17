@@ -1,3 +1,18 @@
+/**
+ * AssistantUI.tsx: the chat panel of the assistant, in its dock and rail forms, plus its settings chips
+ *
+ * Context: this is what a person actually sees and types into. It shows the conversation, a message
+ * box, the stop button while an answer streams, and the persona controls (tone, length, reply language,
+ * name and avatar). The same conversation can be shown as a docked panel at the bottom of the screen
+ * or as a slim side rail, which is why there are two shells over one body.
+ * What it implements: AssistantDock and AssistantRail render the panel bound to an AssistantController
+ * (see store.ts) through useStore, so they re-render as the reply streams. PersonaChips shows the
+ * persona choices as chips. VoiceConsent asks once, in plain words, before the microphone or speaker
+ * is used (see voice.ts). assistantMessages holds every visible string in French and English, and
+ * the controls pick the language with pick() from kit.tsx.
+ * Gotcha: every button has an icon, and the fold and unfold buttons carry their own labels, so the
+ * panel can be collapsed without losing the draft.
+ */
 import {
   Bot,
   ChevronDown,
@@ -307,7 +322,7 @@ function Transcript({
               maxWidth: '85%',
               padding: '6px 10px',
               borderRadius: 10,
-              background: x.role === 'user' ? tk('acc') : tk('panel'),
+              background: x.role === 'user' ? tk('acc-solid') : tk('panel'),
               color: x.role === 'user' ? tk('acc-fg') : tk('fg'),
               border: `1px solid ${tk('line')}`,
               whiteSpace: 'pre-wrap',

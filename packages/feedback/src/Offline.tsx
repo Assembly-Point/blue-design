@@ -1,3 +1,17 @@
+/**
+ * Offline.tsx: a thin strip that tells the person when they are offline or when their
+ * changes are waiting to sync.
+ *
+ * Where it lives: packages/feedback. APDS apps are offline-first: changes are saved locally
+ * and sent later. This strip is the visible part of that promise.
+ *
+ * What it gives you: <OfflineStrip queue={myQueue} /> shows only while the browser is offline
+ * (useOnline) or while queued actions are waiting (usePendingCount on the queue from queue.ts).
+ * It renders nothing when everything is in sync, so it never takes space for no reason.
+ *
+ * Worth knowing: pass the same queue that the app flushes when it reconnects. Without a
+ * queue, the strip only reports the network state.
+ */
 import { CloudUpload, WifiOff } from 'lucide-react';
 import { useOnline, usePendingCount } from './hooks';
 import { createPendingQueue, type PendingQueue } from './queue';

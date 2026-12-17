@@ -1,13 +1,16 @@
 import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { ToastHost } from '@apds/feedback';
-import { LanguageSwitcher } from '@apds/i18n';
-import { Button, cn, SidePanel, ThemeToggle } from '@apds/ui';
+import { LanguageSwitcher, useLocale } from '@apds/i18n';
+import { BuildBanner, BuildCi } from '@apds/shell';
+import { BlueLightFilter } from '@apds/tokens';
+import { Button, cn, Footer, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { ExternalLink, Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useSiteT } from './i18n';
-import { NAV, navTree } from './nav';
+import { NAV, navLabel, navTree } from './nav';
+import { pageEntries } from './paletteEntries';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 const menuButton = () => document.getElementById('site-menu');
@@ -18,11 +21,12 @@ export function Layout() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const drawer = useRef<HTMLElement>(null);
   const t = useSiteT();
+  const { locale } = useLocale();
 
   useEffect(() => {
     setOpen(false);
     const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
-    document.title = current ? `APDS · ${current.label}` : 'Assembly Point Design System';
+    document.title = current ? `APDS · ${navLabel(t, current)}` : 'Assembly Point Design System';
   }, [path]);
 
   // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.
@@ -70,11 +74,11 @@ export function Layout() {
   const tree = navTree(t);
 
   const commands: PaletteItem[] = [
-    ...NAV.map(({ to, label, Icon }) => ({
-      id: to,
-      label,
-      icon: Icon,
-      run: () => void navigate({ to }),
+    ...NAV.map((n) => ({
+      id: n.to,
+      label: navLabel(t, n),
+      icon: n.Icon,
+      run: () => void navigate({ to: n.to }),
     })),
     {
       id: 'demo',
@@ -177,6 +181,7 @@ export function Layout() {
             )}
           >
             <ThemeToggle />
+            <BuildCi lang={locale} />
             <EconomyButton />
             <LanguageSwitcher variant="toggle" />
             <button
@@ -202,9 +207,16 @@ export function Layout() {
       >
         <div className="mx-auto max-w-[72rem]">
           <Outlet />
+          <Footer
+            className="mt-12"
+            lang={locale === 'fr' ? 'fr' : 'en'}
+            healthUrl="/design/api/health"
+            commitUrl="https://github.com/AldeRoberge/apds/commit/"
+          />
         </div>
       </main>
       <PaletteHost items={commands} placeholder={t('search.placeholder')} />
+      <BuildBanner lang={locale} />
       <ToastHost />
     </div>
   );

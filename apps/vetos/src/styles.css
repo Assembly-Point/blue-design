@@ -99,6 +99,18 @@ body {
   background: color-mix(in srgb, var(--v-acc) 22%, transparent);
   border-color: var(--v-acc);
 }
+/* Press and hover-on-selected feedback: colour only, never size. */
+.v-tab:active,
+.v-chip:active,
+.v-btn:active,
+.v-side-item:active {
+  background: color-mix(in srgb, var(--v-acc) 34%, transparent);
+}
+.v-tab[aria-current="page"]:hover,
+.v-chip[aria-pressed="true"]:hover,
+.v-side-item[aria-current="true"]:hover {
+  background: color-mix(in srgb, var(--v-acc) 30%, transparent);
+}
 :focus-visible {
   outline: 2px solid var(--v-acc);
   outline-offset: 2px;
@@ -131,6 +143,10 @@ body {
   gap: 0.3rem;
   font-size: 0.85rem;
   color: var(--v-mute);
+}
+.v-sync[data-sync="signin"] {
+  color: var(--v-warn);
+  text-decoration: underline;
 }
 .v-sync[data-sync="offline"] {
   color: var(--v-warn);
@@ -249,17 +265,6 @@ body {
 .v-card[data-focused="true"] {
   border-color: var(--v-acc);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--v-acc) 40%, transparent);
-}
-.v-card[data-verdict="keep"],
-.v-card[data-verdict="yes"] {
-  border-left: 4px solid var(--v-ok);
-}
-.v-card[data-verdict="veto"],
-.v-card[data-verdict="no"] {
-  border-left: 4px solid var(--v-bad);
-}
-.v-card[data-verdict="maybe"] {
-  border-left: 4px solid var(--v-warn);
 }
 .v-card header {
   display: flex;
@@ -538,4 +543,28 @@ body {
   padding: 0.75rem 0;
   background: var(--v-panel);
   border-top: 1px solid var(--v-line);
+}
+@media (max-width: 520px) {
+  .v-review .v-card {
+    padding: 1rem;
+  }
+  .v-review .v-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .v-review .v-btn {
+    min-width: 0;
+    padding: 0 0.5rem;
+  }
+  .v-review .v-btn kbd {
+    display: none;
+  }
+}
+.v-menu {
+  display: none;
+}
+@media (max-width: 767px) {
+  .v-menu {
+    display: inline-flex;
+  }
 }

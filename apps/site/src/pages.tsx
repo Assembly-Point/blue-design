@@ -1,3 +1,14 @@
+/**
+ * pages.tsx: the four main "layer" pages of the wiki (Philosophy, Elements, Components, Systems) in one file.
+ *
+ * Where it lives: apps/site/src, the routes for those four layers in router.tsx.
+ * Problem: APDS is taught in four layers, from principles down to whole systems. Each page must
+ * teach its layer with live examples, not only text, and keep the same look.
+ * What it does: Philosophy states the principles, Elements shows the basic shapes and icons,
+ * Components shows the variants, and Systems shows how the pieces combine. Each page reads the
+ * roadmap for its status badges (STATUS_COLOR gives the colour of each status).
+ * Gotcha: the status colours are shared with the Roadmap, so change STATUS_COLOR in one place only.
+ */
 import { Button, Dropdown, Input, SpinnerGallery } from '@apds/ui';
 import { Circle, Download, Plus, Quote, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';

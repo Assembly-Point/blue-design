@@ -10,11 +10,13 @@
   "dependencies": {
     "@apds/adaptive": "*",
     "@apds/audio": "*",
+    "@apds/charts": "*",
     "@apds/commands": "*",
     "@apds/core": "*",
     "@apds/feedback": "*",
     "@apds/i18n": "*",
     "@apds/specs": "*",
+    "@apds/shell": "*",
     "@apds/tokens": "*",
     "@apds/ui": "*",
     "@tanstack/react-query": "^5.108.8",

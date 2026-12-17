@@ -4,23 +4,33 @@
   {
    "g": "Foundation",
    "t": "Stack decision: React + Vite + Tailwind, Hono on Workers, TypeScript",
-   "s": "done"
+   "s": "done",
+   "exempt": "decision record, no code"
   },
   {
    "g": "Foundation",
    "t": "Live site at alderoberge.com/design",
-   "s": "done"
+   "s": "done",
+   "package": "apps/site",
+   "demoRoute": "/",
+   "testFile": "e2e/smoke.spec.ts"
   },
   {
    "g": "Foundation",
    "t": "Wiki shell: Philosophy, Elements, Components, Systems",
-   "s": "done"
+   "s": "done",
+   "package": "packages/shell",
+   "demoRoute": "/",
+   "testFile": "e2e/smoke.spec.ts"
   },
   {
    "g": "Foundation",
    "t": "Guiding 404 page",
    "s": "done",
-   "src": "Blue List"
+   "src": "Blue List",
+   "package": "packages/commands",
+   "demoRoute": "/does-not-exist",
+   "testFile": "packages/commands/src/fuzzy.test.ts"
   },
   {
    "g": "Foundation",
@@ -1250,7 +1260,7 @@
   },
   {
    "g": "Tooling",
-   "t": "Multiple variants per component, with a veto page",
+   "t": "Multiple variants per component, with the best one picked",
    "s": "next"
   },
   {
@@ -1526,7 +1536,10 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/commands",
+   "demoRoute": "/",
+   "testFile": "packages/commands/src/fuzzy.test.ts"
   },
   {
    "g": "Components",
@@ -1599,7 +1612,10 @@
   {
    "g": "App shell",
    "t": "URL structure guide page with example tree",
-   "s": "done"
+   "s": "done",
+   "package": "apps/site",
+   "demoRoute": "/urls",
+   "testFile": "e2e/smoke.spec.ts"
   },
   {
    "g": "App shell",

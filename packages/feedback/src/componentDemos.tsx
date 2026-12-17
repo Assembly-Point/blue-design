@@ -6,6 +6,7 @@ import { ConfirmSheet, InlineConfirm } from './Confirm';
 import { ErrorBlock } from './ErrorBlock';
 import { OfflineStrip } from './Offline';
 import { PushPrompt } from './PushPrompt';
+import { PushToggle } from './PushToggle';
 import { createPendingQueue } from './queue';
 import { Sheet } from './Sheet';
 import { createNotificationStore } from './store';
@@ -186,5 +187,12 @@ export function OfflineDemo({ variant }: { variant: 'strip' | 'pill' }) {
 }
 
 export function PushDemo() {
-  return <PushPrompt />;
+  const vapidPublicKey = (import.meta as { env?: Record<string, string | undefined> }).env
+    ?.VITE_VAPID_PUBLIC_KEY;
+  return (
+    <div className="space-y-4">
+      <PushPrompt />
+      <PushToggle vapidPublicKey={vapidPublicKey} />
+    </div>
+  );
 }

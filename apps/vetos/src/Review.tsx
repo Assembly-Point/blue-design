@@ -1,3 +1,13 @@
+/**
+ * Review.tsx: the focused review mode of Vetos, one variant at a time, for a quick pass.
+ *
+ * Where it lives: apps/vetos/src, a view opened from the toolbar, next to the gallery.
+ * Problem: the gallery shows many variants at once, which makes a careful decision hard. A reviewer
+ * who wants to go through the backlog needs one design on screen and no distractions.
+ * What it does: shows the current variant large, with Keep, Maybe and Veto buttons (VariantCard
+ * holds the same verdicts). After an answer, the next undecided variant appears automatically.
+ * Gotcha: decisions are read from the store, so this view and the summary always agree.
+ */
 import { Button } from '@apds/ui';
 import type { RegisteredVariant } from '@apds/variants';
 import { ArrowLeft, ArrowRight, PartyPopper } from 'lucide-react';

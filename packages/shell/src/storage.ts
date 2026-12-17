@@ -1,4 +1,14 @@
-/** Versioned localStorage helpers. Never throw: private mode and quota errors fall back to memory. */
+/**
+ * storage.ts: saves small pieces of app state in the browser, with a version number on each one.
+ *
+ * Context: the shell remembers things between visits (the mixer, the feature flags, the theme and
+ * so on). Browser storage can be full, blocked (private mode) or hold data from an older release,
+ * so every read and write goes through these helpers.
+ * What it implements: loadVersioned (returns the saved value only when its version matches, or the
+ * fallback otherwise) and saveVersioned (writes the value with its version and reports success).
+ * Gotcha: these helpers never throw. When storage is unavailable they keep the value in memory for
+ * the current visit, so the app still works, but nothing survives a reload.
+ */
 const memory = new Map<string, string>();
 
 function store(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {

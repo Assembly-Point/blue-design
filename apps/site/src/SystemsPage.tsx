@@ -1,3 +1,14 @@
+/**
+ * SystemsPage.tsx: the /systems page, the full task tree of APDS with a progress bar at every level.
+ *
+ * Where it lives: apps/site/src, the /systems route. The tree is the `c` (children) field of site/roadmap.json.
+ * Problem: "how far along is the whole system?" needs an answer that adds up. A flat list hides
+ * which parts are blocked, and a single percentage hides the detail.
+ * What it does: shows the tasks as a nested tree you can expand and collapse, with a bar per task
+ * and an overall figure. SystemsProgress counts only the leaves, so the bars always add up.
+ * Gotcha: a parent is never counted itself, only its leaves. Giving a parent a status does not change
+ * the progress, and a parent with no children shows nothing to count.
+ */
 import { Button } from '@apds/ui';
 import { ChevronRight, ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';

@@ -38,6 +38,16 @@ const pages = {
     subtitle: 'Philosophy, elements, components and systems with variants to veto.',
     app: 'APDS',
   },
+  builder: {
+    title: 'APDS Builder',
+    subtitle: 'Compose pages from APDS components, then export clean standalone HTML.',
+    app: 'APDS',
+  },
+  vetos: {
+    title: 'APDS Vetos',
+    subtitle: 'Review every design option: keep, veto or decide later.',
+    app: 'APDS',
+  },
 };
 const out = new URL('../../../apps/site/public/og/', import.meta.url);
 mkdirSync(out, { recursive: true });

@@ -67,7 +67,7 @@ export function LanguageSwitcher({ variant = 'toggle', className }: LanguageSwit
             className={cn(
               'inline-flex cursor-pointer items-center gap-1.5 rounded-apds-sm px-3 py-1.5 text-sm font-medium transition-colors',
               'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-acc',
-              l === locale ? 'bg-acc text-acc-fg' : 'text-mute hover:bg-fg/10 hover:text-fg',
+              l === locale ? 'bg-acc-solid text-acc-fg' : 'text-mute hover:bg-fg/10 hover:text-fg',
             )}
           >
             {l === locale ? (

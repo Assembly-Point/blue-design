@@ -1,3 +1,14 @@
+/**
+ * Urls.tsx: the /urls page, the one recommended URL tree every APDS app should follow.
+ *
+ * Where it lives: apps/site/src, the /urls route. The tree is the single reference for all apps.
+ * Problem: every app invents its own paths (settings in one place, legal pages in another), and
+ * people end up lost. One agreed tree makes links predictable across Folding, Hexalt, Storage and the rest.
+ * What it does: shows the tree as an explorer (folders, files, a short "why" per path, and the rules),
+ * inside a resizable SplitPane. Each node opens to show its children and its rules.
+ * Gotcha: paths are relative to each app's own base, so /settings here means /app/settings in an app.
+ * Keep this tree and the apps in step: change it here first, then the apps that follow it.
+ */
 import { cn, SplitPane } from '@apds/ui';
 import { ChevronRight, File, Folder, FolderOpen } from 'lucide-react';
 import { useState } from 'react';

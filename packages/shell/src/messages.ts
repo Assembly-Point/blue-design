@@ -1,3 +1,16 @@
+/**
+ * messages.ts: every piece of text the shell shows, in French and English.
+ *
+ * Context: APDS apps are bilingual (French first, English too), and the shell's own words (menus,
+ * settings, buttons, dialogs) must follow the language the person picked. Product text of each app
+ * lives in that app's own message file. This file covers the shell only.
+ * What it implements: the Lang type ('fr' or 'en'), the message table with one key per string, MsgKey
+ * (the list of valid keys, so a typo fails the build), messages and translate (look-ups), LangContext
+ * (the language the app is showing) and useT (a hook that returns the translator for the current
+ * language).
+ * Gotcha: the type of messages requires every key in both languages, so add a key to French and
+ * English in the same change.
+ */
 import { createContext, useContext } from 'react';
 
 export type Lang = 'fr' | 'en';
@@ -89,6 +102,9 @@ const fr = {
   securityExpires: 'Expire le',
   securityNotConfigured: 'La connexion Google n’est pas configurée sur ce serveur.',
   securityFailed: 'Action impossible, réessayez.',
+  profile: 'Profil',
+  resetSection: 'Réinitialiser cette section',
+  undo: 'Annuler',
 } as const;
 
 export type MsgKey = keyof typeof fr;
@@ -180,6 +196,9 @@ const en: Record<MsgKey, string> = {
   securityExpires: 'Expires',
   securityNotConfigured: 'Google sign-in is not set up on this server.',
   securityFailed: 'That did not work, try again.',
+  profile: 'Profile',
+  resetSection: 'Reset this section',
+  undo: 'Undo',
 };
 
 export const messages: Record<Lang, Record<MsgKey, string>> = { fr, en };

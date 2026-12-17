@@ -1,8 +1,78 @@
 # Changelog
+- Blog: the wiki has a Blog (/blog) with a page per post and an RSS feed (/design/blog/rss.xml) for feed readers.
+  fr: Blogue : le wiki a un blogue (/blog) avec une page par billet et un flux RSS (/design/blog/rss.xml) pour les lecteurs de flux.
+- New speed dial: one global timescale (and per-area data-timescale) slows down or speeds up CSS animations, particles and 3D scenes. Try the Speed slider above the spinners on the demo Components page.
+  fr: Nouveau réglage de vitesse : une échelle de temps globale (et locale, avec data-timescale) ralentit ou accélère les animations CSS, les particules et les scènes 3D. Essayez le curseur Vitesse au-dessus des indicateurs de chargement, sur la page Composants de la démo.
 
+- Popups: the background blur slider now works even when the device switched to economy mode on its own.
+  fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
 - Every component is now described once (a spec): the builder palette, the wiki Elements catalogue, the Vetos variants and the new `/design/components.json` are generated from it, with checks for states, accessibility and exported HTML.
   fr: Chaque composant est décrit une seule fois (une spec) : la palette du builder, le catalogue du wiki, les variantes de Vetos et le nouveau `/design/components.json` en sont générés, avec des vérifications des états, de l’accessibilité et du HTML exporté.
+- Demo: four work-app examples at /design/demo/github (repo file tree and pull requests), /gmail (inbox with search and a reading pane), /sheets (spreadsheet grid with formulas) and /docs (document with a clickable outline).
+  fr: Démo : quatre exemples d’applications de travail à /design/demo/github (arborescence du dépôt et demandes de fusion), /gmail (boîte de réception avec recherche et volet de lecture), /sheets (grille de calcul avec formules) et /docs (document avec plan cliquable).
+- Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @apds/ui, used on the Offline list demo).
+  fr: Listes et tableaux : les lignes réorganisées glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @apds/ui, utilisé dans la démo de liste hors ligne).
+- Mixer: route each channel to main and/or two effect sends (reverb, echo, each with its own EQ), edit a 5-band EQ by dragging dots over the live spectrum, meters hold their peak and sink slowly, and a spectrogram shows the output. The metronome no longer gets reverb.
+  fr: Mélangeur : chaque canal peut aller au principal et/ou à deux départs d’effets (réverbération, écho, chacun avec son égaliseur), égaliseur à 5 bandes à glisser sur le spectre en direct, indicateurs qui retiennent leur crête puis redescendent doucement, et spectrogramme de la sortie. Le métronome n’a plus de réverbération.
+- Wiki navigation labels (sidebar, menu, search, command palette and the 404 page guesses) now switch between French and English with the language switch; the Demo has the switch too.
+  fr: Étiquettes de navigation du wiki (barre latérale, menu, recherche, palette de commandes et suggestions de la page 404) qui basculent entre français et anglais avec le sélecteur de langue; la Démo a aussi le sélecteur.
+- A bottom strip tells you when a newer build of the site is out (checked every 5 minutes, reload is your choice), and the top bar shows the live CI run: queued, running with an estimated time left, done or failed, with a refresh button.
+  fr: Une bande en bas de page vous avertit quand une version plus récente du site est en ligne (vérifiée toutes les 5 minutes; recharger reste votre choix), et la barre du haut affiche l’exécution CI en direct : en file, en cours avec le temps restant estimé, terminée ou en échec, avec un bouton d’actualisation.
+- The /tests page shows the latest test run (failing tests first, then the slowest), with the build it ran on, and a console panel that copies the browser's recent log lines.
+  fr: La page /tests affiche le dernier passage des tests (les échecs d’abord, puis les plus lents), avec le build testé, et un panneau de console qui copie les dernières lignes du journal du navigateur.
+- Package layers are now written down and checked on every build: a package can only use packages below it, and the browser entry of the meta package no longer pulls the server image renderer.
+  fr: Les couches de paquets sont maintenant documentées et vérifiées à chaque compilation : un paquet ne peut utiliser que les paquets en dessous, et l’entrée navigateur du paquet meta n’emporte plus le rendu d’images du serveur.
+- Shared links to Builder and Vetos now show a proper card (title, description, image); the 404 "did you mean" guide is now one shared component, and every "done" roadmap item must have a package, demo route and test.
+  fr: Les liens partagés vers Builder et Vetos affichent maintenant une vraie carte (titre, description, image); le guide 404 « Vouliez-vous dire » est un composant partagé, et chaque élément « terminé » de la feuille de route doit avoir un paquet, une route de démo et un test.
+- The vetos gallery shows a "Sign in to save" link when you are not signed in as the owner, and keeps your decisions on this device until you are.
+  fr: La galerie des vetos affiche « Se connecter pour enregistrer » quand vous n'êtes pas connecté comme propriétaire, et garde vos décisions sur cet appareil en attendant.
+- Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @apds/ui, used on the Offline list demo).
+  fr: Listes et tableaux : les lignes réorganisées glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @apds/ui, utilisé dans la démo de liste hors ligne).
+- Mixer: route each channel to main and/or two effect sends (reverb, echo, each with its own EQ), edit a 5-band EQ by dragging dots over the live spectrum, meters hold their peak and sink slowly, and a spectrogram shows the output. The metronome no longer gets reverb.
+  fr: Mélangeur : chaque canal peut aller au principal et/ou à deux départs d’effets (réverbération, écho, chacun avec son égaliseur), égaliseur à 5 bandes à glisser sur le spectre en direct, indicateurs qui retiennent leur crête puis redescendent doucement, et spectrogramme de la sortie. Le métronome n’a plus de réverbération.
+- Wiki navigation labels (sidebar, menu, search, command palette and the 404 page guesses) now switch between French and English with the language switch; the Demo has the switch too.
+  fr: Étiquettes de navigation du wiki (barre latérale, menu, recherche, palette de commandes et suggestions de la page 404) qui basculent entre français et anglais avec le sélecteur de langue; la Démo a aussi le sélecteur.
+- A bottom strip tells you when a newer build of the site is out (checked every 5 minutes, reload is your choice), and the top bar shows the live CI run: queued, running with an estimated time left, done or failed, with a refresh button.
+  fr: Une bande en bas de page vous avertit quand une version plus récente du site est en ligne (vérifiée toutes les 5 minutes; recharger reste votre choix), et la barre du haut affiche l’exécution CI en direct : en file, en cours avec le temps restant estimé, terminée ou en échec, avec un bouton d’actualisation.
+- The /tests page shows the latest test run (failing tests first, then the slowest), with the build it ran on, and a console panel that copies the browser's recent log lines.
+  fr: La page /tests affiche le dernier passage des tests (les échecs d’abord, puis les plus lents), avec le build testé, et un panneau de console qui copie les dernières lignes du journal du navigateur.
+- Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
+  fr: Vetos masque les composants à variante unique (rien à comparer); « Inclure les variantes seules » dans Affichage les ramène.
+- Vetos: the components panel is now the shared side panel: resize, collapse, sections per layer, hide and reorder, and a drawer on phones.
+  fr: Vetos : le panneau des composants est maintenant le panneau latéral commun : redimensionner, réduire, sections par couche, masquer et réorganiser, et un tiroir sur téléphone.
+- Economy mode: the leaf and battery icon now sits in the top bar of the site, the Builder, Vetos and every shell app; it is tinted while the device saves power and opens the performance panel.
+  fr: Mode économie : l'icône feuille et pile est maintenant dans la barre du haut du site, du Builder, de Vetos et de chaque application ; elle est teintée quand l'appareil économise et ouvre le panneau de performance.
+- Vetos tabs, chips, buttons and list rows now show press feedback, and selected rows still react to hover.
+  fr: Les onglets, pastilles, boutons et lignes de Vetos réagissent au clic, et les lignes choisies réagissent aussi au survol.
+- Particles: five nature presets (rain with splashes, shooting stars, aurora, golden dust, lightning), each as a burst or a continuous mood.
+  fr: Particules : cinq effets de nature (pluie avec éclaboussures, étoiles filantes, aurore, poussière dorée, éclair), chacun en rafale ou en ambiance continue.
+- The offline list has a Backups panel: save to this device or to your cloud account (signed in, private to you), back up now, and export the list as JSON.
+  fr: La liste hors ligne a un panneau Sauvegardes : enregistrer sur cet appareil ou dans votre compte infonuagique (connecté, privé pour vous), sauvegarder maintenant et exporter la liste en JSON.
+- Notification settings: a switch turns system notifications on or off. It asks for permission only when you click it, and says when they are not set up yet.
+  fr: Réglages des notifications : un interrupteur active ou désactive les notifications système. La permission n’est demandée qu’au clic, et le réglage indique quand il n’est pas encore configuré.
+- Notification settings: a switch turns system notifications on or off, even when the app is closed. It asks for permission only when you click it.
+  fr: Réglages des notifications : un interrupteur active ou désactive les notifications système, même lorsque l’application est fermée. La permission n’est demandée qu’au clic.
+- Every app now ships a sitemap.xml (its public pages) and a robots.txt (private settings and API kept out of search).
+  fr: Chaque application publie maintenant un sitemap.xml (ses pages publiques) et un robots.txt (réglages et API privés exclus des moteurs de recherche).
+- Spinners are calmer: they no longer chase or run from the cursor. Rings spin faster as it nears, equalizer bars lean toward it, the bouncing ball jumps where it points, and a click kicks any spinner; the heart stays big and still on hover and pumps on click.
+  fr: Les indicateurs de chargement sont plus calmes : ils ne poursuivent ni ne fuient plus le curseur. Les anneaux accélèrent à son approche, les barres de l’égaliseur se penchent vers lui, la balle rebondit à l’endroit visé et un clic donne une impulsion; le cœur reste gros et immobile au survol et bat au clic.
+- Yellow light filter: a warm overlay you can turn on, schedule (automatic start and end) and dim now also covers the Site, Builder and Vetos (set it in Settings, Appearance).
+  fr: Filtre de lumière jaune : une couche chaude qu’on peut activer, programmer (début et fin automatiques) et atténuer, couvre maintenant aussi le Site, le Builder et Vetos (réglage dans Paramètres, Apparence).
+- Entity data can now sync: local edits are recorded as upserts and removes, and a batch of changes is applied with full validation (a bad change leaves the data untouched).
+  fr: Les données d’entités peuvent maintenant se synchroniser : les modifications locales sont enregistrées (ajouts, mises à jour, suppressions) et un lot de changements s'applique avec validation complète (un changement invalide laisse les données intactes).
+- First-run onboarding: welcome, language, appearance and a closing step (fr and en), opened once per session until finished or skipped; the splash bar can show known progress and stays static under reduced motion.
+  fr: Premier lancement : bienvenue, langue, apparence puis une étape de fin (fr et en), ouvert une fois par session jusqu’à ce qu’on le termine ou le passe ; la barre de démarrage peut montrer une progression connue et reste fixe avec le mouvement réduit.
+- Files: the API has a storage route (/design/api/files) to upload, download and delete files; it answers 503 "storage not configured" until the FILES bucket is bound.
+  fr: Fichiers : l'API a une route de stockage (/design/api/files) pour téléverser, télécharger et supprimer des fichiers ; elle répond 503 « storage not configured » tant que le bucket FILES n'est pas lié.
+- Data demo page (/data): a timeline (Gantt), a mind map and a rich-text document with bold, italic and heading buttons that saves itself as you type.
+  fr: Page de démonstration des données (/data) : un échéancier, une carte mentale et un document enrichi avec boutons gras, italique et titres, qui s’enregistre pendant que vous écrivez.
+- Link previews: the Builder and Vetos now show a rich card (title, description, 1200 by 630 image) when pasted in Messenger, Facebook or X.
+  fr: Aperçus de liens : le Builder et Vetos affichent maintenant une carte riche (titre, description, image de 1200 sur 630) quand on les colle dans Messenger, Facebook ou X.
+- Builder toolbar, layer buttons, palette items and menus now show press and keyboard focus feedback.
+  fr: Les boutons du Builder (barre d'outils, calques, palette, menus) réagissent au clic et au clavier.
+- Particles: five occasion presets on the Magic page: balloons, streamers, petals, leaves and spooky.
+  fr: Particules : cinq effets de circonstance sur la page Magic : ballons, serpentins, pétales, feuilles et sinistre.
 - Dev servers have a Live / Stable toggle (top right, `?stable=1`): Stable freezes hot reload and hides broken builds until you click Refresh.
   fr: Les serveurs de dev ont un bouton Direct / Stable (en haut à droite, `?stable=1`) : Stable fige le rechargement à chaud et masque les builds cassés jusqu’à ce que vous cliquiez sur Actualiser.
 - Vetos now shows one design at a time with a short explanation, big Keep, Veto and Maybe buttons that stay in view, and moves to the next undecided one; display options are in a Display popup and comments are optional.
@@ -69,6 +139,8 @@
   fr: La page Comparaisons ajoute des démos shadcn/ui et des démos côte à côte pour MUI, Ant Design et Chakra UI.
 - Dark themes: buttons and selected options now use a darker fill so white text is easy to read.
   fr: Thèmes sombres : les boutons et options sélectionnées ont un fond plus foncé pour que le texte blanc se lise bien.
+- Dark themes: every filled control (primary buttons, language and mixer choices, calendar today, chat bubbles, 3D toolbar) uses the darker fill, and chart labels use a fixed dark ink.
+  fr: Thèmes sombres : tous les contrôles remplis (boutons principaux, choix de langue et de mixeur, aujourd'hui du calendrier, bulles de clavardage, barre 3D) ont le fond plus foncé, et les étiquettes de graphique ont une encre foncée fixe.
 - Vetos: variants to compare are lettered A, B, C and each component says in one line what to do (Keep, Veto or Maybe).
   fr: Vetos : les variantes à comparer sont lettrées A, B, C et chaque composant dit en une ligne quoi faire (Garder, Veto ou Peut-être).
 - A new Assistant demo page with a chat box whose shimmering magic outline lights up while you type, speak or wait.

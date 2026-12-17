@@ -1,3 +1,16 @@
+/**
+ * errorReport.ts: turns an error into a text report a person can paste into an AI chat.
+ *
+ * Where it lives: packages/feedback. ErrorBlock.tsx uses it for its "Copy for AI" button, and
+ * apps can call it from their own error handlers.
+ *
+ * What it gives you: buildErrorReport(error, { route, build, userAgent }) returns plain text
+ * with the error message and stack, the page route (read from location when not given), the
+ * build version and the browser user agent. Anything that is not an Error is turned into one.
+ *
+ * Worth knowing: the output is meant for people and AI tools, so it is plain text and short.
+ * Do not put form data, tokens or personal details into the context you pass in.
+ */
 export interface ErrorContext {
   route?: string;
   build?: string;
