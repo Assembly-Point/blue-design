@@ -154,7 +154,7 @@ function ToolButton({
         padding: '4px 10px',
         font: '12px system-ui, sans-serif',
         color: pressed ? 'var(--ap-accent-text)' : 'var(--ap-text)',
-        background: pressed ? 'var(--ap-accent)' : 'var(--ap-surface)',
+        background: pressed ? 'var(--ap-accent-solid)' : 'var(--ap-surface)',
         border: '1px solid var(--ap-border)',
         borderRadius: 'var(--ap-radius-sm)',
         cursor: 'pointer',

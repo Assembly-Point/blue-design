@@ -27,7 +27,7 @@ export default function Scene3D() {
             aria-pressed={v.id === id}
             onClick={() => pick(v.id)}
             className={`rounded-apds border px-3 py-1 text-sm ${
-              v.id === id ? 'border-acc bg-acc text-bg' : 'border-line bg-panel text-fg'
+              v.id === id ? 'border-acc-solid bg-acc-solid text-acc-fg' : 'border-line bg-panel text-fg'
             }`}
           >
             {v.component} · {v.name}

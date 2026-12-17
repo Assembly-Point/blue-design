@@ -2,6 +2,7 @@ import { Loader2, SkipForward } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useT } from './messages';
 import { Btn } from './parts';
+import { splashBarPercent } from './splash-math';
 import './shell.css';
 
 /**
@@ -18,6 +19,8 @@ export function Splash({
   delayMs?: number;
   logo?: ReactNode;
   title?: string;
+  /** 0 to 1 when the loader knows how far it is; omit for an indeterminate bar. */
+  progress?: number;
 }) {
   const t = useT();
   const [late, setLate] = useState(false);

@@ -6,6 +6,7 @@
  * safeReturnPath accepts only paths on this site after sign-in, so the login cannot be used to redirect people to another website.
  * NotAllowedError and SignInError are the two failures the routes turn into clear answers for the user.
  * The Fetch type is injected, so tests can fake Google without any network call.
+ * Closed by default: without a client id, a secret and a long SESSION_SECRET (MIN_SESSION_SECRET) nobody can sign in. The flow is authorization code with PKCE.
  */
 
 import { b64urlDecode, randomToken, sha256b64url, signToken, verifyToken } from './crypto';

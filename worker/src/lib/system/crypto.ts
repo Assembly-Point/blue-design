@@ -6,6 +6,7 @@
  * signToken and verifyToken use HMAC with the session secret, so a cookie cannot be forged or changed.
  * Everything runs on Web Crypto, so it works in the Worker, in Node tests and in the browser alike.
  * The secret comes from the environment (SESSION_SECRET), never from the repository.
+ * It also supplies the PKCE helpers (random verifier, sha256b64url challenge) used by the Google sign-in flow.
  */
 
 const enc = new TextEncoder();

@@ -7,6 +7,7 @@ const ROLE: Record<string, string> = {
   mute: 'text-muted',
   acc: 'accent',
   'acc-fg': 'accent-text',
+  'acc-solid': 'accent-solid',
   bad: 'danger',
 };
 
@@ -54,7 +55,7 @@ export function Btn({ icon, primary, pressed, children, style, ...rest }: BtnPro
         justifyContent: 'center',
         borderRadius: 'var(--ap-radius-sm)',
         border: `1px solid ${on ? 'transparent' : tk('line')}`,
-        background: on ? tk('acc') : 'transparent',
+        background: on ? tk('acc-solid') : 'transparent',
         color: on ? tk('acc-fg') : tk('fg'),
         font: 'inherit',
         fontSize: 14,

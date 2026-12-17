@@ -15,7 +15,7 @@ const sample = (id: string, name: string, radius: string, note: string): Registe
     <button
       type="button"
       style={{
-        background: 'var(--ap-accent)',
+        background: 'var(--ap-accent-solid)',
         color: 'var(--ap-accent-text)',
         border: 0,
         padding: '0.6em 1.2em',

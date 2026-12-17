@@ -53,7 +53,7 @@ function Preview() {
       >
         Glass card: blur and shadow
       </div>
-      <div className="rounded-apds bg-acc px-3 py-2 text-sm text-acc-fg transition-transform duration-500 hover:translate-x-2">
+      <div className="rounded-apds bg-acc-solid px-3 py-2 text-sm text-acc-fg transition-transform duration-500 hover:translate-x-2">
         Transition
       </div>
     </div>

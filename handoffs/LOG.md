@@ -7,3 +7,6 @@
 2026-12-17 claude: press/hover states on Button, Input, SpinnerGallery pills (packages/ui)
 2026-12-17 claude: notification QoL via 10 haiku agents (pulse, +N, dismiss all, error duration, announce count, inbox helpers, clearRead); packages/feedback/src, e2e/toast-stacking.spec.ts
 - 2026-12-17 claude: one token namespace, one theme store, one fuzzy/palette, one toast; checks added (handoffs/2026-12-17-1600-claude-review-one-theme-one-fuzzy-one-toast.md)
+2026-12-17 claude: builder press/focus states (apps/builder/src/styles.css); vetos styles.css not touched (dirty, other agent)
+2026-12-17 claude: removed the green left accent bar on active menu rows (packages/ui/src/theme.css)
+2026-12-17 claude: removed the coloured left stripe on Vetos cards (apps/vetos/src/styles.css)
