@@ -105,7 +105,9 @@ export function Assistant() {
       <form onSubmit={onSubmit} className="sticky bottom-4">
         <MagicOutline active={magic} getLevel={listening && !mic.error ? mic.getLevel : undefined}>
           <div className="apds-field flex items-end gap-2 rounded-apds border border-line bg-bg p-2">
-            <Sparkles className="mt-2 ml-1 size-4 shrink-0 text-mute" aria-hidden />
+            <span className="flex h-9 shrink-0 items-center pl-1" aria-hidden>
+              <Sparkles className="size-5 text-mute" />
+            </span>
             <textarea
               ref={box}
               rows={1}
@@ -128,7 +130,13 @@ export function Assistant() {
               variant={listening ? 'pearl' : 'ghost'}
               aria-pressed={listening}
               aria-label={listening ? 'Stop voice' : 'Start voice'}
-              icon={listening ? <MicOff className="size-4" /> : <Mic className="size-4" />}
+              icon={
+                listening ? (
+                  <MicOff className="size-5 shrink-0" />
+                ) : (
+                  <Mic className="size-5 shrink-0" />
+                )
+              }
               onClick={() => setListening((v) => !v)}
             />
             <Button
@@ -136,7 +144,7 @@ export function Assistant() {
               variant="primary"
               aria-label="Send"
               disabled={!hasText || thinking}
-              icon={<Send className="size-4" />}
+              icon={<Send className="size-5 shrink-0" />}
               onClick={(e) => {
                 if (!hasText) return;
                 const r = e.currentTarget.getBoundingClientRect();

@@ -1,5 +1,8 @@
 # Changelog
 
+- The assistant's star now lines up with the text in its input, and the microphone and send icons are larger.
+  fr: L'étoile de l'assistant est maintenant alignée avec le texte de son champ, et les icônes du microphone et de l'envoi sont plus grandes.
+
 - New History page lists every change to your profile settings, with filters, a side-by-side compare and a restore with Undo. The Status page now lists past incidents.
   fr: Nouvelle page Historique : elle liste chaque changement de votre profil, avec filtres, comparaison côte à côte et restauration avec Annuler. La page État affiche maintenant les incidents passés.
 
