@@ -20,7 +20,10 @@ import { OthersMore } from './demos/OthersMore';
 import { ShadcnData } from './demos/ShadcnData';
 import { ShadcnOverlays } from './demos/ShadcnOverlays';
 import { useSiteT } from './i18n';
+import { LibrariesProvider, LibraryGate, LibraryPicker } from './LibraryPicker';
 import { LiveDemos } from './LiveDemos';
+
+const SHADCN = ['shadcn/ui'];
 
 type Level = 'yes' | 'part' | 'no';
 type Row = { feature: WikiKey; cells: [Level, Level, Level, Level, Level]; note?: string };
@@ -129,6 +132,14 @@ const BEHIND: WikiKey[] = [
 ];
 
 export function Comparisons() {
+  return (
+    <LibrariesProvider>
+      <ComparisonsBody />
+    </LibrariesProvider>
+  );
+}
+
+function ComparisonsBody() {
   const t = useWikiT();
   const site = useSiteT();
   return (
@@ -182,13 +193,22 @@ export function Comparisons() {
       </div>
       <p className="m-0 mt-2 text-sm text-mute">{t('Site.Comparisons.Table.Note.Description')}</p>
 
-      <LiveDemos />
-      <MoreComponents />
-      <ShadcnOverlays />
-      <ShadcnData />
-      <Mui />
-      <Antd />
-      <OthersMore />
+      <LibraryPicker />
+      <LibraryGate names={SHADCN}>
+        <LiveDemos />
+        <MoreComponents />
+        <ShadcnOverlays />
+        <ShadcnData />
+      </LibraryGate>
+      <LibraryGate names={['MUI']}>
+        <Mui />
+      </LibraryGate>
+      <LibraryGate names={['Ant Design', 'Chakra UI']}>
+        <Antd />
+      </LibraryGate>
+      <LibraryGate names={['MUI', 'Ant Design', 'Chakra UI']}>
+        <OthersMore />
+      </LibraryGate>
 
       <h2 className="mb-2 mt-9 text-xl font-semibold">{t('Site.Comparisons.Pick.Title')}</h2>
       <ul className="m-0 list-none p-0">
