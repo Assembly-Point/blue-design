@@ -108,16 +108,21 @@ function matchToken(tok: string, t: string, words: Word[]): Match | null {
     return { score: score - Math.min(span, 60), indices: idx };
   }
   // Typo tolerance against whole words and word prefixes.
-  const allow = tok.length >= 8 ? 2 : tok.length >= 4 ? 1 : 0;
+  // Also tries any slice of a word, so "lwe" still finds the "le" in "toggle".
+  const allow = tok.length >= 6 ? 2 : tok.length >= 3 ? 1 : 0;
   if (allow) {
     let best: Match | null = null;
     for (const w of words) {
-      const cands = [w.text, w.text.slice(0, tok.length), w.text.slice(0, tok.length + 1)];
-      for (const c of cands) {
-        const dist = editDistance(tok, c);
-        if (dist <= allow) {
-          const s = 250 - dist * 60 - (c === w.text ? 0 : 20);
-          if (!best || s > best.score) best = { score: s, indices: range(w.start, c.length) };
+      const whole = editDistance(tok, w.text);
+      if (whole <= allow)
+        best = { score: 250 - whole * 60, indices: range(w.start, w.text.length) };
+      for (let i = 0; i < w.text.length; i++) {
+        for (let len = Math.max(1, tok.length - allow); len <= tok.length + allow; len++) {
+          if (i + len > w.text.length) break;
+          const dist = editDistance(tok, w.text.slice(i, i + len));
+          if (dist > allow) continue;
+          const s = 250 - dist * 60 - (i === 0 ? 20 : 40);
+          if (!best || s > best.score) best = { score: s, indices: range(w.start + i, len) };
         }
       }
     }

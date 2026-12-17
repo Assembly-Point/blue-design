@@ -1,5 +1,9 @@
 # Changelog
 
+- Fuzzy search forgives more typos: 3-letter words and misspellings inside a word now match, so "Togg lwe dark mdoe" finds "Toggle dark mode".
+  fr: La recherche floue pardonne plus de fautes de frappe : les mots de 3 lettres et les fautes à l'intérieur d'un mot trouvent maintenant leur résultat.
+
+- Copy to clipboard demo: the Copy button now lines up with the text field.
 ## 2026-12-17
 - Every text in the app now has a clear key like Menu.Settings.Audio.Volume.Title, kept in a catalog next to its module, and a test checks the naming.
   fr: Chaque texte de l’app a maintenant une clé claire, comme Menu.Settings.Audio.Volume.Title, rangée dans un catalogue à côté de son module, et un test vérifie le nommage.
