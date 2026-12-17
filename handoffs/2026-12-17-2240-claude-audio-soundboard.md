@@ -26,7 +26,7 @@ Alex (voice): on the audio page, add a drum rack at the top called "Soundboard" 
 ## Changelog line
 
 Added a Soundboard drum rack at the top of the audio page, with pads for click, tap, toggle on and toggle off.
-  fr: Ajout d'une table de batterie Soundboard en haut de la page audio, avec des tampons pour clic, tap, bascule activée et bascule désactivée.
+fr: Ajout d'une table de batterie Soundboard en haut de la page audio, avec des tampons pour clic, tap, bascule activée et bascule désactivée.
 
 ## Retro
 
