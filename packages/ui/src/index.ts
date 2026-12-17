@@ -12,6 +12,7 @@ export { type CopyState, copyText, useCopy } from './clipboard';
 export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
 export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
+export * from './files';
 export { Glass } from './Glass';
 export { Input, type InputProps } from './Input';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
