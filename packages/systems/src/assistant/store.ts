@@ -20,6 +20,8 @@ export interface AssistantState {
   open: boolean;
   draft: string;
   busy: boolean;
+  /** True when the server has no assistant configured (HTTP 503): the UI shows a disabled state. */
+  unavailable: boolean;
   messages: ChatMessage[];
   persona: Persona;
 }
@@ -42,6 +44,7 @@ export function createAssistant(
     open: false,
     draft: '',
     busy: false,
+    unavailable: false,
     messages: [],
     persona: defaultPersona,
     ...initial,
@@ -59,6 +62,7 @@ export function createAssistant(
       const aid = `a${++n}`;
       store.setState((s) => ({
         busy: true,
+        unavailable: false,
         draft: '',
         messages: [
           ...s.messages,
@@ -80,7 +84,18 @@ export function createAssistant(
         }
         patchLast(aid, (m) => ({ ...m, text: m.text.trimEnd(), streaming: false }));
       } catch (e) {
-        patchLast(aid, (m) => ({ ...m, streaming: false, error: (e as Error).message }));
+        if (ac?.signal.aborted) {
+          // Stopped by the person: keep the partial reply, no error.
+          patchLast(aid, (m) => ({ ...m, text: m.text.trimEnd(), streaming: false }));
+        } else if ((e as Error).name === 'AssistantUnavailableError') {
+          // No key on the server: drop the empty reply and show the disabled state instead.
+          store.setState((s) => ({
+            unavailable: true,
+            messages: s.messages.filter((m) => m.id !== aid),
+          }));
+        } else {
+          patchLast(aid, (m) => ({ ...m, streaming: false, error: (e as Error).message }));
+        }
       } finally {
         ac = null;
         store.setState({ busy: false });
