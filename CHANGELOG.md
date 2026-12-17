@@ -1,7 +1,16 @@
 # Changelog
+
 ## 2026-12-17
 - Every component's text (menus, settings, tables, calendar, notifications, buttons) now follows the app language, with French and English kept in step by an automatic check.
   fr: Tout le texte des composants (menus, réglages, tableaux, calendrier, notifications, boutons) suit maintenant la langue de l’application, et le français et l’anglais sont gardés à jour par une vérification automatique.
+
+- Your saved settings, layouts and offline copies now go through one storage layer, so Export all my data and Delete all my data cover everything the app keeps on this device, including new features. A full or blocked browser storage no longer loses a setting for the session.
+  fr: Vos réglages, mises en page et copies hors ligne passent maintenant par une seule couche de stockage : Exporter toutes mes données et Supprimer toutes mes données couvrent tout ce que l’application garde sur cet appareil, y compris les nouvelles fonctions. Un stockage plein ou bloqué ne fait plus perdre un réglage pendant la session.
+- One design kept per component; the extra options are gone.
+  fr: Un seul design gardé par composant; les options en trop sont retirées.
+
+## 2026-12-17
+
 - Removed the Vetos page: the agent now decides which variant stays.
   fr: Page Vetos retirée : l’agent décide maintenant quelle variante reste.
 
@@ -12,9 +21,14 @@
 - New speed dial: one global timescale (and per-area data-timescale) slows down or speeds up CSS animations, particles and 3D scenes. Try the Speed slider above the spinners on the demo Components page.
   fr: Nouveau réglage de vitesse : une échelle de temps globale (et locale, avec data-timescale) ralentit ou accélère les animations CSS, les particules et les scènes 3D. Essayez le curseur Vitesse au-dessus des indicateurs de chargement, sur la page Composants de la démo.
 
+- About and wiki: the About pages (credits, brand with a downloadable SVG mark, licences) and the wiki and developer docs now have real topic pages on tokens, elements, components, systems, themes, architecture, API and contributing, in English and French.
+  fr: À propos et wiki : les pages À propos (crédits, marque avec un symbole SVG à télécharger, licences) et le wiki et la documentation pour développeurs ont maintenant de vraies pages de sujets (jetons, éléments, composants, systèmes, thèmes, architecture, API et contribution), en anglais et en français.
+- Ctrl+K: the palette lists the commands you ran most recently first, and finds the settings, about, credits, licences, tests, blog and docs pages in English or French. A 2D choropleth map joins the chart gallery.
+  fr: Ctrl+K : la palette affiche d’abord les commandes utilisées récemment, et trouve les pages Réglages, À propos, Crédits, Licences, Tests, Blogue et Documentation en français ou en anglais. Une carte choroplèthe 2D rejoint la galerie des graphiques.
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
   fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
+
 - Every component is now described once (a spec): the builder palette, the wiki Elements catalogue, the Vetos variants and the new `/design/components.json` are generated from it, with checks for states, accessibility and exported HTML.
   fr: Chaque composant est décrit une seule fois (une spec) : la palette du builder, le catalogue du wiki, les variantes de Vetos et le nouveau `/design/components.json` en sont générés, avec des vérifications des états, de l’accessibilité et du HTML exporté.
 - The Comparisons page has about 30 more live side-by-side demos: switch, tabs, toast, alert, confirm, sheet, resizable panels, data table, bar chart, donut, sparkline, stat tile, progress and heatmap against shadcn/ui, plus tabs, alert, table and progress against MUI, Ant Design and Chakra UI.
@@ -49,6 +63,8 @@
   fr: La page /tests affiche le dernier passage des tests (les échecs d’abord, puis les plus lents), avec le build testé, et un panneau de console qui copie les dernières lignes du journal du navigateur.
 - Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
   fr: Vetos masque les composants à variante unique (rien à comparer); « Inclure les variantes seules » dans Affichage les ramène.
+- Demo: the Components page now shows the link-preview card, themed scrollbars, fuzzy search and an undo window for deletes, all live.
+  fr: Démo : la page Composants montre maintenant la carte d'aperçu de lien, les barres de défilement thématiques, la recherche floue et une fenêtre d'annulation pour les suppressions, en direct.
 - Vetos: the components panel is now the shared side panel: resize, collapse, sections per layer, hide and reorder, and a drawer on phones.
   fr: Vetos : le panneau des composants est maintenant le panneau latéral commun : redimensionner, réduire, sections par couche, masquer et réorganiser, et un tiroir sur téléphone.
 - Economy mode: the leaf and battery icon now sits in the top bar of the site, the Builder, Vetos and every shell app; it is tinted while the device saves power and opens the performance panel.

@@ -10,8 +10,9 @@
  * Gotcha: it is for review only. Do not import it into a shipped app's routes.
  */
 /* Tokens showcase (not an app). Mount <TokensShowcase /> from a dev page. */
-import { BlueLightFilter } from './src/BlueLightFilter';
+
 import type { Locale } from '@apds/i18n/core';
+import { BlueLightFilter } from './src/BlueLightFilter';
 import { useTokensT } from './src/catalog';
 import { variants } from './src/variants';
 

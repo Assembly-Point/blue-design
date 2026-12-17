@@ -8,15 +8,10 @@
  */
 import { AudioSettingsPage } from '@apds/audio';
 import { useLocale } from '@apds/i18n';
-import {
-  SecurityPanel,
-  SettingsWindow,
-  type SectionId,
-  sectionFromSearch,
-} from '@apds/shell';
+import { type SectionId, SecurityPanel, SettingsWindow, sectionFromSearch } from '@apds/shell';
+import { defaultPreferences } from '@apds/systems';
 import { useTheme } from '@apds/tokens';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
-import { defaultPreferences } from '@apds/systems';
 import { ProfileSettings, toThemeMode } from './ProfileSettings';
 import { resetProfilePreferences } from './profileStore';
 
@@ -52,24 +47,22 @@ export function SettingsRoute() {
   };
 
   return (
-    <>
-      <SettingsWindow
-        variant="sidebar"
-        section={section}
-        onSection={onSection}
-        lang={lang}
-        onLang={setLocale}
-        about={ABOUT}
-        shortcuts={[{ action: 'Palette', keys: 'Ctrl+K' }]}
-        wipe={{ databases: ['apds'], localKeyPrefixes: ['apds:'] }}
-        extra={{
-          profile: <ProfileSettings />,
-          audio: <AudioSettingsPage />,
-          security: <SecurityPanel />,
-        }}
-        resettable={RESETTABLE}
-        onReset={onReset}
-      />
-    </>
+    <SettingsWindow
+      variant="sidebar"
+      section={section}
+      onSection={onSection}
+      lang={lang}
+      onLang={setLocale}
+      about={ABOUT}
+      shortcuts={[{ action: 'Palette', keys: 'Ctrl+K' }]}
+      wipe={{ databases: ['apds'], localKeyPrefixes: ['apds:'] }}
+      extra={{
+        profile: <ProfileSettings />,
+        audio: <AudioSettingsPage />,
+        security: <SecurityPanel />,
+      }}
+      resettable={RESETTABLE}
+      onReset={onReset}
+    />
   );
 }

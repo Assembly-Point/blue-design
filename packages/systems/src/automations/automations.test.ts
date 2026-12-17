@@ -71,7 +71,7 @@ const fast = { sleep: async () => undefined, retryDelaysMs: [1, 1] };
 
 describe('engine', () => {
   const w = chain();
-  const handlers = (calls: string[]) => ({
+  const handlers = (_calls: string[]) => ({
     'schedule.in': () => 'msg',
     template: ({ inputs }: { inputs: Record<string, unknown> }) => `t:${inputs.a}`,
     'assistant.ask': () => 'reply',

@@ -130,9 +130,7 @@ export function TimelineHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S
         </div>
       </div>
       <div style={{ maxHeight: 260, overflow: 'auto' }}>
-        {visible.length === 0 && (
-          <p style={{ ...font, color: T.mute }}>{msg('noMatch', lang)}</p>
-        )}
+        {visible.length === 0 && <p style={{ ...font, color: T.mute }}>{msg('noMatch', lang)}</p>}
         {visible.map((e) => {
           const i = h.entries.indexOf(e);
           return (

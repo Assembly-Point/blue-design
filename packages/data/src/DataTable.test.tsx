@@ -1,0 +1,69 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import { DataTable } from './DataTable';
+
+interface Row {
+  id: string;
+  name: string;
+  age: number;
+}
+const rows: Row[] = [
+  { id: 'a', name: 'Charlie', age: 30 },
+  { id: 'b', name: 'Alice', age: 25 },
+  { id: 'c', name: 'Bob', age: 41 },
+];
+const columns = [
+  { id: 'name', header: 'Name', accessor: (r: Row) => r.name, sortable: true },
+  {
+    id: 'age',
+    header: 'Age',
+    accessor: (r: Row) => r.age,
+    sortable: true,
+    type: 'number' as const,
+  },
+];
+
+const names = () =>
+  within(screen.getAllByRole('rowgroup')[1] as HTMLElement)
+    .getAllByRole('row')
+    .map((r) => r.textContent);
+
+function setup() {
+  render(
+    <DataTable id="people" rows={rows} columns={columns} rowId={(r) => r.id} urlSync={false} />,
+  );
+  return screen.getByRole('columnheader', { name: /Name/ });
+}
+
+describe('DataTable sort header', () => {
+  it('starts neutral and keeps the source order', () => {
+    const head = setup();
+    expect(head.getAttribute('aria-sort')).toBe('none');
+    expect(names()).toEqual(['Charlie30', 'Alice25', 'Bob41']);
+  });
+
+  it('goes neutral, ascending, then reverses on each click, and exposes each state in aria-sort', async () => {
+    const user = userEvent.setup();
+    const head = setup();
+    const button = within(head).getByRole('button', { name: 'Name' });
+    await user.click(button);
+    expect(head.getAttribute('aria-sort')).toBe('ascending');
+    expect(names()).toEqual(['Alice25', 'Bob41', 'Charlie30']);
+    await user.click(button);
+    expect(head.getAttribute('aria-sort')).toBe('descending');
+    expect(names()).toEqual(['Charlie30', 'Bob41', 'Alice25']);
+    await user.click(button);
+    expect(head.getAttribute('aria-sort')).toBe('ascending');
+  });
+
+  it('sorting another column resets the first to neutral', async () => {
+    const user = userEvent.setup();
+    const head = setup();
+    await user.click(within(head).getByRole('button', { name: 'Name' }));
+    const age = screen.getByRole('columnheader', { name: /Age/ });
+    await user.click(within(age).getByRole('button', { name: 'Age' }));
+    expect(head.getAttribute('aria-sort')).toBe('none');
+    expect(age.getAttribute('aria-sort')).toBe('ascending');
+  });
+});

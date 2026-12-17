@@ -25,9 +25,9 @@ import {
   X,
 } from 'lucide-react';
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type Lang, type MsgKey, msg, useLang } from './catalog';
 import { useStore } from './hooks';
 import { filterInbox, groupByDay, type InboxFilter, isFiltered, noFilter } from './inbox';
-import { type Lang, type MsgKey, msg, useLang } from './catalog';
 import { type Notification, type NotificationStore, notifications as shared } from './store';
 import { toasts as sharedToasts, type ToastStore } from './toasts';
 import { Btn, cx, hoverBg, muted, surface } from './ui';

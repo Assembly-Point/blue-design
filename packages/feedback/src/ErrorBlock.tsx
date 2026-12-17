@@ -12,8 +12,9 @@
  * Worth knowing: the copied report is plain text, so no secrets or form values should be
  * added to context. Pass only route and build information.
  */
-import { Check, ClipboardCopy, RotateCcw } from 'lucide-react';
+
 import { useCopy } from '@apds/ui';
+import { Check, ClipboardCopy, RotateCcw } from 'lucide-react';
 import { useFeedbackT } from './catalog';
 import { buildErrorReport, type ErrorContext } from './errorReport';
 import { Btn, LevelIcon, levelColor, muted } from './ui';

@@ -115,9 +115,10 @@ export const siteMessages = defineMessages(
     'tests.console.failed': 'Copie impossible',
     'tests.console.clear': 'Vider',
     'nav.help': 'Aide',
-    'back': 'Retour',
+    back: 'Retour',
     'about.title': 'À propos',
-    'about.lead': 'Assembly Point Design System : qui l’a fait, à quoi il ressemble et sur quoi il repose.',
+    'about.lead':
+      'Assembly Point Design System : qui l’a fait, à quoi il ressemble et sur quoi il repose.',
     'about.credits': 'Crédits',
     'about.credits.text': 'Les personnes, les outils et les ressources derrière APDS.',
     'about.brand': 'Marque',
@@ -129,7 +130,8 @@ export const siteMessages = defineMessages(
     'credits.design': 'Conception et direction',
     'credits.built': 'Construit avec',
     'brand.title': 'Marque',
-    'brand.lead': 'Le symbole est un cercle : le point. Les couleurs viennent des jetons de thème, donc elles suivent le mode clair, le mode sombre et l’habillage choisi.',
+    'brand.lead':
+      'Le symbole est un cercle : le point. Les couleurs viennent des jetons de thème, donc elles suivent le mode clair, le mode sombre et l’habillage choisi.',
     'brand.name': 'Assembly Point',
     'brand.sub': 'Design System (APDS)',
     'brand.colours': 'Couleurs',
@@ -141,11 +143,14 @@ export const siteMessages = defineMessages(
     'brand.swatch.panel': 'Panneau',
     'licenses.title': 'Licences',
     'licenses.lead': 'La licence de ce projet et les avis des paquets qu’il livre.',
-    'licenses.none': 'APDS n’a pas encore de licence publiée. Tant qu’il n’en a pas, tous les droits sont réservés à son auteur.',
+    'licenses.none':
+      'APDS n’a pas encore de licence publiée. Tant qu’il n’en a pas, tous les droits sont réservés à son auteur.',
     'licenses.third.title': 'Avis des tiers',
-    'licenses.third.text': 'Chaque dépendance garde sa propre licence. La liste complète est dans le fichier de verrouillage et dans le dossier de chaque paquet.',
+    'licenses.third.text':
+      'Chaque dépendance garde sa propre licence. La liste complète est dans le fichier de verrouillage et dans le dossier de chaque paquet.',
     'wiki.title': 'Wiki',
-    'wiki.lead': 'Comment utiliser l’application, écrit pour les gens. Un sujet ou un concept par page.',
+    'wiki.lead':
+      'Comment utiliser l’application, écrit pour les gens. Un sujet ou un concept par page.',
     'wiki.guides': 'Guides',
     'docs.title': 'Documentation pour développeurs',
     'docs.lead': 'Comment le système de design fonctionne, et comment construire avec lui.',
@@ -265,9 +270,10 @@ export const siteMessages = defineMessages(
     'tests.console.failed': 'Copy failed',
     'tests.console.clear': 'Clear',
     'nav.help': 'Help',
-    'back': 'Back',
+    back: 'Back',
     'about.title': 'About',
-    'about.lead': 'Assembly Point Design System: who made it, how it looks, and what it is built on.',
+    'about.lead':
+      'Assembly Point Design System: who made it, how it looks, and what it is built on.',
     'about.credits': 'Credits',
     'about.credits.text': 'The people, tools and assets behind APDS.',
     'about.brand': 'Brand',
@@ -279,7 +285,8 @@ export const siteMessages = defineMessages(
     'credits.design': 'Design and direction',
     'credits.built': 'Built with',
     'brand.title': 'Brand',
-    'brand.lead': 'The mark is a circle: the point. Colours come from the theme tokens, so they follow light, dark and the skin you pick.',
+    'brand.lead':
+      'The mark is a circle: the point. Colours come from the theme tokens, so they follow light, dark and the skin you pick.',
     'brand.name': 'Assembly Point',
     'brand.sub': 'Design System (APDS)',
     'brand.colours': 'Colours',
@@ -291,9 +298,11 @@ export const siteMessages = defineMessages(
     'brand.swatch.panel': 'Panel',
     'licenses.title': 'Licences',
     'licenses.lead': 'The licence of this project and the notices of the packages it ships.',
-    'licenses.none': 'APDS does not have a published licence yet. Until one is chosen, all rights are reserved by its author.',
+    'licenses.none':
+      'APDS does not have a published licence yet. Until one is chosen, all rights are reserved by its author.',
     'licenses.third.title': 'Third-party notices',
-    'licenses.third.text': 'Each dependency keeps its own licence. The full list is in the lockfile and in each package folder.',
+    'licenses.third.text':
+      'Each dependency keeps its own licence. The full list is in the lockfile and in each package folder.',
     'wiki.title': 'Wiki',
     'wiki.lead': 'How to use the app, written for people. One task or concept per page.',
     'wiki.guides': 'Guides',

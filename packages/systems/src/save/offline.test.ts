@@ -21,7 +21,10 @@ describe('createOfflineTarget', () => {
     const t = createOfflineTarget({
       remote,
       store: kv,
-      onOnline: (cb) => ((hook.fn = cb), () => {}),
+      onOnline: (cb) => {
+        hook.fn = cb;
+        return () => {};
+      },
     });
 
     remote.failNext = new Error('Failed to fetch');

@@ -23,8 +23,8 @@ import {
 } from 'lucide-react';
 import { lazy, type ReactNode, Suspense, useState } from 'react';
 import { AdaptiveSection } from './AdaptiveSection';
-import { FilesDemo } from './FilesDemo';
 import { FuzzyDemo, ScrollbarDemo, ShareCardDemo, UndoDemo } from './FeatureDemos';
+import { FilesDemo } from './FilesDemo';
 import { DataDialogsDemo, DebugLogDemo, KbdHighlightDemo, LegendDemo } from './PackageDemos';
 import { PromptDemo } from './PromptDemo';
 import { CopyDemo, ListeningOrbDemo, SliderSwitchDemo, VvdIconDemo } from './UiBasicsDemo';

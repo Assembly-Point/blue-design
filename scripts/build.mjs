@@ -10,8 +10,8 @@
 import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build, createServer } from 'vite';
-import { REDIRECTS, ROUTES } from './routes.mjs';
 import { writeBlogFeed } from './blog-feed.mjs';
+import { REDIRECTS, ROUTES } from './routes.mjs';
 import { seoFiles } from './seo-files.mjs';
 
 rmSync('dist', { recursive: true, force: true });

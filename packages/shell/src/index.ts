@@ -20,6 +20,13 @@ export {
 } from './About';
 export { type Bus, MixerList, type MixerProps, MixerStrips, useMixer } from './AudioMixer';
 export { type BlogPost, buildRss, type FeedOptions, sortPosts } from './blog';
+export {
+  type BuildPayload,
+  buildCiFetcher,
+  ciFromBuild,
+  fetchBuildSha,
+  isNewBuild,
+} from './build-live';
 export { CiPill, useCiRun } from './CiPill';
 export { shellMessages, useT } from './catalog';
 export {
@@ -44,9 +51,11 @@ export { appLog, copyForAi, createLog, filterByLevel, type LogLevel } from './de
 export { getFlags, setFlag, useFlags } from './flags';
 export { GoogleSignInButton } from './GoogleSignIn';
 export { AppShell, type AppShellProps, Widget } from './Layout';
+export { BuildBanner, BuildCi } from './LiveBuild';
 export { resizePanel, sizeForWidth, type TabDef, visibleTabs } from './layout-math';
 export { effectiveGain, loadMixer, type MixerState, saveMixer } from './mixer';
 export { DockTabs, MobileNav, type NavItem, type TabItem, Tabs } from './Nav';
+export { NewBuildBanner } from './NewBuildBanner';
 export { type NotFoundRoute, SmartNotFound, suggestRoutes } from './NotFound';
 export { Btn, Row } from './parts';
 export { SecurityPanel } from './SecurityPanel';
@@ -59,14 +68,5 @@ export {
   sectionFromSearch,
   withSection,
 } from './settings-nav';
-export {
-  type BuildPayload,
-  buildCiFetcher,
-  ciFromBuild,
-  fetchBuildSha,
-  isNewBuild,
-} from './build-live';
-export { BuildBanner, BuildCi } from './LiveBuild';
-export { NewBuildBanner } from './NewBuildBanner';
 export { UpdateChangelog, UpdatePill, UpdateStrip, useNewVersion } from './Update';
 export { fetchVersion, isNewer, type VersionInfo } from './version';

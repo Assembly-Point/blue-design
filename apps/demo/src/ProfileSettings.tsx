@@ -5,11 +5,12 @@
  * language or theme choice changes the page, not on the next visit. Undo sits above the card.
  * Gotcha: the theme value 'system' is 'auto' in @apds/tokens.
  */
+
+import { useLocale } from '@apds/i18n';
 import { useT } from '@apds/shell';
 import { type Preferences, PreferencesForm, ProfileCard } from '@apds/systems';
-import { useLocale } from '@apds/i18n';
-import { Button } from '@apds/ui';
 import { useTheme } from '@apds/tokens';
+import { Button } from '@apds/ui';
 import { Undo2 } from 'lucide-react';
 import {
   editProfile,

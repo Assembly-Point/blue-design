@@ -7,9 +7,9 @@
  */
 
 import { useEffect, useRef } from 'react';
+import { type Lang, t } from './catalog';
 import type { AudioEngine } from './engine';
 import { freqToPos, posToFreq } from './eqmath';
-import { type Lang, t } from './catalog';
 
 const W = 720;
 const H = 200;

@@ -8,6 +8,8 @@
  * pill with a fake fetcher), DemoMixer, DemoCredits, DemoLicenses and DemoSplash.
  * Gotcha: DemoCi uses a fake fetcher, so the demos show sample data instead of a live build.
  */
+
+import { I18nProvider, type Locale } from '@apds/i18n/core';
 import { BarChart3, Settings as Cog, FileText, Home, Users } from 'lucide-react';
 import { useState } from 'react';
 import { CreditsCarousel, CreditsRoll, Licenses } from '../About';
@@ -15,7 +17,6 @@ import { type Bus, MixerList, MixerStrips, useMixer } from '../AudioMixer';
 import { CiPill } from '../CiPill';
 import type { CiFetcher } from '../ci-progress';
 import { AppShell, Widget } from '../Layout';
-import { I18nProvider, type Locale } from '@apds/i18n/core';
 import { MobileNav, type NavItem, Tabs } from '../Nav';
 import { type SettingsProps, SettingsWindow } from '../Settings';
 import { Splash } from '../Splash';

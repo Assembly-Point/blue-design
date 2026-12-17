@@ -29,10 +29,7 @@ export const docs = new OpenAPIHono<{ Bindings: Env }>();
 
 /** The signed-in account's sub, or null: saved documents are private to their owner. */
 async function ownerOf(c: Context<{ Bindings: Env }>): Promise<string | null> {
-  const session = await resolveSession(
-    c.env as unknown as SystemEnv,
-    getCookie(c, SESSION_COOKIE),
-  );
+  const session = await resolveSession(c.env as unknown as SystemEnv, getCookie(c, SESSION_COOKIE));
   return session.active?.sub ?? null;
 }
 
@@ -59,10 +56,7 @@ docs.openapi(
       .bind(owner, id)
       .first<Row>();
     if (!row) return c.json({ error: 'Not found' }, 404);
-    return c.json(
-      { id: row.id, name: row.name, data: row.data, updatedAt: row.updated_at },
-      200,
-    );
+    return c.json({ id: row.id, name: row.name, data: row.data, updatedAt: row.updated_at }, 200);
   },
 );
 
@@ -99,9 +93,7 @@ docs.openapi(
       .bind(owner, id)
       .first<Row>();
     return c.json(
-      row
-        ? { id: row.id, name: row.name, data: row.data, updatedAt: row.updated_at }
-        : body,
+      row ? { id: row.id, name: row.name, data: row.data, updatedAt: row.updated_at } : body,
       200,
     );
   },

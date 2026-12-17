@@ -11,6 +11,7 @@
  * Gotcha: a shifted symbol such as "?" already carries its shift in the character, so "shift" is
  * not added in front of it.
  */
+import { localAdapter, registerKey } from '@apds/core/storage';
 import type { CommandRegistry } from './registry';
 
 /** Canonical combo: modifiers in the order mod, alt, shift, then the lowercase key. "mod" is Ctrl or Cmd. */
@@ -134,10 +135,18 @@ export interface ShortcutMap {
 
 const STORE_KEY = 'apds.shortcuts.v1';
 
-/** Shortcut map over the registry defaults, with user overrides persisted in localStorage. */
+registerKey({
+  key: STORE_KEY,
+  version: 1,
+  label: 'Keyboard shortcuts',
+  fallback: {} as Record<string, string>,
+  format: 'json',
+});
+
+/** Shortcut map over the registry defaults, with user overrides persisted on this device. */
 export function createShortcutMap(
   registry: CommandRegistry,
-  storage: KeyStorage | null = typeof localStorage === 'undefined' ? null : localStorage,
+  storage: KeyStorage | null = localAdapter(),
   storeKey = STORE_KEY,
 ): ShortcutMap {
   let overrides: Record<string, string> = {};

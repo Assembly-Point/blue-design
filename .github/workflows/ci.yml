@@ -6,7 +6,9 @@ on:
     paths-ignore: ["handoffs/**"]
   pull_request:
   workflow_dispatch:
-concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -19,4 +21,4 @@ jobs:
       - run: npm run lint
       - run: node scripts/check-layers.mjs
       - run: npm run typecheck
-      - run: npm run test
+      - run: npm run coverage

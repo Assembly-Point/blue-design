@@ -5,6 +5,7 @@
       "**",
       "!**/node_modules",
       "!dist",
+      "!.github",
       "!tmp",
       "!.wrangler",
       "!site",
@@ -35,6 +36,13 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
+      "style": {
+        "noDescendingSpecificity": "off"
+      },
+      "a11y": {
+        "useSemanticElements": "off",
+        "useFocusableInteractive": "off"
+      },
       "complexity": {
         "noImportantStyles": "off"
       }

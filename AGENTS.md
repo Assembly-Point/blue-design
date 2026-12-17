@@ -137,7 +137,9 @@ I paste each command into a fresh PowerShell window, so every command:
 - **Changelog file:** `CHANGELOG.md`
 
 ## Working with many agents
+
 Many agents and Alex work here at once. Standing rules, on top of sections 1 and 3 above:
+
 - Commit small and push `main` right after each working piece; fetch and fast-forward before every edit session and push.
 - `npm run sync -- --mine <your paths>` does fetch, merge and push (add `--check` to run `npm run check` first), and stops if incoming changes touch a dirty file that is not yours.
 - Never destroy work (no reset --hard, checkout --, restore, clean, stash, rebase, force-push). Never stage with `git add -A` or `.`.
@@ -146,4 +148,3 @@ Many agents and Alex work here at once. Standing rules, on top of sections 1 and
 - Bigger work or a dirty tree you do not own: use `git worktree add ..apds-<slug> -b agent/<slug> origin/main`, merge back, then remove it.
 - One handoff file per task in `handoffs/` (`YYYY-MM-DD-HHMM-<agent>-<slug>.md`); the monitor agent writes `*-review-*` handoffs: fix them, tick the boxes, mark them Done.
 - Append-only: CHANGELOG.md, handoffs/LOG.md, OPEN.md, MEMORY.md (merge=union).
-

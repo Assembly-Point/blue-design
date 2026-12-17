@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { type BuildPayload, buildCiFetcher, ciFromBuild, fetchBuildSha, isNewBuild } from './build-live';
+import {
+  type BuildPayload,
+  buildCiFetcher,
+  ciFromBuild,
+  fetchBuildSha,
+  isNewBuild,
+} from './build-live';
 
 const base: BuildPayload = {
   version: '1.0.0',
@@ -8,7 +14,7 @@ const base: BuildPayload = {
   run: null,
   runUnavailable: null,
 };
-const run = (state: 'queued' | 'running' | 'success' | 'failed' | 'cancelled') : BuildPayload => ({
+const run = (state: 'queued' | 'running' | 'success' | 'failed' | 'cancelled'): BuildPayload => ({
   ...base,
   run: { id: 7, state, startedAt: '2026-12-17T10:00:00Z', averageSeconds: 60 },
 });

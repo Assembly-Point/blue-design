@@ -72,7 +72,7 @@ export interface Graph {
 }
 
 export interface EngineOptions {
-  /** Where the mixer is remembered. Defaults to localStorage when there is one. */
+  /** Where the mixer is remembered. Defaults to the shared storage adapter. */
   storage?: StorageLike | null;
   /** Wait for the first user gesture before the context starts (browsers require it). Default true. */
   autoUnlock?: boolean;

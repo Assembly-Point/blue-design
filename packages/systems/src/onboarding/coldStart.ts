@@ -25,9 +25,6 @@ export function markOnboardingDone(local: OnboardingStore, doneKey = ONBOARDING_
   local.setItem(doneKey, '1');
 }
 
-export function replayOnboarding(
-  local: OnboardingStore,
-  doneKey = ONBOARDING_DONE_KEY,
-): void {
+export function replayOnboarding(local: OnboardingStore, doneKey = ONBOARDING_DONE_KEY): void {
   local.removeItem(doneKey);
 }

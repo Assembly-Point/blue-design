@@ -1,3 +1,15 @@
+/**
+ * SaveUI.tsx: the save status line and pill (what is saved, where) and the backup panel (past versions)
+ *
+ * Context: the person should always see, at a glance, that their work is saved, and be able to go back
+ * to an earlier version. This file draws both: a status line for the top bar (one honest sentence with an
+ * icon) or a compact pill, and a backup panel listing the snapshots that can be restored.
+ * What it implements: SaveStatusLine and SaveStatusPill read the save manager's store through useStore and
+ * show the sentence chosen by saveLabel() in status.ts, with a tone (ok, warn, bad or busy) that maps to a
+ * colour and an icon. BackupPanel lists the snapshots from the manager's history, newest first, and lets the
+ * person restore one. All visible text comes from saveMessages in French and English.
+ * Gotcha: the tone is shown with an icon as well as a colour, so a warning is never conveyed by colour alone.
+ */
 import {
   AlertTriangle,
   Check,

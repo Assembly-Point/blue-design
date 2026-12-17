@@ -50,7 +50,11 @@ describe('subscribePush', () => {
 
   it('reuses an existing subscription instead of creating a second one', async () => {
     const { reg, manager } = fakeRegistration(fakeSub());
-    await subscribePush(reg, 'AQID', vi.fn(async () => {}));
+    await subscribePush(
+      reg,
+      'AQID',
+      vi.fn(async () => {}),
+    );
     expect(manager.subscribe).not.toHaveBeenCalled();
   });
 

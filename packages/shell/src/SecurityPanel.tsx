@@ -24,8 +24,8 @@ import {
 } from '@apds/system-client';
 import { ArrowRightLeft, LogOut, Monitor, ShieldCheck, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { GoogleSignInButton } from './GoogleSignIn';
 import { type MsgKey, useT } from './catalog';
+import { GoogleSignInButton } from './GoogleSignIn';
 import { Btn } from './parts';
 import './security.css';
 

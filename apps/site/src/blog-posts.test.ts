@@ -34,7 +34,9 @@ describe('postText', () => {
   });
 
   it('falls back to French when the English text is missing', () => {
-    const fr = post({ text: { fr: { title: 'Titre', summary: 'S', body: [] } } as unknown as SitePost['text'] });
+    const fr = post({
+      text: { fr: { title: 'Titre', summary: 'S', body: [] } } as unknown as SitePost['text'],
+    });
     expect(postText(fr, 'en').title).toBe('Titre');
   });
 });

@@ -10,9 +10,11 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const LAYERS = {
+  // core holds the storage layer every package writes through, so it sits under all of them.
+  core: -2,
   tokens: 0,
-  core: 0,
   variants: 0,
+  // i18n reads the storage layer for the saved language and sits under tokens, which use it for their text.
   i18n: -1,
   ui: 1,
   specs: 1,

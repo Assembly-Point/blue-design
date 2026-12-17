@@ -17,6 +17,7 @@
     "./responsive.css": "./src/responsive.css"
   },
   "dependencies": {
+    "@apds/core": "*",
     "@apds/tokens": "*",
     "@fontsource-variable/lexend": "^5.3.1",
     "lucide-react": "^1.94.0",

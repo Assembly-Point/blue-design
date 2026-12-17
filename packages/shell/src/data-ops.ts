@@ -11,6 +11,16 @@
  * Gotcha: a failing source is written into the export rather than aborting it, so one broken
  * part never costs the user the rest of their data.
  */
+import {
+  deleteDatabase,
+  exportRegistered,
+  listDatabases,
+  listKeys,
+  localAdapter,
+  type RegistryExport,
+  sessionAdapter,
+} from '@apds/core/storage';
+
 export interface DataSource {
   /** Shown in the export file and the delete confirmation. */
   name: string;
@@ -21,6 +31,8 @@ export interface ExportFile {
   app: string;
   exportedAt: string;
   data: Record<string, unknown>;
+  /** Every key and database registered in @apds/core storage, so nothing stored is left out. */
+  registered?: RegistryExport;
 }
 
 /** Collects every source into one JSON-able object. A failing source is recorded, not fatal. */
@@ -28,6 +40,7 @@ export async function buildExport(
   app: string,
   sources: readonly DataSource[],
   now = new Date(),
+  registry: () => Promise<RegistryExport> = exportRegistered,
 ): Promise<ExportFile> {
   const data: Record<string, unknown> = {};
   for (const s of sources) {
@@ -37,24 +50,21 @@ export async function buildExport(
       data[s.name] = { error: e instanceof Error ? e.message : String(e) };
     }
   }
-  return { app, exportedAt: now.toISOString(), data };
+  let registered: RegistryExport | undefined;
+  try {
+    registered = await registry();
+  } catch {
+    // the explicit sources are still exported
+  }
+  return { app, exportedAt: now.toISOString(), data, registered };
 }
 
 /** Promise wrapper that resolves only when IndexedDB reports the database is gone. */
 export function deleteIndexedDb(
   name: string,
-  idb: Pick<IDBFactory, 'deleteDatabase'> | undefined = typeof indexedDB === 'undefined'
-    ? undefined
-    : indexedDB,
+  idb?: Pick<IDBFactory, 'deleteDatabase'>,
 ): Promise<void> {
-  if (!idb) return Promise.resolve();
-  return new Promise((resolve, reject) => {
-    const req = idb.deleteDatabase(name);
-    req.onsuccess = () => resolve();
-    req.onerror = () => reject(req.error ?? new Error(`Could not delete ${name}`));
-    // Another tab still holds a connection: wait, the delete completes when it closes.
-    req.onblocked = () => undefined;
-  });
+  return deleteDatabase(name, idb as IDBFactory | undefined);
 }
 
 export interface WipeTargets {
@@ -74,7 +84,9 @@ export async function wipeAll(
 ): Promise<string[]> {
   const failures: string[] = [];
   const deleteDb = deps.deleteDb ?? ((n) => deleteIndexedDb(n));
-  for (const name of t.databases) {
+  // Everything registered in the storage layer goes too, so a new key or database is never forgotten.
+  const registeredDbs = listDatabases().map((d) => d.name);
+  for (const name of [...new Set([...t.databases, ...registeredDbs])]) {
     try {
       await deleteDb(name);
     } catch {
@@ -82,17 +94,25 @@ export async function wipeAll(
     }
   }
   try {
-    const st = deps.storage ?? (typeof localStorage === 'undefined' ? undefined : localStorage);
-    if (st) {
+    const reg = listKeys();
+    const sweep = (
+      st: Pick<Storage, 'length' | 'key' | 'removeItem'>,
+      area: 'local' | 'session',
+      prefixes: readonly string[],
+    ) => {
+      const owned = (k: string) =>
+        reg.some((r) => r.area === area && (r.prefix ? k.startsWith(r.key) : k === r.key));
       const keys: string[] = [];
       for (let i = 0; i < st.length; i++) {
         const k = st.key(i);
-        if (k && t.localKeyPrefixes.some((p) => k.startsWith(p))) keys.push(k);
+        if (k && (prefixes.some((p) => k.startsWith(p)) || owned(k))) keys.push(k);
       }
       for (const k of keys) st.removeItem(k);
-    }
+    };
+    sweep(deps.storage ?? localAdapter(), 'local', t.localKeyPrefixes);
+    sweep(sessionAdapter(), 'session', []);
   } catch {
-    failures.push('localStorage');
+    failures.push('storage');
   }
   for (const fn of t.extra ?? []) {
     try {

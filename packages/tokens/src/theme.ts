@@ -11,6 +11,7 @@
  * Gotcha: a value outside these lists is never written to <html>. Add a new skin here and in the CSS
  * together, or it will silently fall back to the default.
  */
+import { registerKey } from '@apds/core/storage';
 import { type BlueFilter, DEFAULT_FILTER, normalizeFilter } from './blueFilter';
 
 export const SKINS = ['default', 'retro', 'glass', 'soft', 'candy'] as const;
@@ -40,6 +41,23 @@ export const DEFAULT_THEME: ThemeState = {
   scale: 100,
   blue: DEFAULT_FILTER,
 };
+
+// Bare JSON, not an envelope: the first-paint script in <head> reads this key with no library.
+registerKey({
+  key: THEME_KEY,
+  version: 1,
+  label: 'Theme (skin, mode, scale, blue-light filter)',
+  fallback: DEFAULT_THEME,
+  format: 'json',
+});
+registerKey({
+  key: LEGACY_THEME_KEY,
+  version: 1,
+  label: 'Theme (older key)',
+  fallback: null,
+  format: 'json',
+  exportable: false,
+});
 
 const pick = <T extends string | number>(list: readonly T[], v: unknown, fallback: T): T =>
   list.includes(v as T) ? (v as T) : fallback;

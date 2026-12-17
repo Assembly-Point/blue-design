@@ -11,15 +11,9 @@
  * Gotcha: the API base defaults to '/design/api'; pass another base for a different host.
  */
 import { ApiError, type ApiInit, createApiCall } from './api';
-import { validate } from './validate';
-import {
-  type CreateItem,
-  type Item,
-  ItemListSchema,
-  ItemSchema,
-  type UpdateItem,
-} from './schemas';
+import { type CreateItem, type Item, ItemListSchema, ItemSchema, type UpdateItem } from './schemas';
 import { createSyncStore, type SyncOptions, type Transport, TransportError } from './sync';
+import { validate } from './validate';
 
 /** fetch-based transport for the Worker's /items API. */
 export function itemsTransport(
@@ -52,10 +46,7 @@ export function itemsTransport(
         }),
       ),
     update: async (id, patch) =>
-      validate(
-        ItemSchema,
-        await call<unknown>(`/items/${id}`, { method: 'PATCH', json: patch }),
-      ),
+      validate(ItemSchema, await call<unknown>(`/items/${id}`, { method: 'PATCH', json: patch })),
     remove: (id) => call<void>(`/items/${id}`, { method: 'DELETE' }),
   };
 }

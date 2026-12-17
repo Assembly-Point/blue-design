@@ -17,9 +17,9 @@ describe('LanguageSwitcher', () => {
     expect(wrap('fr', createElement(LanguageSwitcher))).toContain('Passer en English');
     expect(wrap('en', createElement(LanguageSwitcher))).toContain('Switch to Français');
   });
-  it('exposes its three variants to the gallery', () => {
+  it('exposes the dropdown variant to the gallery', () => {
     const own = variants.filter((v) => v.component === 'LanguageSwitcher');
-    expect(own).toHaveLength(3);
+    expect(own).toHaveLength(1);
     for (const v of own) expect(renderToString(v.render() as never)).toContain('<svg');
   });
 });

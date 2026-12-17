@@ -11,7 +11,6 @@
  */
 import { createElement as h, type ReactNode } from 'react';
 import {
-  BarListDemo,
   BarsDemo,
   DonutDemo,
   EditorDemo,
@@ -41,32 +40,11 @@ export const variants: VariantMeta[] = [
     render: () => h(XYDemo, { kind: 'line' }),
   },
   {
-    id: 'xy-area',
-    component: 'XYChart',
-    name: 'Area',
-    note: 'Translucent fills with a 2px line; same interaction as Line.',
-    render: () => h(XYDemo, { kind: 'area' }),
-  },
-  {
-    id: 'xy-stack',
-    component: 'XYChart',
-    name: 'Stacked area',
-    note: 'Solid segments separated by a 2px surface gap; tooltip lists every series.',
-    render: () => h(XYDemo, { kind: 'stack' }),
-  },
-  {
     id: 'bars-vertical',
     component: 'BarChart',
     name: 'Vertical bars',
     note: '4px rounded data ends on the baseline, focusable bars with a tooltip.',
     render: () => h(BarsDemo),
-  },
-  {
-    id: 'bars-list',
-    component: 'BarChart',
-    name: 'Ranked list',
-    note: 'Horizontal HTML bars for long labels on phones; labels wrap, never crop.',
-    render: () => h(BarListDemo),
   },
   {
     id: 'donut-ring',
@@ -76,25 +54,11 @@ export const variants: VariantMeta[] = [
     render: () => h(DonutDemo, {}),
   },
   {
-    id: 'donut-half',
-    component: 'Donut',
-    name: 'Half ring',
-    note: 'Semicircle gauge-style variant for compact cards.',
-    render: () => h(DonutDemo, { half: true }),
-  },
-  {
     id: 'heatmap-cells',
     component: 'Heatmap',
     name: 'Cells 7x24',
     note: 'Day by hour grid, arrow-key navigation between cells, table twin.',
     render: () => h(HeatDemo, { variant: 'cells' }),
-  },
-  {
-    id: 'heatmap-dots',
-    component: 'Heatmap',
-    name: 'Dots 7x24',
-    note: 'Area-scaled dots: reads without colour, good for print and forced colours.',
-    render: () => h(HeatDemo, { variant: 'dots' }),
   },
   {
     id: 'map-2d',
@@ -125,20 +89,6 @@ export const variants: VariantMeta[] = [
     render: () => h(PerfDemo, { variant: 'full' }),
   },
   {
-    id: 'perf-compact',
-    component: 'PerfPanel',
-    name: 'Compact',
-    note: 'Three meters for phones; the same advisor (4 s sustain, 45 s rate limit, Undo).',
-    render: () => h(PerfDemo, { variant: 'compact' }),
-  },
-  {
-    id: 'quality-full',
-    component: 'GraphicsQuality',
-    name: 'Full',
-    note: 'Auto plus per-key overrides (resolution, frame cap, edges, shadows, effects).',
-    render: () => h(QualityDemo, { variant: 'full' }),
-  },
-  {
     id: 'quality-simple',
     component: 'GraphicsQuality',
     name: 'Preset only',
@@ -153,24 +103,10 @@ export const variants: VariantMeta[] = [
     render: () => h(EditorDemo, { tone: 'calm' }),
   },
   {
-    id: 'nodes-colored',
-    component: 'NodeEditor',
-    name: 'Coloured',
-    note: 'Node headers and wires coloured by kind (source, process, output).',
-    render: () => h(EditorDemo, { tone: 'colored' }),
-  },
-  {
     id: 'force-graph',
     component: 'ForceGraph',
     name: 'Graph',
     note: 'Force layout with drag-to-pin and neighbour highlight; switch to the list any time.',
     render: () => h(ForceDemo, { view: 'graph' }),
-  },
-  {
-    id: 'force-list',
-    component: 'ForceGraph',
-    name: 'List fallback',
-    note: 'Sortable table of nodes and links, the accessible twin of the graph.',
-    render: () => h(ForceDemo, { view: 'list' }),
   },
 ];

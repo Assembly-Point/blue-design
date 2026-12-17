@@ -11,7 +11,10 @@
  * from the hooks in react.ts, so every instance stays in step.
  * Gotcha: the labels come from catalog.ts, so a new option needs its French and English text there.
  */
+
+import type { Locale } from '@apds/i18n/core';
 import type { ComponentType, ReactNode } from 'react';
+import { type MessageKey, useTokensT } from './catalog';
 import {
   AutoIcon,
   CheckIcon,
@@ -22,8 +25,6 @@ import {
   SunIcon,
   TextSizeIcon,
 } from './icons';
-import type { Locale } from '@apds/i18n/core';
-import { type MessageKey, useTokensT } from './catalog';
 import { useTheme, useUnits } from './react';
 import { MODES, type Mode, SCALES, SKINS, type Skin } from './theme';
 import { UNITS } from './units';

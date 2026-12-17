@@ -93,7 +93,12 @@ export function settingsIndex(t: (k: MsgKey) => string): SettingEntry[] {
     { id: 'language', section: 'language', label: t('language'), keywords: 'français english' },
     { id: 'shortcuts', section: 'shortcuts', label: t('shortcuts'), keywords: 'keyboard clavier' },
     { id: 'profile', section: 'profile', label: t('profile'), keywords: 'name nom avatar' },
-    { id: 'audio', section: 'audio', label: t('audio'), keywords: 'sound son volume music musique' },
+    {
+      id: 'audio',
+      section: 'audio',
+      label: t('audio'),
+      keywords: 'sound son volume music musique',
+    },
     { id: 'security', section: 'security', label: t('security'), keywords: 'session sign out' },
     { id: 'export', section: 'data', label: t('exportAll'), keywords: 'backup json' },
     { id: 'delete', section: 'data', label: t('deleteAll'), keywords: 'erase effacer' },
@@ -205,7 +210,12 @@ export function SettingsWindow(p: SettingsProps) {
   const [q, setQ] = useState('');
   const idx = useMemo(() => settingsIndex(t), [t]);
   const ids = availableSections(Object.keys(p.extra ?? {}));
-  const hits = q.trim() ? searchSettings(idx.filter((e) => ids.includes(e.section)), q) : [];
+  const hits = q.trim()
+    ? searchSettings(
+        idx.filter((e) => ids.includes(e.section)),
+        q,
+      )
+    : [];
   const nav = useRef<HTMLDivElement>(null);
   const onKey = (e: KeyboardEvent) => {
     const i = ids.indexOf(p.section);

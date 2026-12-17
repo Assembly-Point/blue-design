@@ -7,8 +7,8 @@ import {
 import { Assistant } from './Assistant';
 import { Layout } from './Layout';
 import { NotFound } from './NotFound';
-import { Showcase } from './Showcase';
 import { SettingsRoute } from './SettingsRoute';
+import { Showcase } from './Showcase';
 import { SyncDemo } from './SyncDemo';
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });

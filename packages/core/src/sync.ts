@@ -15,6 +15,8 @@
  */
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore, type StoreApi } from 'zustand/vanilla';
+import { localAdapter } from './storage/adapters';
+import { registerKey } from './storage/registry';
 
 export interface Entity {
   id: string;
@@ -121,6 +123,14 @@ export function createSyncStore<T extends Entity, C, U>(o: SyncOptions<T, C, U>)
   let timer: ReturnType<typeof setTimeout> | undefined;
   let running = false;
 
+  // zustand persist writes { state, version }; the registry makes the list exportable and deletable.
+  registerKey({
+    key: `apds:${o.name}`,
+    version: 1,
+    label: `Offline copy: ${o.name}`,
+    fallback: null,
+    format: 'json',
+  });
   const store = createStore<SyncState<T, C, U> & SyncActions<C, U>>()(
     persist(
       (set, get) => {
@@ -253,10 +263,7 @@ export function createSyncStore<T extends Entity, C, U>(o: SyncOptions<T, C, U>)
       },
       {
         name: `apds:${o.name}`,
-        storage: createJSONStorage(
-          () =>
-            o.storage ?? (globalThis as { localStorage?: Storage }).localStorage ?? memoryStorage(),
-        ),
+        storage: createJSONStorage(() => o.storage ?? localAdapter()),
         partialize: (s) => ({ items: s.items, confirmed: s.confirmed, outbox: s.outbox }),
         onRehydrateStorage: () => (state) => {
           if (state?.outbox.length) void state.flush(true);
