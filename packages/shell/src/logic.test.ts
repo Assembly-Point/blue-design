@@ -1,11 +1,20 @@
 import { describe, expect, it, vi } from 'vitest';
-import { bannerLines, printBanner } from './console-banner';
 import { ciEtaSeconds, ciProgress, isActive, median } from './ci-progress';
+import { bannerLines, printBanner } from './console-banner';
 import { buildExport, wipeAll } from './data-ops';
 import { copyForAi, createLog, filterByLevel } from './debug-log';
-import { nextIndex, searchSettings, sectionFromSearch, withSection } from './settings-nav';
 import { resizePanel, visibleTabs } from './layout-math';
-import { defaultMixer, effectiveGain, loadMixer, saveMixer, setBusGain, setMaster, toggleBusMute, toggleMute } from './mixer';
+import {
+  defaultMixer,
+  effectiveGain,
+  loadMixer,
+  saveMixer,
+  setBusGain,
+  setMaster,
+  toggleBusMute,
+  toggleMute,
+} from './mixer';
+import { nextIndex, searchSettings, sectionFromSearch, withSection } from './settings-nav';
 import { isNewer } from './version';
 
 describe('mixer', () => {
@@ -75,7 +84,13 @@ describe('debug log', () => {
 
 describe('banner', () => {
   it('has title with version and rows', () => {
-    const l = bannerLines({ name: 'APDS', version: '1.2.3', build: '9', rows: { URL: 'x' }, art: true });
+    const l = bannerLines({
+      name: 'APDS',
+      version: '1.2.3',
+      build: '9',
+      rows: { URL: 'x' },
+      art: true,
+    });
     expect(l.some((x) => x.includes('v1.2.3 build 9'))).toBe(true);
     expect(l.some((x) => x.startsWith('  URL        x'))).toBe(true);
   });
@@ -138,9 +153,14 @@ describe('data ops', () => {
   });
   it('wipe awaits the database delete before reloading', async () => {
     const order: string[] = [];
-    const store = new Map([['ap.a', '1'], ['other', '2']]);
+    const store = new Map([
+      ['ap.a', '1'],
+      ['other', '2'],
+    ]);
     const storage = {
-      get length() { return store.size; },
+      get length() {
+        return store.size;
+      },
       key: (i: number) => [...store.keys()][i] ?? null,
       removeItem: (k: string) => void store.delete(k),
     };

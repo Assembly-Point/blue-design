@@ -1,0 +1,55 @@
+import { Loader2, SkipForward } from 'lucide-react';
+import { type ReactNode, useEffect, useState } from 'react';
+import { useT } from './messages';
+import { Btn } from './parts';
+import './shell.css';
+
+/**
+ * Boot loader. Shown only when loading takes longer than `delayMs` (no flash on fast loads),
+ * skippable, and static under reduced motion. Set `ready` when the app can render.
+ */
+export function Splash({
+  ready,
+  delayMs = 400,
+  logo,
+  title,
+}: {
+  ready: boolean;
+  delayMs?: number;
+  logo?: ReactNode;
+  title?: string;
+}) {
+  const t = useT();
+  const [late, setLate] = useState(false);
+  const [skipped, setSkipped] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setLate(true), delayMs);
+    return () => clearTimeout(id);
+  }, [delayMs]);
+  useEffect(() => {
+    if (!late) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSkipped(true);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [late]);
+  if (ready || skipped || !late) return null;
+  return (
+    <div className="aps aps-splash" role="status" aria-label={t('loading')}>
+      {logo}
+      {title && <strong style={{ fontSize: '1.25rem' }}>{title}</strong>}
+      <div className="aps-bar" aria-hidden>
+        <i />
+      </div>
+      <span className="aps-mute" style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+        <Loader2 size={14} className="animate-spin" aria-hidden />
+        {t('loading')}
+      </span>
+      <Btn
+        className="aps-ghost"
+        icon={<SkipForward size={16} />}
+        label={t('skip')}
+        onClick={() => setSkipped(true)}
+      />
+    </div>
+  );
+}

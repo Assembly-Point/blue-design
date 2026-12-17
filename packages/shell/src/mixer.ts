@@ -10,7 +10,8 @@ export interface MixerState {
   mutedBuses: Record<string, boolean>;
 }
 
-export const clamp01 = (n: number): number => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
+export const clamp01 = (n: number): number =>
+  Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0;
 
 export function defaultMixer(busIds: readonly string[]): MixerState {
   return {
@@ -56,7 +57,9 @@ function sanitize(raw: unknown, busIds: readonly string[]): MixerState {
     master: typeof r.master === 'number' ? clamp01(r.master) : base.master,
     muted: r.muted === true,
     buses,
-    mutedBuses: Object.fromEntries(busIds.filter((b) => r.mutedBuses?.[b] === true).map((b) => [b, true])),
+    mutedBuses: Object.fromEntries(
+      busIds.filter((b) => r.mutedBuses?.[b] === true).map((b) => [b, true]),
+    ),
   };
 }
 

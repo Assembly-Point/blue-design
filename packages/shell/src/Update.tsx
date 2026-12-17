@@ -1,0 +1,107 @@
+import { ExternalLink, RefreshCw, Sparkles, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useT } from './messages';
+import { Btn } from './parts';
+import { fetchVersion, isNewer, type VersionInfo } from './version';
+import './shell.css';
+
+/** Polls version.json and returns the newer version when one is out. Pauses while the tab is hidden. */
+export function useNewVersion(
+  current: string,
+  opts: { url?: string; everyMs?: number } = {},
+): VersionInfo | null {
+  const [info, setInfo] = useState<VersionInfo | null>(null);
+  const { url = 'version.json', everyMs = 5 * 60_000 } = opts;
+  useEffect(() => {
+    let stop = false;
+    const check = async () => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      const v = await fetchVersion(url);
+      if (!stop && v && isNewer(v.version, current)) setInfo(v);
+    };
+    void check();
+    const id = setInterval(check, everyMs);
+    const vis = () => !document.hidden && void check();
+    document.addEventListener('visibilitychange', vis);
+    return () => {
+      stop = true;
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', vis);
+    };
+  }, [current, url, everyMs]);
+  return info;
+}
+
+export interface UpdateProps {
+  info: VersionInfo;
+  onReload?: () => void;
+  onDismiss?: () => void;
+}
+
+const reloadPage = () => location.reload();
+
+/** Variant 1: full-width strip with the notes and Reload / Later. */
+export function UpdateStrip({ info, onReload = reloadPage, onDismiss }: UpdateProps) {
+  const t = useT();
+  return (
+    <div className="aps aps-strip" role="status">
+      <Sparkles size={16} aria-hidden />
+      <span>
+        {t('updateReady')}: <strong>{info.version}</strong>
+        {info.notes?.length ? ` (${info.notes.join(', ')})` : ''}
+      </span>
+      <Btn tone="primary" icon={<RefreshCw size={16} />} label={t('reload')} onClick={onReload} />
+      {onDismiss && (
+        <Btn className="aps-ghost" icon={<X size={16} />} label={t('later')} onClick={onDismiss} />
+      )}
+    </div>
+  );
+}
+
+/** Variant 2: small live pill, one tap to reload. */
+export function UpdatePill({ info, onReload = reloadPage }: UpdateProps) {
+  const t = useT();
+  return (
+    <button
+      type="button"
+      className="aps aps-pill"
+      onClick={onReload}
+      aria-label={`${t('updateReady')} ${info.version}`}
+      style={{ cursor: 'pointer' }}
+    >
+      <span className="aps-live" aria-hidden />
+      {info.version}
+      <RefreshCw size={14} aria-hidden />
+    </button>
+  );
+}
+
+/** Variant 3: strip that links to the changelog (what's new) instead of showing notes. */
+export function UpdateChangelog({ info, onReload = reloadPage, onDismiss }: UpdateProps) {
+  const t = useT();
+  return (
+    <div className="aps aps-strip" role="status">
+      <Sparkles size={16} aria-hidden />
+      <span>{t('whatsNew')}</span>
+      {info.changelogUrl && (
+        <a
+          href={info.changelogUrl}
+          target="_blank"
+          rel="noreferrer"
+          style={{ textDecoration: 'none' }}
+        >
+          <Btn tabIndex={-1} icon={<ExternalLink size={16} />} label={t('changelog')} />
+        </a>
+      )}
+      <Btn tone="primary" icon={<RefreshCw size={16} />} label={t('reload')} onClick={onReload} />
+      {onDismiss && (
+        <Btn
+          className="aps-ghost"
+          icon={<X size={16} />}
+          aria-label={t('later')}
+          onClick={onDismiss}
+        />
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,90 @@
+import { CheckCircle2, CircleDashed, Loader2, XCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  type CiFetcher,
+  type CiRun,
+  ciEtaSeconds,
+  ciProgress,
+  formatEta,
+  isActive,
+} from './ci-progress';
+import { type MsgKey, useT } from './messages';
+import './shell.css';
+
+/** Polls `fetcher` every `everyMs` only while a run is queued or running (idle: one check, then rests). */
+export function useCiRun(fetcher: CiFetcher, everyMs = 10_000) {
+  const [state, setState] = useState<{ run: CiRun | null; past: number[] }>({
+    run: null,
+    past: [],
+  });
+  const [, setTick] = useState(0); // re-render each second so the bar and ETA move
+  const active = isActive(state.run);
+  useEffect(() => {
+    let stop = false;
+    const go = async () => {
+      try {
+        const r = await fetcher();
+        if (!stop) setState({ run: r.run, past: r.pastDurationsMs });
+      } catch {
+        // keep the last known state
+      }
+    };
+    void go();
+    if (!active)
+      return () => {
+        stop = true;
+      };
+    const id = setInterval(go, everyMs);
+    return () => {
+      stop = true;
+      clearInterval(id);
+    };
+  }, [fetcher, everyMs, active]);
+  useEffect(() => {
+    if (!active) return;
+    const id = setInterval(() => setTick((n) => n + 1), 1000);
+    return () => clearInterval(id);
+  }, [active]);
+  return { ...state, now: Date.now() };
+}
+
+const LABEL: Record<CiRun['status'], MsgKey> = {
+  queued: 'ciQueued',
+  running: 'ciRunning',
+  done: 'ciDone',
+  failed: 'ciFailed',
+};
+
+export function CiPill({ fetcher, everyMs }: { fetcher: CiFetcher; everyMs?: number }) {
+  const t = useT();
+  const { run, past, now } = useCiRun(fetcher, everyMs);
+  if (!run) return null;
+  const p = ciProgress(run, past, now);
+  const eta = formatEta(ciEtaSeconds(run, past, now));
+  const tone = run.status === 'done' ? 'ok' : run.status === 'failed' ? 'bad' : undefined;
+  const icon =
+    run.status === 'done' ? (
+      <CheckCircle2 size={14} />
+    ) : run.status === 'failed' ? (
+      <XCircle size={14} />
+    ) : run.status === 'queued' ? (
+      <CircleDashed size={14} />
+    ) : (
+      <Loader2 size={14} className="animate-spin" />
+    );
+  return (
+    <span
+      className="aps aps-pill"
+      data-tone={tone}
+      role="status"
+      aria-label={`${t(LABEL[run.status])} ${eta}`}
+    >
+      {icon}
+      {t(LABEL[run.status])}
+      {eta && <span className="aps-mute">{eta}</span>}
+      {run.status !== 'done' && run.status !== 'failed' && (
+        <i style={{ width: `${Math.round(p * 100)}%` }} />
+      )}
+    </span>
+  );
+}

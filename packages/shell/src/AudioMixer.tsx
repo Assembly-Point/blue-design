@@ -1,0 +1,161 @@
+import { Music, Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useT } from './messages';
+import {
+  loadMixer,
+  type MixerState,
+  saveMixer,
+  setBusGain,
+  setMaster,
+  toggleBusMute,
+  toggleMute,
+} from './mixer';
+import { Btn } from './parts';
+import './shell.css';
+
+export interface Bus {
+  id: string;
+  label: string;
+}
+
+/** State hook: loads from versioned storage, saves on change, reports changes upward. */
+export function useMixer(buses: readonly Bus[], onChange?: (s: MixerState) => void) {
+  const ids = buses.map((b) => b.id);
+  const [state, setState] = useState(() => loadMixer(ids));
+  useEffect(() => {
+    saveMixer(state);
+    onChange?.(state);
+  }, [state, onChange]);
+  return [state, setState] as const;
+}
+
+function Fader({
+  label,
+  value,
+  muted,
+  vertical,
+  onGain,
+  onMute,
+}: {
+  label: string;
+  value: number;
+  muted: boolean;
+  vertical: boolean;
+  onGain: (v: number) => void;
+  onMute: () => void;
+}) {
+  const t = useT();
+  return (
+    <div className="aps-fader" data-v={vertical ? 'vertical' : undefined}>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={Math.round(value * 100)}
+        aria-label={label}
+        aria-valuetext={`${Math.round(value * 100)}%`}
+        onChange={(e) => onGain(Number(e.target.value) / 100)}
+      />
+      <Btn
+        icon={muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+        aria-label={`${muted ? t('unmute') : t('mute')}: ${label}`}
+        aria-pressed={muted}
+        onClick={onMute}
+      />
+      <span className="aps-mute">{label}</span>
+    </div>
+  );
+}
+
+export interface MixerProps {
+  buses: readonly Bus[];
+  state: MixerState;
+  onState: (s: MixerState) => void;
+}
+
+/** Variant 1: vertical channel strips like a console, master last. */
+export function MixerStrips({ buses, state, onState }: MixerProps) {
+  const t = useT();
+  return (
+    <fieldset
+      className="aps aps-fs"
+      aria-label={t('audio')}
+      style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'center' }}
+    >
+      {buses.map((b) => (
+        <Fader
+          key={b.id}
+          vertical
+          label={b.label}
+          value={state.buses[b.id] ?? 1}
+          muted={!!state.mutedBuses[b.id]}
+          onGain={(v) => onState(setBusGain(state, b.id, v))}
+          onMute={() => onState(toggleBusMute(state, b.id))}
+        />
+      ))}
+      <Fader
+        vertical
+        label={t('master')}
+        value={state.master}
+        muted={state.muted}
+        onGain={(v) => onState(setMaster(state, v))}
+        onMute={() => onState(toggleMute(state))}
+      />
+    </fieldset>
+  );
+}
+
+const range = { width: '100%', accentColor: 'var(--ap-acc, #2f81f7)' } as const;
+const rowGrid = {
+  display: 'grid',
+  gridTemplateColumns: 'auto 1fr',
+  gap: 8,
+  alignItems: 'center',
+} as const;
+
+/** Variant 2: compact list, one row per bus. Best for phones and popovers. */
+export function MixerList({ buses, state, onState }: MixerProps) {
+  const t = useT();
+  return (
+    <fieldset className="aps aps-fs" aria-label={t('audio')} style={{ display: 'grid', gap: 8 }}>
+      <div style={rowGrid}>
+        <Btn
+          icon={state.muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+          aria-label={state.muted ? t('unmute') : t('mute')}
+          aria-pressed={state.muted}
+          onClick={() => onState(toggleMute(state))}
+        />
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={Math.round(state.master * 100)}
+          aria-label={t('master')}
+          onChange={(e) => onState(setMaster(state, Number(e.target.value) / 100))}
+          style={range}
+        />
+      </div>
+      {buses.map((b) => (
+        <div key={b.id} style={rowGrid}>
+          <Btn
+            icon={state.mutedBuses[b.id] ? <VolumeX size={16} /> : <Music size={16} />}
+            aria-label={`${state.mutedBuses[b.id] ? t('unmute') : t('mute')}: ${b.label}`}
+            aria-pressed={!!state.mutedBuses[b.id]}
+            onClick={() => onState(toggleBusMute(state, b.id))}
+          />
+          <label style={{ display: 'grid', gap: 2 }}>
+            <span className="aps-mute">{b.label}</span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={Math.round((state.buses[b.id] ?? 1) * 100)}
+              onChange={(e) => onState(setBusGain(state, b.id, Number(e.target.value) / 100))}
+              style={range}
+            />
+          </label>
+        </div>
+      ))}
+    </fieldset>
+  );
+}
