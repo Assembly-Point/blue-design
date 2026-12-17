@@ -1,6 +1,32 @@
-/** Canvas particle engine: one loop, pooled-free simple structs, shapes drawn by hand. No dependencies. */
+/**
+ * particleEngine.ts: the canvas engine under every particle effect in APDS.
+ *
+ * Where it lives: packages/ui, the low-level layer. Particles.tsx (React) and particleApi.ts
+ * (no component) both drive this engine, and particlePresets.ts defines the named effects.
+ *
+ * What it gives you: ParticleEngine, a class that owns one canvas and one requestAnimationFrame
+ * loop. It moves simple particle objects (position, velocity, gravity, drag, life, shape)
+ * and draws shapes by hand (star, circle, heart, ring, streak and so on). It has no
+ * dependencies. setParticleQuality(scale) changes how many particles are drawn, which the
+ * economy mode of adaptive devices uses. prefersReducedMotion() tells callers when to stop.
+ *
+ * Worth knowing: the loop only runs while there are particles or an ambient effect, so an
+ * idle page costs nothing. Respect prefersReducedMotion() before starting a burst.
+ */
 
-export type ParticleShape = 'star' | 'circle' | 'rect' | 'heart' | 'ring' | 'streak' | 'glow';
+export type ParticleShape =
+  | 'star'
+  | 'circle'
+  | 'rect'
+  | 'heart'
+  | 'ring'
+  | 'streak'
+  | 'glow'
+  | 'ribbon'
+  | 'petal'
+  | 'leaf'
+  | 'bat'
+  | 'balloon';
 
 export interface Particle {
   x: number;
@@ -237,6 +263,64 @@ function drawShape(c: CanvasRenderingContext2D, p: Particle, s: number): void {
       c.scale(1, p.flip ? Math.cos(p.phase + p.age * 7) : 1);
       c.fillRect(-r, -r * 0.55, s, s * 0.55);
       break;
+    case 'ribbon': {
+      // Wavy strip that curls as it flies.
+      c.lineWidth = Math.max(2, s * 0.22);
+      c.lineCap = 'round';
+      const w = Math.sin(p.phase + p.age * 9) * r * 0.5;
+      c.moveTo(-r, 0);
+      c.bezierCurveTo(-r * 0.4, -r * 0.6 + w, r * 0.1, r * 0.6 - w, r, w * 0.4);
+      c.stroke();
+      break;
+    }
+    case 'petal':
+      c.moveTo(0, -r);
+      c.bezierCurveTo(r * 0.9, -r * 0.5, r * 0.7, r * 0.7, 0, r);
+      c.bezierCurveTo(-r * 0.7, r * 0.7, -r * 0.9, -r * 0.5, 0, -r);
+      c.scale(1, p.flip ? 0.4 + Math.abs(Math.cos(p.phase + p.age * 3)) * 0.6 : 1);
+      c.fill();
+      break;
+    case 'leaf':
+      c.scale(1, 0.4 + Math.abs(Math.cos(p.phase + p.age * 2.5)) * 0.6);
+      c.moveTo(-r, 0);
+      c.quadraticCurveTo(0, -r * 0.9, r, 0);
+      c.quadraticCurveTo(0, r * 0.9, -r, 0);
+      c.fill();
+      c.globalAlpha *= 0.45;
+      c.strokeStyle = '#3b1d08';
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(-r, 0);
+      c.lineTo(r * 0.8, 0);
+      c.stroke();
+      break;
+    case 'bat': {
+      const f = 0.45 + Math.abs(Math.sin(p.phase + p.age * 11)) * 0.55;
+      c.moveTo(0, -r * 0.25);
+      c.quadraticCurveTo(r * 0.5, -r * f, r, -r * 0.15 * f);
+      c.quadraticCurveTo(r * 0.7, r * 0.1, r * 0.5, r * 0.15);
+      c.quadraticCurveTo(r * 0.25, r * 0.05, 0, r * 0.4);
+      c.quadraticCurveTo(-r * 0.25, r * 0.05, -r * 0.5, r * 0.15);
+      c.quadraticCurveTo(-r * 0.7, r * 0.1, -r, -r * 0.15 * f);
+      c.quadraticCurveTo(-r * 0.5, -r * f, 0, -r * 0.25);
+      c.fill();
+      break;
+    }
+    case 'balloon': {
+      c.ellipse(0, 0, r * 0.8, r, 0, 0, 6.2832);
+      c.fill();
+      c.beginPath();
+      c.moveTo(-r * 0.12, r);
+      c.lineTo(r * 0.12, r);
+      c.lineTo(0, r * 1.2);
+      c.fill();
+      c.globalAlpha *= 0.45;
+      c.fillStyle = '#ffffff';
+      c.beginPath();
+      c.ellipse(-r * 0.3, -r * 0.4, r * 0.18, r * 0.3, 0.5, 0, 6.2832);
+      c.fill();
+      break;
+    }
     case 'heart':
       c.moveTo(0, r * 0.9);
       c.bezierCurveTo(-r * 1.6, -r * 0.2, -r * 0.7, -r * 1.3, 0, -r * 0.5);

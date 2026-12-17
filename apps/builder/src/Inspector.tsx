@@ -1,3 +1,15 @@
+/**
+ * Inspector.tsx: the right-hand panel that edits the selected node's properties.
+ *
+ * Where it lives: apps/builder/src, the right column of App.tsx, next to the Canvas.
+ * Problem: every component has different props (text, colour, size, a list of items). A designer
+ * should edit them with the right control, without a hand-written form per component.
+ * What it does: fieldsOf() reads a component's Zod schema and turns each prop into a Field
+ * (text, number, colour, select, boolean...). Inspector draws those fields, writes changes back
+ * through setProps in store.ts, and offers duplicate, move and delete for the selection.
+ * Gotcha: a field is only as good as the schema. Add a Zod type to a component and the Inspector
+ * picks it up with no UI code. The skin and theme pickers live in Toolbar, not here.
+ */
 import { Copy, Move, SlidersHorizontal, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ZodType } from 'zod';

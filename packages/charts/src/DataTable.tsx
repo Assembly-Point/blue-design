@@ -1,3 +1,14 @@
+/**
+ * DataTable.tsx: the accessible, sortable table that sits behind every chart as its text twin.
+ *
+ * Context: charts in @apds/charts are visual, so each one offers a "table" button in ChartShell.
+ * That button opens this table with the same numbers, for screen readers, for copying values and
+ * for anyone who prefers reading to looking.
+ * What it implements: DataTable renders a caption (hidden visually but read by assistive tech),
+ * a sticky header, and headers that are focusable buttons showing the sort direction. Sorting is
+ * local state and uses sortRows and nextSort from sort.ts.
+ * Gotcha: rows are plain records keyed by column key, so the data must already carry every column.
+ */
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { type Cell, nextSort, type SortDir, sortRows } from './sort';

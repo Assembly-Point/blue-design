@@ -1,4 +1,18 @@
-/** What a drop zone or picker takes: '.png', 'image/*', 'image/png', or a list of those. */
+/**
+ * accept.ts: deciding whether a file is allowed, the same way the picker and the drop zone do.
+ *
+ * Where it lives: packages/ui/src/files, the file-handling toolkit used by every app that
+ * takes uploads (drop zones, pickers, imports). The rules here are pure functions, so they
+ * are easy to test and do not touch the DOM.
+ *
+ * What it gives you: an Accept value (for example '.png', 'image/*', or a list of those),
+ * parseAccept() to turn it into lowercase tokens, matchesAccept(file) to test one file,
+ * extOf() to read a file extension, and acceptAttr() to build the accept attribute of an
+ * <input type="file">. An empty accept takes every file.
+ *
+ * Worth knowing: matching uses the file's MIME type and its extension, so a file renamed
+ * to .png but really a PDF can still pass a '.png' rule. Check real content before you trust it.
+ */
 export type Accept = string | readonly string[];
 
 export interface FileLike {

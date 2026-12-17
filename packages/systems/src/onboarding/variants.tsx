@@ -1,5 +1,7 @@
 import type { VariantMeta } from '../kit';
 import { Onboarding } from './Onboarding';
+import { OnboardingFlow } from './OnboardingFlow';
+import { onboardingSteps } from './steps';
 
 const steps = [
   { id: 'welcome', title: 'Welcome', body: 'A short tour of what you can do here.' },
@@ -21,5 +23,20 @@ export const onboardingVariants: VariantMeta[] = [
     name: 'Step rail',
     note: 'Labelled steps beside the content; desktop-first.',
     render: () => <Onboarding steps={steps} layout="rail" onFinish={() => undefined} />,
+  },
+  {
+    id: 'onboarding-flow',
+    component: 'OnboardingFlow',
+    name: 'Premier lancement',
+    note: 'Bienvenue, langue, apparence, puis fin. Ouvert une fois par session.',
+    render: () => (
+      <OnboardingFlow
+        lang="fr"
+        onLang={() => undefined}
+        theme="auto"
+        onTheme={() => undefined}
+        onFinish={() => undefined}
+      />
+    ),
   },
 ];

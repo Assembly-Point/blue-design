@@ -1,3 +1,18 @@
+/**
+ * SplitPane.tsx: two panes side by side with a draggable divider between them.
+ *
+ * Where it lives: packages/ui. Every section shown next to another (a tree next to its
+ * details, an inspector, a list next to a viewer) uses it, per the APDS rule that every
+ * section is resizable.
+ *
+ * What it gives you: <SplitPane id="urls-tree" start={...} end={...} defaultSize={30} />.
+ * Drag the divider, use the arrow keys, or double-click to reset to the default. The size of
+ * the start pane is kept in localStorage under apds.split.v1.<id>, so each id remembers
+ * its own layout across visits.
+ *
+ * Worth knowing: min and max (percent) clamp the start pane, and the size is saved only
+ * under a stable id, so give each split a fixed, unique id. The panes stack on phones.
+ */
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { cn } from './cn';
 

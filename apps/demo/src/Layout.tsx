@@ -2,7 +2,7 @@ import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { announce, NotificationBell, ToastHost } from '@apds/feedback';
 import { BlueLightFilter, useTheme } from '@apds/tokens';
-import { Button, ThemeToggle } from '@apds/ui';
+import { Button, Footer, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate } from '@tanstack/react-router';
 import {
   Bell,
@@ -124,6 +124,11 @@ export function Layout() {
       <main className="flex-1">
         <Outlet />
       </main>
+      <Footer
+        healthUrl="/design/api/health"
+        commitUrl="https://github.com/AldeRoberge/apds/commit/"
+        links={[{ label: 'Changelog', href: '/design/changelog' }]}
+      />
       <PaletteHost items={commands} />
       <ToastHost />
       <BlueLightFilter />

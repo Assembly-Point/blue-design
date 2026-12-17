@@ -1,3 +1,14 @@
+/**
+ * Donut.tsx: a ring chart that shows parts of a whole, with the total in the centre.
+ *
+ * Context: one of the charts of @apds/charts, wrapped in ChartShell (title, legend, table twin).
+ * Use it for shares such as "where the time went"; for trends use XYChart, for comparisons BarChart.
+ * What it implements: Donut draws one SVG arc per value, coloured by series slot, and shows the
+ * slice under the pointer or focus in the centre. The half option draws a gauge-style semicircle
+ * for compact cards. sliceAngles is the pure part: it turns values into angles, ignores zero and
+ * negative values, and keeps a small gap between slices.
+ * Gotcha: when every value is zero, sliceAngles returns empty arcs, so the ring is blank by design.
+ */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { useState } from 'react';
 import { ChartShell, Legend } from './ChartShell';

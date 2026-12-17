@@ -1,3 +1,17 @@
+/**
+ * backdrop.tsx: the user's choice of how the page looks behind a popup.
+ *
+ * Where it lives: packages/ui. Every Dialog reads it, per the APDS popup rule that the blur
+ * and darkness behind a popup are user sliders, never hard-coded.
+ *
+ * What it gives you: useBackdrop, a zustand store with blur (0 to 24 px) and dim (0 to 90
+ * percent), defaults 4 and 50. Its value is saved in localStorage (persist middleware), so
+ * the choice survives reloads. backdropVars() turns the numbers into the two CSS variables
+ * the dialog overlay uses. BackdropControls is the ready-made pair of sliders with a reset.
+ *
+ * Worth knowing: values are clamped and rounded on every write, so a bad input from the
+ * settings page cannot break the overlay.
+ */
 import { Droplets, Moon, RotateCcw } from 'lucide-react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';

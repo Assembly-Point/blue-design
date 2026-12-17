@@ -1,3 +1,16 @@
+/**
+ * hooks.ts: React hooks that give components the system API with caching and mutations
+ *
+ * Context: the account menu, the roadmap, the status page and the build badge all need the same
+ * server data. Rather than each component fetching on its own, these hooks put every system call
+ * into TanStack Query, so two components asking for "me" share one request and one cache entry.
+ * What it implements: SystemClientProvider lets an app inject its own client (for tests, or a
+ * different base path); without one, useSystemClient() falls back to the default client. The
+ * query keys live in systemKeys, so invalidation is precise. useMe, useSessions and the roadmap
+ * queries are reads; useLogout, useSwitchAccount, useRevokeSession and friends are mutations.
+ * Gotcha: every account change (logout, switch, revoke) invalidates the whole ['system'] tree,
+ * because voting state and the signed-in identity both depend on who is signed in.
+ */
 import { type QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, createElement, type ReactNode, useContext, useMemo } from 'react';
 import { createSystemClient, type SystemClient } from './client';

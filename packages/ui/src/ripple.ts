@@ -1,3 +1,17 @@
+/**
+ * ripple.ts: the press feedback that makes a button look alive.
+ *
+ * Where it lives: packages/ui. Button.tsx calls ripple() on every press. The sparkle burst
+ * is used by Spinner and other magic surfaces when they want a little extra sparkle.
+ *
+ * What it gives you: ripple(host, x, y) draws a ring that grows from the pointer and bounces
+ * off the edges of the host element (the ring is clipped to the host). With no coordinates
+ * it starts from the centre, for keyboard presses. sparkleBurst(x, y, count) sends sparkles
+ * from a screen point through the shared particle layer (particleApi.ts).
+ *
+ * Worth knowing: when the person prefers reduced motion, ripple() returns at once and draws
+ * nothing, so the feedback never fights the OS setting.
+ */
 import { particles } from './particleApi';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

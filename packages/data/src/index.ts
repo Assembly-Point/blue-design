@@ -23,11 +23,11 @@ export {
   fieldsFromSchema,
   type SectionSpec,
 } from './fields';
-export { FieldControl, Inspector, type InspectorProps } from './Inspector';
-export { type GanttLabels, Gantt, type GanttProps } from './Gantt';
+export { Gantt, type GanttLabels, type GanttProps } from './Gantt';
 export { type GanttBar, type GanttTask, ganttBars, ganttRange } from './gantt-model';
+export { FieldControl, Inspector, type InspectorProps } from './Inspector';
 export { Kanban, type KanbanColumn, type KanbanProps } from './Kanban';
-export { type MindMapLabels, MindMap, type MindMapProps } from './MindMap';
+export { MindMap, type MindMapLabels, type MindMapProps } from './MindMap';
 export { layoutMindMap, type MindNode, type MindPlaced } from './mindmap-model';
 export { SheetTable } from './SheetTable';
 export { Tree, type TreeProps } from './Tree';

@@ -1,5 +1,5 @@
 import { type PaletteItem, SpotlightPalette } from '@apds/commands';
-import { Button, SplitPane } from '@apds/ui';
+import { Button, Dialog, SplitPane } from '@apds/ui';
 import {
   collectVariants,
   componentsOf,
@@ -17,6 +17,7 @@ import {
   ListChecks,
   Moon,
   Search,
+  SlidersHorizontal,
   Sun,
   Table2,
 } from 'lucide-react';
@@ -25,12 +26,12 @@ import { Changelog } from './Changelog';
 import { CrossApp } from './CrossApp';
 import { CROSS_QUESTIONS } from './crossQuestions';
 import { type MessageKey, t } from './i18n';
+import { Review } from './Review';
 import { rowsFor, Summary } from './Summary';
 import { SAMPLE_VARIANTS } from './sample';
 import { useVetos } from './store';
 import { SyncBadge, Toolbar } from './Toolbar';
-import { type UrlState, useUrlState, type View } from './url';
-import { VariantCard } from './VariantCard';
+import { useUrlState, type View } from './url';
 
 const isTyping = (el: EventTarget | null) =>
   el instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
@@ -45,6 +46,7 @@ const TABS: { view: View; label: MessageKey; icon: typeof LayoutGrid }[] = [
 export function App() {
   const [ui, set] = useUrlState();
   const [palette, setPalette] = useState(false);
+  const [display, setDisplay] = useState(false);
   // Window capture runs before the Ctrl+K listeners of the palette variants shown in the gallery,
   // so only this palette opens.
   useEffect(() => {
@@ -120,7 +122,10 @@ export function App() {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') return move(i < 0 ? 0 : i - 1);
       if (!ui.focus) return;
       if (e.key.toLowerCase() === 'c') {
-        document.querySelector<HTMLTextAreaElement>(`[data-comment="${ui.focus}"]`)?.focus();
+        const box = document.querySelector<HTMLTextAreaElement>(`[data-comment="${ui.focus}"]`);
+        const more = box?.closest('details');
+        if (more) more.open = true;
+        box?.focus();
         return e.preventDefault();
       }
       const verdict = verdictForKey(e.key);
@@ -130,14 +135,14 @@ export function App() {
         (cross ? verdict === 'yes' || verdict === 'no' : verdict !== 'yes' && verdict !== 'no');
       if (ok) {
         decide(ui.focus, cross ? 'cross' : 'variant', verdict);
-        // Move on so a run of keystrokes goes down the list.
-        if (i >= 0 && i < navIds.length - 1 && ui.undecided === false)
-          set({ focus: navIds[i + 1] ?? ui.focus });
+        // Move on to the next one that still needs an answer.
+        const next = navIds.slice(i + 1).find((id) => !decisions[id]?.verdict);
+        if (next) set({ focus: next });
       }
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, [navIds, ui.focus, ui.undecided, set, decide]);
+  }, [navIds, ui.focus, decisions, set, decide]);
 
   const commands: PaletteItem[] = [
     ...TABS.map(({ view, label, icon: Icon }) => ({
@@ -172,10 +177,6 @@ export function App() {
     })),
   ];
 
-  const grouped = componentsOf(shown).map((c) => ({
-    c,
-    list: shown.filter((v) => v.component === c),
-  }));
   const compCount = (c: string) => {
     const keys = all.filter((v) => v.component === c).map((v) => v.key);
     const p = progress(keys, decisions);
@@ -215,6 +216,13 @@ export function App() {
         </div>
         <Button
           variant="ghost"
+          icon={<SlidersHorizontal size={16} aria-hidden="true" />}
+          onClick={() => setDisplay(true)}
+        >
+          {say('display')}
+        </Button>
+        <Button
+          variant="ghost"
           icon={<Search size={16} aria-hidden="true" />}
           aria-label={say('commands')}
           title={say('commands')}
@@ -223,7 +231,6 @@ export function App() {
         <SyncBadge sync={sync} lang={ui.lang} />
       </header>
 
-      {ui.view === 'gallery' && <Toolbar ui={ui} set={set} layers={layers} />}
       {ui.view === 'decisions' && (
         <div className="v-toolbar">
           <Button
@@ -273,30 +280,7 @@ export function App() {
             }
             end={
               <main className="v-main">
-                <>
-                  {all.length === 0 && <p className="v-empty">{say('emptyBody')}</p>}
-                  {all.length > 0 && shown.length === 0 && (
-                    <p className="v-empty">{say('noMatch')}</p>
-                  )}
-                  {grouped.map(({ c, list }) => (
-                    <section key={c} className="v-group" aria-label={c}>
-                      <h2>{c}</h2>
-                      <p className="v-how">{say(list.length > 1 ? 'howMany' : 'howOne')}</p>
-                      <div className="v-grid">
-                        {list.map((v, n) => (
-                          <VariantCard
-                            key={v.key}
-                            letter={list.length > 1 ? String.fromCharCode(65 + n) : undefined}
-                            variant={v}
-                            ui={ui as UrlState}
-                            focused={ui.focus === v.key}
-                            onFocus={() => ui.focus !== v.key && set({ focus: v.key })}
-                          />
-                        ))}
-                      </div>
-                    </section>
-                  ))}
-                </>
+                <Review shown={shown} ui={ui} set={set} />
               </main>
             }
           />
@@ -308,6 +292,14 @@ export function App() {
           </main>
         )}
       </div>
+      <Dialog
+        open={display}
+        onClose={() => setDisplay(false)}
+        title={say('display')}
+        className="v-display"
+      >
+        <Toolbar ui={ui} set={set} layers={layers} />
+      </Dialog>
       <SpotlightPalette
         open={palette}
         onClose={() => setPalette(false)}

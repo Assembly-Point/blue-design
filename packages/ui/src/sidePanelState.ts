@@ -1,3 +1,18 @@
+/**
+ * sidePanelState.ts: the saved layout of a SidePanel (width, folds, hidden items, order).
+ *
+ * Where it lives: packages/ui, the state layer behind SidePanel.tsx. The panel is a tree of
+ * links that every app can show. Each person can resize it, fold sections, hide items and
+ * reorder them, and those choices must survive a reload.
+ *
+ * What it gives you: usePanelState(id) returns the saved state for one panel and its setters,
+ * keyed by id, so two panels never share a layout. ordered() sorts sibling nodes by a saved
+ * order list, and moveBefore() computes the new order after a drag. PANEL_LIMITS holds the
+ * width rules (180 to 440 px, default 256, rail 56), and clampWidth() enforces them.
+ *
+ * Worth knowing: an id that changes loses the saved layout, so keep it stable. Items not in
+ * the saved order keep their original position.
+ */
 import { useCallback, useEffect, useState } from 'react';
 
 export interface SidePanelNode {

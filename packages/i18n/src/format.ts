@@ -1,3 +1,16 @@
+/**
+ * format.ts: a small ICU-style message formatter for the translated strings
+ *
+ * Context: the strings in the apps contain variables and grammar that changes with the count or
+ * gender of the thing named ("3 items", "1 élément", "she replied"). A plain string swap cannot
+ * express that, so the catalogs use this mini-language instead, and every app gets the same rules.
+ * What it implements: format(template, values, locale) fills in `{name}` placeholders, picks the
+ * right branch of `{n, plural, ...}` (exact =0 first, then the CLDR plural rule for the language,
+ * with `#` replaced by the localised number) and `{g, select, ...}`, and falls back to `other`.
+ * placeholders() lists the variable names a template uses, which the parity test compares between
+ * French and English. For French output, the text first gets Quebec typography (see typography.ts).
+ * Gotcha: a missing value throws, on purpose, so a forgotten variable is caught in development.
+ */
 import type { Locale } from './locale';
 import { frTypography } from './typography';
 

@@ -47,7 +47,9 @@ export function persistWorld<C extends ComponentMap>(
   const save = () => {
     const snap: Snapshot = {
       v: 1,
-      entities: world.all().map((e: Entity<C>) => ({ id: e.id, data: e.data as Record<string, unknown> })),
+      entities: world
+        .all()
+        .map((e: Entity<C>) => ({ id: e.id, data: e.data as Record<string, unknown> })),
     };
     store.setItem(key, JSON.stringify(snap));
   };

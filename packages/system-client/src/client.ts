@@ -1,3 +1,16 @@
+/**
+ * client.ts: typed client for the "system" API (sign-in, accounts, sessions, roadmap, status)
+ *
+ * Context: every APDS app that shows the account menu, the roadmap or the status page talks to
+ * the same Worker routes under /design/api. This file is the one place that knows those paths,
+ * so a UI component never builds a URL by hand and never repeats an error rule.
+ * What it implements: createSystemClient(base) returns a SystemClient object whose methods map
+ * one to one onto Worker routes: me, sessions, revoke, roadmap, vote, status, build, and the
+ * account actions (logout, switch account, display name). Each one is a thin wrapper over
+ * createApiCall from @apds/core, so failures arrive as ApiError with the HTTP status.
+ * Gotcha: loginUrl() is not a fetch. It only builds a URL, and the browser must navigate to it.
+ * Gotcha: the default base is DEFAULT_BASE, and hooks.ts falls back to a client built on it.
+ */
 import { ApiError, createApiCall } from '@apds/core/api';
 import type {
   Build,

@@ -13,6 +13,14 @@ export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
 export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
 export * from './files';
+export {
+  Footer,
+  type FooterLink,
+  type FooterProps,
+  readBuildInfo,
+  useAppStatus,
+} from './Footer';
+export { type StatusLevel, type StatusResult } from './footerStatus';
 export { Glass } from './Glass';
 export {
   PROMPT_CHOICES,
@@ -31,6 +39,7 @@ export { PARTICLE_PRESETS, type ParticlePreset, PRESETS as PARTICLE_DEFS } from 
 export { ripple, sparkleBurst } from './ripple';
 export { SidePanel, type SidePanelNode, type SidePanelProps } from './SidePanel';
 export { Slider, type SliderProps } from './Slider';
+export { Switch, type SwitchProps } from './Switch';
 export {
   SPINNER_CURSOR,
   SPINNER_KINDS,

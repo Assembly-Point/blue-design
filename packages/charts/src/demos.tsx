@@ -1,3 +1,15 @@
+/**
+ * demos.tsx: sample data and small demo components that show every chart working.
+ *
+ * Context: the chart kit of @apds/charts is documented on the wiki and the demo app, and those
+ * pages need real-looking, repeatable examples. This file supplies them, so a screenshot or a
+ * test always shows the same numbers.
+ * What it implements: a seeded random generator (rng) and fixed sample data (series, bars, grids,
+ * a graph, frames for the perf panel), plus one small component per chart (XYDemo, BarsDemo,
+ * DonutDemo, HeatDemo, StatsDemo, PerfDemo, QualityDemo, EditorDemo, ForceDemo). variants.ts lists
+ * these demos as the named variants of each component.
+ * Gotcha: because the data is seeded, changing rng or the sample numbers changes every screenshot.
+ */
 import { useEffect, useState } from 'react';
 import { BarChart, BarList } from './BarChart';
 import { Donut } from './Donut';

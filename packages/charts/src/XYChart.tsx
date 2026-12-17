@@ -1,3 +1,14 @@
+/**
+ * XYChart.tsx: the workhorse time-series chart: lines, filled areas, or stacked areas.
+ *
+ * Context: the chart of @apds/charts for anything that changes over an ordered axis, such as
+ * visits per hour or revenue per month. It sits in ChartShell with a legend and a data table twin.
+ * What it implements: XYChart draws one to three kinds of series (line, area or stack) on a nice
+ * scale. A crosshair follows the pointer and shows every series at that x. Legend items toggle
+ * series on and off. Ctrl or Cmd plus the wheel, pinch, and drag zoom and pan the x window, with
+ * arrow keys as well (ZoomPan, zoom.ts). Zoom is limited to the data extent.
+ * Gotcha: when zoomable is false the window stays at full extent, and the zoom gestures are off.
+ */
 import { useMemo, useState } from 'react';
 import { ChartShell, Legend, MarkerGlyph } from './ChartShell';
 import { useResizeObserver } from './hooks';

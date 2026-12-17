@@ -1,3 +1,16 @@
+/**
+ * registry.ts: turns the variant modules found across packages into one flat, ordered list
+ *
+ * Context: each package (ui, feedback, systems and so on) describes its design options in a
+ * variants file. The gallery and the Vetos page need one list of all of them, in a stable order,
+ * with no duplicates. This file is the pure step between "many modules" and "one list".
+ * What it implements: buildRegistry() takes the module map Vite's import.meta.glob gives us, reads
+ * each module's `variants` array, skips malformed entries, drops duplicates by key, and tags each
+ * entry with its layer (the package folder name). variantKey() builds `component/id`, the key the
+ * decisions are stored under. componentsOf() lists component names in first-seen order.
+ * Gotcha: paths are sorted before reading, so the first package wins a duplicate key, every time.
+ * Pure on purpose, so it can be unit tested with a plain object instead of a real glob.
+ */
 import type { RegisteredVariant, VariantMeta } from './types';
 
 export const variantKey = (v: Pick<VariantMeta, 'component' | 'id'>): string =>

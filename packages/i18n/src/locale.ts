@@ -1,3 +1,17 @@
+/**
+ * locale.ts: the language rules of APDS: which languages exist, and how the current one is chosen
+ *
+ * Context: APDS is French first (Quebec), English second. Every app must pick the same language
+ * the same way, and must keep the choice when the visitor comes back or shares a link. This file
+ * holds those rules, with no React in it, so they can be tested and reused by the provider.
+ * What it implements: the supported locales (LOCALES, default fr), the storage key and URL
+ * parameter (?lang=), and detectLocale(), which decides in this order: the URL parameter, the
+ * stored choice, then the browser languages, then the default. matchLocale() reduces a tag such
+ * as "fr-CA" to "fr". persistLocale() saves the choice to localStorage and to the URL, so a link
+ * restores the same language.
+ * Gotcha: both detectBrowserLocale() and persistLocale() are safe during server rendering, because
+ * they check that window exists first. Blocked storage is ignored, never an error.
+ */
 export const LOCALES = ['fr', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'fr';

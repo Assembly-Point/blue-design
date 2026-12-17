@@ -1,3 +1,14 @@
+/**
+ * zoom.ts: pure maths for zooming and panning, shared by charts and the node editor.
+ *
+ * Context: ZoomPan.tsx turns gestures (wheel, pinch, drag, keys) into numbers. This file does the
+ * arithmetic on those numbers, so the chart and the node graph zoom in exactly the same way.
+ * What it implements: View (x, y and scale k), zoomAt (zoom a 2D view around a screen point so that
+ * point stays put), zoomWindow and panWindow (the same idea for one axis, kept inside the data),
+ * wheelZooms and wheelFactor (which wheel events zoom, and by how much), pinchDistance, and zoomKey
+ * (maps + - 0 and arrows to an action).
+ * Gotcha: zoomAt clamps the scale between minK and maxK (0.2 to 4 by default).
+ */
 /** Pure viewport math shared by the chart zoom wrapper and the node graph. */
 
 export interface View {

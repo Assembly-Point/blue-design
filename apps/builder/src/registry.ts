@@ -1,3 +1,17 @@
+/**
+ * registry.ts: the catalogue of everything a designer can put on a page, and how each item draws.
+ *
+ * Where it lives: apps/builder/src. Filled by elements.ts and shapes.ts at start-up, then by
+ * discoverPackages(), which finds the variants.ts and builder.ts files of every package.
+ * Problem: the builder must not hard-code each component. A new package should show up in the
+ * palette, the inspector and the export just by exporting a definition.
+ * What it does: holds ComponentDef entries by id, grouped by LAYERS (element, component, system).
+ * Each entry has a Zod schema for its props, defaults, and two renderers that always agree: render
+ * for React (canvas) and toHtml for the export. VariantMeta objects from a package are wrapped into
+ * a ComponentDef by variantToDef. Subscribers are told when the catalogue changes.
+ * Gotcha: a package that throws while registering is logged and skipped, so one broken package does
+ * not hide the rest. Check the console if a component is missing from the palette.
+ */
 import type { ReactNode } from 'react';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';

@@ -1,3 +1,15 @@
+/**
+ * graphModel.ts: the data and rules of the node editor, with no React and no DOM.
+ *
+ * Context: NodeEditor.tsx lets people wire nodes into a flow. Everything that decides what is
+ * allowed, and what the graph looks like after an action, lives here so it can be tested alone.
+ * What it implements: the Graph types (nodes with input and output pins, edges between pins),
+ * connect (adds a link, refusing a loop with a plain-language reason), removeNodes, removeEdge,
+ * moveNode, a generic undo and redo history (commit, undo, redo, capped at 100 steps), geometry
+ * helpers (pin positions, node height, wire paths, fitView), detailAt (how much to draw at a zoom
+ * level) and topoOrder (a run order for the flow, or null when it has a cycle).
+ * Gotcha: every function returns a new graph and never mutates the one it gets, so history works.
+ */
 /** Pure node-graph model: connect rules, cycle check, history, geometry. */
 
 export type Kind = 'source' | 'process' | 'output';

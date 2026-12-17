@@ -1,3 +1,18 @@
+/**
+ * convert.ts: a small registry of file converters (for example image to WebP, text to CSV rows).
+ *
+ * Where it lives: packages/ui/src/files, next to accept.ts. Upload flows use it to turn a
+ * file into the format an app needs before it is stored or sent.
+ *
+ * What it gives you: registerConverter(c) adds a converter and returns a function that
+ * removes it. findConverter(file, to) finds one for a target type, ruleFor() picks the
+ * matching rule (quality, max size), and convertFile(file, rule) runs it and returns a new
+ * File. csvToRows() parses CSV text into records.
+ *
+ * Worth knowing: built-in converters run on the device (canvas, text parsing), so nothing is
+ * uploaded. A converter marked local: false calls a server, and convertFile skips those
+ * unless you pass localOnly = false. Keep private files on the device.
+ */
 import { type Accept, extOf, matchesAccept } from './accept';
 
 /**

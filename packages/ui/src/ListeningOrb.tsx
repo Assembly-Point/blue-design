@@ -1,3 +1,17 @@
+/**
+ * ListeningOrb.tsx: a glowing pearl orb that breathes with the user's voice.
+ *
+ * Where it lives: packages/ui, used by the voice features (chat, audio) of the apps to show
+ * "I am listening" at a glance, next to an input or in the middle of a screen.
+ *
+ * What it gives you: ListeningOrb, which glows when active is true and rests dim when it is
+ * false. It follows the loudness returned by getLevel (0 to 1), read every frame with
+ * requestAnimationFrame, so the page does not re-render on each sound. Without getLevel it
+ * breathes on its own. useMicLevel(active) is the hook that reads the microphone for you.
+ *
+ * Worth knowing: pass a stable getter (a ref's getter), never a value, or the orb will not
+ * follow the voice. The label is announced to screen readers.
+ */
 import { useEffect, useRef, useState } from 'react';
 import { cn } from './cn';
 

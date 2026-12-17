@@ -1,5 +1,17 @@
-// Server cache (TanStack Query) plus the optimistic mutation queue (@apds/core sync), composed.
-// Query owns "what the server last said"; the sync store owns "what I changed and not yet sent".
+/**
+ * synced.ts: joins the server cache (TanStack Query) with the offline sync queue (@apds/core)
+ *
+ * Context: a list that must work offline (for example a roadmap vote or an item the user edits
+ * on a train) needs two things at once: the last list the server confirmed, and the changes the
+ * user made but the server has not yet seen. This file glues those two together for React.
+ * The rule that makes it work: Query owns "what the server last said", the sync store owns
+ * "what I changed and not yet sent", and the UI reads the merged view.
+ * What it implements: syncedQueryOptions() is the Query fetch (it refreshes the store, then returns
+ * the predicted list). bindSyncedCache() mirrors every store change into the Query cache. The hook
+ * useSyncedQuery() wires both together and also returns queued count, online, syncing and error
+ * flags, so the UI can show "saving" or "offline" without any extra logic.
+ * Gotcha: items are sorted by updatedAt then id, so the order is stable across devices.
+ */
 import type { Entity, SyncStore } from '@apds/core';
 import { type QueryClient, type QueryKey, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useSyncExternalStore } from 'react';

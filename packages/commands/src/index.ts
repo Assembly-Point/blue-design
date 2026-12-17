@@ -1,3 +1,17 @@
+/**
+ * index.ts: public entry point of @apds/commands, the shared command, menu, palette and shortcut kit
+ *
+ * Context: APDS apps share one set of power-user controls: a Ctrl+K palette, right-click and
+ * long-press menus, undo and redo with a history panel, keyboard shortcuts with a cheat sheet,
+ * and fuzzy search. This package gives every app the same behaviour, driven by one command registry.
+ * Apps import from '@apds/commands' only; the files behind it can be reorganised safely.
+ * What it exposes, grouped: the menus (ContextMenu, FloatingMenu, KebabMenu, SheetMenu), the
+ * palettes (Spotlight, TopBar, Sheet and the PaletteHost that opens them), search (SearchBox,
+ * HighlightText, fuzzy matching), history (undo, redo, timeline and diff views), shortcuts (combo
+ * parsing, conflict finding, the cheat sheet and the rebind panel), the command registry itself,
+ * and the labels helper (MSG, useLang) that picks French or English text.
+ * Gotcha: this file only re-exports, so importing it has no side effects.
+ */
 export type { ContextMenuProps, ContextTrigger } from './ContextMenu';
 export { FloatingMenu, Kbd, KebabMenu, MenuList, SheetMenu, useContextMenu } from './ContextMenu';
 export { editDistance, fold, fuzzyMatch, highlightRuns, rank } from './fuzzy';

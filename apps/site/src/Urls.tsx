@@ -200,7 +200,7 @@ function Row({
         <code>{node.path}</code>
       </div>
       {has && open ? (
-        <ul role="group" className="m-0 list-none p-0">
+        <ul className="m-0 list-none p-0">
           {node.children?.map((c) => (
             <Row key={c.path} node={c} depth={depth + 1} selected={selected} onSelect={onSelect} />
           ))}
@@ -224,13 +224,15 @@ export function Urls() {
         min={25}
         max={75}
         start={
-          <ul
+          <div
             role="tree"
             aria-label="Recommended URL tree"
             className="m-0 list-none rounded-lg border border-line bg-bg p-2"
           >
-            <Row node={TREE} depth={0} selected={sel.path} onSelect={setSel} />
-          </ul>
+            <ul className="m-0 list-none p-0">
+              <Row node={TREE} depth={0} selected={sel.path} onSelect={setSel} />
+            </ul>
+          </div>
         }
         end={
           <div className="self-start rounded-lg border border-line bg-panel p-4 md:sticky md:top-0">

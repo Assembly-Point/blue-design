@@ -1,3 +1,16 @@
+/**
+ * LanguageSwitcher.tsx: the control that lets a visitor switch between French and English
+ *
+ * Context: APDS is bilingual (fr first, en second) and every app shows this control in its
+ * header or settings. It reads and writes the current language through the I18nProvider, so
+ * a change here re-renders the whole app in the other language at once.
+ * What it renders, in three shapes chosen by the `variant` prop: "toggle" (a ghost button that
+ * shows the other language's short name, the default), "dropdown" (a menu with a check beside
+ * the current language) and "segmented" (two side-by-side pill buttons).
+ * All visible labels and the aria labels come from the ui-messages catalog, so nothing is hardcoded.
+ * Gotcha: the toggle button sets `lang` on the element to the target language, so screen readers
+ * pronounce the label in that language.
+ */
 import { Button, cn, Dropdown } from '@apds/ui';
 import { Check, Languages } from 'lucide-react';
 import { useLocale } from './context';

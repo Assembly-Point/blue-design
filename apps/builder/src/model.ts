@@ -1,3 +1,16 @@
+/**
+ * model.ts: the data shape of a page in the builder, and the pure functions that edit it.
+ *
+ * Where it lives: apps/builder/src. Every other builder file reads and writes this shape.
+ * Problem: a page is a tree (containers hold children) that the designer edits, saves and reloads.
+ * It needs one clear, validated structure, and edits that never mutate the previous state.
+ * What it does: defines Project and BNode, the Zod schema ProjectSchema that checks a saved or
+ * imported file (parseProject), and helpers to find, insert, move, clone and remove nodes. DEVICES
+ * holds the canvas widths for mobile (375), tablet (768) and desktop (1100).
+ * Gotcha: all helpers return new trees, never change one in place. store.ts relies on this to keep
+ * undo and redo history. Free positions (pos) only apply to top-level nodes, since nested nodes
+ * follow their parent's layout.
+ */
 import { z } from 'zod';
 
 export type Device = 'mobile' | 'tablet' | 'desktop';

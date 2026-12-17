@@ -1,3 +1,18 @@
+/**
+ * registry.ts: the one list of commands every menu, palette and shortcut reads from
+ *
+ * Context: in an APDS app, "Save", "Undo" or "Open settings" can be reached from a menu, the
+ * Ctrl+K palette, a keyboard shortcut and the cheat sheet. Instead of wiring each place by hand,
+ * every action is declared once here as a CommandDef (id, label in fr and en, icon, default
+ * shortcut, scope, and a run function), and all those surfaces read this registry.
+ * What it implements: createRegistry() returns a store with register (returns an undo function),
+ * get, list (filtered by context and scope, hiding anything whose `when` says no), run (returns
+ * whether it ran), scopes and subscribe. A version counter lets React re-render on changes.
+ * The shared `registry` instance is the default the apps use. labelOf() picks the label in the
+ * current language.
+ * Gotcha: a command that is not available (its `when` returns false) cannot be run, even by id,
+ * so a hidden menu item and a blocked shortcut behave the same way.
+ */
 import type { LucideIcon } from 'lucide-react';
 import { type Lang, pick, type Text } from './i18n';
 

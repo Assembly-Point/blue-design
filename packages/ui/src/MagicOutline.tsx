@@ -1,3 +1,17 @@
+/**
+ * MagicOutline.tsx: the shimmering pearl border that wraps a field while it is "live".
+ *
+ * Where it lives: packages/ui, used by Input (magic mode) and by any voice or AI surface
+ * that should look alive while it listens or works.
+ *
+ * What it gives you: MagicOutline draws a rainbow-tinted outline with sparkles and ripples
+ * around its children. active turns the effect on. getLevel (0 to 1, read every frame) makes
+ * the ripples stronger with the voice; without it the outline breathes on its own.
+ *
+ * Worth knowing: it draws on a canvas laid over the children with a PAD of 48 px around
+ * them, so keep the wrapped content in normal flow. It stops drawing when active is false,
+ * and it is a visual cue only: it carries no meaning for screen readers.
+ */
 import { type ReactNode, useEffect, useRef } from 'react';
 import { cn } from './cn';
 

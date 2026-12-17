@@ -1,3 +1,18 @@
+/**
+ * quality.ts: graphics quality settings for 3D and canvas charts, with an automatic choice.
+ *
+ * Context: APDS apps run on phones and laptops alike, so the same scene needs different render
+ * costs. GraphicsQuality.tsx shows these settings to the user, and the PerfPanel can step them
+ * down automatically (see advisor.ts).
+ * Problem it solves: pick a sensible default with no user action, while letting the user override
+ * any single setting (resolution, fps cap, antialiasing, shadows, effects).
+ * What it implements: three tiers (low, medium, high) with preset values in PRESETS, probeTier
+ * (guesses a tier from the GPU name, memory, cores and pixel ratio, with a plain-language reason),
+ * resolveQuality (combines the preset with per-key overrides into concrete settings), and
+ * parsePrefs (reads the stored preferences and falls back to defaults if the data is invalid).
+ * Gotcha: "auto" means "use what the probe or the advisor picked", and a manual override always
+ * wins over the preset.
+ */
 /** Graphics quality: probe a tier, resolve "auto" plus per-key overrides into concrete settings. */
 
 export type Tier = 'low' | 'medium' | 'high';

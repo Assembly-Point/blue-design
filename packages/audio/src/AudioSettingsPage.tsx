@@ -1,4 +1,4 @@
-import { Button, cn } from '@apds/ui';
+import { Button, cn, Slider } from '@apds/ui';
 import { Music, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { AudioEngine } from './engine';
@@ -68,21 +68,16 @@ export function AudioSettingsPage({ engine = getAudio(), lang = detectLang(), cl
                 </Button>
               </div>
             </div>
-            <label className="flex items-center gap-3 text-sm text-mute">
-              <span className="w-16 shrink-0">{t('volume', lang)}</span>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.01}
-                value={ch.volume}
-                disabled={ch.muted}
-                aria-label={`${t('volume', lang)}: ${label}`}
-                className="min-w-0 flex-1 accent-acc"
-                onChange={(e) => setChannel(bus, { volume: Number(e.target.value) })}
-              />
-              <span className="w-10 text-right tabular-nums">{Math.round(ch.volume * 100)}</span>
-            </label>
+            <Slider
+              label={t('volume', lang)}
+              value={ch.volume}
+              min={0}
+              max={1}
+              step={0.01}
+              disabled={ch.muted}
+              format={(v) => `${Math.round(v * 100)} %`}
+              onChange={(volume) => setChannel(bus, { volume })}
+            />
           </div>
         );
       })}

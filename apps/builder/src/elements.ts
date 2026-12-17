@@ -1,3 +1,15 @@
+/**
+ * elements.ts: the basic building blocks the builder can drop onto a page.
+ *
+ * Where it lives: apps/builder/src, registered once at start-up by main.tsx (registerElements).
+ * Problem: a page needs plain things to start from (text, icons, buttons, images, spacing,
+ * stacks). Each one must look right on the canvas and in the exported HTML, from one definition.
+ * What it does: ELEMENTS lists each element as a ComponentDef with a Zod schema (its editable
+ * props), defaults, and two renderers: one for React (canvas) and one for HTML (export). ICONS
+ * holds inline SVG paths so an exported page needs no icon font. svgIcon() builds an icon string.
+ * Gotcha: the icon names are the only valid values for the icon prop, so add a path to ICONS
+ * before adding a name to the schema.
+ */
 import { z } from 'zod';
 import { type ComponentDef, defineElement, esc, registerComponent } from './registry';
 import { SHAPES } from './shapes';

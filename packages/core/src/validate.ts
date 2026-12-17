@@ -1,3 +1,14 @@
+/**
+ * validate.ts: one helper that checks untrusted data against a shared Zod schema
+ *
+ * Context: anything that comes from outside the code (a fetched body, a form, a value read back
+ * from localStorage) is untrusted until proven otherwise. The apps and the Worker must reject a
+ * bad payload the same way, so both sides use this one helper with the schemas in schemas.ts.
+ * What it does: returns the parsed, typed data when it is valid. When it is not, it throws an
+ * ApiError with status 422 that names the first failing field (or "body" for a whole-body error),
+ * which the API layer turns into a clear message for the user.
+ * Gotcha: it only reports the first issue, so fix that one and expect the next to show up.
+ */
 import type { z } from 'zod';
 import { ApiError } from './api';
 

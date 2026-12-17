@@ -1,6 +1,8 @@
 import { AudioSettingsPage } from '@apds/audio';
 import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { AboutIndex, Brand, Credits, Licenses } from './About';
+import { AppearanceSettingsPage } from './AppearanceSettings';
+import { Audio } from './Audio';
 import { Blog } from './Blog';
 import { Comparisons } from './Comparisons';
 import { Docs, Wiki } from './Docs';
@@ -26,6 +28,7 @@ const routeTree = rootRoute.addChildren([
   page('/components', Components),
   page('/systems', Systems),
   page('/magic', Magic),
+  page('/audio', Audio),
   page('/roadmap', Roadmap),
   page('/status', Status),
   page('/tests', Tests),
@@ -35,6 +38,7 @@ const routeTree = rootRoute.addChildren([
   page('/about/credits', Credits),
   page('/about/brand', Brand),
   page('/about/licenses', Licenses),
+  page('/settings/appearance', () => <AppearanceSettingsPage />),
   page('/settings/audio', () => <AudioSettingsPage />),
   page('/wiki', Wiki),
   page('/docs', Docs),

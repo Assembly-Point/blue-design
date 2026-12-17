@@ -29,6 +29,7 @@ export function VariantCard({
   ui,
   focused,
   onFocus,
+  onAnswered,
 }: {
   variant: RegisteredVariant;
   /** A, B, C… when the component has several variants to compare. */
@@ -36,6 +37,8 @@ export function VariantCard({
   ui: UrlState;
   focused: boolean;
   onFocus: () => void;
+  /** Called after a verdict button is pressed (the review moves on). */
+  onAnswered?: () => void;
 }) {
   const d = useVetos((s) => s.decisions[variant.key]);
   const decide = useVetos((s) => s.decide);
@@ -93,22 +96,28 @@ export function VariantCard({
             data-verdict={verdict}
             icon={<Icon size={16} aria-hidden="true" />}
             aria-pressed={d?.verdict === verdict}
-            onClick={() => decide(variant.key, 'variant', verdict)}
+            onClick={() => {
+              decide(variant.key, 'variant', verdict);
+              onAnswered?.();
+            }}
           >
             {t(ui.lang, verdict as MessageKey)}
             <kbd>{key}</kbd>
           </Button>
         ))}
       </fieldset>
-      <textarea
-        className="v-comment"
-        data-comment={variant.key}
-        rows={2}
-        aria-label={t(ui.lang, 'comment')}
-        placeholder={t(ui.lang, 'comment')}
-        value={d?.comment ?? ''}
-        onChange={(e) => setComment(variant.key, 'variant', e.target.value)}
-      />
+      <details className="v-more" open={!!d?.comment || undefined}>
+        <summary>{t(ui.lang, 'addComment')}</summary>
+        <textarea
+          className="v-comment"
+          data-comment={variant.key}
+          rows={2}
+          aria-label={t(ui.lang, 'comment')}
+          placeholder={t(ui.lang, 'comment')}
+          value={d?.comment ?? ''}
+          onChange={(e) => setComment(variant.key, 'variant', e.target.value)}
+        />
+      </details>
     </article>
   );
 }

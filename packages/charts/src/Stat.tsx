@@ -1,4 +1,16 @@
-// biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
+/**
+ * Stat.tsx: the small "headline" pieces of a dashboard: stat tiles, sparklines and meters.
+ *
+ * Context: dashboards in APDS apps show a few key numbers before any detailed chart. These
+ * components of @apds/charts are the ones used for that top row.
+ * What it implements: StatTile (a big number with a delta and an optional sparkline), Sparkline
+ * (a tiny trend line with no axes, meant to sit next to a text value), Meter (a bar against
+ * warning and critical thresholds), and levelFor (the rule that turns a value into good, warn or
+ * bad). sparkPoints does the geometry for the sparkline.
+ * Why an icon and a label too: status is never shown by colour alone. Each level also has an icon
+ * and a word (OK, Warning, Critical).
+ * Gotcha: a sparkline is decorative, so always pair it with a text value for screen readers.
+ */
 import { AlertTriangle, CheckCircle2, OctagonAlert } from 'lucide-react';
 import { extent, linearScale } from './scale';
 

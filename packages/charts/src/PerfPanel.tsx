@@ -1,3 +1,16 @@
+/**
+ * PerfPanel.tsx: the live performance panel: frame rate, a frame timeline, and where time goes.
+ *
+ * Context: APDS apps can show a performance panel so developers and curious users can see whether
+ * the app is smooth. It is part of the performance work described in the adaptive mode, and it is
+ * shown on the demo pages and in the apps' settings.
+ * What it implements: PerfPanel displays the summary KPIs (fps, average, 95th percentile, worst
+ * frame, share over budget), a timeline of recent frames where a click selects one, a flame-style
+ * view of its spans, and a self-time table. It runs QualityAdvisor on every fps sample: when the
+ * frame rate stays low for a few seconds, quality steps down one level, and Undo reverts it.
+ * The maths comes from perf.ts; the advisor rules come from advisor.ts.
+ * Gotcha: the compact variant keeps the same advisor, so phones get the same protection.
+ */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { Undo2, Zap } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';

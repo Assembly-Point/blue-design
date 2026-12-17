@@ -1,3 +1,17 @@
+/**
+ * context.tsx: React glue that gives every component the current language and a translate function
+ *
+ * Context: an APDS app is bilingual, so any component may need to know whether the visitor is
+ * reading French or English. This file holds that answer in one React context, set once near the
+ * top of the app by I18nProvider, and exposes it to components through useLocale().
+ * What it implements: I18nProvider picks the starting language (from an explicit prop, or by
+ * detection), stores changes through setLocale, and keeps <html lang> in step. createI18n(messages)
+ * is the one call an app makes at module level: it returns useT (a hook that translates a key) and
+ * T (a component that renders a translated string), with keys checked against the catalog at
+ * compile time.
+ * Gotcha: pass persist={false} in tests, previews or server renders, so the choice is not written
+ * to localStorage or the URL.
+ */
 import {
   createContext,
   createElement,

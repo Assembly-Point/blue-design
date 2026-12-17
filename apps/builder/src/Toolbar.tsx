@@ -1,3 +1,15 @@
+/**
+ * Toolbar.tsx: the top bar of the builder with the project-level actions.
+ *
+ * Where it lives: apps/builder/src, across the top of App.tsx.
+ * Problem: the page-wide choices (undo, redo, device width, theme, skin, the project name) and the
+ * import and export actions must always be one click away, not buried in a menu.
+ * What it does: undo and redo (store.ts history), the device switch (mobile, tablet, desktop
+ * widths from model.ts), theme and skin pickers (tokens.ts), export as HTML or JSON, import of a
+ * JSON file, a live preview (preview.ts), and the help dialog.
+ * Gotcha: import replaces the whole project through parseProject, so an invalid file is rejected
+ * before it can overwrite the page. Each button shows its keyboard shortcut in its tooltip.
+ */
 import {
   Check,
   CloudOff,

@@ -1,0 +1,182 @@
+/* Ant Design default look recreated with plain CSS: not the real package. */
+.antd {
+  --antd-bg: light-dark(#fff, #141414);
+  --antd-fg: light-dark(rgba(0, 0, 0, 0.88), rgba(255, 255, 255, 0.85));
+  --antd-primary: #1677ff;
+  --antd-border: light-dark(#d9d9d9, #424242);
+  --antd-mute: light-dark(rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.45));
+  --antd-hover: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--antd-fg);
+  background: var(--antd-bg);
+}
+.antd-btn {
+  height: 32px;
+  padding: 0 15px;
+  border: 1px solid var(--antd-border);
+  border-radius: 6px;
+  background: var(--antd-bg);
+  color: var(--antd-fg);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
+  transition: all 0.2s;
+}
+.antd-btn:hover {
+  color: #4096ff;
+  border-color: #4096ff;
+}
+.antd-btn[data-v="primary"] {
+  background: var(--antd-primary);
+  border-color: var(--antd-primary);
+  color: #fff;
+  box-shadow: 0 2px 0 rgba(5, 145, 255, 0.1);
+}
+.antd-btn[data-v="primary"]:hover {
+  background: #4096ff;
+  border-color: #4096ff;
+  color: #fff;
+}
+.antd-btn[data-v="dashed"] {
+  border-style: dashed;
+}
+.antd-btn[data-v="text"] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.antd-btn[data-v="text"]:hover {
+  background: var(--antd-hover);
+  color: var(--antd-fg);
+}
+.antd-btn:focus-visible,
+.antd-input:focus-visible,
+.antd-switch:focus-visible {
+  outline: 4px solid rgba(22, 119, 255, 0.2);
+  outline-offset: 1px;
+}
+.antd-label {
+  display: block;
+  margin-bottom: 8px;
+}
+.antd-input {
+  width: 100%;
+  height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--antd-border);
+  border-radius: 6px;
+  background: var(--antd-bg);
+  color: inherit;
+  font: inherit;
+  transition: all 0.2s;
+}
+.antd-input::placeholder {
+  color: var(--antd-mute);
+}
+.antd-input:hover {
+  border-color: #4096ff;
+}
+.antd-input:focus {
+  border-color: var(--antd-primary);
+  outline: 0;
+  box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1);
+}
+.antd-menu {
+  position: relative;
+  display: inline-block;
+}
+.antd-menu-list {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 140px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--antd-bg);
+  box-shadow:
+    0 6px 16px 0 rgba(0, 0, 0, 0.16),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12);
+}
+.antd-menu-list button {
+  display: block;
+  width: 100%;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.antd-menu-list button:hover,
+.antd-menu-list button:focus-visible {
+  background: var(--antd-hover);
+  outline: 0;
+}
+.antd-modal {
+  width: min(416px, 90vw);
+  padding: 20px 24px;
+  border: 0;
+  border-radius: 8px;
+  box-shadow:
+    0 6px 16px 0 rgba(0, 0, 0, 0.16),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12);
+}
+.antd-modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+.antd-modal h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.antd-modal p {
+  margin: 0;
+}
+.antd-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+.antd-switch {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  border: 0;
+  border-radius: 100px;
+  background: light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.25));
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.antd-switch[aria-checked="true"] {
+  background: var(--antd-primary);
+}
+.antd-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 35, 11, 0.2);
+  transition: left 0.2s;
+}
+.antd-switch[aria-checked="true"]::after {
+  left: 24px;
+}
+.antd-tag {
+  display: inline-block;
+  padding: 0 7px;
+  border: 1px solid #91caff;
+  border-radius: 4px;
+  background: light-dark(#e6f4ff, #111a2c);
+  color: light-dark(#1677ff, #3c89e8);
+  font-size: 12px;
+  line-height: 20px;
+}

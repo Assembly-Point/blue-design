@@ -1,3 +1,14 @@
+/**
+ * shapes.ts: the three geometric elements of the APDS visual language: circle, square, triangle.
+ *
+ * Where it lives: apps/builder/src, registered by elements.ts (SHAPES is exported for the palette).
+ * Problem: APDS builds every page from a few shapes, each with its own meaning: the circle is the
+ * point, the square is content, the triangle is direction. Designers need them as ready blocks.
+ * What it does: defines each shape as a ComponentDef with a Zod schema for its tone (fg, mute,
+ * acc, ok, warn) and size, and the matching HTML and React output. Colours come from the CSS
+ * variables set in tokens.ts, so a shape follows the skin and the light or dark theme.
+ * Gotcha: never hard-code a colour here. Use tone(), or the shape ignores the theme.
+ */
 import { z } from 'zod';
 import { type ComponentDef, defineElement } from './registry';
 

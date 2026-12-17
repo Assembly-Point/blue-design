@@ -1,3 +1,15 @@
+/**
+ * palette.ts: the colours and marker shapes every chart uses for its series.
+ *
+ * Context: charts in @apds/charts must read well in light and dark mode, in every skin, and with
+ * the yellow blue-light filter on. Hard-coded hex values would break all of that.
+ * What it implements: seriesColor (a CSS variable per series slot, --ap-chart-1 to --ap-chart-8,
+ * wrapping after eight), markerFor (a shape per index: circle, square, diamond, triangle), and
+ * heatColor (a 0 to 1 mix of the first series colour into the panel surface, used by heatmaps).
+ * Why: the palette is resolved through CSS variables from the tokens package, so a theme change
+ * recolours every chart with no code change. The shapes are a second channel for colour-blind
+ * users.
+ */
 /** Categorical series colour by fixed slot; resolved through CSS variables so light and dark both work. */
 export const SLOTS = 8;
 export function seriesColor(index: number): string {

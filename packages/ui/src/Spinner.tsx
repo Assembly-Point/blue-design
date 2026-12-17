@@ -1,3 +1,18 @@
+/**
+ * Spinner.tsx: every loading indicator APDS ships, in one component.
+ *
+ * Where it lives: packages/ui. Buttons use a small Spinner while loading, and apps use the
+ * larger ones for whole-page or panel waits. The SPINNER_KINDS list below is the single
+ * source for the gallery and for the variant catalogue, so keep new kinds in that list.
+ *
+ * What it gives you: <Spinner kind="ring" tone="accent" size={48} /> with several kinds
+ * (comet ring, dual ring, stretch ring and more) and three tones (rainbow, accent, mono).
+ * Each kind has a cursor mode in SPINNER_CURSOR, so the spinner reacts to the pointer
+ * (follows it, avoids it, tilts...) through trackCursor from cursor.ts.
+ *
+ * Worth knowing: count says how many child elements the CSS expects for that kind, and 0
+ * means the kind draws an SVG instead. sparkleBurst from ripple.ts fires on some kinds.
+ */
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { cn } from './cn';
 import { type CursorMode, trackCursor } from './cursor';

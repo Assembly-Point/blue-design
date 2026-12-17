@@ -1,3 +1,14 @@
+/**
+ * ForceGraph.tsx: a network diagram of nodes and links that arranges itself, with a list fallback.
+ *
+ * Context: a chart of @apds/charts for relationships (who depends on what, linked pages, tags).
+ * The layout is computed live by forceSim.ts, so the picture stays readable without hand placement.
+ * What it implements: ForceGraph runs the simulation on each animation frame, lets the user drag a
+ * node to pin it, and highlights a node's neighbours on hover or Enter. A toggle switches to a
+ * sortable table of nodes and links, which is also the accessible twin of the graph.
+ * Why a list too: reduced-motion users and screen reader users get the table by default.
+ * Gotcha: new data restarts the simulation at full energy, and a drag warms it up again.
+ */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { List, Network } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';

@@ -1,3 +1,16 @@
+/**
+ * SpinnerGallery.tsx: a showcase page of every spinner, with a colour switch.
+ *
+ * Where it lives: packages/ui, used on the design wiki (the Components section) so a
+ * designer or developer can see all the loaders at once before picking one.
+ *
+ * What it gives you: SpinnerGallery draws each kind from SPINNER_KINDS at the chosen size
+ * and lets you switch between the rainbow, accent and mono tones. The buttons above the
+ * grid are toggles (aria-pressed) that show the current tone.
+ *
+ * Worth knowing: it is a display component only. Nothing here is needed by the apps at
+ * runtime, so it can be left out of a production bundle without side effects.
+ */
 import { Palette } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from './cn';

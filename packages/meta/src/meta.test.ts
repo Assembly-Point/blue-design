@@ -26,7 +26,8 @@ describe('buildMeta', () => {
 
   it('emits the full og and twitter set with a 1200x630 image', () => {
     const tags = buildMeta(input);
-    const v = (n: string) => (get(tags, n) as unknown as { attrs: { content: string } }).attrs.content;
+    const v = (n: string) =>
+      (get(tags, n) as unknown as { attrs: { content: string } }).attrs.content;
     expect(v('og:image:width')).toBe('1200');
     expect(v('og:image:height')).toBe('630');
     expect(v('og:image:alt')).toBe('APDS brand card');

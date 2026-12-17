@@ -6,6 +6,7 @@ export const ROUTES = {
     'components',
     'systems',
     'magic',
+    'audio',
     'roadmap',
     'status',
     'urls',

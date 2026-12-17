@@ -1,3 +1,14 @@
+/**
+ * variants.ts: the design options of the LanguageSwitcher, shown in the gallery and the Vetos page
+ *
+ * Context: the language switcher comes in three shapes (toggle, dropdown, segmented). The team
+ * compares them side by side in the gallery and votes on which one to keep, so each shape is
+ * declared here as a variant the registry in @apds/variants can pick up.
+ * What it implements: one VariantMeta per shape, each with a short name, a one-line note and a
+ * render function. The demo wraps the switcher in an I18nProvider fixed to French and with
+ * persist turned off, so opening the gallery never changes the visitor's saved language.
+ * Gotcha: every variant id must stay unique, because the Vetos decisions are stored under them.
+ */
 import { createElement, type ReactNode } from 'react';
 import { I18nProvider } from './context';
 import { LanguageSwitcher, type SwitcherVariant } from './LanguageSwitcher';

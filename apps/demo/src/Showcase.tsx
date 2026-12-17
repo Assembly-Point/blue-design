@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { lazy, type ReactNode, Suspense, useState } from 'react';
 import { AdaptiveSection } from './AdaptiveSection';
+import { FilesDemo } from './FilesDemo';
 import { PromptDemo } from './PromptDemo';
 
 const Spinner3D = lazy(() => import('./Spinner3D'));
@@ -124,6 +125,10 @@ export function Showcase() {
 
       <Section title="Prompt (ask a question)">
         <PromptDemo />
+      </Section>
+
+      <Section title="Files (drag and drop, import, link, convert)">
+        <FilesDemo />
       </Section>
 
       <Section title="Notifications">

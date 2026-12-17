@@ -1,3 +1,16 @@
+/**
+ * hooks.ts: React hooks that connect charts to the browser's size and pixel density.
+ *
+ * Context: the chart components in @apds/charts draw either SVG or a canvas. Both need to know
+ * their real size on screen, and canvases must be sharp on high-density (Retina) screens.
+ * Problem it solves: charts resize with the window, the side panels (SplitPane) and the phone
+ * layout, so they cannot use fixed pixel sizes.
+ * What it implements: useResizeObserver (tracks an element's content box), useDprCanvas (keeps a
+ * canvas backing store equal to size times devicePixelRatio, and draws in CSS pixels), and
+ * useCssColor (turns a var(--ap-...) token into a concrete colour string for canvas drawing).
+ * Gotcha: useDprCanvas reruns its draw when the size changes or when the extra deps change;
+ * the caller passes those deps, so keep them stable or the chart redraws on every render.
+ */
 import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { canvasBacking } from './scale';
 

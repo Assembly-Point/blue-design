@@ -1,3 +1,18 @@
+/**
+ * sync.ts: the generic offline-first sync engine behind every list in the apps
+ *
+ * Context: APDS apps must keep working when the network drops (a phone in a metro tunnel), and
+ * must feel instant when it is up. This engine is the shared answer: a Zustand store that
+ * shows changes the moment they happen, keeps them in a persisted outbox, and sends them later.
+ * The core idea is "prediction on top of confirmed data": `confirmed` is what the server last
+ * said, `items` is `confirmed` with every queued change replayed on top, and the UI only reads `items`.
+ * What it implements: add, update and remove (which queue an op and predict the result), refresh
+ * (pull the server list, then replay the outbox), and flush (send the outbox, with exponential
+ * backoff). Transport errors decide the retry: retryable ones wait and try again, a rejection
+ * (4xx) is dropped with lastError set, so one bad edit can never block the whole queue.
+ * Gotcha: state is persisted under `name`, so each list needs a unique name, and the storage
+ * can be swapped in tests through the `storage` option.
+ */
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore, type StoreApi } from 'zustand/vanilla';
 

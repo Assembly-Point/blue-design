@@ -1,8 +1,18 @@
 #!/usr/bin/env node
-// Scan a folder for hardcoded UI strings in JSX/TSX.
-// Usage: node packages/i18n/scripts/find-hardcoded.mjs <folder> [--json]
-// Exit code 1 when something is found, so it can run in CI.
-// Silence a line with a trailing comment: // i18n-ignore
+/**
+ * find-hardcoded.mjs: a quick scanner that finds English text typed straight into JSX/TSX
+ *
+ * Context: CLAUDE rules say all visible text lives in the message catalogs (French and English),
+ * never hardcoded in a component. Reviewers miss stray strings, so this script runs over a
+ * folder and lists each suspicious line before it reaches the French or English user.
+ * What it checks: attributes that carry text (title, placeholder, aria-label, alt, label,
+ * aria-description), text between tags on one line, and capitalised lines of plain text inside a
+ * multi-line element. Code, imports and comments are skipped.
+ * Usage: node packages/i18n/scripts/find-hardcoded.mjs <folder> [--json]. It exits with 1 when it
+ * finds anything, so CI can fail on it.
+ * Gotcha: it is a heuristic, not a parser. Silence a deliberate line (a brand name, a code sample)
+ * with a trailing "// i18n-ignore" comment. Test files and tmp/ are skipped.
+ */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 

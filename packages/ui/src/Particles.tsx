@@ -1,3 +1,19 @@
+/**
+ * Particles.tsx: the React face of the particle engine (sparkles, confetti, snow and so on).
+ *
+ * Where it lives: packages/ui. It sits on top of particleEngine.ts (the canvas loop) and
+ * particlePresets.ts (the named effects). Apps use it for celebrations, success moments
+ * and decorative backgrounds.
+ *
+ * What it gives you: <Particles preset="confetti" /> plays an ambient effect while active
+ * is true. fullscreen covers the whole screen, otherwise the effect fills the nearest
+ * relatively positioned parent. intensity scales the amount, follow leaves a trail behind
+ * the pointer. A ref exposes burst(x, y, preset) for one-off bursts at a point.
+ *
+ * Worth knowing: the canvas is pointer-events: none, so it never blocks clicks. When the
+ * person prefers reduced motion, the engine stops, and the particle quality setting from
+ * the adaptive (economy) mode scales the amount down.
+ */
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from './cn';

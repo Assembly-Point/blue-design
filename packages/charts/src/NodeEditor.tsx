@@ -1,3 +1,16 @@
+/**
+ * NodeEditor.tsx: a visual node editor where the user wires boxes together by their pins.
+ *
+ * Context: the builder-style tool of @apds/charts, for flows such as "source feeds process feeds
+ * output". Apps use it where people compose logic visually instead of writing it.
+ * What it implements: nodes with input and output pins, wires drawn as curves, drag to move,
+ * pan and zoom (through ZoomPan and zoom.ts), a minimap, and undo and redo. Rules live in
+ * graphModel.ts: connect refuses a link that would make a loop (wouldCycle) and explains why,
+ * and every change is committed to a history so undo always works.
+ * Why the model is separate: the rules are pure functions, so they are tested without the canvas.
+ * Gotcha: at small zoom levels labels fade out (detailAt), so the editor shows dots, then titles,
+ * then full nodes as the user zooms in. EditorTone picks a calm or coloured look per kind.
+ */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { Maximize2, Redo2, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';

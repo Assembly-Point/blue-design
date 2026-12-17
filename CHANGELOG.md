@@ -1,6 +1,12 @@
 # Changelog
 
 ## 2026-12-17
+- The to-do list now checks every answer from the server against the shared schema, so a malformed reply is reported clearly instead of breaking the list.
+  fr: La liste de tâches vérifie maintenant chaque réponse du serveur avec le schéma partagé : une réponse mal formée est signalée clairement au lieu de briser la liste.
+- Audio settings: the volume sliders use the shared slider and show the percent, and the switch component is now in the design system.
+  fr: Réglages audio : les curseurs de volume utilisent le curseur partagé et affichent le pourcentage, et l’interrupteur fait maintenant partie du système de design.
+- Settings and the site's /settings/appearance page now show the theme picker: skins (default, retro, glass, soft, candy), light, dark or auto mode, UI size from 90 to 130 percent, units and the yellow light filter.
+  fr: Les réglages et la page /settings/appearance du site affichent maintenant le sélecteur de thème : styles (défaut, rétro, verre, studio doux, bonbon), mode clair, sombre ou auto, taille de l’interface de 90 à 130 pour cent, unités et filtre de lumière jaune.
 - Particles lighten automatically in economy mode (fewer particles) and return to full when it is off.
   fr: Les particules s’allègent automatiquement en mode économie (moins de particules) et reviennent à la normale à la désactivation.
 - The left panel is now a reusable component: drag its edge to resize (double-click resets), collapse it to an icon rail, fold sections and sub sections, and hide or reorder pages in customize mode. Your layout is remembered.

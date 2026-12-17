@@ -1,3 +1,16 @@
+/**
+ * Canvas.tsx: the page being built, drawn live in the centre of the builder.
+ *
+ * Where it lives: apps/builder/src, the stage between the Layers and Palette (left) and the
+ * Inspector (right). It is the place where a designer sees the page as it will export.
+ * Problem: a drop must land exactly where the designer points, with guides to line things up.
+ * What it does: renders the project tree through the same registry definitions that export uses,
+ * so what you see is what you get. It accepts drops from Palette (TYPE_MIME) and moves of existing
+ * nodes (NODE_MIME), and draws snap guides from snap.ts while dragging.
+ * Gotcha: NODE_MIME and TYPE_MIME are the drag payload keys shared with Palette and Layers, so
+ * rename them in all three files at once. Each node sits in a Boundary, so one broken block
+ * shows a placeholder instead of blanking the whole stage.
+ */
 import {
   Component,
   createContext,

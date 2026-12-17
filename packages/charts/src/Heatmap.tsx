@@ -1,3 +1,14 @@
+/**
+ * Heatmap.tsx: a day by hour grid (7 by 24) where colour shows how busy each slot is.
+ *
+ * Context: a chart of @apds/charts, used for patterns such as "when do users come in". It sits in
+ * ChartShell, so it also has a data table twin.
+ * What it implements: Heatmap draws either filled cells or area-scaled dots. Dots read well in
+ * print and forced-colour modes because the size carries the value, not only the colour. Arrow keys
+ * move between cells. The pure helpers normaliseGrid (scales to 0..1) and peakCell (finds the
+ * busiest slot for a one-line summary) are exported for reuse and tests.
+ * Gotcha: an empty or all-zero grid normalises to zeros, so nothing is painted rather than NaN.
+ */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { type KeyboardEvent, useRef, useState } from 'react';
 import { ChartShell } from './ChartShell';

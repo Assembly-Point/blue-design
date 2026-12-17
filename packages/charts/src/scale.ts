@@ -1,3 +1,15 @@
+/**
+ * scale.ts: the maths that maps data values onto the pixels of a chart.
+ *
+ * Context: every chart in @apds/charts (XYChart, BarChart, Donut, the stats) needs to turn a data
+ * value into a screen position and to choose tidy axis numbers. This file holds those helpers so
+ * the charts agree with each other and the tests can check them without a browser.
+ * What it implements: linearScale (a value to a pixel, with an invert function for pointer hits),
+ * bandScale (equal bands for bars), niceStep and niceTicks (1, 2 or 5 times a power of ten),
+ * extent, nearestIndex (for the crosshair), stack (stacked series), formatCompact (1.2k, 3.4M),
+ * canvasBacking (the sharp size for a high-density canvas) and arcPath (the SVG path for a slice).
+ * Gotcha: a zero-length domain is widened to 1 so the division never divides by zero.
+ */
 /** Pure scale and tick helpers. No DOM, fully testable. */
 
 export type Scale = ((v: number) => number) & { invert: (p: number) => number };

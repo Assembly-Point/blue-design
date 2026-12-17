@@ -1,3 +1,17 @@
+/**
+ * particleApi.ts: fire particle effects from code that has no component on screen.
+ *
+ * Where it lives: packages/ui, behind the public `particles` export. Use it from event
+ * handlers, toasts and other non-React code that wants a sparkle or confetti burst.
+ *
+ * What it gives you: particles.burst(x, y, preset) and the ambient helpers. The first call
+ * creates ONE full-screen canvas, appended to the body with pointer-events: none and a high
+ * z-index, and keeps resizing it with the window. Every later call reuses that canvas.
+ *
+ * Worth knowing: the canvas is shared by the whole app, so effects from different callers
+ * mix on one layer. For an effect that belongs to one area, use the Particles component
+ * instead, which draws inside its own parent.
+ */
 import { ParticleEngine, prefersReducedMotion } from './particleEngine';
 import { type ParticlePreset, PRESETS } from './particlePresets';
 

@@ -1,3 +1,18 @@
+/**
+ * Input.tsx: the shared text field, with a floating label, an icon, an error line and
+ * an optional "magic" outline.
+ *
+ * Where it lives: packages/ui, the form control every app imports from @apds/ui so that
+ * all forms look and behave the same in light and dark mode.
+ *
+ * What it gives you: a required label (shown above or inside the field), an optional icon
+ * at the start, a trailing slot (for example a ListeningOrb while voice listens), and an
+ * error message that is linked to the input for screen readers. Set magic to wrap the
+ * field in a MagicOutline that glows and ripples, driven by getLevel for the voice loudness.
+ *
+ * Worth knowing: it is a forwardRef component, so react-hook-form and focus code can reach
+ * the native input. The id is generated with useId unless you pass your own.
+ */
 import { forwardRef, type InputHTMLAttributes, type ReactNode, useId } from 'react';
 import { cn } from './cn';
 import { MagicOutline } from './MagicOutline';

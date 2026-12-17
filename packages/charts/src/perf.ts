@@ -1,3 +1,16 @@
+/**
+ * perf.ts: pure maths behind the performance panel (fps, frame times and the flame graph).
+ *
+ * Context: PerfPanel.tsx records how long each frame of an APDS app took and shows the result to
+ * the developer or the user. This file holds the calculations, kept free of DOM and React so the
+ * tests can check them directly (perf.test.ts).
+ * What it implements: summarize (fps, average, 95th percentile, worst frame, share of frames over
+ * the 60 fps budget), percentile (nearest-rank), layoutFlame (turns timed spans into boxes for a
+ * flame graph, dropping spans too narrow to see), and selfTimes (time spent in each span, not
+ * counting its children, sorted biggest first).
+ * Gotcha: summarize returns fps 0 for an empty or zero-length recording, so the panel shows "no data"
+ * rather than a fake number.
+ */
 /** Pure frame statistics and flame layout for the perf panel. */
 
 export interface Span {

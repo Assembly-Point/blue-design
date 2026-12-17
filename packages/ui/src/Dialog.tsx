@@ -1,3 +1,16 @@
+/**
+ * Dialog.tsx: the popup window used for confirmations, forms and side tasks.
+ *
+ * Where it lives: packages/ui, used by every app. The APDS rule is "popups over page
+ * changes": a task opens here on top of the page instead of navigating away from it.
+ *
+ * What it gives you: a titled panel with a close button (the X), a body, and a footer for
+ * actions. The footer is right-aligned and the primary action goes last, far right, with
+ * room above it, as the popup rules in CLAUDE.md ask.
+ *
+ * Worth knowing: ui cannot import @apds/i18n (i18n depends on ui), so the close button's
+ * accessible name comes from the page's <html lang> when closeLabel is not given.
+ */
 import { X } from 'lucide-react';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { Button } from './Button';

@@ -1,3 +1,15 @@
+/**
+ * map2dModel.ts: turns map outlines and values into SVG shapes for the 2D choropleth.
+ *
+ * Context: Map2D.tsx shades regions of a map by value. The app passes in the outlines as
+ * longitude and latitude rings; this file squeezes them into the drawing box.
+ * What it implements: the MapRegion and ProjectedRegion types, and projectRegions, which applies an
+ * equirectangular projection with a cosine correction for latitude, fits everything into the box
+ * and centres it, writes each region as one SVG path, and scales each value to 0..1 against the
+ * largest one (for the colour).
+ * Gotcha: no network and no DOM are used here, so the outlines must come from the app or from a
+ * file in the repo.
+ */
 /** Pure helpers for the 2D choropleth map. No network, no DOM. */
 
 export type Ring = [number, number][];
@@ -17,13 +29,15 @@ export interface ProjectedRegion extends MapRegion {
   t: number;
 }
 
-const pathOf = (ring: Ring, toXY: (p: [number, number]) => [number, number]) =>
-  ring
+const pathOf = (ring: Ring, toXY: (p: [number, number]) => [number, number]) => {
+  const body = ring
     .map((p, i) => {
       const [x, y] = toXY(p);
       return `${i === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`;
     })
-    .join('') + 'Z';
+    .join('');
+  return `${body}Z`;
+};
 
 /**
  * Equirectangular projection with a cos(lat) correction, fitted inside a `width` x `height` box

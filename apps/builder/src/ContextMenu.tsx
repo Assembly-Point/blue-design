@@ -1,3 +1,15 @@
+/**
+ * ContextMenu.tsx: the right-click menu for a node on the canvas or in the layer tree.
+ *
+ * Where it lives: apps/builder/src, opened by Canvas and Layers through the onContextMenu callback
+ * and rendered once by App.tsx.
+ * Problem: the common edits (duplicate, copy, move up or down, lock, hide, delete) should be one
+ * click away, where the pointer already is, instead of hunting through the toolbar.
+ * What it does: shows the MenuState (which node, where on screen) at the cursor, runs the matching
+ * store action from store.ts, and closes on outside click, Escape or after an action.
+ * Gotcha: the menu stores a node id, not a node. If the node is gone by the time an item runs,
+ * the action is a no-op, so the menu never edits a stale copy.
+ */
 import {
   ArrowDown,
   ArrowUp,

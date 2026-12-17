@@ -1,3 +1,14 @@
+/**
+ * decisions.ts: the rules for recording a verdict on a design option (keep, veto, maybe, yes, no)
+ *
+ * Context: APDS shows every component in several variants, and the team (Alex decides, in the
+ * Vetos page) marks each one. This file holds the pure logic behind those marks, so the gallery,
+ * the Vetos page and the tests all agree on what a keypress means, and it has no React in it.
+ * What it implements: verdictForKey() maps a keyboard letter (k, v, m, y, n) to a verdict.
+ * decide() sets a verdict on one decision in an immutable map and returns a new map.
+ * Gotcha: pressing the same verdict twice clears it (null). That is the undo, so no dialog is needed.
+ * A decision is keyed by its id: `component/variantId` for a variant, `cross/NN` for a cross question.
+ */
 import type { Decision, Verdict } from './schemas';
 
 export type DecisionMap = Record<string, Decision>;

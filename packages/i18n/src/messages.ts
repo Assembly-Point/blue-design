@@ -1,3 +1,17 @@
+/**
+ * messages.ts: the translation catalogs (fr and en) and the rules that keep them in step
+ *
+ * Context: every app keeps its visible text in catalogs, never hardcoded in components, so a
+ * translator or a reviewer can read and fix the strings in one place. French is the source of
+ * truth: the English catalog must have exactly the same keys, or the project does not build.
+ * What it implements: defineMessages(fr, en) declares a catalog, with en typed against fr's keys.
+ * translate(messages, locale, key, values) returns the text in that language, falling back to French,
+ * then to the key itself. parityIssues() lists every difference (missing key, empty text, or
+ * placeholders that do not match between languages), and assertParity() throws with that list,
+ * so an app's test can say expect(...).toEqual([]) or fail loudly.
+ * Gotcha: the key itself is shown when a string is missing, so a typo is visible on screen
+ * instead of silently blank.
+ */
 import { format, placeholders, type Values } from './format';
 import { LOCALES, type Locale } from './locale';
 

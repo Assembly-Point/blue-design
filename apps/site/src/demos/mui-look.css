@@ -1,0 +1,225 @@
+/* MUI (Material UI) default look, recreated with plain CSS so it can sit beside APDS. */
+.mui {
+  --mui-bg: light-dark(#fff, #121212);
+  --mui-fg: light-dark(rgba(0, 0, 0, 0.87), #fff);
+  --mui-mute: light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.7));
+  --mui-line: light-dark(rgba(0, 0, 0, 0.23), rgba(255, 255, 255, 0.23));
+  --mui-primary: light-dark(#1976d2, #90caf9);
+  --mui-on-primary: light-dark(#fff, rgba(0, 0, 0, 0.87));
+  --mui-hover: light-dark(rgba(25, 118, 210, 0.04), rgba(144, 202, 249, 0.08));
+  --mui-paper: light-dark(#fff, #1e1e1e);
+  background: var(--mui-bg);
+  color: var(--mui-fg);
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+}
+.mui-btn {
+  min-width: 64px;
+  padding: 6px 16px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--mui-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0.02857em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+.mui-btn:hover {
+  background: var(--mui-hover);
+}
+.mui-btn[data-v="contained"] {
+  background: var(--mui-primary);
+  color: var(--mui-on-primary);
+  box-shadow:
+    0 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0 2px 2px rgba(0, 0, 0, 0.14),
+    0 1px 5px rgba(0, 0, 0, 0.12);
+}
+.mui-btn[data-v="contained"]:hover {
+  background: light-dark(#1565c0, #42a5f5);
+}
+.mui-btn[data-v="outlined"] {
+  border-color: light-dark(rgba(25, 118, 210, 0.5), rgba(144, 202, 249, 0.5));
+}
+.mui-btn:focus-visible,
+.mui-chip:focus-visible,
+.mui-item:focus-visible {
+  outline: 2px solid var(--mui-primary);
+  outline-offset: 2px;
+}
+.mui-field {
+  position: relative;
+  display: block;
+  max-width: 20rem;
+}
+.mui-field input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16.5px 14px;
+  border: 1px solid var(--mui-line);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.mui-field input:hover {
+  border-color: var(--mui-fg);
+}
+.mui-field input:focus {
+  border-color: var(--mui-primary);
+  box-shadow: 0 0 0 1px var(--mui-primary);
+  outline: none;
+}
+.mui-field span {
+  position: absolute;
+  left: 10px;
+  top: 17px;
+  padding: 0 4px;
+  background: var(--mui-bg);
+  color: var(--mui-mute);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.2s;
+}
+.mui-field input:focus + span,
+.mui-field input:not(:placeholder-shown) + span {
+  transform: translate(0, -25px) scale(0.75);
+}
+.mui-field input:focus + span {
+  color: var(--mui-primary);
+}
+.mui-paper {
+  display: inline-block;
+  min-width: 10rem;
+  margin-top: 4px;
+  padding: 8px 0;
+  border-radius: 4px;
+  background: var(--mui-paper);
+  box-shadow:
+    0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+.mui-item {
+  display: block;
+  width: 100%;
+  padding: 6px 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+.mui-item:hover,
+.mui-item[data-active="true"] {
+  background: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.08));
+}
+.mui-dialog {
+  max-width: 24rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--mui-paper);
+  color: var(--mui-fg);
+  font-family: inherit;
+  box-shadow:
+    0 11px 15px -7px rgba(0, 0, 0, 0.2),
+    0 24px 38px 3px rgba(0, 0, 0, 0.14),
+    0 9px 46px 8px rgba(0, 0, 0, 0.12);
+}
+.mui-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+.mui-dialog h4 {
+  margin: 0;
+  padding: 16px 24px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.mui-dialog p {
+  margin: 0;
+  padding: 0 24px 20px;
+  color: var(--mui-mute);
+}
+.mui-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px;
+}
+.mui-slider {
+  width: 100%;
+  max-width: 20rem;
+  height: 4px;
+  accent-color: var(--mui-primary);
+  cursor: pointer;
+}
+.mui-switch {
+  position: relative;
+  width: 58px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.mui-switch::before {
+  content: "";
+  position: absolute;
+  inset: 12px 9px;
+  border-radius: 7px;
+  background: light-dark(#000, #fff);
+  opacity: 0.38;
+  transition: background-color 0.15s;
+}
+.mui-switch::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: light-dark(#fafafa, #bdbdbd);
+  box-shadow:
+    0 2px 1px -1px rgba(0, 0, 0, 0.2),
+    0 1px 1px rgba(0, 0, 0, 0.14),
+    0 1px 3px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s;
+}
+.mui-switch[aria-checked="true"]::before {
+  background: var(--mui-primary);
+  opacity: 0.5;
+}
+.mui-switch[aria-checked="true"]::after {
+  background: var(--mui-primary);
+  transform: translateX(20px);
+}
+.mui-switch:focus-visible {
+  outline: 2px solid var(--mui-primary);
+  border-radius: 50%;
+}
+.mui-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 16px;
+  background: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.16));
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.mui-chip[aria-pressed="true"] {
+  background: var(--mui-primary);
+  color: var(--mui-on-primary);
+}

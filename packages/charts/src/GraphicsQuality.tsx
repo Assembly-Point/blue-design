@@ -1,3 +1,15 @@
+/**
+ * GraphicsQuality.tsx: the settings panel where a user chooses how heavy 3D and canvas graphics are.
+ *
+ * Context: the graphics quality control of @apds/charts. An app mounts it wherever people should
+ * choose how heavy the 3D or canvas drawing is. Auto picks a tier for the device; the user can
+ * override any single value.
+ * What it implements: GraphicsQuality shows a preset selector (auto, low, medium, high) and one
+ * segmented control per setting (resolution, frame cap, edges, shadows, effects). Each override
+ * can be "auto" again, and a reset button restores the defaults. It reads and writes the GfxPrefs
+ * model from quality.ts and shows the resolved tier with the reason it was chosen.
+ * Gotcha: the reset control is hidden while the prefs are already at their defaults (isDefaultPrefs).
+ */
 import { RotateCcw } from 'lucide-react';
 import { useId } from 'react';
 import {

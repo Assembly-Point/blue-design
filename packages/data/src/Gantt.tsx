@@ -26,10 +26,7 @@ export function Gantt({
   onSelectTask,
 }: GanttProps) {
   const range = useMemo(() => ganttRange(tasks), [tasks]);
-  const bars = useMemo(
-    () => (range ? ganttBars(tasks, range.start) : []),
-    [tasks, range],
-  );
+  const bars = useMemo(() => (range ? ganttBars(tasks, range.start) : []), [tasks, range]);
   if (!range) {
     return <p className="text-sm text-muted">{labels.empty}</p>;
   }
@@ -59,10 +56,7 @@ export function Gantt({
                   role="img"
                   aria-label={`${b.title} ${Math.round(b.progress * 100)}%`}
                 >
-                  <div
-                    className="h-full bg-fg/30"
-                    style={{ width: `${b.progress * 100}%` }}
-                  />
+                  <div className="h-full bg-fg/30" style={{ width: `${b.progress * 100}%` }} />
                 </div>
               </div>
             </div>

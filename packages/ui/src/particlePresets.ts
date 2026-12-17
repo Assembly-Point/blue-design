@@ -1,4 +1,22 @@
+/**
+ * particlePresets.ts: the named particle effects APDS offers (sparkle, confetti, fireworks,
+ * snow, embers, bubbles, hearts, stardust, fireflies).
+ *
+ * Where it lives: packages/ui, between the engine (particleEngine.ts) and the callers
+ * (Particles.tsx, particleApi.ts). It holds the design of each effect, not the drawing code.
+ *
+ * What it gives you: PRESETS maps each name to a label, a short "best used for" note, a
+ * burst function for one-off effects and, for some presets, an ambient function for
+ * continuous ones (snow, embers...). PARTICLE_PRESETS lists the names for pickers and
+ * demos, in the same order as the PRESETS map.
+ *
+ * Worth knowing: to add an effect, add it to the ParticlePreset union and to PRESETS, and
+ * it appears in every picker that reads PARTICLE_PRESETS. Coordinates passed to burst are
+ * in canvas pixels, and k is the intensity multiplier.
+ */
 import type { Ambient, ParticleEngine } from './particleEngine';
+import { OCCASION_PRESETS, type OccasionPreset } from './particlePresetsOccasions';
+import { WEATHER_PRESETS, type WeatherPreset } from './particlePresetsWeather';
 
 export type ParticlePreset =
   | 'sparkle'
@@ -9,7 +27,9 @@ export type ParticlePreset =
   | 'bubbles'
   | 'hearts'
   | 'stardust'
-  | 'fireflies';
+  | 'fireflies'
+  | OccasionPreset
+  | WeatherPreset;
 
 export interface PresetDef {
   label: string;
@@ -97,6 +117,7 @@ function confettiPiece(e: ParticleEngine, x: number, y: number, vx: number, vy: 
 }
 
 export const PRESETS: Record<ParticlePreset, PresetDef> = {
+  ...WEATHER_PRESETS,
   sparkle: {
     label: 'Sparkle',
     use: 'A small win: saved, copied, done.',
@@ -378,6 +399,7 @@ export const PRESETS: Record<ParticlePreset, PresetDef> = {
       },
     },
   },
+  ...OCCASION_PRESETS,
 };
 
 export const PARTICLE_PRESETS = Object.keys(PRESETS) as ParticlePreset[];

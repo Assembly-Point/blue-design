@@ -1,3 +1,14 @@
+/**
+ * Layers.tsx: the layer tree on the left, a list of every node on the page in stacking order.
+ *
+ * Where it lives: apps/builder/src, the left column of App.tsx, above the Palette.
+ * Problem: on a busy page the Canvas hides nodes, overlaps them or puts them out of reach. The
+ * layer tree gives a second, text-based way to find, select, reorder and reparent them.
+ * What it does: draws the project as nested rows with an expand arrow for containers, a hide and
+ * a lock toggle, and a rename. Rows are drag sources and drop targets (NODE_MIME), and a right
+ * click opens the same ContextMenu as the Canvas.
+ * Gotcha: a locked node can still be selected and renamed, but the Canvas will not move it.
+ */
 import {
   ChevronDown,
   ChevronRight,

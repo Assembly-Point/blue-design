@@ -1,4 +1,18 @@
 /**
+ * advisor.ts: the automatic quality advisor that lowers graphics quality when the frame rate drops.
+ *
+ * Context: charts and 3D views in APDS apps must stay smooth on weak devices. The PerfPanel
+ * (PerfPanel.tsx) feeds this class one fps sample per tick and shows the advice it returns.
+ * Problem it solves: a single slow frame should not change quality, and a change should not flip
+ * back and forth. It also keeps the user in charge: every auto change can be undone.
+ * What it implements: QualityAdvisor, a small state machine over a ladder of quality levels
+ * (best to worst). sample() steps down one rung after fps stays under lowFps for sustainMs,
+ * waits cooldownMs between changes, and returns the Advice; undo() reverts the last change;
+ * setLevel() resyncs after the user picks a level by hand.
+ * Gotcha: fps of 0 or less is treated as "no reading", not as a slow frame.
+ * Adapted from the Chess app's perfAdvisor.
+ */
+/**
  * Auto quality advisor (after Chess perfAdvisor): steps quality down one rung when fps stays low
  * for `sustainMs`, at most once per `cooldownMs`, and remembers the change so it can be undone.
  */

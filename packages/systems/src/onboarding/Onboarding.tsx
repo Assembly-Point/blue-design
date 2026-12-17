@@ -16,14 +16,22 @@ export const onboardingMessages = {
 };
 
 /** Current step index synced with `?step=` (replaceState: Back leaves the flow, not the step). */
-export function useStepParam(ids: string[]): [number, (i: number) => void] {
-  const [i, setI] = useState(() =>
-    typeof window === 'undefined' ? 0 : readStep(window.location.search, ids),
-  );
+export function useStepParam(
+  ids: string[],
+  initial = 0,
+  onStep?: (i: number) => void,
+): [number, (i: number) => void] {
+  const [i, setI] = useState(() => {
+    if (typeof window === 'undefined') return clampStep(initial, ids.length);
+    return new URLSearchParams(window.location.search).has('step')
+      ? readStep(window.location.search, ids)
+      : clampStep(initial, ids.length);
+  });
   const set = useCallback(
     (next: number) => {
       const c = clampStep(next, ids.length);
       setI(c);
+      onStep?.(c);
       if (typeof window !== 'undefined') {
         window.history.replaceState(
           null,
@@ -32,7 +40,7 @@ export function useStepParam(ids: string[]): [number, (i: number) => void] {
         );
       }
     },
-    [ids],
+    [ids, onStep],
   );
   return [i, set];
 }
@@ -46,6 +54,10 @@ export interface OnboardingProps {
   lang?: Lang;
   /** "dots" puts clickable dots on top; "rail" lists steps with labels beside the content. */
   layout?: 'dots' | 'rail';
+  /** Step to open on when the URL has no `?step=` (for saved progress). */
+  initialStep?: number;
+  /** Called on every step change, e.g. to save progress. */
+  onStepChange?: (i: number) => void;
 }
 
 function Dots({
@@ -103,10 +115,12 @@ export function Onboarding({
   onSkip,
   lang = 'fr',
   layout = 'dots',
+  initialStep = 0,
+  onStepChange,
 }: OnboardingProps) {
   const m = pick(onboardingMessages, lang);
   const ids = steps.map((s) => s.id);
-  const [i, go] = useStepParam(ids);
+  const [i, go] = useStepParam(ids, initialStep, onStepChange);
   const step = steps[i];
   const last = i === steps.length - 1;
   if (!step) return null;

@@ -1,3 +1,15 @@
+/**
+ * Map2D.tsx: a flat choropleth, a map where each region is shaded by its value.
+ *
+ * Context: a chart of @apds/charts for data that belongs to places (a region, a province, a
+ * district). The app supplies the outlines and the values; this component never fetches anything,
+ * so it works offline and in tests.
+ * What it implements: Map2D projects the regions into an SVG box (map2dModel.ts), fills each one
+ * with a heat colour from its value, and shows the name and value on hover or focus. Regions are
+ * focusable, and the table twin comes from ChartShell.
+ * Gotcha: rings are plain [longitude, latitude] pairs. The first ring is the outline and the rest
+ * are holes, drawn with the even-odd rule.
+ */
 // biome-ignore-all lint/a11y: SVG regions carry explicit roles, labels and keyboard handlers
 import { useMemo, useState } from 'react';
 import { ChartShell } from './ChartShell';

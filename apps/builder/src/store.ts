@@ -1,3 +1,16 @@
+/**
+ * store.ts: the builder's central state, with undo and redo, the selection and the clipboard.
+ *
+ * Where it lives: apps/builder/src. Read by almost every panel through the useBuilder hook.
+ * Problem: many panels change the same page (canvas drags, the inspector, the layer tree, keyboard
+ * shortcuts). They need one shared truth and a safe way to step back after a mistake.
+ * What it does: keeps the current Project, a past and future stack for undo and redo (up to LIMIT
+ * steps), the selected node id, the device width and the clipboard. Each action (add, move,
+ * duplicate, setProps...) builds the next tree with model.ts and commits it. Commits with the same
+ * coalesceKey within a short time merge into one history step, so typing does not create a step
+ * per letter.
+ * Gotcha: call the actions, never assign to the state directly, or the history will miss the change.
+ */
 import { create } from 'zustand';
 import {
   type BNode,

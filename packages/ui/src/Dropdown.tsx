@@ -1,3 +1,16 @@
+/**
+ * Dropdown.tsx: a button that opens a small menu of actions.
+ *
+ * Where it lives: packages/ui, the shared kit imported from @apds/ui by every app. It is the
+ * compact way to put several related actions behind one control, such as a "More" menu.
+ *
+ * What it gives you: a labelled trigger (with an optional icon and a chevron) and a list of
+ * items, each with an id, a label, an optional icon, a danger flag for destructive actions,
+ * and an onSelect handler. align chooses which edge of the trigger the menu opens from.
+ *
+ * Worth knowing: the arrow and Escape keys are handled on the wrapper, so keyboard users can
+ * move through the menu without a mouse. The menu is plain markup, not a portal.
+ */
 import { ChevronDown } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { Button } from './Button';

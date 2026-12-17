@@ -1,0 +1,173 @@
+/* Chakra UI default look recreated with plain CSS: not the real package. */
+.chakra {
+  --chakra-bg: light-dark(#fff, #1a202c);
+  --chakra-fg: light-dark(#1a202c, rgba(255, 255, 255, 0.92));
+  --chakra-primary: light-dark(#3182ce, #90cdf4);
+  --chakra-primary-fg: light-dark(#fff, #1a202c);
+  --chakra-primary-hover: light-dark(#2b6cb0, #63b3ed);
+  --chakra-border: light-dark(#e2e8f0, rgba(255, 255, 255, 0.16));
+  --chakra-hover: light-dark(#edf2f7, rgba(255, 255, 255, 0.08));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  color: var(--chakra-fg);
+  background: var(--chakra-bg);
+}
+.chakra-btn {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--chakra-primary);
+  color: var(--chakra-primary-fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.chakra-btn:hover {
+  background: var(--chakra-primary-hover);
+}
+.chakra-btn[data-v="outline"] {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1px var(--chakra-border);
+}
+.chakra-btn[data-v="outline"]:hover,
+.chakra-btn[data-v="ghost"]:hover {
+  background: var(--chakra-hover);
+}
+.chakra-btn[data-v="ghost"] {
+  background: transparent;
+  color: inherit;
+}
+.chakra-btn:focus-visible,
+.chakra-switch:focus-visible {
+  outline: 3px solid rgba(66, 153, 225, 0.6);
+  outline-offset: 0;
+}
+.chakra-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.chakra-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--chakra-border);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  transition: all 0.2s;
+}
+.chakra-input::placeholder {
+  color: light-dark(#a0aec0, #718096);
+}
+.chakra-input:hover {
+  border-color: light-dark(#cbd5e0, rgba(255, 255, 255, 0.24));
+}
+.chakra-input:focus {
+  outline: 0;
+  border-color: #3182ce;
+  box-shadow: 0 0 0 1px #3182ce;
+}
+.chakra-menu {
+  position: relative;
+  display: inline-block;
+}
+.chakra-menu-list {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 14rem;
+  padding: 8px 0;
+  border: 1px solid var(--chakra-border);
+  border-radius: 6px;
+  background: var(--chakra-bg);
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.12),
+    0 4px 6px -2px rgba(0, 0, 0, 0.06);
+}
+.chakra-menu-list button {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.chakra-menu-list button:hover,
+.chakra-menu-list button:focus-visible {
+  background: var(--chakra-hover);
+  outline: 0;
+}
+.chakra-modal {
+  width: min(448px, 90vw);
+  padding: 16px 24px 24px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--chakra-bg);
+  color: var(--chakra-fg);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+.chakra-modal::backdrop {
+  background: rgba(0, 0, 0, 0.48);
+}
+.chakra-modal h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.chakra-modal p {
+  margin: 0;
+}
+.chakra-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+.chakra-badge {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: light-dark(#bee3f8, rgba(66, 153, 225, 0.16));
+  color: light-dark(#2a4365, #90cdf4);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.chakra-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: light-dark(#cbd5e0, #4a5568);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.chakra-switch[aria-checked="true"] {
+  background: light-dark(#3182ce, #63b3ed);
+}
+.chakra-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.chakra-switch[aria-checked="true"]::after {
+  transform: translateX(16px);
+}

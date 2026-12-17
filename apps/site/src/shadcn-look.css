@@ -148,3 +148,40 @@
   margin-top: 0.75rem;
   accent-color: var(--sh-primary);
 }
+.sh-gap {
+  gap: 0.5rem;
+}
+.sh-icon {
+  width: 2.25rem;
+  padding: 0;
+}
+.sh-btn:disabled,
+.sh-input:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.sh-spin {
+  animation: sh-spin 1s linear infinite;
+}
+@keyframes sh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sh-err {
+  margin: 0.375rem 0 0;
+  color: light-dark(#ef4444, #f87171);
+  font-size: 0.8rem;
+}
+.sh-input[data-bad] {
+  border-color: light-dark(#ef4444, #f87171);
+}
+.sh-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sh-mute {
+  color: var(--sh-mute);
+  font-variant-numeric: tabular-nums;
+}

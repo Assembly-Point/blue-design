@@ -1,3 +1,16 @@
+/**
+ * Glass.tsx: the "liquid glass" panel used for floating surfaces.
+ *
+ * Where it lives: packages/ui, one of the visual building blocks every app shares. Use it
+ * for panels and cards that should look like frosted glass over the page behind them.
+ *
+ * What it gives you: a plain div that takes the apds-glass class (blur, a bright rim and a
+ * specular highlight, all defined in the theme CSS). On every pointer move it writes the
+ * pointer position into the --mx and --my CSS variables, so the highlight follows the cursor.
+ *
+ * Worth knowing: it only sets two CSS variables and forwards every other prop, so it is safe
+ * to add classes, handlers and refs to it. Your own onPointerMove still runs.
+ */
 import type { HTMLAttributes } from 'react';
 import { cn } from './cn';
 

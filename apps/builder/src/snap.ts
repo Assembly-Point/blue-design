@@ -1,3 +1,16 @@
+/**
+ * snap.ts: the maths behind "it lines up", used while dragging on the canvas.
+ *
+ * Where it lives: apps/builder/src, pure functions with no React, called by Canvas.tsx while a
+ * drag is in progress and by the drop logic in Canvas to pick a slot.
+ * Problem: free dragging makes pages look sloppy. Designers want things to lock to a grid and to
+ * the edges and centres of neighbouring elements, with a visible guide, like in a design tool.
+ * What it does: snapRect() moves a rectangle onto the 8 px GRID or onto a nearby edge or centre
+ * within THRESHOLD (6 px), and returns the guide lines to draw. insertionIndex() finds where a
+ * dragged item would land in a list of siblings.
+ * Gotcha: the numbers are in canvas pixels, not screen pixels, so a zoomed view still snaps at the
+ * same spacing. Change GRID or THRESHOLD in one place only.
+ */
 export interface Rect {
   x: number;
   y: number;

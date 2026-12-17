@@ -1,4 +1,16 @@
-// Design tokens for the designed page (not the builder chrome). One source for canvas, preview and export.
+/**
+ * tokens.ts: the colour, type and spacing tokens of the page being designed (not the builder's own look).
+ *
+ * Where it lives: apps/builder/src. The Canvas, the live preview and the exported HTML all read
+ * from here, so a page looks the same in all three places.
+ * Problem: a designer picks a theme (light or dark) and a skin (apds, paper, mono), and every
+ * element must follow. Keeping one copy of each colour stops the three outputs drifting apart.
+ * What it does: PALETTES holds the values for each skin and theme. tokenVars() returns them as CSS
+ * variables for the Canvas, tokenStylesheet() writes a full stylesheet for an export, and
+ * ELEMENT_CSS adds the shared element rules.
+ * Gotcha: this is for the designed page only. The builder's own chrome uses the design system
+ * from packages/ui, so do not style the builder UI from here.
+ */
 export type Theme = 'light' | 'dark';
 export type Skin = 'apds' | 'paper' | 'mono';
 export const SKINS: Skin[] = ['apds', 'paper', 'mono'];

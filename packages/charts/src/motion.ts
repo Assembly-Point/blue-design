@@ -1,3 +1,16 @@
+/**
+ * motion.ts: lets charts follow the app's adaptive performance mode.
+ *
+ * Context: every APDS app detects weak devices and switches to economy mode (fewer animations,
+ * lighter effects). The detection lives in @apds/adaptive. Charts must respect it without each
+ * chart re-implementing the rules.
+ * What it implements: useChartMotion, a hook that reads the current perf profile and returns
+ * three things: whether to animate at all, a duration helper for animations, and a helper that
+ * stretches polling intervals on weaker devices. Charts such as the demos use pollMs to slow
+ * their refresh rate.
+ * Gotcha: in economy mode animate is false, so charts should draw their final state at once
+ * rather than skipping drawing.
+ */
 import { toChartMotion, toPollInterval, usePerfProfile } from '@apds/adaptive';
 
 export interface ChartMotion {

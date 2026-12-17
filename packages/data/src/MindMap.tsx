@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { type MindNode, layoutMindMap } from './mindmap-model';
+import { layoutMindMap, type MindNode } from './mindmap-model';
 
 export interface MindMapLabels {
   title: string;

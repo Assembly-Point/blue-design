@@ -1,4 +1,18 @@
 /**
+ * cursor.ts: the pointer engine that makes spinners react to the mouse.
+ *
+ * Where it lives: packages/ui. Spinner.tsx calls trackCursor on each loader, so a loader
+ * can follow, avoid, tilt, orbit or point at the cursor. It is a pure visual helper.
+ *
+ * What it gives you: trackCursor(el, mode, kind) watches the pointer near an element and
+ * writes the result as CSS variables on it, so the CSS does the animation. poseFor() works
+ * out the position for one mode, and outlinePos() gives a point on the outline for the
+ * trace mode. It returns a function that stops tracking, for use in effects.
+ *
+ * Worth knowing: the mode is read through a getter on every frame, so the spinner can change
+ * mode without being re-created. Keep the list of modes in sync with SPINNER_CURSOR.
+ */
+/**
  * How a spinner reacts to the pointer.
  * follow/attract/avoid/orbit move it, tilt/grow reshape it, and the rest drive CSS variables:
  * aim turns it to face the cursor, axis spins it about the axis pointing at the cursor,

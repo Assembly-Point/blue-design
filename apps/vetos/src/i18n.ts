@@ -4,12 +4,20 @@ const NBSP = ' ';
 
 const fr = {
   title: 'Vetos',
-  gallery: 'Galerie',
+  gallery: 'Réviser',
   summary: 'Sommaire',
   decisions: 'Décisions',
   changelog: 'Nouveautés',
   commandPlaceholder: 'Tapez une commande',
   commands: 'Commandes (Ctrl+K)',
+  display: 'Affichage',
+  reviewHelp:
+    'Chaque écran est une option de design. Garder pour l’adopter, Veto pour l’écarter, Peut-être pour décider plus tard. Vos réponses décident de ce qui reste dans le système de design.',
+  variantWord: 'Variante',
+  toGo: 'restantes',
+  addComment: 'Ajouter un commentaire',
+  allDone: 'Tout est jugé.',
+  seeSummary: 'Voir le sommaire',
   layer: 'Couche',
   allLayers: 'Toutes',
   undecided: 'Sans décision',
@@ -59,12 +67,20 @@ export type MessageKey = keyof typeof fr;
 
 const en: Record<MessageKey, string> = {
   title: 'Vetos',
-  gallery: 'Gallery',
+  gallery: 'Review',
   summary: 'Summary',
   decisions: 'Decisions',
   changelog: 'Changelog',
   commandPlaceholder: 'Type a command',
   commands: 'Commands (Ctrl+K)',
+  display: 'Display',
+  reviewHelp:
+    'Each screen is a design option. Keep to adopt it, Veto to drop it, Maybe to decide later. Your answers decide what stays in the design system.',
+  variantWord: 'Variant',
+  toGo: 'to go',
+  addComment: 'Add a comment',
+  allDone: 'Everything is judged.',
+  seeSummary: 'See the summary',
   layer: 'Layer',
   allLayers: 'All',
   undecided: 'Undecided',

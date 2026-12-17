@@ -1,5 +1,5 @@
 import { BatteryLeaf, PerformanceSettings } from '@apds/adaptive';
-import { useTheme } from '@apds/tokens';
+import { ThemePicker } from '@apds/tokens';
 import {
   Bug,
   Database,
@@ -8,10 +8,8 @@ import {
   Info,
   Keyboard,
   Languages,
-  Moon,
   Palette,
   Search,
-  Sun,
   Terminal,
   Trash2,
 } from 'lucide-react';
@@ -79,36 +77,12 @@ export function settingsIndex(t: (k: MsgKey) => string): SettingEntry[] {
 
 function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
   const t = useT();
-  const theme = useTheme();
   const [flags, setFlag] = useFlags();
   const [exp, setExp] = useState(false);
   const [del, setDel] = useState(false);
   switch (id) {
     case 'appearance':
-      return (
-        <div>
-          <Row icon={<Palette size={16} />} label={t('theme')}>
-            <fieldset
-              className="aps-fs"
-              aria-label={t('theme')}
-              style={{ display: 'flex', gap: 4 }}
-            >
-              <Btn
-                icon={<Sun size={16} />}
-                label={t('themeLight')}
-                aria-pressed={theme.resolvedMode === 'light'}
-                onClick={() => theme.setMode('light')}
-              />
-              <Btn
-                icon={<Moon size={16} />}
-                label={t('themeDark')}
-                aria-pressed={theme.resolvedMode === 'dark'}
-                onClick={() => theme.setMode('dark')}
-              />
-            </fieldset>
-          </Row>
-        </div>
-      );
+      return <ThemePicker variant="list" locale={p.lang} />;
     case 'performance':
       return <PerformanceSettings />;
     case 'language':

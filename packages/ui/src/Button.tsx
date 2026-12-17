@@ -1,3 +1,18 @@
+/**
+ * Button.tsx: the shared button every APDS app uses.
+ *
+ * Where it lives: packages/ui, the component kit that the apps (Folding, Hexalt, Storage,
+ * Blue List and the others) import from @apds/ui. Buttons are the most used control, so
+ * they are built once here and coloured from the theme tokens.
+ *
+ * What it gives you: five looks (primary, secondary, ghost, danger, pearl), an icon slot
+ * (APDS puts an icon on every button), and a loading state that swaps the icon for a small
+ * Spinner while the button stays disabled and marked aria-busy.
+ *
+ * Worth knowing: a button without children is icon-only, so it needs an aria-label. Each
+ * press calls ripple() from ripple.ts: mouse clicks ripple from the pointer, keyboard presses
+ * ripple from the centre.
+ */
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from './cn';
 import { ripple } from './ripple';

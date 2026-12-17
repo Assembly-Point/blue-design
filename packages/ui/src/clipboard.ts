@@ -1,3 +1,17 @@
+/**
+ * clipboard.ts: copying text to the clipboard, the same way in every app.
+ *
+ * Where it lives: packages/ui. Any "Copy" button (a link, a code block, an id) imports it
+ * from @apds/ui, so the fallback logic is written once.
+ *
+ * What it gives you: copyText(text) resolves true or false. It uses the async Clipboard API
+ * first, and falls back to a hidden textarea and execCommand('copy') in insecure contexts or
+ * older webviews, where the async API is missing or denied. useCopy() wraps it in a hook
+ * with a copied or failed state that resets after 1.8 seconds, so the button can show a tick.
+ *
+ * Worth knowing: copyText never throws. Always check the boolean it returns and tell the
+ * person when it failed.
+ */
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /** Copy text to the clipboard. Resolves true on success, false when denied or unavailable. */

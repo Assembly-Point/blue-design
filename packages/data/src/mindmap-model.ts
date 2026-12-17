@@ -16,11 +16,7 @@ export interface MindPlaced {
 }
 
 /** Lays out nodes; `colW` and `rowH` are the grid steps in pixels. Unknown parents become roots. */
-export function layoutMindMap(
-  nodes: readonly MindNode[],
-  colW = 200,
-  rowH = 48,
-): MindPlaced[] {
+export function layoutMindMap(nodes: readonly MindNode[], colW = 200, rowH = 48): MindPlaced[] {
   const ids = new Set(nodes.map((n) => n.id));
   const kids = new Map<string | undefined, MindNode[]>();
   for (const n of nodes) {
@@ -35,7 +31,14 @@ export function layoutMindMap(
     const children = kids.get(n.id) ?? [];
     const startRow = row;
     if (children.length === 0) {
-      out.push({ id: n.id, title: n.title, depth, x: depth * colW, y: row * rowH, parent: n.parent });
+      out.push({
+        id: n.id,
+        title: n.title,
+        depth,
+        x: depth * colW,
+        y: row * rowH,
+        parent: n.parent,
+      });
       row += 1;
       return;
     }
@@ -44,7 +47,14 @@ export function layoutMindMap(
     const last = out.find((p) => p.id === children[children.length - 1]?.id);
     const y0 = first?.y ?? startRow * rowH;
     const y1 = last?.y ?? y0;
-    out.push({ id: n.id, title: n.title, depth, x: depth * colW, y: (y0 + y1) / 2, parent: n.parent });
+    out.push({
+      id: n.id,
+      title: n.title,
+      depth,
+      x: depth * colW,
+      y: (y0 + y1) / 2,
+      parent: n.parent,
+    });
   };
   const seen = new Set<string>();
   for (const r of kids.get(undefined) ?? []) walk(r, 0, seen);

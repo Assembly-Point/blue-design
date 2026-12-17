@@ -1,3 +1,15 @@
+/**
+ * BarChart.tsx: bar charts for comparing a few categories, as vertical bars or as a ranked list.
+ *
+ * Context: a chart from @apds/charts, placed inside ChartShell so it gets the title, the
+ * data-table twin and the legend frame that every chart shares.
+ * What it implements: BarChart draws SVG columns on a nice-number value axis, with rounded data
+ * ends, one colour and a tooltip per bar; each bar is focusable so keyboard users get the same
+ * information. BarList is the phone-friendly alternative: horizontal HTML bars whose labels wrap.
+ * Why: long labels fit better in a list, and the list needs no fixed width. The sizes come from
+ * useResizeObserver, so the chart redraws when its container changes.
+ * Gotcha: the axis top is taken from niceTicks, so an all-zero data set still shows a 0 to 1 axis.
+ */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { useState } from 'react';
 import { ChartShell } from './ChartShell';

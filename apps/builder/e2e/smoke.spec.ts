@@ -1,3 +1,14 @@
+/**
+ * smoke.spec.ts: the one end-to-end check that the APDS Builder still does its core job.
+ *
+ * Where it lives: apps/builder/e2e, run by Playwright with playwright.config.ts.
+ * Problem: unit tests cannot prove that a drag from the palette really lands on the canvas, or
+ * that the export downloads a file. This test proves both in a real browser.
+ * What it does: clears the saved project in IndexedDB so the run starts empty, drags a button
+ * onto the canvas, exports the page as HTML, and checks the downloaded file contains that button.
+ * Gotcha: it wipes the builder's local save first, so it is safe on a fresh profile but will
+ * erase a page you were building in the same browser.
+ */
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 

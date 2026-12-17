@@ -1,3 +1,14 @@
+/**
+ * ui-messages.ts: the strings that belong to the i18n package itself (the language switcher)
+ *
+ * Context: the LanguageSwitcher shows its own labels ("Français", "Switch to English") and those
+ * labels must be translated like any other text, so they live in a catalog here. An app that
+ * copies this file as a model gets the expected shape: French first, English with the same keys.
+ * What it implements: uiMessages declares the six switcher strings in both languages, and useUiT
+ * is the hook the switcher uses to read them in the current language.
+ * Gotcha: the labels "Français" and "English" are the same in both catalogs on purpose, because
+ * each language is always shown in its own name.
+ */
 import { createI18n } from './context';
 import { defineMessages } from './messages';
 

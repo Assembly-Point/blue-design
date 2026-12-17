@@ -1,4 +1,14 @@
-// The one fetch wrapper for JSON APIs: same-origin cookies, JSON in and out, errors as ApiError.
+/**
+ * api.ts: the one fetch wrapper for JSON APIs, used by every app to talk to the Worker
+ *
+ * Context: the apps call the Hono API on the Worker under /design/api. Every request goes
+ * through this helper so cookies, JSON encoding and error handling are identical everywhere.
+ * What it gives you: createApiCall(base) returns a typed `call(path, init)`. Pass `json` to send
+ * a JSON body; the response is parsed for you, and 204 No Content resolves to undefined.
+ * Failure is always an ApiError carrying the HTTP status and the server's `{ error }` message,
+ * so UI code can branch on `err.status` (for example 401 or 422) instead of parsing text.
+ * Gotcha: the default calls the global fetch lazily, so tests can swap it or pass their own.
+ */
 export class ApiError extends Error {
   constructor(
     readonly status: number,

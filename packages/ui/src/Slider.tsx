@@ -1,5 +1,20 @@
+/**
+ * Slider.tsx: the shared range slider with a label, an icon and the current value.
+ *
+ * Where it lives: packages/ui, used by every app that needs a numeric setting (volume,
+ * blur, speed, quality). The look follows the theme, so sliders match in light and dark.
+ *
+ * What it gives you: a labelled native range input with an optional icon, the value shown
+ * at the end, and a format function to print it (for example adding a percent sign). It is
+ * controlled: you pass value and onChange, and it stores nothing itself.
+ *
+ * Worth knowing: keyboard support (arrows, Home, End, PageUp, PageDown) comes from the
+ * browser's native range input, so do not replace it with a custom widget without
+ * keeping those keys.
+ */
 import { type ReactNode, useId } from 'react';
 import { cn } from './cn';
+import { sliderPercent } from './sliderMath';
 
 export interface SliderProps {
   label: string;
@@ -29,8 +44,7 @@ export function Slider({
   className,
 }: SliderProps) {
   const id = useId();
-  const span = max - min || 1;
-  const pct = Math.min(100, Math.max(0, ((value - min) / span) * 100));
+  const pct = sliderPercent(value, min, max);
   const shown = format ? format(value) : String(value);
   return (
     <div className={cn('flex flex-col gap-1', className)}>

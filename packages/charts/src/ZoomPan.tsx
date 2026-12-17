@@ -1,3 +1,14 @@
+/**
+ * ZoomPan.tsx: a wrapper that adds zoom and pan gestures to any chart or graph.
+ *
+ * Context: the charts and the node editor of @apds/charts need the same gestures, so they share
+ * this one wrapper instead of each handling wheel, pinch, drag and keys on its own.
+ * What it implements: ZoomPan listens for Ctrl or Cmd plus the wheel and for pinch to zoom, drags
+ * to pan, and keys (plus, minus, arrows, zero) when focused. It reports the change through the
+ * onZoom, onPan and onReset callbacks and leaves the actual maths to the chart.
+ * Gotcha: a plain wheel is left alone on purpose, so the page keeps scrolling past the chart.
+ * The optional onKey runs first and can claim a key by returning true.
+ */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { type KeyboardEvent, type ReactNode, useEffect, useRef } from 'react';
 import { pinchDistance, wheelFactor, wheelZooms, zoomKey } from './zoom';
