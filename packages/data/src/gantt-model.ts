@@ -12,7 +12,7 @@
  * GanttBar.offset counts days from the range start, and span is at least 1 day.
  */
 /** Pure Gantt geometry: day offsets and bar spans. No React import. */
-import { parseIso } from './board-model';
+import { addDays, isoDate, parseIso } from './board-model';
 
 export interface GanttTask {
   id: string;
@@ -59,6 +59,32 @@ export function ganttRange(tasks: readonly GanttTask[]): { start: Date; days: nu
   const start = new Date(min);
   const end = new Date(max);
   return { start, days: daysBetween(start, end) + 1 };
+}
+
+/** Which end of a bar a resize drags: its first day or its last day. */
+export type BarEdge = 'start' | 'end';
+
+/** Shift a task by whole days, keeping its length. Zero days returns the same task object. */
+export function moveBar(task: GanttTask, days: number): GanttTask {
+  const n = Math.round(days);
+  if (n === 0 || !Number.isFinite(n)) return task;
+  const next: GanttTask = { ...task, start: isoDate(addDays(parseIso(task.start), n)) };
+  if (task.end) next.end = isoDate(addDays(parseIso(task.end), n));
+  return next;
+}
+
+/** Drag one edge by whole days. The other edge stays put and the bar never shrinks below one day. */
+export function resizeBar(task: GanttTask, edge: BarEdge, days: number): GanttTask {
+  const n = Math.round(days);
+  if (n === 0 || !Number.isFinite(n)) return task;
+  const start = parseIso(task.start);
+  const end = parseIso(task.end ?? task.start);
+  if (edge === 'start') {
+    const moved = addDays(start, n);
+    return { ...task, start: isoDate(moved.getTime() > end.getTime() ? end : moved) };
+  }
+  const moved = addDays(end, n);
+  return { ...task, end: isoDate(moved.getTime() < start.getTime() ? start : moved) };
 }
 
 export function ganttBars(tasks: readonly GanttTask[], rangeStart: Date): GanttBar[] {

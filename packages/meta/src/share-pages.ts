@@ -35,8 +35,36 @@ interface PageCopy {
 /** Hand-written copy for the main pages. Other routes fall back to fallbackCopy. */
 const PAGE_COPY: Record<string, PageCopy> = {
   '': {
-    title: { fr: 'Assembly Point Design System', en: 'Assembly Point Design System' },
+    title: { fr: 'Assembly Point : système de design', en: 'Assembly Point Design System' },
     description: SITE_DESCRIPTION,
+  },
+  tests: {
+    title: { fr: 'Tests', en: 'Tests' },
+    description: {
+      fr: 'Résultats des tests et vérifications de l’APDS.',
+      en: 'Test results and checks for APDS.',
+    },
+  },
+  'about/brand': {
+    title: { fr: 'Marque', en: 'Brand' },
+    description: {
+      fr: 'Logo, couleurs et identité de l’Assembly Point Design System.',
+      en: 'Logo, colours and identity of the Assembly Point Design System.',
+    },
+  },
+  'about/credits': {
+    title: { fr: 'Crédits', en: 'Credits' },
+    description: {
+      fr: 'Les auteurs et les bibliothèques qui font vivre l’APDS.',
+      en: 'The authors and libraries behind APDS.',
+    },
+  },
+  'about/licenses': {
+    title: { fr: 'Licences', en: 'Licences' },
+    description: {
+      fr: 'Licences des bibliothèques utilisées par l’APDS.',
+      en: 'Licences of the libraries used by APDS.',
+    },
   },
   wiki: {
     title: { fr: 'Wiki', en: 'Wiki' },

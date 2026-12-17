@@ -55,6 +55,12 @@ const control =
   'inline-flex items-center gap-2 border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-surface-fill)] text-[var(--ap-text)] text-[length:var(--ap-text-sm)] rounded-[var(--ap-radius-md)] px-3 py-2 cursor-pointer transition-colors duration-[var(--ap-dur-fast)] hover:bg-[var(--ap-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-focus)]';
 const selected =
   'aria-pressed:bg-[var(--ap-accent-soft)] aria-pressed:border-[var(--ap-accent)] aria-pressed:text-[var(--ap-text)]';
+// A segmented control: a muted track holds every option, and the chosen one is a solid accent
+// pill, so the current value is readable at a glance in every skin, mode and scale.
+const track =
+  'inline-flex max-w-full flex-wrap gap-1 rounded-[var(--ap-radius-md)] border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-hover)] p-1 m-0 min-w-0';
+const segment =
+  'inline-flex items-center gap-2 rounded-[var(--ap-radius-sm)] border-0 bg-transparent px-3 py-1.5 text-[length:var(--ap-text-sm)] font-medium text-[var(--ap-text-muted)] cursor-pointer transition-colors duration-[var(--ap-dur-fast)] hover:text-[var(--ap-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-focus)] aria-pressed:bg-[var(--ap-accent-solid)] aria-pressed:text-[var(--ap-accent-text)] aria-pressed:shadow-[var(--ap-shadow-sm)]';
 
 interface Opt<V> {
   value: V;
@@ -73,25 +79,44 @@ function Radios<V extends string | number>(props: {
   return (
     <fieldset
       aria-label={label}
-      className={`m-0 min-w-0 border-0 p-0 flex gap-2 ${layout === 'column' ? 'flex-col items-stretch' : 'flex-wrap'}`}
+      className={
+        layout === 'column' ? 'm-0 flex min-w-0 flex-col gap-2 border-0 p-0' : `${track} w-fit`
+      }
     >
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          aria-pressed={o.value === value}
-          className={`${control} ${selected}`}
-          onClick={() => onChange(o.value)}
-        >
-          {o.icon}
-          {o.label}
-          {o.value === value && layout === 'column' ? (
-            <span className="ml-auto">
-              <CheckIcon />
-            </span>
-          ) : null}
-        </button>
-      ))}
+      {options.map((o) => {
+        const on = o.value === value;
+        if (layout === 'column') {
+          return (
+            <button
+              key={o.value}
+              type="button"
+              aria-pressed={on}
+              className={`${control} ${selected}`}
+              onClick={() => onChange(o.value)}
+            >
+              {o.icon}
+              {o.label}
+              {on ? (
+                <span className="ml-auto">
+                  <CheckIcon />
+                </span>
+              ) : null}
+            </button>
+          );
+        }
+        return (
+          <button
+            key={o.value}
+            type="button"
+            aria-pressed={on}
+            className={segment}
+            onClick={() => onChange(o.value)}
+          >
+            {o.icon}
+            {o.label}
+          </button>
+        );
+      })}
     </fieldset>
   );
 }
@@ -168,7 +193,7 @@ export function ThemePicker({
             key={s}
             type="button"
             aria-pressed={s === theme.skin}
-            className={`${control} ${selected} flex-col`}
+            className={`${control} ${selected} flex-col aria-pressed:border-[var(--ap-accent)] aria-pressed:ring-2 aria-pressed:ring-[var(--ap-accent)]`}
             onClick={() => theme.set({ skin: s })}
           >
             <Swatch skin={s} />

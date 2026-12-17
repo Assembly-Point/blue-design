@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { type GanttTask, ganttBars, ganttRange, ganttTicks, ganttTodayOffset } from './gantt-model';
+import {
+  type GanttTask,
+  ganttBars,
+  ganttRange,
+  ganttTicks,
+  ganttTodayOffset,
+  moveBar,
+  resizeBar,
+} from './gantt-model';
 
 const tasks: GanttTask[] = [
   { id: 'a', title: 'Design', start: '2026-01-05', end: '2026-01-09', progress: 0.5 },
@@ -22,6 +30,51 @@ describe('ganttRange', () => {
 
   it('counts a task without end as one day', () => {
     expect(ganttRange([{ id: 'x', title: 'One', start: '2026-03-01' }])?.days).toBe(1);
+  });
+});
+
+describe('moveBar', () => {
+  const task: GanttTask = { id: 'a', title: 'Design', start: '2026-01-05', end: '2026-01-09' };
+
+  it('shifts both dates by whole days and keeps the length', () => {
+    expect(moveBar(task, 3)).toMatchObject({ start: '2026-01-08', end: '2026-01-12' });
+    expect(moveBar(task, -5)).toMatchObject({ start: '2025-12-31', end: '2026-01-04' });
+  });
+
+  it('is a no-op for zero days, returning the same task', () => {
+    expect(moveBar(task, 0)).toBe(task);
+  });
+
+  it('moves a task without end and keeps it without end', () => {
+    expect(moveBar({ id: 'x', title: 'One', start: '2026-03-01' }, 2)).toEqual({
+      id: 'x',
+      title: 'One',
+      start: '2026-03-03',
+    });
+  });
+});
+
+describe('resizeBar', () => {
+  const task: GanttTask = { id: 'a', title: 'Design', start: '2026-01-05', end: '2026-01-09' };
+
+  it('moves the end edge and keeps the start', () => {
+    expect(resizeBar(task, 'end', 2)).toMatchObject({ start: '2026-01-05', end: '2026-01-11' });
+    expect(resizeBar(task, 'end', -2)).toMatchObject({ start: '2026-01-05', end: '2026-01-07' });
+  });
+
+  it('moves the start edge and keeps the end', () => {
+    expect(resizeBar(task, 'start', 2)).toMatchObject({ start: '2026-01-07', end: '2026-01-09' });
+    expect(resizeBar(task, 'start', -1)).toMatchObject({ start: '2026-01-04', end: '2026-01-09' });
+  });
+
+  it('never makes the end come before the start', () => {
+    expect(resizeBar(task, 'end', -10)).toMatchObject({ start: '2026-01-05', end: '2026-01-05' });
+    expect(resizeBar(task, 'start', 10)).toMatchObject({ start: '2026-01-09', end: '2026-01-09' });
+  });
+
+  it('is a no-op for zero days, returning the same task', () => {
+    expect(resizeBar(task, 'start', 0)).toBe(task);
+    expect(resizeBar(task, 'end', 0)).toBe(task);
   });
 });
 
