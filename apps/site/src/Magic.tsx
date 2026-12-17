@@ -36,6 +36,8 @@ import {
   Wand2,
 } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
+import { useMagicT } from './catalog.magic';
+import { useSiteT } from './i18n';
 
 const H2 = ({ children }: { children: ReactNode }) => (
   <h2 className="mt-10 mb-1 text-xl font-semibold">{children}</h2>
@@ -47,43 +49,53 @@ const Stage = ({ children, className = '' }: { children: ReactNode; className?: 
   <div className={`rounded-apds border border-line bg-panel p-5 ${className}`}>{children}</div>
 );
 
-const NEXT: { name: string; text: string; built: boolean }[] = [
+const NEXT = [
   {
-    name: 'Ripple',
-    text: 'Every button ripples from the press and bounces off its edges.',
+    title: 'Site.Magic.Next.Ripple.Title',
+    text: 'Site.Magic.Next.Ripple.Description',
     built: true,
   },
   {
-    name: 'Magic outline',
-    text: 'A pearl, sparkling border for anything that listens.',
+    title: 'Site.Magic.Next.MagicOutline.Title',
+    text: 'Site.Magic.Next.MagicOutline.Description',
     built: true,
   },
-  { name: 'Pearl', text: 'An iridescent surface with a gloss sweep.', built: true },
+  { title: 'Site.Magic.Next.Pearl.Title', text: 'Site.Magic.Next.Pearl.Description', built: true },
   {
-    name: 'Liquid glass',
-    text: 'Blurred panels with a bright rim and a light that follows you.',
-    built: true,
-  },
-  { name: 'Shimmer', text: 'A glint that passes over text that is working or new.', built: true },
-  {
-    name: 'Particles',
-    text: 'Sparkles, confetti, fireworks, snow, embers: local or full screen.',
+    title: 'Site.Magic.Next.LiquidGlass.Title',
+    text: 'Site.Magic.Next.LiquidGlass.Description',
     built: true,
   },
   {
-    name: 'Glass dialogs and menus',
-    text: 'Popups become liquid glass over a softly blurred page.',
+    title: 'Site.Magic.Next.Shimmer.Title',
+    text: 'Site.Magic.Next.Shimmer.Description',
     built: true,
   },
   {
-    name: 'Pearl focus ring',
-    text: 'Keyboard focus draws a soft pearl halo on every control.',
+    title: 'Site.Magic.Next.Particles.Title',
+    text: 'Site.Magic.Next.Particles.Description',
     built: true,
   },
-  { name: 'Listening orb', text: 'A pearl orb that breathes with your voice.', built: true },
-];
+  {
+    title: 'Site.Magic.Next.GlassPopups.Title',
+    text: 'Site.Magic.Next.GlassPopups.Description',
+    built: true,
+  },
+  {
+    title: 'Site.Magic.Next.PearlFocus.Title',
+    text: 'Site.Magic.Next.PearlFocus.Description',
+    built: true,
+  },
+  {
+    title: 'Site.Magic.Next.ListeningOrb.Title',
+    text: 'Site.Magic.Next.ListeningOrb.Description',
+    built: true,
+  },
+] as const;
 
 export function Magic() {
+  const t = useMagicT();
+  const site = useSiteT();
   const [listening, setListening] = useState(false);
   const [saved, setSaved] = useState(false);
   const [dialog, setDialog] = useState(false);
@@ -97,45 +109,47 @@ export function Magic() {
 
   return (
     <>
-      <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">Magic</h1>
-      <p className="m-0 mb-2 text-[1.0625rem] text-mute">
-        Where our UIs are going: clean, minimal, pearlescent, with a little glimmer. Everything here
-        is live.
-      </p>
+      <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">
+        {site('Site.Page.Magic.Title')}
+      </h1>
+      <p className="m-0 mb-2 text-[1.0625rem] text-mute">{t('Site.Magic.Description')}</p>
 
-      <H2>Ripple</H2>
-      <Note>
-        Every button answers a press with a ring from where you pressed. It bounces off the edges.
-        Press them.
-      </Note>
+      <H2>{t('Site.Magic.Ripple.Title')}</H2>
+      <Note>{t('Site.Magic.Ripple.Description')}</Note>
       <Stage className="flex flex-wrap items-center gap-3">
         <Button variant="primary" icon={<Check className="size-4" />}>
-          Primary
+          {t('Site.Magic.Ripple.Primary.Action')}
         </Button>
-        <Button icon={<Sparkles className="size-4" />}>Secondary</Button>
+        <Button icon={<Sparkles className="size-4" />}>
+          {t('Site.Magic.Ripple.Secondary.Action')}
+        </Button>
         <Button variant="ghost" icon={<Wand2 className="size-4" />}>
-          Ghost
+          {t('Site.Magic.Ripple.Ghost.Action')}
         </Button>
         <Button variant="pearl" icon={<Sparkles className="size-4" />}>
-          Pearl
+          {t('Site.Magic.Ripple.Pearl.Action')}
         </Button>
         <Button
           variant="primary"
           className="h-24 w-full sm:w-80"
           icon={<Sparkles className="size-4" />}
         >
-          A big button shows the bounce
+          {t('Site.Magic.Ripple.Big.Action')}
         </Button>
       </Stage>
 
-      <H2>Magic outline</H2>
-      <Note>For anything that listens. Turn on voice and the field comes alive.</Note>
+      <H2>{t('Site.Magic.Outline.Title')}</H2>
+      <Note>{t('Site.Magic.Outline.Description')}</Note>
       <Stage>
         <div className="flex flex-wrap items-end gap-3">
           <Input
             className="min-w-48 flex-1"
-            label="Describe the photo"
-            placeholder={listening ? 'Listening' : 'Type or use your voice'}
+            label={t('Site.Magic.Outline.Photo.Label')}
+            placeholder={
+              listening
+                ? t('Site.Magic.Outline.Listening.Placeholder')
+                : t('Site.Magic.Outline.Idle.Placeholder')
+            }
             magic={listening}
             getLevel={voiceMic.error ? undefined : voiceMic.getLevel}
             icon={<Sparkles className="size-4" />}
@@ -148,17 +162,19 @@ export function Magic() {
           <Button
             variant={listening ? 'pearl' : 'secondary'}
             aria-pressed={listening}
-            aria-label={listening ? 'Stop voice' : 'Start voice'}
+            aria-label={
+              listening ? t('Site.Magic.Outline.Stop.Label') : t('Site.Magic.Outline.Start.Label')
+            }
             icon={listening ? <MicOff className="size-4" /> : <Mic className="size-4" />}
             onClick={() => setListening((v) => !v)}
           >
-            {listening ? 'Stop' : 'Voice'}
+            {listening ? t('Site.Magic.Outline.Stop.Action') : t('Site.Magic.Outline.Voice.Action')}
           </Button>
         </div>
       </Stage>
 
-      <H2>Liquid glass</H2>
-      <Note>Move the pointer over the panel.</Note>
+      <H2>{t('Site.Magic.Glass.Title')}</H2>
+      <Note>{t('Site.Magic.Glass.Description')}</Note>
       <div className="relative overflow-hidden rounded-apds p-6 sm:p-10">
         <div aria-hidden className="absolute inset-0 bg-[#1b1340]" />
         <div
@@ -174,33 +190,34 @@ export function Magic() {
           className="absolute top-8 left-1/2 size-32 rounded-full bg-[#ffd56a] blur-2xl"
         />
         <Glass className="relative mx-auto max-w-sm p-5 text-white">
-          <h3 className="m-0 mb-1 text-base font-semibold">Photo metadata</h3>
-          <p className="m-0 mb-4 text-sm text-white/75">12 photos described. 3 waiting for you.</p>
+          <h3 className="m-0 mb-1 text-base font-semibold">{t('Site.Magic.Glass.Photos.Title')}</h3>
+          <p className="m-0 mb-4 text-sm text-white/75">
+            {t('Site.Magic.Glass.Photos.Description')}
+          </p>
           <div className="flex gap-2">
             <Button variant="pearl" icon={<Check className="size-4" />}>
-              Review
+              {t('Site.Magic.Review.Action')}
             </Button>
             <Button variant="ghost" className="text-white hover:bg-white/15">
-              Later
+              {t('Site.Magic.Later.Action')}
             </Button>
           </div>
         </Glass>
       </div>
 
-      <H2>Shimmer and pearl</H2>
-      <Note>A glint over text that is new or working.</Note>
+      <H2>{t('Site.Magic.Shimmer.Title')}</H2>
+      <Note>{t('Site.Magic.Shimmer.Description')}</Note>
       <Stage className="flex flex-wrap items-center justify-between gap-4">
         <span className="apds-shimmer text-2xl font-bold tracking-tight">
-          Writing your description
+          {t('Site.Magic.Shimmer.Sample.Text')}
         </span>
-        <span className="apds-pearl rounded-full px-3 py-1 text-sm font-medium">New</span>
+        <span className="apds-pearl rounded-full px-3 py-1 text-sm font-medium">
+          {t('Site.Magic.Shimmer.New.State')}
+        </span>
       </Stage>
 
-      <H2>Particles</H2>
-      <Note>
-        One reusable system: local to a box or over the whole screen, a burst or a continuous mood.
-        Click the stage.
-      </Note>
+      <H2>{t('Site.Magic.Particles.Title')}</H2>
+      <Note>{t('Site.Magic.Particles.Description')}</Note>
       <Stage className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-2">
           {PARTICLE_PRESETS.map((id) => (
@@ -237,7 +254,9 @@ export function Magic() {
             icon={<Wand2 className="size-4" />}
             onClick={() => setAmbient((v) => !v)}
           >
-            {ambient ? 'Stop the mood' : 'Keep it going'}
+            {ambient
+              ? t('Site.Magic.Particles.Mood.Stop.Action')
+              : t('Site.Magic.Particles.Mood.Start.Action')}
           </Button>
           <Button
             variant="primary"
@@ -249,10 +268,10 @@ export function Magic() {
               window.setTimeout(() => setSaved(false), 1800);
             }}
           >
-            {saved ? 'Done' : 'Over the whole screen'}
+            {saved ? site('Site.Panel.Done.Action') : t('Site.Magic.Particles.Screen.Action')}
           </Button>
           <label className="flex min-w-48 flex-1 items-center gap-2 text-sm text-mute">
-            Amount
+            {t('Site.Magic.Particles.Amount.Label')}
             <input
               type="range"
               min={0.4}
@@ -266,67 +285,71 @@ export function Magic() {
         </div>
       </Stage>
 
-      <H2>Glass popups and pearl focus</H2>
-      <Note>Dialogs and menus are liquid glass. Press Tab: focus is a soft pearl halo.</Note>
+      <H2>{t('Site.Magic.Popups.Title')}</H2>
+      <Note>{t('Site.Magic.Popups.Description')}</Note>
       <Stage className="flex flex-wrap items-center gap-3">
         <Button
           variant="primary"
           icon={<Sparkles className="size-4" />}
           onClick={() => setDialog(true)}
         >
-          Open a glass dialog
+          {t('Site.Magic.Popups.Open.Action')}
         </Button>
         <Dropdown
-          label="Menu"
+          label={t('Site.Magic.Popups.Menu.Label')}
           icon={<Share2 className="size-4" />}
           items={[
             {
               id: 'copy',
-              label: 'Copy link',
+              label: t('Site.Magic.Popups.Menu.CopyLink.Action'),
               icon: <Copy className="size-4" />,
               onSelect: () => {},
             },
             {
               id: 'share',
-              label: 'Share',
+              label: t('Site.Magic.Popups.Menu.Share.Action'),
               icon: <Share2 className="size-4" />,
               onSelect: () => {},
             },
             {
               id: 'del',
-              label: 'Delete',
+              label: t('Site.Magic.Popups.Menu.Delete.Action'),
               icon: <Trash2 className="size-4" />,
               danger: true,
               onSelect: () => {},
             },
           ]}
         />
-        <Input className="min-w-48 flex-1" label="Press Tab to here" placeholder="Focus me" />
+        <Input
+          className="min-w-48 flex-1"
+          label={t('Site.Magic.Popups.Focus.Label')}
+          placeholder={t('Site.Magic.Popups.Focus.Placeholder')}
+        />
       </Stage>
       <Dialog
         open={dialog}
         onClose={() => setDialog(false)}
-        title="Photo metadata"
+        title={t('Site.Magic.Glass.Photos.Title')}
         footer={
           <>
             <Button variant="ghost" onClick={() => setDialog(false)}>
-              Later
+              {t('Site.Magic.Later.Action')}
             </Button>
             <Button
               variant="pearl"
               icon={<Check className="size-4" />}
               onClick={() => setDialog(false)}
             >
-              Review
+              {t('Site.Magic.Review.Action')}
             </Button>
           </>
         }
       >
-        <p className="m-0 text-sm text-mute">12 photos described. 3 waiting for you.</p>
+        <p className="m-0 text-sm text-mute">{t('Site.Magic.Glass.Photos.Description')}</p>
       </Dialog>
 
-      <H2>Listening orb</H2>
-      <Note>It follows your microphone. Audio stays in the page and is never recorded.</Note>
+      <H2>{t('Site.Magic.Orb.Title')}</H2>
+      <Note>{t('Site.Magic.Orb.Description')}</Note>
       <Stage className="flex flex-wrap items-center gap-5">
         <ListeningOrb active={orbOn && !mic.error} getLevel={mic.getLevel} />
         <div className="flex flex-col items-start gap-2">
@@ -336,39 +359,39 @@ export function Magic() {
             icon={orbOn ? <MicOff className="size-4" /> : <Mic className="size-4" />}
             onClick={() => setOrbOn((v) => !v)}
           >
-            {orbOn ? 'Stop listening' : 'Listen'}
+            {orbOn ? t('Site.Magic.Orb.Stop.Action') : t('Site.Magic.Orb.Listen.Action')}
           </Button>
           {mic.error && (
             <span className="text-sm text-bad">
               {mic.error === 'denied'
-                ? 'Microphone blocked. Allow it in the browser to try.'
-                : 'This browser has no microphone access.'}
+                ? t('Site.Magic.Orb.Denied.Error')
+                : t('Site.Magic.Orb.Unavailable.Error')}
             </span>
           )}
         </div>
       </Stage>
 
-      <H2>What is coming</H2>
+      <H2>{t('Site.Magic.Next.Title')}</H2>
       <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
         {NEXT.map((n) => (
-          <div key={n.name} className="rounded-apds border border-line bg-panel p-4">
+          <div key={n.title} className="rounded-apds border border-line bg-panel p-4">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="m-0 text-base font-semibold">{n.name}</h3>
+              <h3 className="m-0 text-base font-semibold">{t(n.title)}</h3>
               <span className={`text-xs ${n.built ? 'text-ok' : 'text-mute'}`}>
-                {n.built ? 'Built' : 'Next'}
+                {n.built ? t('Site.Magic.Next.Built.State') : t('Site.Magic.Next.Upcoming.State')}
               </span>
             </div>
-            <p className="m-0 mt-1 text-sm text-mute">{n.text}</p>
+            <p className="m-0 mt-1 text-sm text-mute">{t(n.text)}</p>
           </div>
         ))}
       </div>
 
-      <H2>Rules</H2>
+      <H2>{t('Site.Magic.Rules.Title')}</H2>
       <ul className="m-0 mt-2 list-disc pl-5 text-sm text-mute">
-        <li>Magic answers an action or a state. It never decorates an idle screen.</li>
-        <li>Color changes and light, never size or position of a control.</li>
-        <li>Reduced motion turns the movement off and keeps the look.</li>
-        <li>One magic thing at a time per view.</li>
+        <li>{t('Site.Magic.Rules.Answer.Description')}</li>
+        <li>{t('Site.Magic.Rules.Color.Description')}</li>
+        <li>{t('Site.Magic.Rules.Motion.Description')}</li>
+        <li>{t('Site.Magic.Rules.OneAtATime.Description')}</li>
       </ul>
     </>
   );

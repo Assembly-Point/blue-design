@@ -2,12 +2,21 @@
 
 - The assistant demo has a microphone button: speak a message, see the words appear as you talk, send it, and turn on voice replies to hear answers read aloud. Where the browser has no dictation, the page says so instead of showing a dead button.
   fr: La démo de l'assistant a un bouton de micro : parlez, voyez les mots apparaître pendant que vous parlez, envoyez le message, et activez les réponses vocales pour entendre les réponses lues à voix haute. Si le navigateur ne fait pas de dictée, la page l'indique au lieu d'afficher un bouton inactif.
+- The side panel shows an eye to hide each item and a grip to drag items into order on desktop. The Wiki entry opens into its pages.
+  fr: Le panneau latéral affiche un œil pour masquer chaque élément et une poignée pour les réordonner sur ordinateur. L'entrée Wiki s'ouvre sur ses pages.
+- The Builder, the demo, the charts, the 3D viewport and more wiki pages are now fully translated and follow the page language; the hard-coded text check now covers the apps too.
+  fr: Le Builder, la démo, les graphiques, la vue 3D et d’autres pages du wiki sont maintenant entièrement traduits et suivent la langue de la page; la vérification du texte codé en dur couvre aussi les apps.
+- The Roadmap now tracks the verification findings (accessibility, phone layout, link previews, French, voice chat) and shows mobile, French and link previews as in progress instead of done.
+  fr: La feuille de route suit maintenant les constats de vérification (accessibilité, mobile, aperçus de liens, français, clavardage vocal) et affiche mobile, français et aperçus de liens comme en cours.
 
 - New History page lists every change to your profile settings, with filters, a side-by-side compare and a restore with Undo. The Status page now lists past incidents.
   fr: Nouvelle page Historique : elle liste chaque changement de votre profil, avec filtres, comparaison côte à côte et restauration avec Annuler. La page État affiche maintenant les incidents passés.
 
 - Saves now go to IndexedDB with autosave, the delete-all dialog shows a receipt of what was erased, the splash only shows on a cold start, each page has its own share card text, and the blog can be written in markdown.
   fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des données affiche un reçu de ce qui a été effacé, l'écran de démarrage n'apparaît qu'à froid, chaque page a son propre texte de carte de partage, et le blogue peut s'écrire en markdown.
+- The side panel's Wiki entry now unfolds into the list of wiki pages, and on a selected folder the arrow sits inside the highlighted row.
+  fr: L’entrée Wiki du panneau latéral se déplie maintenant en liste des pages du wiki, et sur un dossier sélectionné la flèche est dans la ligne en surbrillance.
+
 - Audio now has a microphone: hear yourself through a loopback, see its level, and send it to the master with reverb, on the Audio page and on the new Audio > Microphone page. A new webcam component (with a demo page) previews the camera and takes photos.
   fr: L’audio a maintenant un microphone : entendez-vous en boucle de retour, voyez son niveau et envoyez-le au principal avec de la réverbération, sur la page Audio et sur la nouvelle page Audio > Microphone. Un nouveau composant de caméra (avec une page de démo) affiche l’aperçu et prend des photos.
 

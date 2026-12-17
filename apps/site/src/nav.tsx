@@ -31,6 +31,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { DEMO_PAGES, demoHref } from './demoPages';
+import { type Lang, topicPath, WIKI_TOPICS } from './docTopics';
 
 export const NAV = [
   { to: '/elements', key: 'Site.Page.Elements.Title', Icon: Circle },
@@ -64,7 +65,7 @@ const leaf = (t: (key: string) => string, to: (typeof NAV)[number]['to']): SideP
 };
 
 /** The side panel: sections and sub sections over the same pages as NAV. */
-export function navTree(t: (key: never) => string): SidePanelNode[] {
+export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanelNode[] {
   const tr = t as unknown as (key: string) => string;
   const leafT = (to: (typeof NAV)[number]['to']) => leaf(tr, to);
   /** A page that is not in NAV (settings, credits, tests): same shape as a NAV leaf. */
@@ -109,7 +110,16 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
       page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
     ]),
     folder('help', tr('Site.Nav.Help.Label'), BookOpen, [
-      leafT('/wiki'),
+      {
+        // Wiki keeps its own page (href) and unfolds into one entry per wiki topic.
+        ...leafT('/wiki'),
+        children: WIKI_TOPICS.map((topic) => ({
+          id: `/${topicPath(topic)}`,
+          label: topic.title[lang],
+          href: `/${topicPath(topic)}`,
+          icon: <BookOpen className="size-4 shrink-0" aria-hidden />,
+        })),
+      },
       leafT('/docs'),
       leafT('/blog'),
       {
