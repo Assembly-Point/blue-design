@@ -25,6 +25,7 @@ import { lazy, type ReactNode, Suspense, useState } from 'react';
 import { AdaptiveSection } from './AdaptiveSection';
 import { FilesDemo } from './FilesDemo';
 import { FuzzyDemo, ScrollbarDemo, ShareCardDemo, UndoDemo } from './FeatureDemos';
+import { DataDialogsDemo, DebugLogDemo, KbdHighlightDemo, LegendDemo } from './PackageDemos';
 import { PromptDemo } from './PromptDemo';
 import { CopyDemo, ListeningOrbDemo, SliderSwitchDemo, VvdIconDemo } from './UiBasicsDemo';
 
@@ -149,6 +150,22 @@ export function Showcase() {
 
       <Section title="Copy to clipboard">
         <CopyDemo />
+      </Section>
+
+      <Section title="Shortcut keys and highlighted matches">
+        <KbdHighlightDemo />
+      </Section>
+
+      <Section title="Chart legend and markers">
+        <LegendDemo />
+      </Section>
+
+      <Section title="Debug log" wide>
+        <DebugLogDemo />
+      </Section>
+
+      <Section title="Export and delete all data">
+        <DataDialogsDemo />
       </Section>
 
       <Section title="Notifications">

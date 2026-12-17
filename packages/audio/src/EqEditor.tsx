@@ -23,7 +23,6 @@ import {
   type EqBand,
 } from './settings';
 
-const W = 600;
 const POINTS = 160;
 const GRID_F = [50, 100, 200, 500, 1000, 2000, 5000, 10000];
 const fmtF = (f: number) =>
@@ -46,10 +45,19 @@ export function EqEditor({
   idPrefix: string;
 }) {
   const H = height;
+  const [W, setW] = useState(600);
   const svg = useRef<SVGSVGElement>(null);
   const spec = useRef<SVGPathElement>(null);
   const [sel, setSel] = useState(2);
   const drag = useRef<number | null>(null);
+  // Draw in real pixels so dots stay round and text stays crisp at any width.
+  useEffect(() => {
+    const el = svg.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setW(Math.max(240, Math.round(el.clientWidth))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const x = (f: number) => freqToPos(f) * W;
   const y = (g: number) => H / 2 - (g / EQ_RANGE) * (H / 2 - 10);
 
@@ -91,7 +99,7 @@ export function EqEditor({
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [engine, H]);
+  }, [engine, H, W]);
 
   const set = (i: number, patch: Partial<EqBand>) =>
     onChange(bands.map((b, k) => (k === i ? { ...b, ...patch } : b)));
@@ -131,6 +139,7 @@ export function EqEditor({
       <svg
         ref={svg}
         viewBox={`0 0 ${W} ${H}`}
+        style={{ height: H }}
         className="block w-full touch-none select-none rounded-apds-sm border border-line bg-bg"
         aria-label={t('eq', lang)}
         onPointerMove={move}

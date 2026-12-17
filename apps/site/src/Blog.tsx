@@ -1,3 +1,12 @@
+/**
+ * Blog.tsx: the /blog page of the wiki, the list of posts about releases and how-tos, newest first.
+ *
+ * Where it lives: apps/site/src, the /blog route. Every APDS app should have a blog (see CLAUDE.md).
+ * Problem: people who build on APDS want to know what changed and how to use it, in one dated list.
+ * What it does: reads SITE_POSTS from blog-posts.ts and shows each post's date, title, summary and
+ * tags. The RSS icon in the header points to the feed for readers who follow by feed reader.
+ * Gotcha: to publish a post, add it to SITE_POSTS in blog-posts.ts. This page never edits the list itself.
+ */
 import { Rss } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { SITE_POSTS } from './blog-posts';

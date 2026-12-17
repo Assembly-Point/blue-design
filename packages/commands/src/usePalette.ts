@@ -14,6 +14,8 @@ export interface PaletteProps {
   modes?: PaletteMode[];
   /** Scope chips. A chip filters items and sources by `group`/`scope`. */
   scopes?: string[];
+  /** Ids run most recently, newest first. With an empty query these items are listed first. */
+  recent?: string[];
   /** Last resort when nothing matches: return suggestions from an AI. */
   aiFallback?: (query: string, signal: AbortSignal) => Promise<PaletteItem[]>;
   lang?: Lang;
@@ -73,7 +75,8 @@ export function usePalette(p: PaletteProps) {
   }, [sources, query]);
 
   const rows: Row[] = useMemo(() => {
-    const base = mode ? [] : p.items.filter((i) => !scope || i.group === scope);
+    const scoped = mode ? [] : p.items.filter((i) => !scope || i.group === scope);
+    const base = !query && p.recent?.length ? orderByRecent(scoped, p.recent) : scoped;
     const ranked = rank(
       base,
       query,
@@ -84,7 +87,7 @@ export function usePalette(p: PaletteProps) {
       .map((r) => ({ item: r.item, indices: r.indices }));
     const extra = asyncRows.map((item) => ({ item, indices: [] as number[] }));
     return [...ranked, ...extra];
-  }, [p.items, query, mode, scope, asyncRows]);
+  }, [p.items, p.recent, query, mode, scope, asyncRows]);
 
   useEffect(() => {
     const ctl = new AbortController();

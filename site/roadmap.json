@@ -1250,7 +1250,7 @@
   },
   {
    "g": "Tooling",
-   "t": "Multiple variants per component, with a veto page",
+   "t": "Multiple variants per component, with the best one picked",
    "s": "next"
   },
   {

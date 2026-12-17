@@ -94,13 +94,6 @@ describe('CSRF', () => {
     });
     expect(res.status).toBe(403);
   });
-  it('keeps the vetos write admin-only', async () => {
-    const res = await call('/vetos', {
-      ...body({ decisions: [{ id: 'a', kind: 'variant', verdict: null, updatedAt: 1 }] }),
-      headers: { origin: ORIGIN, 'content-type': 'application/json' },
-    });
-    expect(res.status).toBe(401);
-  });
 });
 
 describe('rate limiting', () => {

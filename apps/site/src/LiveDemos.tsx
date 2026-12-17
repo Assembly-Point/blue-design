@@ -1,3 +1,14 @@
+/**
+ * LiveDemos.tsx: working mini-apps that put APDS next to a lookalike of another design system.
+ *
+ * Where it lives: apps/site/src, a section of the Comparisons page.
+ * Problem: a claim like "our menu feels the same" is easy to doubt. Readers want to click the real
+ * thing and see the other one in the same place.
+ * What it does: shows a few common controls (menu, dialog, input, list with add, edit and delete)
+ * built with APDS, each paired with a lookalike made in the other system's style. The pairs use
+ * Pair.tsx, so the layout and the labels stay consistent.
+ * Gotcha: the lookalikes are approximations for comparison, not copies of the other library.
+ */
 import { Button, Dialog, Dropdown, Input, Slider } from '@apds/ui';
 import { Copy, Pencil, Plus, Save, Trash2 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';

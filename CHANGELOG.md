@@ -3,6 +3,8 @@
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
   fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
+- The /tests page shows the latest test run (failing tests first, then the slowest), with the build it ran on, and a console panel that copies the browser's recent log lines.
+  fr: La page /tests affiche le dernier passage des tests (les échecs d’abord, puis les plus lents), avec le build testé, et un panneau de console qui copie les dernières lignes du journal du navigateur.
 - Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
   fr: Vetos masque les composants à variante unique (rien à comparer); « Inclure les variantes seules » dans Affichage les ramène.
 - Vetos: the components panel is now the shared side panel: resize, collapse, sections per layer, hide and reorder, and a drawer on phones.

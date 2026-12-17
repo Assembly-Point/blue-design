@@ -8,6 +8,7 @@ import { Assistant } from './Assistant';
 import { Layout } from './Layout';
 import { NotFound } from './NotFound';
 import { Showcase } from './Showcase';
+import { SettingsRoute } from './SettingsRoute';
 import { SyncDemo } from './SyncDemo';
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });
@@ -15,6 +16,14 @@ const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFou
 const routeTree = rootRoute.addChildren([
   createRoute({ getParentRoute: () => rootRoute, path: '/', component: Showcase }),
   createRoute({ getParentRoute: () => rootRoute, path: '/sync', component: SyncDemo }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/settings',
+    component: SettingsRoute,
+    validateSearch: (s: Record<string, unknown>) => ({
+      settings: typeof s.settings === 'string' ? s.settings : undefined,
+    }),
+  }),
   createRoute({ getParentRoute: () => rootRoute, path: '/assistant', component: Assistant }),
   createRoute({
     getParentRoute: () => rootRoute,
@@ -33,6 +42,34 @@ const routeTree = rootRoute.addChildren([
     path: '/data',
     component: lazyRouteComponent(() =>
       import('./DataDemo').then((m) => ({ default: m.DataDemo })),
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/github',
+    component: lazyRouteComponent(() =>
+      import('./GithubDemo').then((m) => ({ default: m.GithubDemo })),
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/gmail',
+    component: lazyRouteComponent(() =>
+      import('./GmailDemo').then((m) => ({ default: m.GmailDemo })),
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/sheets',
+    component: lazyRouteComponent(() =>
+      import('./SheetsDemo').then((m) => ({ default: m.SheetsDemo })),
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/docs',
+    component: lazyRouteComponent(() =>
+      import('./DocsDemo').then((m) => ({ default: m.DocsDemo })),
     ),
   }),
   createRoute({

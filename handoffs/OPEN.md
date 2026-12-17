@@ -4,3 +4,4 @@
 - [ ] packages/feedback ErrorBlock.tsx: switch to useCopy from @apds/ui (add the dependency first)
 - 2026-12-17 claude: swarm left 25 partial roadmap slices (ThemePicker not mounted in shell Settings, Documents component, palette AI mode, site i18n pages); packages/tokens first-paint test fails (apps/*/index.html script differs from FIRST_PAINT_SCRIPT); ui Particles.tsx vs particles.ts casing clash.
 - [x] FileDropZone demo wired in apps/demo Showcase (FilesDemo.tsx), checked in browser; image converters run (webp). Still untested: real OS drag, folder drops
+- 2026-12-17 claude: /tests console panel and test report are done; still missing: Server log tail (worker log capture) and Playwright report (see handoffs/2026-12-17-1615-claude-tests-and-console.md). Visual check of /tests on phone and desktop not done.

@@ -1,7 +1,7 @@
 /**
  * index.ts: public entry point of @apds/variants, the registry of design options for the gallery
  *
- * Context: this package powers the "compare variants" and Vetos views. Any package that ships a
+ * Context: this package powers the "compare variants" and gallery views. Any package that ships a
  * variants file is picked up automatically, so adding a new design option never needs wiring here.
  * What it exposes: the types (VariantMeta, RegisteredVariant), the verdict and decision rules
  * (decisions.ts), the Zod schemas for saving verdicts (schemas.ts), the pure registry helpers
@@ -13,9 +13,7 @@
 import { buildRegistry } from './registry';
 import type { RegisteredVariant } from './types';
 
-export * from './decisions';
 export * from './registry';
-export * from './schemas';
 export * from './types';
 
 /**

@@ -1,7 +1,7 @@
 /**
  * variants.tsx: the automations design options (graph, steps, run history) with a live demo workflow
  *
- * Context: the team compares the automation screens in the gallery and votes on them in the Vetos page.
+ * Context: the team compares the automation screens in the gallery.
  * Each look needs a working example, so this file seeds a small "Morning digest" workflow (a schedule
  * feeding a template, the assistant and a note) and runs it through the real engine with fake steps.
  * What it implements: one VariantMeta per look, each rendering the matching screen from AutomationsUI

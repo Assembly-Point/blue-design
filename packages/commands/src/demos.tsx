@@ -1,5 +1,5 @@
 /**
- * demos.tsx: small working examples of each command control, used by the gallery and the Vetos page
+ * demos.tsx: small working examples of each command control, used by the gallery
  *
  * Context: a design option is only useful if the team can try it. Each variant in variants.ts needs
  * a live example to render, so that a reviewer can click the context menu, open the palette or undo
