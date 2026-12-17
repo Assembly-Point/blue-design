@@ -139,7 +139,7 @@ I paste each command into a fresh PowerShell window, so every command:
 ## Working with many agents
 Many agents and Alex work here at once. Standing rules, on top of sections 1 and 3 above:
 - Commit small and push `main` right after each working piece; fetch and fast-forward before every edit session and push.
-- `npm run sync -- --mine <your paths>` does fetch, merge, check and push, and stops if incoming changes touch a dirty file that is not yours.
+- `npm run sync -- --mine <your paths>` does fetch, merge and push (add `--check` to run `npm run check` first), and stops if incoming changes touch a dirty file that is not yours.
 - Never destroy work (no reset --hard, checkout --, restore, clean, stash, rebase, force-push). Never stage with `git add -A` or `.`.
 - Conflicts: resolve each file on its merits, keep both intents, regenerate lockfiles, never take one whole side; if two behaviours exclude each other, stop and list both for Alex.
 - Own paths only: each agent owns named folders; read others' files, do not edit them without re-reading first.
