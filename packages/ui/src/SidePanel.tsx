@@ -275,7 +275,7 @@ export function SidePanel({
       aria-label={ariaLabel}
       style={{ '--sp-w': `${width}px` } as React.CSSProperties}
       className={cn(
-        'relative flex w-64 flex-col gap-0.5 border-r border-line bg-panel md:w-(--sp-w) md:shrink-0',
+        'flex w-64 md:relative flex-col gap-0.5 border-r border-line bg-panel md:w-(--sp-w) md:shrink-0',
         !drag.current && 'md:transition-[width]',
         className,
       )}
