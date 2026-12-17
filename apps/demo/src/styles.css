@@ -4,6 +4,7 @@
 @import "@apds/ui/responsive.css";
 @source "../../../packages/ui/src";
 @source "../../../packages/feedback/src";
+@source "../../../packages/audio/src";
 
 body {
   margin: 0;
