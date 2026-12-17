@@ -1,4 +1,5 @@
 # Changelog
+
 - Every demo page (including 3D), Tests, Credits, Brand, Licences and the settings pages are now in the side panel and the search palette.
   fr: Toutes les pages de la démo (dont la 3D), Tests, Crédits, Marque, Licences et les réglages sont maintenant dans le panneau latéral et la recherche.
 
