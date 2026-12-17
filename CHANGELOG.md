@@ -1,5 +1,8 @@
 # Changelog
 
+- The roadmap now shows what has really shipped (74 items done), and the Components page has live switch, slider and popup examples plus a card for each component package.
+  fr: La feuille de route montre ce qui est vraiment livré (74 éléments terminés), et la page Composants a des exemples en direct (interrupteur, curseur, fenêtre) et une carte par paquet de composants.
+
 - Fuzzy search forgives more typos: 3-letter words and misspellings inside a word now match, so "Togg lwe dark mdoe" finds "Toggle dark mode".
   fr: La recherche floue pardonne plus de fautes de frappe : les mots de 3 lettres et les fautes à l'intérieur d'un mot trouvent maintenant leur résultat.
 

@@ -12,6 +12,7 @@
 import { Button, Dropdown, Input, SpinnerGallery } from '@apds/ui';
 import { Circle, Download, Plus, Quote, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { ComponentGallery } from './ComponentGallery';
 import { type RoadmapItem, useRoadmap } from './data';
 import { SpecCatalog } from './SpecCatalog';
 
@@ -199,6 +200,8 @@ export function Components() {
         />
         <Input label="Input" icon={<Search className="size-4" />} placeholder="Type here" />
       </div>
+      <ComponentGallery />
+      <SpecCatalog layer="component" />
       <h2 className="mb-2 mt-9 text-xl font-semibold">Good practices: popups</h2>
       <ul className="m-0 pl-5">
         {[

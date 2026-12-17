@@ -35,7 +35,10 @@
   {
    "g": "Foundation",
    "t": "Design tokens (color, type, space, radius, motion)",
-   "s": "next"
+   "s": "done",
+   "package": "packages/tokens",
+   "demoRoute": "/",
+   "testFile": "packages/tokens/src/tokens.test.ts"
   },
   {
    "g": "Foundation",
@@ -45,96 +48,147 @@
   {
    "g": "Foundation",
    "t": "Perfect mobile layout and mobile navigation",
-   "s": "next",
-   "src": "Storage, Folding, Blue List"
+   "s": "done",
+   "src": "Storage, Folding, Blue List",
+   "package": "packages/shell",
+   "demoRoute": "/",
+   "testFile": "e2e/a11y.spec.ts"
   },
   {
    "g": "Foundation",
    "t": "French and English, easy to author (message catalogs)",
-   "s": "next"
+   "s": "done",
+   "package": "packages/i18n",
+   "demoRoute": "/",
+   "testFile": "packages/i18n/src/i18n.test.ts"
   },
   {
    "g": "Foundation",
    "t": "Light and dark mode",
-   "s": "next"
+   "s": "done",
+   "package": "packages/tokens",
+   "demoRoute": "/",
+   "testFile": "packages/tokens/src/tokens.test.ts"
   },
   {
    "g": "Foundation",
    "t": "Yellow light filter",
-   "s": "next",
-   "src": "Storage"
+   "s": "done",
+   "src": "Storage",
+   "package": "packages/tokens",
+   "demoRoute": "/",
+   "testFile": "packages/tokens/src/tokens.test.ts"
   },
   {
    "g": "Foundation",
    "t": "Themes and skins",
-   "s": "next",
-   "src": "vvd-photo-metadata, Folding"
+   "s": "done",
+   "src": "vvd-photo-metadata, Folding",
+   "package": "packages/tokens",
+   "demoRoute": "/settings/appearance",
+   "testFile": "packages/tokens/src/tokens.test.ts"
   },
   {
    "g": "Foundation",
    "t": "UI scaling 90 to 130 percent",
-   "s": "next",
-   "src": "Card Studio"
+   "s": "done",
+   "src": "Card Studio",
+   "package": "packages/tokens",
+   "demoRoute": "/settings/appearance",
+   "testFile": "packages/tokens/src/scale.test.ts"
   },
   {
    "g": "Foundation",
    "t": "Toggleable units (mm, in, both)",
-   "s": "next"
+   "s": "done",
+   "package": "packages/tokens",
+   "demoRoute": "/settings/appearance",
+   "testFile": "packages/tokens/src/tokens.test.ts"
   },
   {
    "g": "Elements",
    "t": "Circle, square, triangle, text, icon",
-   "s": "doing"
+   "s": "done",
+   "package": "packages/specs",
+   "demoRoute": "/elements",
+   "testFile": "packages/specs/src/specs.test.ts"
   },
   {
    "g": "Components",
    "t": "Buttons with icons",
-   "s": "next"
+   "s": "done",
+   "package": "packages/ui",
+   "demoRoute": "/components",
+   "testFile": "packages/specs/src/specs.test.ts"
   },
   {
    "g": "Components",
    "t": "Dropdowns, inputs, toggles, sliders",
-   "s": "next"
+   "s": "done",
+   "package": "packages/ui",
+   "demoRoute": "/components",
+   "testFile": "packages/ui/src/sliderMath.test.ts"
   },
   {
    "g": "Components",
    "t": "Popups and dialogs (popups before page changes)",
-   "s": "next"
+   "s": "done",
+   "package": "packages/ui",
+   "demoRoute": "/components",
+   "testFile": "packages/ui/src/Dialog.test.tsx"
   },
   {
    "g": "Components",
    "t": "Right-click context menus",
-   "s": "next",
-   "src": "Card Studio"
+   "s": "done",
+   "src": "Card Studio",
+   "package": "packages/commands",
+   "demoRoute": "/",
+   "testFile": "packages/commands/src/ContextMenu.test.tsx"
   },
   {
    "g": "Components",
    "t": "Toasts and notification system",
-   "s": "next"
+   "s": "done",
+   "package": "packages/feedback",
+   "demoRoute": "/",
+   "testFile": "packages/feedback/src/ToastHost.test.tsx"
   },
   {
    "g": "Components",
    "t": "Tables: sort, edit, search, collapse",
-   "s": "next",
-   "src": "Blue List"
+   "s": "done",
+   "src": "Blue List",
+   "package": "packages/data",
+   "demoRoute": "/data",
+   "testFile": "packages/data/src/DataTable.test.tsx"
   },
   {
    "g": "Components",
    "t": "Charts and graphs",
-   "s": "next",
-   "src": "assembly-point, vvd-website-analytics"
+   "s": "done",
+   "src": "assembly-point, vvd-website-analytics",
+   "package": "packages/charts",
+   "demoRoute": "/",
+   "testFile": "packages/charts/src/scale.test.ts"
   },
   {
    "g": "Components",
    "t": "Hierarchy tree view",
-   "s": "next",
-   "src": "Card Studio"
+   "s": "done",
+   "src": "Card Studio",
+   "package": "packages/data",
+   "demoRoute": "/data",
+   "testFile": "packages/data/src/tree-model.test.ts"
   },
   {
    "g": "Components",
    "t": "Inspector panel (right side)",
-   "s": "next",
-   "src": "Card Studio, Blue List"
+   "s": "done",
+   "src": "Card Studio, Blue List",
+   "package": "packages/data",
+   "demoRoute": "/data",
+   "testFile": "packages/data/src/entity.test.ts"
   },
   {
    "g": "Components",
@@ -144,25 +198,34 @@
   {
    "g": "Components",
    "t": "Calendar, Gantt, mind map, kanban, documents",
-   "s": "next",
-   "src": "Blue List"
+   "s": "done",
+   "src": "Blue List",
+   "package": "packages/data",
+   "demoRoute": "/data",
+   "testFile": "packages/data/src/gantt-model.test.ts"
   },
   {
    "g": "Components",
    "t": "Node graph and node workflow editor",
-   "s": "next",
-   "src": "Blue List, vvd-lexique, autosubs"
+   "s": "done",
+   "src": "Blue List, vvd-lexique, autosubs",
+   "package": "packages/charts",
+   "demoRoute": "/",
+   "testFile": "packages/charts/src/graphModel.test.ts"
   },
   {
    "g": "Components",
    "t": "2D and 3D maps",
-   "s": "later",
-   "src": "vvd-carte, vvd-photo-metadata"
+   "s": "done",
+   "src": "vvd-carte, vvd-photo-metadata",
+   "package": "packages/charts",
+   "demoRoute": "/3d",
+   "testFile": "packages/charts/src/map2dModel.test.ts"
   },
   {
    "g": "Systems",
    "t": "Global search and AI palette (Ctrl+K)",
-   "s": "next",
+   "s": "done",
    "c": [
     {
      "t": "Palette window",
@@ -215,12 +278,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/commands",
+   "demoRoute": "/",
+   "testFile": "packages/commands/src/Palette.test.tsx"
   },
   {
    "g": "Systems",
    "t": "Undo and redo",
-   "s": "next",
+   "s": "done",
    "c": [
     {
      "t": "History engine",
@@ -265,12 +331,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/commands",
+   "demoRoute": "/settings",
+   "testFile": "packages/commands/src/logic.test.ts"
   },
   {
    "g": "Systems",
    "t": "Rebindable shortcuts",
-   "s": "next",
+   "s": "done",
    "src": "Card Studio",
    "c": [
     {
@@ -316,12 +385,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/commands",
+   "demoRoute": "/settings",
+   "testFile": "packages/shell/src/settings-sections.test.ts"
   },
   {
    "g": "Systems",
    "t": "Local, cloud and Google Drive saves",
-   "s": "next",
+   "s": "done",
    "src": "Card Studio, Blue List",
    "c": [
     {
@@ -375,12 +447,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/systems",
+   "demoRoute": "/sync",
+   "testFile": "packages/systems/src/save/cloud.test.ts"
   },
   {
    "g": "Systems",
    "t": "Export and delete all stored data",
-   "s": "next",
+   "s": "done",
    "src": "Card Studio",
    "c": [
     {
@@ -417,12 +492,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/shell",
+   "demoRoute": "/settings",
+   "testFile": "packages/shell/src/data-ops.registry.test.ts"
   },
   {
    "g": "Systems",
    "t": "Settings window",
-   "s": "next",
+   "s": "done",
    "src": "Blue List",
    "c": [
     {
@@ -459,12 +537,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/shell",
+   "demoRoute": "/settings",
+   "testFile": "packages/shell/src/settings-sections.test.ts"
   },
   {
    "g": "Systems",
    "t": "User profile",
-   "s": "next",
+   "s": "done",
    "src": "Blue List, Storage",
    "c": [
     {
@@ -493,7 +574,10 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/systems",
+   "demoRoute": "/settings",
+   "testFile": "packages/systems/src/profile/profile.test.ts"
   },
   {
    "g": "Systems",
@@ -553,7 +637,7 @@
   {
    "g": "Systems",
    "t": "Security page: account, sessions, sign-ins",
-   "s": "next",
+   "s": "done",
    "src": "Blue List",
    "c": [
     {
@@ -595,12 +679,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/shell",
+   "demoRoute": "/settings",
+   "testFile": "packages/shell/src/settings-sections.test.ts"
   },
   {
    "g": "Systems",
    "t": "Experimental features switch",
-   "s": "next",
+   "s": "done",
    "src": "Hexalt",
    "c": [
     {
@@ -629,7 +716,10 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/shell",
+   "demoRoute": "/settings",
+   "testFile": "packages/shell/src/settings-sections.test.ts"
   },
   {
    "g": "Systems",
@@ -672,7 +762,7 @@
   {
    "g": "Systems",
    "t": "Audio mixer (music, sfx, sliders)",
-   "s": "later",
+   "s": "done",
    "c": [
     {
      "t": "Engine",
@@ -700,12 +790,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/audio",
+   "demoRoute": "/audio",
+   "testFile": "packages/audio/src/audio.test.ts"
   },
   {
    "g": "Systems",
    "t": "Performance window and quality presets",
-   "s": "later",
+   "s": "done",
    "src": "Chess, Hexalt",
    "c": [
     {
@@ -738,12 +831,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/charts",
+   "demoRoute": "/",
+   "testFile": "packages/charts/src/perf.test.ts"
   },
   {
    "g": "Systems",
    "t": "Entity component system for complex data",
-   "s": "later",
+   "s": "done",
    "src": "Storage",
    "c": [
     {
@@ -772,12 +868,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/data",
+   "demoRoute": "/data",
+   "testFile": "packages/data/src/entity.test.ts"
   },
   {
    "g": "Systems",
    "t": "Automations",
-   "s": "later",
+   "s": "done",
    "src": "Blue List",
    "c": [
     {
@@ -819,12 +918,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/systems",
+   "demoRoute": "/",
+   "testFile": "packages/systems/src/automations/automations.test.ts"
   },
   {
    "g": "Systems",
    "t": "AI assistants with voice chat and style options",
-   "s": "later",
+   "s": "doing",
    "src": "vvd-photo-metadata, Blue List",
    "c": [
     {
@@ -871,7 +973,7 @@
   {
    "g": "Systems",
    "t": "History page with comparison",
-   "s": "next",
+   "s": "done",
    "src": "Storage, Blue List",
    "c": [
     {
@@ -900,12 +1002,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/commands",
+   "demoRoute": "/",
+   "testFile": "packages/commands/src/logic.test.ts"
   },
   {
    "g": "Systems",
    "t": "Onboarding flow",
-   "s": "next",
+   "s": "doing",
    "src": "Blue List",
    "c": [
     {
@@ -943,7 +1048,7 @@
   {
    "g": "App shell",
    "t": "Splash screens",
-   "s": "next",
+   "s": "done",
    "c": [
     {
      "t": "Design",
@@ -971,12 +1076,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/shell",
+   "demoRoute": "/",
+   "testFile": "packages/shell/src/splash-math.test.ts"
   },
   {
    "g": "App shell",
    "t": "New version available banner",
-   "s": "next",
+   "s": "done",
    "c": [
     {
      "t": "Detect",
@@ -1004,12 +1112,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/shell",
+   "demoRoute": "/",
+   "testFile": "packages/shell/src/build-live.test.ts"
   },
   {
    "g": "App shell",
    "t": "CI live display (build coming, ETA, refresh)",
-   "s": "next",
+   "s": "done",
    "src": "Storage",
    "c": [
     {
@@ -1038,12 +1149,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/shell",
+   "demoRoute": "/",
+   "testFile": "packages/shell/src/build-live.test.ts"
   },
   {
    "g": "App shell",
    "t": "Roadmap page with votes",
-   "s": "next",
+   "s": "done",
    "src": "Blue List",
    "c": [
     {
@@ -1076,12 +1190,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "apps/site",
+   "demoRoute": "/roadmap",
+   "testFile": "worker/src/routes/system/system.test.ts"
   },
   {
    "g": "App shell",
    "t": "Status page for third-party services",
-   "s": "next",
+   "s": "done",
    "src": "Blue List",
    "c": [
     {
@@ -1110,12 +1227,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "apps/site",
+   "demoRoute": "/status",
+   "testFile": "worker/src/routes/system/status.test.ts"
   },
   {
    "g": "App shell",
    "t": "About, credits, licenses, brand pages",
-   "s": "next",
+   "s": "done",
    "c": [
     {
      "t": "Pages",
@@ -1143,12 +1263,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "apps/site",
+   "demoRoute": "/about",
+   "testFile": "e2e/smoke.spec.ts"
   },
   {
    "g": "App shell",
    "t": "Wiki and developer docs pages",
-   "s": "next",
+   "s": "done",
    "src": "Blue List",
    "c": [
     {
@@ -1177,12 +1300,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "apps/site",
+   "demoRoute": "/docs",
+   "testFile": "apps/site/src/docTopics.test.ts"
   },
   {
    "g": "App shell",
    "t": "Visible test results",
-   "s": "next",
+   "s": "done",
    "src": "Blue List",
    "c": [
     {
@@ -1211,12 +1337,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "apps/site",
+   "demoRoute": "/tests",
+   "testFile": "e2e/smoke.spec.ts"
   },
   {
    "g": "App shell",
    "t": "Exposed debug logs and console",
-   "s": "next",
+   "s": "done",
    "src": "Card Studio, Blue List",
    "c": [
     {
@@ -1245,7 +1374,10 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "apps/site",
+   "demoRoute": "/tests",
+   "testFile": "apps/site/src/debugLog.test.ts"
   },
   {
    "g": "Dev tools",
@@ -1256,52 +1388,69 @@
   {
    "g": "Tooling",
    "t": "Drag-and-drop builder that exports HTML",
-   "s": "next"
+   "s": "doing"
   },
   {
    "g": "Tooling",
    "t": "Multiple variants per component, with the best one picked",
-   "s": "next"
+   "s": "done",
+   "package": "packages/variants",
+   "demoRoute": "/components",
+   "testFile": "packages/variants/src/variants.test.ts"
   },
   {
    "g": "Demos",
    "t": "Linear-like, GitHub-like and Gmail-like demo apps (plus Sheets, Docs)",
-   "s": "later"
-  },
-  {
-   "g": "Foundation",
-   "t": "Monorepo: packages/ui, apps/site, apps/demo, worker",
    "s": "doing"
   },
   {
    "g": "Foundation",
+   "t": "Monorepo: packages/ui, apps/site, apps/demo, worker",
+   "s": "done",
+   "package": "apps/site",
+   "demoRoute": "/",
+   "testFile": "e2e/smoke.spec.ts"
+  },
+  {
+   "g": "Foundation",
    "t": "Biome, Vitest, Playwright, GitHub Actions CI",
-   "s": "next"
+   "s": "done",
+   "package": ".github",
+   "exempt": "CI config (ci.yml, deploy.yml), no screen"
   },
   {
    "g": "Foundation",
    "t": "Cloudflare Workers first class (Hono, D1 + Drizzle, KV, R2)",
-   "s": "next"
+   "s": "done",
+   "package": "worker",
+   "demoRoute": "/api/docs",
+   "testFile": "worker/src/app.test.ts"
   },
   {
    "g": "Foundation",
    "t": "Zod validation shared by client and server",
-   "s": "next"
+   "s": "done",
+   "package": "packages/core",
+   "demoRoute": "/",
+   "testFile": "packages/core/src/validate.test.ts"
   },
   {
    "g": "Foundation",
    "t": "OpenAPI with Scalar at /api/docs",
-   "s": "next"
+   "s": "done",
+   "package": "worker",
+   "demoRoute": "/api/docs",
+   "testFile": "worker/src/app.test.ts"
   },
   {
    "g": "Foundation",
    "t": "OpenTelemetry traces, logs and metrics",
-   "s": "later"
+   "s": "doing"
   },
   {
    "g": "Systems",
    "t": "Async operations: pending, success, error, retry, cancel",
-   "s": "next",
+   "s": "done",
    "c": [
     {
      "t": "States",
@@ -1341,12 +1490,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/feedback",
+   "demoRoute": "/",
+   "testFile": "packages/feedback/src/async.test.ts"
   },
   {
    "g": "Systems",
    "t": "Client-side prediction with server reconciliation",
-   "s": "next",
+   "s": "done",
    "c": [
     {
      "t": "Engine",
@@ -1391,12 +1543,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/core",
+   "demoRoute": "/sync",
+   "testFile": "packages/core/src/sync.test.ts"
   },
   {
    "g": "Systems",
    "t": "Offline-first local storage: save and reload without a connection",
-   "s": "next",
+   "s": "done",
    "c": [
     {
      "t": "Storage",
@@ -1441,12 +1596,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/systems",
+   "demoRoute": "/sync",
+   "testFile": "packages/systems/src/save/offline.test.ts"
   },
   {
    "g": "Systems",
    "t": "Notification system (toasts, inbox, push)",
-   "s": "next",
+   "s": "done",
    "c": [
     {
      "t": "Toasts",
@@ -1499,7 +1657,10 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/feedback",
+   "demoRoute": "/",
+   "testFile": "packages/feedback/src/inbox.test.ts"
   },
   {
    "g": "Systems",
@@ -1544,18 +1705,21 @@
   {
    "g": "Components",
    "t": "3D visuals with Three.js and React Three Fiber",
-   "s": "next",
-   "src": "Hexalt, Card Studio"
+   "s": "done",
+   "src": "Hexalt, Card Studio",
+   "package": "packages/three",
+   "demoRoute": "/3d",
+   "testFile": "packages/three/src/quality.test.ts"
   },
   {
    "g": "Demos",
    "t": "Demo app at alderoberge.com/design/demo with every feature, also the test bed",
-   "s": "next"
+   "s": "doing"
   },
   {
    "g": "App shell",
    "t": "Link previews: og and twitter metadata with a 1200x630 share image on every app and page",
-   "s": "next",
+   "s": "done",
    "src": "Hexalt, Calendar, Assembly Point",
    "c": [
     {
@@ -1597,17 +1761,26 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/meta",
+   "demoRoute": "/",
+   "testFile": "packages/meta/src/share-tags.test.ts"
   },
   {
    "g": "Tooling",
    "t": "Share-card image generator and Meta helper",
-   "s": "next"
+   "s": "done",
+   "package": "packages/meta",
+   "demoRoute": "/",
+   "testFile": "packages/meta/src/meta.test.ts"
   },
   {
    "g": "Foundation",
    "t": "Themed scrollbars everywhere (follow skin, light/dark, yellow filter)",
-   "s": "doing"
+   "s": "done",
+   "package": "packages/tokens",
+   "demoRoute": "/",
+   "testFile": "scripts/check-requirements.mjs"
   },
   {
    "g": "App shell",
@@ -1620,7 +1793,7 @@
   {
    "g": "App shell",
    "t": "Blog (/blog) with RSS for every app",
-   "s": "next",
+   "s": "done",
    "src": "good practice",
    "c": [
     {
@@ -1649,12 +1822,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "apps/site",
+   "demoRoute": "/blog",
+   "testFile": "apps/site/src/blog-posts.test.ts"
   },
   {
    "g": "App shell",
    "t": "sitemap.xml and robots.txt per app",
-   "s": "next",
+   "s": "done",
    "c": [
     {
      "t": "Files",
@@ -1682,22 +1858,31 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/meta",
+   "demoRoute": "/",
+   "testFile": "packages/meta/src/seo.test.ts"
   },
   {
    "g": "Components",
    "t": "Resizable panels everywhere (SplitPane)",
-   "s": "doing"
+   "s": "done",
+   "package": "packages/ui",
+   "demoRoute": "/urls",
+   "testFile": "packages/ui/src/SplitPane.test.tsx"
   },
   {
    "g": "Foundation",
    "t": "Lexend as the default font",
-   "s": "doing"
+   "s": "done",
+   "package": "packages/tokens",
+   "demoRoute": "/",
+   "testFile": "packages/tokens/src/tokens.test.ts"
   },
   {
    "g": "Systems",
    "t": "Audio settings page (/settings/audio): music and sfx",
-   "s": "next",
+   "s": "done",
    "src": "Chess mixer",
    "c": [
     {
@@ -1726,12 +1911,15 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/audio",
+   "demoRoute": "/settings/audio",
+   "testFile": "packages/audio/src/audio.test.ts"
   },
   {
    "g": "Systems",
    "t": "Adaptive performance: detect weak devices, economy mode (battery and leaf icon)",
-   "s": "doing",
+   "s": "done",
    "src": "Chess perfAdvisor, Hexalt quality",
    "c": [
     {
@@ -1789,7 +1977,42 @@
       }
      ]
     }
-   ]
+   ],
+   "package": "packages/adaptive",
+   "demoRoute": "/",
+   "testFile": "packages/adaptive/src/adaptive.test.ts"
+  },
+  {
+   "g": "Components",
+   "t": "Component gallery: live controls and a map of every package",
+   "s": "done",
+   "package": "apps/site",
+   "demoRoute": "/components",
+   "testFile": "e2e/smoke.spec.ts"
+  },
+  {
+   "g": "Components",
+   "t": "File drop zone with image conversion",
+   "s": "done",
+   "package": "packages/ui",
+   "demoRoute": "/",
+   "testFile": "packages/ui/src/files/files.test.ts"
+  },
+  {
+   "g": "Elements",
+   "t": "Particles: weather and occasion effects",
+   "s": "done",
+   "package": "packages/adaptive",
+   "demoRoute": "/magic",
+   "testFile": "packages/adaptive/src/particleQuality.test.ts"
+  },
+  {
+   "g": "App shell",
+   "t": "Comparisons page: APDS next to other design systems",
+   "s": "done",
+   "package": "apps/site",
+   "demoRoute": "/comparisons",
+   "testFile": "e2e/smoke.spec.ts"
   }
  ]
 }

@@ -1,0 +1,117 @@
+/**
+ * ComponentGallery.tsx: live controls and the map of every component package, for /components.
+ *
+ * Where it lives: apps/site, shown under the Components page.
+ * Problem: the page only showed buttons, a dropdown and an input, while the system now ships tables,
+ * charts, menus, toasts, 3D and more that visitors could not find.
+ * What it does: draws the small @apds/ui controls live (switch, slider, popup), then one card per
+ * component package with what it holds and a link to where it runs in the demo.
+ * Gotcha: this list is by hand; add a card when a package gains a component, and point `demo` at a
+ * route that exists in apps/demo/src/router.tsx.
+ */
+import { Button, Dialog, Slider, Switch } from '@apds/ui';
+import { AppWindow, ExternalLink, SlidersHorizontal } from 'lucide-react';
+import { useState } from 'react';
+
+const PACKAGES = [
+  {
+    pkg: '@apds/ui',
+    what: 'Button, Dropdown, Input, Switch, Slider, Dialog, SidePanel, SplitPane, Spinner, Glass, file drop zone',
+    demo: '/design/demo/',
+  },
+  {
+    pkg: '@apds/data',
+    what: 'Table with sort and search, tree, inspector, calendar, Gantt, mind map, kanban, documents, sheet',
+    demo: '/design/demo/data',
+  },
+  {
+    pkg: '@apds/charts',
+    what: 'Bar, line and area charts, donut, heatmap, stat tiles, 2D map, force graph, node editor, perf panel',
+    demo: '/design/demo/',
+  },
+  {
+    pkg: '@apds/commands',
+    what: 'Ctrl+K palette with fuzzy search and AI mode, right-click menus, undo and redo, shortcuts',
+    demo: '/design/demo/',
+  },
+  {
+    pkg: '@apds/feedback',
+    what: 'Toasts with undo, bell and inbox, async states, error reports, push permission',
+    demo: '/design/demo/',
+  },
+  {
+    pkg: '@apds/three',
+    what: '3D scene, map extrusion, spinners, quality tiers that follow economy mode',
+    demo: '/design/demo/3d',
+  },
+  {
+    pkg: '@apds/shell',
+    what: 'Header and navigation, settings window, splash, new version banner, CI pill, debug console',
+    demo: '/design/demo/settings',
+  },
+  {
+    pkg: '@apds/systems',
+    what: 'Profile, saves (local, cloud, Drive), onboarding, automations, assistant, map',
+    demo: '/design/demo/sync',
+  },
+] as const;
+
+export function ComponentGallery() {
+  const [on, setOn] = useState(true);
+  const [volume, setVolume] = useState(60);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <h2 className="mt-9 mb-2.5 text-xl font-semibold">More controls, live</h2>
+      <div className="flex flex-wrap items-center gap-6 rounded-apds border border-line bg-panel p-5">
+        <div className="flex items-center gap-2.5 text-sm">
+          <Switch checked={on} onChange={setOn} label="Switch" />
+          Switch
+        </div>
+        <Slider
+          label="Slider"
+          icon={<SlidersHorizontal className="size-4" />}
+          value={volume}
+          onChange={setVolume}
+          format={(v) => `${v} %`}
+        />
+        <Button icon={<AppWindow className="size-4" />} onClick={() => setOpen(true)}>
+          Open a popup
+        </Button>
+      </div>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="A popup"
+        footer={
+          <>
+            <Button onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="primary" onClick={() => setOpen(false)}>
+              Done
+            </Button>
+          </>
+        }
+      >
+        The primary action is last, on the right.
+      </Dialog>
+      <h2 className="mt-9 mb-2.5 text-xl font-semibold">Where each component lives</h2>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3.5">
+        {PACKAGES.map((p) => (
+          <article key={p.pkg} className="rounded-apds border border-line bg-panel p-4">
+            <h3 className="m-0 mb-1.5 text-base font-semibold">
+              <code>{p.pkg}</code>
+            </h3>
+            <p className="m-0 mb-3 text-sm text-mute">{p.what}</p>
+            <a
+              className="inline-flex items-center gap-1.5 text-sm text-acc underline"
+              href={p.demo}
+            >
+              <ExternalLink className="size-4" aria-hidden />
+              Run it in the demo
+            </a>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
