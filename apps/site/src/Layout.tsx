@@ -7,6 +7,7 @@ import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@a
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { ExternalLink, Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
 import { NAV, navLabel, navTree } from './nav';
 import { pageEntries } from './paletteEntries';
@@ -92,6 +93,12 @@ export function Layout() {
       icon: ExternalLink,
       run: () => window.location.assign('/design/demo/'),
     },
+    ...DEMO_PAGES.filter((p) => p.slug).map((p) => ({
+      id: `demo:${p.slug}`,
+      label: `${t('Site.Demo.Label')}: ${t(p.key as never)}`,
+      icon: p.Icon,
+      run: () => window.location.assign(demoHref(p)),
+    })),
   ];
 
   return (

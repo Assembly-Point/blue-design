@@ -1,4 +1,7 @@
 # Changelog
+- Every demo page (including 3D), Tests, Credits, Brand, Licences and the settings pages are now in the side panel and the search palette.
+  fr: Toutes les pages de la démo (dont la 3D), Tests, Crédits, Marque, Licences et les réglages sont maintenant dans le panneau latéral et la recherche.
+
 
 - The roadmap now shows what has really shipped (74 items done), and the Components page has live switch, slider and popup examples plus a card for each component package.
   fr: La feuille de route montre ce qui est vraiment livré (74 éléments terminés), et la page Composants a des exemples en direct (interrupteur, curseur, fenêtre) et une carte par paquet de composants.

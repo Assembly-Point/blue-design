@@ -15,17 +15,22 @@ import {
   Circle,
   Code2,
   ExternalLink,
+  FlaskConical,
   FolderTree,
   Heart,
   Info,
   ListChecks,
   Newspaper,
+  Palette,
   Scale,
+  Settings,
   Sparkles,
   Square,
   Triangle,
+  Users,
   Volume2,
 } from 'lucide-react';
+import { DEMO_PAGES, demoHref } from './demoPages';
 
 export const NAV = [
   { to: '/philosophy', key: 'Site.Page.Philosophy.Title', Icon: Heart },
@@ -62,6 +67,13 @@ const leaf = (t: (key: string) => string, to: (typeof NAV)[number]['to']): SideP
 export function navTree(t: (key: never) => string): SidePanelNode[] {
   const tr = t as unknown as (key: string) => string;
   const leafT = (to: (typeof NAV)[number]['to']) => leaf(tr, to);
+  /** A page that is not in NAV (settings, credits, tests): same shape as a NAV leaf. */
+  const page = (to: string, label: string, Icon: typeof Circle): SidePanelNode => ({
+    id: to,
+    label,
+    href: to,
+    icon: <Icon className="size-4 shrink-0" aria-hidden />,
+  });
   const folder = (
     id: string,
     label: string,
@@ -91,18 +103,33 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     folder('project', tr('Site.Nav.Project.Label'), ListChecks, [
       leafT('/roadmap'),
       leafT('/status'),
+      page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
     ]),
     folder('help', tr('Site.Nav.Help.Label'), BookOpen, [
       leafT('/wiki'),
       leafT('/docs'),
       leafT('/blog'),
-      leafT('/about'),
+      folder('about', tr('Site.Page.About.Title'), Info, [
+        leafT('/about'),
+        page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
+        page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
+        page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
+      ]),
+      folder('settings', tr('Site.Nav.Settings.Label'), Settings, [
+        page('/settings/appearance', tr('Site.Palette.Appearance.Title'), Palette),
+        page('/settings/audio', tr('Site.Palette.Audio.Title'), Volume2),
+      ]),
     ]),
-    {
-      id: 'demo',
-      label: tr('Site.Demo.Label'),
-      href: '/design/demo/',
-      icon: <ExternalLink className="size-4 shrink-0" aria-hidden />,
-    },
+    folder(
+      'demo',
+      tr('Site.Demo.Label'),
+      ExternalLink,
+      DEMO_PAGES.map((p) => ({
+        id: `demo:${p.slug || 'components'}`,
+        label: tr(p.key),
+        href: demoHref(p),
+        icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
+      })),
+    ),
   ];
 }
