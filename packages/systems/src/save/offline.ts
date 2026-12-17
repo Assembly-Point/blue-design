@@ -1,3 +1,17 @@
+/**
+ * offline.ts: keeps saves safe when the network is gone, and sends them when it comes back
+ *
+ * Context: people work in trains, basements and planes. A save to the cloud or to Drive can fail, and the
+ * work must not be lost in the meantime. This file wraps a remote target so every save is first written to
+ * this device, and then sent. A document stays "pending" until the remote place confirms it.
+ * What it implements: pendingDocs() lists the documents saved on this device that the remote has not yet
+ * confirmed. createOfflineTarget() wraps a remote SaveTarget: each save is written locally (a pending entry
+ * and an index of pending ids), then pushed remotely, and removed from pending only when the push succeeds.
+ * flush() re-sends everything still pending and returns how many were confirmed, so the app can call it
+ * when the connection returns.
+ * Gotcha: the pending index and the documents live in the same storage as the other saves, under the
+ * apds:pending: prefix, so clearing that prefix also clears the queue.
+ */
 import type { KeyValueStore } from './adapters';
 import type { SaveDoc, SaveTarget } from './types';
 

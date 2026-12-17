@@ -30,6 +30,7 @@ console.log(`ok: ${r.items.length} roadmap items`);
 for (const script of [
   'scripts/check-tokens.mjs',
   'scripts/check-exports.mjs',
+  'scripts/check-storage.mjs',
   'scripts/check-footer.mjs',
   'scripts/check-requirements.mjs',
 ]) {

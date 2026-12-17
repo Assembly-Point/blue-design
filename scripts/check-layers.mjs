@@ -10,8 +10,9 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const LAYERS = {
+  // core holds the storage layer every package writes through, so it sits under all of them.
+  core: -1,
   tokens: 0,
-  core: 0,
   variants: 0,
   ui: 1,
   specs: 1,

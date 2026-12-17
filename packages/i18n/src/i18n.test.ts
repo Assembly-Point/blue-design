@@ -145,8 +145,8 @@ describe('React bindings', () => {
     expect(wrap('fr', createElement(LanguageSwitcher))).toContain('Passer en English');
     expect(wrap('en', createElement(LanguageSwitcher))).toContain('Switch to Français');
   });
-  it('exports three variants that render', () => {
-    expect(variants).toHaveLength(3);
+  it('exports the dropdown variant and it renders', () => {
+    expect(variants.map((v) => v.id)).toEqual(['language-switcher-dropdown']);
     for (const v of variants) expect(renderToString(v.render() as never)).toContain('<svg');
   });
 });

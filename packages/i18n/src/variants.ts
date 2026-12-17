@@ -30,24 +30,10 @@ const demo = (variant: SwitcherVariant) => () =>
 
 export const variants: VariantMeta[] = [
   {
-    id: 'language-switcher-toggle',
-    component: 'LanguageSwitcher',
-    name: 'Toggle',
-    note: 'One ghost button naming the other language. Smallest footprint, for headers and toolbars.',
-    render: demo('toggle'),
-  },
-  {
     id: 'language-switcher-dropdown',
     component: 'LanguageSwitcher',
     name: 'Dropdown',
     note: 'Menu with the current language and a check mark. Room for more languages later.',
     render: demo('dropdown'),
-  },
-  {
-    id: 'language-switcher-segmented',
-    component: 'LanguageSwitcher',
-    name: 'Segmented',
-    note: 'Both languages always visible as a pressed-state button group. Best in settings pages.',
-    render: demo('segmented'),
   },
 ];

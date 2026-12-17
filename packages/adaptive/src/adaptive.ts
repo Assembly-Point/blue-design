@@ -8,6 +8,7 @@
  * resetAdaptive() throws the instance away, which tests need between cases.
  */
 
+import { localAdapter, watchKey } from '@apds/core/storage';
 import { AdaptiveController, type ControllerOptions } from './controller';
 import { browserEnv } from './env';
 import { switchedText } from './messages';
@@ -26,20 +27,12 @@ export function getAdaptive(overrides?: Partial<ControllerOptions>): AdaptiveCon
   const browser = typeof window !== 'undefined';
   instance = new AdaptiveController({
     env: browserEnv(),
-    storage: browser ? safeStorage() : null,
+    storage: browser ? localAdapter() : null,
     root: browser ? document.documentElement : null,
     describe: (c) => switchedText(c),
     ...overrides,
   });
   return instance;
-}
-
-function safeStorage(): Storage | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
 }
 
 /** Start sampling frames and watching the device. Idempotent. Returns a stop function. */
@@ -54,16 +47,15 @@ export function startAdaptive(overrides?: Partial<ControllerOptions>): () => voi
   };
   raf = requestAnimationFrame(loop);
   const timer = setInterval(() => c.tick(), 1000);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) c.reloadFromStorage();
-  };
-  window.addEventListener('storage', onStorage);
+  const offStorage = watchKey(STORAGE_KEY, (ch) => {
+    if (ch.remote) c.reloadFromStorage();
+  });
   c.tick();
   stop = () => {
     offEnv();
     cancelAnimationFrame(raf);
     clearInterval(timer);
-    window.removeEventListener('storage', onStorage);
+    offStorage();
     stop = null;
   };
   return stop;

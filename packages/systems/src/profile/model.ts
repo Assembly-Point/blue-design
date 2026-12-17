@@ -63,7 +63,8 @@ export interface ProfileData {
   preferences: Preferences;
 }
 
-const KEY = 'apds:profile';
+export const PROFILE_KEY = 'apds:profile';
+const KEY = PROFILE_KEY;
 
 export function loadProfile(store: KeyValueStore, fallback: Profile): ProfileData {
   try {

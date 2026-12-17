@@ -13,6 +13,7 @@
  * Worth knowing: an id that changes loses the saved layout, so keep it stable. Items not in
  * the saved order keep their original position.
  */
+import { registerKey } from '@apds/core/storage';
 import { useCallback, useEffect, useState } from 'react';
 
 export interface SidePanelNode {
@@ -39,7 +40,14 @@ export interface PanelState {
 
 export const PANEL_LIMITS = { min: 180, max: 440, default: 256, rail: 72 } as const;
 
-const KEY = (id: string) => `apds.sidepanel.v1.${id}`;
+const panelKey = registerKey<Partial<PanelState> | null>({
+  key: 'apds.sidepanel.v1.',
+  version: 1,
+  label: 'Side panel layout',
+  fallback: null,
+  format: 'json',
+  prefix: true,
+});
 const EMPTY: PanelState = {
   width: PANEL_LIMITS.default,
   collapsed: false,
@@ -52,7 +60,7 @@ export const clampWidth = (n: number) => Math.min(PANEL_LIMITS.max, Math.max(PAN
 
 function load(id: string): PanelState {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY(id)) ?? 'null') as Partial<PanelState> | null;
+    const raw = panelKey.at(id).get();
     if (!raw) return EMPTY;
     return {
       width: clampWidth(Number(raw.width) || PANEL_LIMITS.default),
@@ -66,16 +74,13 @@ function load(id: string): PanelState {
   }
 }
 
-/** Panel layout remembered per id (localStorage, versioned). */
+/** Panel layout remembered per id (shared storage layer). */
 export function usePanelState(id: string) {
   const [state, setState] = useState<PanelState>(() => load(id));
 
   useEffect(() => {
-    try {
-      localStorage.setItem(KEY(id), JSON.stringify(state));
-    } catch {
-      /* private mode: the layout just is not remembered */
-    }
+    // Private mode or a full quota: the layout is kept for this session only.
+    panelKey.at(id).set(state);
   }, [id, state]);
 
   const patch = useCallback((p: Partial<PanelState> | ((s: PanelState) => Partial<PanelState>)) => {

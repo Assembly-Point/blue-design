@@ -74,6 +74,13 @@ export function Layout() {
   const tree = navTree(t);
 
   const commands: PaletteItem[] = [
+    ...pageEntries(t).map((e) => ({
+      id: e.to,
+      label: e.label,
+      icon: e.icon,
+      keywords: e.keywords,
+      run: () => void navigate({ to: e.to }),
+    })),
     ...NAV.map((n) => ({
       id: n.to,
       label: navLabel(t, n),

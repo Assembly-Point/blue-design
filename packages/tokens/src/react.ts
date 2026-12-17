@@ -9,6 +9,7 @@
  * stores are created in theme.ts and units.ts, and the timescale is installed here on start.
  * Gotcha: the stores read window.localStorage only in a browser, so server rendering gets defaults.
  */
+import { localAdapter } from '@apds/core/storage';
 import { useCallback, useSyncExternalStore } from 'react';
 import { type BlueFilter, filterOpacity } from './blueFilter';
 import { createThemeStore, type Mode, resolveMode, type Store, type ThemeState } from './theme';
@@ -16,7 +17,7 @@ import { installTimescale } from './timescale';
 import { createUnitsStore, type UnitsState } from './units';
 
 const browser = typeof window !== 'undefined';
-const storage = browser ? window.localStorage : undefined;
+const storage = browser ? localAdapter() : undefined;
 
 export const themeStore: Store<ThemeState> = createThemeStore(
   storage,

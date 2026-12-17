@@ -1,3 +1,14 @@
+/**
+ * status.ts: chooses the one sentence the save status line shows, from the state of every place
+ *
+ * Context: the person must always know whether their work is safe, without reading a log. The app has
+ * several places to save to, each with its own state, so this file ranks them into one honest sentence.
+ * The ranking is: failed first, then needs access, then error, then saving, then the most durable place
+ * that has saved. A "dirty" page never reads as unsaved, because it falls through to the best known place.
+ * What it implements: saveLabel(browser, targets) returns a SaveLabel (a key for the sentence, the place
+ * it is about, and a tone: ok, warn, bad or busy). The sentence text itself comes from SaveUI.
+ * Gotcha: DURABILITY orders the places drive, then cloud, then local, so the most lasting copy is named.
+ */
 import type { BrowserState, TargetKind, TargetStatus } from './types';
 
 export type SaveTargets = Partial<Record<TargetKind, TargetStatus>>;

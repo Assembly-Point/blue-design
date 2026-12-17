@@ -40,3 +40,11 @@ When two L2 packages need each other, move the shared part down to L1 instead of
 
 ## Tree shaking
 Every package sets `sideEffects` to its CSS files (`@apds/ui` also lists its two `.mjs` build helpers), and exposes a subpath `exports` map, so bundlers drop whatever an app does not import.
+
+## Storage
+Decision: **every browser-stored value goes through `@apds/core/storage`**; nothing else touches `localStorage` or `sessionStorage` (`scripts/check-storage.mjs` fails the build).
+- `registerKey({ key, version, schema (Zod), migrate, exportable, label, format, prefix })` declares a key and returns a handle (`get`, `set`, `update`, `remove`, `subscribe`, `at(id)` for families such as `apds.split.v1.<id>`). Old data is migrated (`migrate(old, oldVersion)`, 0 when it had no version) or replaced by the fallback; data from a newer build is left alone.
+- Adapters: `localAdapter()` (never throws: private mode and a full quota keep the value in memory for the session and report through `onStorageIssue`), `sessionAdapter()`, `memoryAdapter()` and `setDefaultAdapter()` for tests. Large data (documents, history) belongs in IndexedDB: `registerDatabase({ name, label })` and `idbKeyValue()`.
+- Cross-tab changes arrive through one `storage` listener (`watchKey`, handle `subscribe`).
+- `exportRegistered()` and `wipeRegistered()` walk the registry; the shell Export all and Delete all dialogs use them, so a new key or database is covered with no further code.
+- `<head>` first-paint script (`FIRST_PAINT_SCRIPT`) cannot import anything, so the theme key is stored as bare JSON and the script reads it directly (allow-listed in the check).

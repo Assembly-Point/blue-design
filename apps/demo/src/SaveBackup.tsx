@@ -1,5 +1,11 @@
+import { localAdapter } from '@apds/core/storage';
 import { useLocale } from '@apds/i18n';
-import { BackupPanel, createCloudTarget, createLocalTarget, createSaveManager } from '@apds/systems';
+import {
+  BackupPanel,
+  createCloudTarget,
+  createLocalTarget,
+  createSaveManager,
+} from '@apds/systems';
 import { useMemo } from 'react';
 import { itemsStore } from './store';
 
@@ -16,10 +22,7 @@ export function SaveBackup() {
   const manager = useMemo(
     () =>
       createSaveManager({
-        targets: [
-          createLocalTarget(window.localStorage),
-          createCloudTarget({ baseUrl: '/design/api' }),
-        ],
+        targets: [createLocalTarget(localAdapter()), createCloudTarget({ baseUrl: '/design/api' })],
       }),
     [],
   );

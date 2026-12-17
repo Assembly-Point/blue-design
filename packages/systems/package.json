@@ -4,13 +4,15 @@
   "private": true,
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./src/storage-keys.ts"
   ],
   "exports": {
     ".": "./src/index.ts",
     "./variants": "./src/variants.ts"
   },
   "dependencies": {
+    "@apds/core": "*",
     "lucide-react": "^1.94.0",
     "maplibre-gl": "^5.0.0",
     "zustand": "^5.1.0"

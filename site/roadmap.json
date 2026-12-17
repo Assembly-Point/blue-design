@@ -1190,7 +1190,7 @@
      "c": [
       {
        "t": "Vitest JSON report",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Playwright report",
@@ -1203,11 +1203,11 @@
      "c": [
       {
        "t": "/tests page",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Fail first, then slowest",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1224,7 +1224,7 @@
      "c": [
       {
        "t": "Browser console buffer",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Server log tail",
@@ -1237,7 +1237,7 @@
      "c": [
       {
        "t": "Panel with copy",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Crash report with context",

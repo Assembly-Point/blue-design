@@ -1,3 +1,16 @@
+/**
+ * adapters.ts: the concrete places a document can be saved to (this device, the APDS cloud, a fake for tests)
+ *
+ * Context: the save manager (manager.ts) knows nothing about where data really goes. It only talks to
+ * SaveTarget objects (see types.ts). This file builds the three real ones, so each app wires them the
+ * same way and tests can swap in a fake.
+ * What it implements: createLocalTarget() stores each document in browser storage under a key with a
+ * prefix; it has the lowest durability, so the status line names it last. createCloudTarget() sends the
+ * document to the Worker API (PUT /docs/:id) and treats a 401 or 403 as "sign in again" (NeedsAccessError,
+ * not a crash). createFakeTarget() is an in-memory place for demos and tests, with a delay you can set.
+ * KeyValueStore is the minimal storage interface, so tests pass a plain object instead of localStorage.
+ * Gotcha: the fetch can be injected, which is how the cloud target is tested without any network.
+ */
 import { NeedsAccessError, type SaveDoc, type SaveTarget } from './types';
 
 export interface KeyValueStore {

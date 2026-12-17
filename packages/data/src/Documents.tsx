@@ -108,7 +108,12 @@ export function Documents({
   };
 
   const tools = [
-    { key: 'bold', label: labels.bold, icon: <Bold className="size-4" />, run: () => format('bold') },
+    {
+      key: 'bold',
+      label: labels.bold,
+      icon: <Bold className="size-4" />,
+      run: () => format('bold'),
+    },
     {
       key: 'italic',
       label: labels.italic,

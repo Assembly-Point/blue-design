@@ -1,3 +1,15 @@
+/**
+ * drive-api.ts: the real Google Drive calls behind the Drive save target (fetch, multipart upload, queries)
+ *
+ * Context: a person can keep a copy of their document in their own Google Drive. The save system talks
+ * to Drive through the small DriveApi port (see drive.ts), and this file is the real implementation of
+ * that port, using the Google Drive v3 REST API. Tests and the demo never reach this file, they use a fake.
+ * What it implements: createGoogleDriveApi(options) returns a DriveApi whose find, create, update and read
+ * calls go to googleapis.com with an access token from the app. It only ever uses the drive.file scope,
+ * so the app sees just the files it created or that the person opened with it. Uploads build a
+ * multipart body (metadata, then content), and file names in queries are escaped properly.
+ * Gotcha: any non-2xx answer throws, so the save manager can show an error instead of a silent failure.
+ */
 import type { DriveApi, DriveFile } from './drive';
 
 const BASE = 'https://www.googleapis.com/drive/v3';
