@@ -26,17 +26,10 @@ const Code = ({ children }: { children: string }) => (
   </pre>
 );
 
-const SOUNDS = [
-  'click',
-  'tap',
-  'toggleOn',
-  'toggleOff',
-  'open',
-  'close',
-  'success',
-  'error',
-  'bounce',
-];
+// The drum rack pads at the top of the page: the four UI sounds that every button and switch makes.
+const SOUNDBOARD = ['click', 'tap', 'toggleOn', 'toggleOff'];
+
+const SOUNDS = ['open', 'close', 'success', 'error', 'bounce'];
 
 const BUSES: [string, string][] = [
   ['Main', 'The master fader after everything else.'],
@@ -65,6 +58,23 @@ export function Audio() {
         Sounds are events. Your app says what happened, and the audio library decides what it sounds
         like: generated on the fly or from sample files, through one mixer.
       </Lead>
+
+      <H2>Soundboard</H2>
+      <div className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {SOUNDBOARD.map((n) => (
+            <Button
+              key={n}
+              data-sfx="off"
+              className="justify-center"
+              icon={<Waves className="size-4" />}
+              onClick={() => audio.play(n, {})}
+            >
+              {n}
+            </Button>
+          ))}
+        </div>
+      </div>
 
       <H2>Try it</H2>
       <div className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
