@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-17
+- Removed the Vetos page: the agent now decides which variant stays.
+  fr: Page Vetos retirée : l’agent décide maintenant quelle variante reste.
+
 - New speed dial: one global timescale (and per-area data-timescale) slows down or speeds up CSS animations, particles and 3D scenes. Try the Speed slider above the spinners on the demo Components page.
   fr: Nouveau réglage de vitesse : une échelle de temps globale (et locale, avec data-timescale) ralentit ou accélère les animations CSS, les particules et les scènes 3D. Essayez le curseur Vitesse au-dessus des indicateurs de chargement, sur la page Composants de la démo.
 

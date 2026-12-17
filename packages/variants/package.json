@@ -4,12 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./schemas": "./src/schemas.ts",
-    "./decisions": "./src/decisions.ts"
-  },
-  "dependencies": {
-    "zod": "^4.6.6"
+    ".": "./src/index.ts"
   },
   "peerDependencies": {
     "react": "*"

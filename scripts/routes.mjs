@@ -36,7 +36,6 @@ export const ROUTES = {
   ],
   '/design/demo': ['sync', 'assistant'],
   // Apps with no public pages yet: they still get their own robots.txt and sitemap.xml.
-  '/design/vetos': [],
   '/design/builder': [],
 };
 

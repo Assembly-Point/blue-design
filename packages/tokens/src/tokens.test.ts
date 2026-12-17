@@ -144,7 +144,7 @@ describe('first paint script', () => {
 
   it('is the same text inlined in the apps index.html files', () => {
     const root = join(dirname(fileURLToPath(import.meta.url)), '../../../apps');
-    for (const app of ['demo', 'site', 'vetos'])
+    for (const app of ['demo', 'site'])
       expect(readFileSync(join(root, app, 'index.html'), 'utf8')).toContain(FIRST_PAINT_SCRIPT);
   });
 

@@ -3,3 +3,4 @@
 - [ ] packages/feedback ErrorBlock.tsx: switch to useCopy from @apds/ui (add the dependency first)
 - 2026-12-17 claude: swarm left 25 partial roadmap slices (ThemePicker not mounted in shell Settings, Documents component, palette AI mode, site i18n pages); packages/tokens first-paint test fails (apps/*/index.html script differs from FIRST_PAINT_SCRIPT); ui Particles.tsx vs particles.ts casing clash.
 - [x] FileDropZone demo wired in apps/demo Showcase (FilesDemo.tsx), checked in browser; image converters run (webp). Still untested: real OS drag, folder drops
+- 2026-12-17: Vetos removed; still to do: pick one winner per component in each variants file and delete the rest. Drop the D1 table with migration DROP TABLE vetos once Alex agrees.
