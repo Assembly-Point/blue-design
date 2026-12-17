@@ -2,9 +2,10 @@ import { createRootRoute, createRoute, createRouter } from '@tanstack/react-rout
 import { Layout } from './Layout';
 import { Magic } from './Magic';
 import { NotFound } from './NotFound';
-import { Components, Elements, Philosophy, Systems } from './pages';
+import { Components, Elements, Philosophy } from './pages';
 import { Roadmap } from './Roadmap';
 import { Status } from './Status';
+import { Systems } from './SystemsPage';
 import { Urls } from './Urls';
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });

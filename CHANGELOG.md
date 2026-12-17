@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- The Systems page now breaks every system into tasks, sub tasks and sub sub tasks, each with a progress bar, plus section and overall progress, expand all and collapse all.
+  fr: La page Systèmes découpe chaque système en tâches, sous-tâches et sous-sous-tâches, chacune avec sa barre de progression, plus la progression par section et globale, et tout déplier ou replier.
 - Dialogs and menus are now liquid glass, and keyboard focus draws a soft pearl halo on every control.
   fr: Les boîtes de dialogue et les menus sont en verre liquide, et le focus au clavier dessine un halo nacré sur chaque contrôle.
 - Spinners now react to your cursor (follow, avoid, move toward, circle around, tilt, grow) and pop with sparkles and a new colour when you tap or click them.
