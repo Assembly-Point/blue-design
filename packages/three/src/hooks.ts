@@ -1,3 +1,4 @@
+import { toThreeQuality, usePerfMode } from '@apds/adaptive';
 import { useEffect, useState } from 'react';
 import {
   probeBrowser,
@@ -5,6 +6,7 @@ import {
   type QualitySettings,
   type QualityTier,
   resolveQuality,
+  TIERS,
 } from './quality';
 import { applyPrefs } from './qualityPrefs';
 import { useQualityState } from './qualityStore';
@@ -57,10 +59,16 @@ export function probedQuality(): QualitySettings {
  */
 export function useQuality(setting: QualityTier | 'auto' = 'auto'): QualitySettings {
   const state = useQualityState();
+  const cap = toThreeQuality(usePerfMode()); // economy mode lowers the ceiling, never raises it
   if (setting !== 'auto') return QUALITY_PRESETS[setting];
+  const probe = probedQuality();
+  const capped =
+    cap && TIERS.indexOf(cap) < TIERS.indexOf(probe.tier)
+      ? { ...QUALITY_PRESETS[cap], reason: 'adaptive performance' }
+      : probe;
   const base = state.autoTier
     ? { ...QUALITY_PRESETS[state.autoTier], reason: 'auto-downgrade' }
-    : probedQuality();
+    : capped;
   return applyPrefs(base, state.autoTier ? { ...state.prefs, preset: 'auto' } : state.prefs);
 }
 
