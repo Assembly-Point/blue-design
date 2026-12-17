@@ -1,0 +1,73 @@
+export const LOCALES = ['fr', 'en'] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = 'fr';
+export const STORAGE_KEY = 'ap-lang';
+export const URL_PARAM = 'lang';
+
+export const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
+
+/** "fr-CA" -> "fr"; undefined when unsupported. */
+export function matchLocale(tag: string | null | undefined): Locale | undefined {
+  const base = tag?.toLowerCase().split('-')[0];
+  return isLocale(base) ? base : undefined;
+}
+
+export interface DetectInput {
+  /** location.search */
+  search?: string;
+  /** stored value */
+  stored?: string | null;
+  /** navigator.languages */
+  languages?: readonly string[];
+  fallback?: Locale;
+}
+
+/** Order: URL ?lang, stored choice, browser languages, default (fr). */
+export function detectLocale({
+  search = '',
+  stored,
+  languages = [],
+  fallback = DEFAULT_LOCALE,
+}: DetectInput): Locale {
+  const fromUrl = matchLocale(new URLSearchParams(search).get(URL_PARAM));
+  if (fromUrl) return fromUrl;
+  const fromStore = matchLocale(stored);
+  if (fromStore) return fromStore;
+  for (const tag of languages) {
+    const hit = matchLocale(tag);
+    if (hit) return hit;
+  }
+  return fallback;
+}
+
+/** Detect from the real browser; safe on the server. */
+export function detectBrowserLocale(fallback: Locale = DEFAULT_LOCALE): Locale {
+  if (typeof window === 'undefined') return fallback;
+  let stored: string | null = null;
+  try {
+    stored = window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    // storage blocked: ignore
+  }
+  return detectLocale({
+    search: window.location.search,
+    stored,
+    languages: navigator.languages?.length ? navigator.languages : [navigator.language],
+    fallback,
+  });
+}
+
+export function persistLocale(locale: Locale, url = true): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, locale);
+  } catch {
+    // storage blocked: ignore
+  }
+  if (url) {
+    const u = new URL(window.location.href);
+    u.searchParams.set(URL_PARAM, locale);
+    window.history.replaceState(window.history.state, '', u);
+  }
+  document.documentElement.lang = locale;
+}
