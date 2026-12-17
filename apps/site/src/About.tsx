@@ -1,7 +1,8 @@
 import { Button, cn } from '@apds/ui';
 import { Link } from '@tanstack/react-router';
-import { Award, FileText, Info, Palette } from 'lucide-react';
+import { Award, Download, FileText, Info, Palette } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useSiteT } from './i18n';
 
 const H1 = ({ children }: { children: ReactNode }) => (
   <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
@@ -12,34 +13,24 @@ const Lead = ({ children }: { children: ReactNode }) => (
   <p className="m-0 mb-7 max-w-[48rem] text-[1.0625rem] text-mute">{children}</p>
 );
 
-const SECTIONS = [
-  {
-    to: '/about/credits',
-    label: 'Credits',
-    text: 'The people, tools and assets behind APDS.',
-    Icon: Award,
-  },
-  {
-    to: '/about/brand',
-    label: 'Brand',
-    text: 'The mark, the colours and how to use them.',
-    Icon: Palette,
-  },
-  {
-    to: '/about/licenses',
-    label: 'Licences',
-    text: 'The licence status and third-party notices.',
-    Icon: FileText,
-  },
-] as const;
-
 export function AboutIndex() {
+  const t = useSiteT();
+  const sections = [
+    { to: '/about/credits', label: t('about.credits'), text: t('about.credits.text'), Icon: Award },
+    { to: '/about/brand', label: t('about.brand'), text: t('about.brand.text'), Icon: Palette },
+    {
+      to: '/about/licenses',
+      label: t('about.licenses'),
+      text: t('about.licenses.text'),
+      Icon: FileText,
+    },
+  ];
   return (
     <>
-      <H1>About</H1>
-      <Lead>Assembly Point Design System: who made it, how it looks, and what it is built on.</Lead>
+      <H1>{t('about.title')}</H1>
+      <Lead>{t('about.lead')}</Lead>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3.5">
-        {SECTIONS.map(({ to, label, text, Icon }) => (
+        {sections.map(({ to, label, text, Icon }) => (
           <Link
             key={to}
             to={to}
@@ -55,70 +46,78 @@ export function AboutIndex() {
   );
 }
 
-const CREDITS: { role: string; items: string[] }[] = [
-  { role: 'Design and direction', items: ['Alexandre D. Roberge'] },
-  {
-    role: 'Built with',
-    items: [
-      'React, Vite and Tailwind CSS',
-      'TanStack Router and TanStack Query',
-      'Hono on Cloudflare Workers, with Zod and Scalar',
-      'Lexend, self-hosted through @fontsource-variable/lexend',
-      'Lucide icons',
-    ],
-  },
+/** Library names are proper nouns: they stay as written in every language. */
+const BUILT_WITH = [
+  'React, Vite and Tailwind CSS',
+  'TanStack Router and TanStack Query',
+  'Hono on Cloudflare Workers, with Zod and Scalar',
+  'Lexend, self-hosted through @fontsource-variable/lexend',
+  'Lucide icons',
 ];
 
 export function Credits() {
+  const t = useSiteT();
   return (
     <>
-      <H1>Credits</H1>
-      <Lead>The people, tools and assets that make APDS.</Lead>
-      {CREDITS.map((group) => (
-        <section key={group.role} className="mb-7">
-          <h2 className="mb-2 text-xl font-semibold">{group.role}</h2>
-          <ul className="m-0 pl-5">
-            {group.items.map((item) => (
-              <li key={item} className="mb-1.5">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <H1>{t('credits.title')}</H1>
+      <Lead>{t('credits.lead')}</Lead>
+      <section className="mb-7">
+        <h2 className="mb-2 text-xl font-semibold">{t('credits.design')}</h2>
+        <ul className="m-0 pl-5">
+          <li className="mb-1.5">Alexandre D. Roberge</li>
+        </ul>
+      </section>
+      <section className="mb-7">
+        <h2 className="mb-2 text-xl font-semibold">{t('credits.built')}</h2>
+        <ul className="m-0 pl-5">
+          {BUILT_WITH.map((item) => (
+            <li key={item} className="mb-1.5">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }
 
-const SWATCHES = [
-  { name: 'Accent', cls: 'bg-acc' },
-  { name: 'Success', cls: 'bg-ok' },
-  { name: 'Warning', cls: 'bg-warn' },
-  { name: 'Danger', cls: 'bg-bad' },
-  { name: 'Panel', cls: 'bg-panel border border-line' },
-] as const;
+/** The mark ships as a static file in public/brand, so the download works without the app. */
+export const BRAND_MARK_FILE = 'brand/apds-mark.svg';
 
 export function Brand() {
+  const t = useSiteT();
+  const swatches = [
+    { label: t('brand.swatch.accent'), cls: 'bg-acc' },
+    { label: t('brand.swatch.success'), cls: 'bg-ok' },
+    { label: t('brand.swatch.warning'), cls: 'bg-warn' },
+    { label: t('brand.swatch.danger'), cls: 'bg-bad' },
+    { label: t('brand.swatch.panel'), cls: 'bg-panel border border-line' },
+  ];
   return (
     <>
-      <H1>Brand</H1>
-      <Lead>
-        The mark is a circle: the point. Colours come from the theme tokens, so they follow light,
-        dark and the skin you pick.
-      </Lead>
-      <section className="mb-7 flex items-center gap-4 rounded-apds border border-line bg-panel p-5">
+      <H1>{t('brand.title')}</H1>
+      <Lead>{t('brand.lead')}</Lead>
+      <section className="mb-7 flex flex-wrap items-center gap-4 rounded-apds border border-line bg-panel p-5">
         <span className="block size-16 rounded-full bg-acc" aria-hidden />
-        <div>
-          <p className="m-0 text-lg font-semibold">Assembly Point</p>
-          <p className="m-0 text-sm text-mute">Design System (APDS)</p>
+        <div className="mr-auto">
+          <p className="m-0 text-lg font-semibold">{t('brand.name')}</p>
+          <p className="m-0 text-sm text-mute">{t('brand.sub')}</p>
         </div>
+        <a
+          href={`${import.meta.env.BASE_URL}${BRAND_MARK_FILE}`}
+          download="apds-mark.svg"
+          className="inline-flex min-h-11 items-center gap-2 rounded-apds border border-line px-3.5 text-sm font-semibold text-acc hover:border-acc"
+        >
+          <Download className="size-4" aria-hidden />
+          {t('brand.download')}
+        </a>
       </section>
-      <h2 className="mb-2 text-xl font-semibold">Colours</h2>
+      <h2 className="mb-2 text-xl font-semibold">{t('brand.colours')}</h2>
       <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
-        {SWATCHES.map((s) => (
-          <li key={s.name} className="flex items-center gap-2 text-sm">
+        {swatches.map((s) => (
+          <li key={s.label} className="flex items-center gap-2 text-sm">
             <span className={cn('block size-8 rounded-apds-sm', s.cls)} aria-hidden />
-            {s.name}
+            {s.label}
           </li>
         ))}
       </ul>
@@ -127,25 +126,20 @@ export function Brand() {
 }
 
 export function Licenses() {
+  const t = useSiteT();
   return (
     <>
-      <H1>Licences</H1>
-      <Lead>The licence of this project and the notices of the packages it ships.</Lead>
+      <H1>{t('licenses.title')}</H1>
+      <Lead>{t('licenses.lead')}</Lead>
       <div className="flex items-start gap-3 rounded-apds border border-line bg-panel p-4">
         <Info className="mt-0.5 size-5 shrink-0 text-warn" aria-hidden />
-        <p className="m-0">
-          APDS does not have a published licence yet. Until one is chosen, all rights are reserved
-          by its author.
-        </p>
+        <p className="m-0">{t('licenses.none')}</p>
       </div>
-      <h2 className="mb-2 mt-9 text-xl font-semibold">Third-party notices</h2>
-      <p className="m-0 text-mute">
-        Each dependency keeps its own licence. The full list is in the lockfile and in each package
-        folder.
-      </p>
+      <h2 className="mb-2 mt-9 text-xl font-semibold">{t('licenses.third.title')}</h2>
+      <p className="m-0 text-mute">{t('licenses.third.text')}</p>
       <div className="mt-6">
         <Button variant="ghost" onClick={() => window.history.back()}>
-          Back
+          {t('back')}
         </Button>
       </div>
     </>

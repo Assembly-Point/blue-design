@@ -1,3 +1,14 @@
+/**
+ * i18n.ts: every label of the Vetos page, in French and English, in one place.
+ *
+ * Where it lives: apps/vetos/src, read by every component through the t() helper.
+ * Problem: the product is bilingual (French first). Labels scattered through the components
+ * drift apart and leave gaps, so they all live in one dictionary.
+ * What it does: defines the two dictionaries (fr is the source of truth, en mirrors it), the Lang
+ * type, and t(lang, key), which returns the text for a key in the chosen language.
+ * Gotcha: MessageKey is taken from the French dictionary, so a key added only to English is a
+ * type error. Add the French text first, then the English.
+ */
 export type Lang = 'fr' | 'en';
 
 const NBSP = ' ';

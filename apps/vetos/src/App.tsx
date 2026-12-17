@@ -1,5 +1,18 @@
+/**
+ * App.tsx: the whole Vetos page, where the designer reviews every component variant and decides.
+ *
+ * Where it lives: apps/vetos/src, mounted by main.tsx at /design/vetos/. It is the "Vetos" page
+ * of the design system: each variant of each component can be kept, marked maybe, or vetoed.
+ * Problem: a design system grows fast. Someone has to look at every variant, decide, and leave a
+ * record that other people and agents can read later, without losing a decision on a bad connection.
+ * What it does: shows four views (gallery, summary, decisions, changelog), a spotlight palette
+ * (Ctrl+K), a side panel, and a cross-app questions panel. Decisions are stored through store.ts.
+ * Gotcha: every choice (view, filter, language, frame) lives in the URL through url.ts, so a link
+ * restores exactly what was on screen.
+ */
 import { type PaletteItem, SpotlightPalette } from '@apds/commands';
-import { Button, cn, Dialog, SidePanel, type SidePanelNode } from '@apds/ui';
+import { EconomyButton } from '@apds/adaptive';
+import { Button, cn, Dialog, Footer, SidePanel, type SidePanelNode } from '@apds/ui';
 import {
   collectVariants,
   componentsOf,
@@ -278,6 +291,7 @@ export function App() {
         >
           {say('display')}
         </Button>
+        <EconomyButton />
         <Button
           variant="ghost"
           icon={<Search size={16} aria-hidden="true" />}
@@ -373,6 +387,11 @@ export function App() {
           </main>
         )}
       </div>
+      <Footer
+        lang={ui.lang}
+        healthUrl="/design/api/health"
+        commitUrl="https://github.com/AldeRoberge/apds/commit/"
+      />
       <Dialog
         open={display}
         onClose={() => setDisplay(false)}

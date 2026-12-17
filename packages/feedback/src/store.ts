@@ -1,3 +1,20 @@
+/**
+ * store.ts: the notification history of an app (what the bell lists), kept in memory and saved.
+ *
+ * Where it lives: packages/feedback, the data side of the bell. announce() writes here and
+ * Bell.tsx reads from here through useStore in hooks.ts.
+ *
+ * What it gives you: createNotificationStore(options) returns a store with notify(input),
+ * markRead, markUnread, markAllRead, remove, clear, clearRead, unreadCount(), and
+ * getState()/subscribe() for React. Each notification has a
+ * level (info, success, warning, error), a title, an optional body, source, and href to open.
+ * Persistence goes through a StorageLike object, so the browser's localStorage and a test
+ * double are interchangeable.
+ *
+ * Worth knowing: a notification with the same key inside the dedupe window folds into the
+ * existing entry and increases its count, instead of adding a new line. The list is capped, so
+ * the history cannot grow without limit.
+ */
 export type Level = 'info' | 'success' | 'warning' | 'error';
 
 export interface Notification {

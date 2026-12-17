@@ -1,14 +1,20 @@
 # Changelog
 
+- Popups: the background blur slider now works even when the device switched to economy mode on its own.
+  fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
 - Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
   fr: Vetos masque les composants à variante unique (rien à comparer); « Inclure les variantes seules » dans Affichage les ramène.
+- Economy mode: the leaf and battery icon now sits in the top bar of the site, the Builder, Vetos and every shell app; it is tinted while the device saves power and opens the performance panel.
+  fr: Mode économie : l'icône feuille et pile est maintenant dans la barre du haut du site, du Builder, de Vetos et de chaque application ; elle est teintée quand l'appareil économise et ouvre le panneau de performance.
 - Vetos tabs, chips, buttons and list rows now show press feedback, and selected rows still react to hover.
   fr: Les onglets, pastilles, boutons et lignes de Vetos réagissent au clic, et les lignes choisies réagissent aussi au survol.
 - Particles: five nature presets (rain with splashes, shooting stars, aurora, golden dust, lightning), each as a burst or a continuous mood.
   fr: Particules : cinq effets de nature (pluie avec éclaboussures, étoiles filantes, aurore, poussière dorée, éclair), chacun en rafale ou en ambiance continue.
 - The offline list has a Backups panel: save to this device or to your cloud account (signed in, private to you), back up now, and export the list as JSON.
   fr: La liste hors ligne a un panneau Sauvegardes : enregistrer sur cet appareil ou dans votre compte infonuagique (connecté, privé pour vous), sauvegarder maintenant et exporter la liste en JSON.
+- Notification settings: a switch turns system notifications on or off. It asks for permission only when you click it, and says when they are not set up yet.
+  fr: Réglages des notifications : un interrupteur active ou désactive les notifications système. La permission n’est demandée qu’au clic, et le réglage indique quand il n’est pas encore configuré.
 - Notification settings: a switch turns system notifications on or off, even when the app is closed. It asks for permission only when you click it.
   fr: Réglages des notifications : un interrupteur active ou désactive les notifications système, même lorsque l’application est fermée. La permission n’est demandée qu’au clic.
 - Every app now ships a sitemap.xml (its public pages) and a robots.txt (private settings and API kept out of search).
