@@ -1,0 +1,19 @@
+{
+  "name": "@apds/data",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./variants": "./src/variants.ts"
+  },
+  "dependencies": {
+    "@apds/ui": "*",
+    "lucide-react": "^1.94.0",
+    "zod": "^4.6.6"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-dom": "*"
+  }
+}
