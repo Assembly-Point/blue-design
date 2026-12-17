@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- The magic outline now matches the voice box in vvd-photo-metadata: a shimmering pearl and white ring, a glow and ripples that follow your voice, and four-point sparkles on the edge.
+  fr: Le contour magique ressemble maintenant à la boîte vocale de vvd-photo-metadata : un anneau nacré et blanc scintillant, une lueur et des ondes qui suivent votre voix, et des étincelles à quatre branches sur le bord.
 - The chomper turns to face your cursor with its dots coming from it, the triangle and square highlights slide to the cursor round their outline, the flip tile spins about the axis pointing at the cursor, cube wave cells shrink under it and clock hands point at it.
   fr: Le croqueur se tourne vers le curseur et ses points en viennent, les traits du triangle et du carré glissent vers le curseur, la tuile se retourne autour de l’axe pointant le curseur, les cases du quadrillage rapetissent sous lui et les aiguilles de l’horloge le pointent.
 - Buttons now have a thin light rim highlight on their edge, brightest at the top left.

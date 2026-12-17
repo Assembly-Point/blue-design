@@ -8,10 +8,12 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   error?: string;
   /** Magic outline: pearl border, glow and sparkles (for example while voice chat listens). */
   magic?: boolean;
+  /** Voice loudness (0 to 1) for the magic outline's glow and ripples. */
+  getLevel?: () => number;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, icon, error, magic = false, className, id, ...rest },
+  { label, icon, error, magic = false, getLevel, className, id, ...rest },
   ref,
 ) {
   const auto = useId();
@@ -21,7 +23,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <label htmlFor={inputId} className="text-sm font-medium">
         {label}
       </label>
-      <MagicOutline active={magic}>
+      <MagicOutline active={magic} getLevel={getLevel}>
         <div
           className={cn(
             'apds-field relative flex items-center gap-2 rounded-apds-sm border bg-bg px-2.5 transition-colors focus-within:border-acc',

@@ -59,6 +59,7 @@ export function Magic() {
   const [dialog, setDialog] = useState(false);
   const [orbOn, setOrbOn] = useState(false);
   const mic = useMicLevel(orbOn);
+  const voiceMic = useMicLevel(listening);
 
   return (
     <>
@@ -102,6 +103,7 @@ export function Magic() {
             label="Describe the photo"
             placeholder={listening ? 'Listening' : 'Type or use your voice'}
             magic={listening}
+            getLevel={voiceMic.error ? undefined : voiceMic.getLevel}
             icon={<Sparkles className="size-4" />}
           />
           <Button
