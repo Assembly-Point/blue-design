@@ -1,0 +1,71 @@
+import { loadVersioned, saveVersioned } from './storage';
+
+export const MIXER_KEY = 'ap.mixer';
+export const MIXER_VERSION = 2;
+
+export interface MixerState {
+  master: number;
+  muted: boolean;
+  buses: Record<string, number>;
+  mutedBuses: Record<string, boolean>;
+}
+
+export const clamp01 = (n: number): number => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
+
+export function defaultMixer(busIds: readonly string[]): MixerState {
+  return {
+    master: 0.8,
+    muted: false,
+    buses: Object.fromEntries(busIds.map((b) => [b, 1])),
+    mutedBuses: {},
+  };
+}
+
+export function setBusGain(s: MixerState, bus: string, gain: number): MixerState {
+  return { ...s, buses: { ...s.buses, [bus]: clamp01(gain) } };
+}
+
+export const setMaster = (s: MixerState, gain: number): MixerState => ({
+  ...s,
+  master: clamp01(gain),
+});
+
+export const toggleMute = (s: MixerState): MixerState => ({ ...s, muted: !s.muted });
+
+export const toggleBusMute = (s: MixerState, bus: string): MixerState => ({
+  ...s,
+  mutedBuses: { ...s.mutedBuses, [bus]: !s.mutedBuses[bus] },
+});
+
+/** The gain a sound on `bus` should actually play at. */
+export function effectiveGain(s: MixerState, bus: string): number {
+  if (s.muted || s.mutedBuses[bus]) return 0;
+  return clamp01(s.master) * clamp01(s.buses[bus] ?? 1);
+}
+
+function sanitize(raw: unknown, busIds: readonly string[]): MixerState {
+  const base = defaultMixer(busIds);
+  if (!raw || typeof raw !== 'object') return base;
+  const r = raw as Partial<MixerState>;
+  const buses = { ...base.buses };
+  for (const id of busIds) {
+    const g = r.buses?.[id];
+    if (typeof g === 'number') buses[id] = clamp01(g);
+  }
+  return {
+    master: typeof r.master === 'number' ? clamp01(r.master) : base.master,
+    muted: r.muted === true,
+    buses,
+    mutedBuses: Object.fromEntries(busIds.filter((b) => r.mutedBuses?.[b] === true).map((b) => [b, true])),
+  };
+}
+
+export function loadMixer(busIds: readonly string[]): MixerState {
+  // v1 stored { master, muted, buses } without mutedBuses: keep the levels.
+  return sanitize(
+    loadVersioned<unknown>(MIXER_KEY, MIXER_VERSION, null, (old) => old),
+    busIds,
+  );
+}
+
+export const saveMixer = (s: MixerState): boolean => saveVersioned(MIXER_KEY, MIXER_VERSION, s);
