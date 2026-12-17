@@ -9,10 +9,8 @@
 
 export const ROUTES = {
   '/design': [
-    'philosophy',
     'elements',
     'components',
-    'systems',
     'magic',
     'audio',
     'audio/microphone',
@@ -27,6 +25,12 @@ export const ROUTES = {
     'about/credits',
     'about/brand',
     'about/licenses',
+    'section/design',
+    'section/layers',
+    'section/reference',
+    'section/project',
+    'section/help',
+    'section/settings',
     'wiki',
     'wiki/elements',
     'wiki/components',
@@ -61,6 +65,8 @@ export const ROUTES = {
 
 // Renamed or guessed URLs keep working: [from, to]. Written to dist/_redirects as permanent redirects.
 export const REDIRECTS = [
+  ['/design/philosophy', '/design/elements'],
+  ['/design/systems', '/design/roadmap'],
   ['/design/url-structure', '/design/urls'],
   ['/design/url-structure/', '/design/urls'],
 ];

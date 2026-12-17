@@ -26,17 +26,14 @@ import {
   Settings,
   Sparkles,
   Square,
-  Triangle,
   Users,
   Volume2,
 } from 'lucide-react';
 import { DEMO_PAGES, demoHref } from './demoPages';
 
 export const NAV = [
-  { to: '/philosophy', key: 'Site.Page.Philosophy.Title', Icon: Heart },
   { to: '/elements', key: 'Site.Page.Elements.Title', Icon: Circle },
   { to: '/components', key: 'Site.Page.Components.Title', Icon: Square },
-  { to: '/systems', key: 'Site.Page.Systems.Title', Icon: Triangle },
   { to: '/magic', key: 'Site.Page.Magic.Title', Icon: Sparkles },
   { to: '/audio', key: 'Site.Page.Audio.Title', Icon: Volume2 },
   { to: '/audio/microphone', key: 'Site.Page.Microphone.Title', Icon: Mic },
@@ -84,15 +81,14 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     id,
     label,
     children,
+    href: `/section/${id}`,
     icon: <Icon className="size-4 shrink-0" aria-hidden />,
   });
   return [
     folder('design', tr('Site.Nav.Design.Label'), Sparkles, [
       folder('layers', tr('Site.Nav.Layers.Label'), Heart, [
-        leafT('/philosophy'),
         leafT('/elements'),
         leafT('/components'),
-        leafT('/systems'),
       ]),
       leafT('/magic'),
       folder('audio', tr('Site.Page.Audio.Title'), Volume2, [
@@ -126,16 +122,19 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
         page('/settings/audio', tr('Site.Palette.Audio.Title'), Volume2),
       ]),
     ]),
-    folder(
-      'demo',
-      tr('Site.Demo.Label'),
-      FlaskConical,
-      DEMO_PAGES.map((p) => ({
-        id: `demo:${p.slug || 'components'}`,
-        label: tr(p.key),
-        href: demoHref(p),
-        icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
-      })),
-    ),
+    {
+      ...folder(
+        'demo',
+        tr('Site.Demo.Label'),
+        FlaskConical,
+        DEMO_PAGES.filter((p) => p.slug).map((p) => ({
+          id: `demo:${p.slug || 'components'}`,
+          label: tr(p.key),
+          href: demoHref(p),
+          icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
+        })),
+      ),
+      href: '/demo',
+    },
   ];
 }

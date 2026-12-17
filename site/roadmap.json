@@ -240,7 +240,7 @@
       },
       {
        "t": "Recent commands first",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -257,7 +257,7 @@
       },
       {
        "t": "Highlight the matched letters",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -364,11 +364,11 @@
       },
       {
        "t": "Record a new key",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Reset one or all",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -512,11 +512,11 @@
       },
       {
        "t": "Sections: appearance, language, audio, shortcuts, security, data, about",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Each section has a URL",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -525,11 +525,11 @@
      "c": [
       {
        "t": "Search inside settings",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Reset a section",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Changes apply live with Undo",
@@ -594,7 +594,7 @@
       },
       {
        "t": "Sign out everywhere",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Account chooser",
@@ -607,11 +607,11 @@
      "c": [
       {
        "t": "OAuth callback route",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Session cookie",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Refresh and revoke",
@@ -645,11 +645,11 @@
      "c": [
       {
        "t": "List devices and last seen",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Sign out one or all",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -695,11 +695,11 @@
      "c": [
       {
        "t": "Flag list with a description",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Default off, remembered",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -708,11 +708,11 @@
      "c": [
       {
        "t": "Switch in Settings",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Experimental badge on the feature",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -732,11 +732,11 @@
      "c": [
       {
        "t": "Switch in Settings > About",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Unlock by tapping the version",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -749,11 +749,11 @@
       },
       {
        "t": "Debug panel",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Log viewer",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -769,11 +769,11 @@
      "c": [
       {
        "t": "Web Audio graph",
-       "s": "later"
+       "s": "done"
       },
       {
        "t": "Music and sfx buses",
-       "s": "later"
+       "s": "done"
       }
      ]
     },
@@ -782,11 +782,11 @@
      "c": [
       {
        "t": "Master, music, sfx",
-       "s": "later"
+       "s": "done"
       },
       {
        "t": "Mute and remembered levels",
-       "s": "later"
+       "s": "done"
       }
      ]
     }
@@ -1018,15 +1018,15 @@
      "c": [
       {
        "t": "Welcome and language",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Pick a theme",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Short tour with skip",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1035,11 +1035,11 @@
      "c": [
       {
        "t": "Remember progress",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Replay from Settings",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1055,11 +1055,11 @@
      "c": [
       {
        "t": "Logo and progress",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Reduced motion version",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1072,7 +1072,7 @@
       },
       {
        "t": "Never block longer than needed",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1104,7 +1104,7 @@
      "c": [
       {
        "t": "Reload button",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Keep unsaved work",
@@ -1128,11 +1128,11 @@
      "c": [
       {
        "t": "Read the workflow run",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Estimate from past runs",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1141,7 +1141,7 @@
      "c": [
       {
        "t": "Build coming badge",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Refresh when live",
@@ -1169,7 +1169,7 @@
       },
       {
        "t": "Filter and search",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1178,15 +1178,15 @@
      "c": [
       {
        "t": "Vote button",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Worker endpoint and D1 table",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "One vote per person",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1210,7 +1210,7 @@
       },
       {
        "t": "Third-party probes",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1283,7 +1283,7 @@
       },
       {
        "t": "Search across pages",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1486,7 +1486,7 @@
       },
       {
        "t": "Progress for long jobs",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1522,11 +1522,11 @@
      "c": [
       {
        "t": "Roll back with a message",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Replay after reconnect",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1558,11 +1558,11 @@
      "c": [
       {
        "t": "IndexedDB wrapper",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Schema migrations",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1579,7 +1579,7 @@
       },
       {
        "t": "Flush on reconnect",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1636,7 +1636,7 @@
       },
       {
        "t": "Persist the inbox",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1649,7 +1649,7 @@
       },
       {
        "t": "Subscribe on the Worker",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Send and click-through",
@@ -1731,7 +1731,7 @@
       },
       {
        "t": "Locale and alt text",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1740,7 +1740,7 @@
      "c": [
       {
        "t": "1200x630 generator",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Per page text",
@@ -1801,7 +1801,7 @@
      "c": [
       {
        "t": "Post list and post page",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Markdown source",
@@ -1814,7 +1814,7 @@
      "c": [
       {
        "t": "RSS feed",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Per app feed",
@@ -1837,11 +1837,11 @@
      "c": [
       {
        "t": "Generate sitemap.xml",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "robots.txt",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1850,7 +1850,7 @@
      "c": [
       {
        "t": "Run in the build script",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Test that every route is listed",
@@ -1894,7 +1894,7 @@
       },
       {
        "t": "Music and sfx sliders",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1907,7 +1907,7 @@
       },
       {
        "t": "Remember levels",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1927,23 +1927,23 @@
      "c": [
       {
        "t": "Memory and cores",
-       "s": "doing"
+       "s": "done"
       },
       {
        "t": "Battery saver",
-       "s": "doing"
+       "s": "done"
       },
       {
        "t": "Slow connection",
-       "s": "doing"
+       "s": "done"
       },
       {
        "t": "Reduced motion",
-       "s": "doing"
+       "s": "done"
       },
       {
        "t": "Sustained low fps",
-       "s": "doing"
+       "s": "done"
       }
      ]
     },
@@ -1952,15 +1952,15 @@
      "c": [
       {
        "t": "Fewer animations",
-       "s": "doing"
+       "s": "done"
       },
       {
        "t": "Lighter 3D and pixel ratio",
-       "s": "doing"
+       "s": "done"
       },
       {
        "t": "No heavy effects",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1969,11 +1969,11 @@
      "c": [
       {
        "t": "Battery and leaf icon, always visible",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Undo and user override",
-       "s": "next"
+       "s": "done"
       }
      ]
     }

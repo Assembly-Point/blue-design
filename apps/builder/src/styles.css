@@ -1,7 +1,21 @@
 /* biome-ignore-all lint/style/noDescendingSpecificity: chrome rules are grouped by component, not by specificity */
 @import "tailwindcss";
 @import "@apds/tokens/tokens.css";
-@source "../../../packages/ui/src/Footer.tsx";
+@import "@apds/ui/theme.css";
+@source "../../../packages/ui/src";
+@source "../../../packages/data/src/Tree.tsx";
+@source "../../../packages/data/src/table-parts.tsx";
+
+/* The shared components read the design-system colour names. The builder's tokens use shorter names. */
+@theme inline {
+  --color-bg: var(--ap-bg);
+  --color-panel: var(--ap-panel);
+  --color-line: var(--ap-line);
+  --color-fg: var(--ap-fg);
+  --color-mute: var(--ap-mute);
+  --color-acc: var(--ap-acc);
+  --color-acc-fg: var(--ap-acc-fg);
+}
 
 /* Builder chrome. Every colour is an --ap-* token with a fallback, so it follows the page theme. */
 html,
@@ -25,9 +39,9 @@ select {
 
 .ab-app {
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr) 280px;
-  grid-template-rows: 44px minmax(0, 1fr) auto;
-  grid-template-areas: "bar bar bar" "left main right" "foot foot foot";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 44px auto minmax(0, 1fr) auto;
+  grid-template-areas: "bar" "banner" "body" "foot";
   height: 100%;
   background: var(--ap-bg, #0d1117);
   color: var(--ap-fg, #e6edf3);
@@ -117,23 +131,28 @@ select {
   }
 }
 
-.ab-left {
-  grid-area: left;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-  border-right: 1px solid var(--ap-line, #262e38);
-  background: var(--ap-panel, #151b23);
+.ab-body {
+  grid-area: body;
   min-height: 0;
+  overflow: auto;
 }
+.ab-left,
 .ab-right {
-  grid-area: right;
-  border-left: 1px solid var(--ap-line, #262e38);
-  background: var(--ap-panel, #151b23);
+  height: 100%;
   min-height: 0;
   display: flex;
+  flex-direction: column;
+  background: var(--ap-panel, #151b23);
 }
-.ab-right > .ab-panel {
+.ab-left > .ab-panel,
+.ab-right .ab-panel {
   flex: 1;
+}
+.ab-left {
+  border-right: 1px solid var(--ap-line, #262e38);
+}
+.ab-right {
+  border-left: 1px solid var(--ap-line, #262e38);
 }
 .ab-panel {
   display: flex;
@@ -194,7 +213,7 @@ select {
 }
 .ab-items {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 6px;
   padding-bottom: 6px;
 }
@@ -311,7 +330,7 @@ select {
 }
 
 .ab-main {
-  grid-area: main;
+  height: 100%;
   min-width: 0;
   min-height: 0;
   display: flex;
@@ -520,4 +539,42 @@ kbd {
 .ab-menu button:focus-visible {
   outline: 2px solid var(--ap-acc, #2f81f7);
   outline-offset: 1px;
+}
+
+.ab-banner {
+  grid-area: banner;
+}
+.ab-layers .text-sm {
+  font-size: 12px;
+}
+.ab-selbar {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--ap-acc, #2f81f7);
+  color: var(--ap-acc-fg, #fff);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.ab-seltag {
+  padding: 0 6px;
+  font-weight: 600;
+}
+.ab-selbar button {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.ab-selbar button:hover {
+  background: rgb(255 255 255 / 0.22);
 }

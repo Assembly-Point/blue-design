@@ -32,6 +32,7 @@ export {
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
 export { MagicOutline, type MagicOutlineProps } from './MagicOutline';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
+export { Progress, type ProgressProps } from './Progress';
 export {
   PROMPT_CHOICES,
   Prompt,
@@ -42,6 +43,12 @@ export {
 export { particles } from './particleApi';
 export { setParticleQuality } from './particleEngine';
 export { PARTICLE_PRESETS, type ParticlePreset, PRESETS as PARTICLE_DEFS } from './particlePresets';
+export {
+  createPrediction,
+  type PendingOp,
+  type Prediction,
+  type PredictionOptions,
+} from './prediction';
 export { ripple, sparkleBurst } from './ripple';
 export { SidePanel, type SidePanelNode, type SidePanelProps } from './SidePanel';
 export { Slider, type SliderProps } from './Slider';
@@ -56,7 +63,7 @@ export {
 export { SpinnerGallery } from './SpinnerGallery';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { Switch, type SwitchProps } from './Switch';
-export { type TabItem, Tabs, type TabsProps, tabId, tabPanelId } from './Tabs';
+export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';
 export { ThemeToggle } from './ThemeToggle';
 export { useFlip } from './useFlip';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';

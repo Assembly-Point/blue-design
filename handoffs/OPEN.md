@@ -15,3 +15,4 @@
 - 2026-12-17 claude: packages/data DataTable: DataTable sort header goes neutral, ascending, then toggles ascending/descending (it never returns to neutral by click); decide if a third click should clear the sort.
 - 2026-12-17 claude: Playwright axe run needs a local server: `npx wrangler dev --port 8796` after `npm run build`, then `$env:E2E_BASE_URL = 'http://localhost:8796'; npx playwright test e2e/a11y.spec.ts`.
 - 2026-12-17 claude: apps/site/src/pages.tsx text is English only; add fr strings to the Components gallery and roadmap page.
+  2026-12-17 claude: Systems still open (78 leaves): Drive/OAuth needs a client id, push needs a VAPID key, AI mode needs a model backend, automations need a runner decision, History page needs a version store, service worker (cache shell, update prompt), per-app feeds, delete cloud data and receipt. Known bug: recording Ctrl+K still toggles the palette. Missing i18n keys Menu.Settings.Security.* in packages/shell.

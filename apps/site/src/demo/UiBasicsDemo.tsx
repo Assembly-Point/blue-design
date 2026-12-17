@@ -9,10 +9,10 @@ import {
   Badge,
   Button,
   Input,
+  LineTabs,
   ListeningOrb,
   Slider,
   Switch,
-  Tabs,
   useCopy,
   VVD_ICON_NAMES,
   VvdIcon,
@@ -45,7 +45,7 @@ export function SliderSwitchDemo() {
         </Badge>
         <Badge tone="bad">3</Badge>
       </div>
-      <Tabs
+      <LineTabs
         label="Sections"
         value={tab}
         onChange={setTab}
