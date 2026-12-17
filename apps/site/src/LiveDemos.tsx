@@ -12,6 +12,7 @@
 import { Button, Dialog, Dropdown, Input, Slider } from '@apds/ui';
 import { Copy, Pencil, Plus, Save, Trash2 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { useLiveT } from './catalog.live';
 import { Pair as BasePair } from './demos/Pair';
 import './shadcn-look.css';
 
@@ -19,7 +20,14 @@ function Pair({ title, apds, shadcn }: { title: string; apds: ReactNode; shadcn:
   return <BasePair title={title} apds={apds} other={shadcn} name="shadcn/ui" themeClass="sh" />;
 }
 
+const MENU_KEYS = [
+  'Site.Live.Menu.Edit.Label',
+  'Site.Live.Menu.Duplicate.Label',
+  'Site.Live.Menu.Delete.Label',
+] as const;
+
 function ShMenu() {
+  const t = useLiveT();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -44,13 +52,13 @@ function ShMenu() {
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        Actions
+        {t('Site.Live.Menu.Action')}
       </button>
       {open ? (
         <div className="sh-menu-list" role="menu">
-          {['Edit', 'Duplicate', 'Delete'].map((l) => (
-            <button key={l} type="button" role="menuitem" onClick={() => setOpen(false)}>
-              {l}
+          {MENU_KEYS.map((k) => (
+            <button key={k} type="button" role="menuitem" onClick={() => setOpen(false)}>
+              {t(k)}
             </button>
           ))}
         </div>
@@ -60,6 +68,7 @@ function ShMenu() {
 }
 
 function ShDialog() {
+  const t = useLiveT();
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -69,11 +78,11 @@ function ShDialog() {
         data-v="outline"
         onClick={() => ref.current?.showModal()}
       >
-        Open dialog
+        {t('Site.Live.Popup.Open.Action')}
       </button>
-      <dialog ref={ref} className="sh-dialog sh" aria-label="Delete project">
-        <h3>Delete project?</h3>
-        <p>This cannot be undone.</p>
+      <dialog ref={ref} className="sh-dialog sh" aria-label={t('Site.Live.Dialog.Label')}>
+        <h3>{t('Site.Live.Dialog.Title')}</h3>
+        <p>{t('Site.Live.Dialog.Description')}</p>
         <div className="sh-dialog-foot">
           <button
             type="button"
@@ -81,7 +90,7 @@ function ShDialog() {
             data-v="outline"
             onClick={() => ref.current?.close()}
           >
-            Cancel
+            {t('Site.Live.Dialog.Cancel.Action')}
           </button>
           <button
             type="button"
@@ -89,7 +98,7 @@ function ShDialog() {
             data-v="destructive"
             onClick={() => ref.current?.close()}
           >
-            Delete
+            {t('Site.Live.Dialog.Delete.Action')}
           </button>
         </div>
       </dialog>
@@ -98,94 +107,96 @@ function ShDialog() {
 }
 
 export function LiveDemos() {
+  const t = useLiveT();
   const [open, setOpen] = useState(false);
   const [a, setA] = useState(40);
   const [b, setB] = useState(40);
   return (
     <>
-      <h2 className="mb-1 mt-9 text-xl font-semibold">Side by side, live</h2>
-      <p className="m-0 mb-4 text-sm text-mute">
-        Left is the real APDS component. Right is shadcn/ui's default look, recreated here with the
-        same sizes and colours: not the real package.
-      </p>
+      <h2 className="mb-1 mt-9 text-xl font-semibold">{t('Site.Live.Intro.Title')}</h2>
+      <p className="m-0 mb-4 text-sm text-mute">{t('Site.Live.Intro.Description')}</p>
 
       <Pair
-        title="Button"
+        title={t('Site.Live.Button.Title')}
         apds={
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" icon={<Save className="size-4" />}>
-              Save
+              {t('Site.Live.Button.Save.Action')}
             </Button>
             <Button variant="secondary" icon={<Copy className="size-4" />}>
-              Copy
+              {t('Site.Live.Button.Copy.Action')}
             </Button>
             <Button variant="ghost" icon={<Pencil className="size-4" />}>
-              Edit
+              {t('Site.Live.Button.Edit.Action')}
             </Button>
             <Button variant="danger" icon={<Trash2 className="size-4" />}>
-              Delete
+              {t('Site.Live.Button.Delete.Action')}
             </Button>
           </div>
         }
         shadcn={
           <div className="flex flex-wrap gap-2">
             <button type="button" className="sh-btn">
-              Save
+              {t('Site.Live.Button.Save.Action')}
             </button>
             <button type="button" className="sh-btn" data-v="secondary">
-              Copy
+              {t('Site.Live.Button.Copy.Action')}
             </button>
             <button type="button" className="sh-btn" data-v="ghost">
-              Edit
+              {t('Site.Live.Button.Edit.Action')}
             </button>
             <button type="button" className="sh-btn" data-v="destructive">
-              Delete
+              {t('Site.Live.Button.Delete.Action')}
             </button>
           </div>
         }
       />
 
       <Pair
-        title="Text field"
+        title={t('Site.Live.TextField.Title')}
         apds={
           <Input
-            label="Project name"
-            placeholder="Roof repair"
+            label={t('Site.Live.TextField.Label')}
+            placeholder={t('Site.Live.TextField.Placeholder')}
             icon={<Pencil className="size-4" />}
           />
         }
         shadcn={
           <div>
             <label className="sh-label" htmlFor="sh-name">
-              Project name
+              {t('Site.Live.TextField.Label')}
             </label>
-            <input id="sh-name" className="sh-input" placeholder="Roof repair" />
+            <input
+              id="sh-name"
+              className="sh-input"
+              placeholder={t('Site.Live.TextField.Placeholder')}
+            />
           </div>
         }
       />
 
       <Pair
-        title="Menu"
+        title={t('Site.Live.Menu.Title')}
         apds={
           <Dropdown
-            label="Actions"
+            label={t('Site.Live.Menu.Action')}
             icon={<Plus className="size-4" />}
             items={[
               {
                 id: 'edit',
-                label: 'Edit',
+                label: t('Site.Live.Menu.Edit.Label'),
                 icon: <Pencil className="size-4" />,
                 onSelect: () => {},
               },
               {
                 id: 'dup',
-                label: 'Duplicate',
+                label: t('Site.Live.Menu.Duplicate.Label'),
                 icon: <Copy className="size-4" />,
                 onSelect: () => {},
               },
               {
                 id: 'del',
-                label: 'Delete',
+                label: t('Site.Live.Menu.Delete.Label'),
                 icon: <Trash2 className="size-4" />,
                 danger: true,
                 onSelect: () => {},
@@ -197,30 +208,32 @@ export function LiveDemos() {
       />
 
       <Pair
-        title="Popup"
+        title={t('Site.Live.Popup.Title')}
         apds={
           <>
             <Button icon={<Trash2 className="size-4" />} onClick={() => setOpen(true)}>
-              Open dialog
+              {t('Site.Live.Popup.Open.Action')}
             </Button>
             <Dialog
               open={open}
               onClose={() => setOpen(false)}
-              title="Delete project?"
+              title={t('Site.Live.Dialog.Title')}
               footer={
                 <>
-                  <Button onClick={() => setOpen(false)}>Cancel</Button>
+                  <Button onClick={() => setOpen(false)}>
+                    {t('Site.Live.Dialog.Cancel.Action')}
+                  </Button>
                   <Button
                     variant="danger"
                     icon={<Trash2 className="size-4" />}
                     onClick={() => setOpen(false)}
                   >
-                    Delete
+                    {t('Site.Live.Dialog.Delete.Action')}
                   </Button>
                 </>
               }
             >
-              <p className="m-0">This cannot be undone.</p>
+              <p className="m-0">{t('Site.Live.Dialog.Description')}</p>
             </Dialog>
           </>
         }
@@ -228,12 +241,19 @@ export function LiveDemos() {
       />
 
       <Pair
-        title="Slider"
-        apds={<Slider label="Volume" value={a} onChange={setA} format={(v) => `${v} %`} />}
+        title={t('Site.Live.Slider.Title')}
+        apds={
+          <Slider
+            label={t('Site.Live.Slider.Label')}
+            value={a}
+            onChange={setA}
+            format={(v) => `${v} %`}
+          />
+        }
         shadcn={
           <div>
             <label className="sh-label" htmlFor="sh-vol">
-              Volume: {b} %
+              {t('Site.Live.Slider.Value.Label', { v: b })}
             </label>
             <input
               id="sh-vol"

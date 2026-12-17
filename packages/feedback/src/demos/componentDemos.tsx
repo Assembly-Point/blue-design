@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { AsyncButton } from '../AsyncButton';
 import { NotificationBell } from '../Bell';
 import { ConfirmSheet, InlineConfirm } from '../Confirm';
+import { useFeedbackT } from '../catalog';
 import { ErrorBlock } from '../ErrorBlock';
 import { OfflineStrip } from '../Offline';
 import { PushPrompt } from '../PushPrompt';
@@ -25,14 +26,17 @@ const wait = (ms: number, signal: AbortSignal) =>
 
 /** Toast host is fixed-position: this demo contains it so the catalog card stays readable. */
 export function ToastDemo({ variant }: { variant: ToastVariant }) {
+  const t = useFeedbackT();
   const store = useMemo(() => createToastStore(), []);
   const [last, setLast] = useState('');
   const fire = async (same: boolean) => {
     for (let i = 1; i <= 5; i++) {
       store.show({
         level: 'info',
-        title: same ? 'Sync complete' : `Sync step ${i}`,
-        body: same ? undefined : 'Each toast has its own title.',
+        title: same
+          ? t('Feedback.Demo.Toast.Synced.Title')
+          : t('Feedback.Demo.Toast.Step.Title', { n: i }),
+        body: same ? undefined : t('Feedback.Demo.Toast.Step.Description'),
       });
       if (i < 5) await new Promise((r) => setTimeout(r, 250));
     }
@@ -42,28 +46,32 @@ export function ToastDemo({ variant }: { variant: ToastVariant }) {
       <Btn
         icon={<Plus className="size-4" aria-hidden />}
         onClick={() =>
-          store.show({ level: 'success', title: 'Project saved', body: 'All changes are stored.' })
+          store.show({
+            level: 'success',
+            title: t('Feedback.Demo.Toast.Saved.Title'),
+            body: t('Feedback.Demo.Toast.Saved.Description'),
+          })
         }
       >
-        Notify
+        {t('Feedback.Demo.Toast.Notify.Action')}
       </Btn>
       <Btn icon={<Copy className="size-4" aria-hidden />} onClick={() => void fire(true)}>
-        Fire the same toast 5 times
+        {t('Feedback.Demo.Toast.Repeat.Action')}
       </Btn>
       <Btn icon={<Shuffle className="size-4" aria-hidden />} onClick={() => void fire(false)}>
-        Fire a different toast each time
+        {t('Feedback.Demo.Toast.Vary.Action')}
       </Btn>
       <Btn
         icon={<Trash2 className="size-4" aria-hidden />}
         onClick={() =>
           store.undoable({
-            title: 'Item deleted',
-            onUndo: () => setLast('Restored'),
-            onCommit: () => setLast('Deleted for good'),
+            title: t('Feedback.Demo.Toast.Deleted.Title'),
+            onUndo: () => setLast(t('Feedback.Demo.Undo.Restored.Status')),
+            onCommit: () => setLast(t('Feedback.Demo.Undo.Deleted.Status')),
           })
         }
       >
-        Delete with undo
+        {t('Feedback.Demo.Undo.Delete.Action')}
       </Btn>
       <span role="status" className="text-sm">
         {last}
@@ -74,20 +82,29 @@ export function ToastDemo({ variant }: { variant: ToastVariant }) {
 }
 
 export function BellDemo({ variant }: { variant: 'popover' | 'panel' }) {
+  const t = useFeedbackT();
   const store = useMemo(() => {
     const s = createNotificationStore();
-    s.notify({ title: 'Backup finished', level: 'success' });
-    s.notify({ title: 'Sync failed', body: 'Server did not answer.', level: 'error' });
-    s.notify({ title: 'New version ready', level: 'info' });
+    s.notify({ title: t('Feedback.Demo.Bell.Backup.Title'), level: 'success' });
+    s.notify({
+      title: t('Feedback.Demo.Bell.SyncFailed.Title'),
+      body: t('Feedback.Demo.Bell.SyncFailed.Description'),
+      level: 'error',
+    });
+    s.notify({ title: t('Feedback.Demo.Bell.NewVersion.Title'), level: 'info' });
     return s;
-  }, []);
+  }, [t]);
   return (
     <div className="flex min-h-72 items-start justify-end gap-2">
       <Btn
         icon={<Bell className="size-4" aria-hidden />}
-        onClick={() => store.notify({ title: `Update ${store.getState().length + 1}` })}
+        onClick={() =>
+          store.notify({
+            title: t('Feedback.Demo.Bell.Update.Title', { n: store.getState().length + 1 }),
+          })
+        }
       >
-        Add one
+        {t('Feedback.Demo.Bell.Add.Action')}
       </Btn>
       <NotificationBell variant={variant} store={store} />
     </div>
@@ -95,15 +112,16 @@ export function BellDemo({ variant }: { variant: 'popover' | 'panel' }) {
 }
 
 export function InlineConfirmDemo({ word }: { word?: string }) {
+  const t = useFeedbackT();
   const [msg, setMsg] = useState('');
   return (
     <div className="space-y-2">
       <InlineConfirm
-        label="Delete account"
+        label={t('Feedback.Demo.InlineConfirm.Delete.Label')}
         word={word}
-        message="This removes your account and cannot be undone."
-        onConfirm={() => setMsg('Deleted')}
-        onCancel={() => setMsg('Kept')}
+        message={t('Feedback.Demo.InlineConfirm.Delete.Description')}
+        onConfirm={() => setMsg(t('Feedback.Demo.InlineConfirm.Deleted.Status'))}
+        onCancel={() => setMsg(t('Feedback.Demo.InlineConfirm.Kept.Status'))}
       />
       <p role="status" className="text-sm">
         {msg}
@@ -113,6 +131,7 @@ export function InlineConfirmDemo({ word }: { word?: string }) {
 }
 
 export function ConfirmSheetDemo() {
+  const t = useFeedbackT();
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -121,14 +140,14 @@ export function ConfirmSheetDemo() {
         icon={<Trash2 className="size-4" aria-hidden />}
         onClick={() => setOpen(true)}
       >
-        Remove team
+        {t('Feedback.Demo.ConfirmSheet.Remove.Action')}
       </Btn>
       <ConfirmSheet
         open={open}
-        title="Remove this team?"
-        message="Every member loses access. This cannot be undone."
+        title={t('Feedback.Demo.ConfirmSheet.Title')}
+        message={t('Feedback.Demo.ConfirmSheet.Description')}
         word="remove"
-        confirmLabel="Remove team"
+        confirmLabel={t('Feedback.Demo.ConfirmSheet.Remove.Action')}
         onConfirm={() => setOpen(false)}
         onCancel={() => setOpen(false)}
       />
@@ -137,16 +156,20 @@ export function ConfirmSheetDemo() {
 }
 
 export function SheetDemo({ placement }: { placement: 'bottom' | 'centered' }) {
+  const t = useFeedbackT();
   const [open, setOpen] = useState(false);
   return (
     <>
       <Btn icon={<Plus className="size-4" aria-hidden />} onClick={() => setOpen(true)}>
-        Open sheet
+        {t('Feedback.Demo.Sheet.Open.Action')}
       </Btn>
-      <Sheet open={open} onClose={() => setOpen(false)} title="Details" placement={placement}>
-        <p className="text-sm">
-          Press Back, Escape or the close button. Focus returns to the opener.
-        </p>
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title={t('Feedback.Demo.Sheet.Title')}
+        placement={placement}
+      >
+        <p className="text-sm">{t('Feedback.Demo.Sheet.Description')}</p>
       </Sheet>
     </>
   );
@@ -163,6 +186,7 @@ export function ErrorDemo() {
 }
 
 export function AsyncDemo({ fail }: { fail?: boolean }) {
+  const t = useFeedbackT();
   return (
     <AsyncButton
       action={async (s) => {
@@ -171,16 +195,17 @@ export function AsyncDemo({ fail }: { fail?: boolean }) {
         return r;
       }}
     >
-      Save changes
+      {t('Feedback.Demo.Async.Save.Action')}
     </AsyncButton>
   );
 }
 
 export function OfflineDemo({ variant }: { variant: 'strip' | 'pill' }) {
+  const t = useFeedbackT();
   const queue = useMemo(() => createPendingQueue(['rename', 'move']), []);
   return (
     <div className="space-y-2">
-      <p className="text-sm">Toggle offline in DevTools network panel to see it.</p>
+      <p className="text-sm">{t('Feedback.Demo.Offline.Description')}</p>
       <OfflineStrip queue={queue} variant={variant} />
     </div>
   );
