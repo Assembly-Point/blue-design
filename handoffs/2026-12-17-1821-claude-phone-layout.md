@@ -24,7 +24,9 @@ Perfect phone layout of the site and demo (375x812, 812x375, 360x640): bottom na
 
 ## Changelog line
 On a phone the site has a bottom bar (Elements, Components, Roadmap, Wiki and More), popups rise as bottom sheets, and buttons, links, switches and checkboxes are at least 44 px to tap.
-  fr: Sur téléphone, le site a maintenant une barre du bas (Éléments, Composants, Feuille de route, Wiki et Plus), les fenêtres montent du bas de l’écran, et les boutons, liens, interrupteurs et cases font au moins 44 px pour le toucher.
+
+fr: Sur téléphone, le site a maintenant une barre du bas (Éléments, Composants, Feuille de route, Wiki et Plus), les fenêtres montent du bas de l’écran, et les boutons, liens, interrupteurs et cases font au moins 44 px pour le toucher.
 
 ## Retro
+
 Duration: about 1 h; Verified how: npm run build ok, tsc -p tsconfig.json clean (before the last CSS tweaks), Playwright touch audit at 375, 360 and 812x375 showed 0 small targets on 5 of 6 pages and 1 on /design/demo (fixed after by flex-shrink, not re-run), no horizontal overflow; Wasted time on: wrangler workerd crashed under load, machine process table exhausted by other agents so Playwright could not be re-run; Faster next time: start the static server from dist and audit early; Perfect? no; Follow-up: re-run tmp audit at 375x812, 360x640, 812x375 light and dark, look at the bottom bar and More sheet, run vitest and biome.
