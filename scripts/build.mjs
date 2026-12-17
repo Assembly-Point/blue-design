@@ -36,6 +36,8 @@ for (const [base, routes] of Object.entries(ROUTES)) {
 }
 
 const redirects = REDIRECTS.map(([from, to]) => `${from} ${to} 301`);
+// Security headers for the static apps (the Worker adds its own on /design/api). CSP starts in report-only mode.
+if (existsSync('site/_headers')) copyFileSync('site/_headers', 'dist/_headers');
 writeFileSync('dist/_redirects', `${redirects.join('\n')}\n`);
 
 let sha = 'dev';

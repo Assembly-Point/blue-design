@@ -21,6 +21,7 @@ export const frosted: CSSProperties = {
   WebkitBackdropFilter: 'blur(14px) saturate(1.3)',
   border: `1px solid ${tk('line')}`,
 };
+  'acc-solid': 'accent-solid',
 
 export const card: CSSProperties = {
   background: tk('panel'),
@@ -54,7 +55,7 @@ export function Btn({ icon, primary, pressed, children, style, ...rest }: BtnPro
         justifyContent: 'center',
         borderRadius: 'var(--ap-radius-sm)',
         border: `1px solid ${on ? 'transparent' : tk('line')}`,
-        background: on ? tk('acc') : 'transparent',
+        background: on ? tk('acc-solid') : 'transparent',
         color: on ? tk('acc-fg') : tk('fg'),
         font: 'inherit',
         fontSize: 14,

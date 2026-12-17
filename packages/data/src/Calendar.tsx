@@ -97,7 +97,7 @@ export function Calendar({
               <span
                 className={cx(
                   'inline-flex size-6 items-center justify-center self-end rounded-full text-xs',
-                  iso === today && 'bg-acc text-acc-fg',
+                  iso === today && 'bg-acc-solid text-acc-fg',
                 )}
               >
                 {d.getDate()}

@@ -307,7 +307,7 @@ function Transcript({
               maxWidth: '85%',
               padding: '6px 10px',
               borderRadius: 10,
-              background: x.role === 'user' ? tk('acc') : tk('panel'),
+              background: x.role === 'user' ? tk('acc-solid') : tk('panel'),
               color: x.role === 'user' ? tk('acc-fg') : tk('fg'),
               border: `1px solid ${tk('line')}`,
               whiteSpace: 'pre-wrap',
