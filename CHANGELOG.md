@@ -4,6 +4,9 @@
   fr: Nouvelle page de démo Mini Unity : un petit éditeur avec une scène 3D où les caisses tombent et rebondissent à Jouer, une hiérarchie pour choisir les objets et un inspecteur pour les modifier. Arrêter remet tout en place.
 - Buttons keep their size when their label changes (Copy for AI becoming Copied): the text shrinks or is cut instead, so the buttons around it no longer jump.
   fr: Les boutons gardent leur taille quand leur texte change (Copier pour l’IA devenant Copié) : le texte rétrécit ou est coupé au lieu de faire bouger les boutons autour.
+- The Gantt chart shows a date ruler above the bars (a date every 7 days) and a red line for today when today is in the range.
+  fr: Le diagramme de Gantt affiche une règle de dates au-dessus des barres (une date toutes les 7 jours) et une ligne rouge pour aujourd’hui lorsque la date est dans la plage.
+
 - Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
   fr: L’accueil est maintenant sa propre page (/onboarding, une page par étape) au lieu d’une carte par-dessus chaque page, et chaque étape a un bouton Précédent à côté de Suivant.
 
