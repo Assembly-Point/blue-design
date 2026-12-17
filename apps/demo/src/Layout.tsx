@@ -18,46 +18,48 @@ import {
   Volume2,
   WifiOff,
 } from 'lucide-react';
+import { useAppT } from './catalog.app';
 import { itemsStore } from './store';
 
 export function Layout() {
   const navigate = useNavigate();
   const { resolvedMode, setMode } = useTheme();
+  const t = useAppT();
 
   const commands: PaletteItem[] = [
     {
       id: 'components',
-      label: 'Go to components',
+      label: t('Demo.Layout.Palette.Components.Label'),
       icon: Shapes,
       run: () => void navigate({ to: '/' }),
     },
     {
       id: 'sync',
-      label: 'Go to offline list',
+      label: t('Demo.Layout.Palette.OfflineList.Label'),
       icon: ListChecks,
       run: () => void navigate({ to: '/sync' }),
     },
     {
       id: 'assistant',
-      label: 'Go to assistant',
+      label: t('Demo.Layout.Palette.Assistant.Label'),
       icon: Sparkles,
       run: () => void navigate({ to: '/assistant' }),
     },
     {
       id: 'audio',
-      label: 'Go to audio',
+      label: t('Demo.Layout.Palette.Audio.Label'),
       icon: Volume2,
       run: () => void navigate({ to: '/audio' }),
     },
     {
       id: 'theme',
-      label: 'Toggle theme',
+      label: t('Demo.Layout.Palette.Theme.Label'),
       icon: Moon,
       run: () => setMode(resolvedMode === 'dark' ? 'light' : 'dark'),
     },
     {
       id: 'offline',
-      label: 'Toggle offline mode',
+      label: t('Demo.Layout.Palette.Offline.Label'),
       icon: WifiOff,
       run: () => {
         const s = itemsStore.getState();
@@ -66,13 +68,18 @@ export function Layout() {
     },
     {
       id: 'toast',
-      label: 'Show a notification',
+      label: t('Demo.Layout.Palette.Toast.Label'),
       icon: Bell,
-      run: () => announce({ level: 'success', title: 'Hello from the palette', source: 'Palette' }),
+      run: () =>
+        announce({
+          level: 'success',
+          title: t('Demo.Layout.Palette.Toast.Title'),
+          source: t('Demo.Layout.Palette.Toast.Source'),
+        }),
     },
     {
       id: 'wiki',
-      label: 'Open the wiki',
+      label: t('Demo.Layout.Palette.Wiki.Label'),
       icon: BookOpen,
       run: () => window.location.assign('/design/'),
     },
@@ -83,51 +90,51 @@ export function Layout() {
       <header className="flex flex-wrap items-center gap-2">
         <span className="mr-2 flex items-center gap-2 font-semibold">
           <i className="block size-4.5 rounded-full bg-acc" />
-          APDS demo
+          {t('Demo.Layout.Brand.Title')}
         </span>
         <Link to="/" className="no-underline" activeOptions={{ exact: true }}>
           <Button variant="ghost" icon={<Shapes className="size-4" />}>
-            Components
+            {t('Demo.Layout.Nav.Components.Label')}
           </Button>
         </Link>
         <Link to="/sync" className="no-underline">
           <Button variant="ghost" icon={<ListChecks className="size-4" />}>
-            Offline list
+            {t('Demo.Layout.Nav.OfflineList.Label')}
           </Button>
         </Link>
         <Link to="/assistant" className="no-underline">
           <Button variant="ghost" icon={<Sparkles className="size-4" />}>
-            Assistant
+            {t('Demo.Layout.Nav.Assistant.Label')}
           </Button>
         </Link>
         <Link to="/audio" className="no-underline">
           <Button variant="ghost" icon={<Volume2 className="size-4" />}>
-            Audio
+            {t('Demo.Layout.Nav.Audio.Label')}
           </Button>
         </Link>
         <Link to="/data" className="no-underline">
           <Button variant="ghost" icon={<CalendarRange className="size-4" />}>
-            Data
+            {t('Demo.Layout.Nav.Data.Label')}
           </Button>
         </Link>
         <Link to="/settings" className="no-underline">
           <Button variant="ghost" icon={<Settings className="size-4" />}>
-            Settings
+            {t('Demo.Layout.Nav.Settings.Label')}
           </Button>
         </Link>
         <a href="/design/" className="no-underline">
           <Button variant="ghost" icon={<BookOpen className="size-4" />}>
-            Wiki
+            {t('Demo.Layout.Nav.Wiki.Label')}
           </Button>
         </a>
         <span className="ml-auto flex items-center gap-1 text-xs text-mute">
           <Button
             variant="ghost"
             icon={<Search className="size-4" />}
-            aria-label="Search commands"
+            aria-label={t('Demo.Layout.Search.Label')}
             onClick={openCommandPalette}
           >
-            <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
+            <kbd className="pointer-coarse:hidden">{'Ctrl+K'}</kbd>
           </Button>
           <BuildCi />
           <EconomyButton />
@@ -142,7 +149,7 @@ export function Layout() {
       <Footer
         healthUrl="/design/api/health"
         commitUrl="https://github.com/AldeRoberge/apds/commit/"
-        links={[{ label: 'Changelog', href: '/design/changelog' }]}
+        links={[{ label: t('Demo.Layout.Footer.Changelog.Label'), href: '/design/changelog' }]}
       />
       <PaletteHost items={commands} />
       <BuildBanner />

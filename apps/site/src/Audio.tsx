@@ -13,6 +13,8 @@ import { useLocale } from '@apds/i18n';
 import { Button } from '@apds/ui';
 import { Music, Waves } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { usePagesT } from './catalog.pages';
+import { useSiteT } from './i18n';
 
 const H1 = ({ children }: { children: ReactNode }) => (
   <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
@@ -66,15 +68,14 @@ const EVENTS: [string, string][] = [
 export function Audio() {
   const audio = getAudio();
   const { locale } = useLocale();
+  const t = usePagesT();
+  const site = useSiteT();
   return (
     <>
-      <H1>Audio</H1>
-      <Lead>
-        Sounds are events. Your app says what happened, and the audio library decides what it sounds
-        like: generated on the fly or from sample files, through one mixer.
-      </Lead>
+      <H1>{site('Site.Page.Audio.Title')}</H1>
+      <Lead>{t('Site.Audio.Description')}</Lead>
 
-      <H2>Try it</H2>
+      <H2>{t('Site.Audio.Try.Title')}</H2>
       <div className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
         <div className="flex flex-wrap gap-2">
           {SOUNDS.map((n) => (
@@ -98,7 +99,7 @@ export function Audio() {
         <AudioMixer lang={locale === 'fr' ? 'fr' : 'en'} />
       </div>
 
-      <H2>Use it</H2>
+      <H2>{t('Site.Audio.Use.Title')}</H2>
       <Code>{`import { getAudio } from '@apds/audio';
 
 const audio = getAudio();
@@ -115,7 +116,7 @@ audio.music.start();                  // generated, on the shared beat clock
 audio.narrator.speak('Welcome.', { lang: 'en-US' });
 audio.update({ sync: '1/8', sfx: { send: [0.3, 0] } });`}</Code>
 
-      <H2>Mixer</H2>
+      <H2>{t('Site.Audio.Mixer.Title')}</H2>
       <ul className="m-0 grid gap-2 p-0">
         {BUSES.map(([name, text]) => (
           <li key={name} className="list-none text-sm">
@@ -124,25 +125,16 @@ audio.update({ sync: '1/8', sfx: { send: [0.3, 0] } });`}</Code>
         ))}
       </ul>
       <p className="mt-3 mb-0 max-w-[48rem] text-sm text-mute">
-        Faders use a squared curve so they feel even. EQ has low, mid and high bands (±12 dB) and
-        presets. Reverb has a mix and a room size. Everything is remembered per device.
+        {t('Site.Audio.Mixer.Description')}
       </p>
 
-      <H2>Generated or samples</H2>
-      <p className="m-0 max-w-[48rem] text-sm text-mute">
-        A sound can have a synth function, sample files, or both. The SFX source switch picks which
-        one plays, and a sound that only has one always uses it. Music works the same way: patterns
-        generated live, or a looping sample with its tempo.
-      </p>
+      <H2>{t('Site.Audio.Generated.Title')}</H2>
+      <p className="m-0 max-w-[48rem] text-sm text-mute">{t('Site.Audio.Generated.Description')}</p>
 
-      <H2>Rhythm sync</H2>
-      <p className="m-0 max-w-[48rem] text-sm text-mute">
-        One beat clock drives the music, the metronome and the effects. With sync on (1/16, 1/8, 1/4
-        or bar), effects wait for the next grid line, so bouncing balls or clicks land on the beat.
-        Music always starts on a bar line.
-      </p>
+      <H2>{t('Site.Audio.Sync.Title')}</H2>
+      <p className="m-0 max-w-[48rem] text-sm text-mute">{t('Site.Audio.Sync.Description')}</p>
 
-      <H2>Events</H2>
+      <H2>{t('Site.Audio.Events.Title')}</H2>
       <dl className="m-0 grid max-w-[48rem] grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
         {EVENTS.map(([k, v]) => (
           <div key={k} className="contents">
@@ -152,12 +144,11 @@ audio.update({ sync: '1/8', sfx: { send: [0.3, 0] } });`}</Code>
         ))}
       </dl>
 
-      <H2>Good to know</H2>
-      <p className="m-0 max-w-[48rem] text-sm text-mute">
-        Browsers start audio only after a click or key press, so the first sound waits for one. The
-        narrator uses the browser's speech voice, which cannot go through the EQ or reverb; recorded
-        narration clips can. The full demo, with bouncing balls and a narrator, is at{' '}
-        <a href="/design/demo/audio">/design/demo/audio</a>.
+      <H2>{t('Site.Audio.Notes.Title')}</H2>
+      <p className="m-0 max-w-[48rem] text-sm text-mute">{t('Site.Audio.Notes.Description')}</p>
+      <p className="m-0 mt-3 max-w-[48rem] text-sm text-mute">
+        {t('Site.Audio.Demo.Label')} <a href="/design/demo/audio">{'/design/demo/audio'}</a>{' '}
+        {/* i18n-ignore: url */}
       </p>
     </>
   );

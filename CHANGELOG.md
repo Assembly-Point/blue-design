@@ -1,4 +1,6 @@
 # Changelog
+- The Builder, the demo, the charts, the 3D viewport and more wiki pages are now fully translated and follow the page language; the hard-coded text check now covers the apps too.
+  fr: Le Builder, la démo, les graphiques, la vue 3D et d’autres pages du wiki sont maintenant entièrement traduits et suivent la langue de la page; la vérification du texte codé en dur couvre aussi les apps.
 - Every demo page (including 3D), Tests, Credits, Brand, Licences and the settings pages are now in the side panel and the search palette.
   fr: Toutes les pages de la démo (dont la 3D), Tests, Crédits, Marque, Licences et les réglages sont maintenant dans le panneau latéral et la recherche.
 

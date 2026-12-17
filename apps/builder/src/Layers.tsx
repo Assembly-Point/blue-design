@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { NODE_MIME } from './Canvas';
+import { useT } from './catalog';
 import { type BNode, contains, findNode, locate } from './model';
 import { getComponent } from './registry';
 import { useBuilder } from './store';
@@ -36,6 +37,7 @@ function Row({ node, depth, onMenu }: RowProps) {
   const { selected, select, patchNode } = useBuilder();
   const [open, setOpen] = useState(true);
   const [zone, setZone] = useState<Zone | null>(null);
+  const t = useT();
   const def = getComponent(node.type);
   const label = node.name || def?.name || node.type;
   const hasKids = node.children.length > 0;
@@ -95,7 +97,7 @@ function Row({ node, depth, onMenu }: RowProps) {
         <button
           type="button"
           className="ab-icon-btn"
-          aria-label={open ? 'Collapse' : 'Expand'}
+          aria-label={open ? t('Builder.Layers.Collapse.Label') : t('Builder.Layers.Expand.Label')}
           style={{ visibility: hasKids ? 'visible' : 'hidden' }}
           onClick={(e) => {
             e.stopPropagation();
@@ -108,7 +110,7 @@ function Row({ node, depth, onMenu }: RowProps) {
         <button
           type="button"
           className="ab-icon-btn"
-          aria-label={node.hidden ? 'Show' : 'Hide'}
+          aria-label={node.hidden ? t('Builder.Layers.Show.Label') : t('Builder.Layers.Hide.Label')}
           aria-pressed={!!node.hidden}
           onClick={(e) => {
             e.stopPropagation();
@@ -120,7 +122,9 @@ function Row({ node, depth, onMenu }: RowProps) {
         <button
           type="button"
           className="ab-icon-btn"
-          aria-label={node.locked ? 'Unlock' : 'Lock'}
+          aria-label={
+            node.locked ? t('Builder.Layers.Unlock.Label') : t('Builder.Layers.Lock.Label')
+          }
           aria-pressed={!!node.locked}
           onClick={(e) => {
             e.stopPropagation();
@@ -143,14 +147,15 @@ function Row({ node, depth, onMenu }: RowProps) {
 
 export function Layers({ onMenu }: { onMenu: RowProps['onMenu'] }) {
   const root = useBuilder((s) => s.project.root);
+  const t = useT();
   return (
-    <section className="ab-panel" aria-label="Layers">
+    <section className="ab-panel" aria-label={t('Builder.Layers.Label')}>
       <header className="ab-panel-head">
-        <LayersIcon size={14} aria-hidden /> Layers
+        <LayersIcon size={14} aria-hidden /> {t('Builder.Layers.Title')}
       </header>
       <div className="ab-scroll">
         {root.length === 0 ? (
-          <p className="ab-muted">Nothing yet.</p>
+          <p className="ab-muted">{t('Builder.Layers.Page.Empty')}</p>
         ) : (
           <ul className="ab-tree" data-testid="layers">
             {root.map((n) => (

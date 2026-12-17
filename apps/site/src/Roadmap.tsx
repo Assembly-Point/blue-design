@@ -11,34 +11,49 @@
  */
 import { Button } from '@apds/ui';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { usePagesT } from './catalog.pages';
 import { useRoadmap } from './data';
+import { useSiteT } from './i18n';
 import { STATUS_COLOR } from './pages';
 import { RoadmapVotes } from './RoadmapVotes';
 
-const LABELS = { doing: 'In progress', next: 'Next', later: 'Later', done: 'Done' } as const;
+const LABELS = {
+  doing: 'Site.Roadmap.Doing.Title',
+  next: 'Site.Roadmap.Next.Title',
+  later: 'Site.Roadmap.Later.Title',
+  done: 'Site.Roadmap.Done.Title',
+} as const;
 
 export function Roadmap() {
+  const t = usePagesT();
+  const site = useSiteT();
   const { data, isPending, isError, refetch, isFetching } = useRoadmap();
   return (
     <>
-      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">Roadmap</h1>
+      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">
+        {site('Site.Page.Roadmap.Title')}
+      </h1>
       <p className="m-0 mb-7 text-[1.0625rem] text-mute">
-        {data ? `Updated ${data.updated}` : isError ? 'Could not load the roadmap.' : 'Loading'}
+        {data
+          ? t('Site.Roadmap.Updated.Description', { date: data.updated })
+          : isError
+            ? t('Site.Roadmap.Load.Error')
+            : site('Site.State.Loading')}
       </p>
-      {isPending && <p className="text-mute">Loading</p>}
+      {isPending && <p className="text-mute">{site('Site.State.Loading')}</p>}
       {isError && !data && (
         <div
           role="alert"
           className="flex flex-wrap items-center gap-3 rounded-lg border border-bad/40 bg-bad/10 px-3 py-3 text-sm"
         >
           <AlertTriangle className="size-4 text-bad" aria-hidden />
-          The roadmap did not load.
+          {t('Site.Roadmap.Load.Error')}
           <Button
             icon={<RefreshCw className="size-4" />}
             loading={isFetching}
             onClick={() => void refetch()}
           >
-            Try again
+            {site('Site.Tests.Retry.Action')}
           </Button>
         </div>
       )}
@@ -47,7 +62,7 @@ export function Roadmap() {
           {(Object.keys(LABELS) as Array<keyof typeof LABELS>).map((s) => (
             <section key={s}>
               <h2 className={`mt-0 mb-2.5 text-xl font-semibold ${STATUS_COLOR[s]}`}>
-                {LABELS[s]}
+                {t(LABELS[s])}
               </h2>
               {data.items
                 .filter((i) => i.s === s)

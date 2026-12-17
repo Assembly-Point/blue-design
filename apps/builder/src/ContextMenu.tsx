@@ -23,6 +23,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useT } from './catalog';
 import { findNode, locate } from './model';
 import { useBuilder } from './store';
 
@@ -44,6 +45,7 @@ export function ContextMenu({ menu, onClose }: { menu: MenuState; onClose: () =>
   const ref = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState({ x: menu.x, y: menu.y });
   const st = useBuilder.getState();
+  const t = useT();
 
   useLayoutEffect(() => {
     const r = ref.current?.getBoundingClientRect();
@@ -74,39 +76,65 @@ export function ContextMenu({ menu, onClose }: { menu: MenuState; onClose: () =>
   if (id && node && loc) {
     items.push(
       {
-        label: 'Duplicate',
+        label: t('Builder.Menu.Duplicate.Action'),
         icon: <CopyPlus size={14} />,
         hint: 'Ctrl+D',
         run: () => st.duplicate(id),
       },
-      { label: 'Copy', icon: <Copy size={14} />, hint: 'Ctrl+C', run: () => st.copy(id) },
       {
-        label: 'Paste',
+        label: t('Builder.Menu.Copy.Action'),
+        icon: <Copy size={14} />,
+        hint: 'Ctrl+C',
+        run: () => st.copy(id),
+      },
+      {
+        label: t('Builder.Menu.Paste.Action'),
         icon: <ClipboardPaste size={14} />,
         hint: 'Ctrl+V',
         run: () => st.paste(),
         disabled: !st.clipboard,
       },
-      { label: 'Bring forward', icon: <ArrowDown size={14} />, run: () => st.shift(id, 1) },
-      { label: 'Send backward', icon: <ArrowUp size={14} />, run: () => st.shift(id, -1) },
-      { label: 'Wrap in stack', icon: <Group size={14} />, run: () => st.wrapInStack(id) },
       {
-        label: 'Select parent',
+        label: t('Builder.Menu.BringForward.Action'),
+        icon: <ArrowDown size={14} />,
+        run: () => st.shift(id, 1),
+      },
+      {
+        label: t('Builder.Menu.SendBackward.Action'),
+        icon: <ArrowUp size={14} />,
+        run: () => st.shift(id, -1),
+      },
+      {
+        label: t('Builder.Menu.WrapInStack.Action'),
+        icon: <Group size={14} />,
+        run: () => st.wrapInStack(id),
+      },
+      {
+        label: t('Builder.Menu.SelectParent.Action'),
         icon: <CornerLeftUp size={14} />,
         run: () => st.select(loc.parent?.id ?? null),
         disabled: !loc.parent,
       },
       {
-        label: node.locked ? 'Unlock' : 'Lock',
+        label: node.locked ? t('Builder.Menu.Unlock.Action') : t('Builder.Menu.Lock.Action'),
         icon: <Lock size={14} />,
         run: () => st.patchNode(id, { locked: !node.locked }),
       },
-      { label: 'Hide', icon: <EyeOff size={14} />, run: () => st.patchNode(id, { hidden: true }) },
-      { label: 'Delete', icon: <Trash2 size={14} />, hint: 'Del', run: () => st.remove(id) },
+      {
+        label: t('Builder.Menu.Hide.Action'),
+        icon: <EyeOff size={14} />,
+        run: () => st.patchNode(id, { hidden: true }),
+      },
+      {
+        label: t('Builder.Menu.Delete.Action'),
+        icon: <Trash2 size={14} />,
+        hint: 'Del',
+        run: () => st.remove(id),
+      },
     );
   } else {
     items.push({
-      label: 'Paste',
+      label: t('Builder.Menu.Paste.Action'),
       icon: <ClipboardPaste size={14} />,
       hint: 'Ctrl+V',
       run: () => st.paste(),

@@ -12,6 +12,7 @@
  */
 import { Table2 } from 'lucide-react';
 import { type ReactNode, useId, useState } from 'react';
+import { useT } from './catalog';
 import { type Column, DataTable } from './DataTable';
 import { markerFor } from './palette';
 import type { Cell } from './sort';
@@ -94,6 +95,7 @@ export function ChartShell({
   table?: { columns: Column[]; rows: Array<Record<string, Cell>> };
   className?: string;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
@@ -107,7 +109,7 @@ export function ChartShell({
             type="button"
             aria-expanded={open}
             aria-controls={id}
-            aria-label={`Data table: ${title}`}
+            aria-label={t('Charts.Shell.Table.Label', { title })}
             onClick={() => setOpen((o) => !o)}
             className="apc-focus rounded p-1 text-[var(--ap-text-muted)] hover:text-[var(--ap-text)]"
             style={{ background: open ? 'var(--ap-border)' : 'transparent' }}

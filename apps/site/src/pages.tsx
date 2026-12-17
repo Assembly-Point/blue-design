@@ -13,7 +13,9 @@ import { Button, Dropdown, Input, SpinnerGallery } from '@apds/ui';
 import { Circle, Download, Plus, Quote, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ComponentGallery } from './ComponentGallery';
+import { useWikiT, type WikiKey } from './catalog.wiki';
 import { type RoadmapItem, useRoadmap } from './data';
+import { useSiteT } from './i18n';
 import { SpecCatalog } from './SpecCatalog';
 
 const H1 = ({ children }: { children: ReactNode }) => (
@@ -38,7 +40,7 @@ function Shape({ kind }: { kind: ShapeKind }) {
     return (
       <div className={`${base} bg-warn`} style={{ clipPath: 'polygon(50% 6%,96% 92%,4% 92%)' }} />
     );
-  return <div className={`${base} grid place-items-center text-3xl font-bold`}>Aa</div>;
+  return <div className={`${base} grid place-items-center text-3xl font-bold`}>Aa</div>; // i18n-ignore
 }
 
 function Card({ kind, title, text }: { kind: ShapeKind; title: string; text: string }) {
@@ -56,47 +58,56 @@ const Grid = ({ children }: { children: ReactNode }) => (
 );
 
 export function Philosophy() {
+  const t = useWikiT();
   return (
     <>
-      <H1>Computers should be our friends</H1>
-      <Lead>
-        One design system for every app we make: simple first, detail on demand, never in your way.
-      </Lead>
+      <H1>{t('Site.Layers.Philosophy.Hero.Title')}</H1>
+      <Lead>{t('Site.Layers.Philosophy.Hero.Description')}</Lead>
       <figure
         className="my-6 flex max-w-[48rem] items-center gap-3 rounded-apds border border-dashed border-line px-4 py-3 text-mute"
-        aria-label="Quote slot, empty for now"
+        aria-label={t('Site.Layers.Philosophy.Quote.Label')}
       >
         <Quote className="size-5 shrink-0" aria-hidden />
-        <figcaption className="text-sm italic">Quote coming</figcaption>
+        <figcaption className="text-sm italic">
+          {t('Site.Layers.Philosophy.Quote.Empty')}
+        </figcaption>
       </figure>
-      <H2>Principles</H2>
+      <H2>{t('Site.Layers.Philosophy.Principles.Title')}</H2>
       <Grid>
-        <Card kind="circle" title="Friendly" text="Warm, forgiving, never cold or hostile." />
-        <Card
-          kind="square"
-          title="Popups over page changes"
-          text="Stay where you are; open things on top."
-        />
-        <Card kind="tri" title="Icons everywhere" text="Every button and dropdown carries one." />
         <Card
           kind="circle"
-          title="Yours to shape"
-          text="Themes, scale, language, shortcuts, units."
+          title={t('Site.Layers.Philosophy.Principles.Friendly.Title')}
+          text={t('Site.Layers.Philosophy.Principles.Friendly.Description')}
         />
         <Card
           kind="square"
-          title="Resizable everywhere"
-          text="Every section on a page can be resized: drag the divider, or use the arrow keys."
-        />
-        <Card
-          kind="text"
-          title="Lexend by default"
-          text="Lexend is the default font: friendly, easy to read, made for reading speed."
+          title={t('Site.Layers.Philosophy.Principles.Popups.Title')}
+          text={t('Site.Layers.Philosophy.Principles.Popups.Description')}
         />
         <Card
           kind="tri"
-          title="Adaptive performance"
-          text="The app notices a struggling device and switches to economy mode (battery and leaf icon): fewer animations, lighter 3D. You can always override it."
+          title={t('Site.Layers.Philosophy.Principles.Icons.Title')}
+          text={t('Site.Layers.Philosophy.Principles.Icons.Description')}
+        />
+        <Card
+          kind="circle"
+          title={t('Site.Layers.Philosophy.Principles.Shape.Title')}
+          text={t('Site.Layers.Philosophy.Principles.Shape.Description')}
+        />
+        <Card
+          kind="square"
+          title={t('Site.Layers.Philosophy.Principles.Resize.Title')}
+          text={t('Site.Layers.Philosophy.Principles.Resize.Description')}
+        />
+        <Card
+          kind="text"
+          title={t('Site.Layers.Philosophy.Principles.Font.Title')}
+          text={t('Site.Layers.Philosophy.Principles.Font.Description')}
+        />
+        <Card
+          kind="tri"
+          title={t('Site.Layers.Philosophy.Principles.Performance.Title')}
+          text={t('Site.Layers.Philosophy.Principles.Performance.Description')}
         />
       </Grid>
     </>
@@ -104,34 +115,40 @@ export function Philosophy() {
 }
 
 export function Elements() {
+  const t = useWikiT();
+  const site = useSiteT();
   return (
     <>
-      <H1>Elements</H1>
-      <Lead>The point is the only thing there ever is. Everything else is shaped from it.</Lead>
+      <H1>{site('Site.Page.Elements.Title')}</H1>
+      <Lead>{t('Site.Layers.Elements.Hero.Description')}</Lead>
       <Grid>
         <Card
           kind="circle"
-          title="Circle: the point"
-          text="The first shape. A person, an item, a status, a beginning."
+          title={t('Site.Layers.Elements.Shapes.Circle.Title')}
+          text={t('Site.Layers.Elements.Shapes.Circle.Description')}
         />
         <Card
           kind="square"
-          title="Square: content"
-          text="Holds things: cards, panels, windows, cells."
+          title={t('Site.Layers.Elements.Shapes.Square.Title')}
+          text={t('Site.Layers.Elements.Shapes.Square.Description')}
         />
         <Card
           kind="tri"
-          title="Triangle: direction"
-          text="Arrows, warnings, play, expand and collapse."
+          title={t('Site.Layers.Elements.Shapes.Triangle.Title')}
+          text={t('Site.Layers.Elements.Shapes.Triangle.Description')}
         />
         <Card
           kind="text"
-          title="Text"
-          text="Labels and meaning, always legible, always translatable."
+          title={t('Site.Layers.Elements.Shapes.Text.Title')}
+          text={t('Site.Layers.Elements.Shapes.Text.Description')}
         />
-        <Card kind="circle" title="Icon" text="A tiny picture that speaks first. From vvd-icons." />
+        <Card
+          kind="circle"
+          title={t('Site.Layers.Elements.Shapes.Icon.Title')}
+          text={t('Site.Layers.Elements.Shapes.Icon.Description')}
+        />
       </Grid>
-      <H2>Spinners</H2>
+      <H2>{t('Site.Layers.Elements.Spinners.Title')}</H2>
       <SpinnerGallery />
       <SpecCatalog layer="element" />
     </>
@@ -139,9 +156,10 @@ export function Elements() {
 }
 
 function RoadmapRows({ groups }: { groups: string[] }) {
+  const t = useWikiT();
   const { data, isPending, isError } = useRoadmap();
-  if (isPending) return <p className="text-mute">Loading</p>;
-  if (isError) return <p className="text-bad">Could not load the roadmap.</p>;
+  if (isPending) return <p className="text-mute">{t('Site.Layers.Roadmap.Loading')}</p>;
+  if (isError) return <p className="text-bad">{t('Site.Layers.Roadmap.Error')}</p>;
   return (
     <>
       {groups.map((g) => (
@@ -172,57 +190,77 @@ export const STATUS_COLOR = {
   later: 'text-mute',
 } as const;
 
+const POPUP_RULES = [
+  'Site.Layers.Components.Popups.Primary.Description',
+  'Site.Layers.Components.Popups.Close.Description',
+  'Site.Layers.Components.Popups.Spacing.Description',
+  'Site.Layers.Components.Popups.Header.Description',
+  'Site.Layers.Components.Popups.Dismiss.Description',
+  'Site.Layers.Components.Popups.Prefer.Description',
+  'Site.Layers.Components.Popups.Destructive.Description',
+  'Site.Layers.Components.Popups.Backdrop.Description',
+  'Site.Layers.Components.Popups.Phone.Description',
+] satisfies WikiKey[];
+
 export function Components() {
+  const t = useWikiT();
+  const site = useSiteT();
   return (
     <>
-      <H1>Components</H1>
-      <Lead>
-        Buttons, dropdowns, inputs, menus: elements combined into one job. Live from @apds/ui.
-      </Lead>
+      <H1>{site('Site.Page.Components.Title')}</H1>
+      <Lead>{t('Site.Layers.Components.Hero.Description')}</Lead>
       <div className="flex flex-wrap items-center gap-3 rounded-apds border border-line bg-panel p-5">
         <Button variant="primary" icon={<Plus className="size-4" />}>
-          Primary
+          {t('Site.Layers.Components.Buttons.Primary.Action')}
         </Button>
-        <Button icon={<Download className="size-4" />}>Secondary</Button>
+        <Button icon={<Download className="size-4" />}>
+          {t('Site.Layers.Components.Buttons.Secondary.Action')}
+        </Button>
         <Button variant="ghost" icon={<Search className="size-4" />}>
-          Ghost
+          {t('Site.Layers.Components.Buttons.Ghost.Action')}
         </Button>
         <Button variant="danger" icon={<Trash2 className="size-4" />}>
-          Danger
+          {t('Site.Layers.Components.Buttons.Danger.Action')}
         </Button>
         <Dropdown
-          label="Dropdown"
+          label={t('Site.Layers.Components.Dropdown.Label')}
           icon={<Circle className="size-4" />}
           items={[
-            { id: 'a', label: 'First', icon: <Circle className="size-4" />, onSelect: () => {} },
-            { id: 'b', label: 'Second', icon: <Circle className="size-4" />, onSelect: () => {} },
+            {
+              id: 'a',
+              label: t('Site.Layers.Components.Dropdown.First.Label'),
+              icon: <Circle className="size-4" />,
+              onSelect: () => {},
+            },
+            {
+              id: 'b',
+              label: t('Site.Layers.Components.Dropdown.Second.Label'),
+              icon: <Circle className="size-4" />,
+              onSelect: () => {},
+            },
           ]}
         />
-        <Input label="Input" icon={<Search className="size-4" />} placeholder="Type here" />
+        <Input
+          label={t('Site.Layers.Components.Input.Label')}
+          icon={<Search className="size-4" />}
+          placeholder={t('Site.Layers.Components.Input.Placeholder')}
+        />
       </div>
       <ComponentGallery />
       <SpecCatalog layer="component" />
-      <h2 className="mb-2 mt-9 text-xl font-semibold">Good practices: popups</h2>
+      <h2 className="mb-2 mt-9 text-xl font-semibold">
+        {t('Site.Layers.Components.Popups.Title')}
+      </h2>
       <ul className="m-0 pl-5">
-        {[
-          'The primary action sits on the right, last. Cancel and secondary actions go to its left.',
-          'The close button is the same distance from the right edge as the title is from the left edge.',
-          'At least 24 px of space between the content and the action buttons.',
-          'Title on the left, close button on the right, one row.',
-          'Escape, the backdrop and the close button all dismiss it. Focus is trapped inside and returns to what opened it.',
-          'Prefer a popup to a page change: the person keeps their place.',
-          'A destructive action names exactly what will be removed.',
-          'Background blur and darkness are the person’s choice, with sliders and a reset.',
-          'On phones it becomes a bottom sheet with full-width, thumb-reachable actions.',
-        ].map((t) => (
-          <li key={t} className="mb-1.5">
-            {t}
+        {POPUP_RULES.map((k) => (
+          <li key={k} className="mb-1.5">
+            {t(k)}
           </li>
         ))}
       </ul>
       <p>
         <a className="text-acc" href="/design/demo/">
-          Every component and the sync engine run in the demo.
+          {t('Site.Layers.Components.Demo.Action')}
         </a>
       </p>
       <RoadmapRows groups={['Components']} />
@@ -231,13 +269,12 @@ export function Components() {
 }
 
 export function Systems() {
+  const t = useWikiT();
+  const site = useSiteT();
   return (
     <>
-      <H1>Systems</H1>
-      <Lead>
-        Groups of components, or groups of systems: settings, search, saves, history, the full app
-        shell.
-      </Lead>
+      <H1>{site('Site.Page.Systems.Title')}</H1>
+      <Lead>{t('Site.Layers.Systems.Hero.Description')}</Lead>
       <RoadmapRows groups={['Systems', 'App shell']} />
     </>
   );

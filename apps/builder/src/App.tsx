@@ -16,6 +16,7 @@ import { Info, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Canvas } from './Canvas';
 import { ContextMenu, type MenuState } from './ContextMenu';
+import { type MsgKey, useT } from './catalog';
 import { downloadHtml } from './export';
 import { Inspector } from './Inspector';
 import { Layers } from './Layers';
@@ -26,20 +27,26 @@ import { useBuilder } from './store';
 import { Toolbar } from './Toolbar';
 import { tokenVars } from './tokens';
 
-export const SHORTCUTS: [string, string][] = [
-  ['Ctrl+Z', 'Undo'],
-  ['Ctrl+Shift+Z or Ctrl+Y', 'Redo'],
-  ['Delete or Backspace', 'Delete selection'],
-  ['Ctrl+D', 'Duplicate'],
-  ['Ctrl+C, Ctrl+V', 'Copy and paste'],
-  ['Arrow keys', 'Nudge 1px (Shift: 8px)'],
-  ['[ and ]', 'Send backward, bring forward'],
-  ['Escape', 'Deselect'],
-  ['Ctrl+E', 'Export HTML'],
-  ['Ctrl+Shift+P', 'Open live preview'],
-  ['Right click', 'Context menu'],
-  ['?', 'This list'],
+export const SHORTCUTS: [string, MsgKey][] = [
+  ['Ctrl+Z', 'Builder.Shortcuts.Undo.Label'],
+  ['Ctrl+Shift+Z or Ctrl+Y', 'Builder.Shortcuts.Redo.Label'],
+  ['Delete or Backspace', 'Builder.Shortcuts.DeleteSelection.Label'],
+  ['Ctrl+D', 'Builder.Shortcuts.Duplicate.Label'],
+  ['Ctrl+C, Ctrl+V', 'Builder.Shortcuts.CopyPaste.Label'],
+  ['Arrow keys', 'Builder.Shortcuts.Nudge.Label'],
+  ['[ and ]', 'Builder.Shortcuts.Order.Label'],
+  ['Escape', 'Builder.Shortcuts.Deselect.Label'],
+  ['Ctrl+E', 'Builder.Shortcuts.ExportHtml.Label'],
+  ['Ctrl+Shift+P', 'Builder.Shortcuts.Preview.Label'],
+  ['Right click', 'Builder.Shortcuts.ContextMenu.Label'],
+  ['?', 'Builder.Shortcuts.Help.Label'],
 ];
+
+/** Key names that are words, not key codes, so they follow the language. */
+const KEY_NAME: Record<string, MsgKey> = {
+  'Arrow keys': 'Builder.Shortcuts.Arrows.Keys',
+  'Right click': 'Builder.Shortcuts.RightClick.Keys',
+};
 
 function useShortcuts(onHelp: () => void) {
   useEffect(() => {
@@ -116,6 +123,7 @@ export function App() {
   const [menu, setMenu] = useState<MenuState | null>(null);
   const [help, setHelp] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const t = useT();
   const toggleHelp = useCallback(() => setHelp((h) => !h), []);
   const closeMenu = useCallback(() => setMenu(null), []);
 
@@ -161,16 +169,16 @@ export function App() {
         <div
           className="ab-modal"
           role="dialog"
-          aria-label="Keyboard shortcuts"
+          aria-label={t('Builder.Shortcuts.Dialog.Label')}
           onPointerDown={() => setHelp(false)}
         >
           <div className="ab-card" onPointerDown={(e) => e.stopPropagation()}>
             <header>
-              <strong>Keyboard shortcuts</strong>
+              <strong>{t('Builder.Shortcuts.Title')}</strong>
               <button
                 type="button"
                 className="ab-icon-btn"
-                aria-label="Close"
+                aria-label={t('Builder.Shortcuts.Close.Label')}
                 onClick={() => setHelp(false)}
               >
                 <X size={14} aria-hidden />
@@ -180,9 +188,9 @@ export function App() {
               {SHORTCUTS.map(([k, d]) => (
                 <div key={k}>
                   <dt>
-                    <kbd>{k}</kbd>
+                    <kbd>{KEY_NAME[k] ? t(KEY_NAME[k]) : k}</kbd>
                   </dt>
-                  <dd>{d}</dd>
+                  <dd>{t(d)}</dd>
                 </div>
               ))}
             </dl>
