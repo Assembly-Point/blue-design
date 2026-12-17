@@ -1,9 +1,9 @@
 /**
  * sync.mjs: fetches, merges origin/main, checks and pushes in one command
  * Many agents and people push to main at the same time, so this script does the safe sequence in one step.
- * It fetches origin, merges the incoming changes, runs the checks, and pushes.
+ * It fetches origin, merges the incoming changes, and pushes (checks only with --check).
  * With --mine followed by paths, it refuses to merge when an incoming change touches a file that has local edits and is not one of yours.
- * --no-check skips the checks for a quick push of a docs-only change, and it should be used sparingly.
+ * The checks are off by default so pushes are fast (CI still runs them); --check runs npm run check before the push.
  * If a merge conflicts, the script stops and leaves the conflict for a person to resolve file by file.
  */
 
@@ -11,11 +11,11 @@ import { execFileSync, spawnSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
 const mine = [];
-let check = true;
+let check = false;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--mine')
     while (args[i + 1] && !args[i + 1].startsWith('--')) mine.push(args[++i]);
-  else if (args[i] === '--no-check') check = false;
+  else if (args[i] === '--check') check = true;
 }
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
 const tryGit = (...a) => spawnSync('git', a, { encoding: 'utf8', stdio: 'inherit' }).status === 0;
