@@ -6,11 +6,13 @@
  * navigation of the site and this demo's own header, not in a box.)
  */
 import {
+  Badge,
   Button,
   Input,
   ListeningOrb,
   Slider,
   Switch,
+  Tabs,
   useCopy,
   VVD_ICON_NAMES,
   VvdIcon,
@@ -21,6 +23,7 @@ import { useCallback, useState } from 'react';
 export function SliderSwitchDemo() {
   const [volume, setVolume] = useState(40);
   const [on, setOn] = useState(true);
+  const [tab, setTab] = useState('one');
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       <Slider
@@ -30,7 +33,28 @@ export function SliderSwitchDemo() {
         format={(v) => `${v}%`}
         disabled={!on}
       />
-      <Switch label="Sound on" checked={on} onChange={setOn} />
+      <div className="flex items-center gap-3">
+        <Switch label="Sound on" checked={on} onChange={setOn} />
+        <Switch label="Disabled" checked={false} onChange={() => {}} disabled />
+        <Badge tone="accent">New</Badge>
+        <Badge tone="ok" variant="solid">
+          Live
+        </Badge>
+        <Badge tone="warn" variant="outline">
+          Beta
+        </Badge>
+        <Badge tone="bad">3</Badge>
+      </div>
+      <Tabs
+        label="Sections"
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: 'one', label: 'One' },
+          { id: 'two', label: 'Two' },
+          { id: 'three', label: 'Three', disabled: true },
+        ]}
+      />
     </div>
   );
 }

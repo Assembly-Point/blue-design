@@ -27,10 +27,13 @@ export function Switch({ checked, onChange, label, disabled, className, ...rest 
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        'relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-line bg-line transition-colors',
-        'hover:border-acc focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
-        'active:bg-acc/30 disabled:cursor-not-allowed disabled:opacity-50',
-        checked && 'bg-acc',
+        // Chakra look: slim pill track, white thumb inset 2px, accent fill when on.
+        'relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
+        'disabled:cursor-not-allowed disabled:opacity-40',
+        checked
+          ? 'bg-acc-solid hover:enabled:brightness-110 active:enabled:brightness-90'
+          : 'bg-fg/25 hover:enabled:bg-fg/35 active:enabled:bg-fg/45',
         className,
       )}
       {...rest}
@@ -38,8 +41,8 @@ export function Switch({ checked, onChange, label, disabled, className, ...rest 
       <span
         aria-hidden
         className={cn(
-          'pointer-events-none block size-4 rounded-full bg-panel shadow transition-transform',
-          checked ? 'translate-x-6' : 'translate-x-1',
+          'pointer-events-none block size-4 rounded-full bg-white shadow-sm transition-transform',
+          checked ? 'translate-x-4' : 'translate-x-0',
         )}
       />
     </button>
