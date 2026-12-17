@@ -13,8 +13,8 @@ import { scheduledStatus } from '../../lib/system/status';
 import { accountRouter } from './account';
 import { accountDeleteRouter } from './account-delete';
 import { authRouter } from './auth';
-import { meDataRouter } from './me-data';
 import type { SysEnv } from './helpers';
+import { meDataRouter } from './me-data';
 import { roadmapRouter } from './roadmap';
 import { statusRouter } from './status';
 

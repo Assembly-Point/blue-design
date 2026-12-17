@@ -9,7 +9,11 @@
 import { z } from 'zod';
 
 export const ScheduleTrigger = z.discriminatedUnion('mode', [
-  z.object({ kind: z.literal('schedule'), mode: z.literal('interval'), minutes: z.number().int().min(1).max(1440) }),
+  z.object({
+    kind: z.literal('schedule'),
+    mode: z.literal('interval'),
+    minutes: z.number().int().min(1).max(1440),
+  }),
   z.object({
     kind: z.literal('schedule'),
     mode: z.literal('daily'),
@@ -23,14 +27,15 @@ export const DataTrigger = z.object({
   prefix: z.boolean().default(false),
 });
 
-export const TriggerSchema = z.discriminatedUnion('kind', [
-  ScheduleTrigger,
-  DataTrigger,
-]);
+export const TriggerSchema = z.discriminatedUnion('kind', [ScheduleTrigger, DataTrigger]);
 
 export const CommandAction = z.object({
   kind: z.literal('command'),
-  commandId: z.string().regex(/^[a-z0-9][a-z0-9._-]*$/).min(1).max(120),
+  commandId: z
+    .string()
+    .regex(/^[a-z0-9][a-z0-9._-]*$/)
+    .min(1)
+    .max(120),
 });
 
 export const NotifyAction = z.object({

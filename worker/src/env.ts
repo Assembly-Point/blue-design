@@ -18,4 +18,12 @@ export interface Env {
   ALLOWED_ORIGINS?: string;
   /** Anthropic API key for the assistant (wrangler secret). Unset: POST /ai/chat answers 503. */
   ANTHROPIC_API_KEY?: string;
+  /** VAPID public key (base64url), shared with the browser. Unset: GET /push/key answers 503. */
+  VAPID_PUBLIC_KEY?: string;
+  /** VAPID private scalar (base64url, wrangler secret). Unset: POST /push/send answers 503. */
+  VAPID_PRIVATE_KEY?: string;
+  /** VAPID contact, a mailto: or https: URL. */
+  VAPID_SUBJECT?: string;
+  /** Bearer token that lets an admin call POST /push/send (wrangler secret). Unset: the route answers 503. */
+  PUSH_ADMIN_TOKEN?: string;
 }

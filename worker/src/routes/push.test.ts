@@ -46,3 +46,132 @@ describe('POST /push/subscribe', () => {
     expect(res.status).toBe(400);
   });
 });
+
+/* Route tests for the send side: a real P-256 pair signs the VAPID token, and fetch is faked per endpoint. */
+async function vapidKeys() {
+  const pair = (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, [
+    'sign',
+    'verify',
+  ])) as CryptoKeyPair;
+  const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
+  const pub = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey));
+  return {
+    publicKey: Buffer.from(pub).toString('base64url'),
+    privateKey: jwk.d as string,
+    pair,
+  };
+}
+
+describe('GET /push/key', () => {
+  it('answers 503 when no VAPID public key is set', async () => {
+    env = await fakeEnv();
+    const res = await app.request(`${ORIGIN}${BASE}/push/key`, {}, env);
+    expect(res.status).toBe(503);
+  });
+
+  it('answers the public key when it is set', async () => {
+    const keys = await vapidKeys();
+    env = await fakeEnv({ VAPID_PUBLIC_KEY: keys.publicKey });
+    const res = await app.request(`${ORIGIN}${BASE}/push/key`, {}, env);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ publicKey: keys.publicKey });
+  });
+});
+
+describe('POST /push/send', () => {
+  const message = { title: 'Hello', body: 'World', url: '/design/' };
+  const send = (token: string | null, body: unknown = message) =>
+    app.request(
+      `${ORIGIN}${BASE}/push/send`,
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          ...(token === null ? {} : { authorization: `Bearer ${token}` }),
+        },
+        body: JSON.stringify(body),
+      },
+      env,
+    );
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('answers 503 when push is not configured', async () => {
+    env = await fakeEnv();
+    expect((await send('admin-token')).status).toBe(503);
+  });
+
+  it('rejects a missing or wrong admin token', async () => {
+    const keys = await vapidKeys();
+    env = await fakeEnv({
+      VAPID_PUBLIC_KEY: keys.publicKey,
+      VAPID_PRIVATE_KEY: keys.privateKey,
+      VAPID_SUBJECT: 'mailto:ops@example.test',
+      PUSH_ADMIN_TOKEN: 'admin-token',
+    });
+    expect((await send(null)).status).toBe(401);
+    expect((await send('admin-tokex')).status).toBe(401);
+    expect((await send('admin-token-longer')).status).toBe(401);
+  });
+
+  it('sends to every subscription, drops the gone ones and counts the rest', async () => {
+    const keys = await vapidKeys();
+    env = await fakeEnv({
+      VAPID_PUBLIC_KEY: keys.publicKey,
+      VAPID_PRIVATE_KEY: keys.privateKey,
+      VAPID_SUBJECT: 'mailto:ops@example.test',
+      PUSH_ADMIN_TOKEN: 'admin-token',
+    });
+    const ua = await subscriptionKeysFor();
+    const subs = {
+      ok: { endpoint: 'https://push.example.test/ok', keys: ua },
+      gone: { endpoint: 'https://push.example.test/gone', keys: ua },
+      broken: { endpoint: 'https://push.example.test/broken', keys: ua },
+    };
+    for (const s of Object.values(subs)) {
+      await env.CACHE.put(await subscriptionKey(s.endpoint), JSON.stringify(s));
+    }
+
+    const calls: { url: string; init: RequestInit }[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init: RequestInit) => {
+        calls.push({ url, init });
+        const status = url.endsWith('/ok') ? 201 : url.endsWith('/gone') ? 410 : 500;
+        return new Response(null, { status });
+      }),
+    );
+
+    const res = await send('admin-token');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ sent: 1, removed: 1, failed: 1 });
+    expect(calls.map((c) => c.url).sort()).toEqual(Object.values(subs).map((s) => s.endpoint).sort());
+
+    const ok = calls.find((c) => c.url.endsWith('/ok'));
+    const headers = ok?.init.headers as Record<string, string>;
+    expect(headers['content-encoding']).toBe('aes128gcm');
+    expect(headers.authorization).toMatch(/^vapid t=[\w-]+\.[\w-]+\.[\w-]+, k=/);
+    expect(await env.CACHE.get(await subscriptionKey(subs.gone.endpoint))).toBeNull();
+    expect(await env.CACHE.get(await subscriptionKey(subs.broken.endpoint), 'json')).toEqual(subs.broken);
+  });
+
+  it('signs the VAPID token with the configured key', async () => {
+    const keys = await vapidKeys();
+    const { signedVapidCheck } = await import('./push.vapid-check');
+    expect(await signedVapidCheck(keys)).toBe(true);
+  });
+});
+
+/** Subscription keys for a fake browser: a real P-256 point, and a 16-byte auth secret. */
+async function subscriptionKeysFor() {
+  const pair = (await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, [
+    'deriveBits',
+  ])) as CryptoKeyPair;
+  const raw = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey));
+  return {
+    p256dh: Buffer.from(raw).toString('base64url'),
+    auth: Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString('base64url'),
+  };
+}

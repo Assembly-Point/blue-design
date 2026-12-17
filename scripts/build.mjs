@@ -40,6 +40,9 @@ for (const app of ['site', 'builder']) {
 // The roadmap has one source of truth: site/roadmap.json.
 copyFileSync('site/roadmap.json', 'dist/design/roadmap.json');
 if (existsSync('site/404.html')) copyFileSync('site/404.html', 'dist/design/404.html');
+// Playwright JSON report, when CI ran the e2e suite, so /tests can summarise it.
+if (existsSync('playwright-report/results.json'))
+  copyFileSync('playwright-report/results.json', 'dist/design/playwright-report.json');
 
 // Real paths without #: write one index.html per known route so the host serves them with 200,
 // and anything else falls to 404.html with a real 404 status.

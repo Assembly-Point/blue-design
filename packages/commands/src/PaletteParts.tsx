@@ -1,10 +1,11 @@
-import { CornerDownLeft, Search, Sparkles, X } from 'lucide-react';
-import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react';
+import { CornerDownLeft, Mic, Search, Sparkles, X } from 'lucide-react';
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Kbd } from './ContextMenu';
 import { highlightRuns } from './fuzzy';
 import { type Lang, msg } from './i18n';
 import { btnStyle, font, kbdStyle, overlayStyle, T } from './tokens';
 import type { PaletteProps, usePalette } from './usePalette';
+import { listenOnce, speechRecognition } from './voice';
 
 type PaletteState = ReturnType<typeof usePalette>;
 
@@ -180,6 +181,18 @@ export function Chips({ pal, p, lang }: { pal: PaletteState; p: PaletteProps; la
 
 export function SearchField({ pal, p, lang }: { pal: PaletteState; p: PaletteProps; lang: Lang }) {
   const ph = p.placeholder ?? msg('Commands.Palette.Search.Placeholder', lang);
+  const [listening, setListening] = useState(false);
+  const stopRef = useRef<(() => void) | null>(null);
+  const voiceSupported = speechRecognition() !== null;
+  const toggleVoice = () => {
+    if (listening) return stopRef.current?.();
+    stopRef.current = listenOnce(
+      lang === 'fr' ? 'fr-CA' : 'en-CA',
+      (text) => pal.setRaw(text),
+      () => setListening(false),
+    );
+    setListening(stopRef.current !== null);
+  };
   return (
     <div
       style={{
@@ -219,6 +232,29 @@ export function SearchField({ pal, p, lang }: { pal: PaletteState; p: PalettePro
           fontSize: 16,
         }}
       />
+      {voiceSupported && (
+        <button
+          type="button"
+          aria-label={msg(
+            listening ? 'Commands.Palette.Voice.Stop' : 'Commands.Palette.Voice.Start',
+            lang,
+          )}
+          aria-pressed={listening}
+          onClick={toggleVoice}
+          style={{
+            ...btnStyle,
+            border: 0,
+            background: 'transparent',
+            padding: 0,
+            width: 32,
+            minHeight: 32,
+            justifyContent: 'center',
+            color: listening ? T.acc : T.mute,
+          }}
+        >
+          <Mic size={16} aria-hidden />
+        </button>
+      )}
       <button
         type="button"
         aria-label={msg('Commands.Palette.Close.Label', lang)}

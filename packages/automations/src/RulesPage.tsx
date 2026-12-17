@@ -6,41 +6,20 @@
 import { registry } from '@apds/commands';
 import { toasts } from '@apds/feedback';
 import { Button, Dialog, Switch } from '@apds/ui';
-import { useEffect, useState, useSyncExternalStore } from 'react';
-import { parseRule, type Action, type LogEntry, type Rule, type Trigger } from './model';
+import { useState, useSyncExternalStore } from 'react';
 import { type AutoLang, t } from './i18n';
+import { type Action, type LogEntry, parseRule, type Rule, type Trigger } from './model';
+import { emptyForm, type FormState, formToRule, RuleForm } from './RuleForm';
 import { createLiveRunner } from './start';
-import { appendLogEntry, readLog, readRules, writeRules } from './store';
-import { RuleForm, emptyForm, formToRule, type FormState } from './RuleForm';
+import { readLog, readRules, writeRules } from './store';
 
 const runner = createLiveRunner();
 
-function useRules(): Rule[] {
-  const [rules, setRules] = useState<Rule[]>(() => readRules());
-  useEffect(() => {
-    const refresh = () => setRules(readRules());
-    window.addEventListener('storage', refresh);
-    return () => window.removeEventListener('storage', refresh);
-  }, []);
-  return rules;
-}
-
-function useLog(): LogEntry[] {
-  return useSyncExternalStore(
-    (fn) => {
-      window.addEventListener('storage', fn);
-      return () => window.removeEventListener('storage', fn);
-    },
-    () => JSON.stringify(readLog()),
-    () => '[]',
-  ) === '[]'
-    ? []
-    : readLog();
-}
-
 export function describeTrigger(tr: Trigger, lang: AutoLang): string {
-  if (tr.kind === 'data') return `${t('Automations.Trigger.Data', lang)}: ${tr.key}${tr.prefix ? '*' : ''}`;
-  if (tr.mode === 'interval') return `${t('Automations.Trigger.Schedule', lang)}: ${tr.minutes} min`;
+  if (tr.kind === 'data')
+    return `${t('Automations.Trigger.Data', lang)}: ${tr.key}${tr.prefix ? '*' : ''}`;
+  if (tr.mode === 'interval')
+    return `${t('Automations.Trigger.Schedule', lang)}: ${tr.minutes} min`;
   return `${t('Automations.Trigger.Schedule', lang)}: ${tr.time}`;
 }
 
@@ -49,27 +28,35 @@ export function describeAction(a: Action, lang: AutoLang): string {
   return `${t('Automations.Action.Notify', lang)}: ${a.title}`;
 }
 
+const newId = () => `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+
 export function RulesPage({ lang }: { lang: AutoLang }) {
-  const rules = useRules();
-  const log = useLog();
+  // Storage is the source of truth; `rev` bumps after every write in this tab so the page re-reads it.
+  const [rev, setRev] = useState(0);
+  const bump = () => setRev((n) => n + 1);
+  useSyncExternalStore(
+    (fn) => {
+      window.addEventListener('storage', fn);
+      return () => window.removeEventListener('storage', fn);
+    },
+    () => rev,
+    () => 0,
+  );
+  const rules = readRules();
+  const log: LogEntry[] = readLog();
+  const commandIds = registry.list().map((c) => c.id);
+
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [error, setError] = useState<string | null>(null);
-  useSyncExternalStore(
-    (fn) => registry.subscribe(fn),
-    () => registry.version(),
-    () => 0,
-  );
-  const commandIds = registry.list().map((c) => c.id);
 
   const save = (next: Rule[]) => {
     writeRules(next);
-    setRules(next);
+    bump();
   };
-  const [, setRules] = useState<Rule[]>(rules);
 
   function create() {
-    const parsed = parseRule(formToRule(form, () => `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`));
+    const parsed = parseRule(formToRule(form, newId));
     if (!parsed.ok) {
       setError(t('Automations.Error.Invalid', lang));
       return;
@@ -89,22 +76,18 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
     save(before.filter((r) => r.id !== rule.id));
     toasts.show({
       title: `${t('Automations.Rule.Deleted', lang)}: ${rule.name}`,
-      action: {
-        label: t('Automations.Rule.Undo', lang),
-        icon: 'undo',
-        run: () => save(before),
-      },
+      action: { label: t('Automations.Rule.Undo', lang), icon: 'undo', run: () => save(before) },
     });
   }
 
   function testRun(rule: Rule) {
-    const entry = runner.testRun(rule.id);
-    if (!entry) appendLogEntry({ id: `t${Date.now()}`, ruleId: rule.id, ruleName: rule.name, at: Date.now(), trigger: 'test', ok: false, message: 'busy' }, 200);
+    runner.testRun(rule.id);
+    bump();
   }
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4">
-      <header className="flex items-center justify-between gap-3">
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">{t('Automations.Page.Title', lang)}</h1>
           <p className="text-sm opacity-80">{t('Automations.Page.Intro', lang)}</p>
@@ -115,14 +98,17 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
       <section className="flex flex-col gap-2">
         {rules.length === 0 && <p className="opacity-70">{t('Automations.Rules.Empty', lang)}</p>}
         {rules.map((rule) => (
-          <article key={rule.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
+          <article
+            key={rule.id}
+            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3"
+          >
             <div className="min-w-0">
-              <h2 className="font-medium break-words">{rule.name}</h2>
-              <p className="text-sm opacity-80 break-words">
+              <h2 className="break-words font-medium">{rule.name}</h2>
+              <p className="break-words text-sm opacity-80">
                 {describeTrigger(rule.trigger, lang)} → {describeAction(rule.action, lang)}
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Switch
                 checked={rule.enabled}
                 onChange={(v) => toggle(rule, v)}
@@ -145,7 +131,9 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
         <ol className="flex flex-col gap-1 text-sm">
           {log.slice(0, 50).map((e) => (
             <li key={e.id}>
-              {new Date(e.at).toLocaleTimeString(lang)} · {e.ruleName} · {e.trigger} · {e.ok ? t('Automations.Log.Ok', lang) : t('Automations.Log.Error', lang)} · {e.message}
+              {new Date(e.at).toLocaleTimeString(lang)} · {e.ruleName} · {e.trigger} ·{' '}
+              {e.ok ? t('Automations.Log.Ok', lang) : t('Automations.Log.Error', lang)} ·{' '}
+              {e.message}
             </li>
           ))}
         </ol>
@@ -164,7 +152,13 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
           </>
         }
       >
-        <RuleForm lang={lang} form={form} onChange={setForm} commandIds={commandIds} error={error} />
+        <RuleForm
+          lang={lang}
+          form={form}
+          onChange={setForm}
+          commandIds={commandIds}
+          error={error}
+        />
       </Dialog>
     </main>
   );

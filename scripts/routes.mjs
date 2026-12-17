@@ -22,6 +22,7 @@ export const ROUTES = {
     'settings/audio',
     'comparisons',
     'history',
+    'automations',
     'about',
     'about/credits',
     'about/brand',

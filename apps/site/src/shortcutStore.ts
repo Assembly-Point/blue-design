@@ -43,10 +43,42 @@ function readStored(id: string): StoredBindings {
   }
 }
 
+const LEGACY_KEY = 'apds:shortcuts';
+const DEFAULT_PROFILE = 'default';
+
+/**
+ * Moves the pre-profile map (one key, apds:shortcuts) into the default profile's key, once.
+ * Old data has no change time, so it counts as a local change (updatedAt 1) and syncs out.
+ * The legacy key is removed either way, so a second run does nothing.
+ */
+export function migrateLegacyShortcuts(): void {
+  const store = localAdapter();
+  try {
+    const raw = store.getItem(LEGACY_KEY);
+    if (raw === null) return;
+    const value: unknown = JSON.parse(raw);
+    const bindings =
+      value && typeof value === 'object' && 'bindings' in value
+        ? (value as StoredBindings).bindings
+        : value;
+    if (bindings && typeof bindings === 'object' && store.getItem(keyFor(DEFAULT_PROFILE)) === null)
+      store.setItem(keyFor(DEFAULT_PROFILE), JSON.stringify({ updatedAt: 1, bindings }));
+  } catch {
+    // Unreadable legacy value: dropped below, the defaults apply.
+  }
+  store.removeItem(LEGACY_KEY);
+  if (profileId === DEFAULT_PROFILE) {
+    const fresh = readStored(profileId);
+    state = fresh.bindings;
+    updatedAt = fresh.updatedAt;
+  }
+}
+
 /** The profile whose bindings are live; bindings are remembered per profile id. */
-let profileId = 'default';
+let profileId = DEFAULT_PROFILE;
 let updatedAt = 0;
 let state: Saved = readStored(profileId).bindings;
+migrateLegacyShortcuts();
 /** Bindings before the last reset, so the reset can be undone (one step). */
 let beforeReset: Saved | null = null;
 const subs = new Set<() => void>();

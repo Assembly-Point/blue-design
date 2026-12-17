@@ -51,7 +51,10 @@ export async function fakeEnv(extra: Partial<SystemEnv> = {}): Promise<SystemEnv
   const db = new DatabaseSync(':memory:');
   for (const file of ['0010_system_routes.sql', '0110_docs.sql', '0111_doc_versions.sql']) {
     db.exec(
-      readFileSync(fileURLToPath(new URL(`../../../migrations/${file}`, import.meta.url).href), 'utf8'),
+      readFileSync(
+        fileURLToPath(new URL(`../../../migrations/${file}`, import.meta.url).href),
+        'utf8',
+      ),
     );
   }
   const DB = {
@@ -70,6 +73,12 @@ export async function fakeEnv(extra: Partial<SystemEnv> = {}): Promise<SystemEnv
       return type === 'json' ? JSON.parse(v) : v;
     },
     put: async (k: string, v: string) => void kv.set(k, v),
+    delete: async (k: string) => void kv.delete(k),
+    list: async ({ prefix = '' }: { prefix?: string } = {}) => ({
+      keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })),
+      list_complete: true,
+      cacheStatus: null,
+    }),
   };
   return {
     DB: DB as unknown as D1Database,

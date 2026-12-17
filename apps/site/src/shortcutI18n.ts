@@ -15,6 +15,7 @@ export const shortcutMessages = registerCatalog(
       reset: 'Réinitialiser',
       'reset.all': 'Tout réinitialiser',
       'reset.undo': 'Annuler',
+      'Shortcut.Reset.Done': 'Raccourcis réinitialisés',
     },
     {
       title: 'Keyboard shortcuts',

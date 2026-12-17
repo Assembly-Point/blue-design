@@ -55,7 +55,8 @@ export function makeAiAsk(
         label: target.label,
         icon: target.icon,
         hint: answer.explanation,
-        run: () => preview({ label: target.label, explanation: answer.explanation, run: target.run }),
+        run: () =>
+          preview({ label: target.label, explanation: answer.explanation, run: target.run }),
       },
     ];
   };

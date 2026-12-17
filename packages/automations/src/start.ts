@@ -6,8 +6,8 @@
  * without a restart.
  */
 import { registry } from '@apds/commands';
-import { notifications, toasts } from '@apds/feedback';
 import { watchKey } from '@apds/core/storage';
+import { notifications, toasts } from '@apds/feedback';
 import { createRunner, type Runner } from './runner';
 import { appendLogEntry, readRules } from './store';
 
@@ -20,7 +20,12 @@ export function createLiveRunner(now: () => number = Date.now): Runner {
     appendLog: (entry, keepLast) => appendLogEntry(entry, keepLast),
     commands: { run: (id) => registry.run(id) },
     notify: (input) => {
-      notifications.notify({ level: input.level, title: input.title, body: input.body, source: 'automations' });
+      notifications.notify({
+        level: input.level,
+        title: input.title,
+        body: input.body,
+        source: 'automations',
+      });
       toasts.show({ level: input.level, title: input.title, body: input.body });
     },
     now,
