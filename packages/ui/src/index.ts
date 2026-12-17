@@ -32,7 +32,7 @@ export {
   type SwitcherVariant,
 } from './LanguageSwitcher';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
-export { MagicOutline, type MagicOutlineProps } from './MagicOutline';
+export { Outline, type OutlineProps } from './Outline';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
 export { Progress, type ProgressProps } from './Progress';
 export {
@@ -52,6 +52,7 @@ export {
   type PredictionOptions,
 } from './prediction';
 export { ripple, sparkleBurst } from './ripple';
+export { Shimmer, type ShimmerProps } from './Shimmer';
 export { SidePanel, type SidePanelNode, type SidePanelProps } from './SidePanel';
 export { Skeleton, type SkeletonGroupProps, type SkeletonProps } from './Skeleton';
 export { Slider, type SliderProps } from './Slider';
