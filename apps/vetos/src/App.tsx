@@ -98,18 +98,25 @@ export function App() {
     const found = collectVariants();
     return found.length ? found : SAMPLE_VARIANTS;
   }, []);
-  const layers = useMemo(() => [...new Set(all.map((v) => v.layer))], [all]);
+  // Components with one variant have nothing to compare: hidden unless asked for (ui.single).
+  const pool = useMemo(() => {
+    if (ui.single) return all;
+    const count = new Map<string, number>();
+    for (const v of all) count.set(v.component, (count.get(v.component) ?? 0) + 1);
+    return all.filter((v) => (count.get(v.component) ?? 0) > 1);
+  }, [all, ui.single]);
+  const layers = useMemo(() => [...new Set(pool.map((v) => v.layer))], [pool]);
   const say = (k: MessageKey) => t(ui.lang, k);
 
   const shown = useMemo(
     () =>
-      all.filter(
+      pool.filter(
         (v) =>
           (!ui.layer || v.layer === ui.layer) &&
           (!ui.component || v.component === ui.component) &&
           (!ui.undecided || !decisions[v.key]?.verdict),
       ),
-    [all, ui.layer, ui.component, ui.undecided, decisions],
+    [pool, ui.layer, ui.component, ui.undecided, decisions],
   );
   const navIds = useMemo(
     () =>
@@ -124,7 +131,7 @@ export function App() {
   );
 
   const bar = progress(
-    rowsFor(all).map((r) => r.id),
+    rowsFor(pool).map((r) => r.id),
     decisions,
   );
 
@@ -198,7 +205,7 @@ export function App() {
       icon: Filter,
       run: () => set({ undecided: !ui.undecided }),
     },
-    ...componentsOf(all).map((c) => ({
+    ...componentsOf(pool).map((c) => ({
       id: `c-${c}`,
       label: c,
       icon: Layers,
@@ -224,7 +231,7 @@ export function App() {
       id: `layer/${layer}`,
       label: layer,
       icon: <Layers className="size-4 shrink-0" aria-hidden />,
-      children: componentsOf(all.filter((v) => v.layer === layer)).map((c) => {
+      children: componentsOf(pool.filter((v) => v.layer === layer)).map((c) => {
         compOf[`${layer}/${c}`] = c;
         return {
           id: `${layer}/${c}`,

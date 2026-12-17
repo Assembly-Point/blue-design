@@ -5,6 +5,8 @@
 ## 2026-12-17
 - The vetos gallery shows a "Sign in to save" link when you are not signed in as the owner, and keeps your decisions on this device until you are.
   fr: La galerie des vetos affiche « Se connecter pour enregistrer » quand vous n'êtes pas connecté comme propriétaire, et garde vos décisions sur cet appareil en attendant.
+- Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
+  fr: Vetos masque les composants à variante unique (rien à comparer); « Inclure les variantes seules » dans Affichage les ramène.
 - Vetos: the components panel is now the shared side panel: resize, collapse, sections per layer, hide and reorder, and a drawer on phones.
   fr: Vetos : le panneau des composants est maintenant le panneau latéral commun : redimensionner, réduire, sections par couche, masquer et réorganiser, et un tiroir sur téléphone.
 - Economy mode: the leaf and battery icon now sits in the top bar of the site, the Builder, Vetos and every shell app; it is tinted while the device saves power and opens the performance panel.
