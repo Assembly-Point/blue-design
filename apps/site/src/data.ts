@@ -1,7 +1,7 @@
 /**
  * data.ts: the data hooks the wiki reads from the server, with their types and their fallbacks.
  *
- * Where it lives: apps/site/src. Used by the Roadmap, Status, Tests and Systems pages.
+ * Where it lives: apps/site/src. Used by the Roadmap, Status and Tests pages.
  * Problem: those pages need the same data (roadmap, version, health, test results) with the same
  * loading, error and retry behaviour, and the types must match what the server really sends.
  * What it does: defines RoadmapStatus and RoadmapItem, and wraps each source in a TanStack Query
@@ -18,9 +18,14 @@ export type RoadmapStatus = 'done' | 'doing' | 'next' | 'later';
 export interface RoadmapItem {
   g: string;
   t: string;
+  /** French title, shown on the French pages. Falls back to `t`. */
+  fr?: string;
   s: RoadmapStatus;
   src?: string;
 }
+/** The title in the reader language: the French one when the page is French and the item has one. */
+export const roadmapTitle = (item: { t: string; fr?: string }, lang: string): string =>
+  lang === 'fr' && item.fr ? item.fr : item.t;
 export interface Roadmap {
   updated: string;
   items: RoadmapItem[];

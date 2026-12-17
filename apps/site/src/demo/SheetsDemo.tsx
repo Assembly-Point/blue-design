@@ -1,24 +1,9 @@
 import { type Column, SheetTable } from '@apds/data';
-import { createI18n, defineMessages } from '@apds/i18n';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useDemosT } from './catalog.demos';
 
 // Sheets-like demo: the SheetTable from @apds/data (A1 grid, formula bar, = formulas).
 // Edits stay in this page's memory only; reloading restores the sample data.
-
-const messages = defineMessages(
-  {
-    title: 'Feuille de calcul',
-    hint: 'Cliquez une cellule, tapez une valeur ou une formule commençant par =.',
-    sample: 'Données d’exemple',
-  },
-  {
-    title: 'Spreadsheet',
-    hint: 'Click a cell, type a value or a formula starting with =.',
-    sample: 'Sample data',
-  },
-);
-
-const { useT } = createI18n(messages);
 
 interface Line {
   id: string;
@@ -34,16 +19,43 @@ const SEED: Line[] = [
   { id: 'l3', item: 'Nom de domaine', qty: '2', price: '12', amount: '=B3*C3' },
 ];
 
-const COLUMNS: Column<Line>[] = [
-  { id: 'item', header: 'Article', accessor: (r) => r.item, editable: true, width: 220 },
-  { id: 'qty', header: 'Qté', accessor: (r) => r.qty, editable: true, width: 80 },
-  { id: 'price', header: 'Prix', accessor: (r) => r.price, editable: true, width: 100 },
-  { id: 'amount', header: 'Montant', accessor: (r) => r.amount, editable: true, width: 120 },
-];
-
 export function SheetsDemo() {
-  const t = useT();
+  const t = useDemosT();
   const [rows, setRows] = useState<Line[]>(SEED);
+
+  const columns = useMemo<Column<Line>[]>(
+    () => [
+      {
+        id: 'item',
+        header: t('Demo.Sheets.Column.Item.Label'),
+        accessor: (r) => r.item,
+        editable: true,
+        width: 220,
+      },
+      {
+        id: 'qty',
+        header: t('Demo.Sheets.Column.Qty.Label'),
+        accessor: (r) => r.qty,
+        editable: true,
+        width: 80,
+      },
+      {
+        id: 'price',
+        header: t('Demo.Sheets.Column.Price.Label'),
+        accessor: (r) => r.price,
+        editable: true,
+        width: 100,
+      },
+      {
+        id: 'amount',
+        header: t('Demo.Sheets.Column.Amount.Label'),
+        accessor: (r) => r.amount,
+        editable: true,
+        width: 120,
+      },
+    ],
+    [t],
+  );
 
   const onEdit = (row: Line, columnId: string, value: string) =>
     setRows((prev) =>
@@ -53,14 +65,14 @@ export function SheetsDemo() {
   return (
     <section className="mx-auto flex max-w-4xl flex-col gap-4 p-4">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-xl font-semibold">{t('title')}</h1>
-        <span className="text-xs opacity-60">{t('sample')}</span>
+        <h1 className="text-xl font-semibold">{t('Demo.Sheets.Title')}</h1>
+        <span className="text-xs opacity-60">{t('Demo.Sheets.Sample.Label')}</span>
       </header>
-      <p className="text-sm opacity-70">{t('hint')}</p>
+      <p className="text-sm opacity-70">{t('Demo.Sheets.Hint')}</p>
       <SheetTable
         id="sheets-demo"
         rows={rows}
-        columns={COLUMNS}
+        columns={columns}
         rowId={(r) => r.id}
         onEdit={onEdit}
         urlSync={false}

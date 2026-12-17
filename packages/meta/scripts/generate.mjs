@@ -45,7 +45,7 @@ const pages = {
   },
   wiki: {
     title: 'APDS Wiki',
-    subtitle: 'Philosophy, elements, components and systems.',
+    subtitle: 'Elements, components and themes.',
     app: 'APDS',
   },
   builder: {

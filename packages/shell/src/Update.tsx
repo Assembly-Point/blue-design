@@ -14,6 +14,7 @@ import { ExternalLink, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useT } from './catalog';
 import { Btn } from './parts';
+import { canReload } from './unsaved-guard';
 import { fetchVersion, isNewer, type VersionInfo } from './version';
 import './shell.css';
 
@@ -52,6 +53,11 @@ export interface UpdateProps {
 
 const reloadPage = () => location.reload();
 
+/** Reloads only when canReload allows it: unsaved work makes the person confirm first. */
+function guardedReload(onReload: () => void, message: string): void {
+  if (canReload((m) => window.confirm(m), message)) onReload();
+}
+
 /** Variant 1: full-width strip with the notes and Reload / Later. */
 export function UpdateStrip({ info, onReload = reloadPage, onDismiss }: UpdateProps) {
   const t = useT();
@@ -66,7 +72,7 @@ export function UpdateStrip({ info, onReload = reloadPage, onDismiss }: UpdatePr
         tone="primary"
         icon={<RefreshCw size={16} />}
         label={t('Shell.Update.Reload.Action')}
-        onClick={onReload}
+        onClick={() => guardedReload(onReload, t('Shell.Update.Unsaved.Confirm'))}
       />
       {onDismiss && (
         <Btn
@@ -87,7 +93,7 @@ export function UpdatePill({ info, onReload = reloadPage }: UpdateProps) {
     <button
       type="button"
       className="aps aps-pill"
-      onClick={onReload}
+      onClick={() => guardedReload(onReload, t('Shell.Update.Unsaved.Confirm'))}
       aria-label={`${t('Shell.Update.Ready.Title')} ${info.version}`}
       style={{ cursor: 'pointer' }}
     >
@@ -123,7 +129,7 @@ export function UpdateChangelog({ info, onReload = reloadPage, onDismiss }: Upda
         tone="primary"
         icon={<RefreshCw size={16} />}
         label={t('Shell.Update.Reload.Action')}
-        onClick={onReload}
+        onClick={() => guardedReload(onReload, t('Shell.Update.Unsaved.Confirm'))}
       />
       {onDismiss && (
         <Btn

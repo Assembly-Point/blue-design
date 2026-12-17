@@ -4,12 +4,14 @@
   {
    "g": "Foundation",
    "t": "Stack decision: React + Vite + Tailwind, Hono on Workers, TypeScript",
+   "fr": "Décision de pile : React + Vite + Tailwind, Hono sur Workers, TypeScript",
    "s": "done",
    "exempt": "decision record, no code"
   },
   {
    "g": "Foundation",
    "t": "Live site at alderoberge.com/design",
+   "fr": "Site en ligne à alderoberge.com/design",
    "s": "done",
    "package": "apps/site",
    "demoRoute": "/",
@@ -17,7 +19,8 @@
   },
   {
    "g": "Foundation",
-   "t": "Wiki shell: Philosophy, Elements, Components, Systems",
+   "t": "Wiki shell: Elements, Components (Philosophy and Systems pages cancelled)",
+   "fr": "Coquille du wiki : Éléments, Composants (pages Philosophie et Systèmes annulées)",
    "s": "done",
    "package": "packages/shell",
    "demoRoute": "/",
@@ -26,6 +29,7 @@
   {
    "g": "Foundation",
    "t": "Guiding 404 page",
+   "fr": "Page 404 guidée",
    "s": "done",
    "src": "Blue List",
    "package": "packages/commands",
@@ -35,6 +39,7 @@
   {
    "g": "Foundation",
    "t": "Design tokens (color, type, space, radius, motion)",
+   "fr": "Jetons de design (couleur, type, espace, rayon, mouvement)",
    "s": "done",
    "package": "packages/tokens",
    "demoRoute": "/",
@@ -43,12 +48,14 @@
   {
    "g": "Foundation",
    "t": "Icons from vvd-icons",
+   "fr": "Icônes de vvd-icons",
    "s": "next"
   },
   {
    "g": "Foundation",
    "t": "Perfect mobile layout and mobile navigation",
-   "s": "done",
+   "fr": "Mise en page mobile soignée et navigation mobile",
+   "s": "doing",
    "src": "Storage, Folding, Blue List",
    "package": "packages/shell",
    "demoRoute": "/",
@@ -57,7 +64,8 @@
   {
    "g": "Foundation",
    "t": "French and English, easy to author (message catalogs)",
-   "s": "done",
+   "fr": "Français et anglais, faciles à rédiger (catalogues de messages)",
+   "s": "doing",
    "package": "packages/i18n",
    "demoRoute": "/",
    "testFile": "packages/i18n/src/i18n.test.ts"
@@ -65,6 +73,7 @@
   {
    "g": "Foundation",
    "t": "Light and dark mode",
+   "fr": "Mode clair et sombre",
    "s": "done",
    "package": "packages/tokens",
    "demoRoute": "/",
@@ -73,6 +82,7 @@
   {
    "g": "Foundation",
    "t": "Yellow light filter",
+   "fr": "Filtre de lumière jaune",
    "s": "done",
    "src": "Storage",
    "package": "packages/tokens",
@@ -82,6 +92,7 @@
   {
    "g": "Foundation",
    "t": "Themes and skins",
+   "fr": "Thèmes et habillages",
    "s": "done",
    "src": "vvd-photo-metadata, Folding",
    "package": "packages/tokens",
@@ -91,6 +102,7 @@
   {
    "g": "Foundation",
    "t": "UI scaling 90 to 130 percent",
+   "fr": "Mise à l’échelle de l’interface, 90 à 130 %",
    "s": "done",
    "src": "Card Studio",
    "package": "packages/tokens",
@@ -100,6 +112,7 @@
   {
    "g": "Foundation",
    "t": "Toggleable units (mm, in, both)",
+   "fr": "Unités modifiables (mm, po, les deux)",
    "s": "done",
    "package": "packages/tokens",
    "demoRoute": "/settings/appearance",
@@ -108,6 +121,7 @@
   {
    "g": "Elements",
    "t": "Circle, square, triangle, text, icon",
+   "fr": "Cercle, carré, triangle, texte, icône",
    "s": "done",
    "package": "packages/specs",
    "demoRoute": "/elements",
@@ -116,6 +130,7 @@
   {
    "g": "Components",
    "t": "Buttons with icons",
+   "fr": "Boutons avec icônes",
    "s": "done",
    "package": "packages/ui",
    "demoRoute": "/components",
@@ -124,6 +139,7 @@
   {
    "g": "Components",
    "t": "Dropdowns, inputs, toggles, sliders",
+   "fr": "Listes déroulantes, champs, interrupteurs, curseurs",
    "s": "done",
    "package": "packages/ui",
    "demoRoute": "/components",
@@ -132,6 +148,7 @@
   {
    "g": "Components",
    "t": "Popups and dialogs (popups before page changes)",
+   "fr": "Fenêtres surgissantes et boîtes de dialogue (les fenêtres avant les changements de page)",
    "s": "done",
    "package": "packages/ui",
    "demoRoute": "/components",
@@ -140,6 +157,7 @@
   {
    "g": "Components",
    "t": "Right-click context menus",
+   "fr": "Menus contextuels du clic droit",
    "s": "done",
    "src": "Card Studio",
    "package": "packages/commands",
@@ -149,6 +167,7 @@
   {
    "g": "Components",
    "t": "Toasts and notification system",
+   "fr": "Avis et système de notifications",
    "s": "done",
    "package": "packages/feedback",
    "demoRoute": "/",
@@ -157,6 +176,7 @@
   {
    "g": "Components",
    "t": "Tables: sort, edit, search, collapse",
+   "fr": "Tableaux : tri, modification, recherche, réduction",
    "s": "done",
    "src": "Blue List",
    "package": "packages/data",
@@ -166,6 +186,7 @@
   {
    "g": "Components",
    "t": "Charts and graphs",
+   "fr": "Graphiques et diagrammes",
    "s": "done",
    "src": "assembly-point, vvd-website-analytics",
    "package": "packages/charts",
@@ -175,6 +196,7 @@
   {
    "g": "Components",
    "t": "Hierarchy tree view",
+   "fr": "Vue arborescente hiérarchique",
    "s": "done",
    "src": "Card Studio",
    "package": "packages/data",
@@ -184,6 +206,7 @@
   {
    "g": "Components",
    "t": "Inspector panel (right side)",
+   "fr": "Panneau inspecteur (à droite)",
    "s": "done",
    "src": "Card Studio, Blue List",
    "package": "packages/data",
@@ -193,11 +216,13 @@
   {
    "g": "Components",
    "t": "Resizable widgets (compact to expanded)",
+   "fr": "Widgets redimensionnables (compact à élargi)",
    "s": "next"
   },
   {
    "g": "Components",
    "t": "Calendar, Gantt, mind map, kanban, documents",
+   "fr": "Calendrier, Gantt, carte mentale, kanban, documents",
    "s": "done",
    "src": "Blue List",
    "package": "packages/data",
@@ -207,6 +232,7 @@
   {
    "g": "Components",
    "t": "Node graph and node workflow editor",
+   "fr": "Graphe de nœuds et éditeur de flux de travail",
    "s": "done",
    "src": "Blue List, vvd-lexique, autosubs",
    "package": "packages/charts",
@@ -216,6 +242,7 @@
   {
    "g": "Components",
    "t": "2D and 3D maps",
+   "fr": "Cartes 2D et 3D",
    "s": "done",
    "src": "vvd-carte, vvd-photo-metadata",
    "package": "packages/charts",
@@ -225,55 +252,68 @@
   {
    "g": "Systems",
    "t": "Global search and AI palette (Ctrl+K)",
+   "fr": "Recherche globale et palette IA (Ctrl+K)",
    "s": "done",
    "c": [
     {
      "t": "Palette window",
+     "fr": "Fenêtre de la palette",
      "c": [
       {
        "t": "Open on Ctrl+K and from a button",
+       "fr": "Ouvrir avec Ctrl+K et depuis un bouton",
        "s": "done"
       },
       {
        "t": "Keyboard navigation and focus trap",
+       "fr": "Navigation au clavier et piège de focus",
        "s": "done"
       },
       {
        "t": "Recent commands first",
+       "fr": "Commandes récentes d’abord",
        "s": "done"
       }
      ]
     },
     {
      "t": "Search",
+     "fr": "Recherche",
      "c": [
       {
        "t": "Fuzzy matching and ranking",
+       "fr": "Correspondance floue et classement",
        "s": "done"
       },
       {
        "t": "Search pages, settings and data",
+       "fr": "Chercher dans les pages, les réglages et les données",
        "s": "next"
       },
       {
        "t": "Highlight the matched letters",
+       "fr": "Surligner les lettres trouvées",
        "s": "done"
       }
      ]
     },
     {
      "t": "AI mode",
+     "fr": "Mode IA",
      "c": [
       {
        "t": "Ask in plain words",
+       "fr": "Demander en langage courant",
        "s": "next"
       },
       {
        "t": "Run the command it suggests, with a preview",
+       "fr": "Exécuter la commande suggérée, avec aperçu",
        "s": "next"
       },
       {
        "t": "Voice input",
+       "fr": "Saisie vocale",
        "s": "later"
       }
      ]
@@ -286,47 +326,58 @@
   {
    "g": "Systems",
    "t": "Undo and redo",
+   "fr": "Annuler et rétablir",
    "s": "done",
    "c": [
     {
      "t": "History engine",
+     "fr": "Moteur d’historique",
      "c": [
       {
        "t": "Command stack with grouping",
+       "fr": "Pile de commandes avec regroupement",
        "s": "done"
       },
       {
        "t": "Limit and memory use",
+       "fr": "Limite et utilisation de la mémoire",
        "s": "done"
       }
      ]
     },
     {
      "t": "Interface",
+     "fr": "Interface",
      "c": [
       {
        "t": "Ctrl+Z and Ctrl+Shift+Z",
+       "fr": "Ctrl+Z et Ctrl+Maj+Z",
        "s": "done"
       },
       {
        "t": "Undo and redo buttons with the action name",
+       "fr": "Boutons Annuler et Rétablir avec le nom de l’action",
        "s": "done"
       },
       {
        "t": "History list popup",
+       "fr": "Fenêtre de l’historique",
        "s": "done"
       }
      ]
     },
     {
      "t": "Everywhere",
+     "fr": "Partout",
      "c": [
       {
        "t": "Every destructive action offers Undo",
+       "fr": "Chaque action destructive offre Annuler",
        "s": "next"
       },
       {
        "t": "Survives a page reload",
+       "fr": "Survit à un rechargement de page",
        "s": "later"
       }
      ]
@@ -339,48 +390,59 @@
   {
    "g": "Systems",
    "t": "Rebindable shortcuts",
+   "fr": "Raccourcis personnalisables",
    "s": "done",
    "src": "Card Studio",
    "c": [
     {
      "t": "Registry",
+     "fr": "Registre",
      "c": [
       {
        "t": "Every command declares a default key",
+       "fr": "Chaque commande déclare une touche par défaut",
        "s": "done"
       },
       {
        "t": "Conflict detection",
+       "fr": "Détection des conflits",
        "s": "done"
       }
      ]
     },
     {
      "t": "Settings panel",
+     "fr": "Panneau des réglages",
      "c": [
       {
        "t": "List with search",
+       "fr": "Liste avec recherche",
        "s": "done"
       },
       {
        "t": "Record a new key",
+       "fr": "Enregistrer une nouvelle touche",
        "s": "done"
       },
       {
        "t": "Reset one or all",
+       "fr": "Réinitialiser une ou toutes",
        "s": "done"
       }
      ]
     },
     {
      "t": "Storage",
+     "fr": "Stockage",
      "c": [
       {
        "t": "Remember per person",
+       "fr": "Mémorisé par personne",
        "s": "next"
       },
       {
        "t": "Sync across devices",
+       "fr": "Synchronisation entre appareils",
        "s": "later"
       }
      ]
@@ -393,56 +455,69 @@
   {
    "g": "Systems",
    "t": "Local, cloud and Google Drive saves",
+   "fr": "Sauvegardes locales, infonuagiques et Google Drive",
    "s": "done",
    "src": "Card Studio, Blue List",
    "c": [
     {
      "t": "Local",
+     "fr": "Local",
      "c": [
       {
        "t": "IndexedDB save and reload",
+       "fr": "Sauvegarde et rechargement IndexedDB",
        "s": "done"
       },
       {
        "t": "Autosave with a saved indicator",
+       "fr": "Sauvegarde automatique avec indicateur d’enregistrement",
        "s": "next"
       },
       {
        "t": "Export to a file",
+       "fr": "Exporter vers un fichier",
        "s": "next"
       }
      ]
     },
     {
      "t": "Cloud",
+     "fr": "Infonuagique",
      "c": [
       {
        "t": "Worker + D1 save endpoint",
+       "fr": "Point de terminaison de sauvegarde Worker + D1",
        "s": "next"
       },
       {
        "t": "Conflict handling",
+       "fr": "Gestion des conflits",
        "s": "done"
       },
       {
        "t": "Version history of a save",
+       "fr": "Historique des versions d’une sauvegarde",
        "s": "next"
       }
      ]
     },
     {
      "t": "Google Drive",
+     "fr": "Google Drive",
      "c": [
       {
        "t": "Sign-in scope and consent",
+       "fr": "Portée de connexion et consentement",
        "s": "next"
       },
       {
        "t": "Save and open a file",
+       "fr": "Enregistrer et ouvrir un fichier",
        "s": "next"
       },
       {
        "t": "Refresh the token quietly",
+       "fr": "Renouveler le jeton discrètement",
        "s": "next"
       }
      ]
@@ -455,39 +530,48 @@
   {
    "g": "Systems",
    "t": "Export and delete all stored data",
+   "fr": "Exporter et supprimer toutes les données stockées",
    "s": "done",
    "src": "Card Studio",
    "c": [
     {
      "t": "Export",
+     "fr": "Exporter",
      "c": [
       {
        "t": "One archive with every store",
+       "fr": "Une seule archive avec tous les magasins",
        "s": "next"
       },
       {
        "t": "Readable JSON and original files",
+       "fr": "JSON lisible et fichiers originaux",
        "s": "next"
       }
      ]
     },
     {
      "t": "Delete",
+     "fr": "Supprimer",
      "c": [
       {
        "t": "Name exactly what will go",
+       "fr": "Nommer exactement ce qui sera supprimé",
        "s": "done"
       },
       {
        "t": "Delete local data",
+       "fr": "Supprimer les données locales",
        "s": "done"
       },
       {
        "t": "Delete cloud data",
+       "fr": "Supprimer les données infonuagiques",
        "s": "next"
       },
       {
        "t": "Receipt of what was deleted",
+       "fr": "Reçu de ce qui a été supprimé",
        "s": "done"
       }
      ]
@@ -500,39 +584,48 @@
   {
    "g": "Systems",
    "t": "Settings window",
+   "fr": "Fenêtre des réglages",
    "s": "done",
    "src": "Blue List",
    "c": [
     {
      "t": "Shell",
+     "fr": "Coquille",
      "c": [
       {
        "t": "Popup, not a page change",
+       "fr": "Fenêtre surgissante, pas un changement de page",
        "s": "done"
       },
       {
        "t": "Sections: appearance, language, audio, shortcuts, security, data, about",
+       "fr": "Sections : apparence, langue, audio, raccourcis, sécurité, données, à propos",
        "s": "done"
       },
       {
        "t": "Each section has a URL",
+       "fr": "Chaque section a une URL",
        "s": "done"
       }
      ]
     },
     {
      "t": "Controls",
+     "fr": "Commandes",
      "c": [
       {
        "t": "Search inside settings",
+       "fr": "Rechercher dans les réglages",
        "s": "done"
       },
       {
        "t": "Reset a section",
+       "fr": "Réinitialiser une section",
        "s": "done"
       },
       {
        "t": "Changes apply live with Undo",
+       "fr": "Les changements s’appliquent en direct avec Annuler",
        "s": "next"
       }
      ]
@@ -545,31 +638,38 @@
   {
    "g": "Systems",
    "t": "User profile",
+   "fr": "Profil de l’utilisateur",
    "s": "done",
    "src": "Blue List, Storage",
    "c": [
     {
      "t": "Identity",
+     "fr": "Identité",
      "c": [
       {
        "t": "Name and avatar",
+       "fr": "Nom et avatar",
        "s": "done"
       },
       {
        "t": "Language and units",
+       "fr": "Langue et unités",
        "s": "next"
       }
      ]
     },
     {
      "t": "Preferences",
+     "fr": "Préférences",
      "c": [
       {
        "t": "Theme, skin and scale",
+       "fr": "Thème, habillage et mise à l’échelle",
        "s": "next"
       },
       {
        "t": "Notification choices",
+       "fr": "Choix de notifications",
        "s": "next"
       }
      ]
@@ -582,52 +682,64 @@
   {
    "g": "Systems",
    "t": "First-class Google sign in",
+   "fr": "Connexion Google de première classe",
    "s": "next",
    "src": "Blue List",
    "c": [
     {
      "t": "Flow",
+     "fr": "Parcours",
      "c": [
       {
        "t": "Sign in popup",
+       "fr": "Fenêtre de connexion",
        "s": "next"
       },
       {
        "t": "Sign out everywhere",
+       "fr": "Déconnexion partout",
        "s": "done"
       },
       {
        "t": "Account chooser",
+       "fr": "Sélecteur de compte",
        "s": "next"
       }
      ]
     },
     {
      "t": "Worker",
+     "fr": "Worker",
      "c": [
       {
        "t": "OAuth callback route",
+       "fr": "Route de rappel OAuth",
        "s": "done"
       },
       {
        "t": "Session cookie",
+       "fr": "Témoin de session",
        "s": "done"
       },
       {
        "t": "Refresh and revoke",
+       "fr": "Renouveler et révoquer",
        "s": "next"
       }
      ]
     },
     {
      "t": "Privacy",
+     "fr": "Confidentialité",
      "c": [
       {
        "t": "Say what is shared before consent",
+       "fr": "Dire ce qui est partagé avant le consentement",
        "s": "done"
       },
       {
        "t": "Delete the account",
+       "fr": "Supprimer le compte",
        "s": "next"
       }
      ]
@@ -637,44 +749,54 @@
   {
    "g": "Systems",
    "t": "Security page: account, sessions, sign-ins",
+   "fr": "Page de sécurité : compte, sessions, connexions",
    "s": "done",
    "src": "Blue List",
    "c": [
     {
      "t": "Sessions",
+     "fr": "Sessions",
      "c": [
       {
        "t": "List devices and last seen",
+       "fr": "Liste des appareils et dernière activité",
        "s": "done"
       },
       {
        "t": "Sign out one or all",
+       "fr": "Déconnecter une session ou toutes",
        "s": "done"
       }
      ]
     },
     {
      "t": "Sign-ins",
+     "fr": "Connexions",
      "c": [
       {
        "t": "History of sign-ins",
+       "fr": "Historique des connexions",
        "s": "next"
       },
       {
        "t": "Alert on a new device",
+       "fr": "Alerte lors d’un nouvel appareil",
        "s": "next"
       }
      ]
     },
     {
      "t": "Account",
+     "fr": "Compte",
      "c": [
       {
        "t": "Connected services",
+       "fr": "Services connectés",
        "s": "next"
       },
       {
        "t": "Delete the account",
+       "fr": "Supprimer le compte",
        "s": "next"
       }
      ]
@@ -687,31 +809,38 @@
   {
    "g": "Systems",
    "t": "Experimental features switch",
+   "fr": "Interrupteur des fonctions expérimentales",
    "s": "done",
    "src": "Hexalt",
    "c": [
     {
      "t": "Registry",
+     "fr": "Registre",
      "c": [
       {
        "t": "Flag list with a description",
+       "fr": "Liste des fonctions avec description",
        "s": "done"
       },
       {
        "t": "Default off, remembered",
+       "fr": "Désactivé par défaut, mémorisé",
        "s": "done"
       }
      ]
     },
     {
      "t": "Interface",
+     "fr": "Interface",
      "c": [
       {
        "t": "Switch in Settings",
+       "fr": "Interrupteur dans les réglages",
        "s": "done"
       },
       {
        "t": "Experimental badge on the feature",
+       "fr": "Badge expérimental sur la fonction",
        "s": "done"
       }
      ]
@@ -724,35 +853,43 @@
   {
    "g": "Systems",
    "t": "Developer mode toggle",
+   "fr": "Interrupteur du mode développeur",
    "s": "next",
    "src": "Blue List",
    "c": [
     {
      "t": "Toggle",
+     "fr": "Bascule",
      "c": [
       {
        "t": "Switch in Settings > About",
+       "fr": "Interrupteur dans Réglages > À propos",
        "s": "done"
       },
       {
        "t": "Unlock by tapping the version",
+       "fr": "Déverrouiller en touchant la version",
        "s": "done"
       }
      ]
     },
     {
      "t": "Tools",
+     "fr": "Outils",
      "c": [
       {
        "t": "Show ids and paths",
+       "fr": "Afficher les identifiants et les chemins",
        "s": "next"
       },
       {
        "t": "Debug panel",
+       "fr": "Panneau de débogage",
        "s": "done"
       },
       {
        "t": "Log viewer",
+       "fr": "Visionneuse des journaux",
        "s": "done"
       }
      ]
@@ -762,30 +899,37 @@
   {
    "g": "Systems",
    "t": "Audio mixer (music, sfx, sliders)",
+   "fr": "Mélangeur audio (musique, effets, curseurs)",
    "s": "done",
    "c": [
     {
      "t": "Engine",
+     "fr": "Moteur",
      "c": [
       {
        "t": "Web Audio graph",
+       "fr": "Graphe Web Audio",
        "s": "done"
       },
       {
        "t": "Music and sfx buses",
+       "fr": "Bus musique et effets",
        "s": "done"
       }
      ]
     },
     {
      "t": "Sliders",
+     "fr": "Curseurs",
      "c": [
       {
        "t": "Master, music, sfx",
+       "fr": "Principal, musique, effets",
        "s": "done"
       },
       {
        "t": "Mute and remembered levels",
+       "fr": "Sourdine et niveaux mémorisés",
        "s": "done"
       }
      ]
@@ -798,35 +942,43 @@
   {
    "g": "Systems",
    "t": "Performance window and quality presets",
+   "fr": "Fenêtre de performance et préréglages de qualité",
    "s": "done",
    "src": "Chess, Hexalt",
    "c": [
     {
      "t": "Panel",
+     "fr": "Panneau",
      "c": [
       {
        "t": "Live fps and frame time",
+       "fr": "Images par seconde et temps de trame en direct",
        "s": "done"
       },
       {
        "t": "Memory and long tasks",
+       "fr": "Mémoire et tâches longues",
        "s": "done"
       }
      ]
     },
     {
      "t": "Presets",
+     "fr": "Préréglages",
      "c": [
       {
        "t": "Low, medium, high, ultra",
+       "fr": "Bas, moyen, élevé, ultra",
        "s": "done"
       },
       {
        "t": "Apply to charts and 3D",
+       "fr": "Appliquer aux graphiques et à la 3D",
        "s": "done"
       },
       {
        "t": "Auto pick by device",
+       "fr": "Choix automatique selon l’appareil",
        "s": "later"
       }
      ]
@@ -839,31 +991,38 @@
   {
    "g": "Systems",
    "t": "Entity component system for complex data",
+   "fr": "Système entité-composant pour données complexes",
    "s": "done",
    "src": "Storage",
    "c": [
     {
      "t": "Core",
+     "fr": "Noyau",
      "c": [
       {
        "t": "Entities and typed components",
+       "fr": "Entités et composants typés",
        "s": "done"
       },
       {
        "t": "Queries over components",
+       "fr": "Requêtes sur les composants",
        "s": "done"
       }
      ]
     },
     {
      "t": "Integration",
+     "fr": "Intégration",
      "c": [
       {
        "t": "Bind to tables and inspector",
+       "fr": "Lier aux tableaux et à l’inspecteur",
        "s": "done"
       },
       {
        "t": "Persist and sync",
+       "fr": "Persister et synchroniser",
        "s": "done"
       }
      ]
@@ -876,44 +1035,54 @@
   {
    "g": "Systems",
    "t": "Automations",
+   "fr": "Automatisations",
    "s": "done",
    "src": "Blue List",
    "c": [
     {
      "t": "Triggers",
+     "fr": "Déclencheurs",
      "c": [
       {
        "t": "On a schedule",
+       "fr": "Selon un calendrier",
        "s": "later"
       },
       {
        "t": "On a data change",
+       "fr": "Lors d’un changement de données",
        "s": "later"
       }
      ]
     },
     {
      "t": "Actions",
+     "fr": "Actions",
      "c": [
       {
        "t": "Run a command",
+       "fr": "Exécuter une commande",
        "s": "later"
       },
       {
        "t": "Notify",
+       "fr": "Notifier",
        "s": "later"
       }
      ]
     },
     {
      "t": "Builder",
+     "fr": "Éditeur",
      "c": [
       {
        "t": "Visual rule editor",
+       "fr": "Éditeur visuel de règles",
        "s": "later"
       },
       {
        "t": "Test run with a log",
+       "fr": "Essai avec journal",
        "s": "later"
       }
      ]
@@ -926,44 +1095,54 @@
   {
    "g": "Systems",
    "t": "AI assistants with voice chat and style options",
+   "fr": "Assistants IA avec clavardage vocal et options de style",
    "s": "doing",
    "src": "vvd-photo-metadata, Blue List",
    "c": [
     {
      "t": "Chat",
+     "fr": "Clavardage",
      "c": [
       {
        "t": "Streaming replies",
+       "fr": "Réponses en continu",
        "s": "later"
       },
       {
        "t": "History and context",
+       "fr": "Historique et contexte",
        "s": "later"
       }
      ]
     },
     {
      "t": "Voice",
+     "fr": "Voix",
      "c": [
       {
        "t": "Speech to text",
+       "fr": "Parole vers texte",
        "s": "later"
       },
       {
        "t": "Text to speech",
+       "fr": "Texte vers parole",
        "s": "later"
       }
      ]
     },
     {
      "t": "Style",
+     "fr": "Style",
      "c": [
       {
        "t": "Tone and length options",
+       "fr": "Options de ton et de longueur",
        "s": "later"
       },
       {
        "t": "Per-app persona",
+       "fr": "Personnage par application",
        "s": "later"
       }
      ]
@@ -973,31 +1152,38 @@
   {
    "g": "Systems",
    "t": "History page with comparison",
+   "fr": "Page d’historique avec comparaison",
    "s": "done",
    "src": "Storage, Blue List",
    "c": [
     {
      "t": "List",
+     "fr": "Liste",
      "c": [
       {
        "t": "Timeline of changes",
+       "fr": "Chronologie des changements",
        "s": "done"
       },
       {
        "t": "Filter by person, type, date",
+       "fr": "Filtrer par personne, type, date",
        "s": "done"
       }
      ]
     },
     {
      "t": "Compare",
+     "fr": "Comparer",
      "c": [
       {
        "t": "Side by side diff",
+       "fr": "Différence côte à côte",
        "s": "done"
       },
       {
        "t": "Restore one version",
+       "fr": "Restaurer une version",
        "s": "done"
       }
      ]
@@ -1010,35 +1196,43 @@
   {
    "g": "Systems",
    "t": "Onboarding flow",
+   "fr": "Parcours d’accueil",
    "s": "doing",
    "src": "Blue List",
    "c": [
     {
      "t": "Steps",
+     "fr": "Étapes",
      "c": [
       {
        "t": "Welcome and language",
+       "fr": "Bienvenue et langue",
        "s": "done"
       },
       {
        "t": "Pick a theme",
+       "fr": "Choisir un thème",
        "s": "done"
       },
       {
        "t": "Short tour with skip",
+       "fr": "Court tour avec passer",
        "s": "done"
       }
      ]
     },
     {
      "t": "Behaviour",
+     "fr": "Comportement",
      "c": [
       {
        "t": "Remember progress",
+       "fr": "Mémoriser la progression",
        "s": "done"
       },
       {
        "t": "Replay from Settings",
+       "fr": "Rejouer depuis les réglages",
        "s": "done"
       }
      ]
@@ -1048,30 +1242,37 @@
   {
    "g": "App shell",
    "t": "Splash screens",
+   "fr": "Écrans de démarrage",
    "s": "done",
    "c": [
     {
      "t": "Design",
+     "fr": "Conception",
      "c": [
       {
        "t": "Logo and progress",
+       "fr": "Logo et progression",
        "s": "done"
       },
       {
        "t": "Reduced motion version",
+       "fr": "Version à mouvement réduit",
        "s": "done"
       }
      ]
     },
     {
      "t": "Behaviour",
+     "fr": "Comportement",
      "c": [
       {
        "t": "Show only on a cold start",
+       "fr": "Affiché seulement au démarrage à froid",
        "s": "done"
       },
       {
        "t": "Never block longer than needed",
+       "fr": "Ne jamais bloquer plus longtemps que nécessaire",
        "s": "done"
       }
      ]
@@ -1084,30 +1285,37 @@
   {
    "g": "App shell",
    "t": "New version available banner",
+   "fr": "Bandeau de nouvelle version disponible",
    "s": "done",
    "c": [
     {
      "t": "Detect",
+     "fr": "Détection",
      "c": [
       {
        "t": "Poll version.json",
+       "fr": "Interroger version.json",
        "s": "done"
       },
       {
        "t": "Compare sha and build time",
+       "fr": "Comparer le sha et l’heure de build",
        "s": "done"
       }
      ]
     },
     {
      "t": "Banner",
+     "fr": "Bandeau",
      "c": [
       {
        "t": "Reload button",
+       "fr": "Bouton Recharger",
        "s": "done"
       },
       {
        "t": "Keep unsaved work",
+       "fr": "Conserver le travail non sauvegardé",
        "s": "next"
       }
      ]
@@ -1120,31 +1328,38 @@
   {
    "g": "App shell",
    "t": "CI live display (build coming, ETA, refresh)",
+   "fr": "Affichage CI en direct (build en cours, délai, actualiser)",
    "s": "done",
    "src": "Storage",
    "c": [
     {
      "t": "Data",
+     "fr": "Données",
      "c": [
       {
        "t": "Read the workflow run",
+       "fr": "Lire l’exécution du workflow",
        "s": "done"
       },
       {
        "t": "Estimate from past runs",
+       "fr": "Estimer à partir des exécutions passées",
        "s": "done"
       }
      ]
     },
     {
      "t": "Interface",
+     "fr": "Interface",
      "c": [
       {
        "t": "Build coming badge",
+       "fr": "Badge build en cours",
        "s": "done"
       },
       {
        "t": "Refresh when live",
+       "fr": "Actualiser quand en direct",
        "s": "done"
       }
      ]
@@ -1157,35 +1372,43 @@
   {
    "g": "App shell",
    "t": "Roadmap page with votes",
+   "fr": "Page de la feuille de route avec votes",
    "s": "done",
    "src": "Blue List",
    "c": [
     {
      "t": "Page",
+     "fr": "Page",
      "c": [
       {
        "t": "Columns by status",
+       "fr": "Colonnes par statut",
        "s": "done"
       },
       {
        "t": "Filter and search",
+       "fr": "Filtre et recherche",
        "s": "done"
       }
      ]
     },
     {
      "t": "Votes",
+     "fr": "Votes",
      "c": [
       {
        "t": "Vote button",
+       "fr": "Bouton vote",
        "s": "done"
       },
       {
        "t": "Worker endpoint and D1 table",
+       "fr": "Point de terminaison Worker et table D1",
        "s": "done"
       },
       {
        "t": "One vote per person",
+       "fr": "Un vote par personne",
        "s": "done"
       }
      ]
@@ -1198,31 +1421,38 @@
   {
    "g": "App shell",
    "t": "Status page for third-party services",
+   "fr": "Page d’état des services tiers",
    "s": "done",
    "src": "Blue List",
    "c": [
     {
      "t": "Checks",
+     "fr": "Vérifications",
      "c": [
       {
        "t": "Health endpoint",
+       "fr": "Point de terminaison de santé",
        "s": "done"
       },
       {
        "t": "Third-party probes",
+       "fr": "Sondes des services tiers",
        "s": "done"
       }
      ]
     },
     {
      "t": "Page",
+     "fr": "Page",
      "c": [
       {
        "t": "Page with last fetched time",
+       "fr": "Page avec l’heure de la dernière mise à jour",
        "s": "done"
       },
       {
        "t": "History of incidents",
+       "fr": "Historique des incidents",
        "s": "done"
       }
      ]
@@ -1235,30 +1465,37 @@
   {
    "g": "App shell",
    "t": "About, credits, licenses, brand pages",
+   "fr": "À propos, crédits, licences, pages de marque",
    "s": "done",
    "c": [
     {
      "t": "Pages",
+     "fr": "Pages",
      "c": [
       {
        "t": "/about/credits",
+       "fr": "/about/credits",
        "s": "next"
       },
       {
        "t": "/about/brand",
+       "fr": "/about/brand",
        "s": "doing"
       },
       {
        "t": "/about/licenses",
+       "fr": "/about/licenses",
        "s": "next"
       }
      ]
     },
     {
      "t": "Data",
+     "fr": "Données",
      "c": [
       {
        "t": "Generate licenses from dependencies",
+       "fr": "Générer les licences à partir des dépendances",
        "s": "done"
       }
      ]
@@ -1271,31 +1508,38 @@
   {
    "g": "App shell",
    "t": "Wiki and developer docs pages",
+   "fr": "Pages du wiki et de la documentation développeur",
    "s": "done",
    "src": "Blue List",
    "c": [
     {
      "t": "Wiki",
+     "fr": "Wiki",
      "c": [
       {
        "t": "Philosophy, Elements, Components, Systems",
+       "fr": "Philosophie, Éléments, Composants, Systèmes",
        "s": "done"
       },
       {
        "t": "Search across pages",
+       "fr": "Recherche dans toutes les pages",
        "s": "done"
       }
      ]
     },
     {
      "t": "Docs",
+     "fr": "Documentation",
      "c": [
       {
        "t": "API docs at /api/docs",
+       "fr": "Documentation API à /api/docs",
        "s": "next"
       },
       {
        "t": "Per-component props tables",
+       "fr": "Tableaux des propriétés par composant",
        "s": "next"
       }
      ]
@@ -1308,31 +1552,38 @@
   {
    "g": "App shell",
    "t": "Visible test results",
+   "fr": "Résultats de tests visibles",
    "s": "done",
    "src": "Blue List",
    "c": [
     {
      "t": "Collect",
+     "fr": "Collecte",
      "c": [
       {
        "t": "Vitest JSON report",
+       "fr": "Rapport JSON de Vitest",
        "s": "done"
       },
       {
        "t": "Playwright report",
+       "fr": "Rapport Playwright",
        "s": "next"
       }
      ]
     },
     {
      "t": "Show",
+     "fr": "Affichage",
      "c": [
       {
        "t": "/tests page",
+       "fr": "Page /tests",
        "s": "done"
       },
       {
        "t": "Fail first, then slowest",
+       "fr": "Échecs d’abord, puis les plus lents",
        "s": "done"
       }
      ]
@@ -1345,31 +1596,38 @@
   {
    "g": "App shell",
    "t": "Exposed debug logs and console",
+   "fr": "Journaux de débogage et console visibles",
    "s": "done",
    "src": "Card Studio, Blue List",
    "c": [
     {
      "t": "Capture",
+     "fr": "Capture",
      "c": [
       {
        "t": "Browser console buffer",
+       "fr": "Tampon de la console du navigateur",
        "s": "done"
       },
       {
        "t": "Server log tail",
+       "fr": "Suivi du journal serveur",
        "s": "next"
       }
      ]
     },
     {
      "t": "Show",
+     "fr": "Affichage",
      "c": [
       {
        "t": "Panel with copy",
+       "fr": "Panneau avec copie",
        "s": "done"
       },
       {
        "t": "Crash report with context",
+       "fr": "Rapport de plantage avec contexte",
        "s": "done"
       }
      ]
@@ -1382,17 +1640,20 @@
   {
    "g": "Dev tools",
    "t": "Console output and ASCII art banner",
+   "fr": "Sortie de console et bannière ASCII",
    "s": "next",
    "src": "vvd-photo-metadata"
   },
   {
    "g": "Tooling",
    "t": "Drag-and-drop builder that exports HTML",
+   "fr": "Constructeur par glisser-déposer qui exporte en HTML",
    "s": "doing"
   },
   {
    "g": "Tooling",
    "t": "Multiple variants per component, with the best one picked",
+   "fr": "Plusieurs variantes par composant, la meilleure choisie",
    "s": "done",
    "package": "packages/variants",
    "demoRoute": "/components",
@@ -1401,11 +1662,13 @@
   {
    "g": "Demos",
    "t": "Linear-like, GitHub-like and Gmail-like demo apps (plus Sheets, Docs)",
+   "fr": "Applications de démonstration style Linear, GitHub et Gmail (plus Sheets, Docs)",
    "s": "doing"
   },
   {
    "g": "Foundation",
    "t": "Monorepo: packages/ui, apps/site, apps/demo, worker",
+   "fr": "Monorepo : packages/ui, apps/site, apps/demo, worker",
    "s": "done",
    "package": "apps/site",
    "demoRoute": "/",
@@ -1414,6 +1677,7 @@
   {
    "g": "Foundation",
    "t": "Biome, Vitest, Playwright, GitHub Actions CI",
+   "fr": "Biome, Vitest, Playwright, CI GitHub Actions",
    "s": "done",
    "package": ".github",
    "exempt": "CI config (ci.yml, deploy.yml), no screen"
@@ -1421,6 +1685,7 @@
   {
    "g": "Foundation",
    "t": "Cloudflare Workers first class (Hono, D1 + Drizzle, KV, R2)",
+   "fr": "Cloudflare Workers de première classe (Hono, D1 + Drizzle, KV, R2)",
    "s": "done",
    "package": "worker",
    "demoRoute": "/api/docs",
@@ -1429,6 +1694,7 @@
   {
    "g": "Foundation",
    "t": "Zod validation shared by client and server",
+   "fr": "Validation Zod partagée entre client et serveur",
    "s": "done",
    "package": "packages/core",
    "demoRoute": "/",
@@ -1437,6 +1703,7 @@
   {
    "g": "Foundation",
    "t": "OpenAPI with Scalar at /api/docs",
+   "fr": "OpenAPI avec Scalar à /api/docs",
    "s": "done",
    "package": "worker",
    "demoRoute": "/api/docs",
@@ -1445,47 +1712,58 @@
   {
    "g": "Foundation",
    "t": "OpenTelemetry traces, logs and metrics",
+   "fr": "Traces, journaux et métriques OpenTelemetry",
    "s": "doing"
   },
   {
    "g": "Systems",
    "t": "Async operations: pending, success, error, retry, cancel",
+   "fr": "Opérations asynchrones : en attente, réussite, erreur, reprise, annulation",
    "s": "done",
    "c": [
     {
      "t": "States",
+     "fr": "États",
      "c": [
       {
        "t": "Pending with a spinner",
+       "fr": "En attente avec une roue qui tourne",
        "s": "done"
       },
       {
        "t": "Success and error",
+       "fr": "Réussite et erreur",
        "s": "done"
       },
       {
        "t": "Retry",
+       "fr": "Reprise",
        "s": "done"
       },
       {
        "t": "Cancel",
+       "fr": "Annulation",
        "s": "done"
       }
      ]
     },
     {
      "t": "Interface",
+     "fr": "Interface",
      "c": [
       {
        "t": "AsyncButton",
+       "fr": "AsyncButton",
        "s": "done"
       },
       {
        "t": "Error block with details",
+       "fr": "Bloc d’erreur avec détails",
        "s": "done"
       },
       {
        "t": "Progress for long jobs",
+       "fr": "Progression des longs travaux",
        "s": "done"
       }
      ]
@@ -1498,47 +1776,58 @@
   {
    "g": "Systems",
    "t": "Client-side prediction with server reconciliation",
+   "fr": "Prédiction côté client avec réconciliation serveur",
    "s": "done",
    "c": [
     {
      "t": "Engine",
+     "fr": "Moteur",
      "c": [
       {
        "t": "Optimistic apply",
+       "fr": "Application optimiste",
        "s": "done"
       },
       {
        "t": "Ordered op log",
+       "fr": "Journal d’opérations ordonné",
        "s": "done"
       },
       {
        "t": "Reconcile on server reply",
+       "fr": "Réconciliation à la réponse du serveur",
        "s": "done"
       }
      ]
     },
     {
      "t": "Failure",
+     "fr": "Échec",
      "c": [
       {
        "t": "Roll back with a message",
+       "fr": "Retour arrière avec un message",
        "s": "done"
       },
       {
        "t": "Replay after reconnect",
+       "fr": "Rejouer après reconnexion",
        "s": "done"
       }
      ]
     },
     {
      "t": "Proof",
+     "fr": "Preuves",
      "c": [
       {
        "t": "Unit tests for conflicts",
+       "fr": "Tests unitaires des conflits",
        "s": "done"
       },
       {
        "t": "Demo with a slow server",
+       "fr": "Démo avec serveur lent",
        "s": "done"
       }
      ]
@@ -1551,47 +1840,58 @@
   {
    "g": "Systems",
    "t": "Offline-first local storage: save and reload without a connection",
+   "fr": "Stockage local d’abord : sauvegarder et recharger sans connexion",
    "s": "done",
    "c": [
     {
      "t": "Storage",
+     "fr": "Stockage",
      "c": [
       {
        "t": "IndexedDB wrapper",
+       "fr": "Enveloppe IndexedDB",
        "s": "done"
       },
       {
        "t": "Schema migrations",
+       "fr": "Migrations de schéma",
        "s": "done"
       }
      ]
     },
     {
      "t": "Sync",
+     "fr": "Synchronisation",
      "c": [
       {
        "t": "Queue while offline",
+       "fr": "File d’attente hors ligne",
        "s": "done"
       },
       {
        "t": "Offline banner",
+       "fr": "Bandeau hors ligne",
        "s": "done"
       },
       {
        "t": "Flush on reconnect",
+       "fr": "Vidage à la reconnexion",
        "s": "done"
       }
      ]
     },
     {
      "t": "Service worker",
+     "fr": "Service worker",
      "c": [
       {
        "t": "Cache the shell",
+       "fr": "Mise en cache de la coquille",
        "s": "next"
       },
       {
        "t": "Update prompt",
+       "fr": "Invite de mise à jour",
        "s": "next"
       }
      ]
@@ -1604,55 +1904,68 @@
   {
    "g": "Systems",
    "t": "Notification system (toasts, inbox, push)",
+   "fr": "Système de notifications (avis, boîte de réception, push)",
    "s": "done",
    "c": [
     {
      "t": "Toasts",
+     "fr": "Avis",
      "c": [
       {
        "t": "Stack and timing",
+       "fr": "Pile et délais",
        "s": "done"
       },
       {
        "t": "Undo action in a toast",
+       "fr": "Action Annuler dans un avis",
        "s": "done"
       },
       {
        "t": "Screen reader announce",
+       "fr": "Annonce pour lecteur d’écran",
        "s": "done"
       }
      ]
     },
     {
      "t": "Inbox",
+     "fr": "Boîte de réception",
      "c": [
       {
        "t": "Bell with unread count",
+       "fr": "Cloche avec nombre non lus",
        "s": "done"
       },
       {
        "t": "Mark read and clear",
+       "fr": "Marquer comme lu et vider",
        "s": "done"
       },
       {
        "t": "Persist the inbox",
+       "fr": "Conserver la boîte de réception",
        "s": "done"
       }
      ]
     },
     {
      "t": "Push",
+     "fr": "Push",
      "c": [
       {
        "t": "Permission prompt",
+       "fr": "Invite d’autorisation",
        "s": "done"
       },
       {
        "t": "Subscribe on the Worker",
+       "fr": "Abonnement sur le Worker",
        "s": "done"
       },
       {
        "t": "Send and click-through",
+       "fr": "Envoi et clic",
        "s": "next"
       }
      ]
@@ -1665,34 +1978,42 @@
   {
    "g": "Systems",
    "t": "Fuzzy search",
+   "fr": "Recherche floue",
    "s": "done",
    "c": [
     {
      "t": "Matcher",
+     "fr": "Moteur de correspondance",
      "c": [
       {
        "t": "Subsequence scoring",
+       "fr": "Score par sous-séquence",
        "s": "done"
       },
       {
        "t": "Typo tolerance",
+       "fr": "Tolérance aux fautes de frappe",
        "s": "done"
       },
       {
        "t": "Accent folding",
+       "fr": "Pliage des accents",
        "s": "done"
       }
      ]
     },
     {
      "t": "Interface",
+     "fr": "Interface",
      "c": [
       {
        "t": "Highlight matches",
+       "fr": "Surligner les correspondances",
        "s": "done"
       },
       {
        "t": "Search box component",
+       "fr": "Composant de champ de recherche",
        "s": "done"
       }
      ]
@@ -1705,6 +2026,7 @@
   {
    "g": "Components",
    "t": "3D visuals with Three.js and React Three Fiber",
+   "fr": "Visuels 3D avec Three.js et React Three Fiber",
    "s": "done",
    "src": "Hexalt, Card Studio",
    "package": "packages/three",
@@ -1714,49 +2036,60 @@
   {
    "g": "Demos",
    "t": "Demo app at alderoberge.com/design/demo with every feature, also the test bed",
+   "fr": "Application de démonstration à alderoberge.com/design/demo avec toutes les fonctions, aussi banc d’essai",
    "s": "doing"
   },
   {
    "g": "App shell",
    "t": "Link previews: og and twitter metadata with a 1200x630 share image on every app and page",
-   "s": "done",
+   "fr": "Aperçus de lien : og et twitter avec image de partage 1200x630 sur chaque application et page",
+   "s": "doing",
    "src": "Hexalt, Calendar, Assembly Point",
    "c": [
     {
      "t": "Meta helper",
+     "fr": "Aide Meta",
      "c": [
       {
        "t": "Meta component",
+       "fr": "Composant Meta",
        "s": "doing"
       },
       {
        "t": "Locale and alt text",
+       "fr": "Langue et texte alternatif",
        "s": "done"
       }
      ]
     },
     {
      "t": "Share card",
+     "fr": "Carte de partage",
      "c": [
       {
        "t": "1200x630 generator",
+       "fr": "Générateur 1200x630",
        "s": "done"
       },
       {
        "t": "Per page text",
+       "fr": "Texte par page",
        "s": "done"
       }
      ]
     },
     {
      "t": "Proof",
+     "fr": "Preuves",
      "c": [
       {
        "t": "Demo page",
+       "fr": "Page de démonstration",
        "s": "next"
       },
       {
        "t": "Facebook Sharing Debugger check",
+       "fr": "Vérification avec le débogueur de partage Facebook",
        "s": "next"
       }
      ]
@@ -1769,6 +2102,7 @@
   {
    "g": "Tooling",
    "t": "Share-card image generator and Meta helper",
+   "fr": "Générateur d’image de carte de partage et aide Meta",
    "s": "done",
    "package": "packages/meta",
    "demoRoute": "/",
@@ -1777,6 +2111,7 @@
   {
    "g": "Foundation",
    "t": "Themed scrollbars everywhere (follow skin, light/dark, yellow filter)",
+   "fr": "Barres de défilement thématisées partout (suivent habillage, clair ou sombre, filtre jaune)",
    "s": "done",
    "package": "packages/tokens",
    "demoRoute": "/",
@@ -1785,6 +2120,7 @@
   {
    "g": "App shell",
    "t": "URL structure guide page with example tree",
+   "fr": "Page guide de la structure des URL avec arbre d’exemple",
    "s": "done",
    "package": "apps/site",
    "demoRoute": "/urls",
@@ -1793,31 +2129,38 @@
   {
    "g": "App shell",
    "t": "Blog (/blog) with RSS for every app",
+   "fr": "Blogue (/blog) avec RSS pour chaque application",
    "s": "done",
    "src": "good practice",
    "c": [
     {
      "t": "Blog",
+     "fr": "Blogue",
      "c": [
       {
        "t": "Post list and post page",
+       "fr": "Liste des billets et page de billet",
        "s": "done"
       },
       {
        "t": "Markdown source",
+       "fr": "Source Markdown",
        "s": "done"
       }
      ]
     },
     {
      "t": "Feed",
+     "fr": "Fil",
      "c": [
       {
        "t": "RSS feed",
+       "fr": "Fil RSS",
        "s": "done"
       },
       {
        "t": "Per app feed",
+       "fr": "Fil par application",
        "s": "done"
       }
      ]
@@ -1830,30 +2173,37 @@
   {
    "g": "App shell",
    "t": "sitemap.xml and robots.txt per app",
+   "fr": "sitemap.xml et robots.txt par application",
    "s": "done",
    "c": [
     {
      "t": "Files",
+     "fr": "Fichiers",
      "c": [
       {
        "t": "Generate sitemap.xml",
+       "fr": "Générer sitemap.xml",
        "s": "done"
       },
       {
        "t": "robots.txt",
+       "fr": "robots.txt",
        "s": "done"
       }
      ]
     },
     {
      "t": "Build",
+     "fr": "Build",
      "c": [
       {
        "t": "Run in the build script",
+       "fr": "Exécuter dans le script de build",
        "s": "done"
       },
       {
        "t": "Test that every route is listed",
+       "fr": "Tester que chaque route est listée",
        "s": "done"
       }
      ]
@@ -1866,6 +2216,7 @@
   {
    "g": "Components",
    "t": "Resizable panels everywhere (SplitPane)",
+   "fr": "Panneaux redimensionnables partout (SplitPane)",
    "s": "done",
    "package": "packages/ui",
    "demoRoute": "/urls",
@@ -1874,6 +2225,7 @@
   {
    "g": "Foundation",
    "t": "Lexend as the default font",
+   "fr": "Lexend comme police par défaut",
    "s": "done",
    "package": "packages/tokens",
    "demoRoute": "/",
@@ -1882,31 +2234,38 @@
   {
    "g": "Systems",
    "t": "Audio settings page (/settings/audio): music and sfx",
+   "fr": "Page des réglages audio (/settings/audio) : musique et effets",
    "s": "done",
    "src": "Chess mixer",
    "c": [
     {
      "t": "Page",
+     "fr": "Page",
      "c": [
       {
        "t": "Route and layout",
+       "fr": "Route et mise en page",
        "s": "done"
       },
       {
        "t": "Music and sfx sliders",
+       "fr": "Curseurs musique et effets",
        "s": "done"
       }
      ]
     },
     {
      "t": "Behaviour",
+     "fr": "Comportement",
      "c": [
       {
        "t": "Preview sound",
+       "fr": "Prévisualiser le son",
        "s": "next"
       },
       {
        "t": "Remember levels",
+       "fr": "Mémoriser les niveaux",
        "s": "done"
       }
      ]
@@ -1919,60 +2278,74 @@
   {
    "g": "Systems",
    "t": "Adaptive performance: detect weak devices, economy mode (battery and leaf icon)",
+   "fr": "Performance adaptative : détecter les appareils faibles, mode économie (icône pile et feuille)",
    "s": "done",
    "src": "Chess perfAdvisor, Hexalt quality",
    "c": [
     {
      "t": "Detection",
+     "fr": "Détection",
      "c": [
       {
        "t": "Memory and cores",
+       "fr": "Mémoire et cœurs",
        "s": "done"
       },
       {
        "t": "Battery saver",
+       "fr": "Économiseur de pile",
        "s": "done"
       },
       {
        "t": "Slow connection",
+       "fr": "Connexion lente",
        "s": "done"
       },
       {
        "t": "Reduced motion",
+       "fr": "Mouvement réduit",
        "s": "done"
       },
       {
        "t": "Sustained low fps",
+       "fr": "Images par seconde faibles durablement",
        "s": "done"
       }
      ]
     },
     {
      "t": "Economy mode",
+     "fr": "Mode économie",
      "c": [
       {
        "t": "Fewer animations",
+       "fr": "Moins d’animations",
        "s": "done"
       },
       {
        "t": "Lighter 3D and pixel ratio",
+       "fr": "3D allégée et rapport de pixels",
        "s": "done"
       },
       {
        "t": "No heavy effects",
+       "fr": "Aucun effet lourd",
        "s": "done"
       }
      ]
     },
     {
      "t": "Interface",
+     "fr": "Interface",
      "c": [
       {
        "t": "Battery and leaf icon, always visible",
+       "fr": "Icône pile et feuille, toujours visible",
        "s": "done"
       },
       {
        "t": "Undo and user override",
+       "fr": "Annuler et ignorer par l’utilisateur",
        "s": "done"
       }
      ]
@@ -1985,6 +2358,7 @@
   {
    "g": "Components",
    "t": "Component gallery: live controls and a map of every package",
+   "fr": "Galerie de composants : contrôles en direct et carte de chaque paquet",
    "s": "done",
    "package": "apps/site",
    "demoRoute": "/components",
@@ -1993,6 +2367,7 @@
   {
    "g": "Components",
    "t": "File drop zone with image conversion",
+   "fr": "Zone de dépôt de fichiers avec conversion d’image",
    "s": "done",
    "package": "packages/ui",
    "demoRoute": "/",
@@ -2001,18 +2376,111 @@
   {
    "g": "Elements",
    "t": "Particles: weather and occasion effects",
+   "fr": "Particules : effets météo et d’occasion",
    "s": "done",
    "package": "packages/adaptive",
-   "demoRoute": "/magic",
+   "demoRoute": "/particles",
    "testFile": "packages/adaptive/src/particleQuality.test.ts"
   },
   {
    "g": "App shell",
    "t": "Comparisons page: APDS next to other design systems",
+   "fr": "Page des comparaisons : APDS à côté d’autres systèmes de design",
    "s": "done",
    "package": "apps/site",
    "demoRoute": "/comparisons",
    "testFile": "e2e/smoke.spec.ts"
+  },
+  {
+   "g": "Verification",
+   "t": "Deploy and CI green on main (format fix pushed, Playwright specs updated)",
+   "fr": "Déploiement et CI verts sur main (correctif de format poussé, specs Playwright mises à jour)",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Accessibility: axe clean on every route, light and dark, 375 and 1280 (91 runs failing)",
+   "fr": "Accessibilité : axe propre sur chaque route, clair et sombre, 375 et 1280 (91 essais en échec)",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Phone: bottom navigation, 44 px targets, landscape",
+   "fr": "Téléphone : navigation du bas, cibles de 44 px, paysage",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Link previews: own title, url and image per page; theme-color and manifest",
+   "fr": "Aperçus de lien : titre, url et image propres à chaque page; theme-color et manifest",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "French: page titles, hard-coded strings, missing keys",
+   "fr": "Français : titres de page, chaînes codées en dur, clés manquantes",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Voice chat: speech recognition input like vvd-photo-metadata",
+   "fr": "Clavardage vocal : saisie par reconnaissance vocale comme vvd-photo-metadata",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Variants exported from every component package",
+   "fr": "Variantes exportées de chaque paquet de composants",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Plain-JS apps: adoption guide",
+   "fr": "Applications en JS pur : guide d’adoption",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "QA findings: a status line on every finding",
+   "fr": "Constats d’assurance qualité : une ligne d’état sur chaque constat",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "launch.bat, setup.bat and unique dev ports",
+   "fr": "launch.bat, setup.bat et ports de dev uniques",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Table sort: third click returns to neutral",
+   "fr": "Tri de tableau : le troisième clic revient à neutre",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Licence decision (flagged on the Licenses page)",
+   "fr": "Décision sur la licence (signalée sur la page des licences)",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Files over 400 lines split (5 left)",
+   "fr": "Fichiers de plus de 400 lignes découpés (5 restants)",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
   }
  ]
 }

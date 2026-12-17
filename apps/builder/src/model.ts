@@ -28,6 +28,8 @@ export interface BNode {
   props: Record<string, unknown>;
   /** Free position, only for top-level nodes. Nested nodes follow their parent's layout. */
   pos?: Pos;
+  /** Fixed size in px, only for free (top-level) nodes. Unset means the block sizes itself. */
+  size?: { w?: number; h?: number };
   hidden?: boolean;
   locked?: boolean;
   children: BNode[];
@@ -48,6 +50,7 @@ const NodeSchema: z.ZodType<BNode> = z.lazy(() =>
     name: z.string().optional(),
     props: z.record(z.string(), z.unknown()).default({}),
     pos: z.object({ x: z.number(), y: z.number() }).optional(),
+    size: z.object({ w: z.number().optional(), h: z.number().optional() }).optional(),
     hidden: z.boolean().optional(),
     locked: z.boolean().optional(),
     children: z.array(NodeSchema).default([]),
@@ -174,7 +177,8 @@ export function moveNode(
   const found = findNode(list, id);
   if (!found) return list;
   if (parentId !== null && contains(found, parentId)) return list;
-  const moved: BNode = parentId === null ? { ...found, pos } : { ...found, pos: undefined };
+  const moved: BNode =
+    parentId === null ? { ...found, pos } : { ...found, pos: undefined, size: undefined };
   if (parentId === null && !pos) delete moved.pos;
   return insertNode(removeNode(list, id), parentId, index, moved);
 }

@@ -13,8 +13,20 @@
  */
 import { registerKey } from '@apds/core/storage';
 import { type BlueFilter, DEFAULT_FILTER, normalizeFilter } from './blueFilter';
+import { type CustomColors, NO_CUSTOM_COLORS, normalizeCustom } from './customColors';
 
-export const SKINS = ['default', 'retro', 'glass', 'soft', 'candy'] as const;
+export const SKINS = [
+  'default',
+  'retro',
+  'glass',
+  'soft',
+  'candy',
+  'arctic',
+  'sable',
+  'violet',
+  'rose',
+  'foret',
+] as const;
 export type Skin = (typeof SKINS)[number];
 
 export const MODES = ['light', 'dark', 'auto'] as const;
@@ -28,6 +40,8 @@ export interface ThemeState {
   mode: Mode;
   scale: Scale;
   blue: BlueFilter;
+  /** The person's own colours, per mode (see customColors.ts). */
+  custom: CustomColors;
 }
 
 export const THEME_KEY = 'ap.theme';
@@ -40,6 +54,7 @@ export const DEFAULT_THEME: ThemeState = {
   mode: 'auto',
   scale: 100,
   blue: DEFAULT_FILTER,
+  custom: NO_CUSTOM_COLORS,
 };
 
 // Bare JSON, not an envelope: the first-paint script in <head> reads this key with no library.
@@ -70,6 +85,7 @@ export function normalizeTheme(raw: unknown): ThemeState {
     mode: pick(MODES, r.mode, DEFAULT_THEME.mode),
     scale: pick(SCALES, r.scale, DEFAULT_THEME.scale),
     blue: normalizeFilter(r.blue),
+    custom: normalizeCustom(r.custom),
   };
 }
 

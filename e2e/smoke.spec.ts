@@ -14,11 +14,9 @@ test('wiki, demo and API are served by the Worker', async ({ page, request }) =>
   expect((await health.json()).ok).toBe(true);
 
   await page.goto('/design/');
-  await expect(
-    page.getByRole('heading', { name: 'Computers should be our friends' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Elements' })).toBeVisible();
 
-  await page.goto('/design/demo/sync');
+  await page.goto('/design/demo/sync?lang=en');
   await page.getByLabel('New item').fill('smoke item');
   await page.getByRole('button', { name: 'Add' }).click();
   await expect(page.getByText('smoke item')).toBeVisible();
@@ -31,12 +29,12 @@ test('Ctrl+K focuses the search field and typing filters the list', async ({ pag
   await expect(field).toBeFocused();
   await page.keyboard.type('stat');
   await expect(page.getByRole('button', { name: 'Status' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Philosophy' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Components' })).toHaveCount(0);
 });
 
 test('the phone drawer closes with Escape and with a tap outside', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  await page.goto('/design/philosophy');
+  await page.goto('/design/elements');
   const nav = page.getByRole('navigation', { name: 'Wiki pages' });
   await page.getByRole('button', { name: 'Menu' }).click();
   await expect(nav).toBeVisible();
@@ -50,7 +48,7 @@ test('the phone drawer closes with Escape and with a tap outside', async ({ page
 });
 
 test('deleting a list item can be undone and removes only that item', async ({ page }) => {
-  await page.goto('/design/demo/sync');
+  await page.goto('/design/demo/sync?lang=en');
   const stamp = Date.now();
   for (const t of [`keep ${stamp}`, `drop ${stamp}`]) {
     await page.getByLabel('New item').fill(t);

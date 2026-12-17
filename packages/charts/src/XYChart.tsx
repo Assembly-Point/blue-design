@@ -11,6 +11,7 @@
  */
 import { useMemo, useState } from 'react';
 import { ChartShell, Legend, MarkerGlyph } from './ChartShell';
+import { useT } from './catalog';
 import { useResizeObserver } from './hooks';
 import { seriesColor } from './palette';
 import { extent, linearScale, nearestIndex, niceTicks, stack } from './scale';
@@ -34,6 +35,7 @@ export function XYChart({
   height?: number;
   zoomable?: boolean;
 }) {
+  const t = useT();
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [cursor, setCursor] = useState<number | null>(null);
@@ -88,7 +90,7 @@ export function XYChart({
 
   const table = {
     columns: [
-      { key: 'x', label: 'X' },
+      { key: 'x', label: t('Charts.XY.X.Label') },
       ...data.series.map((s) => ({ key: s.id, label: s.name, numeric: true })),
     ],
     rows: data.xs.map((xv, i) => ({
@@ -117,7 +119,7 @@ export function XYChart({
       }
     >
       <ZoomPan
-        label={`${data.title} chart`}
+        label={t('Charts.XY.Chart.Label', { title: data.title })}
         zoomed={zoomed}
         onKey={(e) => {
           if (zoomed && e.key.startsWith('Arrow')) return false;
@@ -145,7 +147,10 @@ export function XYChart({
               width={w}
               height={height}
               role="img"
-              aria-label={`${data.title}: ${data.series.map((s) => s.name).join(', ')}`}
+              aria-label={t('Charts.XY.Summary.Label', {
+                title: data.title,
+                names: data.series.map((s) => s.name).join(', '),
+              })}
               onPointerMove={(e) => setFromPointer(e.clientX, e.currentTarget)}
               onPointerLeave={() => setCursor(null)}
             >

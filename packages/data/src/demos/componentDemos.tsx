@@ -13,6 +13,8 @@ import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import type { BoardItem } from '../board-model';
 import { Calendar } from '../Calendar';
+import { CardGrid } from '../CardGrid';
+import { useDataT } from '../catalog';
 import { DataTable } from '../DataTable';
 import { createWorld, defineEntity, flatten, useQuery } from '../entity';
 import { fieldsFromSchema, type SectionSpec } from '../fields';
@@ -52,27 +54,47 @@ export function seedTasks(n: number) {
 
 type Row = Record<string, unknown> & { id: string };
 
-const columns: Column<Row>[] = [
-  {
-    id: 'title',
-    header: 'Title',
-    accessor: (r) => r['Title.text'],
-    editable: true,
-    width: 200,
-    href: (r) => `#/task/${r.id}`,
-  },
-  { id: 'status', header: 'Status', accessor: (r) => r['Plan.status'], width: 110 },
-  {
-    id: 'estimate',
-    header: 'Estimate',
-    accessor: (r) => r['Plan.estimate'],
-    type: 'number',
-    editable: true,
-    width: 100,
-  },
-  { id: 'due', header: 'Due', accessor: (r) => r['Plan.due'], type: 'date', width: 120 },
-  { id: 'owner', header: 'Owner', accessor: (r) => r['Plan.owner'], width: 110 },
-];
+type DataT = ReturnType<typeof useDataT>;
+
+function taskColumns(t: DataT): Column<Row>[] {
+  return [
+    {
+      id: 'title',
+      header: t('Data.Demo.Table.Title.Label'),
+      accessor: (r) => r['Title.text'],
+      editable: true,
+      width: 200,
+      href: (r) => `#/task/${r.id}`,
+    },
+    {
+      id: 'status',
+      header: t('Data.Demo.Table.Status.Label'),
+      accessor: (r) => r['Plan.status'],
+      width: 110,
+    },
+    {
+      id: 'estimate',
+      header: t('Data.Demo.Table.Estimate.Label'),
+      accessor: (r) => r['Plan.estimate'],
+      type: 'number',
+      editable: true,
+      width: 100,
+    },
+    {
+      id: 'due',
+      header: t('Data.Demo.Table.Due.Label'),
+      accessor: (r) => r['Plan.due'],
+      type: 'date',
+      width: 120,
+    },
+    {
+      id: 'owner',
+      header: t('Data.Demo.Table.Owner.Label'),
+      accessor: (r) => r['Plan.owner'],
+      width: 110,
+    },
+  ];
+}
 
 const editMap: Record<string, [string, string]> = {
   title: ['Title', 'text'],
@@ -98,6 +120,8 @@ function useTaskWorld(n: number) {
 }
 
 export function LedgerDemo({ n = 10000 }: { n?: number }) {
+  const label = useDataT();
+  const columns = useMemo(() => taskColumns(label), [label]);
   const t = useTaskWorld(n);
   return (
     <DataTable
@@ -130,18 +154,27 @@ export function TreeDemo({ variant }: { variant: 'outline' | 'layers' }) {
 }
 
 export function InspectorDemo({ variant }: { variant: 'docked' | 'floating' }) {
+  const label = useDataT();
   const [values, setValues] = useState<Record<string, Record<string, unknown>>>({
     plan: { status: 'doing', estimate: 5, due: '2026-12-24', owner: 'Sam' },
     look: { opacity: 0.6, accentColor: '#2f81f7', pinned: true },
   });
   const sections: SectionSpec[] = [
-    { id: 'plan', title: 'Plan', fields: fieldsFromSchema(Task.components.Plan) },
-    { id: 'look', title: 'Look', fields: fieldsFromSchema(Task.components.Look) },
+    {
+      id: 'plan',
+      title: label('Data.Demo.Inspector.Plan.Title'),
+      fields: fieldsFromSchema(Task.components.Plan),
+    },
+    {
+      id: 'look',
+      title: label('Data.Demo.Inspector.Look.Title'),
+      fields: fieldsFromSchema(Task.components.Look),
+    },
   ];
   return (
     <div className="flex h-96 justify-end bg-bg/50">
       <Inspector
-        title="Task"
+        title={label('Data.Demo.Inspector.Title')}
         variant={variant}
         sections={sections}
         values={values}
@@ -151,7 +184,11 @@ export function InspectorDemo({ variant }: { variant: 'docked' | 'floating' }) {
   );
 }
 
-const kanbanColumns = statuses.map((s) => ({ id: s, title: s[0]?.toUpperCase() + s.slice(1) }));
+const KANBAN_KEYS = {
+  todo: 'Data.Demo.Kanban.Todo.Label',
+  doing: 'Data.Demo.Kanban.Doing.Label',
+  done: 'Data.Demo.Kanban.Done.Label',
+} as const;
 function useBoardItems() {
   const t = useTaskWorld(9);
   const [override, setOverride] = useState<BoardItem[] | null>(null);
@@ -169,9 +206,30 @@ function useBoardItems() {
 }
 export function KanbanDemo({ variant }: { variant: 'lanes' | 'tabs' }) {
   const b = useBoardItems();
+  const label = useDataT();
+  const kanbanColumns = statuses.map((s) => ({ id: s, title: label(KANBAN_KEYS[s]) }));
   return <Kanban items={b.items} columns={kanbanColumns} onChange={b.setItems} variant={variant} />;
 }
 export function CalendarDemo() {
   const b = useBoardItems();
   return <Calendar items={b.items} initial="2026-12-17" />;
+}
+
+export function CardGridDemo({ n = 12 }: { n?: number }) {
+  const label = useDataT();
+  const columns = useMemo(() => taskColumns(label), [label]);
+  const t = useTaskWorld(n);
+  const [picked, setPicked] = useState<string[]>([]);
+  return (
+    <CardGrid
+      id="demo-cards"
+      rows={t.rows}
+      columns={columns}
+      rowId={(r) => r.id}
+      urlSync={false}
+      selectable
+      onSelectionChange={setPicked}
+      onOpen={(r) => setPicked([r.id])}
+    />
+  );
 }

@@ -16,6 +16,8 @@ export interface SystemEnv extends Env {
   GOOGLE_CLIENT_SECRET?: string;
   /** At least 32 characters; signs session and state cookies. */
   SESSION_SECRET?: string;
+  /** Base64 encoded 32 bytes; encrypts the Google refresh tokens kept in the session rows (AES-GCM). */
+  SESSION_ENC_KEY?: string;
   /** Comma separated emails allowed to sign in. Empty or unset: any verified Google account. */
   ALLOWED_EMAILS?: string;
   /** Comma separated emails allowed to change roadmap statuses. Falls back to ALLOWED_EMAILS. */

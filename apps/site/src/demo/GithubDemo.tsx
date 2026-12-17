@@ -1,44 +1,11 @@
-import { createI18n, defineMessages } from '@apds/i18n';
 import { Button, cn } from '@apds/ui';
 import { ChevronRight, File, Folder, GitPullRequest } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useDemosT } from './catalog.demos';
 import { buildTree, type TreeEntry } from './workModel';
 
 // GitHub-like repo view: a file tree on the left, the pull request list on the right.
 // Stacks on phones. Sample data only: nothing here talks to GitHub.
-
-const messages = defineMessages(
-  {
-    title: 'Dépôt apds-demo',
-    files: 'Fichiers',
-    pulls: 'Demandes de fusion',
-    open: 'ouverte',
-    merged: 'fusionnée',
-    closed: 'fermée',
-    by: 'par {author}',
-    expand: 'Ouvrir le dossier {name}',
-    empty: 'Aucune demande de fusion.',
-    filter: 'Filtrer',
-    all: 'Toutes',
-    fetchedAt: 'Données d’exemple',
-  },
-  {
-    title: 'Repository apds-demo',
-    files: 'Files',
-    pulls: 'Pull requests',
-    open: 'open',
-    merged: 'merged',
-    closed: 'closed',
-    by: 'by {author}',
-    expand: 'Open folder {name}',
-    empty: 'No pull request.',
-    filter: 'Filter',
-    all: 'All',
-    fetchedAt: 'Sample data',
-  },
-);
-
-const { useT } = createI18n(messages);
 
 type PrState = 'open' | 'merged' | 'closed';
 
@@ -83,14 +50,14 @@ function TreeNode({
   open: ReadonlySet<string>;
   onToggle: (path: string) => void;
 }) {
-  const t = useT();
+  const t = useDemosT();
   const isDir = node.children.length > 0;
   const expanded = open.has(node.path);
   return (
     <li role="treeitem" aria-expanded={isDir ? expanded : undefined}>
       <button
         type="button"
-        aria-label={isDir ? t('expand', { name: node.name }) : node.name}
+        aria-label={isDir ? t('Demo.Github.Tree.Expand.Label', { name: node.name }) : node.name}
         onClick={() => isDir && onToggle(node.path)}
         style={{ paddingLeft: `${depth * 1.1 + 0.5}rem` }}
         className={cn(
@@ -130,8 +97,21 @@ function TreeNode({
   );
 }
 
+const FILTER_KEYS = {
+  all: 'Demo.Github.Filter.All.Action',
+  open: 'Demo.Github.Filter.Open.Action',
+  merged: 'Demo.Github.Filter.Merged.Action',
+  closed: 'Demo.Github.Filter.Closed.Action',
+} as const;
+
+const STATE_KEYS = {
+  open: 'Demo.Github.State.Open.Label',
+  merged: 'Demo.Github.State.Merged.Label',
+  closed: 'Demo.Github.State.Closed.Label',
+} as const;
+
 export function GithubDemo() {
-  const t = useT();
+  const t = useDemosT();
   const tree = useMemo(() => buildTree(FILES), []);
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set(['packages']));
   const [filter, setFilter] = useState<StateFilter>('all');
@@ -149,16 +129,16 @@ export function GithubDemo() {
   return (
     <section className="mx-auto flex max-w-5xl flex-col gap-4 p-4">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-xl font-semibold">{t('title')}</h1>
-        <span className="text-xs opacity-60">{t('fetchedAt')}</span>
+        <h1 className="text-xl font-semibold">{t('Demo.Github.Title')}</h1>
+        <span className="text-xs opacity-60">{t('Demo.Github.Sample.Label')}</span>
       </header>
 
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="flex flex-col gap-2">
-          <h2 className="text-sm font-semibold opacity-80">{t('files')}</h2>
+          <h2 className="text-sm font-semibold opacity-80">{t('Demo.Github.Files.Title')}</h2>
           <div
             role="tree"
-            aria-label={t('files')}
+            aria-label={t('Demo.Github.Files.Title')}
             className="max-h-96 overflow-auto rounded-lg border border-current/10 py-1 [scrollbar-width:thin]"
           >
             <ul role="group" className="m-0 list-none p-0">
@@ -170,8 +150,12 @@ export function GithubDemo() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <h2 className="text-sm font-semibold opacity-80">{t('pulls')}</h2>
-          <div role="group" aria-label={t('filter')} className="flex flex-wrap gap-1">
+          <h2 className="text-sm font-semibold opacity-80">{t('Demo.Github.Pulls.Title')}</h2>
+          <div
+            role="group"
+            aria-label={t('Demo.Github.Filter.Label')}
+            className="flex flex-wrap gap-1"
+          >
             {STATE_FILTERS.map((f) => (
               <Button
                 key={f}
@@ -179,18 +163,18 @@ export function GithubDemo() {
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
               >
-                {t(f)}
+                {t(FILTER_KEYS[f])}
               </Button>
             ))}
           </div>
           {pulls.length === 0 ? (
-            <p className="py-8 text-center opacity-70">{t('empty')}</p>
+            <p className="py-8 text-center opacity-70">{t('Demo.Github.Pulls.Empty')}</p>
           ) : (
             <ul className="divide-y divide-current/10 rounded-lg border border-current/10">
               {pulls.map((pr) => (
                 <li key={pr.number} className="flex items-start gap-3 px-3 py-2">
                   <GitPullRequest
-                    aria-label={t(pr.state)}
+                    aria-label={t(STATE_KEYS[pr.state])}
                     className={cn(
                       'mt-0.5 size-4 shrink-0',
                       pr.state === 'open' && 'text-acc',
@@ -201,7 +185,8 @@ export function GithubDemo() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm">{pr.title}</p>
                     <p className="text-xs opacity-70">
-                      #{pr.number} · {t(pr.state)} · {t('by', { author: pr.author })}
+                      #{pr.number} · {t(STATE_KEYS[pr.state])} ·{' '}
+                      {t('Demo.Github.Pull.By.Label', { author: pr.author })}
                     </p>
                   </div>
                 </li>

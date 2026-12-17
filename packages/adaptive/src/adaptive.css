@@ -121,7 +121,6 @@
   background: var(--ap-accent-solid);
   color: var(--ap-accent-text);
 }
-/* biome-ignore lint/style/noDescendingSpecificity: component rules, grouped by part */
 .apds-adp__btn:focus-visible,
 .apds-adp__btn:has(input:focus-visible),
 .apds-adp__toggle input:focus-visible,
@@ -173,7 +172,6 @@
   min-height: 2.5rem;
   cursor: pointer;
 }
-/* biome-ignore lint/style/noDescendingSpecificity: component rules, grouped by part */
 .apds-adp__toggle input {
   width: 1.125rem;
   height: 1.125rem;
@@ -193,7 +191,6 @@
   gap: 8px;
   flex-wrap: wrap;
 }
-/* biome-ignore lint/style/noDescendingSpecificity: component rules, grouped by part */
 .apds-adp summary {
   display: flex;
   align-items: center;
@@ -229,8 +226,8 @@
   color: var(--ap-ok);
 }
 .apds-econ--icon {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   min-height: 0;
   padding: 0;
   justify-content: center;
@@ -264,4 +261,22 @@
 }
 .apds-adp__seg {
   margin: 0;
+}
+
+/* Touch screens and phones: economy controls keep a 44 px target. */
+@media (pointer: coarse), (max-width: 767px) {
+  .apds-econ,
+  .apds-adp__btn {
+    min-height: 44px;
+  }
+  .apds-adp__btn {
+    min-width: 44px;
+  }
+  .apds-adp__why > summary {
+    min-height: 44px;
+  }
+  .apds-adp__toggle input {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
