@@ -1,4 +1,5 @@
 import {
+  BackdropControls,
   Button,
   Dialog,
   Dropdown,
@@ -67,17 +68,24 @@ export function Showcase() {
         <Button icon={<Plus className="size-4" />} onClick={() => setOpen(true)}>
           Open a popup
         </Button>
-        <Dialog open={open} onClose={() => setOpen(false)} title="A popup over the page">
+        <Dialog
+          open={open}
+          onClose={() => setOpen(false)}
+          title="A popup over the page"
+          footer={
+            <Button
+              variant="primary"
+              icon={<Check className="size-4" />}
+              onClick={() => setOpen(false)}
+            >
+              Got it
+            </Button>
+          }
+        >
           <p className="mt-0 text-mute">
             Escape, the backdrop and the close button all dismiss it.
           </p>
-          <Button
-            variant="primary"
-            icon={<Check className="size-4" />}
-            onClick={() => setOpen(false)}
-          >
-            Got it
-          </Button>
+          <BackdropControls />
         </Dialog>
       </Section>
 

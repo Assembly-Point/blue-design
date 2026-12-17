@@ -163,6 +163,24 @@ export function Components() {
         />
         <Input label="Input" icon={<Search className="size-4" />} placeholder="Type here" />
       </div>
+      <h2 className="mb-2 mt-9 text-xl font-semibold">Good practices: popups</h2>
+      <ul className="m-0 pl-5">
+        {[
+          'The primary action sits on the right, last. Cancel and secondary actions go to its left.',
+          'The close button is the same distance from the right edge as the title is from the left edge.',
+          'At least 24 px of space between the content and the action buttons.',
+          'Title on the left, close button on the right, one row.',
+          'Escape, the backdrop and the close button all dismiss it. Focus is trapped inside and returns to what opened it.',
+          'Prefer a popup to a page change: the person keeps their place.',
+          'A destructive action names exactly what will be removed.',
+          'Background blur and darkness are the person’s choice, with sliders and a reset.',
+          'On phones it becomes a bottom sheet with full-width, thumb-reachable actions.',
+        ].map((t) => (
+          <li key={t} className="mb-1.5">
+            {t}
+          </li>
+        ))}
+      </ul>
       <p>
         <a className="text-acc" href="/design/demo/">
           Every component and the sync engine run in the demo.

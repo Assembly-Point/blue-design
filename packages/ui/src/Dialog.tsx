@@ -8,11 +8,13 @@ export interface DialogProps {
   onClose: () => void;
   title: string;
   children: ReactNode;
+  /** Actions, always right-aligned with room above them. The primary action goes last (far right). */
+  footer?: ReactNode;
   className?: string;
 }
 
 /** Popup over the page (native <dialog>: focus trap, Escape and backdrop come for free). */
-export function Dialog({ open, onClose, title, children, className }: DialogProps) {
+export function Dialog({ open, onClose, title, children, footer, className }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export function Dialog({ open, onClose, title, children, className }: DialogProp
       }}
       className={cn(
         'm-auto w-[min(32rem,92vw)] rounded-apds border border-line bg-panel p-0 text-fg shadow-2xl',
-        'backdrop:bg-black/50 backdrop:backdrop-blur-sm',
+        'apds-dialog',
         className,
       )}
     >
@@ -45,10 +47,12 @@ export function Dialog({ open, onClose, title, children, className }: DialogProp
               variant="ghost"
               icon={<X className="size-4" />}
               aria-label="Close"
+              className="-mr-3"
               onClick={onClose}
             />
           </div>
           {children}
+          {footer ? <div className="mt-6 flex flex-wrap justify-end gap-2">{footer}</div> : null}
         </div>
       )}
     </dialog>

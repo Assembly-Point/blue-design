@@ -60,3 +60,10 @@ body {
     transition-duration: 1ms !important;
   }
 }
+
+/* Popup backdrop: blur and darkness come from two variables the user can change (see backdrop.tsx). */
+.apds-dialog::backdrop {
+  background: rgb(0 0 0 / var(--apds-backdrop-dim, 0.5));
+  backdrop-filter: blur(var(--apds-backdrop-blur, 4px));
+  -webkit-backdrop-filter: blur(var(--apds-backdrop-blur, 4px));
+}

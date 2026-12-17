@@ -1,0 +1,136 @@
+import { Droplets, Moon, RotateCcw } from 'lucide-react';
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import { Button } from './Button';
+
+/** How the page looks behind a popup. Applies to every Dialog through two CSS variables. */
+export const BACKDROP_DEFAULTS = { blur: 4, dim: 50 } as const;
+export const BACKDROP_LIMITS = { blur: { min: 0, max: 24 }, dim: { min: 0, max: 90 } } as const;
+
+export interface BackdropState {
+  /** Background blur in pixels, 0 to 24. */
+  blur: number;
+  /** Background darkness in percent, 0 to 90. */
+  dim: number;
+  set: (patch: Partial<Pick<BackdropState, 'blur' | 'dim'>>) => void;
+  reset: () => void;
+}
+
+const clamp = (n: number, min: number, max: number) =>
+  Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : min;
+
+/** Pure: the CSS variable values for a given setting. */
+export function backdropVars(blur: number, dim: number): Record<string, string> {
+  const b = clamp(blur, BACKDROP_LIMITS.blur.min, BACKDROP_LIMITS.blur.max);
+  const d = clamp(dim, BACKDROP_LIMITS.dim.min, BACKDROP_LIMITS.dim.max);
+  return { '--apds-backdrop-blur': `${b}px`, '--apds-backdrop-dim': String(d / 100) };
+}
+
+function apply(blur: number, dim: number) {
+  if (typeof document === 'undefined') return;
+  for (const [k, v] of Object.entries(backdropVars(blur, dim))) {
+    document.documentElement.style.setProperty(k, v);
+  }
+}
+
+export const useBackdrop = create<BackdropState>()(
+  persist(
+    (set) => ({
+      ...BACKDROP_DEFAULTS,
+      set: (patch) =>
+        set((s) => {
+          const blur = clamp(
+            patch.blur ?? s.blur,
+            BACKDROP_LIMITS.blur.min,
+            BACKDROP_LIMITS.blur.max,
+          );
+          const dim = clamp(patch.dim ?? s.dim, BACKDROP_LIMITS.dim.min, BACKDROP_LIMITS.dim.max);
+          apply(blur, dim);
+          return { blur, dim };
+        }),
+      reset: () => {
+        apply(BACKDROP_DEFAULTS.blur, BACKDROP_DEFAULTS.dim);
+        set({ ...BACKDROP_DEFAULTS });
+      },
+    }),
+    {
+      name: 'apds.backdrop',
+      version: 1,
+      partialize: (s) => ({ blur: s.blur, dim: s.dim }),
+      onRehydrateStorage: () => (s) => {
+        if (s) apply(s.blur, s.dim);
+      },
+    },
+  ),
+);
+
+function Slider({
+  icon,
+  label,
+  value,
+  min,
+  max,
+  unit,
+  onChange,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  unit: string;
+  onChange: (n: number) => void;
+}) {
+  return (
+    <label className="flex items-center gap-3 text-sm">
+      <span className="flex w-36 shrink-0 items-center gap-2 text-mute">
+        {icon}
+        {label}
+      </span>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="h-2 min-w-0 flex-1 cursor-pointer accent-[var(--apds-acc)]"
+      />
+      <output className="w-12 text-right tabular-nums">
+        {value}
+        {unit}
+      </output>
+    </label>
+  );
+}
+
+/** Two sliders for the popup backdrop: blur and darkness. Changes show live behind the popup. */
+export function BackdropControls() {
+  const { blur, dim, set, reset } = useBackdrop();
+  return (
+    <fieldset className="m-0 mb-4 grid gap-3 border-0 p-0">
+      <Slider
+        icon={<Droplets className="size-4" aria-hidden />}
+        label="Background blur"
+        value={blur}
+        min={BACKDROP_LIMITS.blur.min}
+        max={BACKDROP_LIMITS.blur.max}
+        unit="px"
+        onChange={(n) => set({ blur: n })}
+      />
+      <Slider
+        icon={<Moon className="size-4" aria-hidden />}
+        label="Background darkness"
+        value={dim}
+        min={BACKDROP_LIMITS.dim.min}
+        max={BACKDROP_LIMITS.dim.max}
+        unit="%"
+        onChange={(n) => set({ dim: n })}
+      />
+      <div>
+        <Button icon={<RotateCcw className="size-4" />} onClick={reset}>
+          Reset
+        </Button>
+      </div>
+    </fieldset>
+  );
+}
