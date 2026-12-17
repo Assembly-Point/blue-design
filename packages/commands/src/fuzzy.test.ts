@@ -41,6 +41,10 @@ describe('fuzzy', () => {
     expect(byKeyword.map((x) => x.item.l)).toEqual(['Trash']);
     expect(rank(items, '', (i) => i.l).map((x) => x.item.l)).toEqual(['Trash', 'Other']);
   });
+  it('forgives several typos in one query, including short tokens', () => {
+    expect(fuzzyMatch('Togg lwe dark mdoe', 'Toggle dark mode')).not.toBeNull();
+    expect(fuzzyMatch('Togg lwe dark mdoe', 'Open the command palette')).toBeNull();
+  });
   it('returns highlight indices and runs', () => {
     const m = fuzzyMatch('set', 'Open settings');
     expect(m?.indices).toEqual([5, 6, 7]);
