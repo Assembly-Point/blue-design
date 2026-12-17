@@ -1,3 +1,13 @@
+/**
+ * Chakra.tsx: the Chakra UI comparison demo, APDS controls set next to a lookalike in the Chakra style.
+ *
+ * Where it lives: apps/site/src/demos, shown in the Comparisons page through Pair.
+ * Problem: readers compare design systems by how they look and behave. A side-by-side with Chakra
+ * shows where APDS matches it and where it differs.
+ * What it does: builds paired rows (buttons, menus, modal) with the shared LookParts helpers and
+ * the Chakra-styled CSS, one APDS component on the left and the lookalike on the right.
+ * Gotcha: the Chakra look is written for this demo and is not the Chakra library. Keep it out of apps.
+ */
 import { Button, Dropdown, Input } from '@apds/ui';
 import { Pencil, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';

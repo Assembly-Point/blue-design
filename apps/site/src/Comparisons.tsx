@@ -1,3 +1,15 @@
+/**
+ * Comparisons.tsx: the "how APDS compares" page, a feature table against other design systems.
+ *
+ * Where it lives: apps/site/src, the /comparisons route of the wiki, linked from the docs.
+ * Problem: a team choosing a design system wants an honest, quick answer: what is built in, what
+ * is partial, what is missing. Marketing copy cannot give that, a table can.
+ * What it does: lists the systems (APDS, shadcn/ui, MUI, and others) with what each one is, then a
+ * table of features with a yes, part or no per system. It also shows live side-by-side demos from
+ * LiveDemos, Mui, Antd and MoreComponents, so the comparison can be seen, not only read.
+ * Gotcha: the ratings come from each project's public docs. When one of them changes, update the
+ * row here, and say so in the changelog.
+ */
 import { cn } from '@apds/ui';
 import { Check, Minus, X } from 'lucide-react';
 import { Antd } from './demos/Antd';

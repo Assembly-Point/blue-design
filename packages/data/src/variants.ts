@@ -1,3 +1,14 @@
+/**
+ * variants.ts: the catalogue of every @apds/data variant, each with a name and a short note.
+ *
+ * Context: APDS documents each component in several variants (a dense table, a card grid, a
+ * spreadsheet view, a docked or floating inspector). apps/builder finds every variants file under
+ * packages by glob and lists these entries, so this file is the list for @apds/data.
+ * What it implements: VariantMeta (id, component name, variant name, a one-line note and a render
+ * function) and the variants array. Each render returns a demo from demos.tsx.
+ * Gotcha: keep the ids unique, since other pages link to them, and add every new variant here or
+ * it will be missing from the builder.
+ */
 import { createElement, type ReactNode } from 'react';
 import {
   CalendarDemo,
@@ -7,7 +18,7 @@ import {
   LedgerDemo,
   SheetDemo,
   TreeDemo,
-} from './demos';
+} from './componentDemos';
 
 export interface VariantMeta {
   id: string;

@@ -1,3 +1,16 @@
+/**
+ * demos.tsx: live 3D demos for the design wiki, one per 3D building block.
+ *
+ * Where it lives: packages/three. The wiki render these demos so a designer can
+ * try the hero visuals, the viewer, the picker, the map, the materials and the scene itself.
+ *
+ * What it gives you: SceneDemo, HeroDemo (dot, fold or hex), ViewportDemo, PickerDemo, MapDemo and
+ * MaterialDemo, each a small, self-contained scene with its own controls. The file brings together
+ * the other modules of the package, so a demo shows real components, not copies.
+ *
+ * Worth knowing: demo data and orbit settings stay here. Production screens import the components
+ * themselves, never this file.
+ */
 import { OrbitControls } from '@react-three/drei';
 import { DotHero, FoldCardHero, HexTerrainHero } from './heroes';
 import { MapExtrusion } from './MapExtrusion';

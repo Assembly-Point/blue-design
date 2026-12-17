@@ -1,3 +1,17 @@
+/**
+ * heroes.tsx: three animated 3D visuals for the top of a landing page (dots, a folding card, a hex terrain).
+ *
+ * Where it lives: packages/three. Apps use them as decoration behind a headline; they carry no
+ * information, so they must never be the only way to read something.
+ *
+ * What it gives you: DotHero (concentric rings of dots), FoldCardHero (a card that folds and
+ * unfolds) and HexTerrainHero (a hex grid whose height moves). Each one is a React component that
+ * takes a few shape options (rings, period, radius) and runs inside a Scene.
+ *
+ * Worth knowing: animation time comes from scaledDt in @apds/tokens, so it follows the global
+ * timescale. The animation freezes when the person prefers reduced motion or when the hero is off
+ * screen, which saves battery on economy devices.
+ */
 import { scaledDt } from '@apds/tokens';
 import { useFrame } from '@react-three/fiber';
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react';

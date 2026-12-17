@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { particleQualityFor } from './particles';
+import { particleQualityFor } from './particleQuality';
 
 describe('particleQualityFor', () => {
   it('lowers quality as the mode gets lighter', () => {

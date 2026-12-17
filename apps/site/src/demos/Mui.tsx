@@ -1,3 +1,13 @@
+/**
+ * Mui.tsx: the Material UI (MUI) comparison demo, APDS controls set next to a lookalike in the MUI style.
+ *
+ * Where it lives: apps/site/src/demos, shown in the Comparisons page through Pair.
+ * Problem: MUI is the most common React design system, so a fair comparison with it is the one
+ * readers look for first. Showing the same controls side by side makes the differences concrete.
+ * What it does: builds paired rows (buttons, inputs, sliders, dialogs, menus) with the MUI-styled CSS
+ * and the shared Pair layout, APDS on the left and the lookalike on the right.
+ * Gotcha: the MUI look is a stand-in written for this page. It is not MUI, so do not read it as MUI's behaviour.
+ */
 import { Button, Dialog, Dropdown, Input, Slider } from '@apds/ui';
 import { Copy, Pencil, Save, Trash2 } from 'lucide-react';
 import { useId, useRef, useState } from 'react';

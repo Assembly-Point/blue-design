@@ -11,6 +11,7 @@ import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build } from 'vite';
 import { REDIRECTS, ROUTES } from './routes.mjs';
+import { writeBlogFeed } from './blog-feed.mjs';
 import { seoFiles } from './seo-files.mjs';
 
 rmSync('dist', { recursive: true, force: true });
@@ -35,6 +36,9 @@ for (const [base, routes] of Object.entries(ROUTES)) {
     copyFileSync(index, `dist${base}/${r}/index.html`);
   }
 }
+
+// The blog's RSS feed for readers who follow by feed reader (the site posts are the source).
+await writeBlogFeed('dist/design/blog');
 
 // sitemap.xml and robots.txt for every app base, built from the same route list.
 for (const f of seoFiles(ROUTES)) {

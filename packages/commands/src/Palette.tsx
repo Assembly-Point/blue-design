@@ -13,8 +13,9 @@
  * Gotcha: each async search gets its own AbortController, so a slow answer for an old query is
  * dropped instead of overwriting the results for the one on screen.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { MSG, pick, useLang } from './i18n';
+import { loadRecent, recordRecent, saveRecent } from './recents';
 import { Chips, ResultList, SearchField, Shell } from './PaletteParts';
 import { panelStyle, T } from './tokens';
 import { type PaletteProps, usePalette } from './usePalette';

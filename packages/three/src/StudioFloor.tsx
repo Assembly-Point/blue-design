@@ -1,3 +1,15 @@
+/**
+ * StudioFloor.tsx: the large floor plane a 3D scene stands on, with a generated surface texture.
+ *
+ * Where it lives: packages/three. Viewers and showcases place it under their objects so models
+ * have something to sit on and to catch shadows.
+ *
+ * What it gives you: <StudioFloor y radius kind repeat /> draws a round floor at height y with a
+ * surface of the chosen kind (floor, brushed, paper or tiles). Its colour comes from the theme
+ * tokens, and its maps are made by usePbrMaps (usePbr.ts) at the size the quality tier allows.
+ *
+ * Worth knowing: the maps are generated in the browser, so there are no image files to load.
+ */
 import { useSceneEnv } from './env';
 import type { SurfaceKind } from './textures';
 import { mixColors } from './tokens';

@@ -104,7 +104,6 @@ const fr = {
   securityFailed: 'Action impossible, réessayez.',
   profile: 'Profil',
   resetSection: 'Réinitialiser cette section',
-  resetDone: 'Section réinitialisée',
   undo: 'Annuler',
 } as const;
 
@@ -199,7 +198,6 @@ const en: Record<MsgKey, string> = {
   securityFailed: 'That did not work, try again.',
   profile: 'Profile',
   resetSection: 'Reset this section',
-  resetDone: 'Section reset',
   undo: 'Undo',
 };
 

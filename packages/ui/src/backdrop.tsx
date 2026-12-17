@@ -50,7 +50,7 @@ function apply(blur: number, dim: number, chosen: boolean) {
   const st = document.documentElement.style;
   const vars = backdropVars(blur, dim);
   for (const [k, v] of Object.entries(vars)) st.setProperty(k, v);
-  if (chosen) st.setProperty('--ap-backdrop-blur-user', vars['--ap-backdrop-blur']);
+  if (chosen) st.setProperty('--ap-backdrop-blur-user', vars['--ap-backdrop-blur'] ?? null);
   else st.removeProperty('--ap-backdrop-blur-user');
 }
 

@@ -216,6 +216,7 @@ export function Layout() {
         </div>
       </main>
       <PaletteHost items={commands} placeholder={t('search.placeholder')} />
+      <BuildBanner lang={locale} />
       <ToastHost />
     </div>
   );

@@ -1,3 +1,13 @@
+/**
+ * TestsPage.tsx: the public /tests page, the latest test results for the build that is live.
+ *
+ * Where it lives: apps/site/src, the /tests route. CI writes the data file, the page only reads it.
+ * Problem: a visitor (or a reviewer) wants to know the tests passed for this exact build, not an old one.
+ * What it does: loads /design/test-results.json through useTestResults and shows the passing and
+ * failing tests, next to the build they ran on.
+ * Gotcha: the page never runs tests. If the file is missing or stale, it shows that, instead of
+ * a green result that nothing produced.
+ */
 import { cn } from '@apds/ui';
 import { RotateCw } from 'lucide-react';
 import { ConsolePanel } from './ConsolePanel';

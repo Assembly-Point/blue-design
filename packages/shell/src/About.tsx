@@ -1,3 +1,15 @@
+/**
+ * About.tsx: the About screen of an APDS app, with version, build time, credits and licences.
+ *
+ * Context: @apds/shell is the set of app-chrome pieces every APDS app shares (the layout, the
+ * navigation, settings, the splash and update banners). About is the page a user reaches from
+ * Settings to learn what they are running and who made it. Apps give it their own name and version.
+ * What it implements: About (name, version, build time and links), CreditsRoll (a list of names),
+ * CreditsCarousel (the same names as a slowly moving carousel with pause and step controls), and
+ * Licenses (the notices the app must show). Text comes from the shell's message table (useT), so
+ * it follows the French or English setting.
+ * Gotcha: builtAt must be an ISO string; it is shown in the user's local time.
+ */
 import { Award, ChevronLeft, ChevronRight, ExternalLink, Pause, Play, Scale } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useT } from './messages';

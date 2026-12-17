@@ -1,3 +1,14 @@
+/**
+ * Status.tsx: the public /status page, showing whether the site and the services it uses are up.
+ *
+ * Where it lives: apps/site/src, the /status route.
+ * Problem: when something breaks, people need to see at once whether it is APDS or a third party
+ * (Google, Cloudflare, GitHub), without asking in a chat.
+ * What it does: shows a row for the site (health and version, from data.ts) and then the
+ * third-party services as the Worker reports them (ServiceStatus).
+ * Gotcha: a row that is still loading is shown as pending, not as ok. The page never claims
+ * something is healthy before it has checked.
+ */
 import { cn } from '@apds/ui';
 import { useHealth, useVersion } from './data';
 import { ServiceStatus } from './ServiceStatus';

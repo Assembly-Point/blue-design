@@ -1,3 +1,16 @@
+/**
+ * seo.ts: builds the two plain-text files search engines read first, sitemap.xml and robots.txt.
+ *
+ * Where it lives: packages/meta. The site builds /sitemap.xml and /robots.txt from these helpers, given the
+ * list of public paths, so the files stay right as pages are added.
+ *
+ * What it gives you: buildSitemap(origin, base, paths) writes the XML list of page addresses, and
+ * buildRobots(...) writes the robots file that points crawlers to the sitemap. escapeXml protects the text
+ * inside the XML, so a path with an ampersand or a quote stays valid.
+ *
+ * Worth knowing: list only public pages. Private areas such as settings and admin should be left out of the
+ * paths and disallowed in robots, or search engines may index them.
+ */
 /** Escapes the five XML special characters for use in sitemap text nodes. */
 function escapeXml(value: string): string {
   return value

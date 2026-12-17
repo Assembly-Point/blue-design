@@ -33,6 +33,9 @@ export const ROUTES = {
     'docs/architecture',
     'docs/api',
     'docs/contributing',
+    // Keep in step with SITE_POSTS in apps/site/src/blog-posts.ts (one static page per post).
+    'blog',
+    'blog/welcome',
   ],
   '/design/demo': ['sync', 'assistant'],
   // Apps with no public pages yet: they still get their own robots.txt and sitemap.xml.
