@@ -118,7 +118,7 @@ export function FoldCardHero({ period = 6 }: { period?: number }) {
 
   return (
     <group ref={root}>
-      {panel(tokens.panel, 'mid')}
+      {panel(tokens.mute, 'mid')}
       <group ref={left} position={[-w / 2, 0, 0]}>
         <group position={[-w / 2, 0, 0]}>{panel(tokens.acc, 'l')}</group>
       </group>

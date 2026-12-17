@@ -26,7 +26,7 @@ export function HeroDemo({ kind }: { kind: 'dot' | 'fold' | 'hex' }) {
           kind === 'hex'
             ? { position: [0, 6, 8], fov: 40 }
             : kind === 'fold'
-              ? { position: [0, 0.6, 5], fov: 40 }
+              ? { position: [0, 0.6, 8], fov: 40 }
               : { position: [0, 3.5, 9], fov: 42 }
         }
       >
