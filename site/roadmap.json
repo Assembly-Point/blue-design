@@ -402,6 +402,11 @@
    "g": "Tooling",
    "t": "Share-card image generator and Meta helper",
    "s": "next"
+  },
+  {
+   "g": "Foundation",
+   "t": "Themed scrollbars everywhere (follow skin, light/dark, yellow filter)",
+   "s": "doing"
   }
  ]
 }
