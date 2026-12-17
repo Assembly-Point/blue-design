@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- The vetos gallery shows a "Sign in to save" link when you are not signed in as the owner, and keeps your decisions on this device until you are.
+  fr: La galerie des vetos affiche « Se connecter pour enregistrer » quand vous n'êtes pas connecté comme propriétaire, et garde vos décisions sur cet appareil en attendant.
 - Every app now ships a sitemap.xml (its public pages) and a robots.txt (private settings and API kept out of search).
   fr: Chaque application publie maintenant un sitemap.xml (ses pages publiques) et un robots.txt (réglages et API privés exclus des moteurs de recherche).
 - Spinners are calmer: they no longer chase or run from the cursor. Rings spin faster as it nears, equalizer bars lean toward it, the bouncing ball jumps where it points, and a click kicks any spinner; the heart stays big and still on hover and pumps on click.
