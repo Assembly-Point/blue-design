@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-17
+
 - The Builder now shows the build version, time since build, commit and app status at the bottom.
   fr: Le Builder affiche maintenant en bas la version, le temps écoulé depuis la compilation, le commit et l’état de l’application.
 
