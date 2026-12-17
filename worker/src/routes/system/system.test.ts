@@ -253,6 +253,22 @@ const put = (voted: boolean): RequestInit => ({ ...jsonBody({ voted }), method: 
 const patch = (status: string): RequestInit => ({ ...jsonBody({ status }), method: 'PATCH' });
 type Item = { id: string; status: string; votes: number };
 
+describe('delete account', () => {
+  it('erases the account and its sessions, and refuses a wrong confirmation', async () => {
+    const { jar: j } = await signIn({ sub: 'gone', email: 'gone@x.test' });
+    const bad = await call('/account/delete', jsonBody({ confirm: 'yes' }), header(j));
+    expect(bad.status).toBe(400);
+    const ok = await call('/account/delete', jsonBody({ confirm: 'DELETE' }), header(j));
+    expect(ok.status).toBe(200);
+    const after = (await (await call('/auth/me', {}, header(j))).json()) as { signedIn: boolean };
+    expect(after.signedIn).toBe(false);
+    const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM system_users WHERE sub = ?')
+      .bind('gone')
+      .first<{ n: number }>();
+    expect(row?.n).toBe(0);
+  });
+});
+
 describe('session lifetime', () => {
   it('stops accepting an expired session', async () => {
     const { jar: j } = await signIn({ sub: 's1', email: 'a@x.test' });

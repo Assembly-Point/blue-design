@@ -21,6 +21,7 @@ import { Docs, Wiki } from './Docs';
 import { TopicPage } from './DocTopicPage';
 import { demoRoutes } from './demo/routes';
 import { ALL_TOPICS, topicPath } from './docTopics';
+import { History } from './History';
 import { LabsSettingsPage } from './LabsSettings';
 import { Layout } from './Layout';
 import { Magic } from './Magic';
@@ -53,6 +54,7 @@ const routeTree = rootRoute.addChildren([
   page('/tests', Tests),
   page('/urls', Urls),
   page('/comparisons', Comparisons),
+  page('/history', History),
   page('/about', AboutIndex),
   page('/about/credits', Credits),
   page('/about/brand', Brand),

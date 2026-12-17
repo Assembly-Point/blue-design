@@ -1,0 +1,21 @@
+/* Show ids and paths: outline and label for each [data-id] while the switch is on (dev only). */
+[data-show-ids] [data-id] {
+  outline: 1px dashed #7cf2c4;
+  outline-offset: 1px;
+}
+
+[data-show-ids] [data-id]::after {
+  content: attr(data-id);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 9999;
+  padding: 0 3px;
+  font:
+    10px / 1.4 ui-monospace,
+    monospace;
+  color: #0b1a14;
+  background: #7cf2c4;
+  pointer-events: none;
+  white-space: nowrap;
+}

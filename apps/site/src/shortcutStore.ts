@@ -30,6 +30,8 @@ function readSaved(): Saved {
 }
 
 let state: Saved = readSaved();
+/** Bindings before the last reset, so the reset can be undone (one step). */
+let beforeReset: Saved | null = null;
 const subs = new Set<() => void>();
 
 function write(next: Saved): void {
@@ -51,18 +53,32 @@ export function isShortcutCustom(action: ShortcutAction): boolean {
 }
 
 export function setShortcut(action: ShortcutAction, binding: string): void {
+  beforeReset = null;
   write({ ...state, [action]: binding });
 }
 
-/** Reset one action, or every action when called without one. */
+/** Reset one action, or every action when called without one. Undoable until the next change. */
 export function resetShortcut(action?: ShortcutAction): void {
-  if (!action) {
-    write({});
-    return;
-  }
-  const next = { ...state };
-  delete next[action];
+  const prev = state;
+  const next: Saved = {};
+  if (action)
+    for (const key of SHORTCUT_ACTIONS) if (key !== action && prev[key]) next[key] = prev[key];
+  if (action && prev[action] === undefined) return;
+  beforeReset = prev;
   write(next);
+}
+
+/** Put back the bindings from before the last reset. */
+export function undoShortcutReset(): void {
+  if (!beforeReset) return;
+  const prev = beforeReset;
+  beforeReset = null;
+  write(prev);
+}
+
+export function useCanUndoShortcutReset(): boolean {
+  useShortcuts();
+  return beforeReset !== null;
 }
 
 /** "Ctrl+Shift+K" from a key event, or null while only a modifier is held. */

@@ -12,6 +12,7 @@ import { type SectionId, SecurityPanel, SettingsWindow, sectionFromSearch } from
 import { defaultPreferences } from '@apds/systems';
 import { useTheme } from '@apds/tokens';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
+import { useDemosT } from './catalog.demos';
 import { ProfileSettings, toThemeMode } from './ProfileSettings';
 import { resetProfilePreferences } from './profileStore';
 import { ShortcutSettings } from './ShortcutSettings';
@@ -19,19 +20,19 @@ import { ShortcutSettings } from './ShortcutSettings';
 declare const __APDS_VERSION__: string | undefined;
 declare const __APDS_BUILD_TIME__: string | undefined;
 
-const ABOUT = {
-  name: 'APDS',
-  version: typeof __APDS_VERSION__ === 'string' ? __APDS_VERSION__ : '',
-  builtAt: typeof __APDS_BUILD_TIME__ === 'string' ? __APDS_BUILD_TIME__ : undefined,
-  links: [{ label: 'Site', href: 'https://alderoberge.com/design' }],
-};
-
 const RESETTABLE: readonly SectionId[] = ['profile'];
 
 export function SettingsRoute() {
+  const t = useDemosT();
   const navigate = useNavigate();
   const { locale, setLocale } = useLocale();
   const theme = useTheme();
+  const about = {
+    name: 'APDS',
+    version: typeof __APDS_VERSION__ === 'string' ? __APDS_VERSION__ : '',
+    builtAt: typeof __APDS_BUILD_TIME__ === 'string' ? __APDS_BUILD_TIME__ : undefined,
+    links: [{ label: t('Demo.Settings.About.Site.Label'), href: 'https://alderoberge.com/design' }],
+  };
   const searchStr = useRouterState({ select: (s) => s.location.searchStr });
   const section = sectionFromSearch(searchStr) ?? 'appearance';
   const lang = locale === 'en' ? 'en' : 'fr';
@@ -54,8 +55,8 @@ export function SettingsRoute() {
       onSection={onSection}
       lang={lang}
       onLang={setLocale}
-      about={ABOUT}
-      shortcuts={[{ action: 'Palette', keys: 'Ctrl+K' }]}
+      about={about}
+      shortcuts={[{ action: t('Demo.Settings.Shortcuts.Palette.Label'), keys: 'Ctrl+K' }]}
       wipe={{ databases: ['apds'], localKeyPrefixes: ['apds:'] }}
       extra={{
         profile: <ProfileSettings />,
