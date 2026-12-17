@@ -13,6 +13,7 @@
     "@apds/core": "*",
     "@apds/data": "*",
     "@apds/feedback": "*",
+    "@apds/i18n": "*",
     "@apds/specs": "*",
     "@apds/shell": "*",
     "@apds/tokens": "*",

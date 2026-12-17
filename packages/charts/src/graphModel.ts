@@ -65,20 +65,41 @@ export function wouldCycle(g: Graph, fromNode: string, toNode: string): boolean 
   return false;
 }
 
-export type ConnectResult = { ok: true; graph: Graph } | { ok: false; reason: string };
+/** Message keys for refused wires; `reason` is the English text, `reasonKey` the catalog key. */
+export type ConnectReasonKey =
+  | 'Charts.NodeEditor.Error.Unknown'
+  | 'Charts.NodeEditor.Error.Direction'
+  | 'Charts.NodeEditor.Error.Duplicate'
+  | 'Charts.NodeEditor.Error.Loop';
+
+export type ConnectResult =
+  { ok: true; graph: Graph } | { ok: false; reason: string; reasonKey: ConnectReasonKey };
 
 /** Connect an output pin to an input pin. An input holds one wire: a new one replaces the old. */
 export function connect(g: Graph, from: PinRef, to: PinRef, id = `e${Date.now()}`): ConnectResult {
   const a = g.nodes.find((n) => n.id === from.node);
   const b = g.nodes.find((n) => n.id === to.node);
-  if (!a || !b) return { ok: false, reason: 'Unknown node' };
+  if (!a || !b)
+    return { ok: false, reason: 'Unknown node', reasonKey: 'Charts.NodeEditor.Error.Unknown' };
   if (from.pin >= a.outputs.length || to.pin >= b.inputs.length)
-    return { ok: false, reason: 'Wires go from an output to an input' };
+    return {
+      ok: false,
+      reason: 'Wires go from an output to an input',
+      reasonKey: 'Charts.NodeEditor.Error.Direction',
+    };
   if (g.edges.some((e) => same(e.from, from) && same(e.to, to)))
-    return { ok: false, reason: 'Already connected' };
+    return {
+      ok: false,
+      reason: 'Already connected',
+      reasonKey: 'Charts.NodeEditor.Error.Duplicate',
+    };
   const rest = g.edges.filter((e) => !same(e.to, to));
   if (wouldCycle({ ...g, edges: rest }, from.node, to.node))
-    return { ok: false, reason: 'That would create a loop' };
+    return {
+      ok: false,
+      reason: 'That would create a loop',
+      reasonKey: 'Charts.NodeEditor.Error.Loop',
+    };
   return { ok: true, graph: { ...g, edges: [...rest, { id, from, to }] } };
 }
 const same = (a: PinRef, b: PinRef) => a.node === b.node && a.pin === b.pin;
