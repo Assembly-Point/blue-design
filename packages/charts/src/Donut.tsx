@@ -12,6 +12,7 @@
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { useState } from 'react';
 import { ChartShell, Legend } from './ChartShell';
+import { useT } from './catalog';
 import { seriesColor } from './palette';
 import { arcPath } from './scale';
 import type { Datum } from './types';
@@ -42,6 +43,7 @@ export function Donut({
   half?: boolean;
   size?: number;
 }) {
+  const t = useT();
   const [hot, setHot] = useState<string | null>(null);
   const total = data.reduce((a, d) => a + d.value, 0);
   const R = size / 2 - 4;
@@ -59,8 +61,8 @@ export function Donut({
       table={{
         columns: [
           { key: 'label', label: title },
-          { key: 'value', label: 'Value', numeric: true },
-          { key: 'share', label: 'Share', numeric: true },
+          { key: 'value', label: t('Charts.Donut.Value.Label'), numeric: true },
+          { key: 'share', label: t('Charts.Donut.Share.Label'), numeric: true },
         ],
         rows: data.map((d) => ({
           label: d.label,
@@ -74,7 +76,10 @@ export function Donut({
         width={size}
         height={half ? size / 2 + 8 : size}
         role="img"
-        aria-label={`${title}: ${data.map((d) => `${d.label} ${d.value}`).join(', ')}`}
+        aria-label={t('Charts.Donut.Summary.Label', {
+          title,
+          values: data.map((d) => `${d.label} ${d.value}`).join(', '),
+        })}
       >
         {data.map((d, i) => {
           const [a0, a1] = angles[i] ?? [0, 0];
@@ -87,7 +92,7 @@ export function Donut({
               opacity={hot && hot !== d.id ? 0.5 : 1}
               tabIndex={0}
               className="apc-focus"
-              aria-label={`${d.label}: ${d.value}`}
+              aria-label={t('Charts.Donut.Slice.Label', { label: d.label, value: d.value })}
               onPointerEnter={() => setHot(d.id)}
               onPointerLeave={() => setHot(null)}
               onFocus={() => setHot(d.id)}
@@ -105,7 +110,7 @@ export function Donut({
           {shown ? shown.value : total}
         </text>
         <text x={size / 2} y={half ? size / 2 + 8 : size / 2 + 18} textAnchor="middle">
-          {shown ? shown.label : 'Total'}
+          {shown ? shown.label : t('Charts.Donut.Total.Label')}
         </text>
       </svg>
     </ChartShell>

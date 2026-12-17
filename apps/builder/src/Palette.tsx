@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';
 import { TYPE_MIME } from './Canvas';
+import { type MsgKey, useT } from './catalog';
 import { LAYERS, type Layer, listComponents, registryVersion, subscribeRegistry } from './registry';
 import { useBuilder } from './store';
 
@@ -39,10 +40,10 @@ const ICONS: Record<string, LucideIcon> = {
   shapes: Shapes,
 };
 
-const LAYER_LABEL: Record<Layer, string> = {
-  element: 'Elements',
-  component: 'Components',
-  system: 'Systems',
+const LAYER_LABEL: Record<Layer, MsgKey> = {
+  element: 'Builder.Palette.Group.Elements.Title',
+  component: 'Builder.Palette.Group.Components.Title',
+  system: 'Builder.Palette.Group.Systems.Title',
 };
 
 /** Click adds into the selected container, or at the end of the page. */
@@ -54,22 +55,23 @@ export function addFromPalette(type: string) {
 export function Palette() {
   useSyncExternalStore(subscribeRegistry, registryVersion);
   const [q, setQ] = useState('');
+  const t = useT();
   const query = q.trim().toLowerCase();
   const all = listComponents().filter(
     (c) => !query || `${c.name} ${c.category}`.toLowerCase().includes(query),
   );
   return (
-    <section className="ab-panel" aria-label="Components">
+    <section className="ab-panel" aria-label={t('Builder.Palette.Label')}>
       <header className="ab-panel-head">
-        <Box size={14} aria-hidden /> Components
+        <Box size={14} aria-hidden /> {t('Builder.Palette.Title')}
       </header>
       <label className="ab-search">
         <Search size={14} aria-hidden />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search"
-          aria-label="Search components"
+          placeholder={t('Builder.Palette.Search.Placeholder')}
+          aria-label={t('Builder.Palette.Search.Label')}
         />
       </label>
       <div className="ab-scroll">
@@ -79,7 +81,7 @@ export function Palette() {
           return (
             <details key={layer} open className="ab-group" data-layer={layer}>
               <summary>
-                {LAYER_LABEL[layer]} <span className="ab-count">{items.length}</span>
+                {t(LAYER_LABEL[layer])} <span className="ab-count">{items.length}</span>
               </summary>
               <div className="ab-items">
                 {items.map((c) => {
@@ -91,7 +93,10 @@ export function Palette() {
                       className="ab-item"
                       draggable
                       data-testid={`palette-${c.id}`}
-                      title={`${c.name} (${c.category})`}
+                      title={t('Builder.Palette.Item.Tooltip', {
+                        name: c.name,
+                        category: c.category,
+                      })}
                       onDragStart={(e) => {
                         e.dataTransfer.setData(TYPE_MIME, c.id);
                         e.dataTransfer.effectAllowed = 'copy';
@@ -107,7 +112,7 @@ export function Palette() {
             </details>
           );
         })}
-        {all.length === 0 && <p className="ab-muted">No component matches.</p>}
+        {all.length === 0 && <p className="ab-muted">{t('Builder.Palette.Search.Empty')}</p>}
       </div>
     </section>
   );

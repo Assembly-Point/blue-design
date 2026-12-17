@@ -44,6 +44,8 @@ export interface LogBuffer {
   push(level: LogLevel, args: readonly unknown[], now?: Date): LogEntry;
   entries(): LogEntry[];
   clear(): void;
+  /** Puts saved entries back in front of anything logged since, keeping the ring size. */
+  restore(saved: readonly LogEntry[]): void;
   subscribe(listener: () => void): () => void;
 }
 
@@ -70,6 +72,10 @@ export function createLogBuffer(limit = 200): LogBuffer {
     entries: () => items,
     clear() {
       items = [];
+      notify();
+    },
+    restore(saved) {
+      items = [...saved, ...items].slice(-limit);
       notify();
     },
     subscribe(listener) {

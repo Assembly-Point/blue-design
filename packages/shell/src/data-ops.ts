@@ -80,6 +80,8 @@ export async function wipeAll(
   deps: {
     deleteDb?: (name: string) => Promise<void>;
     storage?: Pick<Storage, 'length' | 'key' | 'removeItem'>;
+    /** Called with the name of each database or key actually removed, to build the receipt. */
+    onDeleted?: (name: string) => void;
   } = {},
 ): Promise<string[]> {
   const failures: string[] = [];
@@ -89,6 +91,7 @@ export async function wipeAll(
   for (const name of [...new Set([...t.databases, ...registeredDbs])]) {
     try {
       await deleteDb(name);
+      deps.onDeleted?.(`IndexedDB: ${name}`);
     } catch {
       failures.push(name);
     }
@@ -107,7 +110,10 @@ export async function wipeAll(
         const k = st.key(i);
         if (k && (prefixes.some((p) => k.startsWith(p)) || owned(k))) keys.push(k);
       }
-      for (const k of keys) st.removeItem(k);
+      for (const k of keys) {
+        st.removeItem(k);
+        deps.onDeleted?.(`${area === 'local' ? 'Local' : 'Session'}: ${k}`);
+      }
     };
     sweep(deps.storage ?? localAdapter(), 'local', t.localKeyPrefixes);
     sweep(sessionAdapter(), 'session', []);

@@ -38,6 +38,14 @@ export const profileMessages = registerCatalog(
       'Profile.ReduceMotion.Label': 'Réduire les animations',
       'Profile.Notifications.Label': 'Notifications',
       'Profile.Saved.Status': 'Enregistré',
+      'Profile.Color.Label': 'Couleur de l’avatar',
+      'Profile.Color.Blue': 'Bleu',
+      'Profile.Color.Green': 'Vert',
+      'Profile.Color.Purple': 'Violet',
+      'Profile.Color.Pink': 'Rose',
+      'Profile.Color.Orange': 'Orange',
+      'Profile.Color.Red': 'Rouge',
+      'Profile.Color.Teal': 'Sarcelle',
     },
     {
       'Profile.Edit.Action': 'Edit',
@@ -56,11 +64,80 @@ export const profileMessages = registerCatalog(
       'Profile.ReduceMotion.Label': 'Reduce motion',
       'Profile.Notifications.Label': 'Notifications',
       'Profile.Saved.Status': 'Saved',
+      'Profile.Color.Label': 'Avatar colour',
+      'Profile.Color.Blue': 'Blue',
+      'Profile.Color.Green': 'Green',
+      'Profile.Color.Purple': 'Purple',
+      'Profile.Color.Pink': 'Pink',
+      'Profile.Color.Orange': 'Orange',
+      'Profile.Color.Red': 'Red',
+      'Profile.Color.Teal': 'Teal',
     },
   ),
 );
 
 const { useT } = createI18n(profileMessages);
+
+/** Avatar colours; each is dark enough for white initials. */
+const AVATAR_COLORS = [
+  { hex: '#2f81f7', key: 'Profile.Color.Blue' },
+  { hex: '#1a7f37', key: 'Profile.Color.Green' },
+  { hex: '#8250df', key: 'Profile.Color.Purple' },
+  { hex: '#bf3989', key: 'Profile.Color.Pink' },
+  { hex: '#bc4c00', key: 'Profile.Color.Orange' },
+  { hex: '#cf222e', key: 'Profile.Color.Red' },
+  { hex: '#0b6b4c', key: 'Profile.Color.Teal' },
+] as const;
+
+function ColorChoice({
+  value,
+  onPick,
+  lang,
+}: {
+  value: string;
+  onPick: (hex: string) => void;
+  lang: Lang;
+}) {
+  const t = useT(lang);
+  return (
+    <div style={{ display: 'grid', gap: 6, marginTop: 8 }}>
+      <span style={{ color: tk('mute'), fontSize: 13 }}>{t('Profile.Color.Label')}</span>
+      <div
+        role="group"
+        aria-label={t('Profile.Color.Label')}
+        style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}
+      >
+        {AVATAR_COLORS.map((c) => {
+          const on = c.hex === value;
+          return (
+            <button
+              key={c.hex}
+              type="button"
+              title={t(c.key)}
+              aria-label={t(c.key)}
+              aria-pressed={on}
+              onClick={() => onPick(c.hex)}
+              style={{
+                display: 'grid',
+                placeItems: 'center',
+                width: 28,
+                height: 28,
+                padding: 0,
+                borderRadius: 14,
+                border: `2px solid ${on ? tk('fg') : 'transparent'}`,
+                background: c.hex,
+                color: '#fff',
+                cursor: 'pointer',
+              }}
+            >
+              {on && <Check size={14} aria-hidden />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function Avatar({ profile, size = 40 }: { profile: Profile; size?: number }) {
   return (
@@ -174,6 +251,9 @@ export function ProfileCard({
           <div role="alert" style={{ color: tk('bad'), fontSize: 13 }}>
             {t('Profile.Name.Error')}
           </div>
+        )}
+        {onEdit && (
+          <ColorChoice value={profile.color} lang={lang} onPick={(hex) => onEdit({ color: hex })} />
         )}
       </div>
       {!editing && onEdit && (

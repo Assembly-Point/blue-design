@@ -1,7 +1,8 @@
 /**
  * check-i18n.mjs: fails when a package component shows a hard-coded word instead of an i18n key
  * Every text a person reads (JSX text, placeholder, aria-label, title, alt, label) must come from a catalog through t().
- * This script scans the .tsx files under packages/ (not tests, demos, variants or showcases) for those literals.
+ * This script scans the .tsx files under packages/ and apps/ (not tests, demos, variants, showcases or the
+ * look-alike library demos in apps/site/src/demos) for those literals.
  * A baseline lists the files that still had literals when the check was added, and the counts may only shrink.
  * A new literal, or a new file with one, fails the check: add a key to the package catalog instead.
  * Run node scripts/check-i18n.mjs --update only after removing literals, to shrink the baseline.
@@ -10,7 +11,8 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 
 const BASELINE = 'scripts/check-i18n.baseline.json';
-const SKIP = /(\.test\.|Gallery|\/demos?\.|\/Demos\.|variants|showcase|stories|catalog\.ts)/i;
+const SKIP =
+  /(\.test\.|Gallery|\/demos?\.|\/Demos\.|variants|showcase|stories|catalog\.ts|apps\/site\/src\/demos\/)/i;
 const ATTR = /\b(?:placeholder|aria-label|title|alt|label)="[^"{]*[A-Za-zÀ-ÿ]{2}[^"]*"/g;
 const TEXT = /(?<![=\-<])>([^<>{}=\n]*[A-Za-zÀ-ÿ]{3,}[^<>{}\n]*)<\//g;
 const LINE = /^\s{6,}[A-ZÀ-Ý][A-Za-zÀ-ÿ’' ,.?!…:-]{2,}[^,]$/;
@@ -29,7 +31,12 @@ function files(dir, out = []) {
 
 /** Number of hard-coded user-facing literals in one source text. */
 export function countLiterals(src) {
-  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const code = src
+    .split('\n')
+    .filter((line) => !line.includes('i18n-ignore'))
+    .join('\n')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/^\s*\/\/.*$/gm, '');
   let n = (code.match(ATTR) ?? []).length;
   for (const m of code.matchAll(TEXT)) if (!/^\s*(return|const|=>)/.test(m[1])) n++;
   for (const line of code.split('\n'))
@@ -43,7 +50,7 @@ export function countLiterals(src) {
 }
 
 const counts = {};
-for (const f of files('packages')) {
+for (const f of [...files('packages'), ...files('apps')]) {
   const n = countLiterals(readFileSync(f, 'utf8'));
   if (n) counts[f.split(String.fromCharCode(92)).join('/')] = n;
 }

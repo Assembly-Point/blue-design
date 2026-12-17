@@ -24,9 +24,12 @@ export function GoogleSignInButton({ returnTo }: { returnTo?: string }) {
   const me = useMe();
   if (me.data && !me.data.configured) return null;
   return (
-    <a className="aps-btn" href={client.loginUrl(returnTo)} data-tone="primary">
-      <LogIn size={16} aria-hidden />
-      <span>{t('Menu.Settings.Security.SignIn.Action')}</span>
-    </a>
+    <>
+      <a className="aps-btn" href={client.loginUrl(returnTo)} data-tone="primary">
+        <LogIn size={16} aria-hidden />
+        <span>{t('Menu.Settings.Security.SignIn.Action')}</span>
+      </a>
+      <p className="aps-muted">{t('Menu.Settings.Security.Consent.Shared')}</p>
+    </>
   );
 }
