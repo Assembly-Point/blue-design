@@ -12,15 +12,24 @@ import type { SidePanelNode } from '@apds/ui';
 import {
   Activity,
   BookOpen,
+  Box,
+  CalendarRange,
   Circle,
   Code2,
-  ExternalLink,
+  FileText,
+  FlaskConical,
   FolderTree,
+  GitBranch,
   Heart,
   Info,
   ListChecks,
+  ListTodo,
+  Mail,
   Newspaper,
   Scale,
+  Settings,
+  Shapes,
+  Sheet,
   Sparkles,
   Square,
   Triangle,
@@ -42,6 +51,22 @@ export const NAV = [
   { to: '/docs', key: 'Site.Page.Docs.Title', Icon: Code2 },
   { to: '/blog', key: 'Site.Page.Blog.Title', Icon: Newspaper },
   { to: '/about', key: 'Site.Page.About.Title', Icon: Info },
+] as const;
+
+/** The live demos, one per page under /demo: they share the layout, search and theme with the docs. */
+export const DEMOS = [
+  { to: '/demo', key: 'Site.Demo.Showcase.Label', Icon: Shapes },
+  { to: '/demo/sync', key: 'Site.Demo.Sync.Label', Icon: ListChecks },
+  { to: '/demo/assistant', key: 'Site.Demo.Assistant.Label', Icon: Sparkles },
+  { to: '/demo/audio', key: 'Site.Demo.Audio.Label', Icon: Volume2 },
+  { to: '/demo/data', key: 'Site.Demo.Data.Label', Icon: CalendarRange },
+  { to: '/demo/issues', key: 'Site.Demo.Issues.Label', Icon: ListTodo },
+  { to: '/demo/github', key: 'Site.Demo.Github.Label', Icon: GitBranch },
+  { to: '/demo/gmail', key: 'Site.Demo.Gmail.Label', Icon: Mail },
+  { to: '/demo/sheets', key: 'Site.Demo.Sheets.Label', Icon: Sheet },
+  { to: '/demo/docs', key: 'Site.Demo.Docs.Label', Icon: FileText },
+  { to: '/demo/3d', key: 'Site.Demo.ThreeD.Label', Icon: Box },
+  { to: '/demo/settings', key: 'Site.Demo.Settings.Label', Icon: Settings },
 ] as const;
 
 /** The translated label of a page. Keys live in the site catalog (apps/site/src/i18n.ts). */
@@ -98,11 +123,16 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
       leafT('/blog'),
       leafT('/about'),
     ]),
-    {
-      id: 'demo',
-      label: tr('Site.Demo.Label'),
-      href: '/design/demo/',
-      icon: <ExternalLink className="size-4 shrink-0" aria-hidden />,
-    },
+    folder(
+      'demo',
+      tr('Site.Demo.Label'),
+      FlaskConical,
+      DEMOS.map((d) => ({
+        id: d.to,
+        label: tr(d.key),
+        href: d.to,
+        icon: <d.Icon className="size-4 shrink-0" aria-hidden />,
+      })),
+    ),
   ];
 }

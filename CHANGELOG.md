@@ -1,4 +1,12 @@
 # Changelog
+- Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
+  fr: La documentation et les démos en direct forment maintenant une seule application : les démos s’ouvrent depuis le panneau latéral, avec le même menu, la même recherche et le même thème.
+
+- Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
+  fr: La documentation et les démos en direct forment maintenant une seule application : les démos s’ouvrent depuis le panneau latéral, avec le même menu, la même recherche et le même thème.
+
+- Charts: axis labels and values are now readable in dark mode.
+  fr: Graphiques : les étiquettes des axes et les valeurs sont maintenant lisibles en mode sombre.
 
 - Mixer: new Routing view draws the channels, the two effect sends and the main bus as nodes joined by cables, like FL Studio. Drag a cable's knob to set its level, click it to connect or cut, or drag from a node's dot to another node to patch them.
   fr: Mélangeur : une nouvelle vue Routage dessine les canaux, les deux départs d'effets et le bus principal comme des nœuds reliés par des câbles, comme dans FL Studio. Glissez le bouton d'un câble pour régler son niveau, cliquez pour le brancher ou le couper, ou glissez d'un point de sortie vers un autre nœud pour les relier.

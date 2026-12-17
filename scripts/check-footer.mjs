@@ -8,7 +8,6 @@ import { readFileSync } from 'node:fs';
 
 const APPS = [
   ['apps/site', 'src/Layout.tsx'],
-  ['apps/demo', 'src/Layout.tsx'],
   ['apps/builder', 'src/App.tsx'],
 ];
 
