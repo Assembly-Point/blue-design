@@ -45,6 +45,8 @@ const fr = {
   openQuestion: 'Pas de choix par défaut: écrivez le vôtre en commentaire.',
   proposal: 'Proposition',
   keys: `Flèches${NBSP}: naviguer. K garder, V veto, M peut-être. C commentaire.`,
+  howMany: `Comparez les variantes A, B… et jugez chacune${NBSP}: Garder pour l’adopter, Veto pour l’écarter, Peut-être pour décider plus tard.`,
+  howOne: `Une seule variante à juger${NBSP}: Garder pour l’adopter, Veto pour l’écarter, Peut-être pour décider plus tard.`,
   components: 'Composants',
   previous: 'Précédent',
   next: 'Suivant',
@@ -95,6 +97,9 @@ const en: Record<MessageKey, string> = {
   openQuestion: 'No default given: write your pick in the comment.',
   proposal: 'Proposal',
   keys: 'Arrows: move. K keep, V veto, M maybe. C comment.',
+  howMany:
+    'Compare variants A, B… and judge each one: Keep to adopt it, Veto to drop it, Maybe to decide later.',
+  howOne: 'One variant to judge: Keep to adopt it, Veto to drop it, Maybe to decide later.',
   components: 'Components',
   previous: 'Previous',
   next: 'Next',

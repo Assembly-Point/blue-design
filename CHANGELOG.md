@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Vetos: variants to compare are lettered A, B, C and each component says in one line what to do (Keep, Veto or Maybe).
+  fr: Vetos : les variantes à comparer sont lettrées A, B, C et chaque composant dit en une ligne quoi faire (Garder, Veto ou Peut-être).
 - A new Assistant demo page with a chat box whose shimmering magic outline lights up while you type, speak or wait.
   fr: Nouvelle page de démo Assistant avec une boîte de discussion dont le contour magique scintille quand vous écrivez, parlez ou attendez.
 - Input fields can show a listening orb at their end, glowing with your voice next to the magic outline.

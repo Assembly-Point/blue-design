@@ -205,6 +205,23 @@ body {
   margin: 1rem 0 0.5rem;
   font-size: 1.05rem;
 }
+.v-how {
+  margin: 0 0 0.75rem;
+  color: var(--v-mute);
+  font-size: 0.9rem;
+}
+.v-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.5rem;
+  border-radius: 999px;
+  background: var(--v-acc);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
 .v-grid {
   display: grid;
   gap: 1rem;

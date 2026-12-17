@@ -24,11 +24,14 @@ export const VERDICT_BUTTONS = [
 
 export function VariantCard({
   variant,
+  letter,
   ui,
   focused,
   onFocus,
 }: {
   variant: RegisteredVariant;
+  /** A, B, C… when the component has several variants to compare. */
+  letter?: string;
   ui: UrlState;
   focused: boolean;
   onFocus: () => void;
@@ -61,7 +64,10 @@ export function VariantCard({
       onPointerDown={onFocus}
     >
       <header>
-        <h3>{variant.name}</h3>
+        <h3>
+          {letter && <span className="v-letter">{letter}</span>}
+          {variant.name}
+        </h3>
         <code>{variant.key}</code>
       </header>
       <p className="v-note">{variant.note}</p>

@@ -201,10 +201,12 @@ export function App() {
               {grouped.map(({ c, list }) => (
                 <section key={c} className="v-group" aria-label={c}>
                   <h2>{c}</h2>
+                  <p className="v-how">{say(list.length > 1 ? 'howMany' : 'howOne')}</p>
                   <div className="v-grid">
-                    {list.map((v) => (
+                    {list.map((v, n) => (
                       <VariantCard
                         key={v.key}
+                        letter={list.length > 1 ? String.fromCharCode(65 + n) : undefined}
                         variant={v}
                         ui={ui as UrlState}
                         focused={ui.focus === v.key}
