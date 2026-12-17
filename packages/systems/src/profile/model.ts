@@ -20,7 +20,14 @@ export const preferencesSchema = z.object({
   theme: z.enum(['system', 'light', 'dark']).default('system'),
   density: z.enum(['comfortable', 'compact']).default('comfortable'),
   reduceMotion: z.boolean().default(false),
-  notifications: z.boolean().default(true),
+  /** Units for lengths and weights shown to the person. */
+  units: z.enum(['metric', 'imperial']).default('metric'),
+  /** Text scale in percent, 90 to 120. */
+  scale: z.number().int().min(90).max(120).default(100),
+  /** Separate notification choices: a toast on screen, the inbox, and a sound. */
+  notifyToasts: z.boolean().default(true),
+  notifyInbox: z.boolean().default(true),
+  notifySounds: z.boolean().default(false),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
 
@@ -39,7 +46,12 @@ export const defaultPreferences: Preferences = preferencesSchema.parse({});
 
 /** Bad or old stored data never throws: invalid fields fall back to defaults one by one. */
 export function parsePreferences(raw: unknown): Preferences {
-  const base = typeof raw === 'object' && raw ? (raw as Record<string, unknown>) : {};
+  const base = typeof raw === 'object' && raw ? { ...(raw as Record<string, unknown>) } : {};
+  // Older saves had one notifications switch: it maps onto the toast and inbox choices.
+  if (typeof base.notifications === 'boolean' && !('notifyToasts' in base)) {
+    base.notifyToasts = base.notifications;
+    base.notifyInbox = base.notifications;
+  }
   const out: Record<string, unknown> = {};
   for (const [k, schema] of Object.entries(preferencesSchema.shape)) {
     const r = schema.safeParse(base[k]);

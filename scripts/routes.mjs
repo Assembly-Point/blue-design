@@ -25,6 +25,7 @@ export const ROUTES = {
     'onboarding/tour',
     'comparisons',
     'history',
+    'automations',
     'about',
     'about/credits',
     'about/brand',
