@@ -57,6 +57,11 @@ body {
   }
 }
 
+/* Popup panel: nearly opaque so text stays readable over a busy page, even with blur off. */
+.apds-dialog.apds-glass-surface {
+  --ap-glass-alpha: 94%;
+}
+
 /* Popup backdrop: blur and darkness come from two variables the user can change (see backdrop.tsx). */
 .apds-dialog::backdrop {
   background: rgb(0 0 0 / var(--ap-backdrop-dim));
