@@ -28,7 +28,7 @@ Alex (voice, via the project thread): make onboarding its own page, and add a Ba
 ## Changelog line
 
 Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
-  fr: L’accueil est maintenant sa propre page (/onboarding, une page par étape) au lieu d’une carte par-dessus chaque page, et chaque étape a un bouton Précédent à côté de Suivant.
+fr: L’accueil est maintenant sa propre page (/onboarding, une page par étape) au lieu d’une carte par-dessus chaque page, et chaque étape a un bouton Précédent à côté de Suivant.
 
 ## Retro
 
