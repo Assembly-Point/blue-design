@@ -10,3 +10,5 @@
 2026-12-17 claude: builder press/focus states (apps/builder/src/styles.css); vetos styles.css not touched (dirty, other agent)
 2026-12-17 claude: removed the green left accent bar on active menu rows (packages/ui/src/theme.css)
 2026-12-17 claude: removed the coloured left stripe on Vetos cards (apps/vetos/src/styles.css)
+- 2026-12-17 claude: popup blur slider now wins over auto economy mode (packages/ui/src/backdrop.tsx, theme.css)
+2026-12-17 claude: vetos press and hover-on-selected states (apps/vetos/src/styles.css)
