@@ -24,3 +24,6 @@ Duration: 10 min; Verified how: build + browser pane dark desktop; Wasted time o
 
 ## Update 20:35
 Added live side-by-side demos (LiveDemos.tsx, shadcn-look.css): shadcn look recreated in CSS, not the real package. Checked dark, light, phone. Not done: MUI/Chakra/Ant demos.
+
+## Update 20:45
+Three Sonnet agents added demos/MoreComponents.tsx (7 shadcn rows), Mui.tsx, Antd.tsx, Chakra.tsx, LookParts.tsx + look css. Checked dark, light, no overflow. Biome leaves a few noDescendingSpecificity CSS warnings. Mui.tsx is 303 lines.
