@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- A new Assistant demo page with a chat box whose shimmering magic outline lights up while you type, speak or wait.
+  fr: Nouvelle page de démo Assistant avec une boîte de discussion dont le contour magique scintille quand vous écrivez, parlez ou attendez.
 - Input fields can show a listening orb at their end, glowing with your voice next to the magic outline.
   fr: Les champs de saisie peuvent afficher une orbe d’écoute à leur extrémité, qui brille avec votre voix à côté du contour magique.
 - Spinners hold still and grow while you hover them and run for a moment when you click or tap (the heart stays big, then pumps), and the radar sweep now points where your cursor points.

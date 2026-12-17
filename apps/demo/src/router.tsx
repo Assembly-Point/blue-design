@@ -4,6 +4,7 @@ import {
   createRouter,
   lazyRouteComponent,
 } from '@tanstack/react-router';
+import { Assistant } from './Assistant';
 import { Layout } from './Layout';
 import { NotFound } from './NotFound';
 import { Showcase } from './Showcase';
@@ -14,6 +15,7 @@ const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFou
 const routeTree = rootRoute.addChildren([
   createRoute({ getParentRoute: () => rootRoute, path: '/', component: Showcase }),
   createRoute({ getParentRoute: () => rootRoute, path: '/sync', component: SyncDemo }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/assistant', component: Assistant }),
   createRoute({
     getParentRoute: () => rootRoute,
     path: '/3d',

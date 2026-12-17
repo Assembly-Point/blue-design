@@ -8,7 +8,7 @@ import {
   useTheme,
 } from '@apds/ui';
 import { Link, Outlet, useNavigate } from '@tanstack/react-router';
-import { Bell, BookOpen, ListChecks, Moon, Search, Shapes, WifiOff } from 'lucide-react';
+import { Bell, BookOpen, ListChecks, Moon, Search, Shapes, Sparkles, WifiOff } from 'lucide-react';
 import { itemsStore } from './store';
 
 export function Layout() {
@@ -27,6 +27,12 @@ export function Layout() {
       label: 'Go to offline list',
       icon: <ListChecks className="size-4" />,
       run: () => void navigate({ to: '/sync' }),
+    },
+    {
+      id: 'assistant',
+      label: 'Go to assistant',
+      icon: <Sparkles className="size-4" />,
+      run: () => void navigate({ to: '/assistant' }),
     },
     { id: 'theme', label: 'Toggle theme', icon: <Moon className="size-4" />, run: toggleTheme },
     {
@@ -67,6 +73,11 @@ export function Layout() {
         <Link to="/sync" className="no-underline">
           <Button variant="ghost" icon={<ListChecks className="size-4" />}>
             Offline list
+          </Button>
+        </Link>
+        <Link to="/assistant" className="no-underline">
+          <Button variant="ghost" icon={<Sparkles className="size-4" />}>
+            Assistant
           </Button>
         </Link>
         <a href="/design/" className="no-underline">

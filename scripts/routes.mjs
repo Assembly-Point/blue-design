@@ -10,7 +10,7 @@ export const ROUTES = {
     'status',
     'urls',
   ],
-  '/design/demo': ['sync'],
+  '/design/demo': ['sync', 'assistant'],
 };
 
 // Renamed or guessed URLs keep working: [from, to]. Written to dist/_redirects as permanent redirects.
