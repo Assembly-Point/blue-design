@@ -1,21 +1,5 @@
-/**
- * NodeEditor.tsx: a visual node editor where the user wires boxes together by their pins.
- *
- * Context: the builder-style tool of @apds/charts, for flows such as "source feeds process feeds
- * output". Apps use it where people compose logic visually instead of writing it.
- * What it implements: nodes with input and output pins, wires drawn as curves, drag to move,
- * pan and zoom (through ZoomPan and zoom.ts), a minimap, and undo and redo. Rules live in
- * graphModel.ts: connect refuses a link that would make a loop (wouldCycle) and explains why,
- * and every change is committed to a history so undo always works.
- * Why the model is separate: the rules are pure functions, so they are tested without the canvas.
- * Gotcha: at small zoom levels labels fade out (detailAt), so the editor shows dots, then titles,
- * then full nodes as the user zooms in. EditorTone picks a calm or coloured look per kind.
- */
-// biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
-import { Maximize2, Redo2, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  bounds,
   commit,
   connect,
   detailAt,
@@ -23,7 +7,6 @@ import {
   type GNode,
   type Graph,
   history,
-  type Kind,
   moveNode,
   NODE_W,
   nodeHeight,
@@ -36,78 +19,12 @@ import {
   wirePath,
 } from './graphModel';
 import { useResizeObserver } from './hooks';
-import { seriesColor } from './palette';
+import { HEAD_H, KIND_COLOR, Minimap } from './NodeMinimap';
+import { NodeToolbar } from './NodeToolbar';
 import { ZoomPan } from './ZoomPan';
 import { type View, zoomAt } from './zoom';
 
-const KIND_COLOR: Record<Kind, string> = {
-  source: seriesColor(0),
-  process: seriesColor(2),
-  output: seriesColor(1),
-};
-
-const HEAD_H = 26;
-
 export type EditorTone = 'calm' | 'colored';
-
-function Minimap({
-  graph,
-  view,
-  size,
-  onGo,
-}: {
-  graph: Graph;
-  view: View;
-  size: { width: number; height: number };
-  onGo: (wx: number, wy: number) => void;
-}) {
-  const b = bounds(graph.nodes);
-  const pad = 40;
-  const W = 132;
-  const H = 88;
-  const s = Math.min(W / (b.w + pad * 2), H / (b.h + pad * 2));
-  const ox = -b.x + pad + (W / s - b.w - pad * 2) / 2;
-  const oy = -b.y + pad + (H / s - b.h - pad * 2) / 2;
-  const vx = -view.x / view.k;
-  const vy = -view.y / view.k;
-  return (
-    <svg
-      width={W}
-      height={H}
-      role="img"
-      aria-label="Minimap. Click to move the view."
-      className="absolute bottom-2 right-2 rounded border border-[var(--ap-border)] bg-[var(--ap-bg)]"
-      style={{ opacity: 0.92 }}
-      onPointerDown={(e) => {
-        e.stopPropagation();
-        const r = e.currentTarget.getBoundingClientRect();
-        onGo((e.clientX - r.left) / s - ox, (e.clientY - r.top) / s - oy);
-      }}
-    >
-      {graph.nodes.map((n) => (
-        <rect
-          key={n.id}
-          x={(n.x + ox) * s}
-          y={(n.y + oy) * s}
-          width={NODE_W * s}
-          height={nodeHeight(n) * s}
-          fill={KIND_COLOR[n.kind]}
-          opacity={0.8}
-          rx={1}
-        />
-      ))}
-      <rect
-        x={(vx + ox) * s}
-        y={(vy + oy) * s}
-        width={(size.width / view.k) * s}
-        height={(size.height / view.k) * s}
-        fill="none"
-        stroke="var(--ap-text)"
-        strokeWidth={1.5}
-      />
-    </svg>
-  );
-}
 
 /**
  * Node graph viewer/editor. Pan (drag), zoom (Ctrl+wheel, pinch, + / -), pins and wires,
@@ -197,46 +114,15 @@ export function NodeEditor({
     : g.nodes;
   const nodeById = (id: string) => (drag ? nodes.find((n) => n.id === id) : byId.get(id));
 
-  const btn =
-    'apc-focus inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
+  ('apc-focus inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40');
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="flex items-center gap-1" role="toolbar" aria-label="Graph tools">
-        {!readOnly && (
-          <>
-            <button
-              type="button"
-              className={btn}
-              aria-label="Undo"
-              disabled={!hist.past.length}
-              onClick={doUndo}
-            >
-              <Undo2 size={15} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className={btn}
-              aria-label="Redo"
-              disabled={!hist.future.length}
-              onClick={doRedo}
-            >
-              <Redo2 size={15} aria-hidden="true" />
-            </button>
-          </>
-        )}
-        <button type="button" className={btn} aria-label="Zoom in" onClick={() => zoomBy(1.25)}>
-          <ZoomIn size={15} aria-hidden="true" />
-        </button>
-        <button type="button" className={btn} aria-label="Zoom out" onClick={() => zoomBy(0.8)}>
-          <ZoomOut size={15} aria-hidden="true" />
-        </button>
-        <button type="button" className={btn} aria-label="Fit to view" onClick={fit}>
-          <Maximize2 size={15} aria-hidden="true" />
-        </button>
-        <span role="status" className="ml-2 text-xs text-[var(--ap-text-muted)]">
-          {pending ? 'Pick an input pin to finish the wire (Esc cancels)' : msg}
-        </span>
-      </div>
+      <NodeToolbar
+        {...{ readOnly, onZoom: zoomBy, onFit: fit, onUndo: doUndo, onRedo: doRedo }}
+        canUndo={hist.past.length > 0}
+        canRedo={hist.future.length > 0}
+        status={pending ? 'Pick an input pin to finish the wire (Esc cancels)' : msg}
+      />
       <ZoomPan
         label="Node graph"
         zoomed
