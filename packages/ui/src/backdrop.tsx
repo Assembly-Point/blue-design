@@ -87,7 +87,11 @@ export const useBackdrop = create<BackdropState>()(
     {
       name: 'apds.backdrop',
       version: 1,
-      storage: createJSONStorage(() => localAdapter()),
+      storage: createJSONStorage(() => ({
+        getItem: (k) => localAdapter().getItem(k),
+        setItem: (k, v) => void localAdapter().setItem(k, v),
+        removeItem: (k) => localAdapter().removeItem(k),
+      })),
       partialize: (s) => ({ blur: s.blur, dim: s.dim }),
       onRehydrateStorage: () => (s) => {
         if (s) apply(s.blur, s.dim, s.blur !== BACKDROP_DEFAULTS.blur);
