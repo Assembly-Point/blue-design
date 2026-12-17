@@ -1,7 +1,7 @@
 # Changelog
+
 - Added a Soundboard drum rack at the top of the audio page, with pads for click, tap, toggle on and toggle off.
   fr: Ajout d’une table de batterie Soundboard en haut de la page audio, avec des tampons pour clic, tap, bascule activée et bascule désactivée.
-
 
 - The Builder, the demo, the charts, the 3D viewport and more wiki pages are now fully translated and follow the page language; the hard-coded text check now covers the apps too.
   fr: Le Builder, la démo, les graphiques, la vue 3D et d’autres pages du wiki sont maintenant entièrement traduits et suivent la langue de la page; la vérification du texte codé en dur couvre aussi les apps.
