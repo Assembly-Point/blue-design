@@ -28,7 +28,7 @@ export const MAP = {
   normal: 'dur',
 };
 // Same name under the new prefix.
-const SAME = /^(chart-|backdrop-|topbar-h|bar$|animation-scale|pearl|magic-angle|glass-alpha)/;
+const SAME = /^(chart-|backdrop-|topbar-h|bar$|animation-scale|pearl|outline-angle|glass-alpha)/;
 
 const rename = (name) => (name in MAP ? MAP[name] : SAME.test(name) ? name : null);
 

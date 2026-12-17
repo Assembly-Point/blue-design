@@ -188,12 +188,12 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
         e.add({
           x,
           y,
-          vx: rand(-90, 90),
-          vy: rand(-260, -60),
+          vx: rand(-50, 50),
+          vy: rand(-160, -50),
           gy: -20,
-          drag: 1.2,
-          life: rand(1, 2.2),
-          size: rand(3, 6),
+          drag: 1.6,
+          life: rand(1.6, 3),
+          size: rand(1.6, 2.8),
           endSize: 0.2,
           sway: 30,
           shape: 'glow',
@@ -202,17 +202,17 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
       }
     },
     ambient: {
-      rate: (w) => w / 45,
+      rate: (w) => w / 70,
       warm: 5,
       spawn: (e, w) => {
-        const vy = -rand(40, 120);
+        const vy = -rand(30, 90);
         e.add({
           x: rand(0, w),
           y: e.h + 10,
           vy,
           gy: -5,
-          life: rand(3, 6),
-          size: rand(6, 14),
+          life: rand(4, 7),
+          size: rand(1.4, 2.6),
           endSize: 0.2,
           sway: rand(15, 45),
           swayF: rand(1, 2.5),
@@ -235,15 +235,15 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
           gy: -25,
           drag: 0.9,
           life: rand(1.6, 3),
-          size: rand(8, 28),
+          size: rand(8, 22),
           sway: 25,
-          shape: 'ring',
+          shape: 'bubble',
           color: pick(['#7fc8ff', '#9affc8', '#c59aff']),
         });
       }
     },
     ambient: {
-      rate: (w) => w / 80,
+      rate: (w) => w / 150,
       warm: 6,
       spawn: (e, w) => {
         const vy = -rand(25, 70);
@@ -252,10 +252,10 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
           y: e.h + 20,
           vy,
           life: (e.h + 60) / -vy,
-          size: rand(8, 30),
+          size: rand(8, 26),
           sway: rand(10, 30),
           swayF: rand(0.8, 1.8),
-          shape: 'ring',
+          shape: 'bubble',
           color: pick(['#7fc8ff', '#9affc8', '#c59aff']),
         });
       },
@@ -332,7 +332,7 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
     label: 'Fireflies',
     use: 'Night, calm, something alive.',
     burst(e, x, y, k) {
-      for (let i = 0; i < n(10, k); i++) {
+      for (let i = 0; i < n(6, k); i++) {
         const a = rand(0, 6.28);
         const v = rand(15, 70);
         e.add({
@@ -342,16 +342,17 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
           vy: Math.sin(a) * v,
           drag: 1,
           life: rand(2, 3.5),
-          size: rand(10, 20),
+          size: rand(2.5, 4),
           sway: 20,
           swayF: 2,
+          blink: rand(2, 4),
           shape: 'glow',
           color: '#f3ff7a',
         });
       }
     },
     ambient: {
-      rate: (w, h) => (w * h) / 60000,
+      rate: (w, h) => (w * h) / 260000,
       warm: 4,
       spawn: (e, w, h) => {
         const a = rand(0, 6.28);
@@ -361,9 +362,10 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
           vx: Math.cos(a) * 12,
           vy: Math.sin(a) * 12,
           life: rand(4, 8),
-          size: rand(10, 20),
+          size: rand(2, 3.5),
           sway: rand(15, 30),
           swayF: rand(0.6, 1.6),
+          blink: rand(2, 4),
           shape: 'glow',
           color: pick(['#f3ff7a', '#b8ff7a']),
         });
