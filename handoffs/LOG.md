@@ -32,3 +32,4 @@
   2026-12-17 claude: every side panel folder opens a /section/<id> page (SectionPage.tsx, nav.tsx, router.tsx, scripts/routes.mjs)
   2026-12-17 claude: agents now work on agent/<slug> branches and merge by PR (no push to main): CLAUDE.md, AGENTS.md
 - 2026-12-17 claude: independent verification report and 5 verify handoffs (docs/VERIFICATION-REPORT.md); biome format fix 2c24e02.
+- 2026-12-17 claude: roadmap statuses and Verification group updated from docs/VERIFICATION-REPORT.md (site/roadmap.json, CHANGELOG.md).
