@@ -1,3 +1,4 @@
+import { defineNested } from '@apds/i18n/core';
 import {
   Bot,
   ChevronDown,
@@ -14,12 +15,12 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
-import { Btn, card, frosted, type Lang, pick, tk } from '../kit';
+import { Btn, card, frosted, type Lang, tk } from '../kit';
 import type { AssistantController } from './store';
 import { AVATARS, type Length, type Persona, type ReplyLanguage, type Tone } from './types';
 import type { Voice } from './voice';
 
-export const assistantMessages = {
+export const assistantMessages = defineNested('systems.assistant', {
   fr: {
     title: 'Assistant',
     placeholder: 'Posez une question',
@@ -96,7 +97,7 @@ export const assistantMessages = {
     empty: 'No messages',
     thinking: 'Thinking',
   },
-};
+});
 
 const AVATAR_ICON: Record<string, React.ReactNode> = {
   sparkles: <Sparkles size={16} />,
@@ -142,7 +143,7 @@ function Chip<T extends string>({
 
 /** Style chips: tone, length, language, name, avatar. */
 export function PersonaChips({ assistant, lang = 'fr' }: AssistantProps) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const p = useStore(assistant.store, (s) => s.persona);
   const set = (x: Partial<Persona>) => assistant.setPersona(x);
   const row = { display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' } as const;
@@ -226,7 +227,7 @@ export function VoiceConsent({
   lang?: Lang;
   onChange?: () => void;
 }) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const [pct, setPct] = useState<number | null>(null);
   const [, bump] = useState(0);
   if (voice.load === 'unsupported')
@@ -279,7 +280,7 @@ function Transcript({
   voice,
   lang,
 }: Required<Pick<AssistantProps, 'assistant' | 'lang'>> & { voice?: Voice }) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const messages = useStore(assistant.store, (s) => s.messages);
   const avatar = useStore(assistant.store, (s) => s.persona.avatar);
   const end = useRef<HTMLDivElement>(null);
@@ -341,7 +342,7 @@ function Composer({
   voice,
   lang,
 }: Required<Pick<AssistantProps, 'assistant' | 'lang'>> & { voice?: Voice }) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const draft = useStore(assistant.store, (s) => s.draft);
   const busy = useStore(assistant.store, (s) => s.busy);
   const [listening, setListening] = useState<(() => void) | null>(null);
@@ -402,7 +403,7 @@ function Composer({
 
 /** Variant "dock": bottom bar over the app, folds to one line, frosted. */
 export function AssistantDock({ assistant, voice, lang = 'fr' }: AssistantProps) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const open = useStore(assistant.store, (s) => s.open);
   const messages = useStore(assistant.store, (s) => s.messages);
   const [folded, setFolded] = useState(false);
@@ -464,7 +465,7 @@ export function AssistantDock({ assistant, voice, lang = 'fr' }: AssistantProps)
 
 /** Variant "rail": right side panel, persona chips inside; full height on desktop. */
 export function AssistantRail({ assistant, voice, lang = 'fr' }: AssistantProps) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const open = useStore(assistant.store, (s) => s.open);
   if (!open) return null;
   return (

@@ -1,6 +1,6 @@
 import { useMe, useSystemClient } from '@apds/system-client';
 import { LogIn } from 'lucide-react';
-import { useT } from './messages';
+import { useT } from './catalog';
 
 /**
  * Plain link to the Worker's login route, which redirects to Google (PKCE, state cookie).

@@ -13,7 +13,7 @@
  * instead of silently blank.
  */
 import { format, placeholders, type Values } from './format';
-import { LOCALES, type Locale } from './locale';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from './locale';
 
 export type Catalog<K extends string = string> = Record<K, string>;
 export interface Messages<K extends string = string> {
@@ -32,16 +32,51 @@ export function defineMessages<const F extends Record<string, string>>(
   return { fr, en } as Messages<Extract<keyof F, string>>;
 }
 
-/** Translate one key, falling back to French, then to the key itself. */
+type MissingHandler = (info: { key: string; locale: Locale; fallback: 'other' | 'key' }) => void;
+let onMissing: MissingHandler | undefined;
+const reported = new Set<string>();
+
+/** Hook called once per missing key and language (the shell logs it to the debug log). */
+export function setMissingKeyHandler(handler: MissingHandler | undefined): void {
+  onMissing = handler;
+  reported.clear();
+}
+
+function reportMissing(key: string, locale: Locale, fallback: 'other' | 'key'): void {
+  const id = `${locale}:${key}`;
+  if (reported.has(id)) return;
+  reported.add(id);
+  onMissing?.({ key, locale, fallback });
+}
+
+/** Translate one key, falling back to the other language, then to the key itself; logs once. */
 export function translate<K extends string>(
   messages: Messages<K>,
   locale: Locale,
   key: K,
   values?: Values,
 ): string {
-  const raw = messages[locale][key] ?? messages.fr[key];
+  let raw: string | undefined = messages[locale][key];
+  if (raw === undefined) {
+    const other = LOCALES.find((l) => l !== locale) ?? DEFAULT_LOCALE;
+    raw = messages[other][key];
+    reportMissing(key, locale, raw === undefined ? 'key' : 'other');
+  }
   return raw === undefined ? key : format(raw, values, locale);
 }
+
+const registry = new Map<string, Messages>();
+
+/** Register a package catalog under its name so the parity test and checks can find it. */
+export function registerCatalog<K extends string>(
+  name: string,
+  messages: Messages<K>,
+): Messages<K> {
+  registry.set(name, messages as Messages);
+  return messages;
+}
+
+export const registeredCatalogs = (): ReadonlyMap<string, Messages> => registry;
 
 export interface ParityIssue {
   key: string;

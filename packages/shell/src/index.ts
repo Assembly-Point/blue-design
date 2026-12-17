@@ -10,6 +10,7 @@ export {
 export { type Bus, MixerList, type MixerProps, MixerStrips, useMixer } from './AudioMixer';
 export { type BlogPost, buildRss, type FeedOptions, sortPosts } from './blog';
 export { CiPill, useCiRun } from './CiPill';
+export { type MsgKey, shellMessages, useT } from './catalog';
 export {
   type CiFetcher,
   type CiRun,
@@ -33,7 +34,6 @@ export { getFlags, setFlag, useFlags } from './flags';
 export { GoogleSignInButton } from './GoogleSignIn';
 export { AppShell, type AppShellProps, Widget } from './Layout';
 export { resizePanel, sizeForWidth, type TabDef, visibleTabs } from './layout-math';
-export { type Lang, LangContext, messages, useT } from './messages';
 export { effectiveGain, loadMixer, type MixerState, saveMixer } from './mixer';
 export { DockTabs, MobileNav, type NavItem, type TabItem, Tabs } from './Nav';
 export { Btn, Row, Switch } from './parts';

@@ -1,3 +1,4 @@
+import { defineNested } from '@apds/i18n/core';
 import {
   AlertTriangle,
   Bot,
@@ -13,7 +14,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useState } from 'react';
-import { Btn, card, type Lang, pick, tk } from '../kit';
+import { Btn, card, type Lang, tk } from '../kit';
 import type { Run, StepStatus } from './engine';
 import {
   connect,
@@ -25,7 +26,7 @@ import {
   type Workflow,
 } from './model';
 
-export const autoMessages = {
+export const autoMessages = defineNested('systems.automations', {
   fr: {
     run: 'Exécuter',
     remove: 'Retirer',
@@ -80,7 +81,7 @@ export const autoMessages = {
       skipped: 'Skipped',
     } as Record<StepStatus, string>,
   },
-};
+});
 
 const CAT: Record<NodeCategory, { color: string; icon: React.ReactNode }> = {
   trigger: { color: '#8270db', icon: <Zap size={16} /> },
@@ -144,7 +145,7 @@ function ErrorLine({ error, lang }: { error: WireError | null; lang: Lang }) {
       }}
     >
       <AlertTriangle size={14} aria-hidden />
-      {pick(autoMessages, lang).errors[error]}
+      {autoMessages.at(lang).errors[error]}
     </p>
   );
 }
@@ -152,7 +153,7 @@ function ErrorLine({ error, lang }: { error: WireError | null; lang: Lang }) {
 /** Variant "steps": linear list by level, easiest on phones. */
 export function WorkflowSteps(p: WorkflowEditorProps) {
   const lang = p.lang ?? 'fr';
-  const m = pick(autoMessages, lang);
+  const m = autoMessages.at(lang);
   const w = useWiring(p);
   const byId = new Map(p.workflow.nodes.map((n) => [n.id, n]));
   const lv = levels(p.workflow);
@@ -235,7 +236,7 @@ const H = 44;
 /** Variant "graph": SVG canvas with wires; nodes are keyboard-focusable buttons. */
 export function WorkflowGraph(p: WorkflowEditorProps) {
   const lang = p.lang ?? 'fr';
-  const m = pick(autoMessages, lang);
+  const m = autoMessages.at(lang);
   const w = useWiring(p);
   const lv = levels(p.workflow);
   const pos = new Map<string, { x: number; y: number }>();
@@ -332,7 +333,7 @@ export interface RunHistoryProps {
 
 /** Run history: newest first, per-step status and attempts. */
 export function RunHistoryList({ runs, lang = 'fr' }: RunHistoryProps) {
-  const m = pick(autoMessages, lang);
+  const m = autoMessages.at(lang);
   if (runs.length === 0) return <p style={{ color: tk('mute') }}>{m.noRuns}</p>;
   return (
     <section aria-label={m.runs} style={{ ...card, display: 'grid', gap: 8 }}>

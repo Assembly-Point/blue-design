@@ -13,5 +13,8 @@
   "peerDependencies": {
     "react": "*",
     "react-dom": "*"
+  },
+  "dependencies": {
+    "@apds/i18n": "*"
   }
 }

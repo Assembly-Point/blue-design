@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { MSG, pick } from './i18n';
+import { msg, useLang } from './i18n';
 import { clampToViewport, type MenuItem } from './logic';
 import { comboParts, isMac } from './shortcuts';
 import { btnStyle, font, kbdStyle, overlayStyle, panelStyle, T } from './tokens';
@@ -352,12 +352,13 @@ export interface KebabProps {
 }
 
 /** Variant 3: inline kebab button that opens the menu under itself, flipping at the edges. */
-export function KebabMenu({ items, label, lang = 'en' }: KebabProps) {
+export function KebabMenu({ items, label, lang: forced }: KebabProps) {
+  const lang = useLang(forced);
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const [at, setAt] = useState({ x: 0, y: 0 });
   const close = useCallback(() => setOpen(false), []);
-  const text = label ?? pick(MSG.more, lang);
+  const text = label ?? msg('more', lang);
   return (
     <>
       <button

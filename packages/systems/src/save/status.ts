@@ -1,3 +1,4 @@
+import { defineNested } from '@apds/i18n/core';
 import type { BrowserState, TargetKind, TargetStatus } from './types';
 
 export type SaveTargets = Partial<Record<TargetKind, TargetStatus>>;
@@ -46,7 +47,7 @@ export function saveLabel(browser: BrowserState, targets: SaveTargets = NO_TARGE
   return { key: browser === 'dirty' ? 'dirty' : 'savedBrowser', tone: 'ok' };
 }
 
-export const saveMessages = {
+export const saveMessages = defineNested('systems.save', {
   fr: {
     failed: 'Échec de la sauvegarde',
     needsAccess: 'Accès requis',
@@ -93,4 +94,4 @@ export const saveMessages = {
     drive: 'Google Drive',
     off: 'Off',
   },
-};
+});

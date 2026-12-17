@@ -1,3 +1,4 @@
+import type { Locale } from '@apds/i18n/core';
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 
 const ROLE: Record<string, string> = {
@@ -71,12 +72,7 @@ export function Btn({ icon, primary, pressed, children, style, ...rest }: BtnPro
   );
 }
 
-export type Lang = 'fr' | 'en';
-
-/** Pick a message set: `pick(msgs, lang).key`. */
-export function pick<T>(m: { fr: T; en: T }, lang: Lang): T {
-  return m[lang] ?? m.en;
-}
+export type Lang = Locale;
 
 export interface VariantMeta {
   id: string;

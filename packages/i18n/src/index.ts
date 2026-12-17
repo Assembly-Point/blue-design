@@ -12,6 +12,7 @@
  */
 export {
   createI18n,
+  currentLocale,
   I18nProvider,
   type I18nProviderProps,
   type TProps,
@@ -43,7 +44,11 @@ export {
   type Messages,
   type ParityIssue,
   parityIssues,
+  registerCatalog,
+  registeredCatalogs,
+  setMissingKeyHandler,
   translate,
 } from './messages';
+export { defineNested, type NestedMessages, type Tree } from './nested';
 export { frTypography } from './typography';
 export { uiMessages } from './ui-messages';

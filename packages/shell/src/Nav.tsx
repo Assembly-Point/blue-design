@@ -1,7 +1,7 @@
 import { ChevronDown, MoreHorizontal, X } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import { useT } from './catalog';
 import { type TabDef, visibleTabs } from './layout-math';
-import { useT } from './messages';
 import { Btn } from './parts';
 import './shell.css';
 

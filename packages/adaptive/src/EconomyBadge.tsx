@@ -10,8 +10,8 @@
 
 import { type ReactNode, useEffect, useState } from 'react';
 import { BatteryLeaf } from './BatteryLeaf';
+import { currentLang, modeName, msg } from './catalog';
 import { useAdaptive } from './hooks';
-import { currentLang, MSG, modeName, t } from './messages';
 import { AdaptivePerformancePanel } from './Panel';
 
 /** Shows only while economy is active. Click opens the panel. */
@@ -26,7 +26,7 @@ export function EconomyBadge({ onOpen }: { onOpen?: () => void }) {
         type="button"
         className="apds-econ"
         aria-expanded={onOpen ? undefined : open}
-        aria-label={t(MSG.badge, lang)}
+        aria-label={msg('badge', lang)}
         onClick={() => (onOpen ? onOpen() : setOpen((o) => !o))}
       >
         <BatteryLeaf size={18} />
@@ -50,8 +50,8 @@ export function EconomyButton({ onOpen }: { onOpen?: () => void }) {
         className="apds-econ apds-econ--icon"
         aria-pressed={on}
         aria-expanded={onOpen ? undefined : open}
-        aria-label={t(MSG.open, lang)}
-        title={t(MSG.open, lang)}
+        aria-label={msg('open', lang)}
+        title={msg('open', lang)}
         onClick={() => (onOpen ? onOpen() : setOpen((o) => !o))}
       >
         <BatteryLeaf size={20} />

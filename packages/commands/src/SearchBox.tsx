@@ -1,6 +1,6 @@
 import { Search, X } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
-import { type Lang, MSG, pick, useLang } from './i18n';
+import { type Lang, msg, useLang } from './i18n';
 import { font, T } from './tokens';
 
 export interface SearchBoxProps {
@@ -28,7 +28,7 @@ export function SearchBox({
   lang,
 }: SearchBoxProps) {
   const current = useLang(lang);
-  const ph = placeholder ?? pick(MSG.search, current);
+  const ph = placeholder ?? msg('search', current);
   return (
     <div
       style={{
@@ -70,8 +70,8 @@ export function SearchBox({
       {value && (
         <button
           type="button"
-          aria-label={pick(MSG.clearSearch, current)}
-          title={pick(MSG.clearSearch, current)}
+          aria-label={msg('clearSearch', current)}
+          title={msg('clearSearch', current)}
           onClick={() => onChange('')}
           style={{
             display: 'inline-flex',

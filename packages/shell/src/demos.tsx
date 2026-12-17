@@ -1,3 +1,4 @@
+import { I18nProvider, type Locale } from '@apds/i18n/core';
 import { BarChart3, Settings as Cog, FileText, Home, Users } from 'lucide-react';
 import { useState } from 'react';
 import { CreditsCarousel, CreditsRoll, Licenses } from './About';
@@ -5,8 +6,6 @@ import { type Bus, MixerList, MixerStrips, useMixer } from './AudioMixer';
 import { CiPill } from './CiPill';
 import type { CiFetcher } from './ci-progress';
 import { AppShell, Widget } from './Layout';
-import type { Lang } from './messages';
-import { LangContext } from './messages';
 import { MobileNav, type NavItem, Tabs } from './Nav';
 import { type SettingsProps, SettingsWindow } from './Settings';
 import { Splash } from './Splash';
@@ -88,9 +87,9 @@ const ABOUT = {
 
 export function DemoSettings({ variant }: { variant: SettingsProps['variant'] }) {
   const [section, setSection] = useState<SectionId>('appearance');
-  const [lang, setLang] = useState<Lang>('fr');
+  const [lang, setLang] = useState<Locale>('fr');
   return (
-    <LangContext.Provider value={lang}>
+    <I18nProvider initialLocale={lang} key={lang} persist={false}>
       <SettingsWindow
         variant={variant}
         section={section}
@@ -101,7 +100,7 @@ export function DemoSettings({ variant }: { variant: SettingsProps['variant'] })
         shortcuts={[{ action: 'Palette', keys: 'Ctrl+K' }]}
         wipe={{ databases: ['apds'], localKeyPrefixes: ['ap.'] }}
       />
-    </LangContext.Provider>
+    </I18nProvider>
   );
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { toChartMotion, toThreeQuality } from './adapters';
+import { reasonText } from './catalog';
 import {
   AdaptiveController,
   NEUTRAL_ENV,
@@ -10,7 +11,6 @@ import {
 } from './controller';
 import { applyToRoot, type RootLike } from './dom';
 import { FrameSampler } from './frames';
-import { reasonText } from './messages';
 import { perfProfile } from './profile';
 import { collectSignals, gpuSignal, recommend } from './signals';
 import { parseStored, readStored, STORAGE_KEY, serializeStored, writeStored } from './storage';

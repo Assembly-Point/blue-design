@@ -1,17 +1,18 @@
+import { defineNested } from '@apds/i18n/core';
 import { Languages, Monitor, Moon, Sun } from 'lucide-react';
 import { useMemo } from 'react';
-import { Btn, pick } from '../kit';
-import { Onboarding } from './Onboarding';
+import { Btn } from '../kit';
 import { markOnboardingDone } from './coldStart';
-import { type OnboardingLang, onboardingSteps } from './steps';
+import { Onboarding } from './Onboarding';
 import { type OnboardingStore, readProgress, resetProgress, saveProgress } from './progress';
+import { type OnboardingLang, onboardingSteps } from './steps';
 
 export type ThemeChoice = 'auto' | 'light' | 'dark';
 
-const flowMessages = {
+const flowMessages = defineNested('systems.onboardingFlow', {
   fr: { light: 'Clair', dark: 'Sombre', auto: 'Auto', langHint: 'Langue de l’interface' },
   en: { light: 'Light', dark: 'Dark', auto: 'Auto', langHint: 'Interface language' },
-};
+});
 
 export interface OnboardingFlowProps {
   lang: OnboardingLang;
@@ -37,7 +38,7 @@ export function OnboardingFlow({
   doneKey,
 }: OnboardingFlowProps) {
   const steps = useMemo(() => onboardingSteps(lang), [lang]);
-  const m = pick(flowMessages, lang);
+  const m = flowMessages.at(lang);
   const initialStep = store ? readProgress(store, progressKey, steps.length) : 0;
   const themeOptions: [ThemeChoice, string, typeof Sun][] = [
     ['light', m.light, Sun],
@@ -53,11 +54,26 @@ export function OnboardingFlow({
   };
   const children = [
     undefined,
-    <div key="lang" role="group" aria-label={m.langHint} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-      <Btn primary={lang === 'fr'} pressed={lang === 'fr'} icon={<Languages size={16} />} onClick={() => onLang('fr')}>
+    <div
+      key="lang"
+      role="group"
+      aria-label={m.langHint}
+      style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}
+    >
+      <Btn
+        primary={lang === 'fr'}
+        pressed={lang === 'fr'}
+        icon={<Languages size={16} />}
+        onClick={() => onLang('fr')}
+      >
         Français
       </Btn>
-      <Btn primary={lang === 'en'} pressed={lang === 'en'} icon={<Languages size={16} />} onClick={() => onLang('en')}>
+      <Btn
+        primary={lang === 'en'}
+        pressed={lang === 'en'}
+        icon={<Languages size={16} />}
+        onClick={() => onLang('en')}
+      >
         English
       </Btn>
     </div>,

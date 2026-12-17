@@ -1,52 +1,94 @@
-import { useEffect, useState } from 'react';
+/**
+ * i18n.ts: the commands package's own strings and the language hook its panels use
+ *
+ * Context: strings are declared with defineMessages from @apds/i18n and registered, so one parity
+ * test covers them. The language comes from the app's I18nProvider (useLocale); a panel may force
+ * one with its lang prop. Command labels supplied by apps stay {fr, en} pairs read with localized().
+ */
+import {
+  currentLocale,
+  defineMessages,
+  type Locale,
+  registerCatalog,
+  translate,
+  useLocale,
+} from '@apds/i18n/core';
 
-export type Lang = 'fr' | 'en';
+export type Lang = Locale;
 export type Text = { fr: string; en: string };
 
-export const detectLang = (): Lang => {
-  if (typeof document === 'undefined') return 'en';
-  const l = document.documentElement.lang || navigator.language || 'en';
-  return l.toLowerCase().startsWith('fr') ? 'fr' : 'en';
-};
+export const commandsMessages = registerCatalog(
+  'commands',
+  defineMessages(
+    {
+      noMatch: 'Aucun résultat',
+      search: 'Rechercher une commande',
+      close: 'Fermer',
+      clearSearch: 'Effacer la recherche',
+      undo: 'Annuler',
+      redo: 'Rétablir',
+      history: 'Historique',
+      before: 'Avant',
+      after: 'Après',
+      shortcuts: 'Raccourcis clavier',
+      record: 'Appuyez sur une combinaison',
+      reset: 'Réinitialiser',
+      conflict: 'Déjà utilisé par',
+      swap: 'Remplacer',
+      cancel: 'Annuler',
+      more: 'Plus d’actions',
+      askAi: 'Demander à l’IA',
+      searching: 'Recherche…',
+      start: 'État initial',
+      compare: 'Comparer',
+      noChange: 'Aucune différence',
+      all: 'Tout',
+      filterText: 'Filtrer les étapes',
+      dateFrom: 'Du',
+      dateTo: 'Au',
+    },
+    {
+      noMatch: 'No match',
+      search: 'Search commands',
+      close: 'Close',
+      clearSearch: 'Clear search',
+      undo: 'Undo',
+      redo: 'Redo',
+      history: 'History',
+      before: 'Before',
+      after: 'After',
+      shortcuts: 'Keyboard shortcuts',
+      record: 'Press a combination',
+      reset: 'Reset',
+      conflict: 'Already used by',
+      swap: 'Replace',
+      cancel: 'Cancel',
+      more: 'More actions',
+      askAi: 'Ask AI',
+      searching: 'Searching…',
+      start: 'Initial state',
+      compare: 'Compare',
+      noChange: 'No difference',
+      all: 'All',
+      filterText: 'Filter steps',
+      dateFrom: 'From',
+      dateTo: 'To',
+    },
+  ),
+);
 
-export const pick = (t: Text | string, lang: Lang) => (typeof t === 'string' ? t : t[lang]);
+export type MsgKey = keyof typeof commandsMessages.fr;
 
-/** Current UI language, following <html lang>. */
+/** One of this package's strings in a language (the current one by default). */
+export const msg = (key: MsgKey, lang: Lang = currentLocale()): string =>
+  translate(commandsMessages, lang, key);
+
+/** A label an app supplies as a {fr, en} pair (or a plain string). */
+export const localized = (t: Text | string, lang: Lang): string =>
+  typeof t === 'string' ? t : t[lang];
+
+/** The language to render in: the forced one, else the app's current locale. */
 export function useLang(forced?: Lang): Lang {
-  const [lang, setLang] = useState<Lang>(forced ?? detectLang());
-  useEffect(() => {
-    if (forced) return setLang(forced);
-    const mo = new MutationObserver(() => setLang(detectLang()));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    return () => mo.disconnect();
-  }, [forced]);
-  return lang;
+  const { locale } = useLocale();
+  return forced ?? locale;
 }
-
-export const MSG = {
-  noMatch: { fr: 'Aucun résultat', en: 'No match' },
-  search: { fr: 'Rechercher une commande', en: 'Search commands' },
-  close: { fr: 'Fermer', en: 'Close' },
-  clearSearch: { fr: 'Effacer la recherche', en: 'Clear search' },
-  undo: { fr: 'Annuler', en: 'Undo' },
-  redo: { fr: 'Rétablir', en: 'Redo' },
-  history: { fr: 'Historique', en: 'History' },
-  before: { fr: 'Avant', en: 'Before' },
-  after: { fr: 'Après', en: 'After' },
-  shortcuts: { fr: 'Raccourcis clavier', en: 'Keyboard shortcuts' },
-  record: { fr: 'Appuyez sur une combinaison', en: 'Press a combination' },
-  reset: { fr: 'Réinitialiser', en: 'Reset' },
-  conflict: { fr: 'Déjà utilisé par', en: 'Already used by' },
-  swap: { fr: 'Remplacer', en: 'Replace' },
-  cancel: { fr: 'Annuler', en: 'Cancel' },
-  more: { fr: 'Plus d’actions', en: 'More actions' },
-  askAi: { fr: 'Demander à l’IA', en: 'Ask AI' },
-  searching: { fr: 'Recherche…', en: 'Searching…' },
-  start: { fr: 'État initial', en: 'Initial state' },
-  compare: { fr: 'Comparer', en: 'Compare' },
-  noChange: { fr: 'Aucune différence', en: 'No difference' },
-  all: { fr: 'Tout', en: 'All' },
-  filterText: { fr: 'Filtrer les étapes', en: 'Filter steps' },
-  dateFrom: { fr: 'Du', en: 'From' },
-  dateTo: { fr: 'Au', en: 'To' },
-} satisfies Record<string, Text>;

@@ -1,6 +1,6 @@
 import { Music, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useT } from './messages';
+import { useT } from './catalog';
 import {
   loadMixer,
   type MixerState,

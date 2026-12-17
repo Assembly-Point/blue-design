@@ -1,7 +1,7 @@
 import { ExternalLink, Trash2, Undo2, X } from 'lucide-react';
 import { useState } from 'react';
+import { type Lang, msg, useLang } from './catalog';
 import { useStore } from './hooks';
-import { type Lang, MSG, useLang } from './messages';
 import { toasts as shared, type Toast, type ToastStore } from './toasts';
 import { Btn, cx, LevelIcon, levelColor, muted, surface } from './ui';
 
@@ -21,8 +21,8 @@ function Dismiss({ store, t, lang }: { store: ToastStore; t: Toast; lang: Lang }
   return (
     <Btn
       iconOnly
-      aria-label={MSG.close[lang]}
-      title={MSG.close[lang]}
+      aria-label={msg('close', lang)}
+      title={msg('close', lang)}
       icon={<X className="size-4" aria-hidden />}
       className="border-transparent"
       onClick={() => store.dismiss(t.id)}
@@ -193,14 +193,14 @@ export function ToastHost({
             <span
               className={cx(surface, 'rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums')}
             >
-              +{hidden} {MSG.more[lang]}
+              +{hidden} {msg('more', lang)}
             </span>
           )}
           {list.length >= 2 && (
             <Btn
               iconOnly
-              aria-label={MSG.dismissAll[lang]}
-              title={MSG.dismissAll[lang]}
+              aria-label={msg('dismissAll', lang)}
+              title={msg('dismissAll', lang)}
               icon={<Trash2 className="size-4" aria-hidden />}
               className="border-transparent"
               onClick={() => {

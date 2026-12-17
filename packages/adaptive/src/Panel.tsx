@@ -26,18 +26,17 @@ import {
 } from 'lucide-react';
 import { getAdaptive } from './adaptive';
 import { BatteryLeaf } from './BatteryLeaf';
-import { WEAK_DEVICE } from './controller';
-import { useAdaptive } from './hooks';
 import {
   currentLang,
-  EFFECT_LABEL,
-  MSG,
+  effectLabel,
   modeName,
+  msg,
   reasonText,
-  SIGNAL_NAME,
-  t,
+  signalName,
   valueText,
-} from './messages';
+} from './catalog';
+import { WEAK_DEVICE } from './controller';
+import { useAdaptive } from './hooks';
 import { EFFECT_KEYS, type EffectKey, type PerfMode, type PerfPref, type Signal } from './types';
 
 const MODE_ICON: Record<PerfMode, (p: { size?: number }) => React.ReactNode> = {
@@ -69,10 +68,10 @@ export function ModeSwitch({ compact = false }: { compact?: boolean }) {
   const s = useAdaptive();
   const lang = currentLang();
   const c = getAdaptive();
-  const label = (p: PerfPref) => (p === 'auto' ? t(MSG.auto, lang) : modeName(p, lang));
+  const label = (p: PerfPref) => (p === 'auto' ? msg('auto', lang) : modeName(p, lang));
   return (
     <fieldset className="apds-adp__seg">
-      <legend className="apds-adp__sr">{t(MSG.mode, lang)}</legend>
+      <legend className="apds-adp__sr">{msg('mode', lang)}</legend>
       {PREFS.map((p) => (
         <label key={p} className="apds-adp__btn" title={compact ? label(p) : undefined}>
           <input
@@ -97,7 +96,7 @@ export function DeviceSimulator() {
   const c = getAdaptive();
   return (
     <fieldset className="apds-adp__actions apds-adp__bare">
-      <legend className="apds-adp__sr">{t(MSG.simulate, lang)}</legend>
+      <legend className="apds-adp__sr">{msg('simulate', lang)}</legend>
       <button
         type="button"
         className="apds-adp__btn apds-adp__btn--line"
@@ -105,7 +104,7 @@ export function DeviceSimulator() {
         onClick={() => c.simulate(WEAK_DEVICE)}
       >
         <Smartphone size={16} aria-hidden />
-        <span>{t(MSG.weak, lang)}</span>
+        <span>{msg('weak', lang)}</span>
       </button>
       <button
         type="button"
@@ -114,7 +113,7 @@ export function DeviceSimulator() {
         onClick={() => c.simulate(null)}
       >
         <Activity size={16} aria-hidden />
-        <span>{t(MSG.normal, lang)}</span>
+        <span>{msg('normal', lang)}</span>
       </button>
     </fieldset>
   );
@@ -128,7 +127,7 @@ export function UndoStrip() {
     <div className="apds-adp__undo" role="status">
       <ModeIcon mode={s.undo.to} size={16} />
       <span>
-        {t(MSG.switched, lang)} {modeName(s.undo.to, lang).toLowerCase()}
+        {msg('switched', lang)} {modeName(s.undo.to, lang).toLowerCase()}
       </span>
       <button
         type="button"
@@ -136,7 +135,7 @@ export function UndoStrip() {
         onClick={() => getAdaptive().undoAuto()}
       >
         <Undo2 size={16} aria-hidden />
-        <span>{t(MSG.undo, lang)}</span>
+        <span>{msg('undo', lang)}</span>
       </button>
     </div>
   );
@@ -146,11 +145,11 @@ export function SignalList() {
   const s = useAdaptive();
   const lang = currentLang();
   return (
-    <ul className="apds-adp__list" aria-label={t(MSG.signals, lang)}>
+    <ul className="apds-adp__list" aria-label={msg('signals', lang)}>
       {s.recommendation.signals.map((g) => (
         <li key={g.id} className="apds-adp__row">
           <span className="apds-adp__dot" data-level={level(g)} aria-hidden />
-          <span>{t(SIGNAL_NAME[g.id], lang)}</span>
+          <span>{signalName(g.id, lang)}</span>
           <span className="apds-adp__mute">{valueText(g, lang)}</span>
         </li>
       ))}
@@ -164,7 +163,7 @@ export function EffectToggles() {
   const c = getAdaptive();
   return (
     <fieldset className="apds-adp__bare">
-      <legend className="apds-adp__sr">{t(MSG.effects, lang)}</legend>
+      <legend className="apds-adp__sr">{msg('effects', lang)}</legend>
       {EFFECT_KEYS.map((k) => {
         const Icon = EFFECT_ICON[k];
         return (
@@ -175,7 +174,7 @@ export function EffectToggles() {
               onChange={(e) => c.setEffect(k, e.target.checked)}
             />
             <Icon size={16} aria-hidden />
-            <span>{t(EFFECT_LABEL[k], lang)}</span>
+            <span>{effectLabel(k, lang)}</span>
           </label>
         );
       })}
@@ -191,11 +190,11 @@ export function WhyList() {
     <details className="apds-adp__why">
       <summary>
         <Activity size={16} aria-hidden />
-        {t(MSG.why, lang)}
+        {msg('why', lang)}
       </summary>
-      {s.pref !== 'auto' && <p className="apds-adp__mute">{t(MSG.whyYou, lang)}</p>}
+      {s.pref !== 'auto' && <p className="apds-adp__mute">{msg('whyYou', lang)}</p>}
       {reasons.length === 0 ? (
-        <p className="apds-adp__mute">{t(MSG.whyNone, lang)}</p>
+        <p className="apds-adp__mute">{msg('whyNone', lang)}</p>
       ) : (
         <ul className="apds-adp__list">
           {reasons.map((r) => (
@@ -215,7 +214,7 @@ export function Fps() {
   const lang = currentLang();
   return (
     <span className="apds-adp__mute" aria-live="off">
-      {t(MSG.fps, lang)}: {s.frames ? Math.round(s.frames.fps) : t(MSG.measuring, lang)}
+      {msg('fps', lang)}: {s.frames ? Math.round(s.frames.fps) : msg('measuring', lang)}
     </span>
   );
 }
@@ -231,7 +230,7 @@ export function Heading() {
       <div>
         <h3>{modeName(s.mode, lang)}</h3>
         <div className="apds-adp__sub">
-          {s.pref === 'auto' ? t(MSG.chosenAuto, lang) : t(MSG.chosenByYou, lang)}
+          {s.pref === 'auto' ? msg('chosenAuto', lang) : msg('chosenByYou', lang)}
         </div>
       </div>
       <Fps />
@@ -244,14 +243,14 @@ export function AdaptivePerformancePanel({ simulator = false }: { simulator?: bo
   const s = useAdaptive();
   const lang = currentLang();
   return (
-    <section className="apds-adp" data-mode={s.mode} aria-label={t(MSG.title, lang)}>
+    <section className="apds-adp" data-mode={s.mode} aria-label={msg('title', lang)}>
       <Heading />
       <UndoStrip />
       <ModeSwitch />
       {simulator && <DeviceSimulator />}
-      <h4>{t(MSG.signals, lang)}</h4>
+      <h4>{msg('signals', lang)}</h4>
       <SignalList />
-      <h4>{t(MSG.effects, lang)}</h4>
+      <h4>{msg('effects', lang)}</h4>
       <EffectToggles />
       <WhyList />
       <div className="apds-adp__actions">
@@ -261,7 +260,7 @@ export function AdaptivePerformancePanel({ simulator = false }: { simulator?: bo
           onClick={() => getAdaptive().reset()}
         >
           <RotateCcw size={16} aria-hidden />
-          <span>{t(MSG.reset, lang)}</span>
+          <span>{msg('reset', lang)}</span>
         </button>
       </div>
     </section>

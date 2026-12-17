@@ -1,6 +1,6 @@
 import { Loader2, SkipForward } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
-import { useT } from './messages';
+import { useT } from './catalog';
 import { Btn } from './parts';
 import './shell.css';
 

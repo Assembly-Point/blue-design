@@ -7,8 +7,8 @@ import {
   useRef,
   useState,
 } from 'react';
+import { useT } from './catalog';
 import { clamp, resizePanel, sizeForWidth, type WidgetSize } from './layout-math';
-import { useT } from './messages';
 import { Btn } from './parts';
 import './shell.css';
 

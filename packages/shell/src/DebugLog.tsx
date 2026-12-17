@@ -1,8 +1,8 @@
 import { useCopy } from '@apds/ui';
 import { Check, ClipboardCopy, Trash2 } from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';
+import { useT } from './catalog';
 import { appLog, copyForAi, filterByLevel, formatLine, LEVELS, type LogLevel } from './debug-log';
-import { useT } from './messages';
 import { Btn } from './parts';
 import './shell.css';
 

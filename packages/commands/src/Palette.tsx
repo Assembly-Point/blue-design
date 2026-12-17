@@ -2,7 +2,7 @@ import { CornerDownLeft, Search, Sparkles, X } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Kbd } from './ContextMenu';
 import { highlightRuns, rank } from './fuzzy';
-import { type Lang, MSG, pick, useLang } from './i18n';
+import { type Lang, msg, useLang } from './i18n';
 import { type PaletteItem, type PaletteMode, type PaletteSource, parseQuery } from './logic';
 import { btnStyle, font, kbdStyle, overlayStyle, panelStyle, T } from './tokens';
 
@@ -196,9 +196,9 @@ function ResultList({
         maxHeight: 'min(60vh, 420px)',
       }}
     >
-      {pal.busy && <div style={{ padding: 10, color: T.mute }}>{pick(MSG.searching, lang)}</div>}
+      {pal.busy && <div style={{ padding: 10, color: T.mute }}>{msg('searching', lang)}</div>}
       {!pal.busy && pal.shown.length === 0 && (
-        <div style={{ padding: 12, color: T.mute }}>{pick(MSG.noMatch, lang)}</div>
+        <div style={{ padding: 12, color: T.mute }}>{msg('noMatch', lang)}</div>
       )}
       {pal.isAi && (
         <div
@@ -211,7 +211,7 @@ function ResultList({
             alignItems: 'center',
           }}
         >
-          <Sparkles size={14} aria-hidden /> {pick(MSG.askAi, lang)}
+          <Sparkles size={14} aria-hidden /> {msg('askAi', lang)}
         </div>
       )}
       {pal.shown.map((r, i) => {
@@ -295,7 +295,7 @@ function Chips({
       {p.scopes?.length ? (
         <>
           <button type="button" style={chip(pal.scope === null)} onClick={() => pal.setScope(null)}>
-            {pick(MSG.all, lang)}
+            {msg('all', lang)}
           </button>
           {p.scopes.map((s) => (
             <button
@@ -336,7 +336,7 @@ function SearchField({
   p: PaletteProps;
   lang: Lang;
 }) {
-  const ph = p.placeholder ?? pick(MSG.search, lang);
+  const ph = p.placeholder ?? msg('search', lang);
   return (
     <div
       style={{
@@ -378,7 +378,7 @@ function SearchField({
       />
       <button
         type="button"
-        aria-label={pick(MSG.close, lang)}
+        aria-label={msg('close', lang)}
         onClick={p.onClose}
         style={{
           ...btnStyle,
@@ -446,7 +446,7 @@ export function SpotlightPalette(p: PaletteProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={pick(MSG.search, lang)}
+        aria-label={msg('search', lang)}
         style={{ ...panelStyle, width: 'min(560px, 94vw)', overflow: 'hidden' }}
       >
         <SearchField pal={pal} p={p} lang={lang} />
@@ -466,7 +466,7 @@ export function TopBarPalette(p: PaletteProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={pick(MSG.search, lang)}
+        aria-label={msg('search', lang)}
         style={{
           ...panelStyle,
           width: 'min(900px, 100vw)',
@@ -492,7 +492,7 @@ export function SheetPalette(p: PaletteProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={pick(MSG.search, lang)}
+        aria-label={msg('search', lang)}
         style={{
           ...panelStyle,
           width: 'min(640px, 100vw)',

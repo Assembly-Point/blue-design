@@ -8,8 +8,9 @@
     "./variants": "./src/variants.ts"
   },
   "dependencies": {
-    "lucide-react": "^1.94.0",
-    "@apds/commands": "*"
+    "@apds/commands": "*",
+    "@apds/i18n": "*",
+    "lucide-react": "^1.94.0"
   },
   "peerDependencies": {
     "react": "*",

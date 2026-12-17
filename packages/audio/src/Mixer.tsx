@@ -22,9 +22,9 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef } from 'react';
+import { detectLang, type Lang, type MsgKey, t } from './catalog';
 import type { AudioEngine } from './engine';
 import { getAudio, useAudioSettings } from './hooks';
-import { detectLang, type Lang, type MsgKey, t } from './messages';
 import {
   BPM_MAX,
   BPM_MIN,

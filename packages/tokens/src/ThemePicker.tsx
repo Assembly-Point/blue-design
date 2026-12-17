@@ -1,4 +1,6 @@
+import type { Locale } from '@apds/i18n/core';
 import type { ComponentType, ReactNode } from 'react';
+import { type MessageKey, useTokensT } from './catalog';
 import {
   AutoIcon,
   CheckIcon,
@@ -9,7 +11,6 @@ import {
   SunIcon,
   TextSizeIcon,
 } from './icons';
-import { type Locale, type MessageKey, t } from './messages';
 import { useTheme, useUnits } from './react';
 import { MODES, type Mode, SCALES, SKINS, type Skin } from './theme';
 import { UNITS } from './units';
@@ -86,14 +87,14 @@ function Swatch({ skin }: { skin: Skin }) {
 
 export function ThemePicker({
   variant = 'chips',
-  locale = 'fr',
+  locale,
 }: {
   variant?: PickerVariant;
   locale?: Locale;
 }) {
   const theme = useTheme();
   const { units, setUnits } = useUnits();
-  const tr = (k: MessageKey) => t(locale, k);
+  const tr = useTokensT(locale);
   const skinOptions: Opt<Skin>[] = SKINS.map((s) => ({
     value: s,
     label: tr(`skin.${s}` as MessageKey),

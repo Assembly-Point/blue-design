@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type Lang, type MsgKey, msg, useLang } from './catalog';
 import { useStore } from './hooks';
 import {
   filterInbox,
@@ -23,7 +24,6 @@ import {
   noFilter,
   relativeTime,
 } from './inbox';
-import { type Lang, MSG, type MsgKey, useLang } from './messages';
 import {
   type Level,
   type Notification,
@@ -123,7 +123,7 @@ export function NotificationBell({
   onNavigate,
 }: Props) {
   const lang = useLang(forced);
-  const t = (k: MsgKey) => MSG[k][lang];
+  const t = (k: MsgKey) => msg(k, lang);
   const list = useStore(store);
   const unread = list.filter((n) => !n.read).length;
   const [open, setOpen] = useState(false);

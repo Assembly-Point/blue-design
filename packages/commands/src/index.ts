@@ -9,7 +9,7 @@
  * palettes (Spotlight, TopBar, Sheet and the PaletteHost that opens them), search (SearchBox,
  * HighlightText, fuzzy matching), history (undo, redo, timeline and diff views), shortcuts (combo
  * parsing, conflict finding, the cheat sheet and the rebind panel), the command registry itself,
- * and the labels helper (MSG, useLang) that picks French or English text.
+ * and the labels helper (commandsMessages, useLang) that picks French or English text.
  * Gotcha: this file only re-exports, so importing it has no side effects.
  */
 export type { ContextMenuProps, ContextTrigger } from './ContextMenu';
@@ -36,7 +36,7 @@ export {
   timeline,
   undo,
 } from './history';
-export { type Lang, MSG, useLang } from './i18n';
+export { commandsMessages, type Lang, localized, useLang } from './i18n';
 export {
   clampToViewport,
   itemsFromRegistry,

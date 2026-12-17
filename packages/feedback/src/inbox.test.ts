@@ -111,7 +111,7 @@ describe('relativeTime', () => {
     expect(relativeTime(now - 5 * 60000, now, 'en')).toBe('5 minutes ago');
     expect(relativeTime(now - 5 * 60000, now, 'fr')).toBe('il y a 5 minutes');
     expect(relativeTime(now - 3 * 3600000, now, 'en')).toBe('3 hours ago');
-    expect(relativeTime(now - 10000, now, 'fr')).toBe("À l'instant");
+    expect(relativeTime(now - 10000, now, 'fr')).toBe('À l’instant');
   });
 });
 

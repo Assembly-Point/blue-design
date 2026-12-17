@@ -1,7 +1,7 @@
 import { Keyboard, RotateCcw, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Kbd } from './ContextMenu';
-import { type Lang, MSG, pick, useLang } from './i18n';
+import { type Lang, msg, useLang } from './i18n';
 import { type CommandRegistry, labelOf } from './registry';
 import { eventToCombo, isEditable, type ShortcutMap } from './shortcuts';
 import { btnStyle, font, overlayStyle, panelStyle, T } from './tokens';
@@ -64,15 +64,15 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
 
   return (
     <section
-      aria-label={pick(MSG.shortcuts, lang)}
+      aria-label={msg('shortcuts', lang)}
       style={{ ...panelStyle, width: 'min(560px, 100%)', padding: 12 }}
     >
       <header style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
         <Keyboard size={18} aria-hidden />
-        <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>{pick(MSG.shortcuts, lang)}</h2>
+        <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>{msg('shortcuts', lang)}</h2>
         <button type="button" style={btnStyle} onClick={() => map.reset()}>
           <RotateCcw size={16} aria-hidden />
-          {pick(MSG.reset, lang)}
+          {msg('reset', lang)}
         </button>
       </header>
       {clash && (
@@ -90,8 +90,7 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
           }}
         >
           <span style={{ flex: 1, minWidth: 160 }}>
-            <Kbd combo={clash.combo} /> {pick(MSG.conflict, lang)}{' '}
-            <strong>{name(clash.other)}</strong>
+            <Kbd combo={clash.combo} /> {msg('conflict', lang)} <strong>{name(clash.other)}</strong>
           </span>
           <button
             type="button"
@@ -101,11 +100,11 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
               setClash(null);
             }}
           >
-            {pick(MSG.swap, lang)}
+            {msg('swap', lang)}
           </button>
           <button type="button" style={btnStyle} onClick={() => setClash(null)}>
             <X size={16} aria-hidden />
-            {pick(MSG.cancel, lang)}
+            {msg('cancel', lang)}
           </button>
         </div>
       )}
@@ -150,11 +149,11 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
                     borderColor: recording ? T.acc : T.line,
                   }}
                 >
-                  {recording ? pick(MSG.record, lang) : b ? <Kbd combo={b} /> : '-'}
+                  {recording ? msg('record', lang) : b ? <Kbd combo={b} /> : '-'}
                 </button>
                 <button
                   type="button"
-                  aria-label={pick(MSG.reset, lang)}
+                  aria-label={msg('reset', lang)}
                   disabled={!map.isCustom(c.id)}
                   onClick={() => map.reset(c.id)}
                   style={{
@@ -202,7 +201,7 @@ export function CheatSheet({ registry, map, open, onClose, lang: forced }: Cheat
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={pick(MSG.shortcuts, lang)}
+        aria-label={msg('shortcuts', lang)}
         onKeyDown={(e) => e.key === 'Escape' && onClose()}
         style={{
           ...panelStyle,
@@ -214,12 +213,12 @@ export function CheatSheet({ registry, map, open, onClose, lang: forced }: Cheat
       >
         <header style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
           <Keyboard size={18} aria-hidden />
-          <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>{pick(MSG.shortcuts, lang)}</h2>
+          <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>{msg('shortcuts', lang)}</h2>
           <button
             type="button"
             // biome-ignore lint/a11y/noAutofocus: lands focus inside the dialog
             autoFocus
-            aria-label={pick(MSG.close, lang)}
+            aria-label={msg('close', lang)}
             onClick={onClose}
             style={{ ...btnStyle, width: 36, padding: 0, justifyContent: 'center' }}
           >
