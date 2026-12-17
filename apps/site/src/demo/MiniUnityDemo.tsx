@@ -127,7 +127,11 @@ export default function MiniUnityDemo() {
           defaultSize={30}
           min={18}
           max={42}
-          start={<Hierarchy items={rows} selectedId={selectedId} onSelect={setSelectedId} />}
+          start={
+            <div className="h-[34vh] md:h-full">
+              <Hierarchy items={rows} selectedId={selectedId} onSelect={setSelectedId} />
+            </div>
+          }
           end={
             <SplitPane
               id="mini-unity-inner"
@@ -143,7 +147,12 @@ export default function MiniUnityDemo() {
                     label={t('Site.MiniUnity.Scene.Label')}
                   >
                     <PickerProvider selected={selectedId} onChange={setSelectedId}>
-                      <PhysicsBodies bodies={sim.live} playing={playing} colors={colors} />
+                      <PhysicsBodies
+                        bodies={sim.live}
+                        playing={playing}
+                        colors={colors}
+                        selectedId={selectedId}
+                      />
                     </PickerProvider>
                     <OrbitControls makeDefault />
                   </Scene>

@@ -23,16 +23,23 @@ export interface PhysicsBodiesProps {
   playing?: boolean;
   /** Colour per body id. Bodies without an entry use the default grey. */
   colors?: Record<string, string>;
+  /** The selected body id. It also glows, so the selection reads at a distance. */
+  selectedId?: string | null;
+  /** Glow colour of the selected body. */
+  highlight?: string;
 }
 
 function BodyBox({
   body,
   color,
   outline,
+  glow,
 }: {
   body: PhysicsBody;
   color: string;
   outline: ReactNode;
+  /** Emissive colour while selected, or null. */
+  glow: string | null;
 }) {
   const mesh = useRef<THREE.Mesh>(null);
   useFrame(() => {
@@ -44,7 +51,13 @@ function BodyBox({
   return (
     <mesh ref={mesh} castShadow={!isStatic} receiveShadow>
       <boxGeometry args={body.size} />
-      <meshStandardMaterial color={color} roughness={isStatic ? 0.9 : 0.45} metalness={0.05} />
+      <meshStandardMaterial
+        color={color}
+        roughness={isStatic ? 0.9 : 0.45}
+        metalness={0.05}
+        emissive={glow ?? '#000000'}
+        emissiveIntensity={glow ? 0.35 : 0}
+      />
       {outline}
     </mesh>
   );
@@ -53,7 +66,13 @@ function BodyBox({
 const DEFAULT_COLOR = '#8a9aa6';
 
 /** Physics boxes that can be picked, and advanced in time while `playing` is true. */
-export function PhysicsBodies({ bodies, playing = false, colors = {} }: PhysicsBodiesProps) {
+export function PhysicsBodies({
+  bodies,
+  playing = false,
+  colors = {},
+  selectedId = null,
+  highlight = '#7cf2c4',
+}: PhysicsBodiesProps) {
   const latest = useRef(bodies);
   latest.current = bodies;
   const accumulator = useRef(0);
@@ -71,7 +90,12 @@ export function PhysicsBodies({ bodies, playing = false, colors = {} }: PhysicsB
       {bodies.map((body) => (
         <Pickable key={body.id} id={body.id}>
           {(outline) => (
-            <BodyBox body={body} color={colors[body.id] ?? DEFAULT_COLOR} outline={outline} />
+            <BodyBox
+              body={body}
+              color={colors[body.id] ?? DEFAULT_COLOR}
+              outline={outline}
+              glow={body.id === selectedId ? highlight : null}
+            />
           )}
         </Pickable>
       ))}
