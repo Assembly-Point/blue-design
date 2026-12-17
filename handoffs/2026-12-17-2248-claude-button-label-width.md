@@ -29,7 +29,7 @@ Alex (voice): when a button label changes ("Copy for AI" to "Copied"), the layou
 ## Changelog line
 
 Buttons keep their size when their label changes (Copy for AI becoming Copied): the text shrinks or is cut instead, so the buttons around it no longer jump.
-  fr: Les boutons gardent leur taille quand leur texte change (Copier pour l’IA devenant Copié) : le texte rétrécit ou est coupé au lieu de faire bouger les boutons autour.
+fr: Les boutons gardent leur taille quand leur texte change (Copier pour l’IA devenant Copié) : le texte rétrécit ou est coupé au lieu de faire bouger les boutons autour.
 
 ## Retro
 
