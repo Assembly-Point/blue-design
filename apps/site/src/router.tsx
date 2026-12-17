@@ -8,6 +8,7 @@ import { NotFound } from './NotFound';
 import { Components, Elements, Philosophy, Systems } from './pages';
 import { Roadmap } from './Roadmap';
 import { Status } from './Status';
+import { Urls } from './Urls';
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });
 
@@ -22,6 +23,7 @@ const routeTree = rootRoute.addChildren([
   page('/systems', Systems),
   page('/roadmap', Roadmap),
   page('/status', Status),
+  page('/urls', Urls),
 ]);
 
 // Real paths (no #): every page is a URL. The build writes one index.html per route and the Worker serves a real 404 for the rest.

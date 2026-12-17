@@ -407,6 +407,22 @@
    "g": "Foundation",
    "t": "Themed scrollbars everywhere (follow skin, light/dark, yellow filter)",
    "s": "doing"
+  },
+  {
+   "g": "App shell",
+   "t": "URL structure guide page with example tree",
+   "s": "done"
+  },
+  {
+   "g": "App shell",
+   "t": "Blog (/blog) with RSS for every app",
+   "s": "next",
+   "src": "good practice"
+  },
+  {
+   "g": "App shell",
+   "t": "sitemap.xml and robots.txt per app",
+   "s": "next"
   }
  ]
 }
