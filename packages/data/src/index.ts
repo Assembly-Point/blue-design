@@ -2,6 +2,15 @@ export * from './board-model';
 export { Calendar, type CalendarProps } from './Calendar';
 export { CardGrid } from './CardGrid';
 export { DataTable } from './DataTable';
+export { type DocumentLabels, Documents, type DocumentProps } from './Documents';
+export {
+  type DocumentState,
+  emptyDocument,
+  readDocument,
+  sanitizeHtml,
+  wordCount,
+  writeDocument,
+} from './document-model';
 export {
   type Bag,
   type ComponentMap,

@@ -1,12 +1,30 @@
 # Changelog
 
+- Popups: the background blur slider now works even when the device switched to economy mode on its own.
+  fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
 - The vetos gallery shows a "Sign in to save" link when you are not signed in as the owner, and keeps your decisions on this device until you are.
   fr: La galerie des vetos affiche « Se connecter pour enregistrer » quand vous n'êtes pas connecté comme propriétaire, et garde vos décisions sur cet appareil en attendant.
+- Vetos: the components panel is now the shared side panel: resize, collapse, sections per layer, hide and reorder, and a drawer on phones.
+  fr: Vetos : le panneau des composants est maintenant le panneau latéral commun : redimensionner, réduire, sections par couche, masquer et réorganiser, et un tiroir sur téléphone.
+- Economy mode: the leaf and battery icon now sits in the top bar of the site, the Builder, Vetos and every shell app; it is tinted while the device saves power and opens the performance panel.
+  fr: Mode économie : l'icône feuille et pile est maintenant dans la barre du haut du site, du Builder, de Vetos et de chaque application ; elle est teintée quand l'appareil économise et ouvre le panneau de performance.
+- Vetos tabs, chips, buttons and list rows now show press feedback, and selected rows still react to hover.
+  fr: Les onglets, pastilles, boutons et lignes de Vetos réagissent au clic, et les lignes choisies réagissent aussi au survol.
+- Particles: five nature presets (rain with splashes, shooting stars, aurora, golden dust, lightning), each as a burst or a continuous mood.
+  fr: Particules : cinq effets de nature (pluie avec éclaboussures, étoiles filantes, aurore, poussière dorée, éclair), chacun en rafale ou en ambiance continue.
+- The offline list has a Backups panel: save to this device or to your cloud account (signed in, private to you), back up now, and export the list as JSON.
+  fr: La liste hors ligne a un panneau Sauvegardes : enregistrer sur cet appareil ou dans votre compte infonuagique (connecté, privé pour vous), sauvegarder maintenant et exporter la liste en JSON.
+- Notification settings: a switch turns system notifications on or off. It asks for permission only when you click it, and says when they are not set up yet.
+  fr: Réglages des notifications : un interrupteur active ou désactive les notifications système. La permission n’est demandée qu’au clic, et le réglage indique quand il n’est pas encore configuré.
+- Notification settings: a switch turns system notifications on or off, even when the app is closed. It asks for permission only when you click it.
+  fr: Réglages des notifications : un interrupteur active ou désactive les notifications système, même lorsque l’application est fermée. La permission n’est demandée qu’au clic.
 - Every app now ships a sitemap.xml (its public pages) and a robots.txt (private settings and API kept out of search).
   fr: Chaque application publie maintenant un sitemap.xml (ses pages publiques) et un robots.txt (réglages et API privés exclus des moteurs de recherche).
 - Spinners are calmer: they no longer chase or run from the cursor. Rings spin faster as it nears, equalizer bars lean toward it, the bouncing ball jumps where it points, and a click kicks any spinner; the heart stays big and still on hover and pumps on click.
   fr: Les indicateurs de chargement sont plus calmes : ils ne poursuivent ni ne fuient plus le curseur. Les anneaux accélèrent à son approche, les barres de l’égaliseur se penchent vers lui, la balle rebondit à l’endroit visé et un clic donne une impulsion; le cœur reste gros et immobile au survol et bat au clic.
+- Yellow light filter: a warm overlay you can turn on, schedule (automatic start and end) and dim now also covers the Site, Builder and Vetos (set it in Settings, Appearance).
+  fr: Filtre de lumière jaune : une couche chaude qu’on peut activer, programmer (début et fin automatiques) et atténuer, couvre maintenant aussi le Site, le Builder et Vetos (réglage dans Paramètres, Apparence).
 - Entity data can now sync: local edits are recorded as upserts and removes, and a batch of changes is applied with full validation (a bad change leaves the data untouched).
   fr: Les données d’entités peuvent maintenant se synchroniser : les modifications locales sont enregistrées (ajouts, mises à jour, suppressions) et un lot de changements s'applique avec validation complète (un changement invalide laisse les données intactes).
 - First-run onboarding: welcome, language, appearance and a closing step (fr and en), opened once per session until finished or skipped; the splash bar can show known progress and stays static under reduced motion.

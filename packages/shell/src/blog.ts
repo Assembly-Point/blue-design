@@ -3,8 +3,8 @@
  *
  * Context: every APDS app follows the same URL tree, and /blog is part of it (release notes, how-tos,
  * RSS). The posts are data the app ships, and this file turns them into a sorted list and an RSS feed.
- * What it implements: BlogPost (title, date, body and link details), FeedOptions (the feed title, the
- * site address and language), sortPosts (newest first) and buildRss (an RSS document for the posts).
+ * What it implements: BlogPost (the post data), FeedOptions (the options the RSS feed needs), sortPosts
+ * (newest first) and buildRss (an RSS document for the posts).
  * Gotcha: `date` is ISO (YYYY-MM-DD) so it sorts as text. Any other date format sorts wrongly.
  */
 export interface BlogPost {

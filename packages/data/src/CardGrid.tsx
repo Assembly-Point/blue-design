@@ -1,3 +1,15 @@
+/**
+ * CardGrid.tsx: the same data as a DataTable, shown as cards for phones and narrow panels.
+ *
+ * Context: @apds/data gives every list one data model (columns, rows, sort, search, filters) and
+ * several views of it. A table is too wide for a phone, so CardGrid offers the card variant of
+ * the same props: one column of cards on a phone, more as the width grows.
+ * What it implements: CardGrid runs useDataTable, the shared state hook, and renders each row as
+ * a card with its first visible column as the title. Its sort control mirrors the table headers,
+ * so the two views stay in step.
+ * Gotcha: because the state comes from the same hook, the search box and sort are shared with
+ * the table, and the URL and saved preferences keep working unchanged.
+ */
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { cellContent, IconButton, SearchBox } from './table-parts';
 import { type DataTableProps, useDataTable } from './use-data-table';
