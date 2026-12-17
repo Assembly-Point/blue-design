@@ -1,16 +1,3 @@
-/**
- * messages.ts: the French and English text of the feedback kit (bell, inbox, toasts, confirms).
- *
- * Where it lives: packages/feedback. APDS UI text lives in message files, never hard-coded in
- * the components, so the kit follows the language of the page it runs in.
- *
- * What it gives you: MSG is the table of keys, each with a fr and an en string (the French
- * is written in Quebec French). currentLang() reads the page language, useLang(forced) is the
- * hook that re-renders when it changes, and tr(key, lang) looks a string up.
- *
- * Worth knowing: add a key to MSG in both languages at once. A missing language would show an
- * undefined string, and a native speaker should check any new French copy.
- */
 import { useEffect, useState } from 'react';
 
 export type Lang = 'fr' | 'en';

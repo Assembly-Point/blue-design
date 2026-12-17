@@ -1,17 +1,3 @@
-/**
- * Demos.tsx: live, clickable demos of every feedback component (toasts, bell, confirms,
- * sheets, async buttons, offline strip, push prompt, error block).
- *
- * Where it lives: packages/feedback. It is the test bed and showcase for the kit: the design
- * wiki and the variant list (variants.ts) render these demos so a person can try each state.
- *
- * What it gives you: one exported demo per component (ToastDemo, BellDemo, ConfirmSheetDemo
- * and so on). Each one uses its own small store, so clicking in a demo never changes the
- * real notifications of an app.
- *
- * Worth knowing: nothing in a production app imports this file. Keep demo-only data here,
- * not in the real components.
- */
 import { Bell, Copy, Plus, Shuffle, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { AsyncButton } from './AsyncButton';
