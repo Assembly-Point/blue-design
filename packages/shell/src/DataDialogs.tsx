@@ -14,14 +14,19 @@ import { Dialog } from '@apds/ui';
 import { Download, RotateCw, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import { useT } from './catalog';
-import { buildExport, type DataSource, type WipeTargets, wipeAll } from './data-ops';
+import {
+  buildExport,
+  collectExportFiles,
+  type DataSource,
+  type WipeTargets,
+  wipeAll,
+} from './data-ops';
+import { archiveExport } from './export-archive';
 import { Btn } from './parts';
 import './shell.css';
 
-function saveJson(name: string, obj: unknown): void {
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' }),
-  );
+function saveBytes(name: string, bytes: Uint8Array, type: string): void {
+  const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type }));
   const a = document.createElement('a');
   a.href = url;
   a.download = name;
@@ -56,7 +61,12 @@ export function ExportAllDialog({
           onClick={async () => {
             setBusy(true);
             const file = await buildExport(app, sources);
-            saveJson(`${app}-${file.exportedAt.slice(0, 10)}.json`, file);
+            const blobs = await collectExportFiles();
+            saveBytes(
+              `${app}-${file.exportedAt.slice(0, 10)}.zip`,
+              archiveExport(file, blobs),
+              'application/zip',
+            );
             setBusy(false);
             onClose();
           }}

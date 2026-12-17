@@ -23,8 +23,9 @@ import {
   useSwitchAccount,
 } from '@apds/system-client';
 import { ArrowRightLeft, LogOut, Monitor, ShieldCheck, Trash2 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { type MsgKey, useT } from './catalog';
+import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { GoogleSignInButton } from './GoogleSignIn';
 import { Btn } from './parts';
 import './security.css';
@@ -67,8 +68,24 @@ export function SecurityPanel() {
       <SessionsGroup t={t} />
       <div className="aps-security-actions">
         <SignOutButton t={t} />
+        <DeleteAccountButton t={t} />
       </div>
     </section>
+  );
+}
+
+function DeleteAccountButton({ t }: { t: T }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Btn
+        icon={<Trash2 size={16} />}
+        label={t('Menu.Settings.Security.Delete.Action')}
+        tone="danger"
+        onClick={() => setOpen(true)}
+      />
+      <DeleteAccountDialog open={open} onClose={() => setOpen(false)} />
+    </>
   );
 }
 

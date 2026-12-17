@@ -378,7 +378,6 @@ export function SidePanel({
           </div>
         </div>
       </div>
-      {/* biome-ignore lint/a11y/useSemanticElements: a draggable divider is a separator with a value */}
       <div
         role="separator"
         aria-orientation="vertical"

@@ -58,25 +58,6 @@ export const WIKI_TOPICS: DocTopic[] = [
     },
   },
   {
-    slug: 'systems',
-    group: 'wiki',
-    title: { fr: 'Systèmes', en: 'Systems' },
-    summary: {
-      fr: 'Les règles qui s’appliquent à tous les composants : mouvement, son, espace.',
-      en: 'The rules that apply to every component: motion, sound, spacing.',
-    },
-    body: {
-      fr: [
-        'Un système est une règle partagée par tous les composants : le mouvement, le son, la couleur ou l’espace entre les éléments. Il se règle une fois et profite partout.',
-        'Les systèmes respectent les préférences de l’utilisateur : mouvement réduit, mode économie d’énergie, thème clair ou sombre. Consultez la page Systèmes pour la liste complète.',
-      ],
-      en: [
-        'A system is a rule shared by every component: motion, sound, colour or the space between elements. Set it once and it applies everywhere.',
-        'Systems respect the user’s choices: reduced motion, economy mode, light or dark theme. See the Systems page for the full list.',
-      ],
-    },
-  },
-  {
     slug: 'themes',
     group: 'wiki',
     title: { fr: 'Thèmes et langue', en: 'Themes and language' },

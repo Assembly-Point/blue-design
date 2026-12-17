@@ -21,12 +21,14 @@ import {
 } from '@apds/ui';
 import { Check, PartyPopper, Wand2 } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
+import { useLandingT } from './catalog.landing';
 
 const H2 = ({ children }: { children: ReactNode }) => (
   <h2 className="mt-9 mb-1 text-xl font-semibold">{children}</h2>
 );
 
 export function ParticlesPage() {
+  const t = useLandingT();
   const [preset, setPreset] = useState<ParticlePreset>('confetti');
   const [ambient, setAmbient] = useState(false);
   const [intensity, setIntensity] = useState(1);
@@ -36,10 +38,11 @@ export function ParticlesPage() {
 
   return (
     <>
-      <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">Particles</h1>
+      <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">
+        {t('Site.Particles.Title')}
+      </h1>
       <p className="m-0 mb-6 max-w-[48rem] text-[1.0625rem] text-mute">
-        One system for every effect: local to a box or over the whole screen, a burst or a
-        continuous mood. Pick one, then click the stage.
+        {t('Site.Particles.Lead')}
       </p>
 
       <div className="flex flex-wrap gap-2">
@@ -78,7 +81,7 @@ export function ParticlesPage() {
             icon={<Wand2 className="size-4" />}
             onClick={() => setAmbient((v) => !v)}
           >
-            {ambient ? 'Stop the mood' : 'Keep it going'}
+            {ambient ? t('Site.Particles.Mood.Stop') : t('Site.Particles.Mood.Start')}
           </Button>
           <Button
             variant="primary"
@@ -90,10 +93,10 @@ export function ParticlesPage() {
               window.setTimeout(() => setDone(false), 1800);
             }}
           >
-            {done ? 'Done' : 'Over the whole screen'}
+            {done ? t('Site.Particles.Screen.Done') : t('Site.Particles.Screen.Action')}
           </Button>
           <label className="flex min-w-48 flex-1 items-center gap-2 text-sm text-mute">
-            Amount
+            {t('Site.Particles.Amount')}
             <input
               type="range"
               min={0.4}

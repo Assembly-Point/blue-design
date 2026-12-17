@@ -395,9 +395,9 @@ export function PreferencesForm({ value, onChange, lang = 'fr' }: PreferencesFor
       </Row>
       <Row icon={<Bell size={16} />} label={t('Profile.Notifications.Label')}>
         <Btn
-          pressed={value.notifications}
+          pressed={value.notifyToasts}
           icon={<Bell size={14} />}
-          onClick={() => onChange({ notifications: !value.notifications })}
+          onClick={() => onChange({ notifyToasts: !value.notifyToasts })}
         >
           {t('Profile.Notifications.Label')}
         </Btn>

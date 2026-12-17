@@ -1,5 +1,6 @@
 import '@fontsource-variable/lexend';
 
+export { Alert, type AlertProps, type AlertTone } from './Alert';
 export { Badge, type BadgeProps, type BadgeTone, type BadgeVariant } from './Badge';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
 export {
@@ -9,6 +10,8 @@ export {
   backdropVars,
   useBackdrop,
 } from './backdrop';
+export { Checkbox, type CheckboxProps } from './Checkbox';
+export { ColorPicker, type ColorPickerProps } from './ColorPicker';
 export { type CopyState, copyText, useCopy } from './clipboard';
 export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
@@ -52,6 +55,7 @@ export {
 export { ripple, sparkleBurst } from './ripple';
 export { Shimmer, type ShimmerProps } from './Shimmer';
 export { SidePanel, type SidePanelNode, type SidePanelProps } from './SidePanel';
+export { Skeleton, type SkeletonGroupProps, type SkeletonProps } from './Skeleton';
 export { Slider, type SliderProps } from './Slider';
 export {
   SPINNER_CURSOR,
@@ -71,6 +75,7 @@ export {
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { Switch, type SwitchProps } from './Switch';
 export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';
+export { Textarea, type TextareaProps } from './Textarea';
 export { ThemeToggle } from './ThemeToggle';
 export { useFlip } from './useFlip';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';

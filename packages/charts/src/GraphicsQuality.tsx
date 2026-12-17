@@ -57,7 +57,6 @@ function Segmented<T extends string | number | boolean>({
         {options.map((o) => {
           const on = o.value === value;
           return (
-            // biome-ignore lint/a11y/useSemanticElements: styled segmented radio
             <button
               key={String(o.value)}
               type="button"
