@@ -1,0 +1,168 @@
+import { type KeyboardEvent, useRef, useState } from 'react';
+import { ChartShell } from './ChartShell';
+import { heatColor } from './palette';
+import { clamp } from './zoom';
+
+export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+/** Normalise a day x hour grid to 0..1 (max-scaled). Empty or all-zero grids give zeros. */
+export function normaliseGrid(grid: number[][]): number[][] {
+  const max = Math.max(0, ...grid.flat());
+  return grid.map((row) => row.map((v) => (max > 0 ? Math.max(0, v) / max : 0)));
+}
+
+/** The busiest cell, for a one-line summary. */
+export function peakCell(grid: number[][]): { day: number; hour: number; value: number } | null {
+  let best: { day: number; hour: number; value: number } | null = null;
+  grid.forEach((row, day) =>
+    row.forEach((value, hour) => {
+      if (!best || value > best.value) best = { day, hour, value };
+    }),
+  );
+  return best;
+}
+
+const hh = (h: number) => `${String(h).padStart(2, '0')}:00`;
+
+/** 7 days x 24 hours. `cells` = filled squares; `dots` = area-scaled circles (readable in print). */
+export function Heatmap({
+  title,
+  grid,
+  variant = 'cells',
+  unit = '',
+}: {
+  title: string;
+  grid: number[][];
+  variant?: 'cells' | 'dots';
+  unit?: string;
+}) {
+  const norm = normaliseGrid(grid);
+  const [hot, setHot] = useState<[number, number] | null>(null);
+  const refs = useRef(new Map<string, SVGRectElement>());
+  const L = 34;
+  const T = 4;
+  const cw = 20;
+  const ch = 20;
+  const W = L + 24 * cw;
+  const H = T + 7 * ch + 18;
+  const peak = peakCell(grid);
+
+  const onKey = (e: KeyboardEvent, d: number, h: number) => {
+    const m: Record<string, [number, number]> = {
+      ArrowLeft: [0, -1],
+      ArrowRight: [0, 1],
+      ArrowUp: [-1, 0],
+      ArrowDown: [1, 0],
+    };
+    const mv = m[e.key];
+    if (!mv) return;
+    e.preventDefault();
+    const nd = clamp(d + mv[0], 0, 6);
+    const nh = clamp(h + mv[1], 0, 23);
+    refs.current.get(`${nd}-${nh}`)?.focus();
+  };
+
+  return (
+    <ChartShell
+      title={title}
+      table={{
+        columns: [
+          { key: 'day', label: 'Day' },
+          ...Array.from({ length: 24 }, (_, h) => ({ key: `h${h}`, label: `${h}`, numeric: true })),
+        ],
+        rows: grid.map((row, d) => ({
+          day: DAYS[d] ?? '',
+          ...Object.fromEntries(row.map((v, h) => [`h${h}`, v])),
+        })),
+      }}
+    >
+      <div className="relative">
+        <svg
+          className="apc-svg block w-full"
+          viewBox={`0 0 ${W} ${H}`}
+          role="img"
+          aria-label={`${title}${peak ? `, busiest ${DAYS[peak.day]} ${hh(peak.hour)}` : ''}`}
+        >
+          {DAYS.map((d, i) => (
+            <text key={d} x={L - 6} y={T + i * ch + ch / 2 + 4} textAnchor="end">
+              {d}
+            </text>
+          ))}
+          {[0, 6, 12, 18, 23].map((h) => (
+            <text key={h} x={L + h * cw + cw / 2} y={H - 4} textAnchor="middle">
+              {h}
+            </text>
+          ))}
+          {norm.map((row, d) =>
+            row.map((t, h) => {
+              const x = L + h * cw;
+              const y = T + d * ch;
+              const active = hot?.[0] === d && hot[1] === h;
+              return (
+                <g key={`${d}-${h}`}>
+                  {variant === 'cells' ? (
+                    <rect
+                      x={x + 1}
+                      y={y + 1}
+                      width={cw - 2}
+                      height={ch - 2}
+                      rx={3}
+                      fill={t > 0 ? heatColor(0.12 + t * 0.88) : 'var(--apds-line)'}
+                      fillOpacity={t > 0 ? 1 : 0.4}
+                    />
+                  ) : (
+                    <circle
+                      cx={x + cw / 2}
+                      cy={y + ch / 2}
+                      r={t > 0 ? 2 + Math.sqrt(t) * 7.5 : 1.5}
+                      fill={t > 0 ? heatColor(0.35 + t * 0.65) : 'var(--apds-line)'}
+                    />
+                  )}
+                  <rect
+                    ref={(el) => {
+                      if (el) refs.current.set(`${d}-${h}`, el);
+                    }}
+                    x={x}
+                    y={y}
+                    width={cw}
+                    height={ch}
+                    fill="transparent"
+                    stroke={active ? 'var(--apds-fg)' : 'none'}
+                    strokeWidth={2}
+                    tabIndex={d === 0 && h === 0 ? 0 : -1}
+                    aria-label={`${DAYS[d]} ${hh(h)}: ${grid[d]?.[h] ?? 0}${unit}`}
+                    onPointerEnter={() => setHot([d, h])}
+                    onPointerLeave={() => setHot(null)}
+                    onFocus={() => setHot([d, h])}
+                    onBlur={() => setHot(null)}
+                    onKeyDown={(e) => onKey(e, d, h)}
+                    className="apc-focus"
+                  />
+                </g>
+              );
+            }),
+          )}
+        </svg>
+        {hot && (
+          <div
+            role="status"
+            className="apc-tip"
+            style={{
+              top: 0,
+              left: `${clamp(((L + hot[1] * cw) / W) * 100, 0, 70)}%`,
+              marginTop: 0,
+            }}
+          >
+            <div className="font-medium">
+              {DAYS[hot[0]]} {hh(hot[1])}
+            </div>
+            <div className="tabular-nums">
+              {grid[hot[0]]?.[hot[1]] ?? 0}
+              {unit}
+            </div>
+          </div>
+        )}
+      </div>
+    </ChartShell>
+  );
+}

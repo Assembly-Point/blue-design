@@ -1,0 +1,118 @@
+import { type KeyboardEvent, type ReactNode, useEffect, useRef } from 'react';
+import { pinchDistance, wheelFactor, wheelZooms, zoomKey } from './zoom';
+
+export interface ZoomPanHandlers {
+  /** factor > 1 zooms in; anchor is the fraction (0..1) across the element. */
+  onZoom: (factor: number, anchorX: number, anchorY: number) => void;
+  /** Fractions of the element size; positive moves the content window right / down. */
+  onPan: (dxFrac: number, dyFrac: number) => void;
+  onReset: () => void;
+}
+
+/**
+ * Gesture wrapper: Ctrl/Meta + wheel and pinch zoom, drag pans, keys + - arrows 0 work when
+ * focused. A plain wheel is left alone so the page keeps scrolling.
+ */
+export function ZoomPan({
+  children,
+  label,
+  className,
+  zoomed,
+  onKey,
+  ...h
+}: ZoomPanHandlers & {
+  children: ReactNode;
+  label: string;
+  className?: string;
+  zoomed?: boolean;
+  /** Runs first; return true when the key was handled. */
+  onKey?: (e: KeyboardEvent) => boolean;
+}) {
+  const el = useRef<HTMLDivElement>(null);
+  const hRef = useRef(h);
+  hRef.current = h;
+  const pts = useRef(new Map<number, { x: number; y: number }>());
+  const last = useRef<{ x: number; y: number } | null>(null);
+  const pinch = useRef(0);
+
+  useEffect(() => {
+    const node = el.current;
+    if (!node) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!wheelZooms(e)) return;
+      e.preventDefault();
+      const r = node.getBoundingClientRect();
+      hRef.current.onZoom(
+        wheelFactor(e.deltaY),
+        (e.clientX - r.left) / (r.width || 1),
+        (e.clientY - r.top) / (r.height || 1),
+      );
+    };
+    node.addEventListener('wheel', onWheel, { passive: false });
+    return () => node.removeEventListener('wheel', onWheel);
+  }, []);
+
+  const rect = () => el.current?.getBoundingClientRect() ?? new DOMRect(0, 0, 1, 1);
+  const down = (e: React.PointerEvent) => {
+    pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    last.current = { x: e.clientX, y: e.clientY };
+    if (pts.current.size === 2) {
+      const [a, b] = [...pts.current.values()];
+      if (a && b) pinch.current = pinchDistance(a, b);
+    }
+  };
+  const move = (e: React.PointerEvent) => {
+    if (!pts.current.has(e.pointerId)) return;
+    pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const r = rect();
+    if (pts.current.size >= 2) {
+      const [a, b] = [...pts.current.values()];
+      if (!a || !b) return;
+      const d = pinchDistance(a, b);
+      if (pinch.current > 0 && d > 0)
+        h.onZoom(d / pinch.current, ((a.x + b.x) / 2 - r.left) / r.width, 0.5);
+      pinch.current = d;
+      return;
+    }
+    if (!zoomed || !last.current) return;
+    h.onPan(-(e.clientX - last.current.x) / r.width, -(e.clientY - last.current.y) / r.height);
+    last.current = { x: e.clientX, y: e.clientY };
+  };
+  const up = (e: React.PointerEvent) => {
+    pts.current.delete(e.pointerId);
+    pinch.current = 0;
+    last.current = pts.current.size === 1 ? { ...[...pts.current.values()][0]! } : null;
+  };
+  const key = (e: KeyboardEvent) => {
+    if (onKey?.(e)) {
+      e.preventDefault();
+      return;
+    }
+    const a = zoomKey(e.key);
+    if (!a) return;
+    e.preventDefault();
+    if (a.type === 'zoom') h.onZoom(a.factor, 0.5, 0.5);
+    else if (a.type === 'pan') h.onPan(a.dx, a.dy);
+    else h.onReset();
+  };
+
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a focusable gesture surface, no native equivalent
+    <div
+      ref={el}
+      role="group"
+      aria-label={`${label}. Ctrl and wheel to zoom, arrows to pan, 0 to reset.`}
+      tabIndex={0}
+      className={`apc-focus ${className ?? ''}`}
+      style={{ touchAction: zoomed ? 'none' : 'pan-y', cursor: zoomed ? 'grab' : undefined }}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={up}
+      onKeyDown={key}
+      onDoubleClick={() => h.onReset()}
+    >
+      {children}
+    </div>
+  );
+}

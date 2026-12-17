@@ -1,0 +1,38 @@
+/* Chart tokens. Categorical slots follow the validated dataviz palette (fixed order, never cycled).
+   Import after @apds/ui/theme.css: @import "@apds/charts/charts.css"; */
+:root {
+  --apds-chart-1: #338ced;
+  --apds-chart-2: #e76624;
+  --apds-chart-3: #00a888;
+  --apds-chart-4: #d28e05;
+  --apds-chart-5: #e24d8b;
+  --apds-chart-6: #0aac23;
+  --apds-chart-7: #9887ef;
+  --apds-chart-8: #eb6263;
+  --apds-chart-grid: #303030;
+  --apds-chart-axis: #474747;
+  --apds-chart-gap: var(--apds-panel);
+}
+:root[data-theme="light"] {
+  --apds-chart-1: #257de0;
+  --apds-chart-2: #f47230;
+  --apds-chart-3: #00b894;
+  --apds-chart-4: #f2a600;
+  --apds-chart-5: #ee7fac;
+  --apds-chart-6: #008a17;
+  --apds-chart-7: #6a4ce2;
+  --apds-chart-8: #ec4647;
+  --apds-chart-grid: #e7e7e7;
+  --apds-chart-axis: #c2c2c2;
+}
+.apc-svg text { fill: var(--apds-mute); font-size: 11px; font-family: inherit; }
+.apc-svg .apc-ink { fill: var(--apds-fg); }
+.apc-grid { stroke: var(--apds-chart-grid); stroke-width: 1; }
+.apc-axis { stroke: var(--apds-chart-axis); stroke-width: 1; }
+.apc-focus:focus-visible { outline: 2px solid var(--apds-acc); outline-offset: 2px; }
+.apc-tip {
+  position: absolute; pointer-events: none; z-index: 2; min-width: 8rem; max-width: 16rem;
+  background: var(--apds-bg); color: var(--apds-fg); border: 1px solid var(--apds-line);
+  border-radius: var(--apds-radius-sm); padding: 6px 8px; font-size: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+}

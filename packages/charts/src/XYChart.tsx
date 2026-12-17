@@ -1,0 +1,234 @@
+import { useMemo, useState } from 'react';
+import { ChartShell, Legend, MarkerGlyph } from './ChartShell';
+import { useResizeObserver } from './hooks';
+import { seriesColor } from './palette';
+import { extent, linearScale, nearestIndex, niceTicks, stack } from './scale';
+import type { XYData } from './types';
+import { clamp, panWindow, zoomWindow } from './zoom';
+import { ZoomPan } from './ZoomPan';
+
+export type XYKind = 'line' | 'area' | 'stack';
+
+const M = { l: 44, r: 12, t: 8, b: 24 };
+
+/** Line, area or stacked area with crosshair tooltip, legend toggles, zoom/pan and a table twin. */
+export function XYChart({
+  data,
+  kind = 'line',
+  height = 220,
+  zoomable = true,
+}: {
+  data: XYData;
+  kind?: XYKind;
+  height?: number;
+  zoomable?: boolean;
+}) {
+  const [ref, size] = useResizeObserver<HTMLDivElement>();
+  const [hidden, setHidden] = useState<Set<string>>(new Set());
+  const [cursor, setCursor] = useState<number | null>(null);
+  const full = useMemo<[number, number]>(() => extent(data.xs), [data.xs]);
+  const [win, setWin] = useState<[number, number]>(full);
+  const xLabel = data.xLabel ?? ((x: number) => String(x));
+  const yLabel = data.yLabel ?? ((y: number) => String(Math.round(y * 100) / 100));
+
+  const shown = data.series
+    .map((s, i) => ({ s, i }))
+    .filter(({ s }) => !hidden.has(s.id));
+  const w = size.width;
+  const pw = Math.max(0, w - M.l - M.r);
+  const ph = height - M.t - M.b;
+  const x = linearScale(win[0], win[1], M.l, M.l + pw);
+
+  const stacked = kind === 'stack' ? stack(shown.map(({ s }) => s.values)) : null;
+  const inWin = data.xs.map((v, i) => [v, i] as const).filter(([v]) => v >= win[0] && v <= win[1]);
+  const yVals = inWin.flatMap(([, i]) =>
+    stacked
+      ? [stacked.reduce((m, st) => Math.max(m, st[i]?.[1] ?? 0), 0)]
+      : shown.map(({ s }) => s.values[i] ?? 0),
+  );
+  const [y0, y1] = extent(yVals);
+  const ticks = niceTicks(kind === 'line' ? y0 : Math.min(0, y0), y1, 4);
+  const yMin = ticks[0] ?? 0;
+  const yMax = ticks[ticks.length - 1] ?? 1;
+  const y = linearScale(yMin, yMax, M.t + ph, M.t);
+  const xTicks = niceTicks(win[0], win[1], Math.max(2, Math.floor(pw / 90))).filter(
+    (t) => t >= win[0] && t <= win[1],
+  );
+
+  const linePath = (vals: number[]) =>
+    inWin
+      .map(([xv, i], n) => `${n ? 'L' : 'M'}${x(xv).toFixed(1)},${y(vals[i] ?? 0).toFixed(1)}`)
+      .join('');
+  const areaPath = (lo: Array<[number, number]>) => {
+    const top = inWin.map(([xv, i]) => `${x(xv).toFixed(1)},${y(lo[i]?.[1] ?? 0).toFixed(1)}`);
+    const bot = [...inWin]
+      .reverse()
+      .map(([xv, i]) => `${x(xv).toFixed(1)},${y(lo[i]?.[0] ?? 0).toFixed(1)}`);
+    return top.length ? `M${top.join('L')}L${bot.join('L')}Z` : '';
+  };
+
+  const setFromPointer = (clientX: number, el: Element) => {
+    const r = el.getBoundingClientRect();
+    const px = clamp(clientX - r.left, M.l, M.l + pw);
+    const idx = nearestIndex(data.xs, x.invert(px));
+    setCursor(idx >= 0 ? idx : null);
+  };
+  const zoomed = win[0] > full[0] || win[1] < full[1];
+  const cx = cursor !== null ? x(data.xs[cursor] ?? 0) : null;
+  const tipLeft = cx !== null && cx > w / 2;
+
+  const table = {
+    columns: [
+      { key: 'x', label: 'X' },
+      ...data.series.map((s) => ({ key: s.id, label: s.name, numeric: true })),
+    ],
+    rows: data.xs.map((xv, i) => ({
+      x: xLabel(xv),
+      ...Object.fromEntries(data.series.map((s) => [s.id, yLabel(s.values[i] ?? 0)])),
+    })),
+  };
+
+  return (
+    <ChartShell
+      title={data.title}
+      table={table}
+      legend={
+        <Legend
+          items={data.series.map((s, i) => ({ id: s.id, name: s.name, color: seriesColor(i) }))}
+          hidden={hidden}
+          onToggle={(id) =>
+            setHidden((h) => {
+              const n = new Set(h);
+              if (n.has(id)) n.delete(id);
+              else if (n.size < data.series.length - 1) n.add(id);
+              return n;
+            })
+          }
+        />
+      }
+    >
+      <ZoomPan
+        label={`${data.title} chart`}
+        zoomed={zoomed}
+        onKey={(e) => {
+          if (zoomed && e.key.startsWith('Arrow')) return false;
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            const d = e.key === 'ArrowLeft' ? -1 : 1;
+            setCursor((c) => clamp((c ?? (d > 0 ? -1 : data.xs.length)) + d, 0, data.xs.length - 1));
+            return true;
+          }
+          if (e.key === 'Escape') {
+            setCursor(null);
+            return true;
+          }
+          return false;
+        }}
+        onZoom={(f, ax) => zoomable && setWin((v) => zoomWindow(v, full, ax, f))}
+        onPan={(dx) => zoomable && setWin((v) => panWindow(v, full, dx))}
+        onReset={() => setWin(full)}
+      >
+        <div ref={ref} className="relative w-full" style={{ height }}>
+          {w > 0 && (
+            <svg
+              className="apc-svg block"
+              width={w}
+              height={height}
+              role="img"
+              aria-label={`${data.title}: ${data.series.map((s) => s.name).join(', ')}`}
+              onPointerMove={(e) => setFromPointer(e.clientX, e.currentTarget)}
+              onPointerLeave={() => setCursor(null)}
+            >
+              <defs>
+                <clipPath id={`clip-${data.title.replace(/\W/g, '')}`}>
+                  <rect x={M.l} y={M.t} width={pw} height={ph} />
+                </clipPath>
+              </defs>
+              {ticks.map((t) => (
+                <g key={t}>
+                  <line className="apc-grid" x1={M.l} x2={M.l + pw} y1={y(t)} y2={y(t)} />
+                  <text x={M.l - 6} y={y(t) + 4} textAnchor="end">
+                    {yLabel(t)}
+                  </text>
+                </g>
+              ))}
+              <line className="apc-axis" x1={M.l} x2={M.l + pw} y1={y(yMin)} y2={y(yMin)} />
+              {xTicks.map((t) => (
+                <text key={t} x={x(t)} y={height - 6} textAnchor="middle">
+                  {xLabel(t)}
+                </text>
+              ))}
+              <g clipPath={`url(#clip-${data.title.replace(/\W/g, '')})`}>
+                {shown.map(({ s, i }, n) =>
+                  kind === 'line' ? (
+                    <path
+                      key={s.id}
+                      d={linePath(s.values)}
+                      fill="none"
+                      stroke={seriesColor(i)}
+                      strokeWidth={2}
+                      strokeLinejoin="round"
+                    />
+                  ) : (
+                    <path
+                      key={s.id}
+                      d={areaPath(
+                        kind === 'stack'
+                          ? (stacked?.[n] ?? [])
+                          : s.values.map((v) => [0, v] as [number, number]),
+                      )}
+                      fill={seriesColor(i)}
+                      fillOpacity={kind === 'area' ? 0.28 : 1}
+                      stroke={kind === 'area' ? seriesColor(i) : 'var(--apds-chart-gap)'}
+                      strokeWidth={kind === 'area' ? 2 : 2}
+                    />
+                  ),
+                )}
+              </g>
+              {cx !== null && cursor !== null && (
+                <g pointerEvents="none">
+                  <line className="apc-axis" x1={cx} x2={cx} y1={M.t} y2={M.t + ph} />
+                  {shown.map(({ s, i }, n) => {
+                    const yy = stacked ? (stacked[n]?.[cursor]?.[1] ?? 0) : (s.values[cursor] ?? 0);
+                    return (
+                      <circle
+                        key={s.id}
+                        cx={cx}
+                        cy={y(yy)}
+                        r={4}
+                        fill={seriesColor(i)}
+                        stroke="var(--apds-panel)"
+                        strokeWidth={2}
+                      />
+                    );
+                  })}
+                </g>
+              )}
+            </svg>
+          )}
+          {cursor !== null && cx !== null && (
+            <div
+              className="apc-tip"
+              role="status"
+              style={{
+                top: M.t,
+                left: tipLeft ? undefined : cx + 10,
+                right: tipLeft ? w - cx + 10 : undefined,
+              }}
+            >
+              <div className="mb-1 font-medium">{xLabel(data.xs[cursor] ?? 0)}</div>
+              {shown.map(({ s, i }) => (
+                <div key={s.id} className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MarkerGlyph index={i} color={seriesColor(i)} size={8} />
+                    {s.name}
+                  </span>
+                  <span className="tabular-nums">{yLabel(s.values[cursor] ?? 0)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </ZoomPan>
+    </ChartShell>
+  );
+}

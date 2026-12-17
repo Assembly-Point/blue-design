@@ -1,0 +1,101 @@
+import { useState } from 'react';
+import { ChartShell, Legend } from './ChartShell';
+import { seriesColor } from './palette';
+import { arcPath } from './scale';
+import type { Datum } from './types';
+
+/** Slice angles for values; zero and negative values get no angle. Pure, so testable. */
+export function sliceAngles(values: number[], gap = 0.02): Array<[number, number]> {
+  const total = values.reduce((a, v) => a + Math.max(0, v), 0);
+  let a = 0;
+  return values.map((v) => {
+    if (total <= 0 || v <= 0) return [a, a];
+    const span = (v / total) * Math.PI * 2;
+    const g = Math.min(gap, span / 4);
+    const out: [number, number] = [a + g, a + span - g];
+    a += span;
+    return out;
+  });
+}
+
+/** Donut with a centre total and hoverable slices. `half` draws a gauge-style semicircle. */
+export function Donut({
+  title,
+  data,
+  half = false,
+  size = 180,
+}: {
+  title: string;
+  data: Datum[];
+  half?: boolean;
+  size?: number;
+}) {
+  const [hot, setHot] = useState<string | null>(null);
+  const total = data.reduce((a, d) => a + d.value, 0);
+  const R = size / 2 - 4;
+  const r = R * 0.62;
+  const angles = sliceAngles(data.map((d) => d.value));
+  const k = half ? 0.5 : 1; // the half variant squeezes the full turn into a top semicircle
+  const off = half ? -Math.PI / 2 : 0;
+  const shown = hot ? data.find((d) => d.id === hot) : undefined;
+  return (
+    <ChartShell
+      title={title}
+      legend={
+        <Legend items={data.map((d, i) => ({ id: d.id, name: d.label, color: seriesColor(i) }))} />
+      }
+      table={{
+        columns: [
+          { key: 'label', label: title },
+          { key: 'value', label: 'Value', numeric: true },
+          { key: 'share', label: 'Share', numeric: true },
+        ],
+        rows: data.map((d) => ({
+          label: d.label,
+          value: d.value,
+          share: `${total ? Math.round((d.value / total) * 100) : 0}%`,
+        })),
+      }}
+    >
+      <svg
+        className="apc-svg mx-auto block"
+        width={size}
+        height={half ? size / 2 + 8 : size}
+        role="img"
+        aria-label={`${title}: ${data.map((d) => `${d.label} ${d.value}`).join(', ')}`}
+      >
+        {data.map((d, i) => {
+          const [a0, a1] = angles[i] ?? [0, 0];
+          if (a1 <= a0) return null;
+          return (
+            <path
+              key={d.id}
+              d={arcPath(size / 2, size / 2, r, R, a0 * k + off, a1 * k + off)}
+              fill={seriesColor(i)}
+              opacity={hot && hot !== d.id ? 0.5 : 1}
+              tabIndex={0}
+              className="apc-focus"
+              aria-label={`${d.label}: ${d.value}`}
+              onPointerEnter={() => setHot(d.id)}
+              onPointerLeave={() => setHot(null)}
+              onFocus={() => setHot(d.id)}
+              onBlur={() => setHot(null)}
+            />
+          );
+        })}
+        <text
+          className="apc-ink"
+          x={size / 2}
+          y={half ? size / 2 - 6 : size / 2 + 2}
+          textAnchor="middle"
+          style={{ fontSize: 20, fontWeight: 600 }}
+        >
+          {shown ? shown.value : total}
+        </text>
+        <text x={size / 2} y={half ? size / 2 + 8 : size / 2 + 18} textAnchor="middle">
+          {shown ? shown.label : 'Total'}
+        </text>
+      </svg>
+    </ChartShell>
+  );
+}

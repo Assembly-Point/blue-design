@@ -1,0 +1,116 @@
+import { Table2 } from 'lucide-react';
+import { type ReactNode, useId, useState } from 'react';
+import { type Column, DataTable } from './DataTable';
+import { markerFor } from './palette';
+import type { Cell } from './sort';
+
+export interface LegendItem {
+  id: string;
+  name: string;
+  color: string;
+}
+
+export function MarkerGlyph({
+  index,
+  color,
+  size = 10,
+}: {
+  index: number;
+  color: string;
+  size?: number;
+}) {
+  const m = markerFor(index);
+  const c = size / 2;
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+      {m === 'circle' && <circle cx={c} cy={c} r={c - 0.5} fill={color} />}
+      {m === 'square' && (
+        <rect x={0.5} y={0.5} width={size - 1} height={size - 1} rx={1.5} fill={color} />
+      )}
+      {m === 'diamond' && <path d={`M${c} 0L${size} ${c}L${c} ${size}L0 ${c}Z`} fill={color} />}
+      {m === 'triangle' && <path d={`M${c} 0L${size} ${size}L0 ${size}Z`} fill={color} />}
+    </svg>
+  );
+}
+
+/** Legend whose entries are toggle buttons; hidden series are dimmed. Not shown for one series. */
+export function Legend({
+  items,
+  hidden,
+  onToggle,
+}: {
+  items: LegendItem[];
+  hidden?: Set<string>;
+  onToggle?: (id: string) => void;
+}) {
+  if (items.length < 2) return null;
+  return (
+    <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0">
+      {items.map((it, i) => {
+        const off = hidden?.has(it.id);
+        return (
+          <li key={it.id}>
+            <button
+              type="button"
+              aria-pressed={!off}
+              disabled={!onToggle}
+              onClick={() => onToggle?.(it.id)}
+              className="apc-focus inline-flex items-center gap-1.5 rounded px-1 py-0.5 text-xs text-[var(--apds-fg)] hover:bg-[var(--apds-line)]"
+              style={{ opacity: off ? 0.45 : 1 }}
+            >
+              <MarkerGlyph index={i} color={it.color} />
+              {it.name}
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Frame: title, optional legend, the chart, and a disclosure with the data table. */
+export function ChartShell({
+  title,
+  legend,
+  children,
+  table,
+  className,
+}: {
+  title: string;
+  legend?: ReactNode;
+  children: ReactNode;
+  table?: { columns: Column[]; rows: Array<Record<string, Cell>> };
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <figure
+      className={`m-0 flex flex-col gap-2 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3 ${className ?? ''}`}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <figcaption className="text-sm font-medium text-[var(--apds-fg)]">{title}</figcaption>
+        {table && (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={id}
+            aria-label={`Data table: ${title}`}
+            onClick={() => setOpen((o) => !o)}
+            className="apc-focus rounded p-1 text-[var(--apds-mute)] hover:text-[var(--apds-fg)]"
+            style={{ background: open ? 'var(--apds-line)' : 'transparent' }}
+          >
+            <Table2 size={16} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      {legend}
+      <div className="relative">{children}</div>
+      {table && (
+        <div id={id} hidden={!open}>
+          {open && <DataTable caption={title} columns={table.columns} rows={table.rows} />}
+        </div>
+      )}
+    </figure>
+  );
+}

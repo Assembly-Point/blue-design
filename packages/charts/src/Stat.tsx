@@ -1,0 +1,159 @@
+import { AlertTriangle, CheckCircle2, OctagonAlert } from 'lucide-react';
+import { extent, linearScale } from './scale';
+
+/** Points for a sparkline polyline in a w x h box with `pad` px inset. */
+export function sparkPoints(values: number[], w: number, h: number, pad = 2): Array<[number, number]> {
+  if (values.length === 0) return [];
+  const [lo, hi] = extent(values);
+  const x = linearScale(0, Math.max(1, values.length - 1), pad, w - pad);
+  const y = linearScale(lo, hi === lo ? lo + 1 : hi, h - pad, pad);
+  return values.map((v, i) => [x(i), y(v)]);
+}
+
+export type Level = 'good' | 'warn' | 'bad';
+
+/** Level for a value where higher is worse, given warn and bad thresholds. */
+export function levelFor(v: number, warn: number, bad: number): Level {
+  return v >= bad ? 'bad' : v >= warn ? 'warn' : 'good';
+}
+
+const LEVEL = {
+  good: { color: 'var(--apds-ok)', label: 'OK', Icon: CheckCircle2 },
+  warn: { color: 'var(--apds-warn)', label: 'Warning', Icon: AlertTriangle },
+  bad: { color: 'var(--apds-bad)', label: 'Critical', Icon: OctagonAlert },
+} as const;
+
+/** 2px line, end dot with a surface ring, no axes. Decorative: pair it with a text value. */
+export function Sparkline({
+  values,
+  width = 96,
+  height = 28,
+  area = false,
+  label,
+}: {
+  values: number[];
+  width?: number;
+  height?: number;
+  area?: boolean;
+  label?: string;
+}) {
+  const pts = sparkPoints(values, width, height, 3);
+  const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
+  const end = pts[pts.length - 1];
+  return (
+    <svg
+      width={width}
+      height={height}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className="block shrink-0"
+    >
+      {area && pts.length > 1 && (
+        <path
+          d={`${d}L${width - 3},${height}L3,${height}Z`}
+          fill="var(--apds-chart-1)"
+          fillOpacity={0.18}
+        />
+      )}
+      <path d={d} fill="none" stroke="var(--apds-chart-1)" strokeWidth={2} strokeLinejoin="round" />
+      {end && (
+        <circle
+          cx={end[0]}
+          cy={end[1]}
+          r={3}
+          fill="var(--apds-chart-1)"
+          stroke="var(--apds-panel)"
+          strokeWidth={2}
+        />
+      )}
+    </svg>
+  );
+}
+
+/** Headline number with optional delta and sparkline. Delta never relies on colour alone. */
+export function StatTile({
+  label,
+  value,
+  unit,
+  delta,
+  deltaGoodWhen = 'up',
+  trend,
+}: {
+  label: string;
+  value: string | number;
+  unit?: string;
+  /** Percent change versus the previous period. */
+  delta?: number;
+  deltaGoodWhen?: 'up' | 'down';
+  trend?: number[];
+}) {
+  const good = delta === undefined ? null : (delta >= 0) === (deltaGoodWhen === 'up');
+  return (
+    <div className="flex min-w-[8rem] flex-col gap-1 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3">
+      <span className="text-xs text-[var(--apds-mute)]">{label}</span>
+      <div className="flex items-end justify-between gap-2">
+        <span className="text-2xl font-semibold leading-none tabular-nums text-[var(--apds-fg)]">
+          {value}
+          {unit && <span className="ml-0.5 text-sm font-normal text-[var(--apds-mute)]">{unit}</span>}
+        </span>
+        {trend && <Sparkline values={trend} />}
+      </div>
+      {delta !== undefined && (
+        <span
+          className="text-xs tabular-nums"
+          style={{ color: good ? 'var(--apds-ok)' : 'var(--apds-bad)' }}
+        >
+          {delta >= 0 ? '▲' : '▼'} {Math.abs(delta).toFixed(1)}%
+          <span className="sr-only"> {good ? 'better' : 'worse'} than the previous period</span>
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** Horizontal meter with a text value and a status icon (colour is never the only cue). */
+export function Meter({
+  label,
+  value,
+  max = 100,
+  warn,
+  bad,
+  format = (v: number) => String(Math.round(v)),
+}: {
+  label: string;
+  value: number;
+  max?: number;
+  warn?: number;
+  bad?: number;
+  format?: (v: number) => string;
+}) {
+  const level = warn !== undefined && bad !== undefined ? levelFor(value, warn, bad) : null;
+  const pct = Math.max(0, Math.min(1, max > 0 ? value / max : 0)) * 100;
+  const L = level ? LEVEL[level] : null;
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex items-center justify-between text-xs">
+        <span className="text-[var(--apds-fg)]">{label}</span>
+        <span className="inline-flex items-center gap-1 tabular-nums text-[var(--apds-mute)]">
+          {L && <L.Icon size={12} aria-hidden="true" style={{ color: L.color }} />}
+          {format(value)}
+          {L && <span className="sr-only"> {L.label}</span>}
+        </span>
+      </div>
+      <div
+        role="meter"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={max}
+        aria-valuenow={value}
+        className="h-2 overflow-hidden rounded-[4px] bg-[var(--apds-line)]"
+      >
+        <div
+          className="h-full rounded-[4px]"
+          style={{ width: `${pct}%`, background: L ? L.color : 'var(--apds-chart-1)' }}
+        />
+      </div>
+    </div>
+  );
+}

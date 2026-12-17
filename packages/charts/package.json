@@ -1,0 +1,1 @@
+{"dependencies":{},"exports":{".":"./src/index.ts","./charts.css":"./src/charts.css","./variants":"./src/variants.ts"},"name":"@apds/charts","peerDependencies":{"react":"*","react-dom":"*"},"private":true,"type":"module","version":"0.2.0"}
