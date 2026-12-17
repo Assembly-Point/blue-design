@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Particles lighten automatically in economy mode (fewer particles) and return to full when it is off.
+  fr: Les particules s’allègent automatiquement en mode économie (moins de particules) et reviennent à la normale à la désactivation.
 - The left panel is now a reusable component: drag its edge to resize (double-click resets), collapse it to an icon rail, fold sections and sub sections, and hide or reorder pages in customize mode. Your layout is remembered.
   fr: Le panneau de gauche est un composant réutilisable : glissez son bord pour le redimensionner (double-clic pour réinitialiser), réduisez-le en rail d’icônes, repliez les sections et sous-sections, et masquez ou réorganisez les pages en mode personnalisation. Votre disposition est mémorisée.
 - Magic: a new Particles system (sparkles, confetti, fireworks, snow, embers, bubbles, hearts, stardust, fireflies) that works inside any box or over the whole screen.

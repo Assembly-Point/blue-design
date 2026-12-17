@@ -1,5 +1,10 @@
 import '@apds/adaptive/adaptive.css';
-import { connectAdaptiveToFeedback, startAdaptive } from '@apds/adaptive';
+import {
+  connectAdaptiveToFeedback,
+  connectAdaptiveToParticles,
+  startAdaptive,
+} from '@apds/adaptive';
+import { setParticleQuality } from '@apds/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
@@ -9,6 +14,7 @@ import './styles.css';
 
 startAdaptive();
 connectAdaptiveToFeedback();
+connectAdaptiveToParticles(setParticleQuality);
 const queryClient = new QueryClient();
 
 const root = document.getElementById('root');
