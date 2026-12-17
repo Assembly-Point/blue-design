@@ -11,9 +11,11 @@
  *
  * Worth knowing: a button without children is icon-only, so it needs an aria-label. Each
  * press calls ripple() from ripple.ts: mouse clicks ripple from the pointer, keyboard presses
- * ripple from the centre.
+ * ripple from the centre. A label that changes (Copy for AI, then Copied) keeps the button's
+ * width: the text shrinks, then truncates, see buttonLabel.ts.
  */
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { type ButtonHTMLAttributes, type ReactNode, useRef } from 'react';
+import { useButtonLabelFit } from './buttonLabel';
 import { useUiT } from './catalog';
 import { cn } from './cn';
 import { ripple } from './ripple';
@@ -51,8 +53,15 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const t = useUiT();
+  const boxRef = useRef<HTMLButtonElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  // Keeps the width when the label changes, so neighbouring buttons never move.
+  useButtonLabelFit(boxRef, labelRef);
+  const hasLabel =
+    children !== undefined && children !== null && children !== false && children !== '';
   return (
     <button
+      ref={boxRef}
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
@@ -82,7 +91,11 @@ export function Button({
       ) : (
         icon
       )}
-      {children}
+      {hasLabel && (
+        <span ref={labelRef} className="min-w-0 truncate">
+          {children}
+        </span>
+      )}
     </button>
   );
 }
