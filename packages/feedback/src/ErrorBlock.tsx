@@ -13,7 +13,7 @@
  * added to context. Pass only route and build information.
  */
 import { Check, ClipboardCopy, RotateCcw } from 'lucide-react';
-import { useState } from 'react';
+import { useCopy } from '@apds/ui';
 import { buildErrorReport, type ErrorContext } from './errorReport';
 import { Btn, LevelIcon, levelColor, muted } from './ui';
 
@@ -29,17 +29,9 @@ export function ErrorBlock({
   context?: ErrorContext;
   onRetry?: () => void;
 }) {
-  const [copied, setCopied] = useState<'idle' | 'ok' | 'failed'>('idle');
+  const { copy: copyText, state } = useCopy(2500);
   const message = error instanceof Error ? error.message : String(error);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(buildErrorReport(error, context));
-      setCopied('ok');
-    } catch {
-      setCopied('failed');
-    }
-    setTimeout(() => setCopied('idle'), 2500);
-  };
+  const copy = () => copyText(buildErrorReport(error, context));
   return (
     <div
       role="alert"
@@ -56,7 +48,7 @@ export function ErrorBlock({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Btn
           icon={
-            copied === 'ok' ? (
+            state === 'copied' ? (
               <Check className="size-4" aria-hidden />
             ) : (
               <ClipboardCopy className="size-4" aria-hidden />
@@ -64,7 +56,7 @@ export function ErrorBlock({
           }
           onClick={copy}
         >
-          {copied === 'ok' ? 'Copied' : 'Copy for AI'}
+          {state === 'copied' ? 'Copied' : 'Copy for AI'}
         </Btn>
         {onRetry && (
           <Btn icon={<RotateCcw className="size-4" aria-hidden />} onClick={onRetry}>
@@ -72,7 +64,7 @@ export function ErrorBlock({
           </Btn>
         )}
         <span aria-live="polite" className={`text-xs ${muted}`}>
-          {copied === 'failed' && 'Could not copy. Select the text and copy it by hand.'}
+          {state === 'failed' && 'Could not copy. Select the text and copy it by hand.'}
         </span>
       </div>
     </div>

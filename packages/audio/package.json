@@ -14,5 +14,8 @@
   },
   "private": true,
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "version": "0.2.0"
 }

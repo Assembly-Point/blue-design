@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
+    "./first-paint": "./first-paint.mjs",
     ".": "./src/index.ts",
     "./tokens.css": "./src/tokens.css",
     "./skins.css": "./src/skins.css",

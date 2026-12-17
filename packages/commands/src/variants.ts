@@ -10,7 +10,7 @@
  * Gotcha: keep each id unique, because the builder and the gallery refer to variants by id.
  */
 import { createElement, type ReactNode } from 'react';
-import { DemoContextMenu, DemoHistory, DemoPalette, DemoShortcuts } from './demos';
+import { DemoContextMenu, DemoHistory, DemoPalette, DemoShortcuts } from './componentDemos';
 
 export interface VariantMeta {
   id: string;

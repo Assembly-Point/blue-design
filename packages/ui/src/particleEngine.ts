@@ -1,7 +1,7 @@
 /**
  * particleEngine.ts: the canvas engine under every particle effect in APDS.
  *
- * Where it lives: packages/ui, the low-level layer. Particles.tsx (React) and particleApi.ts
+ * Where it lives: packages/ui, the low-level layer. ParticlesCanvas.tsx (React) and particleApi.ts
  * (no component) both drive this engine, and particlePresets.ts defines the named effects.
  *
  * What it gives you: ParticleEngine, a class that owns one canvas and one requestAnimationFrame
