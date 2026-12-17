@@ -62,3 +62,15 @@ Caveat: the pane scales the emulated viewport, so 0.5-scale screenshots were som
 - Real device touch gestures.
 - The system and roadmap pages were checked by screenshot only.
 - Data changes were limited to the demo list: one test item added and deleted.
+
+## Status (fix pass 2026-12-17)
+
+1. /design/url-structure 404: fixed (301 redirect to /design/urls via scripts/routes.mjs, written to dist/_redirects).
+2. Placeholder quote: fixed (muted dashed "Quote coming" slot).
+3. Delete outcome unclear: not reproduced as a bug (only the chosen id is removed; shared list was changed by other testers); Delete now has an Undo snackbar and a unit test.
+4. Three 404s on demo load: not reproduced locally (no failed requests with a fresh build).
+5. Theme differs between pages: not reproduced (shared apds:theme).
+6. "Vetos" in 404: fixed (labelled list of real routes).
+7. Status dots without word: fixed (Working, Down or Checking next to each dot).
+8. No edit control: fixed (pencil and tap-to-edit, Enter saves, Escape cancels).
+Suggestions taken: thin 44 px top bar in landscape, Ctrl K hint hidden on touch.

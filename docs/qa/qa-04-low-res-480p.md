@@ -89,3 +89,16 @@ the session (items appeared and vanished between my steps), so list contents are
 - /design/vetos buttons (Garder / Veto / Peut-etre) were not clicked; they may write data.
 - 480p landscape beyond 854x480, and 4K (outside this tester's device class).
 - Screen reader behaviour.
+
+## Status (fix pass 2026-12-17)
+
+1. Palette focus on close button: fixed (search field focused on open).
+2. Drawer Escape and outside click, no dim: fixed (Escape, outside tap, backdrop, focus trap).
+3. Intermittent bare-path 404: not reproduced (edge race; the Worker redirect works locally). Deferred.
+4. Placeholder copy: fixed.
+5. No way to edit an item: fixed (pencil, tap-to-edit, Enter and Escape).
+6. Menu button overlaps brand: fixed (top bar layout).
+7. Error toast covers content: deferred (toast placement is owned by the notification work, now top right).
+8. URL tree nested scroll and chevron: fixed (no inner scroll; chevron verified rotating to 90 degrees when expanded).
+9. 404 dead end and Vetos label: fixed (site header added, consistent labels).
+10. THREE.Clock warning: deferred (comes from the three.js and fiber versions, not our code).

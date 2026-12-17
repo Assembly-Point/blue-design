@@ -46,3 +46,13 @@ Tester: Haiku QA agent. Method: built-in browser pane, own tab (tab-6), resize_w
 - Edit flow in the offline list (no edit control found).
 - The URL structure tree and Status rows were viewed only at 1920, not clicked at 4K.
 - Screenshot readability at 480p and 1080p portrait widths (other testers' scope).
+
+## Status (fix pass 2026-12-17)
+
+1. Content never capped: fixed (wiki content max 72rem, centred; intro text capped at 48rem).
+2. Demo column and 3D fixed size: fixed (demo grows to 6xl at 1500 px and 96rem at 2200 px, two columns on wide screens; the 3D box is 36vh tall and the canvas fills it, measured 1807x518 at 2560).
+3. Canvas density: fixed in the 3D quality rig (dpr clamp [1, 2]); not testable on a real 2x display here.
+4. Fixed px text: fixed (root size grows with the screen from 16 px to 26 px; text sizes use rem).
+5. Dropdown and palette small at 1920: fixed by the root scaling.
+6. Theme differs: not reproduced (shared origin).
+7. 404 Vetos label: fixed.

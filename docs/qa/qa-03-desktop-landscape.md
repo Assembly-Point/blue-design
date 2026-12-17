@@ -74,3 +74,14 @@ judgement of layout was made. No code was edited, nothing deployed.
 - 3D scene at /design/demo/ (listed, not opened).
 - Light theme visuals on the wiki pages; Philosophy page content (screenshot grey).
 - Language switch (no EN/FR toggle found on the pages checked).
+
+## Status (fix pass 2026-12-17)
+
+1. Placeholder copy: fixed ("Quote coming" slot).
+2. Theme flipped by typing in palette: not reproduced (typing now goes to the focused search field, so keys cannot reach page shortcuts).
+3. 404 suggestions: fixed (same English labels as the nav, Demo added).
+4. Roadmap stuck on Loading: fixed (8 s timeout, two retries, error state with Try again button).
+5. Palette buttons without names: fixed (aria-label on every result, Close labelled).
+6. Delete without undo: fixed (Undo snackbar for 6 s).
+7. Status labels without values: fixed (visible Working, Down or Checking).
+Suggestions taken: pending badge tooltip "Waiting to sync", "This field is required" on empty Add.

@@ -64,3 +64,16 @@ Date: 2026-12-17.
 - Light theme layout checks at phone width (only seen incidentally, not walked through).
 - Long text in inputs, Ctrl+K arrow-key selection, and drag/swipe gestures on the 3D card.
 - Data changes: only my own test items were added and removed from the shared demo list. Other testers' items (QA 480p, QA 4K) were left in place.
+
+## Status (fix pass 2026-12-17)
+
+1. Menu overlaps logo: fixed (phone top bar with menu, logo, search and theme in a row; drawer sits below it).
+2. Theme toggle 42x30: fixed (44x44 on touch and phones).
+3. Controls 30-34 px: fixed (min 44x44 under pointer: coarse or width < 768).
+4. Ctrl+K hint on touch: fixed (hint hidden on touch, search icon button shown on both apps).
+5. Palette not focused: fixed (search field focused on open, typing filters; e2e covers it).
+6. Drawer Escape: fixed (Escape, outside tap, dim backdrop and focus trap; e2e covers it).
+7. 404 labels and Vetos: fixed (English labels, header; Demo, Builder, Vetos kept because they are real routes).
+8. Queued item stays pending after Online: not reproduced (watchOnline flushes on reconnect; QA 04 saw it sync in about 3 s). Deferred.
+9. 3D slow first load: deferred (lazy chunk; size now follows the container).
+10. Theme differs between pages: not reproduced (shared apds:theme key, other testers share the origin).
