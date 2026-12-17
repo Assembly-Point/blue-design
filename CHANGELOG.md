@@ -81,6 +81,8 @@
   fr: La page Comparaisons ajoute des démos shadcn/ui et des démos côte à côte pour MUI, Ant Design et Chakra UI.
 - Dark themes: buttons and selected options now use a darker fill so white text is easy to read.
   fr: Thèmes sombres : les boutons et options sélectionnées ont un fond plus foncé pour que le texte blanc se lise bien.
+- Dark themes: every filled control (primary buttons, language and mixer choices, calendar today, chat bubbles, 3D toolbar) uses the darker fill, and chart labels use a fixed dark ink.
+  fr: Thèmes sombres : tous les contrôles remplis (boutons principaux, choix de langue et de mixeur, aujourd'hui du calendrier, bulles de clavardage, barre 3D) ont le fond plus foncé, et les étiquettes de graphique ont une encre foncée fixe.
 - Vetos: variants to compare are lettered A, B, C and each component says in one line what to do (Keep, Veto or Maybe).
   fr: Vetos : les variantes à comparer sont lettrées A, B, C et chaque composant dit en une ligne quoi faire (Garder, Veto ou Peut-être).
 - A new Assistant demo page with a chat box whose shimmering magic outline lights up while you type, speak or wait.
