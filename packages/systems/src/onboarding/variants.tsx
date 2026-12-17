@@ -12,7 +12,6 @@
 import type { VariantMeta } from '../kit';
 import { Onboarding } from './Onboarding';
 import { OnboardingFlow } from './OnboardingFlow';
-import { onboardingSteps } from './steps';
 
 const steps = [
   { id: 'welcome', title: 'Welcome', body: 'A short tour of what you can do here.' },

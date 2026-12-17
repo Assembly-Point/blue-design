@@ -10,7 +10,10 @@ import { UpdateStrip } from './Update';
 export function NewBuildBanner({
   url = VERSION_URL,
   everyMs = 5 * 60_000,
-}: { url?: string; everyMs?: number }) {
+}: {
+  url?: string;
+  everyMs?: number;
+}) {
   const [baseline, setBaseline] = useState<string | null>(null);
   const [latest, setLatest] = useState<string | null>(null);
   const [dismissed, setDismissed] = useState<string | null>(null);

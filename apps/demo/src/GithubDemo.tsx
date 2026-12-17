@@ -156,10 +156,7 @@ export function GithubDemo() {
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="flex flex-col gap-2">
           <h2 className="text-sm font-semibold opacity-80">{t('files')}</h2>
-          <ul
-            role="tree"
-            className="max-h-96 overflow-auto rounded-lg border border-current/10 py-1 [scrollbar-width:thin]"
-          >
+          <ul className="max-h-96 overflow-auto rounded-lg border border-current/10 py-1 [scrollbar-width:thin]">
             {tree.map((node) => (
               <TreeNode key={node.path} node={node} depth={0} open={open} onToggle={toggle} />
             ))}

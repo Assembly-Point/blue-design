@@ -9,16 +9,16 @@
 import { AudioSettingsPage } from '@apds/audio';
 import { useLocale } from '@apds/i18n';
 import {
-  LangContext,
   type Lang,
+  LangContext,
+  type SectionId,
   SecurityPanel,
   SettingsWindow,
-  type SectionId,
   sectionFromSearch,
 } from '@apds/shell';
+import { defaultPreferences } from '@apds/systems';
 import { useTheme } from '@apds/tokens';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
-import { defaultPreferences } from '@apds/systems';
 import { ProfileSettings, toThemeMode } from './ProfileSettings';
 import { resetProfilePreferences } from './profileStore';
 

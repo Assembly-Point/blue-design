@@ -3,13 +3,7 @@ import { pushPermission, requestPushPermission } from './push';
 import { type RegistrationLike, subscribePush, unsubscribePush } from './pushSubscribe';
 
 export type PushStatus =
-  | 'unsupported'
-  | 'unconfigured'
-  | 'denied'
-  | 'off'
-  | 'on'
-  | 'busy'
-  | 'error';
+  'unsupported' | 'unconfigured' | 'denied' | 'off' | 'on' | 'busy' | 'error';
 
 /**
  * Current service worker registration, or null when none is installed.

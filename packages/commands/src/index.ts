@@ -12,10 +12,11 @@
  * and the labels helper (MSG, useLang) that picks French or English text.
  * Gotcha: this file only re-exports, so importing it has no side effects.
  */
+
+export { AI_MODE_ID, type AskAi, aiMode, aiSource } from './aiMode';
 export type { ContextMenuProps, ContextTrigger } from './ContextMenu';
 export { FloatingMenu, Kbd, KebabMenu, MenuList, SheetMenu, useContextMenu } from './ContextMenu';
 export { editDistance, fold, fuzzyMatch, highlightRuns, rank } from './fuzzy';
-export { type AskAi, aiMode, aiSource, AI_MODE_ID } from './aiMode';
 export { HighlightText } from './HighlightText';
 export type { UseHistory } from './HistoryUI';
 export {

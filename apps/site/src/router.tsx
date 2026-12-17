@@ -57,9 +57,7 @@ const routeTree = rootRoute.addChildren([
   page('/docs', Docs),
   page('/blog', Blog),
   page('/blog/$slug', BlogPostPage),
-  ...ALL_TOPICS.map((topic) =>
-    page(`/${topicPath(topic)}`, () => <TopicPage topic={topic} />),
-  ),
+  ...ALL_TOPICS.map((topic) => page(`/${topicPath(topic)}`, () => <TopicPage topic={topic} />)),
 ]);
 
 // Real paths (no #): every page is a URL. The build writes one index.html per route and the Worker serves a real 404 for the rest.

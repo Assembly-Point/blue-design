@@ -1,6 +1,6 @@
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
 import type { Env } from '../env';
-import { getObject, putObject, deleteObject, assertKey } from '../lib/r2';
+import { assertKey, deleteObject, getObject, putObject } from '../lib/r2';
 import { json } from './common';
 
 /** Largest upload accepted by the API, in bytes. Bigger bodies get 413 before any storage call. */

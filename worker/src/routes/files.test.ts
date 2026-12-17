@@ -37,9 +37,15 @@ describe('/files without the FILES binding', () => {
 
   it('answers 503 storage not configured for every verb', async () => {
     for (const method of ['GET', 'PUT', 'DELETE']) {
-      const res = await call('/files?key=a.txt', { method, body: method === 'PUT' ? 'x' : undefined });
+      const res = await call('/files?key=a.txt', {
+        method,
+        body: method === 'PUT' ? 'x' : undefined,
+      });
       expect(res.status, method).toBe(503);
-      expect(await res.json()).toEqual({ error: 'storage not configured', code: 'storage_unavailable' });
+      expect(await res.json()).toEqual({
+        error: 'storage not configured',
+        code: 'storage_unavailable',
+      });
     }
   });
 });

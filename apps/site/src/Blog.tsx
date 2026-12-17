@@ -7,9 +7,10 @@
  * tags. The RSS icon in the header points to the feed for readers who follow by feed reader.
  * Gotcha: to publish a post, add it to SITE_POSTS in blog-posts.ts. This page never edits the list itself.
  */
+
+import { Link } from '@tanstack/react-router';
 import { Rss } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Link } from '@tanstack/react-router';
 import { postText, SITE_POSTS } from './blog-posts';
 import { useSiteT } from './i18n';
 import { useLang } from './useLang';

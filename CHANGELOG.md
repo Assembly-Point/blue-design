@@ -1,5 +1,7 @@
 # Changelog
+
 ## 2026-12-17
+
 - Removed the Vetos page: the agent now decides which variant stays.
   fr: Page Vetos retirée : l’agent décide maintenant quelle variante reste.
 
@@ -13,6 +15,7 @@
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
   fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
+
 - Every component is now described once (a spec): the builder palette, the wiki Elements catalogue, the Vetos variants and the new `/design/components.json` are generated from it, with checks for states, accessibility and exported HTML.
   fr: Chaque composant est décrit une seule fois (une spec) : la palette du builder, le catalogue du wiki, les variantes de Vetos et le nouveau `/design/components.json` en sont générés, avec des vérifications des états, de l’accessibilité et du HTML exporté.
 - The Comparisons page has about 30 more live side-by-side demos: switch, tabs, toast, alert, confirm, sheet, resizable panels, data table, bar chart, donut, sparkline, stat tile, progress and heatmap against shadcn/ui, plus tabs, alert, table and progress against MUI, Ant Design and Chakra UI.

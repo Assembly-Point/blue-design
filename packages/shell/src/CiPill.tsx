@@ -29,7 +29,7 @@ export function useCiRun(fetcher: CiFetcher, everyMs = 10_000) {
     past: [],
   });
   const [, setTick] = useState(0); // re-render each second so the bar and ETA move
-  const [nonce, setNonce] = useState(0); // bumped by refresh() to fetch right away
+  const [_nonce, setNonce] = useState(0); // bumped by refresh() to fetch right away
   const active = isActive(state.run);
   useEffect(() => {
     let stop = false;
@@ -51,7 +51,7 @@ export function useCiRun(fetcher: CiFetcher, everyMs = 10_000) {
       stop = true;
       clearInterval(id);
     };
-  }, [fetcher, everyMs, active, nonce]);
+  }, [fetcher, everyMs, active]);
   useEffect(() => {
     if (!active) return;
     const id = setInterval(() => setTick((n) => n + 1), 1000);

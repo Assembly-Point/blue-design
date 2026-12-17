@@ -10,7 +10,7 @@ import { Link } from '@tanstack/react-router';
  */
 import { BookOpen, Code2 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { type DocTopic, DEV_TOPICS, topicPath, WIKI_TOPICS } from './docTopics';
+import { DEV_TOPICS, type DocTopic, topicPath, WIKI_TOPICS } from './docTopics';
 import { useSiteT } from './i18n';
 import { useLang } from './useLang';
 

@@ -15,8 +15,8 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { MSG, pick, useLang } from './i18n';
-import { loadRecent, recordRecent, saveRecent } from './recents';
 import { Chips, ResultList, SearchField, Shell } from './PaletteParts';
+import { loadRecent, recordRecent, saveRecent } from './recents';
 import { panelStyle, T } from './tokens';
 import { type PaletteProps, usePalette } from './usePalette';
 

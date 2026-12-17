@@ -129,9 +129,7 @@ export function GmailDemo() {
                       <MailOpen aria-hidden className="mt-0.5 size-4 shrink-0 opacity-50" />
                     )}
                     <span className="min-w-0 flex-1">
-                      <span
-                        className={cn('block truncate text-sm', m.unread && 'font-semibold')}
-                      >
+                      <span className={cn('block truncate text-sm', m.unread && 'font-semibold')}>
                         {m.from}
                       </span>
                       <span className="block truncate text-sm opacity-80">{m.subject}</span>

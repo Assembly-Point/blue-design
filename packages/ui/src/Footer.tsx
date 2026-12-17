@@ -56,7 +56,9 @@ const DOT: Record<StatusLevel, string> = {
 
 /** Polls a health endpoint (JSON with `ok` and optional boolean parts) and follows the browser's online state. */
 export function useAppStatus(url: string | undefined, intervalMs = 60_000): StatusResult {
-  const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));
+  const [online, setOnline] = useState(() =>
+    typeof navigator === 'undefined' ? true : navigator.onLine,
+  );
   const [state, setState] = useState<{ reply: HealthReply | null; at: number | null }>({
     reply: null,
     at: null,

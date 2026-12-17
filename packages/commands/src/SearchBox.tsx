@@ -61,7 +61,6 @@ export function SearchBox({
         // biome-ignore lint/a11y/noAutofocus: opt-in by the caller
         autoFocus={autoFocus}
         type="search"
-        role="searchbox"
         aria-label={label ?? ph}
         placeholder={ph}
         value={value}

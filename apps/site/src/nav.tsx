@@ -86,7 +86,12 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     ]),
     folder('reference', tr('nav.reference'), FolderTree, [leafT('/urls'), leafT('/comparisons')]),
     folder('project', tr('nav.project'), ListChecks, [leafT('/roadmap'), leafT('/status')]),
-    folder('help', tr('nav.help'), BookOpen, [leafT('/wiki'), leafT('/docs'), leafT('/blog'), leafT('/about')]),
+    folder('help', tr('nav.help'), BookOpen, [
+      leafT('/wiki'),
+      leafT('/docs'),
+      leafT('/blog'),
+      leafT('/about'),
+    ]),
     {
       id: 'demo',
       label: tr('demo.label'),

@@ -9,9 +9,10 @@
  * port 5176, and builds into dist/design/builder without emptying the site's output.
  * Gotcha: emptyOutDir is false on purpose. Turning it on would delete the site built just before.
  */
+
+import { stableMode } from '@apds/ui/stable-mode';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { stableMode } from '@apds/ui/stable-mode';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
