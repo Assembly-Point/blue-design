@@ -73,9 +73,11 @@ function OnboardingCard() {
   const lang = locale === 'en' ? 'en' : 'fr';
   const { p, next, skip } = useOnboarding();
   const last = p.step >= LAST_STEP;
-  const title = ['Site.Onboarding.Welcome.Title', 'Site.Onboarding.Theme.Title', 'Site.Onboarding.Tour.Title'][
-    p.step
-  ];
+  const title = [
+    'Site.Onboarding.Welcome.Title',
+    'Site.Onboarding.Theme.Title',
+    'Site.Onboarding.Tour.Title',
+  ][p.step];
   return (
     <section
       aria-labelledby="onboarding-title"
