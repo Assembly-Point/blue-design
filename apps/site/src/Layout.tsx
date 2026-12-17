@@ -1,14 +1,15 @@
 import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
-import { ToastHost } from '@apds/feedback';
+import { NotificationBell, ToastHost } from '@apds/feedback';
 import { useLocale } from '@apds/i18n';
 import { BuildBanner, BuildCi } from '@apds/shell';
+import { BlueLightFilter } from '@apds/tokens';
 import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
-import { ExternalLink, Menu, Search, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useSiteT } from './i18n';
-import { NAV, navLabel, navTree } from './nav';
+import { DEMOS, NAV, navLabel, navTree } from './nav';
 import { pageEntries } from './paletteEntries';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
@@ -25,7 +26,9 @@ export function Layout() {
   useEffect(() => {
     setOpen(false);
     const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
-    document.title = current ? `APDS · ${navLabel(t, current)}` : 'Assembly Point Design System';
+    const demo = DEMOS.find((d) => d.to === (path.replace(/\/+$/, '') || '/'));
+    const name = demo ? t(demo.key) : current && navLabel(t, current);
+    document.title = name ? `APDS · ${name}` : 'Assembly Point Design System';
   }, [path, t]);
 
   // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.
@@ -86,12 +89,12 @@ export function Layout() {
       icon: n.Icon,
       run: () => void navigate({ to: n.to }),
     })),
-    {
-      id: 'demo',
-      label: t('demo.open'),
-      icon: ExternalLink,
-      run: () => window.location.assign('/design/demo/'),
-    },
+    ...DEMOS.map((d) => ({
+      id: d.to,
+      label: `${t('demo.label')}: ${t(d.key)}`,
+      icon: d.Icon,
+      run: () => void navigate({ to: d.to }),
+    })),
   ];
 
   return (
@@ -189,6 +192,7 @@ export function Layout() {
             <ThemeToggle />
             <BuildCi lang={locale} />
             <EconomyButton />
+            <NotificationBell />
             <LanguageSwitcher variant="toggle" />
             <button
               type="button"
@@ -224,6 +228,7 @@ export function Layout() {
       <PaletteHost items={commands} placeholder={t('search.placeholder')} />
       <BuildBanner lang={locale} />
       <ToastHost />
+      <BlueLightFilter />
     </div>
   );
 }

@@ -12,15 +12,24 @@ import type { SidePanelNode } from '@apds/ui';
 import {
   Activity,
   BookOpen,
+  Box,
+  CalendarRange,
   Circle,
   Code2,
-  ExternalLink,
+  FileText,
+  FlaskConical,
   FolderTree,
+  GitBranch,
   Heart,
   Info,
   ListChecks,
+  ListTodo,
+  Mail,
   Newspaper,
   Scale,
+  Settings,
+  Shapes,
+  Sheet,
   Sparkles,
   Square,
   Triangle,
@@ -42,6 +51,22 @@ export const NAV = [
   { to: '/docs', key: 'page.docs', Icon: Code2 },
   { to: '/blog', key: 'page.blog', Icon: Newspaper },
   { to: '/about', key: 'page.about', Icon: Info },
+] as const;
+
+/** The live demos, one per page under /demo: they share the layout, search and theme with the docs. */
+export const DEMOS = [
+  { to: '/demo', key: 'demo.showcase', Icon: Shapes },
+  { to: '/demo/sync', key: 'demo.sync', Icon: ListChecks },
+  { to: '/demo/assistant', key: 'demo.assistant', Icon: Sparkles },
+  { to: '/demo/audio', key: 'demo.audio', Icon: Volume2 },
+  { to: '/demo/data', key: 'demo.data', Icon: CalendarRange },
+  { to: '/demo/issues', key: 'demo.issues', Icon: ListTodo },
+  { to: '/demo/github', key: 'demo.github', Icon: GitBranch },
+  { to: '/demo/gmail', key: 'demo.gmail', Icon: Mail },
+  { to: '/demo/sheets', key: 'demo.sheets', Icon: Sheet },
+  { to: '/demo/docs', key: 'demo.docs', Icon: FileText },
+  { to: '/demo/3d', key: 'demo.3d', Icon: Box },
+  { to: '/demo/settings', key: 'demo.settings', Icon: Settings },
 ] as const;
 
 /** The translated label of a page. Keys live in the site catalog (apps/site/src/i18n.ts). */
@@ -92,11 +117,16 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
       leafT('/blog'),
       leafT('/about'),
     ]),
-    {
-      id: 'demo',
-      label: tr('demo.label'),
-      href: '/design/demo/',
-      icon: <ExternalLink className="size-4 shrink-0" aria-hidden />,
-    },
+    folder(
+      'demo',
+      tr('demo.label'),
+      FlaskConical,
+      DEMOS.map((d) => ({
+        id: d.to,
+        label: tr(d.key),
+        href: d.to,
+        icon: <d.Icon className="size-4 shrink-0" aria-hidden />,
+      })),
+    ),
   ];
 }

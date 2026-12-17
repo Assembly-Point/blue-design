@@ -127,11 +127,11 @@ export const DEV_TOPICS: DocTopic[] = [
     },
     body: {
       fr: [
-        'Le dépôt contient les paquets (packages/ui pour les composants et les jetons, packages/i18n pour les langues), les applications (apps/site pour le wiki, apps/demo pour la démonstration) et worker/ pour l’API.',
+        'Le dépôt contient les paquets (packages/ui pour les composants et les jetons, packages/i18n pour les langues), l’application (apps/site pour la documentation et les démos) et worker/ pour l’API.',
         'Les données serveur passent par TanStack Query, l’état client par Zustand. Les écritures sont optimistes, et le stockage local permet de travailler hors ligne.',
       ],
       en: [
-        'The repo holds packages (packages/ui for components and tokens, packages/i18n for languages), apps (apps/site for the wiki, apps/demo for the demo) and worker/ for the API.',
+        'The repo holds packages (packages/ui for components and tokens, packages/i18n for languages), the app (apps/site for the docs and the live demos) and worker/ for the API.',
         'Server data goes through TanStack Query and client state through Zustand. Writes are optimistic, and local storage lets the app work offline.',
       ],
     },
