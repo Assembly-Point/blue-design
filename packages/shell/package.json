@@ -9,6 +9,7 @@
     "./shell.css": "./src/shell.css"
   },
   "dependencies": {
+    "@apds/adaptive": "*",
     "@apds/ui": "*",
     "lucide-react": "^1.94.0"
   },

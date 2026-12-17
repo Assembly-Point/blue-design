@@ -1,3 +1,4 @@
+import { BatteryLeaf, PerformanceSettings } from '@apds/adaptive';
 import { useTheme } from '@apds/ui';
 import {
   Bug,
@@ -29,10 +30,12 @@ import {
   type SettingEntry,
   searchSettings,
 } from './settings-nav';
+import '@apds/adaptive/adaptive.css';
 import './shell.css';
 
 const ICONS: Record<SectionId, ReactNode> = {
   appearance: <Palette size={16} />,
+  performance: <BatteryLeaf size={16} />,
   language: <Languages size={16} />,
   shortcuts: <Keyboard size={16} />,
   data: <Database size={16} />,
@@ -57,6 +60,12 @@ export interface SettingsProps {
 export function settingsIndex(t: (k: MsgKey) => string): SettingEntry[] {
   return [
     { id: 'theme', section: 'appearance', label: t('theme'), keywords: 'dark light sombre clair' },
+    {
+      id: 'performance',
+      section: 'performance',
+      label: t('performance'),
+      keywords: 'economy économie battery batterie leaf feuille speed vitesse animations',
+    },
     { id: 'language', section: 'language', label: t('language'), keywords: 'français english' },
     { id: 'shortcuts', section: 'shortcuts', label: t('shortcuts'), keywords: 'keyboard clavier' },
     { id: 'export', section: 'data', label: t('exportAll'), keywords: 'backup json' },
@@ -100,6 +109,8 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
           </Row>
         </div>
       );
+    case 'performance':
+      return <PerformanceSettings />;
     case 'language':
       return (
         <Row icon={<Languages size={16} />} label={t('language')}>

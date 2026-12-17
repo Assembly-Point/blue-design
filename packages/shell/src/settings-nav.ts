@@ -2,6 +2,7 @@ import { fuzzySearch } from '@apds/ui';
 
 export const SECTION_IDS = [
   'appearance',
+  'performance',
   'language',
   'shortcuts',
   'data',
