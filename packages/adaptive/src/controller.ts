@@ -179,18 +179,21 @@ export class AdaptiveController {
     // Only changes the person did not ask for, and that cost them something, offer Undo.
     this.undo = up ? null : { from, to, at, reasons: reasons.map((r) => r.id) };
     this.apply();
-    if (this.undo && this.stored.pref === 'auto') {
-      const change = this.undo;
-      const text = this.describe?.(change) ?? {
-        title: `Switched to ${to} mode`,
-        label: 'Undo',
-      };
-      this.notifier?.undoable({
-        title: text.title,
-        label: text.label,
-        onUndo: () => this.undoAuto(),
-      });
-    }
+    this.offerUndo();
+  }
+
+  private offerUndo(): void {
+    if (!this.undo || this.stored.pref !== 'auto') return;
+    const change = this.undo;
+    const text = this.describe?.(change) ?? {
+      title: `Switched to ${change.to} mode`,
+      label: 'Undo',
+    };
+    this.notifier?.undoable({
+      title: text.title,
+      label: text.label,
+      onUndo: () => this.undoAuto(),
+    });
   }
 
   /** Revert the last automatic switch and leave Auto quiet for a while. */
@@ -248,9 +251,16 @@ export class AdaptiveController {
     this.lastChange = Number.NEGATIVE_INFINITY;
     this.quietUntil = Number.NEGATIVE_INFINITY;
     // A simulated device is shown right away; the real thing goes through the gates.
-    this.auto = this.recommendNow().mode;
-    this.undo = null;
+    const from = this.auto;
+    const rec = this.recommendNow();
+    this.auto = rec.mode;
+    // A simulated drop is announced like a real one, so the toast and Undo can be tried.
+    this.undo =
+      patch && compareModes(this.auto, from) > 0
+        ? { from, to: this.auto, at: this.now(), reasons: rec.reasons.map((r) => r.id) }
+        : null;
     this.apply();
+    this.offerUndo();
     this.refresh();
   }
 
