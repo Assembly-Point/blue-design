@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+// routes.mjs is plain data without a type declaration; the build script reads the same list.
+// @ts-ignore
 import { ROUTES } from '../../../scripts/routes.mjs';
 import { ALL_TOPICS, DEV_TOPICS, topicPath, WIKI_TOPICS } from './docTopics';
 import { siteMessages } from './i18n';

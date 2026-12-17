@@ -3,6 +3,8 @@
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
   fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
+- Economy mode: the leaf and battery icon now sits in the top bar of the site, the Builder, Vetos and every shell app; it is tinted while the device saves power and opens the performance panel.
+  fr: Mode économie : l'icône feuille et pile est maintenant dans la barre du haut du site, du Builder, de Vetos et de chaque application ; elle est teintée quand l'appareil économise et ouvre le panneau de performance.
 - Vetos tabs, chips, buttons and list rows now show press feedback, and selected rows still react to hover.
   fr: Les onglets, pastilles, boutons et lignes de Vetos réagissent au clic, et les lignes choisies réagissent aussi au survol.
 - Particles: five nature presets (rain with splashes, shooting stars, aurora, golden dust, lightning), each as a burst or a continuous mood.

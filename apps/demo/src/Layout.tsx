@@ -8,6 +8,7 @@ import { Link, Outlet, useNavigate } from '@tanstack/react-router';
 import {
   Bell,
   BookOpen,
+  CalendarRange,
   ListChecks,
   Moon,
   Search,
@@ -101,6 +102,11 @@ export function Layout() {
         <Link to="/audio" className="no-underline">
           <Button variant="ghost" icon={<Volume2 className="size-4" />}>
             Audio
+          </Button>
+        </Link>
+        <Link to="/data" className="no-underline">
+          <Button variant="ghost" icon={<CalendarRange className="size-4" />}>
+            Data
           </Button>
         </Link>
         <a href="/design/" className="no-underline">

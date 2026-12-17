@@ -6,7 +6,7 @@ import { Audio } from './Audio';
 import { Blog } from './Blog';
 import { Comparisons } from './Comparisons';
 import { Docs, Wiki } from './Docs';
-import { topicRoute } from './DocTopicPage';
+import { TopicPage } from './DocTopicPage';
 import { ALL_TOPICS, topicPath } from './docTopics';
 import { Layout } from './Layout';
 import { Magic } from './Magic';
@@ -45,7 +45,9 @@ const routeTree = rootRoute.addChildren([
   page('/wiki', Wiki),
   page('/docs', Docs),
   page('/blog', Blog),
-  ...ALL_TOPICS.map((topic) => page(`/${topicPath(topic)}`, topicRoute(topic))),
+  ...ALL_TOPICS.map((topic) =>
+    page(`/${topicPath(topic)}`, () => <TopicPage topic={topic} />),
+  ),
 ]);
 
 // Real paths (no #): every page is a URL. The build writes one index.html per route and the Worker serves a real 404 for the rest.

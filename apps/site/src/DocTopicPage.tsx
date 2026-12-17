@@ -36,9 +36,3 @@ export function TopicPage({ topic }: { topic: DocTopic }) {
   );
 }
 
-/** The route component for one topic: router.tsx makes one route per topic, so no link leads nowhere. */
-export function topicRoute(topic: DocTopic) {
-  return function TopicRoute() {
-    return <TopicPage topic={topic} />;
-  };
-}

@@ -7,7 +7,7 @@
  */
 
 import { cn } from '@apds/ui';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { AudioEngine } from './engine';
 import { bandType, eqResponseDb, freqToPos, posToFreq } from './eqmath';
 import { type Lang, t } from './messages';
@@ -53,7 +53,7 @@ export function EqEditor({
   const x = (f: number) => freqToPos(f) * W;
   const y = (g: number) => H / 2 - (g / EQ_RANGE) * (H / 2 - 10);
 
-  const curve = useMemo(() => {
+  const curve = (() => {
     const pts: [number, number][] = [];
     for (let i = 0; i <= POINTS; i++) {
       const f = posToFreq(i / POINTS);
@@ -64,7 +64,7 @@ export function EqEditor({
     }
     const line = pts.map(([a, b], i) => `${i ? 'L' : 'M'}${a.toFixed(1)} ${b.toFixed(1)}`).join('');
     return { line, fill: `${line}L${W} ${H / 2}L0 ${H / 2}Z` };
-  }, [bands, H]);
+  })();
 
   // Live spectrum behind the curve.
   useEffect(() => {
@@ -132,7 +132,6 @@ export function EqEditor({
         ref={svg}
         viewBox={`0 0 ${W} ${H}`}
         className="block w-full touch-none select-none rounded-apds-sm border border-line bg-bg"
-        role="group"
         aria-label={t('eq', lang)}
         onPointerMove={move}
         onPointerUp={() => {
@@ -170,7 +169,6 @@ export function EqEditor({
         <path d={curve.fill} className="fill-acc/20" />
         <path d={curve.line} className="fill-none stroke-acc" strokeWidth={2.5} />
         {bands.map((band, i) => (
-          // biome-ignore lint/a11y/useSemanticElements: a draggable graph node, not a form control
           <g
             // biome-ignore lint/suspicious/noArrayIndexKey: bands are a fixed list
             key={i}

@@ -1,3 +1,17 @@
+/**
+ * model.ts: the profile and the preferences as validated data, with safe defaults for bad stored values
+ *
+ * Context: the profile (name, email, colour) and the preferences (language, theme, density, reduced
+ * motion, notifications) are saved on the device and sometimes sent to the server. Old or damaged
+ * stored data must never crash an app, so every value is checked against a Zod schema and falls back
+ * to a safe default when it is wrong.
+ * What it implements: preferencesSchema and profileSchema define the allowed values, and defaultPreferences
+ * is what a new person starts with (French, system theme, comfortable density). parsePreferences() reads
+ * a raw stored value and fixes each field separately, so one bad field does not reset the others.
+ * initials() makes the two letters shown on the avatar. updatePreferences() and updateProfile() return
+ * either the new data or a clear error, and the storage helpers save them through KeyValueStore.
+ * Gotcha: the profile colour must be a six digit hex value, or the default blue is used.
+ */
 import { z } from 'zod';
 import type { KeyValueStore } from '../save/adapters';
 

@@ -196,6 +196,7 @@ export function Toolbar({ onHelp, onNotice }: Props) {
         >
           <Keyboard size={16} aria-hidden />
         </button>
+        <BuildCi />
         <EconomyButton />
       </div>
     </header>

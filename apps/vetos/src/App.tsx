@@ -11,6 +11,7 @@
  * restores exactly what was on screen.
  */
 import { type PaletteItem, SpotlightPalette } from '@apds/commands';
+import { EconomyButton } from '@apds/adaptive';
 import { Button, cn, Dialog, Footer, SidePanel, type SidePanelNode } from '@apds/ui';
 import {
   collectVariants,
@@ -283,6 +284,7 @@ export function App() {
         >
           {say('display')}
         </Button>
+        <EconomyButton />
         <Button
           variant="ghost"
           icon={<Search size={16} aria-hidden="true" />}
