@@ -3,14 +3,14 @@ import { ROUTES } from './routes.mjs';
 import { ORIGIN, seoFiles } from './seo-files.mjs';
 
 describe('seoFiles', () => {
-  const files = seoFiles({ '/design': ['wiki', 'about/credits'], '/design/vetos': [] });
+  const files = seoFiles({ '/design': ['wiki', 'about/credits'], '/design/builder': [] });
 
   it('writes a sitemap and a robots file into each app base', () => {
     expect(files.map((f) => f.path)).toEqual([
       'dist/design/sitemap.xml',
       'dist/design/robots.txt',
-      'dist/design/vetos/sitemap.xml',
-      'dist/design/vetos/robots.txt',
+      'dist/design/builder/sitemap.xml',
+      'dist/design/builder/robots.txt',
     ]);
   });
 

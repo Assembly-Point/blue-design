@@ -1,3 +1,17 @@
+/**
+ * QualityPanel.tsx: the graphics settings panel (quality tier, anti-aliasing, resolution, toggles).
+ *
+ * Where it lives: packages/three. It is the visible end of the quality system: quality.ts defines
+ * the tiers, qualityPrefs.ts stores the person's choices and qualityStore.ts shares them.
+ *
+ * What it gives you: QualityPanel is a small form with an Auto option plus each tier, and the
+ * extra switches. Changes are saved at once through setQualityPrefs, so every 3D view on the page
+ * updates. QualityToast appears when the app lowered quality by itself, with an Undo button that
+ * calls undoAutoDowngrade.
+ *
+ * Worth knowing: the labels are French when the page lang starts with "fr" and English otherwise
+ * (the copy() helper). Keep new labels in both languages, the same way as the rest of APDS.
+ */
 import { type ReactNode, useState } from 'react';
 import { useQuality } from './hooks';
 import type { AaMode, QualityTier } from './quality';

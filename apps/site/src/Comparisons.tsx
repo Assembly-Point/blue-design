@@ -14,10 +14,10 @@ import { cn } from '@apds/ui';
 import { Check, Minus, X } from 'lucide-react';
 import { Antd } from './demos/Antd';
 import { MoreComponents } from './demos/MoreComponents';
+import { Mui } from './demos/Mui';
 import { OthersMore } from './demos/OthersMore';
 import { ShadcnData } from './demos/ShadcnData';
 import { ShadcnOverlays } from './demos/ShadcnOverlays';
-import { Mui } from './demos/Mui';
 import { LiveDemos } from './LiveDemos';
 
 type Level = 'yes' | 'part' | 'no';

@@ -10,8 +10,20 @@
 
 import { BeatClock } from './clock';
 import { type DomOptions, installDom } from './dom';
-import { bandType } from './eqmath';
+import {
+  BUS_NAMES,
+  DEFAULT_MAP,
+  type EngineOptions,
+  type EqChain,
+  type EventMapping,
+  type Graph,
+  makeImpulse,
+  type PlayOptions,
+  roomSeconds,
+  type SoundDef,
+} from './engineParts';
 import { Emitter, type Handler } from './events';
+import { buildAudioGraph } from './graph';
 import { MusicPlayer } from './music';
 import { Narrator } from './narrator';
 import {
@@ -23,116 +35,12 @@ import {
   loadSettings,
   type MixerChannel,
   patchSettings,
-  SEND_COUNT,
   type StorageLike,
-  type SyncGrid,
   saveSettings,
 } from './settings';
-import { SYNTH_SOUNDS, type SynthFn } from './synth';
+import { SYNTH_SOUNDS } from './synth';
 
-/** One named sound. Give it a `synth` function, `samples` (urls), or both: the mixer chooses which to play. */
-export interface SoundDef {
-  synth?: SynthFn;
-  samples?: string[];
-  bus?: BusName;
-  /** Loudness trim for this sound, 1 = as made. */
-  gain?: number;
-}
-
-export interface PlayOptions {
-  bus?: BusName;
-  /** 0..1 loudness of this hit. */
-  volume?: number;
-  /** Semitones. */
-  pitch?: number;
-  /** -1 left .. 1 right. */
-  pan?: number;
-  /** Override the mixer's rhythm sync for this hit. */
-  sync?: SyncGrid | 'inherit';
-  /** Skip the channel strips and the sends: the sound goes straight to the master EQ and main (the metronome does). */
-  direct?: boolean;
-}
-
-export type PlayArgs = PlayOptions & { sound: string };
-export type EventMapping =
-  | string
-  | PlayArgs // biome-ignore lint/suspicious/noExplicitAny: mappings read app-defined event details
-  | ((detail: any) => string | PlayArgs | null | undefined);
-
-interface BusNodes {
-  input: GainNode;
-  duck: GainNode;
-  level: GainNode;
-  analyser: AnalyserNode;
-  /** 1 when the channel is routed to main. */
-  toMain: GainNode;
-  /** One gain per send: how much of the channel goes to each effect bus. */
-  sends: GainNode[];
-}
-
-/** A chain of EQ filters: connect into `input`, take sound from `output`. */
-interface EqChain {
-  input: BiquadFilterNode;
-  output: BiquadFilterNode;
-  bands: BiquadFilterNode[];
-}
-
-interface SendNodes {
-  input: GainNode;
-  reverbIn: GainNode;
-  echoIn: GainNode;
-  reverb: ConvolverNode;
-  delay: DelayNode;
-  eq: EqChain;
-  ret: GainNode;
-  irSize: number;
-}
-
-interface Graph {
-  buses: Record<BusName, BusNodes>;
-  sends: SendNodes[];
-  /** Everything meets here, before the master EQ. */
-  mix: GainNode;
-  eq: EqChain;
-  main: GainNode;
-  analyser: AnalyserNode;
-  /** A bigger analyser on the main output, for the EQ backdrop and the spectrogram. */
-  spectrum: AnalyserNode;
-}
-
-export interface EngineOptions {
-  /** Where the mixer is remembered. Defaults to localStorage when there is one. */
-  storage?: StorageLike | null;
-  /** Wait for the first user gesture before the context starts (browsers require it). Default true. */
-  autoUnlock?: boolean;
-}
-
-/** Default event to sound mapping: apps override with `engine.map()`. */
-const DEFAULT_MAP: Record<string, EventMapping> = {
-  'ui:click': (d) => d?.sound ?? 'click',
-  'ui:toggle': (d) => d?.sound ?? (d?.on ? 'toggleOn' : 'toggleOff'),
-  'ui:hover': (d) => d?.sound ?? 'hover',
-  'ui:scroll': (d) => ({ sound: 'tick', volume: clamp(0.4 + (d?.speed ?? 0) * 0.6, 0, 1) }),
-  'ui:type': 'type',
-  'ui:open': 'open',
-  'ui:close': 'close',
-  'notify:success': 'success',
-  'notify:error': 'error',
-  'notify:info': 'notify',
-};
-
-function makeImpulse(c: BaseAudioContext, seconds: number): AudioBuffer {
-  const len = Math.max(1, Math.floor(c.sampleRate * seconds));
-  const buf = c.createBuffer(2, len, c.sampleRate);
-  for (let ch = 0; ch < 2; ch++) {
-    const d = buf.getChannelData(ch);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2.6;
-  }
-  return buf;
-}
-
-const roomSeconds = (size: number) => 0.3 + size * 3.2;
-const BUS_NAMES: BusName[] = ['sfx', 'music', 'narrator'];
+export type { EngineOptions, EventMapping, PlayArgs, PlayOptions, SoundDef } from './engineParts';
 
 /**
  * Event-driven audio: apps emit events ("ui:click", "ball:bounce"), the engine maps them to sounds that are
@@ -231,104 +139,7 @@ export class AudioEngine {
   }
 
   private buildGraph(c: AudioContext) {
-    const g = (v = 1) => {
-      const n = c.createGain();
-      n.gain.value = v;
-      return n;
-    };
-    const analyser = () => {
-      const a = c.createAnalyser();
-      a.fftSize = 512;
-      return a;
-    };
-    const eqChain = (): EqChain => {
-      const bands = Array.from({ length: this.settings.eq.length }, (_, i) => {
-        const f = c.createBiquadFilter();
-        f.type = bandType(i);
-        return f;
-      });
-      for (let i = 1; i < bands.length; i++)
-        (bands[i - 1] as BiquadFilterNode).connect(bands[i] as BiquadFilterNode);
-      return {
-        input: bands[0] as BiquadFilterNode,
-        output: bands[bands.length - 1] as BiquadFilterNode,
-        bands,
-      };
-    };
-    const mix = g();
-    const eq = eqChain();
-    const main = g();
-    const comp = c.createDynamicsCompressor();
-    comp.threshold.value = -8;
-    comp.knee.value = 8;
-    comp.ratio.value = 6;
-    const an = analyser();
-    const spectrum = c.createAnalyser();
-    spectrum.fftSize = 4096;
-    spectrum.smoothingTimeConstant = 0.7;
-    mix.connect(eq.input);
-    eq.output.connect(main);
-    main.connect(comp).connect(an);
-    comp.connect(spectrum);
-    comp.connect(c.destination);
-
-    const send = (i: number): SendNodes => {
-      const input = g();
-      const reverbIn = g(0);
-      const echoIn = g(0);
-      const reverb = c.createConvolver();
-      reverb.buffer = makeImpulse(c, roomSeconds(this.settings.sends[i]?.size ?? 0.4));
-      const delay = c.createDelay(1.5);
-      const fb = g(0.42);
-      const damp = c.createBiquadFilter();
-      damp.type = 'lowpass';
-      damp.frequency.value = 3500;
-      const fx = g();
-      const sendEq = eqChain();
-      const ret = g();
-      input.connect(reverbIn).connect(reverb).connect(fx);
-      input.connect(echoIn).connect(delay).connect(fx);
-      delay.connect(damp).connect(fb).connect(delay);
-      fx.connect(sendEq.input);
-      sendEq.output.connect(ret).connect(mix);
-      return {
-        input,
-        reverbIn,
-        echoIn,
-        reverb,
-        delay,
-        eq: sendEq,
-        ret,
-        irSize: this.settings.sends[i]?.size ?? 0.4,
-      };
-    };
-    const sends = Array.from({ length: SEND_COUNT }, (_, i) => send(i));
-
-    const bus = (): BusNodes => {
-      const input = g();
-      const duck = g();
-      const level = g();
-      const a = analyser();
-      const toMain = g();
-      input.connect(duck).connect(level);
-      level.connect(a);
-      level.connect(toMain).connect(mix);
-      const gains = sends.map((sn) => {
-        const sg = g(0);
-        level.connect(sg).connect(sn.input);
-        return sg;
-      });
-      return { input, duck, level, analyser: a, toMain, sends: gains };
-    };
-    this.graph = {
-      buses: { sfx: bus(), music: bus(), narrator: bus() },
-      sends,
-      mix,
-      eq,
-      main,
-      analyser: an,
-      spectrum,
-    };
+    this.graph = buildAudioGraph(c, this.settings);
   }
 
   private applyGraph() {

@@ -1,6 +1,19 @@
 #!/usr/bin/env node
-// Validates the link preview of a URL the way Messenger would see it (no JS run).
-// Usage: node packages/meta/scripts/check-preview.mjs <url> [--json]
+/**
+ * check-preview.mjs: a command-line check of what a link preview looks like to Messenger or Facebook.
+ *
+ * Where it lives: packages/meta/scripts, run by hand (or by CI) after a page changes. The apps rely on
+ * the og: and twitter: tags from packages/meta to show a rich card when a link is pasted.
+ *
+ * What it does: it downloads one URL the way a social crawler does (no JavaScript runs) and checks the
+ * title, description, the 1200 x 630 og:image, its alt text, the locale and the twitter:card value. It
+ * prints the findings, and --json gives the same result as data.
+ *
+ * Usage: node packages/meta/scripts/check-preview.mjs <url> [--json]. A missing URL exits with code 2.
+ *
+ * Worth knowing: a crawler does not run your client code, so a tag added only by a React effect will
+ * fail this check. Render the tags on the server (rewriteHead in html.ts) instead.
+ */
 const url = process.argv[2];
 if (!url || url.startsWith('-')) {
   console.error('usage: check-preview.mjs <url> [--json]');

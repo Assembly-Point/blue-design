@@ -1,3 +1,15 @@
+/**
+ * index.ts: the public door of @apds/meta, the link-preview and sharing package.
+ *
+ * Where it lives: packages/meta, the package root. Apps and the Worker import from here only.
+ *
+ * What it gives you, grouped: the tag builders (buildMeta, formatTitle), the head writers for the server
+ * (metaToHtml, tagToHtml, rewriteHead, escapeHtml), the <Meta> component for client apps, the share-card
+ * sizes and skins, the Hono route that serves cards, and the variants list for the wiki.
+ *
+ * Worth knowing: add new exports here. The scripts (generate, check-preview) run on their own and are not
+ * exported.
+ */
 export { buildMeta, formatTitle } from './build.js';
 export {
   CARD_HEIGHT,

@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-17
+- Removed the Vetos page: the agent now decides which variant stays.
+  fr: Page Vetos retirée : l’agent décide maintenant quelle variante reste.
+
+- Settings: the demo has a Settings window (/design/demo/settings) with a profile section (name, colour, language and theme applied at once), audio and security. The profile section can be reset, and the last change can be undone.
+  fr: Réglages : la démo a une fenêtre Réglages (/design/demo/settings) avec une section profil (nom, couleur, langue et thème appliqués tout de suite), audio et sécurité. La section profil se réinitialise, et la dernière modification peut être annulée.
 - Blog: the wiki has a Blog (/blog) with a page per post and an RSS feed (/design/blog/rss.xml) for feed readers.
   fr: Blogue : le wiki a un blogue (/blog) avec une page par billet et un flux RSS (/design/blog/rss.xml) pour les lecteurs de flux.
 - New speed dial: one global timescale (and per-area data-timescale) slows down or speeds up CSS animations, particles and 3D scenes. Try the Speed slider above the spinners on the demo Components page.
@@ -9,6 +15,8 @@
 ## 2026-12-17
 - Every component is now described once (a spec): the builder palette, the wiki Elements catalogue, the Vetos variants and the new `/design/components.json` are generated from it, with checks for states, accessibility and exported HTML.
   fr: Chaque composant est décrit une seule fois (une spec) : la palette du builder, le catalogue du wiki, les variantes de Vetos et le nouveau `/design/components.json` en sont générés, avec des vérifications des états, de l’accessibilité et du HTML exporté.
+- The Comparisons page has about 30 more live side-by-side demos: switch, tabs, toast, alert, confirm, sheet, resizable panels, data table, bar chart, donut, sparkline, stat tile, progress and heatmap against shadcn/ui, plus tabs, alert, table and progress against MUI, Ant Design and Chakra UI.
+  fr: La page Comparaisons compte une trentaine de démos côte à côte de plus : interrupteur, onglets, toast, alerte, confirmation, panneau, panneaux redimensionnables, tableau, graphiques, tuile de statistique, progression et carte thermique face à shadcn/ui, et onglets, alerte, tableau et progression face à MUI, Ant Design et Chakra UI.
 - Demo: four work-app examples at /design/demo/github (repo file tree and pull requests), /gmail (inbox with search and a reading pane), /sheets (spreadsheet grid with formulas) and /docs (document with a clickable outline).
   fr: Démo : quatre exemples d’applications de travail à /design/demo/github (arborescence du dépôt et demandes de fusion), /gmail (boîte de réception avec recherche et volet de lecture), /sheets (grille de calcul avec formules) et /docs (document avec plan cliquable).
 - Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @apds/ui, used on the Offline list demo).

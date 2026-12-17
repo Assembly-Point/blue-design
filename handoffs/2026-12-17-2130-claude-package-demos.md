@@ -5,9 +5,9 @@ Audit the other packages for pieces with no demo, and add them.
 ## Plan
 - [x] Audit script (exports of each package index vs apps and each package's demos/variants files): tmp/audit.mjs, not committed
 - [x] PackageDemos.tsx: Kbd, HighlightText, Legend, MarkerGlyph, BatteryLeaf, DebugLog, ExportAllDialog, DeleteAllDialog; four Sections in Showcase
-- [ ] Check in the browser (blocked: another agent's merge left apps/demo/package.json conflicted)
-- [ ] Commit and push once the merge is finished
-- [ ] package-lock.json: demo needs "@apds/charts" under apps/demo (run npm install --package-lock-only after the merge)
+- [x] Checked in the browser: debug log adds entries, export dialog opens, 7 kbd keys, legend and markers render
+- [x] Committed and pushed
+- [x] lockfile already in sync
 
 ## Decisions
 - Left out inner parts that only show inside a parent: ModeIcon, SignalList, WhyList, EffectTogglesList, PerformanceSettings, Btn, FieldControl, SortHeader, ZoomPan, ChartShell, DataTable (charts).

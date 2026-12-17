@@ -1,3 +1,18 @@
+/**
+ * Scene.tsx: the 3D canvas every APDS 3D view is built on.
+ *
+ * Where it lives: packages/three, the entry point most apps use. Hero visuals, viewers and demos
+ * all render a Scene and place their objects inside it.
+ *
+ * What it gives you: <Scene> wraps react-three-fiber's Canvas and does the setup for you: it picks
+ * a quality tier for the device (useQuality, with the person's overrides), passes the scene tokens,
+ * quality and reduced-motion flag to children through EnvCtx, adds the lights (SceneLights, from
+ * Lighting.tsx) and the post-processing chain (Effects.tsx) when the tier needs it, and pauses
+ * rendering while the canvas is off screen. QualityToast is mounted here too.
+ *
+ * Worth knowing: children read their settings with useSceneEnv(), not props, so a new component
+ * gets the theme and the quality for free. Re-exports useSceneEnv for that reason.
+ */
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { Effects, needsComposer } from './Effects';
