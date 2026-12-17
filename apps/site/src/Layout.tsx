@@ -79,7 +79,7 @@ export function Layout() {
     };
   }, [open]);
 
-  const tree = navTree(t);
+  const tree = navTree(t, locale === 'fr' ? 'fr' : 'en');
 
   const commands: PaletteItem[] = [
     ...pageEntries(t).map((e) => ({
