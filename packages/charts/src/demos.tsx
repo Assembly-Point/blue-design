@@ -5,6 +5,7 @@ import { ForceGraph } from './ForceGraph';
 import { GraphicsQuality } from './GraphicsQuality';
 import type { Graph } from './graphModel';
 import { Heatmap } from './Heatmap';
+import { useChartMotion } from './motion';
 import { NodeEditor } from './NodeEditor';
 import { PerfPanel } from './PerfPanel';
 import type { FrameRecord } from './perf';
@@ -117,17 +118,19 @@ export function PerfDemo({ variant }: { variant: 'full' | 'compact' }) {
   const LADDER = ['high', 'medium', 'low'];
   const [level, setLevel] = useState('high');
   const [frames, setFrames] = useState<FrameRecord[]>([]);
+  const { pollMs } = useChartMotion();
+  const every = pollMs(120);
   useEffect(() => {
     const r = rng(5);
     const load = { high: 1.6, medium: 0.9, low: 0.4 }[level] ?? 1;
     const id = setInterval(() => {
       setFrames((f) => [...f.slice(-79), makeFrame(Date.now() + r(), load, r)]);
-    }, 120);
+    }, every);
     return () => clearInterval(id);
-  }, [level]);
+  }, [level, every]);
   return (
     <div className="flex flex-col gap-2">
-      <p className="m-0 text-xs text-[var(--apds-mute)]">Quality: {level}</p>
+      <p className="m-0 text-xs text-[var(--ap-text-muted)]">Quality: {level}</p>
       <PerfPanel
         frames={frames}
         variant={variant}

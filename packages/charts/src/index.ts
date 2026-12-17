@@ -9,6 +9,7 @@ export { GraphicsQuality } from './GraphicsQuality';
 export * from './graphModel';
 export { DAYS, Heatmap, normaliseGrid, peakCell } from './Heatmap';
 export { type Size, useDprCanvas, useResizeObserver } from './hooks';
+export { type ChartMotion, useChartMotion } from './motion';
 export { type EditorTone, NodeEditor } from './NodeEditor';
 export { PerfPanel, type PerfPanelProps } from './PerfPanel';
 export { heatColor, markerFor, seriesColor } from './palette';

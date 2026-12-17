@@ -1,5 +1,7 @@
 {
-  "dependencies": {},
+  "dependencies": {
+    "@apds/adaptive": "*"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./charts.css": "./src/charts.css",
