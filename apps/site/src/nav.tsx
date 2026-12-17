@@ -36,7 +36,7 @@ import { type Lang, topicPath, WIKI_TOPICS } from './docTopics';
 export const NAV = [
   { to: '/elements', key: 'Site.Page.Elements.Title', Icon: Circle },
   { to: '/components', key: 'Site.Page.Components.Title', Icon: Square },
-  { to: '/magic', key: 'Site.Page.Magic.Title', Icon: Sparkles },
+  { to: '/particles', key: 'Site.Page.Particles.Title', Icon: Sparkles },
   { to: '/audio', key: 'Site.Page.Audio.Title', Icon: Volume2 },
   { to: '/audio/microphone', key: 'Site.Page.Microphone.Title', Icon: Mic },
   { to: '/urls', key: 'Site.Page.Urls.Title', Icon: FolderTree },
@@ -93,7 +93,7 @@ export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanel
         leafT('/elements'),
         leafT('/components'),
       ]),
-      leafT('/magic'),
+      leafT('/particles'),
       folder('audio', tr('Site.Page.Audio.Title'), Volume2, [
         leafT('/audio'),
         leafT('/audio/microphone'),
