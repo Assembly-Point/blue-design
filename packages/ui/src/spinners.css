@@ -899,3 +899,37 @@
 .apds-sp-wrap[data-live] .sp-clock i:nth-child(3) {
   transform: rotate(calc(var(--ang, 0) * 1deg + 270deg));
 }
+
+/* hover holds a spinner still and bigger; a click sets data-run so it runs for a moment */
+@media (hover: hover) {
+  .apds-sp-wrap {
+    transition:
+      filter 0.6s ease,
+      scale 0.25s var(--apds-ease, ease);
+  }
+  .apds-sp-wrap:hover {
+    scale: 1.25;
+  }
+  .apds-sp-wrap:hover:not([data-run]) .apds-sp,
+  .apds-sp-wrap:hover:not([data-run]) .apds-sp *,
+  .apds-sp-wrap:hover:not([data-run]) .apds-sp *::before,
+  .apds-sp-wrap:hover:not([data-run]) .apds-sp *::after {
+    animation-play-state: paused !important;
+  }
+  /* heart: big and still while hovered, pumping after a click */
+  .apds-sp-wrap:hover:not([data-run]) .sp-heart svg {
+    animation: none;
+    transform: scale(1);
+    fill: var(--c3);
+  }
+}
+
+/* radar: the sweep points where the cursor points; blips stay lit */
+.apds-sp-wrap[data-live] .sp-radar i:nth-child(2) {
+  animation: none;
+  transform: rotate(calc(var(--ang, 0) * 1deg + 90deg));
+}
+.apds-sp-wrap[data-live] .sp-radar i:nth-child(n + 3) {
+  animation: none;
+  opacity: 0.9;
+}

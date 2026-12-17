@@ -72,7 +72,7 @@ export const SPINNER_CURSOR: Record<SpinnerKind, CursorMode> = {
   triangle: 'trace',
   square: 'trace',
   dna: 'tilt',
-  radar: 'follow',
+  radar: 'hands',
   ball: 'avoid',
   clock: 'hands',
   pacman: 'aim',
@@ -88,7 +88,7 @@ export interface SpinnerProps {
   /** Accessible name, read by screen readers. */
   label?: string;
   className?: string;
-  /** Pointer behaviour: its own default (auto), a specific one, or off. Tap or click always pops it. */
+  /** Pointer behaviour: its own default (auto), a specific one, or off. Hover holds it still and big, tap or click lets it run. */
   react?: CursorMode | 'auto' | 'off';
 }
 
@@ -139,7 +139,6 @@ export function Spinner({
   const mode: CursorMode =
     react === 'auto' ? SPINNER_CURSOR[meta.id] : react === 'off' ? 'follow' : react;
   const wrap = useRef<HTMLSpanElement>(null);
-  const body = useRef<HTMLSpanElement>(null);
   const [hue, setHue] = useState(0);
   const modeRef = useRef(mode);
   modeRef.current = mode;
@@ -149,20 +148,20 @@ export function Spinner({
     return trackCursor(wrap.current, () => modeRef.current, kind);
   }, [live, kind]);
 
+  const runTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(runTimer.current), []);
+
+  // Hover holds the spinner still and big; a tap or click lets it run for a moment.
   const pop = (e: React.PointerEvent | React.KeyboardEvent) => {
     setHue((h) => h + 70 + Math.random() * 80);
-    const el = body.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    el.animate(
-      [
-        { scale: 1, rotate: '0deg' },
-        { scale: 0.55, rotate: '-25deg', offset: 0.25 },
-        { scale: 1.45, rotate: '200deg', offset: 0.65 },
-        { scale: 1, rotate: '360deg' },
-      ],
-      { duration: 650, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
-    );
-    const r = el.getBoundingClientRect();
+    const w = wrap.current;
+    if (!w || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    w.dataset.run = '1';
+    window.clearTimeout(runTimer.current);
+    runTimer.current = window.setTimeout(() => {
+      delete w.dataset.run;
+    }, 1800);
+    const r = w.getBoundingClientRect();
     const x = 'clientX' in e ? e.clientX : r.left + r.width / 2;
     const y = 'clientY' in e ? e.clientY : r.top + r.height / 2;
     sparkleBurst(x, y, 9);
@@ -192,7 +191,6 @@ export function Spinner({
       onPointerDown={pop}
     >
       <span
-        ref={body}
         // biome-ignore lint/a11y/useSemanticElements: a status indicator that is also a tap target
         role="status"
         aria-label={label}

@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-12-17
+- Spinners hold still and grow while you hover them and run for a moment when you click or tap (the heart stays big, then pumps), and the radar sweep now points where your cursor points.
+  fr: Les indicateurs de chargement s’immobilisent et grossissent au survol et s’animent un instant au clic ou au toucher (le cœur reste gros, puis bat), et le balayage du radar suit la direction du curseur.
+- Phones and big screens: a thin top bar with menu, search and theme, a drawer that closes with Escape or a tap outside, 44 px touch targets, a centred 72 rem wiki and a wider demo with a 3D box that fills it. The command palette now focuses its search field, the offline list can edit items and undo a delete, the status page spells out Working or Down, and /design/url-structure redirects to the URL page.
+  fr: Téléphones et grands écrans : barre du haut mince avec menu, recherche et thème, tiroir qui se ferme avec Échap ou un toucher à côté, cibles tactiles de 44 px, wiki centré à 72 rem et démo plus large avec une boîte 3D qui la remplit. La palette de commandes met le focus sur sa recherche, la liste hors ligne permet de modifier et d’annuler une suppression, la page d’état écrit Fonctionne ou Hors service, et /design/url-structure redirige vers la page des URL.
 - The magic outline now matches the voice box in vvd-photo-metadata: a shimmering pearl and white ring, a glow and ripples that follow your voice, and four-point sparkles on the edge.
   fr: Le contour magique ressemble maintenant à la boîte vocale de vvd-photo-metadata : un anneau nacré et blanc scintillant, une lueur et des ondes qui suivent votre voix, et des étincelles à quatre branches sur le bord.
 - The chomper turns to face your cursor with its dots coming from it, the triangle and square highlights slide to the cursor round their outline, the flip tile spins about the axis pointing at the cursor, cube wave cells shrink under it and clock hands point at it.
