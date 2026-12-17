@@ -21,4 +21,4 @@ jobs:
       - run: npm run lint
       - run: node scripts/check-layers.mjs
       - run: npm run typecheck
-      - run: npm run test
+      - run: npm run coverage
