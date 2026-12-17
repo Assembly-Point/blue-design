@@ -9,6 +9,7 @@ import { ExternalLink, Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useSiteT } from './i18n';
 import { NAV, navLabel, navTree } from './nav';
+import { pageEntries } from './paletteEntries';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 const menuButton = () => document.getElementById('site-menu');
