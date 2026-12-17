@@ -29,12 +29,15 @@ export const pagesMessages = registerCatalog(
       'Site.Audio.Bus.Sfx.Name': 'Effets',
       'Site.Audio.Bus.Sfx.Text': 'Clics, défilements, rebonds : chaque effet sonore.',
       'Site.Audio.Bus.Music.Name': 'Musique',
-      'Site.Audio.Bus.Music.Text': 'Musique générée (Chill, Ambient, Pulse) ou boucle échantillonnée.',
+      'Site.Audio.Bus.Music.Text':
+        'Musique générée (Chill, Ambient, Pulse) ou boucle échantillonnée.',
       'Site.Audio.Bus.Narrator.Name': 'Narrateur',
       'Site.Audio.Bus.Narrator.Text':
         'Phrases parlées. Les effets et la musique baissent pendant qu’il parle.',
-      'Site.Audio.Event.Ui.Text': 'Depuis attachDom() : boutons, liens, interrupteurs et cases à cocher.',
-      'Site.Audio.Event.Scroll.Text': 'Un tic à chaque 90 px défilés, plus fort quand on défile vite.',
+      'Site.Audio.Event.Ui.Text':
+        'Depuis attachDom() : boutons, liens, interrupteurs et cases à cocher.',
+      'Site.Audio.Event.Scroll.Text':
+        'Un tic à chaque 90 px défilés, plus fort quand on défile vite.',
       'Site.Audio.Event.Type.Text': 'Touches tapées dans un champ de saisie ou une zone de texte.',
       'Site.Audio.Event.Notify.Text': 'À émettre depuis les avis et les notifications.',
       'Site.Audio.Event.Beat.Text':
@@ -202,8 +205,10 @@ export const pagesMessages = registerCatalog(
       'Site.Audio.Event.Scroll.Text': 'One tick every 90 px scrolled, louder when you scroll fast.',
       'Site.Audio.Event.Type.Text': 'Keys typed in an input or textarea.',
       'Site.Audio.Event.Notify.Text': 'Emit these from toasts and notifications.',
-      'Site.Audio.Event.Beat.Text': 'Every beat while music or the metronome runs: beat, bar and beatInBar.',
-      'Site.Audio.Event.Custom.Text': 'engine.map("your:event", "sound") plays any sound for any event.',
+      'Site.Audio.Event.Beat.Text':
+        'Every beat while music or the metronome runs: beat, bar and beatInBar.',
+      'Site.Audio.Event.Custom.Text':
+        'engine.map("your:event", "sound") plays any sound for any event.',
       'Site.Gallery.Controls.Title': 'More controls, live',
       'Site.Gallery.Switch.Label': 'Switch',
       'Site.Gallery.Slider.Label': 'Slider',
