@@ -1,4 +1,8 @@
 # Changelog
+
+- A side panel folder that has its own page (About) is now a link: click it to open the page and unfold it, with no duplicate entry inside.
+  fr: Un dossier du panneau latéral qui a sa propre page (À propos) est maintenant un lien : un clic ouvre la page et déplie le dossier, sans doublon à l’intérieur.
+
 - Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
   fr: La documentation et les démos en direct forment maintenant une seule application : les démos s’ouvrent depuis le panneau latéral, avec le même menu, la même recherche et le même thème.
 

@@ -25,3 +25,4 @@
 2026-12-17 claude: align Copy button with input in CopyDemo (items-end). apps/demo/src/UiBasicsDemo.tsx
 2026-12-17 claude: import charts.css in the site so chart axis labels use theme text colour (readable in dark mode). apps/site/src/styles.css
 - 2026-12-17 claude: Chakra-style Switch, new Badge and Tabs in @apds/ui, demoed in Slider and Switch section (packages/ui/src/{Switch,Badge,Tabs}.tsx)
+2026-12-17 claude: side panel folders with href are links, About folder no longer duplicated (packages/ui/src/SidePanel.tsx, apps/site/src/nav.tsx)
