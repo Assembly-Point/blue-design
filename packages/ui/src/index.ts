@@ -11,6 +11,7 @@ export {
   useBackdrop,
 } from './backdrop';
 export { Checkbox, type CheckboxProps } from './Checkbox';
+export { ColorPicker, type ColorPickerProps } from './ColorPicker';
 export { type CopyState, copyText, useCopy } from './clipboard';
 export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';

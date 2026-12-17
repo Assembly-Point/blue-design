@@ -15,6 +15,8 @@
   fr: Les boutons gardent leur taille quand leur texte change (Copier pour l’IA devenant Copié) : le texte rétrécit ou est coupé au lieu de faire bouger les boutons autour.
 - The Gantt chart shows a date ruler above the bars (a date every 7 days) and a red line for today when today is in the range.
   fr: Le diagramme de Gantt affiche une règle de dates au-dessus des barres (une date toutes les 7 jours) et une ligne rouge pour aujourd’hui lorsque la date est dans la plage.
+- APDS has a colour picker: a swatch that opens a panel with a saturation and brightness area, a hue slider, a hex field and suggested colours. Escape closes only the picker.
+  fr: APDS a maintenant un sélecteur de couleur : un échantillon qui ouvre un panneau avec une zone saturation et luminosité, un curseur de teinte, un champ hexadécimal et des couleurs suggérées. Échap ferme seulement le sélecteur.
 
 - Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
   fr: L’accueil est maintenant sa propre page (/onboarding, une page par étape) au lieu d’une carte par-dessus chaque page, et chaque étape a un bouton Précédent à côté de Suivant.
