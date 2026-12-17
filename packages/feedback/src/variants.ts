@@ -41,20 +41,6 @@ export const variants: VariantMeta[] = [
     render: () => h(ToastDemo, { variant: 'toast' }),
   },
   {
-    id: 'toast-snackbar',
-    component: 'Toast',
-    name: 'Undo snackbar',
-    note: 'Dark bar with a timed Undo. Use for reversible actions, no confirm needed.',
-    render: () => h(ToastDemo, { variant: 'snackbar' }),
-  },
-  {
-    id: 'toast-rail',
-    component: 'Toast',
-    name: 'Notice rail',
-    note: 'Full-width strip at the top, calm and persistent for system notices.',
-    render: () => h(ToastDemo, { variant: 'rail' }),
-  },
-  {
     id: 'bell-popover',
     component: 'NotificationBell',
     name: 'Popover inbox',
@@ -62,25 +48,11 @@ export const variants: VariantMeta[] = [
     render: () => h(BellDemo, { variant: 'popover' }),
   },
   {
-    id: 'bell-panel',
-    component: 'NotificationBell',
-    name: 'Full panel inbox',
-    note: 'Inbox fills the phone screen, a side panel on wide screens.',
-    render: () => h(BellDemo, { variant: 'panel' }),
-  },
-  {
     id: 'confirm-inline',
     component: 'InlineConfirm',
     name: 'Inline confirm',
     note: 'Row swaps in place, focus moves in, Cancel restores focus to the trigger.',
     render: () => h(InlineConfirmDemo, {}),
-  },
-  {
-    id: 'confirm-typed',
-    component: 'InlineConfirm',
-    name: 'Typed word confirm',
-    note: 'Confirm enables only after the word is typed. For irreversible actions.',
-    render: () => h(InlineConfirmDemo, { word: 'delete' }),
   },
   {
     id: 'confirm-sheet',
@@ -97,13 +69,6 @@ export const variants: VariantMeta[] = [
     render: () => h(SheetDemo, { placement: 'bottom' }),
   },
   {
-    id: 'sheet-centered',
-    component: 'Sheet',
-    name: 'Centered sheet',
-    note: 'Classic dialog with the same focus and Back handling.',
-    render: () => h(SheetDemo, { placement: 'centered' }),
-  },
-  {
     id: 'error-block',
     component: 'ErrorBlock',
     name: 'Error with Copy for AI',
@@ -118,25 +83,11 @@ export const variants: VariantMeta[] = [
     render: () => h(AsyncDemo, {}),
   },
   {
-    id: 'async-fail',
-    component: 'AsyncButton',
-    name: 'Async button, failing',
-    note: 'Error message with Retry.',
-    render: () => h(AsyncDemo, { fail: true }),
-  },
-  {
     id: 'offline-strip',
     component: 'OfflineStrip',
     name: 'Offline strip',
     note: 'Full-width strip with pending change count.',
     render: () => h(OfflineDemo, { variant: 'strip' }),
-  },
-  {
-    id: 'offline-pill',
-    component: 'OfflineStrip',
-    name: 'Offline pill',
-    note: 'Floating pill, less intrusive.',
-    render: () => h(OfflineDemo, { variant: 'pill' }),
   },
   {
     id: 'push-permission',

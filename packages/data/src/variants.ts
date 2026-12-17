@@ -12,11 +12,9 @@
 import { createElement, type ReactNode } from 'react';
 import {
   CalendarDemo,
-  CardsDemo,
   InspectorDemo,
   KanbanDemo,
   LedgerDemo,
-  SheetDemo,
   TreeDemo,
 } from './demos/componentDemos';
 
@@ -37,32 +35,11 @@ export const variants: VariantMeta[] = [
     render: () => createElement(LedgerDemo),
   },
   {
-    id: 'data-table-sheet',
-    component: 'DataTable',
-    name: 'Spreadsheet',
-    note: 'A1 grid with row numbers, arrow-key cells and a formula bar that evaluates =A1*2+B3.',
-    render: () => createElement(SheetDemo),
-  },
-  {
-    id: 'data-table-cards',
-    component: 'DataTable',
-    name: 'Card grid',
-    note: 'Same sort, search and column prefs as cards, one column on a phone.',
-    render: () => createElement(CardsDemo),
-  },
-  {
     id: 'tree-outline',
     component: 'Tree',
     name: 'Outline',
     note: 'Indented hierarchy with eye and lock on the right, filter, breadcrumb, expand-all toggle, drag reorder.',
     render: () => createElement(TreeDemo, { variant: 'outline' }),
-  },
-  {
-    id: 'tree-layers',
-    component: 'Tree',
-    name: 'Layers',
-    note: 'Layer-panel style: eye and lock on the left, guide lines and grip handles.',
-    render: () => createElement(TreeDemo, { variant: 'layers' }),
   },
   {
     id: 'inspector-docked',
@@ -72,25 +49,11 @@ export const variants: VariantMeta[] = [
     render: () => createElement(InspectorDemo, { variant: 'docked' }),
   },
   {
-    id: 'inspector-floating',
-    component: 'Inspector',
-    name: 'Floating',
-    note: 'Draggable card over the content with the same typed field renderers.',
-    render: () => createElement(InspectorDemo, { variant: 'floating' }),
-  },
-  {
     id: 'kanban-lanes',
     component: 'Kanban',
     name: 'Lanes',
     note: 'Side-by-side columns, drag and drop, plus move buttons for keyboard users.',
     render: () => createElement(KanbanDemo, { variant: 'lanes' }),
-  },
-  {
-    id: 'kanban-tabs',
-    component: 'Kanban',
-    name: 'Tabs',
-    note: 'One column at a time with counts, built for a phone.',
-    render: () => createElement(KanbanDemo, { variant: 'tabs' }),
   },
   {
     id: 'calendar-month-week',
