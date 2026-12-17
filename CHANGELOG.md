@@ -5,6 +5,8 @@
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
   fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
+- The Comparisons page has about 30 more live side-by-side demos: switch, tabs, toast, alert, confirm, sheet, resizable panels, data table, bar chart, donut, sparkline, stat tile, progress and heatmap against shadcn/ui, plus tabs, alert, table and progress against MUI, Ant Design and Chakra UI.
+  fr: La page Comparaisons compte une trentaine de démos côte à côte de plus : interrupteur, onglets, toast, alerte, confirmation, panneau, panneaux redimensionnables, tableau, graphiques, tuile de statistique, progression et carte thermique face à shadcn/ui, et onglets, alerte, tableau et progression face à MUI, Ant Design et Chakra UI.
 - Package layers are now written down and checked on every build: a package can only use packages below it, and the browser entry of the meta package no longer pulls the server image renderer.
   fr: Les couches de paquets sont maintenant documentées et vérifiées à chaque compilation : un paquet ne peut utiliser que les paquets en dessous, et l’entrée navigateur du paquet meta n’emporte plus le rendu d’images du serveur.
 - Shared links to Builder and Vetos now show a proper card (title, description, image); the 404 "did you mean" guide is now one shared component, and every "done" roadmap item must have a package, demo route and test.
