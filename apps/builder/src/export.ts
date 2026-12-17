@@ -22,7 +22,9 @@ export function nodeToHtml(n: BNode): string {
   const inner = n.children.map(nodeToHtml).join('');
   const html = def.toHtml(resolveProps(def, n.props), inner);
   if (!n.pos) return html;
-  return `<div class="ap-abs" style="left:${Math.round(n.pos.x)}px;top:${Math.round(n.pos.y)}px">${html}</div>`;
+  const size = `${n.size?.w ? `;width:${Math.round(n.size.w)}px` : ''}${n.size?.h ? `;height:${Math.round(n.size.h)}px` : ''}`;
+  const sized = n.size?.w || n.size?.h ? ' data-sized' : '';
+  return `<div class="ap-abs"${sized} style="left:${Math.round(n.pos.x)}px;top:${Math.round(n.pos.y)}px${size}">${html}</div>`;
 }
 
 const hasFreeNodes = (p: Project) => p.root.some((n) => n.pos);

@@ -108,12 +108,7 @@ export const demoAppMessages = registerCatalog(
       'Demo.Assistant.Input.Label': 'Posez une question à l’assistant',
       'Demo.Assistant.Input.Placeholder': 'Posez-moi n’importe quoi',
       'Demo.Assistant.Input.Listening.Placeholder': 'Écoute en cours',
-      'Demo.Assistant.Voice.Stop.Label': 'Arrêter la voix',
-      'Demo.Assistant.Voice.Start.Label': 'Activer la voix',
       'Demo.Assistant.Send.Label': 'Envoyer',
-      'Demo.Assistant.Mic.Denied.Error':
-        'Microphone bloqué. Autorisez-le dans le navigateur pour essayer.',
-      'Demo.Assistant.Mic.Unavailable.Error': 'Ce navigateur n’a pas accès au microphone.',
     },
     {
       'Demo.Layout.Brand.Title': 'APDS demo',
@@ -209,11 +204,7 @@ export const demoAppMessages = registerCatalog(
       'Demo.Assistant.Input.Label': 'Ask the assistant',
       'Demo.Assistant.Input.Placeholder': 'Ask me anything',
       'Demo.Assistant.Input.Listening.Placeholder': 'Listening',
-      'Demo.Assistant.Voice.Stop.Label': 'Stop voice',
-      'Demo.Assistant.Voice.Start.Label': 'Start voice',
       'Demo.Assistant.Send.Label': 'Send',
-      'Demo.Assistant.Mic.Denied.Error': 'Microphone blocked. Allow it in the browser to try.',
-      'Demo.Assistant.Mic.Unavailable.Error': 'This browser has no microphone access.',
     },
   ),
 );
