@@ -1,7 +1,7 @@
 import { Bot, Compass, Leaf, Mic, Sparkles, VolumeX } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from 'zustand';
-import { Btn, card, type Lang, pick, tk } from '../kit';
+import { Btn, card, type Lang, tk } from '../kit';
 import { assistantMessages } from './messages';
 import type { AssistantController } from './store';
 import { AVATARS, type Length, type Persona, type ReplyLanguage, type Tone } from './types';
@@ -51,7 +51,7 @@ function Chip<T extends string>({
 
 /** Style chips: tone, length, language, name, avatar. */
 export function PersonaChips({ assistant, lang = 'fr' }: AssistantProps) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const p = useStore(assistant.store, (s) => s.persona);
   const set = (x: Partial<Persona>) => assistant.setPersona(x);
   const row = { display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' } as const;
@@ -135,7 +135,7 @@ export function VoiceConsent({
   lang?: Lang;
   onChange?: () => void;
 }) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const [pct, setPct] = useState<number | null>(null);
   const [, bump] = useState(0);
   if (voice.load === 'unsupported')

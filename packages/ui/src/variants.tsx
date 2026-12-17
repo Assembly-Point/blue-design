@@ -12,7 +12,10 @@
  * Worth knowing: nothing in the apps imports this file at runtime. It exists for the
  * wiki only.
  */
+
+import { I18nProvider } from '@apds/i18n/core';
 import type { ReactNode } from 'react';
+import { LanguageSwitcher, type SwitcherVariant } from './LanguageSwitcher';
 import { SPINNER_KINDS, Spinner } from './Spinner';
 
 type VariantMeta = {
@@ -23,10 +26,28 @@ type VariantMeta = {
   render: () => ReactNode;
 };
 
-export const variants: VariantMeta[] = SPINNER_KINDS.map((k) => ({
+const spinnerVariants: VariantMeta[] = SPINNER_KINDS.map((k) => ({
   id: `spinner-${k.id}`,
   component: 'Spinner',
   name: k.name,
   note: k.note,
   render: () => <Spinner kind={k.id} size={64} />,
 }));
+
+const switcher = (variant: SwitcherVariant) => () => (
+  <I18nProvider initialLocale="fr" persist={false}>
+    <LanguageSwitcher variant={variant} />
+  </I18nProvider>
+);
+
+const switcherVariants: VariantMeta[] = [
+  {
+    id: 'language-switcher-dropdown',
+    component: 'LanguageSwitcher',
+    name: 'Dropdown',
+    note: 'Menu with the current language and a check mark. Room for more languages later.',
+    render: switcher('dropdown'),
+  },
+];
+
+export const variants: VariantMeta[] = [...spinnerVariants, ...switcherVariants];

@@ -1,9 +1,9 @@
 import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { ToastHost } from '@apds/feedback';
-import { LanguageSwitcher, useLocale } from '@apds/i18n';
+import { useLocale } from '@apds/i18n';
 import { BuildBanner, BuildCi } from '@apds/shell';
-import { Button, cn, Footer, SidePanel, ThemeToggle } from '@apds/ui';
+import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { ExternalLink, Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';

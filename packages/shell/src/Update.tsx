@@ -12,7 +12,7 @@
  */
 import { ExternalLink, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useT } from './messages';
+import { useT } from './catalog';
 import { Btn } from './parts';
 import { fetchVersion, isNewer, type VersionInfo } from './version';
 import './shell.css';

@@ -10,11 +10,11 @@
 
 import { Button, cn } from '@apds/ui';
 import { Activity, Pause, Play, RotateCcw, SlidersVertical } from 'lucide-react';
+import { detectLang, type Lang, type MsgKey, t } from './catalog';
 import { EqEditor } from './EqEditor';
 import type { AudioEngine } from './engine';
 import { getAudio, useAudioSettings } from './hooks';
 import { Group, Seg, SendPanel, Slider, Strip } from './MixerParts';
-import { detectLang, type Lang, type MsgKey, t } from './messages';
 import { Spectrogram } from './Spectrogram';
 import {
   BPM_MAX,

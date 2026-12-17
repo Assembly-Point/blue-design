@@ -12,12 +12,13 @@
  * Gotcha: the form only saves the choices it is given through its callbacks, so the app decides where
  * the preferences are stored.
  */
+import { defineNested } from '@apds/i18n/core';
 import { Bell, Check, Globe, LogOut, Moon, Pencil, Rows3, Sun, SunMoon, Zap } from 'lucide-react';
 import { useState } from 'react';
-import { Btn, card, type Lang, pick, tk } from '../kit';
+import { Btn, card, type Lang, tk } from '../kit';
 import { initials, type Preferences, type Profile } from './model';
 
-export const profileMessages = {
+export const profileMessages = defineNested('systems.profile', {
   fr: {
     edit: 'Modifier',
     save: 'Enregistrer',
@@ -54,7 +55,7 @@ export const profileMessages = {
     compact: 'Compact',
     saved: 'Saved',
   },
-};
+});
 
 export function Avatar({ profile, size = 40 }: { profile: Profile; size?: number }) {
   return (
@@ -95,7 +96,7 @@ export function ProfileCard({
   lang = 'fr',
   layout = 'card',
 }: ProfileCardProps) {
-  const m = pick(profileMessages, lang);
+  const m = profileMessages.at(lang);
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(profile.name);
   const [error, setError] = useState(false);
@@ -240,7 +241,7 @@ function Row({
 
 /** Applies each choice immediately; there is no save button to forget. */
 export function PreferencesForm({ value, onChange, lang = 'fr' }: PreferencesFormProps) {
-  const m = pick(profileMessages, lang);
+  const m = profileMessages.at(lang);
   return (
     <section style={{ ...card, display: 'grid', gap: 10 }}>
       <Row icon={<Globe size={16} />} label={m.language}>

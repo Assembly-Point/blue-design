@@ -24,9 +24,11 @@ A package may import (in `package.json` or in source) only from a **strictly low
 
 | Layer | Packages | Rule |
 | --- | --- | --- |
-| L0 | `tokens`, `core`, `variants` | Design tokens, schemas, sync store, variant registry. Import nothing from `@apds`. |
+| L-2 | `core` | Schemas, sync store, storage layer. Imports nothing from `@apds`. |
+| L-1 | `i18n` | Catalogs, locale rules and the `t()` hooks every package uses for its text. Imports only `core`, and `tokens` may import it. |
+| L0 | `tokens`, `variants` | Design tokens and variant registry. They may use `core` and `i18n` only. |
 | L1 | `ui`, `system-client`, `meta` | UI primitives (button, dialog, theme, fuzzy search), typed API client, social-card meta. |
-| L2 | `commands`, `i18n`, `data`, `audio`, `systems` | Feature packages. They may use L0 and L1 only, never each other. |
+| L2 | `commands`, `data`, `audio`, `systems` | Feature packages. They may use L0 and L1 only, never each other. |
 | L3 | `feedback` | Toasts, bell, inbox (uses `commands`). |
 | L4 | `adaptive` | Economy and quality adaptation (uses `feedback`). |
 | L5 | `charts`, `three`, `shell` | Systems that compose the layers below. |

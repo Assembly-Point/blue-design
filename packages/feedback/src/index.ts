@@ -18,6 +18,7 @@ export { type AnnounceInput, announce } from './announce';
 export { type AsyncRunner, type AsyncState, type AsyncStatus, createAsyncRunner } from './async';
 export { type BellVariant, NotificationBell } from './Bell';
 export { ConfirmSheet, InlineConfirm, wordMatches } from './Confirm';
+export { feedbackMessages, type Lang, useLang as useFeedbackLang } from './catalog';
 export { ErrorBlock } from './ErrorBlock';
 export { buildErrorReport, type ErrorContext } from './errorReport';
 export {
@@ -39,7 +40,6 @@ export {
   noFilter,
   relativeTime,
 } from './inbox';
-export { type Lang, MSG, useLang } from './messages';
 export { OfflineStrip } from './Offline';
 export { PushPrompt } from './PushPrompt';
 export { PushToggle } from './PushToggle';

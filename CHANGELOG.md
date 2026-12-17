@@ -4,6 +4,12 @@
 - Accessibility pass on every page: the language and search buttons are announced with their visible text, a few low-contrast labels and links are darker or underlined, and code blocks and the builder canvas can be scrolled with the keyboard.
   fr: Passe d’accessibilité sur toutes les pages : les boutons de langue et de recherche sont annoncés avec leur texte visible, quelques libellés et liens peu contrastés sont plus foncés ou soulignés, et les blocs de code et le canevas du générateur défilent au clavier.
 
+- The Builder now shows the build version, time since build, commit and app status at the bottom.
+  fr: Le Builder affiche maintenant en bas la version, le temps écoulé depuis la compilation, le commit et l’état de l’application.
+
+- Every component's text (menus, settings, tables, calendar, notifications, buttons) now follows the app language, with French and English kept in step by an automatic check.
+  fr: Tout le texte des composants (menus, réglages, tableaux, calendrier, notifications, boutons) suit maintenant la langue de l’application, et le français et l’anglais sont gardés à jour par une vérification automatique.
+
 - Your saved settings, layouts and offline copies now go through one storage layer, so Export all my data and Delete all my data cover everything the app keeps on this device, including new features. A full or blocked browser storage no longer loses a setting for the session.
   fr: Vos réglages, mises en page et copies hors ligne passent maintenant par une seule couche de stockage : Exporter toutes mes données et Supprimer toutes mes données couvrent tout ce que l’application garde sur cet appareil, y compris les nouvelles fonctions. Un stockage plein ou bloqué ne fait plus perdre un réglage pendant la session.
 - One design kept per component; the extra options are gone.

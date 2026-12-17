@@ -13,6 +13,7 @@
 import { CalendarDays, CalendarRange, ChevronLeft, ChevronRight, CircleDot } from 'lucide-react';
 import { useState } from 'react';
 import { addDays, type BoardItem, isoDate, itemsByDay, monthGrid, weekDays } from './board-model';
+import { useDataT } from './catalog';
 import { IconButton } from './table-parts';
 
 export interface CalendarProps {
@@ -34,6 +35,7 @@ export function Calendar({
   locale = 'en',
   onSelectItem,
 }: CalendarProps) {
+  const t = useDataT();
   const [cursor, setCursor] = useState(() => {
     const [y, m, d] = (initial ?? isoDate(new Date())).split('-').map(Number);
     return new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1);
@@ -52,11 +54,11 @@ export function Calendar({
   const title = cursor.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
   const dayName = (d: Date) => d.toLocaleDateString(locale, { weekday: 'short' });
   return (
-    <section aria-label="Calendar" className="text-fg">
+    <section aria-label={t('calendar')} className="text-fg">
       <div className="flex items-center gap-2 pb-2">
         <IconButton
           icon={<ChevronLeft className="size-4" />}
-          label={mode === 'month' ? 'Previous month' : 'Previous week'}
+          label={t(mode === 'month' ? 'prevMonth' : 'prevWeek')}
           onClick={() => step(-1)}
         />
         <h2 className="m-0 flex-1 text-center text-sm font-semibold capitalize" aria-live="polite">
@@ -64,12 +66,12 @@ export function Calendar({
         </h2>
         <IconButton
           icon={<ChevronRight className="size-4" />}
-          label={mode === 'month' ? 'Next month' : 'Next week'}
+          label={t(mode === 'month' ? 'nextMonth' : 'nextWeek')}
           onClick={() => step(1)}
         />
         <IconButton
           icon={<CircleDot className="size-4" />}
-          label="Today"
+          label={t('today')}
           onClick={() => setCursor(new Date())}
         />
         <IconButton
@@ -80,7 +82,7 @@ export function Calendar({
               <CalendarDays className="size-4" />
             )
           }
-          label={mode === 'month' ? 'Show week' : 'Show month'}
+          label={t(mode === 'month' ? 'showWeek' : 'showMonth')}
           onClick={() => setMode(mode === 'month' ? 'week' : 'month')}
         />
       </div>

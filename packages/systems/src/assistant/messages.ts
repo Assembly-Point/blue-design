@@ -1,6 +1,7 @@
+import { defineNested } from '@apds/i18n/core';
 import type { Length, ReplyLanguage, Tone } from './types';
 
-export const assistantMessages = {
+export const assistantMessages = defineNested('systems.assistant', {
   fr: {
     title: 'Assistant',
     placeholder: 'Posez une question',
@@ -77,4 +78,4 @@ export const assistantMessages = {
     empty: 'No messages',
     thinking: 'Thinking',
   },
-};
+});

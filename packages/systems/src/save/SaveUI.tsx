@@ -23,7 +23,7 @@ import {
   Save,
 } from 'lucide-react';
 import { useStore } from 'zustand';
-import { Btn, card, type Lang, pick, tk } from '../kit';
+import { Btn, card, type Lang, tk } from '../kit';
 import type { SaveManager } from './manager';
 import { saveLabel, saveMessages } from './status';
 import type { TargetKind } from './types';
@@ -33,7 +33,7 @@ const TONE = { ok: 'ok', warn: 'warn', bad: 'bad', busy: 'mute' } as const;
 function useLabel(m: SaveManager, lang: Lang) {
   const s = useStore(m.store);
   const l = saveLabel(s.browser, s.targets);
-  const text = pick(saveMessages, lang)[l.key];
+  const text = saveMessages.at(lang)[l.key];
   const icon =
     l.tone === 'busy' ? (
       <Loader2 size={16} className="animate-spin" />
@@ -110,7 +110,7 @@ export interface HistoryListProps extends SaveStatusProps {
 
 /** Version history, newest first. A restore never loads silently: the app decides in `onRestore`. */
 export function HistoryList({ manager, lang = 'fr', onRestore }: HistoryListProps) {
-  const m = pick(saveMessages, lang);
+  const m = saveMessages.at(lang);
   const history = useStore(manager.store, (s) => s.history);
   if (history.length === 0) return <p style={{ color: tk('mute'), fontSize: 13 }}>{m.empty}</p>;
   return (
@@ -157,7 +157,7 @@ export function BackupPanel({
   onRestore,
   layout = 'stacked',
 }: BackupPanelProps) {
-  const m = pick(saveMessages, lang);
+  const m = saveMessages.at(lang);
   const targets = useStore(manager.store, (s) => s.targets);
   const kinds = (['local', 'cloud', 'drive'] as TargetKind[]).filter((k) => targets[k]);
   const history = <HistoryList manager={manager} lang={lang} onRestore={onRestore} />;

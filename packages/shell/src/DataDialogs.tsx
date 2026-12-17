@@ -12,8 +12,8 @@
 import { Dialog } from '@apds/ui';
 import { Download, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
+import { useT } from './catalog';
 import { buildExport, type DataSource, type WipeTargets, wipeAll } from './data-ops';
-import { useT } from './messages';
 import { Btn } from './parts';
 import './shell.css';
 

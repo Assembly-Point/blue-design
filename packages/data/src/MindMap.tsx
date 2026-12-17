@@ -9,6 +9,7 @@
  * Gotcha: the layout is a pure function of the nodes, so the same data always draws the same map.
  */
 import { useMemo } from 'react';
+import { useDataT } from './catalog';
 import { layoutMindMap, type MindNode } from './mindmap-model';
 
 export interface MindMapLabels {
@@ -28,12 +29,9 @@ const NODE_H = 32;
 const PAD = 12;
 
 /** Left-to-right mind map: a node per topic, joined to its parent by a curve. */
-export function MindMap({
-  nodes,
-  selectedId,
-  onSelect,
-  labels = { title: 'Mind map', empty: 'No topics' },
-}: MindMapProps) {
+export function MindMap({ nodes, selectedId, onSelect, labels: labelsProp }: MindMapProps) {
+  const t = useDataT();
+  const labels = labelsProp ?? { title: t('mindMap'), empty: t('noTopics') };
   const placed = useMemo(() => layoutMindMap(nodes), [nodes]);
   if (placed.length === 0) {
     return <p className="text-sm text-muted">{labels.empty}</p>;

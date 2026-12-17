@@ -23,7 +23,13 @@ import {
   useState,
 } from 'react';
 import type { Values } from './format';
-import { DEFAULT_LOCALE, detectBrowserLocale, type Locale, persistLocale } from './locale';
+import {
+  DEFAULT_LOCALE,
+  detectBrowserLocale,
+  type Locale,
+  matchLocale,
+  persistLocale,
+} from './locale';
 import { type Messages, translate } from './messages';
 
 interface LocaleState {
@@ -65,8 +71,9 @@ export interface TProps<K extends string> {
 }
 
 /** Translate function bound to the current locale. */
-export function useMessages<K extends string>(messages: Messages<K>) {
-  const { locale } = useLocale();
+export function useMessages<K extends string>(messages: Messages<K>, forced?: Locale) {
+  const { locale: current } = useLocale();
+  const locale = forced ?? current;
   return useCallback(
     (key: K, values?: Values) => translate(messages, locale, key, values),
     [messages, locale],
@@ -88,8 +95,14 @@ function Message<K extends string>({
  */
 export function createI18n<K extends string>(messages: Messages<K>) {
   return {
-    useT: () => useMessages(messages),
+    useT: (forced?: Locale) => useMessages(messages, forced),
     T: (props: TProps<K>) => createElement(Message<K>, { messages, ...props }),
     messages,
   };
+}
+
+/** Current locale outside React (event handlers, plain functions): the page language, else French. */
+export function currentLocale(): Locale {
+  if (typeof document === 'undefined') return DEFAULT_LOCALE;
+  return matchLocale(document.documentElement.lang) ?? DEFAULT_LOCALE;
 }

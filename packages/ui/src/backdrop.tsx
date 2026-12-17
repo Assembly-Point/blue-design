@@ -17,6 +17,7 @@ import { Droplets, Moon, RotateCcw } from 'lucide-react';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { Button } from './Button';
+import { useUiT } from './catalog';
 
 /** How the page looks behind a popup. Applies to every Dialog through two CSS variables. */
 export const BACKDROP_DEFAULTS = { blur: 4, dim: 50 } as const;
@@ -142,12 +143,13 @@ function Slider({
 
 /** Two sliders for the popup backdrop: blur and darkness. Changes show live behind the popup. */
 export function BackdropControls() {
+  const t = useUiT();
   const { blur, dim, set, reset } = useBackdrop();
   return (
     <fieldset className="m-0 mb-4 grid gap-3 border-0 p-0">
       <Slider
         icon={<Droplets className="size-4" aria-hidden />}
-        label="Background blur"
+        label={t('backgroundBlur')}
         value={blur}
         min={BACKDROP_LIMITS.blur.min}
         max={BACKDROP_LIMITS.blur.max}
@@ -156,7 +158,7 @@ export function BackdropControls() {
       />
       <Slider
         icon={<Moon className="size-4" aria-hidden />}
-        label="Background darkness"
+        label={t('backgroundDarkness')}
         value={dim}
         min={BACKDROP_LIMITS.dim.min}
         max={BACKDROP_LIMITS.dim.max}
@@ -165,7 +167,7 @@ export function BackdropControls() {
       />
       <div>
         <Button icon={<RotateCcw className="size-4" />} onClick={reset}>
-          Reset
+          {t('reset')}
         </Button>
       </div>
     </fieldset>

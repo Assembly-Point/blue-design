@@ -8,9 +8,9 @@
 
 import { cn } from '@apds/ui';
 import { useEffect, useRef, useState } from 'react';
+import { type Lang, t } from './catalog';
 import type { AudioEngine } from './engine';
 import { bandType, eqResponseDb, freqToPos, posToFreq } from './eqmath';
-import { type Lang, t } from './messages';
 import {
   applyPreset,
   clamp,

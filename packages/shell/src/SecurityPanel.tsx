@@ -11,6 +11,7 @@
  * Gotcha: the panel shows account and session details only. Tokens and secrets must never be
  * rendered here.
  */
+import { useLocale } from '@apds/i18n/core';
 import {
   type Account,
   type SessionInfo,
@@ -22,9 +23,9 @@ import {
   useSwitchAccount,
 } from '@apds/system-client';
 import { ArrowRightLeft, LogOut, Monitor, ShieldCheck, Trash2 } from 'lucide-react';
-import { type ReactNode, useContext } from 'react';
+import type { ReactNode } from 'react';
+import { type MsgKey, useT } from './catalog';
 import { GoogleSignInButton } from './GoogleSignIn';
-import { LangContext, type MsgKey, useT } from './messages';
 import { Btn } from './parts';
 import './security.css';
 
@@ -106,7 +107,7 @@ function AccountRow({ account, t }: { account: Account; t: T }) {
 }
 
 function SessionsGroup({ t }: { t: T }) {
-  const lang = useContext(LangContext);
+  const lang = useLocale().locale;
   const sessions = useSessions();
   const revokeAll = useRevokeAllSessions();
   const fmt = (ms: number) => new Date(ms).toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA');

@@ -10,8 +10,10 @@
  * Gotcha: it is for review only. Do not import it into a shipped app's routes.
  */
 /* Tokens showcase (not an app). Mount <TokensShowcase /> from a dev page. */
+
+import type { Locale } from '@apds/i18n/core';
 import { BlueLightFilter } from './src/BlueLightFilter';
-import { type Locale, t } from './src/messages';
+import { useTokensT } from './src/catalog';
 import { variants } from './src/variants';
 
 const colors = [
@@ -37,11 +39,12 @@ const box = {
 
 const scrollModes = [undefined, 'dense', 'overlay'] as const;
 
-export function TokensShowcase({ locale = 'fr' }: { locale?: Locale }) {
+export function TokensShowcase({ locale }: { locale?: Locale }) {
+  const t = useTokensT(locale);
   return (
     <main style={{ padding: 'var(--ap-space-5)', display: 'grid', gap: 'var(--ap-space-5)' }}>
       <BlueLightFilter />
-      <h1 style={{ fontSize: 'var(--ap-text-2xl)', margin: 0 }}>{t(locale, 'showcase.title')}</h1>
+      <h1 style={{ fontSize: 'var(--ap-text-2xl)', margin: 0 }}>{t('showcase.title')}</h1>
 
       <section style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ap-space-2)' }}>
         {colors.map((c) => (
@@ -92,7 +95,7 @@ export function TokensShowcase({ locale = 'fr' }: { locale?: Locale }) {
       </section>
 
       <section>
-        <h2 style={{ fontSize: 'var(--ap-text-lg)' }}>{t(locale, 'showcase.scroll')}</h2>
+        <h2 style={{ fontSize: 'var(--ap-text-lg)' }}>{t('showcase.scroll')}</h2>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ap-space-3)' }}>
           {scrollModes.map((mode) => (
             <div

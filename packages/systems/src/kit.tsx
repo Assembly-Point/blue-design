@@ -8,10 +8,11 @@
  * What it implements: tk(role) turns a short role name (panel, line, fg, mute, acc, acc-fg, bad and so on)
  * into the canonical token. frosted and card are the shared surface styles. Btn is the button: it always
  * shows an icon, marks the pressed state with aria-pressed, and changes colour only on hover and press.
- * pick() chooses the French or English side of a bilingual message set. VariantMeta is the shape every
+ * Lang is the app locale (fr or en). VariantMeta is the shape every
  * system's variants file follows (see variants.ts).
  * Gotcha: a disabled Btn keeps its look but shows a not-allowed cursor and half opacity.
  */
+import type { Locale } from '@apds/i18n/core';
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 
 const ROLE: Record<string, string> = {
@@ -86,12 +87,7 @@ export function Btn({ icon, primary, pressed, children, style, ...rest }: BtnPro
   );
 }
 
-export type Lang = 'fr' | 'en';
-
-/** Pick a message set: `pick(msgs, lang).key`. */
-export function pick<T>(m: { fr: T; en: T }, lang: Lang): T {
-  return m[lang] ?? m.en;
-}
+export type Lang = Locale;
 
 export interface VariantMeta {
   id: string;

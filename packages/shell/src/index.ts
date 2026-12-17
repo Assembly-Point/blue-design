@@ -28,6 +28,7 @@ export {
   isNewBuild,
 } from './build-live';
 export { CiPill, useCiRun } from './CiPill';
+export { shellMessages, useT } from './catalog';
 export {
   type CiFetcher,
   type CiRun,
@@ -52,7 +53,6 @@ export { GoogleSignInButton } from './GoogleSignIn';
 export { AppShell, type AppShellProps, Widget } from './Layout';
 export { BuildBanner, BuildCi } from './LiveBuild';
 export { resizePanel, sizeForWidth, type TabDef, visibleTabs } from './layout-math';
-export { type Lang, LangContext, messages, useT } from './messages';
 export { effectiveGain, loadMixer, type MixerState, saveMixer } from './mixer';
 export { DockTabs, MobileNav, type NavItem, type TabItem, Tabs } from './Nav';
 export { NewBuildBanner } from './NewBuildBanner';

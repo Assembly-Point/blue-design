@@ -21,7 +21,8 @@
     "@apds/tokens": "*",
     "@fontsource-variable/lexend": "^5.3.1",
     "lucide-react": "^1.94.0",
-    "zustand": "^5.1.0"
+    "zustand": "^5.1.0",
+    "@apds/i18n": "*"
   },
   "peerDependencies": {
     "react": "*",

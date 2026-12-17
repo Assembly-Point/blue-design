@@ -9,9 +9,12 @@
  * looks for the picker, chips, a list or swatches, chosen by PickerVariant. Each choice is a button
  * with an icon and a text label, and the current one is shown with aria-pressed. The state comes
  * from the hooks in react.ts, so every instance stays in step.
- * Gotcha: the labels come from messages.ts, so a new option needs its French and English text there.
+ * Gotcha: the labels come from catalog.ts, so a new option needs its French and English text there.
  */
+
+import type { Locale } from '@apds/i18n/core';
 import type { ComponentType, ReactNode } from 'react';
+import { type MessageKey, useTokensT } from './catalog';
 import {
   AutoIcon,
   CheckIcon,
@@ -22,7 +25,6 @@ import {
   SunIcon,
   TextSizeIcon,
 } from './icons';
-import { type Locale, type MessageKey, t } from './messages';
 import { useTheme, useUnits } from './react';
 import { MODES, type Mode, SCALES, SKINS, type Skin } from './theme';
 import { UNITS } from './units';
@@ -99,14 +101,14 @@ function Swatch({ skin }: { skin: Skin }) {
 
 export function ThemePicker({
   variant = 'chips',
-  locale = 'fr',
+  locale,
 }: {
   variant?: PickerVariant;
   locale?: Locale;
 }) {
   const theme = useTheme();
   const { units, setUnits } = useUnits();
-  const tr = (k: MessageKey) => t(locale, k);
+  const tr = useTokensT(locale);
   const skinOptions: Opt<Skin>[] = SKINS.map((s) => ({
     value: s,
     label: tr(`skin.${s}` as MessageKey),

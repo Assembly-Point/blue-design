@@ -9,7 +9,7 @@
  * (all, unread, by level), mark one or all as read, and "Open" to follow a notification's
  * href. Matching uses fuzzyMatch and highlightRuns from @apds/commands.
  *
- * Worth knowing: labels come from MSG in messages.ts, so the inbox follows the page language
+ * Worth knowing: labels come from the catalog in catalog.ts, so the inbox follows the page language
  * (fr or en). Empty and no-result states have their own copy, and the list stays usable on phones.
  */
 import {
@@ -25,9 +25,9 @@ import {
   X,
 } from 'lucide-react';
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type Lang, type MsgKey, msg, useLang } from './catalog';
 import { useStore } from './hooks';
 import { filterInbox, groupByDay, type InboxFilter, isFiltered, noFilter } from './inbox';
-import { type Lang, MSG, type MsgKey, useLang } from './messages';
 import { type Notification, type NotificationStore, notifications as shared } from './store';
 import { toasts as sharedToasts, type ToastStore } from './toasts';
 import { Btn, cx, hoverBg, muted, surface } from './ui';
@@ -59,7 +59,7 @@ export function NotificationBell({
   onNavigate,
 }: Props) {
   const lang = useLang(forced);
-  const t = (k: MsgKey) => MSG[k][lang];
+  const t = (k: MsgKey) => msg(k, lang);
   const list = useStore(store);
   const unread = list.filter((n) => !n.read).length;
   const [open, setOpen] = useState(false);

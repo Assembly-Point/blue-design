@@ -15,13 +15,14 @@
 
 import { useCopy } from '@apds/ui';
 import { Check, ClipboardCopy, RotateCcw } from 'lucide-react';
+import { useFeedbackT } from './catalog';
 import { buildErrorReport, type ErrorContext } from './errorReport';
 import { Btn, LevelIcon, levelColor, muted } from './ui';
 
 /** Error with a one-click "Copy for AI" that copies error, route, build and user agent. */
 export function ErrorBlock({
   error,
-  title = 'Something went wrong',
+  title: titleProp,
   context,
   onRetry,
 }: {
@@ -30,6 +31,8 @@ export function ErrorBlock({
   context?: ErrorContext;
   onRetry?: () => void;
 }) {
+  const t = useFeedbackT();
+  const title = titleProp ?? t('somethingWrong');
   const { copy: copyText, state } = useCopy(2500);
   const message = error instanceof Error ? error.message : String(error);
   const copy = () => copyText(buildErrorReport(error, context));
@@ -57,15 +60,15 @@ export function ErrorBlock({
           }
           onClick={copy}
         >
-          {state === 'copied' ? 'Copied' : 'Copy for AI'}
+          {state === 'copied' ? t('copied2') : t('copyForAi')}
         </Btn>
         {onRetry && (
           <Btn icon={<RotateCcw className="size-4" aria-hidden />} onClick={onRetry}>
-            Try again
+            {t('tryAgain')}
           </Btn>
         )}
         <span aria-live="polite" className={`text-xs ${muted}`}>
-          {state === 'failed' && 'Could not copy. Select the text and copy it by hand.'}
+          {state === 'failed' && t('couldNotCopy')}
         </span>
       </div>
     </div>

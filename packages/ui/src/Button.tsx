@@ -14,6 +14,7 @@
  * ripple from the centre.
  */
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { useUiT } from './catalog';
 import { cn } from './cn';
 import { ripple } from './ripple';
 import { Spinner } from './Spinner';
@@ -49,6 +50,7 @@ export function Button({
   onClick,
   ...rest
 }: ButtonProps) {
+  const t = useUiT();
   return (
     <button
       type={type}
@@ -72,7 +74,7 @@ export function Button({
       )}
       {...rest}
     >
-      {loading ? <Spinner kind="ring" tone="mono" size={16} label="Loading" /> : icon}
+      {loading ? <Spinner kind="ring" tone="mono" size={16} label={t('loading')} /> : icon}
       {children}
     </button>
   );

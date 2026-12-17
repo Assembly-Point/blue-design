@@ -9,14 +9,14 @@
  * (see store.ts) through useStore, so they re-render as the reply streams. PersonaChips shows the
  * persona choices as chips. VoiceConsent asks once, in plain words, before the microphone or speaker
  * is used (see voice.ts). assistantMessages holds every visible string in French and English, and
- * the controls pick the language with pick() from kit.tsx.
+ * the controls follow the app language through the catalog (defineNested).
  * Gotcha: every button has an icon, and the fold and unfold buttons carry their own labels, so the
  * panel can be collapsed without losing the draft.
  */
 import { ChevronDown, ChevronUp, Mic, Send, Sparkles, Square, Volume2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
-import { Btn, card, frosted, pick, tk } from '../kit';
+import { Btn, card, frosted, tk } from '../kit';
 import { type AssistantProps, AVATAR_ICON, PersonaChips, VoiceConsent } from './AssistantSettings';
 import { assistantMessages } from './messages';
 import type { Voice } from './voice';
@@ -29,7 +29,7 @@ function Transcript({
   voice,
   lang,
 }: Required<Pick<AssistantProps, 'assistant' | 'lang'>> & { voice?: Voice }) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const messages = useStore(assistant.store, (s) => s.messages);
   const avatar = useStore(assistant.store, (s) => s.persona.avatar);
   const end = useRef<HTMLDivElement>(null);
@@ -91,7 +91,7 @@ function Composer({
   voice,
   lang,
 }: Required<Pick<AssistantProps, 'assistant' | 'lang'>> & { voice?: Voice }) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const draft = useStore(assistant.store, (s) => s.draft);
   const busy = useStore(assistant.store, (s) => s.busy);
   const [listening, setListening] = useState<(() => void) | null>(null);
@@ -152,7 +152,7 @@ function Composer({
 
 /** Variant "dock": bottom bar over the app, folds to one line, frosted. */
 export function AssistantDock({ assistant, voice, lang = 'fr' }: AssistantProps) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const open = useStore(assistant.store, (s) => s.open);
   const messages = useStore(assistant.store, (s) => s.messages);
   const [folded, setFolded] = useState(false);
@@ -214,7 +214,7 @@ export function AssistantDock({ assistant, voice, lang = 'fr' }: AssistantProps)
 
 /** Variant "rail": right side panel, persona chips inside; full height on desktop. */
 export function AssistantRail({ assistant, voice, lang = 'fr' }: AssistantProps) {
-  const m = pick(assistantMessages, lang);
+  const m = assistantMessages.at(lang);
   const open = useStore(assistant.store, (s) => s.open);
   if (!open) return null;
   return (

@@ -12,10 +12,11 @@
  * comes from mapMessages in French and English.
  * Gotcha: MapLibre needs a browser, so this file must not render during server rendering.
  */
+import { defineNested } from '@apds/i18n/core';
 import { ChevronLeft, ChevronRight, Layers, MapPin, X } from 'lucide-react';
 import type maplibregl from 'maplibre-gl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Btn, frosted, type Lang, pick, tk } from '../kit';
+import { Btn, frosted, type Lang, tk } from '../kit';
 import {
   type BasemapProvider,
   countByCategory,
@@ -29,7 +30,7 @@ import {
   withEventParam,
 } from './model';
 
-export const mapMessages = {
+export const mapMessages = defineNested('systems.map', {
   fr: {
     categories: 'Catégories',
     close: 'Fermer',
@@ -50,7 +51,7 @@ export const mapMessages = {
     loading: 'Loading map',
     error: 'The map could not start',
   },
-};
+});
 
 export interface MapCategory {
   id: string;
@@ -91,7 +92,7 @@ export function CategoryBar({
   onToggle,
   lang = 'fr',
 }: CategoryBarProps) {
-  const m = pick(mapMessages, lang);
+  const m = mapMessages.at(lang);
   return (
     <div
       role="toolbar"
@@ -130,7 +131,7 @@ export interface EventPanelProps {
 
 /** Detail panel with keyboard-friendly prev/next following the filtered list. */
 export function EventPanel({ event, ids, onSelect, lang = 'fr' }: EventPanelProps) {
-  const m = pick(mapMessages, lang);
+  const m = mapMessages.at(lang);
   const n = neighbours(ids, event.id);
   return (
     <article aria-label={event.title} style={{ display: 'grid', gap: 8 }}>
@@ -220,7 +221,7 @@ export function MapShell({
   panel = 'side',
   height = 460,
 }: MapShellProps) {
-  const m = pick(mapMessages, lang);
+  const m = mapMessages.at(lang);
   const host = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const applied = useRef<LayerSpec[]>([]);

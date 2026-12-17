@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "@apds/core": "*",
+    "@apds/i18n": "*",
     "@apds/ui": "*",
     "lucide-react": "^1.94.0"
   },

@@ -13,6 +13,7 @@
   "dependencies": {
     "@apds/commands": "*",
     "@apds/core": "*",
+    "@apds/i18n": "*",
     "lucide-react": "^1.94.0"
   },
   "peerDependencies": {

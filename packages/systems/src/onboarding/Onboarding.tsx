@@ -1,9 +1,10 @@
+import { defineNested } from '@apds/i18n/core';
 import { ArrowLeft, ArrowRight, Check, Circle, CircleDot, SkipForward } from 'lucide-react';
 import { type ReactNode, useCallback, useState } from 'react';
-import { Btn, card, type Lang, pick, tk } from '../kit';
+import { Btn, card, type Lang, tk } from '../kit';
 import { clampStep, dotState, readStep, type StepDef, withStep } from './model';
 
-export const onboardingMessages = {
+export const onboardingMessages = defineNested('systems.onboarding', {
   fr: {
     back: 'Précédent',
     next: 'Suivant',
@@ -13,7 +14,7 @@ export const onboardingMessages = {
     of: 'sur',
   },
   en: { back: 'Back', next: 'Next', finish: 'Finish', skip: 'Skip', step: 'Step', of: 'of' },
-};
+});
 
 /** Current step index synced with `?step=` (replaceState: Back leaves the flow, not the step). */
 export function useStepParam(
@@ -71,7 +72,7 @@ function Dots({
   go: (i: number) => void;
   lang: Lang;
 }) {
-  const m = pick(onboardingMessages, lang);
+  const m = onboardingMessages.at(lang);
   return (
     <nav aria-label={m.step} style={{ display: 'flex', gap: 4, justifyContent: 'center' }}>
       {steps.map((s, i) => {
@@ -118,7 +119,7 @@ export function Onboarding({
   initialStep = 0,
   onStepChange,
 }: OnboardingProps) {
-  const m = pick(onboardingMessages, lang);
+  const m = onboardingMessages.at(lang);
   const ids = steps.map((s) => s.id);
   const [i, go] = useStepParam(ids, initialStep, onStepChange);
   const step = steps[i];

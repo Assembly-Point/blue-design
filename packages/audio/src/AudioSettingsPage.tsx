@@ -10,9 +10,9 @@
 import { Button, cn, Slider } from '@apds/ui';
 import { Music, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { detectLang, type Lang, type MsgKey, t } from './catalog';
 import type { AudioEngine } from './engine';
 import { getAudio, useAudioSettings } from './hooks';
-import { detectLang, type Lang, type MsgKey, t } from './messages';
 import { type BusName, type ChannelState, DEFAULT_SETTINGS } from './settings';
 
 const ROWS: { bus: BusName; key: MsgKey; icon: ReactNode }[] = [

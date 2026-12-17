@@ -11,11 +11,13 @@
  * Gotcha: the toggle button sets `lang` on the element to the target language, so screen readers
  * pronounce the label in that language.
  */
-import { Button, cn, Dropdown } from '@apds/ui';
+
+import { LOCALES, type Locale, useLocale } from '@apds/i18n/core';
 import { Check, Languages } from 'lucide-react';
-import { useLocale } from './context';
-import { LOCALES, type Locale } from './locale';
-import { useUiT } from './ui-messages';
+import { Button } from './Button';
+import { useUiT } from './catalog';
+import { cn } from './cn';
+import { Dropdown } from './Dropdown';
 
 export type SwitcherVariant = 'toggle' | 'dropdown' | 'segmented';
 

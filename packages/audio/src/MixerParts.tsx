@@ -1,11 +1,11 @@
 import { Button, cn } from '@apds/ui';
 import { Activity, ArrowRightToLine, AudioLines, Mic, Music, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { type Lang, t } from './catalog';
 import { EqEditor } from './EqEditor';
 import type { AudioEngine } from './engine';
 import { useAudioSettings } from './hooks';
 import { Meter } from './Meter';
-import { type Lang, t } from './messages';
 import { type MixerChannel, SEND_EFFECTS, type SendState } from './settings';
 
 export const ICONS: Record<MixerChannel, ReactNode> = {

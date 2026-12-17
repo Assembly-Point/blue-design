@@ -1,3 +1,4 @@
+import { defineNested } from '@apds/i18n/core';
 /**
  * status.ts: chooses the one sentence the save status line shows, from the state of every place
  *
@@ -57,7 +58,7 @@ export function saveLabel(browser: BrowserState, targets: SaveTargets = NO_TARGE
   return { key: browser === 'dirty' ? 'dirty' : 'savedBrowser', tone: 'ok' };
 }
 
-export const saveMessages = {
+export const saveMessages = defineNested('systems.save', {
   fr: {
     failed: 'Échec de la sauvegarde',
     needsAccess: 'Accès requis',
@@ -104,4 +105,4 @@ export const saveMessages = {
     drive: 'Google Drive',
     off: 'Off',
   },
-};
+});

@@ -15,6 +15,7 @@
  */
 import { registerKey } from '@apds/core/storage';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { useUiT } from './catalog';
 import { cn } from './cn';
 
 export interface SplitPaneProps {
@@ -57,6 +58,7 @@ export function SplitPane({
   max = 80,
   className,
 }: SplitPaneProps) {
+  const t = useUiT();
   const [size, setSize] = useState(() => {
     const saved = Number(splitKey.at(id).get());
     return saved ? clamp(saved, min, max) : defaultSize;
@@ -91,7 +93,7 @@ export function SplitPane({
       <div
         role="separator"
         aria-orientation="vertical"
-        aria-label="Resize panels"
+        aria-label={t('resizePanels')}
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={Math.round(size)}

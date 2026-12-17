@@ -2,7 +2,7 @@ import { CornerDownLeft, Search, Sparkles, X } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react';
 import { Kbd } from './ContextMenu';
 import { highlightRuns } from './fuzzy';
-import { type Lang, MSG, pick } from './i18n';
+import { type Lang, msg } from './i18n';
 import { btnStyle, font, kbdStyle, overlayStyle, T } from './tokens';
 import type { PaletteProps, usePalette } from './usePalette';
 
@@ -53,9 +53,9 @@ export function ResultList({
         maxHeight: 'min(60vh, 420px)',
       }}
     >
-      {pal.busy && <div style={{ padding: 10, color: T.mute }}>{pick(MSG.searching, lang)}</div>}
+      {pal.busy && <div style={{ padding: 10, color: T.mute }}>{msg('searching', lang)}</div>}
       {!pal.busy && pal.shown.length === 0 && (
-        <div style={{ padding: 12, color: T.mute }}>{pick(MSG.noMatch, lang)}</div>
+        <div style={{ padding: 12, color: T.mute }}>{msg('noMatch', lang)}</div>
       )}
       {pal.isAi && (
         <div
@@ -68,7 +68,7 @@ export function ResultList({
             alignItems: 'center',
           }}
         >
-          <Sparkles size={14} aria-hidden /> {pick(MSG.askAi, lang)}
+          <Sparkles size={14} aria-hidden /> {msg('askAi', lang)}
         </div>
       )}
       {pal.shown.map((r, i) => {
@@ -144,7 +144,7 @@ export function Chips({ pal, p, lang }: { pal: PaletteState; p: PaletteProps; la
       {p.scopes?.length ? (
         <>
           <button type="button" style={chip(pal.scope === null)} onClick={() => pal.setScope(null)}>
-            {pick(MSG.all, lang)}
+            {msg('all', lang)}
           </button>
           {p.scopes.map((s) => (
             <button
@@ -177,7 +177,7 @@ export function Chips({ pal, p, lang }: { pal: PaletteState; p: PaletteProps; la
 }
 
 export function SearchField({ pal, p, lang }: { pal: PaletteState; p: PaletteProps; lang: Lang }) {
-  const ph = p.placeholder ?? pick(MSG.search, lang);
+  const ph = p.placeholder ?? msg('search', lang);
   return (
     <div
       style={{
@@ -219,7 +219,7 @@ export function SearchField({ pal, p, lang }: { pal: PaletteState; p: PalettePro
       />
       <button
         type="button"
-        aria-label={pick(MSG.close, lang)}
+        aria-label={msg('close', lang)}
         onClick={p.onClose}
         style={{
           ...btnStyle,

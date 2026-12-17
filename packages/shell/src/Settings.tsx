@@ -12,6 +12,7 @@
  * Gotcha: the section is kept in the URL, so a link to a section opens it directly.
  */
 import { BatteryLeaf, PerformanceSettings } from '@apds/adaptive';
+import type { Locale } from '@apds/i18n/core';
 import { ThemePicker } from '@apds/tokens';
 import {
   Bug,
@@ -32,11 +33,11 @@ import {
 } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useMemo, useRef, useState } from 'react';
 import { About, type AboutProps } from './About';
+import { type MsgKey, useT } from './catalog';
 import { DeleteAllDialog, ExportAllDialog } from './DataDialogs';
 import { DebugLog } from './DebugLog';
 import type { DataSource, WipeTargets } from './data-ops';
 import { useFlags } from './flags';
-import { type Lang, type MsgKey, useT } from './messages';
 import { Btn, Row, Switch } from './parts';
 import {
   availableSections,
@@ -66,8 +67,8 @@ export interface SettingsProps {
   variant: 'sidebar' | 'tabs' | 'scroll';
   section: SectionId;
   onSection: (s: SectionId) => void;
-  lang: Lang;
-  onLang: (l: Lang) => void;
+  lang: Locale;
+  onLang: (l: Locale) => void;
   about: AboutProps;
   shortcuts?: { action: string; keys: string }[];
   exportSources?: readonly DataSource[];

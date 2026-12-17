@@ -12,7 +12,7 @@
  */
 import { Award, ChevronLeft, ChevronRight, ExternalLink, Pause, Play, Scale } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useT } from './messages';
+import { useT } from './catalog';
 import { Btn, Row } from './parts';
 import './shell.css';
 

@@ -8,12 +8,12 @@
  * What it gives you: announce({ level, title, body, source, href, key, count }). Level is
  * info, success, warning or error. A key folds repeats of the same event into one entry, and
  * count above 1 adds a line such as ", 3 times" to the title. The text follows the page
- * language through currentLang() in messages.ts.
+ * language through currentLang() in catalog.ts.
  *
  * Worth knowing: do not announce every keystroke or tick. Use key and count for noisy events,
  * otherwise the bell fills up with copies of the same message.
  */
-import { currentLang, MSG } from './messages';
+import { currentLang, msg } from './catalog';
 import { type Level, type NotificationStore, notifications } from './store';
 import { type ToastAction, type ToastStore, toasts } from './toasts';
 
@@ -54,7 +54,7 @@ export function announce(
   const href = input.href;
   const open = input.onOpen ?? (href ? () => window.location.assign(href) : null);
   const count = input.count ?? 1;
-  const title = count > 1 ? `${input.title}, ${count} ${MSG.times[currentLang()]}` : input.title;
+  const title = count > 1 ? `${input.title}, ${count} ${msg('times', currentLang())}` : input.title;
   toast.show({
     level,
     title,

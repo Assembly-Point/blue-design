@@ -14,6 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
+      # The persistent Windows runner keeps CRLF files from older checkouts; Biome wants LF.
+      - run: git config core.autocrlf false && git rm -rq --cached . && git reset -q --hard
       - run: npm ci
       - run: npm run check
       - run: node scripts/build.mjs

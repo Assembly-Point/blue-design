@@ -8,12 +8,10 @@
   ],
   "exports": {
     ".": "./src/index.ts",
-    "./variants": "./src/variants.ts"
+    "./core": "./src/core.ts"
   },
   "dependencies": {
-    "@apds/core": "*",
-    "@apds/ui": "*",
-    "lucide-react": "^1.94.0"
+    "@apds/core": "*"
   },
   "peerDependencies": {
     "react": "*",

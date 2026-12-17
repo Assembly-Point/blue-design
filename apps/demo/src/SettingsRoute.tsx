@@ -8,14 +8,7 @@
  */
 import { AudioSettingsPage } from '@apds/audio';
 import { useLocale } from '@apds/i18n';
-import {
-  type Lang,
-  LangContext,
-  type SectionId,
-  SecurityPanel,
-  SettingsWindow,
-  sectionFromSearch,
-} from '@apds/shell';
+import { type SectionId, SecurityPanel, SettingsWindow, sectionFromSearch } from '@apds/shell';
 import { defaultPreferences } from '@apds/systems';
 import { useTheme } from '@apds/tokens';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
@@ -40,7 +33,7 @@ export function SettingsRoute() {
   const theme = useTheme();
   const searchStr = useRouterState({ select: (s) => s.location.searchStr });
   const section = sectionFromSearch(searchStr) ?? 'appearance';
-  const lang: Lang = locale === 'en' ? 'en' : 'fr';
+  const lang = locale === 'en' ? 'en' : 'fr';
 
   const onSection = (s: SectionId) => {
     void navigate({ to: '/settings', search: { settings: s } });
@@ -54,24 +47,22 @@ export function SettingsRoute() {
   };
 
   return (
-    <LangContext.Provider value={lang}>
-      <SettingsWindow
-        variant="sidebar"
-        section={section}
-        onSection={onSection}
-        lang={lang}
-        onLang={setLocale}
-        about={ABOUT}
-        shortcuts={[{ action: 'Palette', keys: 'Ctrl+K' }]}
-        wipe={{ databases: ['apds'], localKeyPrefixes: ['apds:'] }}
-        extra={{
-          profile: <ProfileSettings />,
-          audio: <AudioSettingsPage />,
-          security: <SecurityPanel />,
-        }}
-        resettable={RESETTABLE}
-        onReset={onReset}
-      />
-    </LangContext.Provider>
+    <SettingsWindow
+      variant="sidebar"
+      section={section}
+      onSection={onSection}
+      lang={lang}
+      onLang={setLocale}
+      about={ABOUT}
+      shortcuts={[{ action: 'Palette', keys: 'Ctrl+K' }]}
+      wipe={{ databases: ['apds'], localKeyPrefixes: ['apds:'] }}
+      extra={{
+        profile: <ProfileSettings />,
+        audio: <AudioSettingsPage />,
+        security: <SecurityPanel />,
+      }}
+      resettable={RESETTABLE}
+      onReset={onReset}
+    />
   );
 }

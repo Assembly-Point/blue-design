@@ -18,6 +18,7 @@
     ]
   },
   "formatter": {
+    "lineEnding": "lf",
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 100

@@ -1,6 +1,7 @@
+import { defineNested } from '@apds/i18n/core';
 import { Languages, Monitor, Moon, Sun } from 'lucide-react';
 import { useMemo } from 'react';
-import { Btn, pick } from '../kit';
+import { Btn } from '../kit';
 import { markOnboardingDone } from './coldStart';
 import { Onboarding } from './Onboarding';
 import { type OnboardingStore, readProgress, resetProgress, saveProgress } from './progress';
@@ -8,10 +9,10 @@ import { type OnboardingLang, onboardingSteps } from './steps';
 
 export type ThemeChoice = 'auto' | 'light' | 'dark';
 
-const flowMessages = {
+const flowMessages = defineNested('systems.onboardingFlow', {
   fr: { light: 'Clair', dark: 'Sombre', auto: 'Auto', langHint: 'Langue de l’interface' },
   en: { light: 'Light', dark: 'Dark', auto: 'Auto', langHint: 'Interface language' },
-};
+});
 
 export interface OnboardingFlowProps {
   lang: OnboardingLang;
@@ -37,7 +38,7 @@ export function OnboardingFlow({
   doneKey,
 }: OnboardingFlowProps) {
   const steps = useMemo(() => onboardingSteps(lang), [lang]);
-  const m = pick(flowMessages, lang);
+  const m = flowMessages.at(lang);
   const initialStep = store ? readProgress(store, progressKey, steps.length) : 0;
   const themeOptions: [ThemeChoice, string, typeof Sun][] = [
     ['light', m.light, Sun],

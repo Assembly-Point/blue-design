@@ -1,7 +1,7 @@
 import { GitCompare, History } from 'lucide-react';
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import { diffLines, filterEntries, type HistoryEntry, stringify } from './history';
-import { type Lang, MSG, pick, useLang } from './i18n';
+import { type Lang, msg, useLang } from './i18n';
 import { btnStyle, font, kbdStyle, panelStyle, T } from './tokens';
 import { UndoToolbar } from './UndoToolbar';
 import type { UseHistory } from './useHistory';
@@ -65,7 +65,7 @@ function Header({ lang, children }: { lang: Lang; children?: React.ReactNode }) 
   return (
     <header style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
       <History size={18} aria-hidden />
-      <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>{pick(MSG.history, lang)}</h2>
+      <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>{msg('history', lang)}</h2>
       {children}
     </header>
   );
@@ -91,7 +91,7 @@ export function TimelineHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S
   );
   return (
     <section
-      aria-label={pick(MSG.history, lang)}
+      aria-label={msg('history', lang)}
       style={{ ...panelStyle, width: 'min(420px, 100%)', padding: 12 }}
     >
       <Header lang={lang}>
@@ -102,37 +102,35 @@ export function TimelineHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S
           type="search"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder={pick(MSG.filterText, lang)}
-          aria-label={pick(MSG.filterText, lang)}
+          placeholder={msg('filterText', lang)}
+          aria-label={msg('filterText', lang)}
           style={{ ...font, minHeight: 36, padding: '0 10px', borderRadius: 6, color: T.fg }}
         />
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           <label style={{ ...font, display: 'flex', gap: 4, alignItems: 'center', flex: 1 }}>
-            <span style={{ color: T.mute, fontSize: 12 }}>{pick(MSG.dateFrom, lang)}</span>
+            <span style={{ color: T.mute, fontSize: 12 }}>{msg('dateFrom', lang)}</span>
             <input
               type="date"
               value={from}
               onChange={(e) => setFrom(e.target.value)}
-              aria-label={pick(MSG.dateFrom, lang)}
+              aria-label={msg('dateFrom', lang)}
               style={{ ...font, minHeight: 36, flex: 1, minWidth: 0, color: T.fg }}
             />
           </label>
           <label style={{ ...font, display: 'flex', gap: 4, alignItems: 'center', flex: 1 }}>
-            <span style={{ color: T.mute, fontSize: 12 }}>{pick(MSG.dateTo, lang)}</span>
+            <span style={{ color: T.mute, fontSize: 12 }}>{msg('dateTo', lang)}</span>
             <input
               type="date"
               value={to}
               onChange={(e) => setTo(e.target.value)}
-              aria-label={pick(MSG.dateTo, lang)}
+              aria-label={msg('dateTo', lang)}
               style={{ ...font, minHeight: 36, flex: 1, minWidth: 0, color: T.fg }}
             />
           </label>
         </div>
       </div>
       <div style={{ maxHeight: 260, overflow: 'auto' }}>
-        {visible.length === 0 && (
-          <p style={{ ...font, color: T.mute }}>{pick(MSG.noMatch, lang)}</p>
-        )}
+        {visible.length === 0 && <p style={{ ...font, color: T.mute }}>{msg('noMatch', lang)}</p>}
         {visible.map((e) => {
           const i = h.entries.indexOf(e);
           return (
@@ -143,13 +141,13 @@ export function TimelineHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S
                   i={i}
                   h={h}
                   on={e.id === cur}
-                  mark={i === 0 ? pick(MSG.start, lang) : undefined}
+                  mark={i === 0 ? msg('start', lang) : undefined}
                 />
               </div>
               <button
                 type="button"
                 aria-pressed={cmp === e.id}
-                aria-label={`${pick(MSG.compare, lang)} ${e.label}`}
+                aria-label={`${msg('compare', lang)} ${e.label}`}
                 onClick={() => setCmp(cmp === e.id ? null : e.id)}
                 style={{
                   ...btnStyle,
@@ -177,19 +175,19 @@ export function SplitHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S>) 
   const before = h.history.past[h.history.past.length - 1];
   return (
     <section
-      aria-label={pick(MSG.history, lang)}
+      aria-label={msg('history', lang)}
       style={{ ...panelStyle, width: 'min(640px, 100%)', padding: 12 }}
     >
       <Header lang={lang}>
         <UndoToolbar h={h} lang={lang} />
       </Header>
       <p style={{ ...font, margin: '0 0 8px', color: T.mute }}>
-        {h.history.present.label || pick(MSG.start, lang)}
+        {h.history.present.label || msg('start', lang)}
       </p>
       {before ? (
         <DiffView before={before.state} after={h.state} lang={lang} split />
       ) : (
-        <p style={{ ...font, color: T.mute }}>{pick(MSG.noChange, lang)}</p>
+        <p style={{ ...font, color: T.mute }}>{msg('noChange', lang)}</p>
       )}
     </section>
   );
@@ -206,7 +204,7 @@ export function ScrubHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S>) 
   useEffect(() => () => window.clearTimeout(timer.current), []);
   return (
     <section
-      aria-label={pick(MSG.history, lang)}
+      aria-label={msg('history', lang)}
       style={{ ...panelStyle, width: 'min(520px, 100%)', padding: 12 }}
     >
       <Header lang={lang}>
@@ -217,7 +215,7 @@ export function ScrubHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S>) 
         min={0}
         max={Math.max(max, 0)}
         value={peek ?? idx}
-        aria-label={pick(MSG.history, lang)}
+        aria-label={msg('history', lang)}
         aria-valuetext={shown?.label}
         onChange={(e) => setPeek(Number(e.target.value))}
         onPointerUp={() => {
@@ -233,7 +231,7 @@ export function ScrubHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S>) 
         style={{ width: '100%', minHeight: 32, accentColor: T.acc }}
       />
       <p style={{ ...font, margin: '4px 0 8px', display: 'flex', justifyContent: 'space-between' }}>
-        <span>{shown?.label || pick(MSG.start, lang)}</span>
+        <span>{shown?.label || msg('start', lang)}</span>
         <span style={{ color: T.mute }}>
           {(peek ?? idx) + 1} / {max + 1}
         </span>
@@ -269,7 +267,7 @@ export function DiffView({
     whiteSpace: 'pre-wrap',
     margin: 0,
   };
-  if (same) return <p style={{ ...font, color: T.mute }}>{pick(MSG.noChange, lang)}</p>;
+  if (same) return <p style={{ ...font, color: T.mute }}>{msg('noChange', lang)}</p>;
   if (split) {
     const col = (kind: 'del' | 'add', title: string) => (
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -307,8 +305,8 @@ export function DiffView({
     );
     return (
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        {col('del', pick(MSG.before, lang))}
-        {col('add', pick(MSG.after, lang))}
+        {col('del', msg('before', lang))}
+        {col('add', msg('after', lang))}
       </div>
     );
   }

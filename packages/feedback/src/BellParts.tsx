@@ -1,9 +1,8 @@
 import { highlightRuns } from '@apds/commands';
 import { ExternalLink, Mail, MailOpen, X } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
-
+import type { Lang, MsgKey } from './catalog';
 import { relativeTime } from './inbox';
-import type { Lang, MsgKey } from './messages';
 import type { Level, Notification, NotificationStore } from './store';
 import { Btn, cx, hoverBg, LevelIcon, levelColor, levelIcon, muted } from './ui';
 

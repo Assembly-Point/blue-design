@@ -9,9 +9,9 @@
  */
 
 import { localAdapter, watchKey } from '@apds/core/storage';
+import { switchedText } from './catalog';
 import { AdaptiveController, type ControllerOptions } from './controller';
 import { browserEnv } from './env';
-import { switchedText } from './messages';
 import { STORAGE_KEY } from './storage';
 import type { PerfMode } from './types';
 

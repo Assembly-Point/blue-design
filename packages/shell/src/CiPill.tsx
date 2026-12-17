@@ -11,6 +11,7 @@
  */
 import { CheckCircle2, CircleDashed, Loader2, RefreshCw, XCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { type MsgKey, useT } from './catalog';
 import {
   type CiFetcher,
   type CiRun,
@@ -19,7 +20,6 @@ import {
   formatEta,
   isActive,
 } from './ci-progress';
-import { type MsgKey, useT } from './messages';
 import './shell.css';
 
 /** Polls `fetcher` every `everyMs` only while a run is queued or running (idle: one check, then rests). */

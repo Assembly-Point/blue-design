@@ -23,6 +23,11 @@ export * from './files';
 export type { StatusLevel, StatusResult } from './footerStatus';
 export { Glass } from './Glass';
 export { Input, type InputProps } from './Input';
+export {
+  LanguageSwitcher,
+  type LanguageSwitcherProps,
+  type SwitcherVariant,
+} from './LanguageSwitcher';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
 export { MagicOutline, type MagicOutlineProps } from './MagicOutline';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';

@@ -11,15 +11,16 @@ import { join } from 'node:path';
 
 export const LAYERS = {
   // core holds the storage layer every package writes through, so it sits under all of them.
-  core: -1,
+  core: -2,
   tokens: 0,
   variants: 0,
+  // i18n reads the storage layer for the saved language and sits under tokens, which use it for their text.
+  i18n: -1,
   ui: 1,
   specs: 1,
   'system-client': 1,
   meta: 1,
   commands: 2,
-  i18n: 2,
   data: 2,
   audio: 2,
   systems: 2,

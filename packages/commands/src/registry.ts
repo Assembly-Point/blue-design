@@ -14,7 +14,7 @@
  * so a hidden menu item and a blocked shortcut behave the same way.
  */
 import type { LucideIcon } from 'lucide-react';
-import { type Lang, pick, type Text } from './i18n';
+import { type Lang, localized, type Text } from './i18n';
 
 export interface CommandContext {
   /** What was right-clicked or focused, free-form for the host app. */
@@ -88,7 +88,7 @@ export function createRegistry(): CommandRegistry {
   };
 }
 
-export const labelOf = (c: CommandDef, lang: Lang) => pick(c.label, lang);
+export const labelOf = (c: CommandDef, lang: Lang) => localized(c.label, lang);
 
 /** Shared default registry, so menu, palette, shortcuts and cheat-sheet read one source. */
 export const registry = createRegistry();

@@ -15,6 +15,7 @@
     "@apds/adaptive": "*",
     "@apds/commands": "*",
     "@apds/core": "*",
+    "@apds/i18n": "*",
     "@apds/system-client": "*",
     "@apds/tokens": "*",
     "@apds/ui": "*",

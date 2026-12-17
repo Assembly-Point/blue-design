@@ -13,6 +13,7 @@
  * queue, the strip only reports the network state.
  */
 import { CloudUpload, WifiOff } from 'lucide-react';
+import { useFeedbackT } from './catalog';
 import { useOnline, usePendingCount } from './hooks';
 import { createPendingQueue, type PendingQueue } from './queue';
 import { cx } from './ui';
@@ -27,14 +28,15 @@ export function OfflineStrip<T>({
   queue?: PendingQueue<T>;
   variant?: 'strip' | 'pill';
 }) {
+  const t = useFeedbackT();
   const online = useOnline();
   const pending = usePendingCount(queue ?? empty);
   if (online && pending === 0) return null;
   const text = online
-    ? `Syncing ${pending} ${pending === 1 ? 'change' : 'changes'}`
+    ? t('syncing', { n: pending })
     : pending
-      ? `You are offline. ${pending} ${pending === 1 ? 'change' : 'changes'} will sync when you reconnect.`
-      : 'You are offline. Changes are saved on this device.';
+      ? t('offlinePending', { n: pending })
+      : t('offlineSaved');
   const Icon = online ? CloudUpload : WifiOff;
   return (
     <div
