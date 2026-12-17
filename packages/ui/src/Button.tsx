@@ -1,6 +1,6 @@
-import { Loader2 } from 'lucide-react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from './cn';
+import { Spinner } from './Spinner';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
@@ -42,7 +42,7 @@ export function Button({
       )}
       {...rest}
     >
-      {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : icon}
+      {loading ? <Spinner kind="ring" tone="mono" size={16} label="Loading" /> : icon}
       {children}
     </button>
   );

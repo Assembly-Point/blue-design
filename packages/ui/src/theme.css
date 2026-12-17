@@ -1,5 +1,6 @@
 /* APDS design tokens. Import after tailwindcss: @import "@apds/ui/theme.css"; */
 @import "./spinners.css";
+@import "./spinners.css";
 :root {
   --apds-bg: #0d1117;
   --apds-panel: #151b23;

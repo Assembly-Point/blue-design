@@ -1,4 +1,4 @@
-import { Button, Dropdown, Input } from '@apds/ui';
+import { Button, Dropdown, Input, SpinnerGallery } from '@apds/ui';
 import { Circle, Download, Plus, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { type RoadmapItem, useRoadmap } from './data';
@@ -97,6 +97,8 @@ export function Elements() {
         />
         <Card kind="circle" title="Icon" text="A tiny picture that speaks first. From vvd-icons." />
       </Grid>
+      <H2>Spinners</H2>
+      <SpinnerGallery />
     </>
   );
 }

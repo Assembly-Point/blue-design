@@ -15,6 +15,14 @@ export { Glass } from './Glass';
 export { Input, type InputProps } from './Input';
 export { MagicOutline, type MagicOutlineProps } from './MagicOutline';
 export { ripple, sparkleBurst } from './ripple';
+export {
+  SPINNER_KINDS,
+  Spinner,
+  type SpinnerKind,
+  type SpinnerProps,
+  type SpinnerTone,
+} from './Spinner';
+export { SpinnerGallery } from './SpinnerGallery';
 export { ThemeToggle } from './ThemeToggle';
 export { type Notice, notify, Toaster, type ToastKind, useNotifications } from './Toast';
 export { initTheme, type Theme, useTheme } from './theme';

@@ -1,14 +1,17 @@
 import { forwardRef, type InputHTMLAttributes, type ReactNode, useId } from 'react';
 import { cn } from './cn';
+import { MagicOutline } from './MagicOutline';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   icon?: ReactNode;
   error?: string;
+  /** Magic outline: pearl border, glow and sparkles (for example while voice chat listens). */
+  magic?: boolean;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, icon, error, className, id, ...rest },
+  { label, icon, error, magic = false, className, id, ...rest },
   ref,
 ) {
   const auto = useId();
@@ -18,22 +21,24 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <label htmlFor={inputId} className="text-sm font-medium">
         {label}
       </label>
-      <div
-        className={cn(
-          'flex items-center gap-2 rounded-apds-sm border bg-bg px-2.5 transition-colors focus-within:border-acc',
-          error ? 'border-bad' : 'border-line',
-        )}
-      >
-        {icon && <span className="text-mute">{icon}</span>}
-        <input
-          ref={ref}
-          id={inputId}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? `${inputId}-err` : undefined}
-          className="min-w-0 flex-1 border-0 bg-transparent py-1.5 text-sm text-fg outline-none placeholder:text-mute disabled:opacity-50"
-          {...rest}
-        />
-      </div>
+      <MagicOutline active={magic}>
+        <div
+          className={cn(
+            'relative flex items-center gap-2 rounded-apds-sm border bg-bg px-2.5 transition-colors focus-within:border-acc',
+            error ? 'border-bad' : 'border-line',
+          )}
+        >
+          {icon && <span className="text-mute">{icon}</span>}
+          <input
+            ref={ref}
+            id={inputId}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? `${inputId}-err` : undefined}
+            className="min-w-0 flex-1 border-0 bg-transparent py-1.5 text-sm text-fg outline-none placeholder:text-mute disabled:opacity-50"
+            {...rest}
+          />
+        </div>
+      </MagicOutline>
       {error && (
         <span id={`${inputId}-err`} className="text-sm text-bad">
           {error}

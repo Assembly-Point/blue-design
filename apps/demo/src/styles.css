@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@apds/ui/theme.css";
+@import "@apds/ui/magic.css";
 @source "../../../packages/ui/src";
 
 body {

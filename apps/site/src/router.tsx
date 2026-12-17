@@ -1,9 +1,6 @@
-import {
-  createRootRoute,
-  createRoute,
-  createRouter,
-} from '@tanstack/react-router';
+import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { Layout } from './Layout';
+import { Magic } from './Magic';
 import { NotFound } from './NotFound';
 import { Components, Elements, Philosophy, Systems } from './pages';
 import { Roadmap } from './Roadmap';
@@ -21,6 +18,7 @@ const routeTree = rootRoute.addChildren([
   page('/elements', Elements),
   page('/components', Components),
   page('/systems', Systems),
+  page('/magic', Magic),
   page('/roadmap', Roadmap),
   page('/status', Status),
   page('/urls', Urls),

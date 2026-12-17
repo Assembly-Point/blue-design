@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Add a Magic section to the docs: buttons ripple from where you press and bounce off their edges, plus the magic outline, pearl, liquid glass, shimmer and sparkle effects.
+  fr: Ajout d’une section Magie à la documentation : les boutons ondulent depuis le clic et rebondissent sur les bords, avec le contour magique, la nacre, le verre liquide, le scintillement et les étincelles.
 - Add a vetos gallery to compare every component variant and record keep, veto or maybe decisions.
   fr: Ajout d’une galerie de vetos pour comparer les variantes de chaque composant et noter garder, veto ou peut-être.
 
