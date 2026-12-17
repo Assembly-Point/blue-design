@@ -1,5 +1,7 @@
 # Changelog
 
+- Buttons keep their size when their label changes (Copy for AI becoming Copied): the text shrinks or is cut instead, so the buttons around it no longer jump.
+  fr: Les boutons gardent leur taille quand leur texte change (Copier pour l’IA devenant Copié) : le texte rétrécit ou est coupé au lieu de faire bouger les boutons autour.
 - Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
   fr: L’accueil est maintenant sa propre page (/onboarding, une page par étape) au lieu d’une carte par-dessus chaque page, et chaque étape a un bouton Précédent à côté de Suivant.
 
