@@ -7,6 +7,7 @@ export const pagesMessages = registerCatalog(
     {
       'Site.Audio.Description':
         'Les sons sont des événements. Votre application dit ce qui s’est passé, et la bibliothèque audio décide de leur son : générés à la volée ou tirés de fichiers échantillons, par un seul mélangeur.',
+      'Site.Audio.Soundboard.Title': 'Table de sons',
       'Site.Audio.Try.Title': 'Essayez',
       'Site.Audio.Use.Title': 'Utilisation',
       'Site.Audio.Mixer.Title': 'Mélangeur',
@@ -71,6 +72,7 @@ export const pagesMessages = registerCatalog(
     {
       'Site.Audio.Description':
         'Sounds are events. Your app says what happened, and the audio library decides what it sounds like: generated on the fly or from sample files, through one mixer.',
+      'Site.Audio.Soundboard.Title': 'Soundboard',
       'Site.Audio.Try.Title': 'Try it',
       'Site.Audio.Use.Title': 'Use it',
       'Site.Audio.Mixer.Title': 'Mixer',

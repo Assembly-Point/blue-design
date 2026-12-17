@@ -58,7 +58,7 @@ export function Audio() {
       <H1>{site('Site.Page.Audio.Title')}</H1>
       <Lead>{t('Site.Audio.Description')}</Lead>
 
-      <H2>Soundboard</H2>
+      <H2>{t('Site.Audio.Soundboard.Title')}</H2>
       <div className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {SOUNDBOARD.map((n) => (

@@ -25,6 +25,7 @@ export const ROUTES = {
     'onboarding/tour',
     'comparisons',
     'history',
+    'automations',
     'about',
     'about/credits',
     'about/brand',
@@ -65,6 +66,7 @@ export const ROUTES = {
     'demo/sheets',
     'demo/docs',
     'demo/3d',
+    'demo/mini-unity',
   ],
   // Apps with no public pages yet: they still get their own robots.txt and sitemap.xml.
   '/design/builder': [],
