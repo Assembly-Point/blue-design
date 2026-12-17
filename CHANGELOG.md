@@ -1,5 +1,8 @@
 # Changelog
 
+- Each page now has its own link preview (title, description, address, 1200 x 630 card and an installable web manifest), so a pasted link shows the right card. Philosophy, Systems and Vetos references are removed.
+  fr: Chaque page a maintenant son propre aperçu de lien (titre, description, adresse, carte 1200 x 630 et manifeste web installable), pour qu'un lien collé affiche la bonne carte. Les références à Philosophie, Systèmes et Vetos sont retirées.
+
 ## 2026-12-17
 
 - The footer now floats over the bottom of every page with a details panel (version, build time, commit, connection and each health check) and clickable version and status. Pages no longer scroll into empty space sideways, and the component catalogue no longer stretches past the screen.
