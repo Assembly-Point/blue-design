@@ -2,6 +2,9 @@
 
 ## 2026-12-17
 
+- Icon-only buttons are now square, and the danger button is solid red, closer to the shadcn look.
+  fr: Les boutons à icône seule sont maintenant carrés, et le bouton de danger est rouge uni, plus proche du style shadcn.
+
 - Accessibility pass on every page: the language and search buttons are announced with their visible text, a few low-contrast labels and links are darker or underlined, and code blocks and the builder canvas can be scrolled with the keyboard.
   fr: Passe d’accessibilité sur toutes les pages : les boutons de langue et de recherche sont annoncés avec leur texte visible, quelques libellés et liens peu contrastés sont plus foncés ou soulignés, et les blocs de code et le canevas du générateur défilent au clavier.
 
