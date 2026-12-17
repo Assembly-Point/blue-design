@@ -1,3 +1,16 @@
+/**
+ * stats.tsx: the performance numbers (frames per second, frame time, draw calls) for a 3D scene.
+ *
+ * Where it lives: packages/three. The perf panel of the apps and the demo pages show these numbers, so
+ * a person (or a developer) can see whether a scene runs smoothly on this device.
+ *
+ * What it gives you: StatsProbe sits inside the Canvas and measures every frame. usePerfStats(onStats)
+ * sends the averaged result out, and foldFrames() turns a list of frame times into fps and ms. StatsOverlay
+ * draws the numbers on screen. EMPTY_STATS is the value shown before the first measurement.
+ *
+ * Worth knowing: the numbers are averages over recent frames, so they settle after a second or two. The
+ * math in foldFrames is tested in stats.test.ts.
+ */
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useRef, useState } from 'react';
 

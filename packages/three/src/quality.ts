@@ -1,4 +1,17 @@
-/** GPU quality tiers. Pure logic (no WebGL needed) so it is unit-testable. */
+/**
+ * quality.ts: the graphics quality tiers (low, medium, high, ultra) and the rules that pick one.
+ *
+ * Where it lives: packages/three, the bottom of the quality stack. qualityPrefs.ts adds the
+ * person's overrides, qualityStore.ts shares them page-wide, hooks.ts reads them in each scene.
+ *
+ * What it gives you: QUALITY_PRESETS maps each tier to a full QualitySettings (resolution, shadows,
+ * anti-aliasing mode and more). AaMode names the three ways to smooth edges (none, msaa, smaa).
+ * chooseQuality() and resolveQuality() pick the tier for a device, and downgrade() steps a tier down
+ * one notch.
+ *
+ * Worth knowing: there is no WebGL in this file, so it can be unit tested in plain Node (see
+ * quality.test.ts). Change a number here and every 3D scene in every app changes with it.
+ */
 
 export type QualityTier = 'low' | 'medium' | 'high' | 'ultra';
 export const TIERS: readonly QualityTier[] = ['low', 'medium', 'high', 'ultra'];

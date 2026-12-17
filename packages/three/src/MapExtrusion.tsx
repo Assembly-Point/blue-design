@@ -1,3 +1,17 @@
+/**
+ * MapExtrusion.tsx: turns geographic regions into a 3D relief map (each region is a raised block).
+ *
+ * Where it lives: packages/three. It is the 3D counterpart of a flat map, used by the demos and by
+ * apps that show values per region (sales per province, for example).
+ *
+ * What it gives you: <MapExtrusion> projects the features from geo.ts into a flat plane, builds a
+ * THREE.Shape per region (holes included) and extrudes it to a height that follows its value.
+ * colorMode is 'value' (a colour scale) or 'category' (one colour per group). Hovering a region
+ * shows its label through drei's Html.
+ *
+ * Worth knowing: the projection and the sample regions come from geo.ts, so the data logic can be
+ * tested without WebGL.
+ */
 import { Html } from '@react-three/drei';
 import { useMemo, useState } from 'react';
 import * as THREE from 'three';

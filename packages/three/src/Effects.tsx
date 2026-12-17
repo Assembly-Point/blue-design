@@ -1,3 +1,17 @@
+/**
+ * Effects.tsx: the optional post-processing chain that makes 3D scenes look finished.
+ *
+ * Where it lives: packages/three, rendered inside Scene.tsx when the quality tier asks for it.
+ * A 3D scene first draws plain; on the higher tiers this file wraps it in an EffectComposer.
+ *
+ * What it gives you: Effects runs, in order, a render pass, GTAO (soft ambient occlusion in the
+ * corners), an UnrealBloom glow, SMAA anti-aliasing and an OutputPass that applies ACES tone
+ * mapping. The exposure prop sets the brightness. needsComposer(q) tells Scene whether the
+ * chain is worth building for a given quality, so low tiers skip it entirely.
+ *
+ * Worth knowing: SMAA is required when the AO chain is on, because the composer draws without
+ * the hardware multisampling.
+ */
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
 import { ACESFilmicToneMapping, SRGBColorSpace, Vector2 } from 'three';
