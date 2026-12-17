@@ -1,3 +1,4 @@
+import { createApiCall } from '@apds/core';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 /** Live API from the worker (/design/api). The static roadmap.json stays the fallback for the wiki. */
@@ -41,17 +42,9 @@ export interface StatusReport {
   services: ServiceRow[];
 }
 
-async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
-    credentials: 'same-origin',
-    cache: 'no-store',
-    signal: AbortSignal.timeout(8000),
-    ...init,
-    headers: init?.body ? { 'content-type': 'application/json' } : undefined,
-  });
-  if (!res.ok) throw new Error(`${path}: ${res.status}`);
-  return (await res.json()) as T;
-}
+const call = createApiCall(BASE);
+const api = <T>(path: string, init?: Parameters<typeof call>[1]) =>
+  call<T>(path, { cache: 'no-store', signal: AbortSignal.timeout(8000), ...init });
 
 const ROADMAP_KEY = ['api', 'roadmap'] as const;
 const STATUS_KEY = ['api', 'status'] as const;
@@ -66,7 +59,7 @@ export const useSetVote = () => {
     mutationFn: (v: { id: string; voted: boolean }) =>
       api<VoteResult>(`/roadmap/${encodeURIComponent(v.id)}/vote`, {
         method: 'PUT',
-        body: JSON.stringify({ voted: v.voted }),
+        json: { voted: v.voted },
       }),
     onMutate: async (v) => {
       await qc.cancelQueries({ queryKey: ROADMAP_KEY });

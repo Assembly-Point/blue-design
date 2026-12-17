@@ -5,6 +5,8 @@
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
   fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
+- The vetos gallery shows a "Sign in to save" link when you are not signed in as the owner, and keeps your decisions on this device until you are.
+  fr: La galerie des vetos affiche « Se connecter pour enregistrer » quand vous n'êtes pas connecté comme propriétaire, et garde vos décisions sur cet appareil en attendant.
 - Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
   fr: Vetos masque les composants à variante unique (rien à comparer); « Inclure les variantes seules » dans Affichage les ramène.
 - Vetos: the components panel is now the shared side panel: resize, collapse, sections per layer, hide and reorder, and a drawer on phones.

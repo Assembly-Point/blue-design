@@ -15,9 +15,9 @@ import { comment, type DecisionMap, decide, mergeDecisions } from '@apds/variant
 import type { Decision, Verdict } from '@apds/variants/schemas';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { fetchVetos, postVetos } from './api';
+import { fetchVetos, isAuthError, postVetos } from './api';
 
-export type SyncState = 'idle' | 'pending' | 'saving' | 'saved' | 'offline';
+export type SyncState = 'idle' | 'pending' | 'saving' | 'saved' | 'offline' | 'signin';
 
 interface VetoStore {
   decisions: DecisionMap;
@@ -61,8 +61,9 @@ export const useVetos = create<VetoStore>()(
               (id) => get().decisions[id]?.updatedAt !== sent.find((d) => d.id === id)?.updatedAt,
             );
             set({ dirty: still, sync: still.length ? 'pending' : 'saved' });
-          } catch {
-            set({ sync: 'offline' });
+          } catch (e) {
+            // 401/403: decisions stay on this device until the owner signs in.
+            set({ sync: isAuthError(e) ? 'signin' : 'offline' });
           }
         },
         pull: async () => {
