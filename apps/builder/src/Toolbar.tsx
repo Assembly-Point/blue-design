@@ -63,9 +63,9 @@ export function Toolbar({ onHelp, onNotice }: Props) {
 
   return (
     <header className="ab-toolbar" role="toolbar" aria-label="Builder">
-      <div className="ab-brand">
+      <a className="ab-brand" href="/design/" title="Back to the APDS wiki">
         <PaletteIcon size={16} aria-hidden /> Builder
-      </div>
+      </a>
       <div className="ab-group-btns">
         <button
           type="button"
