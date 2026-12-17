@@ -1,3 +1,13 @@
+/**
+ * Gantt.tsx: a timeline chart that shows tasks as bars, with their progress, for planning work.
+ *
+ * Context: a view of @apds/data for projects and schedules. Like the other views it takes plain
+ * data from the app and reports selections back, so it never owns the records.
+ * What it implements: Gantt draws one row per task, a bar from its start to its end, filled to its
+ * progress. The positions come from gantt-model.ts (ganttRange and ganttBars), so the geometry is
+ * tested apart from the drawing. Labels are passed in, so the component follows the app's language.
+ * Gotcha: with no tasks it shows the empty label instead of an empty chart.
+ */
 import { useMemo } from 'react';
 import { type GanttTask, ganttBars, ganttRange } from './gantt-model';
 

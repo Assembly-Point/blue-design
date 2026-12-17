@@ -1,4 +1,13 @@
-/** Pure mind map layout: a left-to-right tree, one row per leaf. No React import. */
+/**
+ * mindmap-model.ts: the layout rules of the mind map, with no React and no DOM.
+ *
+ * Context: MindMap.tsx draws a topic with branches. Each node names its parent, and this file works
+ * out where each node goes, so the picture is predictable and testable.
+ * What it implements: MindNode (id, title, parent) and MindPlaced (the node with its position), and
+ * layoutMindMap, a left-to-right tree with one row per leaf and a column per depth, using the grid
+ * steps you pass in (200 px wide and 48 px tall by default).
+ * Gotcha: a node whose parent is unknown becomes a root, so a broken link still shows up on screen.
+ */
 export interface MindNode {
   id: string;
   title: string;

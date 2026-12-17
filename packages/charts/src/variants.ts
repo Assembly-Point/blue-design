@@ -2,8 +2,8 @@
  * variants.ts: the catalogue of every chart variant, each with a name and a short note.
  *
  * Context: APDS documents each component in several variants (for example the line and area
- * forms of a chart, or a compact and a full perf panel). The wiki and the vetoes review pages
- * list them so the owner can approve or reject each one. This file is that list for @apds/charts.
+ * forms of a chart, or a compact and a full perf panel). The wiki
+ * lists them. This file is that list for @apds/charts.
  * What it implements: VariantMeta (id, component name, variant name, a one-line note and a render
  * function) and the variants array itself. Each render returns a demo from componentDemos.tsx.
  * Gotcha: a new chart variant needs an entry here, or it will be missing from the wiki and the

@@ -1,4 +1,8 @@
 # Changelog
+- Settings: the demo has a Settings window (/design/demo/settings) with a profile section (name, colour, language and theme applied at once), audio and security. The profile section can be reset, and the last change can be undone.
+  fr: Réglages : la démo a une fenêtre Réglages (/design/demo/settings) avec une section profil (nom, couleur, langue et thème appliqués tout de suite), audio et sécurité. La section profil se réinitialise, et la dernière modification peut être annulée.
+- Blog: the wiki has a Blog (/blog) with a page per post and an RSS feed (/design/blog/rss.xml) for feed readers.
+  fr: Blogue : le wiki a un blogue (/blog) avec une page par billet et un flux RSS (/design/blog/rss.xml) pour les lecteurs de flux.
 - New speed dial: one global timescale (and per-area data-timescale) slows down or speeds up CSS animations, particles and 3D scenes. Try the Speed slider above the spinners on the demo Components page.
   fr: Nouveau réglage de vitesse : une échelle de temps globale (et locale, avec data-timescale) ralentit ou accélère les animations CSS, les particules et les scènes 3D. Essayez le curseur Vitesse au-dessus des indicateurs de chargement, sur la page Composants de la démo.
 
@@ -7,6 +11,18 @@
 ## 2026-12-17
 - The Comparisons page has about 30 more live side-by-side demos: switch, tabs, toast, alert, confirm, sheet, resizable panels, data table, bar chart, donut, sparkline, stat tile, progress and heatmap against shadcn/ui, plus tabs, alert, table and progress against MUI, Ant Design and Chakra UI.
   fr: La page Comparaisons compte une trentaine de démos côte à côte de plus : interrupteur, onglets, toast, alerte, confirmation, panneau, panneaux redimensionnables, tableau, graphiques, tuile de statistique, progression et carte thermique face à shadcn/ui, et onglets, alerte, tableau et progression face à MUI, Ant Design et Chakra UI.
+- Demo: four work-app examples at /design/demo/github (repo file tree and pull requests), /gmail (inbox with search and a reading pane), /sheets (spreadsheet grid with formulas) and /docs (document with a clickable outline).
+  fr: Démo : quatre exemples d’applications de travail à /design/demo/github (arborescence du dépôt et demandes de fusion), /gmail (boîte de réception avec recherche et volet de lecture), /sheets (grille de calcul avec formules) et /docs (document avec plan cliquable).
+- Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @apds/ui, used on the Offline list demo).
+  fr: Listes et tableaux : les lignes réorganisées glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @apds/ui, utilisé dans la démo de liste hors ligne).
+- Mixer: route each channel to main and/or two effect sends (reverb, echo, each with its own EQ), edit a 5-band EQ by dragging dots over the live spectrum, meters hold their peak and sink slowly, and a spectrogram shows the output. The metronome no longer gets reverb.
+  fr: Mélangeur : chaque canal peut aller au principal et/ou à deux départs d’effets (réverbération, écho, chacun avec son égaliseur), égaliseur à 5 bandes à glisser sur le spectre en direct, indicateurs qui retiennent leur crête puis redescendent doucement, et spectrogramme de la sortie. Le métronome n’a plus de réverbération.
+- Wiki navigation labels (sidebar, menu, search, command palette and the 404 page guesses) now switch between French and English with the language switch; the Demo has the switch too.
+  fr: Étiquettes de navigation du wiki (barre latérale, menu, recherche, palette de commandes et suggestions de la page 404) qui basculent entre français et anglais avec le sélecteur de langue; la Démo a aussi le sélecteur.
+- A bottom strip tells you when a newer build of the site is out (checked every 5 minutes, reload is your choice), and the top bar shows the live CI run: queued, running with an estimated time left, done or failed, with a refresh button.
+  fr: Une bande en bas de page vous avertit quand une version plus récente du site est en ligne (vérifiée toutes les 5 minutes; recharger reste votre choix), et la barre du haut affiche l’exécution CI en direct : en file, en cours avec le temps restant estimé, terminée ou en échec, avec un bouton d’actualisation.
+- The /tests page shows the latest test run (failing tests first, then the slowest), with the build it ran on, and a console panel that copies the browser's recent log lines.
+  fr: La page /tests affiche le dernier passage des tests (les échecs d’abord, puis les plus lents), avec le build testé, et un panneau de console qui copie les dernières lignes du journal du navigateur.
 - Package layers are now written down and checked on every build: a package can only use packages below it, and the browser entry of the meta package no longer pulls the server image renderer.
   fr: Les couches de paquets sont maintenant documentées et vérifiées à chaque compilation : un paquet ne peut utiliser que les paquets en dessous, et l’entrée navigateur du paquet meta n’emporte plus le rendu d’images du serveur.
 - Shared links to Builder and Vetos now show a proper card (title, description, image); the 404 "did you mean" guide is now one shared component, and every "done" roadmap item must have a package, demo route and test.

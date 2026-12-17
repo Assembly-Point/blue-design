@@ -1,3 +1,14 @@
+/**
+ * vite.config.ts: build and dev-server settings for the APDS wiki (the site at /design).
+ *
+ * Where it lives: apps/site, next to package.json. It is built first, and the other apps add their
+ * own output after it, so this file decides what lands in dist/design.
+ * Problem: the site must be served under /design/ with the right version and build time shown in the
+ * About page, and its build must own the output folder without deleting the other apps' output.
+ * What it does: reads the package version at build time, sets the base path, and writes the build
+ * into dist/design. It also defines the values the app shows about itself.
+ * Gotcha: the site build runs first and owns dist/design, so the other app builds must not empty it.
+ */
 import { readFileSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';

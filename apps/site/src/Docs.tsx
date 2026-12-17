@@ -1,4 +1,13 @@
 import { Link } from '@tanstack/react-router';
+/**
+ * Docs.tsx: the wiki's documentation pages, the reference a developer reads before building with APDS.
+ *
+ * Where it lives: apps/site/src, the /wiki and /docs routes of the site (router.tsx maps them).
+ * Problem: a new teammate needs a reference that explains the framework's pieces, not only a demo.
+ * What it does: exports Wiki and Docs, the two wiki entry points, one with a book icon for the
+ * overview and one with a code icon for the reference.
+ * Gotcha: the route paths are the public URLs. Renaming one breaks every link to it, so add a redirect first.
+ */
 import { BookOpen, Code2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { type DocTopic, DEV_TOPICS, topicPath, WIKI_TOPICS } from './docTopics';

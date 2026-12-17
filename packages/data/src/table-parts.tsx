@@ -1,3 +1,15 @@
+/**
+ * table-parts.tsx: the small building blocks shared by every data table and view.
+ *
+ * Context: DataTable, CardGrid and SheetTable are assembled from the same pieces, so the buttons,
+ * headers and cells look and behave the same in every table of an APDS app.
+ * What it implements: SortHeader (a sortable column header with aria-sort and keyboard focus),
+ * IconButton (an icon-only button), SearchBox, a ColumnMenu to show, hide and reorder columns,
+ * GroupToggle (open or close a group), EditableCell (click to edit a value in place), and cellContent
+ * (how a value is shown, including links).
+ * Gotcha: DataTable, CardGrid and SheetTable all import these parts, so a change here changes
+ * every table at once.
+ */
 import {
   ArrowDown,
   ArrowUp,

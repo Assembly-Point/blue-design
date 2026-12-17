@@ -1,3 +1,17 @@
+/**
+ * card.ts: draws the share card (the 1200 x 630 picture shown when a link is pasted) as SVG.
+ *
+ * Where it lives: packages/meta, used by generate.mjs to make the static cards and by route.ts to serve
+ * a card for a page on request. The card layouts come from variants.ts.
+ *
+ * What it gives you: CARD_WIDTH and CARD_HEIGHT fix the size every network expects. CardTokens holds the
+ * title, subtitle and colours of one card. darkSkin and lightSkin are the two colour sets, taken from the
+ * APDS skin tokens so the card matches the site. The render functions (renderPoster, renderPanel,
+ * renderCentered) return SVG strings, and wrapText breaks long titles onto lines.
+ *
+ * Worth knowing: the card is plain SVG, so it renders the same on a server with no browser. Long titles are
+ * wrapped, never cut off, so keep the wording short anyway.
+ */
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 630;
 const FONT = "Inter, 'Segoe UI', Arial, sans-serif";

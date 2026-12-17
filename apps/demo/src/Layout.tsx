@@ -2,6 +2,7 @@ import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { announce, NotificationBell, ToastHost } from '@apds/feedback';
 import { BuildBanner, BuildCi } from '@apds/shell';
+import { LanguageSwitcher } from '@apds/i18n';
 import { BlueLightFilter, useTheme } from '@apds/tokens';
 import { Button, Footer, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate } from '@tanstack/react-router';
@@ -12,6 +13,7 @@ import {
   ListChecks,
   Moon,
   Search,
+  Settings,
   Shapes,
   Sparkles,
   Volume2,
@@ -109,6 +111,11 @@ export function Layout() {
             Data
           </Button>
         </Link>
+        <Link to="/settings" className="no-underline">
+          <Button variant="ghost" icon={<Settings className="size-4" />}>
+            Settings
+          </Button>
+        </Link>
         <a href="/design/" className="no-underline">
           <Button variant="ghost" icon={<BookOpen className="size-4" />}>
             Wiki
@@ -126,6 +133,7 @@ export function Layout() {
           <BuildCi />
           <EconomyButton />
           <NotificationBell />
+          <LanguageSwitcher variant="toggle" />
           <ThemeToggle />
         </span>
       </header>

@@ -2,7 +2,7 @@
  * registry.ts: turns the variant modules found across packages into one flat, ordered list
  *
  * Context: each package (ui, feedback, systems and so on) describes its design options in a
- * variants file. The gallery and the Vetos page need one list of all of them, in a stable order,
+ * variants file. The gallery need one list of all of them, in a stable order,
  * with no duplicates. This file is the pure step between "many modules" and "one list".
  * What it implements: buildRegistry() takes the module map Vite's import.meta.glob gives us, reads
  * each module's `variants` array, skips malformed entries, drops duplicates by key, and tags each

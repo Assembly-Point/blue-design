@@ -1,3 +1,17 @@
+/**
+ * html.ts: writes the link-preview tags into the HTML a crawler receives.
+ *
+ * Where it lives: packages/meta. Social crawlers (Messenger, Facebook, Slack, and so on) read the HTML and
+ * do not run JavaScript, so the tags must be in the first response. This file is how the Worker puts them there.
+ *
+ * What it gives you: tagToHtml and metaToHtml turn the tags from build.ts into <meta> and <title> strings,
+ * escapeHtml protects any text that goes into an attribute, and rewriteHead uses the Cloudflare HTMLRewriter
+ * (the Worker's streaming HTML editor) to replace the head of an existing page. HTMLRewriter is typed locally
+ * because the Workers types are not part of this tsconfig.
+ *
+ * Worth knowing: escape any text you put into an attribute with escapeHtml, so a title with quotes or an
+ * ampersand cannot break the markup.
+ */
 import { buildMeta } from './build.js';
 import type { HeadTag, MetaInput } from './schema.js';
 

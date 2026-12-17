@@ -1,7 +1,7 @@
 /**
  * variants.tsx: the assistant's design options (dock, rail, persona chips, voice consent) for the gallery
  *
- * Context: the team compares the assistant's looks side by side and votes on them in the Vetos page.
+ * Context: the team compares the assistant's looks side by side.
  * Each look needs a live example that the gallery can render with no real AI service behind it, so
  * every demo here uses the offline fake provider (see fake.ts) and a fake speech environment.
  * What it implements: three assistant controllers, each opened in one look (the dock and the rail

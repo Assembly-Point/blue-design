@@ -1,5 +1,5 @@
 /**
- * variants.ts: the combined list of every system's design options, for the gallery and the Vetos page
+ * variants.ts: the combined list of every system's design options, for the gallery
  *
  * Context: each system (save, automations, assistant, map, onboarding, profile) offers several
  * design options that the team compares and votes on. Those options live next to each system, in

@@ -1,3 +1,15 @@
+/**
+ * render.ts: converts an SVG share card into a PNG image, inside a Worker or in Node.
+ *
+ * Where it lives: packages/meta. card.ts draws the card as SVG, and this file turns that SVG into the PNG
+ * that social networks accept for og:image. route.ts and generate.mjs both use it.
+ *
+ * What it gives you: svgToPng(svg, fonts) renders the SVG with the resvg WebAssembly engine, using the font
+ * files you pass in (FontBuffers). The WebAssembly module is loaded once and reused on later calls.
+ *
+ * Worth knowing: the engine needs its fonts passed in (FontBuffers), because a Worker has no system fonts,
+ * so always pass the bundled fonts.
+ */
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
 
 export interface FontBuffers {

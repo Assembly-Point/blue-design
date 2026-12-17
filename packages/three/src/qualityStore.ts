@@ -1,4 +1,17 @@
-/** Page-wide quality state: prefs, the automatic downgrade and its Undo. Shared by every Scene in 'auto' mode. */
+/**
+ * qualityStore.ts: the page-wide quality state that every 3D scene shares.
+ *
+ * Where it lives: packages/three, the live layer over qualityPrefs.ts. Scene.tsx and QualityPanel.tsx
+ * both read and write it, so one choice applies to every 3D view on the page.
+ *
+ * What it gives you: getQualityState() and setQualityPrefs(patch) are the read and write calls. The
+ * store also remembers an automatic downgrade (applyAutoDowngrade) and lets the person take it back
+ * with undoAutoDowngrade(). resetQualityStore() is for tests. React components subscribe through
+ * useSyncExternalStore, so they update without a reload.
+ *
+ * Worth knowing: the automatic downgrade is always reversible. Any manual choice the person makes
+ * overrides it, and that choice is kept after a reload.
+ */
 import { useSyncExternalStore } from 'react';
 import { downgrade, type QualityTier } from './quality';
 import {

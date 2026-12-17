@@ -3,7 +3,7 @@
  * This is a quick gatekeeper that runs in npm run check, so bad content never reaches the live site.
  * It reads site/roadmap.json and rejects any item whose status is not done, doing, next or later.
  * It then checks that site/index.html and site/404.html exist, so a missing page is caught before deploy.
- * After those checks it runs the token and export checks (check-tokens.mjs, check-exports.mjs and check-layers.mjs).
+ * After those checks it runs the token and export checks (check-tokens.mjs and check-exports.mjs).
  * Add a new status or a new required page here and in the roadmap data at the same time.
  */
 
@@ -30,7 +30,7 @@ console.log(`ok: ${r.items.length} roadmap items`);
 for (const script of [
   'scripts/check-tokens.mjs',
   'scripts/check-exports.mjs',
-  'scripts/check-layers.mjs',
+  'scripts/check-footer.mjs',
   'scripts/check-requirements.mjs',
 ]) {
   const r = spawnSync(process.execPath, [script], { stdio: 'inherit' });
