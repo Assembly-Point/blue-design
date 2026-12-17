@@ -12,3 +12,20 @@ export * from './core';
 export { getAudio, useAudioEvent, useAudioSettings, useUiSounds } from './hooks';
 export { MicrophonePanel, useMic } from './MicrophonePanel';
 export { AudioMixer } from './Mixer';
+export { SpeechButton, type SpeechButtonProps, speechLabels } from './SpeechButton';
+export {
+  browserSpeechEnv,
+  createRecognizer,
+  type Recognizer,
+  type RecognizerOptions,
+  type SpeechEnv,
+  type SpeechErrorCode,
+  type SpeechEvents,
+  type SpeechEventType,
+  speechLocale,
+} from './speech';
+export {
+  type SpeechState,
+  type UseSpeechOptions,
+  useSpeechRecognition,
+} from './useSpeechRecognition';
