@@ -6,7 +6,7 @@ import '../../../apps/site/src/demo/catalog.app';
 import '../../../apps/site/src/demo/catalog.demos';
 import '../../../apps/site/src/i18n';
 import '../../../apps/site/src/catalog.live';
-import '../../../apps/site/src/catalog.magic';
+import '../../../apps/site/src/catalog.landing';
 import '../../../apps/site/src/catalog.pages';
 import '../../../apps/site/src/catalog.wiki';
 import '../../adaptive/src/catalog';
@@ -45,7 +45,7 @@ const ROOTS: Record<string, string | string[]> = {
   site: 'Site',
   three: 'Three',
   'site.live': 'Site',
-  'site.magic': 'Site',
+  'site.landing': 'Site',
   'site.pages': 'Site',
   'site.wiki': 'Site',
   'systems.assistant': 'Assistant',
@@ -77,8 +77,8 @@ const EXPECTED = [
   'feedback',
   'shell',
   'site',
+  'site.landing',
   'site.live',
-  'site.magic',
   'site.pages',
   'site.wiki',
   'systems.assistant',

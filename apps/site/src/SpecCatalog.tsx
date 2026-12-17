@@ -33,9 +33,9 @@ export function SpecCatalog({ layer }: { layer: 'element' | 'component' | 'syste
       <a className="text-sm text-acc underline" href="/design/components.json">
         {t('Site.Catalogue.Json.Label')}
       </a>
-      <div className="mt-4 grid gap-4">
+      <div className="mt-4 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
         {specs.map((spec) => (
-          <article key={spec.id} className="rounded-apds border border-line bg-panel p-5">
+          <article key={spec.id} className="min-w-0 rounded-apds border border-line bg-panel p-5">
             <h3 className="font-semibold">
               {spec.name} <code className="text-xs text-mute">{spec.id}</code>
             </h3>

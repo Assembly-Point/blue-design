@@ -1,13 +1,21 @@
 import { EconomyButton } from '@apds/adaptive';
-import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
+import {
+  aiMode,
+  aiSource,
+  openCommandPalette,
+  PaletteHost,
+  type PaletteItem,
+} from '@apds/commands';
 import { NotificationBell, ToastHost } from '@apds/feedback';
 import { useLocale } from '@apds/i18n';
-import { BuildBanner, BuildCi } from '@apds/shell';
+import { Meta, pageMeta } from '@apds/meta';
+import { BuildBanner, BuildCi, SwUpdateBanner } from '@apds/shell';
 import { BlueLightFilter } from '@apds/tokens';
-import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
+import { Button, cn, Dialog, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { Menu, Newspaper, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { type AiPreview, makeAiAsk } from './AiPalette';
 import { postText, SITE_POSTS } from './blog-posts';
 import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
@@ -23,19 +31,18 @@ const matchesPalette = (e: KeyboardEvent) => matchesShortcut(e, 'palette');
 
 export function Layout() {
   const [open, setOpen] = useState(false);
+  const [aiPreview, setAiPreview] = useState<AiPreview | null>(null);
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const drawer = useRef<HTMLElement>(null);
   const t = useSiteT();
   const { locale } = useLocale();
 
+  // Closes the drawer on each route change. The title and og/twitter tags come from <Meta> below.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: path is the trigger, not a value read
   useEffect(() => {
     setOpen(false);
-    const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
-    const demo = DEMO_PAGES.find((p) => demoHref(p) === (path.replace(/\/+$/, '') || '/'));
-    const name = demo ? t(demo.key as never) : current && navLabel(t, current);
-    document.title = name ? `APDS · ${name}` : 'Assembly Point Design System';
-  }, [path, t]);
+  }, [path]);
 
   // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.
   useEffect(() => {
@@ -79,7 +86,7 @@ export function Layout() {
     };
   }, [open]);
 
-  const tree = navTree(t);
+  const tree = navTree(t, locale === 'fr' ? 'fr' : 'en');
 
   const commands: PaletteItem[] = [
     ...pageEntries(t).map((e) => ({
@@ -115,6 +122,7 @@ export function Layout() {
 
   return (
     <div className="flex h-dvh">
+      <Meta {...pageMeta('/design', path.replace(/^\/design/, '') || '/', locale)} />
       <header className="fixed inset-x-0 top-0 z-30 flex h-(--ap-bar) items-center gap-2 border-b border-line bg-panel px-3 md:hidden">
         <Button
           id="site-menu"
@@ -229,26 +237,64 @@ export function Layout() {
           </div>
         )}
       />
-      <main
-        inert={open || undefined}
-        className="min-w-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-10 md:pt-10"
-      >
-        <div className="mx-auto max-w-[72rem]">
-          <Outlet />
+      {/* The footer floats over the bottom of the page column; the page scrolls underneath and keeps clear of it. */}
+      <div inert={open || undefined} className="relative flex min-w-0 flex-1 flex-col">
+        <main className="min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-32 md:pt-10 md:pb-24">
+          <div className="mx-auto max-w-[72rem]">
+            <Outlet />
+          </div>
+        </main>
+        <div className="absolute inset-x-0 bottom-0 z-10">
           <Footer
-            className="mt-12"
             lang={locale === 'fr' ? 'fr' : 'en'}
             healthUrl="/design/api/health"
             commitUrl="https://github.com/AldeRoberge/apds/commit/"
+            changelogHref="/design/changelog"
+            statusHref="/design/status"
           />
         </div>
-      </main>
+      </div>
       <PaletteHost
         items={commands}
         placeholder={t('Site.Search.Placeholder')}
         shortcut={matchesPalette}
+        modes={[aiMode(t('Site.Ai.Mode'))]}
+        sources={[
+          aiSource(
+            makeAiAsk(commands, setAiPreview, {
+              disabled: t('Site.Ai.Disabled.Label'),
+              disabledHint: t('Site.Ai.Disabled.Hint'),
+              error: t('Site.Ai.Error.Label'),
+            }),
+            t('Site.Ai.Mode'),
+          ),
+        ]}
       />
+      <Dialog
+        open={aiPreview !== null}
+        onClose={() => setAiPreview(null)}
+        title={t('Site.Ai.Preview.Title')}
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setAiPreview(null)}>
+              {t('Site.Ai.Preview.Cancel.Action')}
+            </Button>
+            <Button
+              onClick={() => {
+                aiPreview?.run();
+                setAiPreview(null);
+              }}
+            >
+              {t('Site.Ai.Preview.Run.Action')}
+            </Button>
+          </>
+        }
+      >
+        <p className="font-medium">{aiPreview?.label}</p>
+        <p className="text-mute">{aiPreview?.explanation}</p>
+      </Dialog>
       <BuildBanner lang={locale} />
+      <SwUpdateBanner />
       <OnboardingGate />
       <ToastHost />
       <BlueLightFilter />

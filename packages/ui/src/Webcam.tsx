@@ -98,7 +98,6 @@ export function Webcam({ onStream, onSnapshot, className }: WebcamProps) {
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       <div className="relative aspect-video overflow-hidden rounded-apds border border-line bg-bg">
-        {/* biome-ignore lint/a11y/useMediaCaption: a live camera preview has no audio track and no captions */}
         <video
           ref={video}
           autoPlay

@@ -105,7 +105,6 @@ export function Toolbar({ onHelp, onNotice }: Props) {
           <Redo2 size={16} aria-hidden />
         </button>
       </div>
-      {/* biome-ignore lint/a11y/useSemanticElements: a flex toolbar group, fieldset would need resets */}
       <div className="ab-group-btns" role="group" aria-label={t('Builder.Toolbar.Frame.Label')}>
         {(Object.keys(DEVICE_ICON) as Device[]).map((d) => {
           const I = DEVICE_ICON[d];

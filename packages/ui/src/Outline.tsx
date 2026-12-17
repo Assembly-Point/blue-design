@@ -1,10 +1,10 @@
 /**
- * MagicOutline.tsx: the shimmering pearl border that wraps a field while it is "live".
+ * Outline.tsx: the shimmering pearl border that wraps a field while it is "live".
  *
- * Where it lives: packages/ui, used by Input (magic mode) and by any voice or AI surface
+ * Where it lives: packages/ui, used by Input (outline prop) and by any voice or AI surface
  * that should look alive while it listens or works.
  *
- * What it gives you: MagicOutline draws a rainbow-tinted outline with sparkles and ripples
+ * What it gives you: Outline draws a rainbow-tinted outline with sparkles and ripples
  * around its children. active turns the effect on. getLevel (0 to 1, read every frame) makes
  * the ripples stronger with the voice; without it the outline breathes on its own.
  *
@@ -20,7 +20,7 @@ const COLORS = ['#ff8fd0', '#78d2ff', '#af8cff', '#82f0c8', '#ffd7a0'];
 const RIPPLE_MS = 1100;
 const color = (i: number) => COLORS[i % COLORS.length] as string;
 
-export interface MagicOutlineProps {
+export interface OutlineProps {
   /** Turns the shimmering outline, ripples and sparkles on (for example while voice chat listens). */
   active: boolean;
   /** Voice loudness from 0 to 1, read every frame. Without it the outline breathes on its own. */
@@ -70,11 +70,11 @@ function edgePoint() {
 }
 
 /**
- * The magic outline, drawn like vvd-photo-metadata's voice box: a pearl and white conic ring that turns,
+ * The outline, drawn like vvd-photo-metadata's voice box: a pearl and white conic ring that turns,
  * a glow and ripples that follow the voice, and four-point sparkles on the edge. One canvas over the
  * field, so nothing moves or gets clipped.
  */
-export function MagicOutline({ active, getLevel, className, children }: MagicOutlineProps) {
+export function Outline({ active, getLevel, className, children }: OutlineProps) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const read = useRef(getLevel);
@@ -190,13 +190,13 @@ export function MagicOutline({ active, getLevel, className, children }: MagicOut
   }, [active]);
 
   return (
-    <div ref={host} className={cn('apds-magic', className)} data-on={active}>
+    <div ref={host} className={cn('apds-outline', className)} data-on={active}>
       {children}
       {active && (
         <canvas
           ref={canvas}
           aria-hidden
-          className="apds-magic-canvas"
+          className="apds-outline-canvas"
           style={{ left: -PAD, top: -PAD, width: 'calc(100% + 96px)', height: 'calc(100% + 96px)' }}
         />
       )}

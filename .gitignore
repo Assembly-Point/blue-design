@@ -12,3 +12,7 @@ test-results/
 
 # tokenade — legacy per-project embedding model cache (now global)
 .fastembed_cache/
+
+# parity loop: live queue state (completed tasks and comparisons are committed)
+docs/pending/*.md
+docs/working/*.md
