@@ -3,7 +3,7 @@
 One reusable UI framework for every Assembly Point app: icons at the smallest scale, full rich UIs at the largest.
 Live, updated on every push: https://alderoberge.com/design
 
-**Layers:** Philosophy, Elements (circle, square, triangle, text, icon), Components, Systems.
+**Layers:** Elements (circle, square, triangle, text, icon), Components.
 **Stack:** React + Vite + Tailwind in TypeScript, with Hono on Cloudflare Workers. Icons from `vvd-icons`.
 **Coverage:** [`site/roadmap.json`](site/roadmap.json) lists everything the system must ship.
 

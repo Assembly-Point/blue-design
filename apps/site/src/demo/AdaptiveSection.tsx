@@ -6,21 +6,25 @@ import {
   EconomyButton,
   usePerfProfile,
 } from '@apds/adaptive';
+import { useAppT } from './catalog.app';
 
 /** What the current mode changes, as numbers other packages read through perfProfile(). */
 function ProfileCard() {
   const p = usePerfProfile();
+  const t = useAppT();
+  const onOff = (v: boolean) =>
+    v ? t('Demo.Adaptive.Profile.On.Label') : t('Demo.Adaptive.Profile.Off.Label');
   const rows: [string, string][] = [
-    ['Pixel ratio cap', String(p.pixelRatioCap)],
-    ['Shadows', p.shadows ? 'on' : 'off'],
-    ['Ambient occlusion', p.ao ? 'on' : 'off'],
-    ['Anti-aliasing', p.aa],
-    ['Target fps', String(p.targetFps)],
-    ['Particles', `${Math.round(p.particles * 100)}%`],
-    ['Animation scale', String(p.animationScale)],
-    ['3D frame loop', p.threeFrameloop],
-    ['Chart animation', p.chartAnimation ? 'on' : 'off'],
-    ['Polling interval', `x${p.pollingMultiplier}`],
+    [t('Demo.Adaptive.Profile.PixelRatio.Label'), String(p.pixelRatioCap)],
+    [t('Demo.Adaptive.Profile.Shadows.Label'), onOff(p.shadows)],
+    [t('Demo.Adaptive.Profile.Ao.Label'), onOff(p.ao)],
+    [t('Demo.Adaptive.Profile.Aa.Label'), p.aa],
+    [t('Demo.Adaptive.Profile.TargetFps.Label'), String(p.targetFps)],
+    [t('Demo.Adaptive.Profile.Particles.Label'), `${Math.round(p.particles * 100)}%`],
+    [t('Demo.Adaptive.Profile.AnimationScale.Label'), String(p.animationScale)],
+    [t('Demo.Adaptive.Profile.FrameLoop.Label'), p.threeFrameloop],
+    [t('Demo.Adaptive.Profile.ChartAnimation.Label'), onOff(p.chartAnimation)],
+    [t('Demo.Adaptive.Profile.PollingInterval.Label'), `x${p.pollingMultiplier}`],
   ];
   return (
     <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
@@ -36,6 +40,7 @@ function ProfileCard() {
 
 /** Things economy visibly changes: a looping spinner, a blurred glass card and a shadowed card. */
 function Preview() {
+  const t = useAppT();
   return (
     <div className="flex flex-wrap items-center gap-4">
       <div
@@ -51,10 +56,10 @@ function Preview() {
           boxShadow: '0 8px 24px rgb(0 0 0 / 0.35)',
         }}
       >
-        Glass card: blur and shadow
+        {t('Demo.Adaptive.Preview.Glass.Text')}
       </div>
       <div className="rounded-apds bg-acc-solid px-3 py-2 text-sm text-acc-fg transition-transform duration-500 hover:translate-x-2">
-        Transition
+        {t('Demo.Adaptive.Preview.Transition.Text')}
       </div>
     </div>
   );

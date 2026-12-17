@@ -4,7 +4,7 @@
  * Where it lives: apps/site/src, the /tests route. CI writes the data file, the page only reads it.
  * Problem: a visitor (or a reviewer) wants to know the tests passed for this exact build, not an old one.
  * What it does: loads /design/test-results.json through useTestResults and shows the passing and
- * failing tests, next to the build they ran on.
+ * failing tests, next to the build they ran on, then the Playwright summary and the console.
  * Gotcha: the page never runs tests. If the file is missing or stale, it shows that, instead of
  * a green result that nothing produced.
  */
@@ -13,18 +13,19 @@ import { RotateCw } from 'lucide-react';
 import { ConsolePanel } from './ConsolePanel';
 import { useTestResults } from './data';
 import { useSiteT } from './i18n';
+import { PlaywrightReport } from './TestsPlaywright';
 
-/** /tests: passing and failing tests, with the build they ran on, then the console buffer. Data comes from /design/test-results.json, written by CI (npm run test:report). */
+/** /tests: passing and failing tests, with the build they ran on, then Playwright and the console. */
 export function Tests() {
   const t = useSiteT();
   const q = useTestResults();
 
   if (q.isPending) {
-    return <p className="py-6 text-mute">{t('Site.Tests.Loading')}</p>;
+    return <p className="text-mute">{t('Site.Tests.Loading')}</p>;
   }
   if (q.isError || !q.data) {
     return (
-      <div className="flex flex-col items-start gap-3 py-6">
+      <div className="flex flex-col gap-3">
         <p className="text-mute">{t('Site.Tests.Empty')}</p>
         <button
           type="button"
@@ -34,6 +35,8 @@ export function Tests() {
           <RotateCw className="size-4" aria-hidden />
           {t('Site.Tests.Retry.Action')}
         </button>
+        <PlaywrightReport />
+        <ConsolePanel />
       </div>
     );
   }
@@ -45,7 +48,7 @@ export function Tests() {
   const when = new Date(ran).toLocaleString();
 
   return (
-    <div className="flex flex-col gap-10 py-6">
+    <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-4">
         <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <h1 className="text-2xl font-semibold">{t('Site.Tests.Title')}</h1>
@@ -91,6 +94,7 @@ export function Tests() {
           ))}
         </ul>
       </section>
+      <PlaywrightReport />
       <ConsolePanel />
     </div>
   );

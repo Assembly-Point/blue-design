@@ -12,6 +12,7 @@
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { List, Network } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useT } from './catalog';
 import { DataTable } from './DataTable';
 import {
   type Body,
@@ -43,6 +44,7 @@ export function ForceGraph({
   height?: number;
   defaultView?: 'graph' | 'list';
 }) {
+  const t = useT();
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [view, setView] = useState<'graph' | 'list'>(defaultView);
   const [, tick] = useState(0);
@@ -103,7 +105,11 @@ export function ForceGraph({
     >
       <div className="flex items-center justify-between">
         <h3 className="m-0 text-sm font-medium text-[var(--ap-text)]">{title}</h3>
-        <div role="radiogroup" aria-label="View" className="inline-flex gap-1">
+        <div
+          role="radiogroup"
+          aria-label={t('Charts.ForceGraph.View.Label')}
+          className="inline-flex gap-1"
+        >
           {(['graph', 'list'] as const).map((v) => (
             <button
               key={v}
@@ -119,18 +125,20 @@ export function ForceGraph({
               ) : (
                 <List size={13} aria-hidden="true" />
               )}
-              {v === 'graph' ? 'Graph' : 'List'}
+              {v === 'graph'
+                ? t('Charts.ForceGraph.Graph.Label')
+                : t('Charts.ForceGraph.List.Label')}
             </button>
           ))}
         </div>
       </div>
       {view === 'list' ? (
         <DataTable
-          caption={`${title}: nodes and their links`}
+          caption={t('Charts.ForceGraph.Table.Caption', { title })}
           columns={[
-            { key: 'name', label: 'Node' },
-            { key: 'links', label: 'Links', numeric: true },
-            { key: 'linked', label: 'Linked to' },
+            { key: 'name', label: t('Charts.ForceGraph.Table.Node.Label') },
+            { key: 'links', label: t('Charts.ForceGraph.Table.Links.Label'), numeric: true },
+            { key: 'linked', label: t('Charts.ForceGraph.Table.LinkedTo.Label') },
           ]}
           rows={rows}
         />
@@ -173,7 +181,10 @@ export function ForceGraph({
                     transform={`translate(${b.x} ${b.y})`}
                     tabIndex={0}
                     role="button"
-                    aria-label={`${n.label}, ${deg} links. Enter to highlight neighbours.`}
+                    aria-label={t('Charts.ForceGraph.Node.Label', {
+                      label: n.label,
+                      count: deg,
+                    })}
                     className="apc-focus"
                     opacity={dim ? 0.3 : 1}
                     onPointerEnter={() => setHot(n.id)}

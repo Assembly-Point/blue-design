@@ -60,8 +60,58 @@ export function demoRoutes(root: AnyRoute) {
       lazyRouteComponent(() => import('./DocsDemo').then((m) => ({ default: m.DocsDemo }))),
     ),
     lazy(
+      '/demo/inputs',
+      lazyRouteComponent(() =>
+        import('../inputs/InputsIndex').then((m) => ({ default: m.InputsIndex })),
+      ),
+    ),
+    lazy(
+      '/demo/inputs/keyboard',
+      lazyRouteComponent(() =>
+        import('../inputs/KeyboardInput').then((m) => ({ default: m.KeyboardInput })),
+      ),
+    ),
+    lazy(
+      '/demo/inputs/mouse',
+      lazyRouteComponent(() =>
+        import('../inputs/MouseInput').then((m) => ({ default: m.MouseInput })),
+      ),
+    ),
+    lazy(
+      '/demo/inputs/touch',
+      lazyRouteComponent(() =>
+        import('../inputs/TouchInput').then((m) => ({ default: m.TouchInput })),
+      ),
+    ),
+    lazy(
+      '/demo/inputs/pen',
+      lazyRouteComponent(() => import('../inputs/PenInput').then((m) => ({ default: m.PenInput }))),
+    ),
+    lazy(
+      '/demo/inputs/gamepad',
+      lazyRouteComponent(() =>
+        import('../inputs/GamepadInput').then((m) => ({ default: m.GamepadInput })),
+      ),
+    ),
+    lazy(
+      '/demo/inputs/clipboard',
+      lazyRouteComponent(() =>
+        import('../inputs/ClipboardInput').then((m) => ({ default: m.ClipboardInput })),
+      ),
+    ),
+    lazy(
+      '/demo/inputs/sensors',
+      lazyRouteComponent(() =>
+        import('../inputs/SensorsInput').then((m) => ({ default: m.SensorsInput })),
+      ),
+    ),
+    lazy(
       '/demo/3d',
       lazyRouteComponent(() => import('./Scene3D')),
+    ),
+    lazy(
+      '/demo/mini-unity',
+      lazyRouteComponent(() => import('./MiniUnityDemo')),
     ),
   ];
 }

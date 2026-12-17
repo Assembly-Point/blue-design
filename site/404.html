@@ -9,12 +9,12 @@ header{display:flex;align-items:center;gap:14px;padding:0 16px;min-height:3.25re
 h1{margin:0 0 6px}p{opacity:.7;margin:0 0 20px}
 a.b{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px;margin:8px 0;border:1px solid #8884;border-radius:10px;color:inherit;text-decoration:none}
 a.b:hover,a.b.best{border-color:#2f81f7;color:#2f81f7}
-</style></head><body><header><a class="brand" href="/design/"><i></i>APDS</a><nav aria-label="Sections"><a href="/design/philosophy">Wiki</a><a href="/design/demo/">Demo</a></nav></header><main>
+</style></head><body><header><a class="brand" href="/design/"><i></i>APDS</a><nav aria-label="Sections"><a href="/design/wiki">Wiki</a><a href="/design/demo/">Demo</a></nav></header><main>
 <div class="t"></div>
 <h1>Nothing here</h1><p id="p">This page does not exist. Maybe one of these?</p>
 <div id="l"></div>
 <script>
-const pages=[['philosophy','Philosophy'],['elements','Elements'],['components','Components'],['systems','Systems'],['magic','Magic'],['urls','URL structure'],['roadmap','Roadmap'],['status','Status'],['demo/','Demo'],['builder/','Builder']];
+const pages=[['elements','Elements'],['components','Components'],['magic','Magic'],['urls','URL structure'],['roadmap','Roadmap'],['status','Status'],['demo/','Demo'],['builder/','Builder']];
 const w=location.pathname.replace(/^\/design\/?/,'').replace(/\/$/,'').toLowerCase();
 const d=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
 const s=pages.map(p=>[d(w,p[0]),p]).sort((a,b)=>a[0]-b[0]);

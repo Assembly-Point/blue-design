@@ -131,7 +131,6 @@ export function AppShell({
         {sidebar && (
           <aside className="aps-rail" data-side="left" data-collapsed={!sideOpen}>
             {sidebar}
-            {/* biome-ignore lint/a11y/useSemanticElements: focusable splitter, hr cannot take focus semantics */}
             <div
               role="separator"
               className="aps-grip"
@@ -147,7 +146,6 @@ export function AppShell({
         {inspector && (
           <aside className="aps-rail" data-side="right" data-collapsed={!inspOpen}>
             {inspector}
-            {/* biome-ignore lint/a11y/useSemanticElements: focusable splitter, hr cannot take focus semantics */}
             <div
               role="separator"
               className="aps-grip"
@@ -164,7 +162,6 @@ export function AppShell({
           data-collapsed={!dockOpen}
           style={dockOpen ? { height: dockSize.size, gridRow: 3 } : { gridRow: 3 }}
         >
-          {/* biome-ignore lint/a11y/useSemanticElements: focusable splitter, hr cannot take focus semantics */}
           <div
             role="separator"
             className="aps-grip"

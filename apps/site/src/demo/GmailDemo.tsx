@@ -1,41 +1,12 @@
-import { createI18n, defineMessages } from '@apds/i18n';
 import { Button, cn } from '@apds/ui';
 import { ArrowLeft, Mail, MailOpen, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useDemosT } from './catalog.demos';
 import { filterThreads, type MailThread } from './workModel';
 
 // Gmail-like inbox: thread list with search, and a reading pane for the selected mail.
 // Stacks on phones: the list shows first, the reader replaces it when a mail is picked.
 // Sample data only: nothing here reads or sends real mail.
-
-const messages = defineMessages(
-  {
-    title: 'Boîte de réception',
-    search: 'Rechercher un courriel',
-    inbox: 'Boîte de réception',
-    empty: 'Aucun courriel ne correspond.',
-    pick: 'Choisissez un courriel pour le lire.',
-    back: 'Retour à la liste',
-    from: 'De {author}',
-    unread: 'non lu',
-    count: '{count} courriels',
-    sample: 'Données d’exemple',
-  },
-  {
-    title: 'Inbox',
-    search: 'Search mail',
-    inbox: 'Inbox',
-    empty: 'No mail matches.',
-    pick: 'Pick a mail to read it.',
-    back: 'Back to the list',
-    from: 'From {author}',
-    unread: 'unread',
-    count: '{count} mails',
-    sample: 'Sample data',
-  },
-);
-
-const { useT } = createI18n(messages);
 
 const THREADS: MailThread[] = [
   {
@@ -73,7 +44,7 @@ const THREADS: MailThread[] = [
 ];
 
 export function GmailDemo() {
-  const t = useT();
+  const t = useDemosT();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -83,9 +54,10 @@ export function GmailDemo() {
   return (
     <section className="mx-auto flex max-w-5xl flex-col gap-4 p-4">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-xl font-semibold">{t('title')}</h1>
+        <h1 className="text-xl font-semibold">{t('Demo.Gmail.Title')}</h1>
         <span className="text-xs opacity-60">
-          {t('sample')} · {t('count', { count: threads.length })}
+          {t('Demo.Gmail.Sample.Label')} ·{' '}
+          {t('Demo.Gmail.Threads.Count', { count: threads.length })}
         </span>
       </header>
 
@@ -98,18 +70,18 @@ export function GmailDemo() {
             />
             <input
               type="search"
-              aria-label={t('search')}
-              placeholder={t('search')}
+              aria-label={t('Demo.Gmail.Search.Label')}
+              placeholder={t('Demo.Gmail.Search.Placeholder')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="w-full rounded-md border border-current/20 bg-transparent py-1.5 pr-3 pl-8 text-sm"
             />
           </div>
           {threads.length === 0 ? (
-            <p className="py-8 text-center opacity-70">{t('empty')}</p>
+            <p className="py-8 text-center opacity-70">{t('Demo.Gmail.Threads.Empty')}</p>
           ) : (
             <ul
-              aria-label={t('inbox')}
+              aria-label={t('Demo.Gmail.Inbox.Label')}
               className="divide-y divide-current/10 overflow-hidden rounded-lg border border-current/10"
             >
               {threads.map((m) => (
@@ -124,7 +96,10 @@ export function GmailDemo() {
                     )}
                   >
                     {m.unread ? (
-                      <Mail aria-label={t('unread')} className="mt-0.5 size-4 shrink-0" />
+                      <Mail
+                        aria-label={t('Demo.Gmail.Thread.Unread.Label')}
+                        className="mt-0.5 size-4 shrink-0"
+                      />
                     ) : (
                       <MailOpen aria-hidden className="mt-0.5 size-4 shrink-0 opacity-50" />
                     )}
@@ -156,16 +131,16 @@ export function GmailDemo() {
                 icon={<ArrowLeft aria-hidden className="size-4" />}
                 onClick={() => setSelected(null)}
               >
-                {t('back')}
+                {t('Demo.Gmail.Reader.Back.Action')}
               </Button>
               <h2 className="text-lg font-semibold">{current.subject}</h2>
               <p className="text-sm opacity-70">
-                {t('from', { author: current.from })} · {current.date}
+                {t('Demo.Gmail.Reader.From.Label', { author: current.from })} · {current.date}
               </p>
               <p className="leading-relaxed">{current.body}</p>
             </>
           ) : (
-            <p className="m-auto text-center opacity-70">{t('pick')}</p>
+            <p className="m-auto text-center opacity-70">{t('Demo.Gmail.Reader.Empty')}</p>
           )}
         </article>
       </div>
