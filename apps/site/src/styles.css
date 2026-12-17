@@ -6,6 +6,7 @@
 @source "../../../packages/ui/src";
 @source "../../../packages/feedback/src";
 @source "../../../packages/audio/src";
+@source "../../../packages/tokens/src";
 
 body {
   margin: 0;
