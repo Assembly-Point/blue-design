@@ -164,11 +164,8 @@ function Seg<T extends string>({
   label: string;
 }) {
   return (
-    <div
-      role="group" // biome-ignore lint/a11y/useSemanticElements: a segmented control, not a form fieldset
-      aria-label={label}
-      className="inline-flex overflow-hidden rounded-apds-sm border border-line"
-    >
+    <fieldset className="m-0 inline-flex overflow-hidden rounded-apds-sm border border-line p-0">
+      <legend className="sr-only">{label}</legend>
       {options.map((o) => (
         <button
           key={o.id}
@@ -183,7 +180,7 @@ function Seg<T extends string>({
           {o.label}
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }
 

@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Audio: a new sound library plays effects for clicks, hovers, scrolling and typing, generated on the fly or from sample files, with generated music, a narrator, and a mixer (Main, SFX, Music, Narrator) with EQ, reverb and rhythm sync. Try it in the demo under Audio.
+  fr: Audio : nouvelle bibliothèque de sons pour les clics, survols, défilements et saisies, générés à la volée ou issus d’échantillons, avec musique générée, narrateur et console de mixage (Principal, Effets, Musique, Narrateur) dotée d’égaliseur, de réverbération et de synchro rythmique. À essayer dans la démo, sous Audio.
 - A new Comparisons page puts APDS next to shadcn/ui, MUI, Chakra UI and Ant Design, with what each is best at and where APDS is behind.
   fr: Nouvelle page Comparaisons qui met APDS à côté de shadcn/ui, MUI, Chakra UI et Ant Design, avec leurs forces et les retards d’APDS.
 - Dark themes: buttons and selected options now use a darker fill so white text is easy to read.

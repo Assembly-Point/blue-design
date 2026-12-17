@@ -294,8 +294,8 @@ export default function AudioDemo() {
           <Input
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
+            label="Type to hear keys"
             placeholder="Type here"
-            aria-label="Type to hear keys"
           />
           <div className="flex max-h-24 flex-wrap gap-2 overflow-auto rounded-apds-sm border border-line p-2">
             {SOUNDS.map((n) => (
@@ -311,6 +311,7 @@ export default function AudioDemo() {
           </div>
           <Button
             variant="ghost"
+            className="self-start"
             icon={<Music2 className="size-4" />}
             onClick={() => audio.emit('notify:success')}
           >

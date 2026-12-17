@@ -415,7 +415,8 @@ export class AudioEngine {
   emit(type: string, detail?: unknown) {
     const m = this.mappings.get(type);
     const r = typeof m === 'function' ? m(detail) : m;
-    if (r) this.play(...(typeof r === 'string' ? ([r] as const) : ([r.sound, r] as const)));
+    if (typeof r === 'string') this.play(r);
+    else if (r) this.play(r.sound, r);
     this.emitter.emit(type, detail);
   }
 
