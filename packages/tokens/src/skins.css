@@ -1,0 +1,90 @@
+/* Skins override tokens only. No selectors for components live here. "default" needs no overrides. */
+
+/* Retro bevel: square, thick borders, raised edges */
+[data-skin="retro"] {
+  --ap-scrollbar-radius: 0px;
+  --ap-scrollbar-size: 16px;
+  --ap-scrollbar-track: light-dark(#dfe2e6, #1a1d22);
+  --ap-scrollbar-thumb: light-dark(#a3a9b2, #4a515c);
+  --ap-scrollbar-thumb-hover: light-dark(#8a9099, #5d6672);
+  --ap-radius-sm: 0px;
+  --ap-radius-md: 2px;
+  --ap-radius-lg: 4px;
+  --ap-bg: light-dark(#c9ccd1, #1a1d22);
+  --ap-surface: light-dark(#dfe2e6, #272b32);
+  --ap-surface-2: light-dark(#cfd3d8, #31363e);
+  --ap-border: light-dark(#6c727b, #0b0d10);
+  --ap-border-strong: light-dark(#2b2f35, #000000);
+  --ap-accent: light-dark(#1d3f9a, #8fb0ff);
+  --ap-accent-text: light-dark(#ffffff, #0c1530);
+  --ap-accent-soft: light-dark(#c3cdea, #1f2b4d);
+  --ap-border-width: 2px;
+  --ap-bevel:
+    inset 1px 1px 0 light-dark(#ffffff, #4a515c), inset -1px -1px 0 light-dark(#8a9099, #0b0d10);
+  --ap-control-shadow: var(--ap-bevel);
+  --ap-shadow-sm: 1px 1px 0 var(--ap-border-strong);
+  --ap-shadow-md: 2px 2px 0 var(--ap-border-strong);
+  --ap-shadow-lg: 4px 4px 0 var(--ap-border-strong);
+  --ap-font: "Tahoma", "Verdana", system-ui, sans-serif;
+}
+
+/* Glass: translucent surfaces with blur */
+[data-skin="glass"] {
+  --ap-scrollbar-track: transparent;
+  --ap-scrollbar-thumb: light-dark(rgb(30 60 110 / 0.3), rgb(255 255 255 / 0.25));
+  --ap-scrollbar-thumb-hover: light-dark(rgb(30 60 110 / 0.5), rgb(255 255 255 / 0.4));
+  --ap-radius-md: 14px;
+  --ap-radius-lg: 22px;
+  --ap-bg: light-dark(#dbe7f5, #0a1020);
+  --ap-surface: light-dark(rgb(255 255 255 / 0.55), rgb(30 40 64 / 0.55));
+  --ap-surface-2: light-dark(rgb(255 255 255 / 0.4), rgb(40 52 80 / 0.5));
+  --ap-border: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.14));
+  --ap-accent: light-dark(#0a64c8, #7db7ff);
+  --ap-accent-text: light-dark(#ffffff, #07182e);
+  --ap-accent-soft: light-dark(rgb(10 100 200 / 0.14), rgb(125 183 255 / 0.18));
+  --ap-blur: 18px;
+  --ap-shadow-md: 0 8px 28px light-dark(rgb(30 60 110 / 0.18), rgb(0 0 0 / 0.5));
+  --ap-control-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.12));
+}
+
+/* Soft studio: low contrast, large radii, diffuse shadows */
+[data-skin="soft"] {
+  --ap-scrollbar-track: light-dark(#ece9e4, #1c1b1f);
+  --ap-scrollbar-thumb: light-dark(#cbc4b9, #46444b);
+  --ap-scrollbar-thumb-hover: light-dark(#b3aa9c, #5c5963);
+  --ap-radius-sm: 10px;
+  --ap-radius-md: 16px;
+  --ap-radius-lg: 24px;
+  --ap-bg: light-dark(#ece9e4, #1c1b1f);
+  --ap-surface: light-dark(#f5f2ee, #26252a);
+  --ap-surface-2: light-dark(#e4e0da, #302f35);
+  --ap-border: light-dark(#e0dbd3, #36353b);
+  --ap-accent: light-dark(#8a5a3b, #e6b48f);
+  --ap-accent-text: light-dark(#ffffff, #2a1a0e);
+  --ap-accent-soft: light-dark(#eadccf, #3d2e22);
+  --ap-border-width: 0px;
+  --ap-shadow-sm: 0 2px 6px light-dark(rgb(90 70 50 / 0.12), rgb(0 0 0 / 0.4));
+  --ap-shadow-md: 0 8px 22px light-dark(rgb(90 70 50 / 0.16), rgb(0 0 0 / 0.45));
+  --ap-shadow-lg: 0 18px 44px light-dark(rgb(90 70 50 / 0.2), rgb(0 0 0 / 0.55));
+  --ap-control-shadow: var(--ap-shadow-sm);
+}
+
+/* Candy: saturated, pill shapes, playful */
+[data-skin="candy"] {
+  --ap-scrollbar-track: light-dark(#ffe3f0, #2a1830);
+  --ap-scrollbar-thumb: light-dark(#ff8fc0, #7c4a8a);
+  --ap-scrollbar-thumb-hover: light-dark(#ff6aab, #a063b3);
+  --ap-radius-sm: 12px;
+  --ap-radius-md: 20px;
+  --ap-radius-lg: 28px;
+  --ap-bg: light-dark(#fff1f7, #1d1022);
+  --ap-surface: light-dark(#ffffff, #2a1830);
+  --ap-surface-2: light-dark(#ffe3f0, #3a2142);
+  --ap-border: light-dark(#ffc2dc, #54305e);
+  --ap-border-strong: light-dark(#ff8fc0, #7c4a8a);
+  --ap-accent: light-dark(#d6177a, #ff7ac0);
+  --ap-accent-text: light-dark(#ffffff, #33001b);
+  --ap-accent-soft: light-dark(#ffd6ea, #4a1e3c);
+  --ap-border-width: 2px;
+  --ap-shadow-md: 0 6px 0 light-dark(#ffc2dc, #54305e);
+}

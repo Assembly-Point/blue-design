@@ -1,0 +1,121 @@
+import { type BlueFilter, DEFAULT_FILTER, normalizeFilter } from './blueFilter';
+
+export const SKINS = ['default', 'retro', 'glass', 'soft', 'candy'] as const;
+export type Skin = (typeof SKINS)[number];
+
+export const MODES = ['light', 'dark', 'auto'] as const;
+export type Mode = (typeof MODES)[number];
+
+export const SCALES = [90, 100, 115, 130] as const;
+export type Scale = (typeof SCALES)[number];
+
+export interface ThemeState {
+  skin: Skin;
+  mode: Mode;
+  scale: Scale;
+  blue: BlueFilter;
+}
+
+export const THEME_KEY = 'ap.theme';
+
+export const DEFAULT_THEME: ThemeState = {
+  skin: 'default',
+  mode: 'auto',
+  scale: 100,
+  blue: DEFAULT_FILTER,
+};
+
+const pick = <T extends string | number>(list: readonly T[], v: unknown, fallback: T): T =>
+  list.includes(v as T) ? (v as T) : fallback;
+
+/** Validate untrusted stored data field by field. */
+export function normalizeTheme(raw: unknown): ThemeState {
+  const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
+  return {
+    skin: pick(SKINS, r.skin, DEFAULT_THEME.skin),
+    mode: pick(MODES, r.mode, DEFAULT_THEME.mode),
+    scale: pick(SCALES, r.scale, DEFAULT_THEME.scale),
+    blue: normalizeFilter(r.blue),
+  };
+}
+
+export function resolveMode(mode: Mode, systemDark: boolean): 'light' | 'dark' {
+  return mode === 'auto' ? (systemDark ? 'dark' : 'light') : mode;
+}
+
+/** The subset of Element that applyTheme needs, so it can be tested without a DOM. */
+export interface ThemeTarget {
+  setAttribute(name: string, value: string): void;
+  removeAttribute(name: string): void;
+}
+
+/** Writes data-skin, data-mode (absent for auto, so the OS decides) and data-scale. */
+export function applyTheme(target: ThemeTarget, state: ThemeState): void {
+  target.setAttribute('data-skin', state.skin);
+  if (state.mode === 'auto') target.removeAttribute('data-mode');
+  else target.setAttribute('data-mode', state.mode);
+  target.setAttribute('data-scale', String(state.scale));
+}
+
+export interface KeyValueStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+}
+
+export function loadTheme(storage: KeyValueStorage | undefined): ThemeState {
+  try {
+    const text = storage?.getItem(THEME_KEY);
+    return normalizeTheme(text ? JSON.parse(text) : null);
+  } catch {
+    return DEFAULT_THEME;
+  }
+}
+
+export function saveTheme(storage: KeyValueStorage | undefined, state: ThemeState): void {
+  try {
+    storage?.setItem(THEME_KEY, JSON.stringify(state));
+  } catch {
+    // Storage full or blocked: the theme still applies for this session.
+  }
+}
+
+export interface Store<T> {
+  get(): T;
+  set(patch: Partial<T> | ((s: T) => T)): void;
+  subscribe(fn: () => void): () => void;
+}
+
+/** Tiny external store, compatible with useSyncExternalStore. */
+export function createStore<T extends object>(
+  initial: T,
+  normalize: (v: unknown) => T,
+  onChange?: (s: T) => void,
+): Store<T> {
+  let state = initial;
+  const listeners = new Set<() => void>();
+  return {
+    get: () => state,
+    set(patch) {
+      const next = normalize(typeof patch === 'function' ? patch(state) : { ...state, ...patch });
+      state = next;
+      onChange?.(next);
+      for (const fn of listeners) fn();
+    },
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+  };
+}
+
+export function createThemeStore(
+  storage?: KeyValueStorage,
+  target?: ThemeTarget,
+): Store<ThemeState> {
+  const initial = loadTheme(storage);
+  if (target) applyTheme(target, initial);
+  return createStore(initial, normalizeTheme, (s) => {
+    saveTheme(storage, s);
+    if (target) applyTheme(target, s);
+  });
+}

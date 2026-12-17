@@ -1,0 +1,17 @@
+{
+  "name": "@apds/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./skins.css": "./src/skins.css",
+    "./tailwind.css": "./src/tailwind.css",
+    "./variants": "./src/variants.ts"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-dom": "*"
+  }
+}

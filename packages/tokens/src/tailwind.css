@@ -1,0 +1,40 @@
+/* Tailwind 4 theme mapping for the --ap-* tokens. Use after tailwindcss:
+   @import "tailwindcss"; @import "@apds/tokens/tokens.css"; @import "@apds/tokens/skins.css"; @import "@apds/tokens/tailwind.css"; */
+@theme inline {
+  --color-ap-bg: var(--ap-bg);
+  --color-ap-surface: var(--ap-surface);
+  --color-ap-surface-2: var(--ap-surface-2);
+  --color-ap-border: var(--ap-border);
+  --color-ap-border-strong: var(--ap-border-strong);
+  --color-ap-text: var(--ap-text);
+  --color-ap-muted: var(--ap-text-muted);
+  --color-ap-accent: var(--ap-accent);
+  --color-ap-accent-text: var(--ap-accent-text);
+  --color-ap-accent-soft: var(--ap-accent-soft);
+  --color-ap-hover: var(--ap-hover);
+  --color-ap-focus: var(--ap-focus);
+  --color-ap-ok: var(--ap-ok);
+  --color-ap-warn: var(--ap-warn);
+  --color-ap-danger: var(--ap-danger);
+  --color-ap-info: var(--ap-info);
+
+  --radius-ap-sm: var(--ap-radius-sm);
+  --radius-ap-md: var(--ap-radius-md);
+  --radius-ap-lg: var(--ap-radius-lg);
+
+  --shadow-ap-sm: var(--ap-shadow-sm);
+  --shadow-ap-md: var(--ap-shadow-md);
+  --shadow-ap-lg: var(--ap-shadow-lg);
+
+  --font-ap: var(--ap-font);
+  --font-ap-mono: var(--ap-font-mono);
+
+  --text-ap-xs: var(--ap-text-xs);
+  --text-ap-sm: var(--ap-text-sm);
+  --text-ap-md: var(--ap-text-md);
+  --text-ap-lg: var(--ap-text-lg);
+  --text-ap-xl: var(--ap-text-xl);
+  --text-ap-2xl: var(--ap-text-2xl);
+
+  --ease-ap: var(--ap-ease);
+}

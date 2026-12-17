@@ -1,0 +1,194 @@
+/* APDS tokens: one --ap-* set. Colours use light-dark(); data-mode picks the scheme, auto follows the OS.
+   Sizes use rem so the UI scale (data-scale on <html>) resizes everything. */
+:root {
+  color-scheme: light dark;
+
+  /* Color roles */
+  --ap-bg: light-dark(#f6f7f9, #0e1116);
+  --ap-surface: light-dark(#ffffff, #161b22);
+  --ap-surface-2: light-dark(#eef0f3, #1d242d);
+  --ap-border: light-dark(#d5d9e0, #2b343f);
+  --ap-border-strong: light-dark(#aab1bd, #44505e);
+  --ap-text: light-dark(#1b1f24, #e8edf2);
+  --ap-text-muted: light-dark(#59616d, #98a3b0);
+  --ap-accent: light-dark(#0b6b4c, #7cf2c4);
+  --ap-accent-text: light-dark(#ffffff, #06251b);
+  --ap-accent-soft: light-dark(#dcf3ea, #12342a);
+  --ap-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
+  --ap-focus: light-dark(#0969da, #79b8ff);
+  --ap-ok: light-dark(#1a7f37, #3fb950);
+  --ap-warn: light-dark(#9a6700, #d29922);
+  --ap-danger: light-dark(#cf222e, #f85149);
+  --ap-info: light-dark(#0969da, #58a6ff);
+  --ap-overlay: light-dark(rgb(15 20 28 / 0.4), rgb(0 0 0 / 0.6));
+  --ap-filter-color: #ff9d4d; /* yellow light layer, same in both modes */
+
+  /* Radius scale */
+  --ap-radius-sm: 6px;
+  --ap-radius-md: 10px;
+  --ap-radius-lg: 16px;
+  --ap-radius-pill: 999px;
+
+  /* Spacing (rem, 4px steps at 100%) */
+  --ap-space-1: 0.25rem;
+  --ap-space-2: 0.5rem;
+  --ap-space-3: 0.75rem;
+  --ap-space-4: 1rem;
+  --ap-space-5: 1.5rem;
+  --ap-space-6: 2rem;
+  --ap-space-7: 3rem;
+  --ap-space-8: 4rem;
+
+  /* Type scale */
+  --ap-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ap-font-mono: ui-monospace, "Cascadia Code", Menlo, monospace;
+  --ap-text-xs: 0.75rem;
+  --ap-text-sm: 0.875rem;
+  --ap-text-md: 1rem;
+  --ap-text-lg: 1.25rem;
+  --ap-text-xl: 1.5rem;
+  --ap-text-2xl: 2rem;
+  --ap-weight-normal: 400;
+  --ap-weight-medium: 500;
+  --ap-weight-bold: 700;
+  --ap-leading: 1.5;
+
+  /* Z-index map */
+  --ap-z-base: 0;
+  --ap-z-sticky: 10;
+  --ap-z-dropdown: 100;
+  --ap-z-overlay: 200;
+  --ap-z-modal: 300;
+  --ap-z-toast: 400;
+  --ap-z-filter: 999;
+
+  /* Motion */
+  --ap-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ap-dur-fast: 120ms;
+  --ap-dur: 220ms;
+  --ap-dur-slow: 600ms;
+
+  /* Shadows */
+  --ap-shadow-sm: 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5));
+  --ap-shadow-md: 0 4px 12px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5));
+  --ap-shadow-lg: 0 12px 32px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.6));
+
+  /* Surface treatment, overridden by skins */
+  --ap-border-width: 1px;
+  --ap-surface-fill: var(--ap-surface);
+  --ap-blur: 0px;
+  --ap-bevel: none;
+  --ap-control-shadow: none;
+
+  /* Scrollbars: every scrollable area follows these (skins may override) */
+  --ap-scrollbar-size: 12px;
+  --ap-scrollbar-track: light-dark(#eef0f3, #161b22);
+  --ap-scrollbar-thumb: light-dark(#b4bbc6, #3a4553);
+  --ap-scrollbar-thumb-hover: light-dark(#8f98a6, #56657a);
+  --ap-scrollbar-thumb-active: var(--ap-accent);
+  --ap-scrollbar-radius: var(--ap-radius-pill);
+  --ap-scrollbar-width: auto; /* auto | thin | none */
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+/* UI scale: rem-based sizes follow the root font size */
+:root,
+:root[data-scale="100"] {
+  font-size: 100%;
+}
+
+:root[data-scale="90"] {
+  font-size: 90%;
+}
+
+:root[data-scale="115"] {
+  font-size: 115%;
+}
+
+:root[data-scale="130"] {
+  font-size: 130%;
+}
+
+body {
+  background: var(--ap-bg);
+  color: var(--ap-text);
+  font-family: var(--ap-font);
+  line-height: var(--ap-leading);
+}
+
+/* Yellow light filter overlay (see BlueLightFilter) */
+.ap-blue-filter {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ap-z-filter);
+  pointer-events: none;
+  background: var(--ap-filter-color);
+  mix-blend-mode: multiply;
+  transition: opacity var(--ap-dur-slow) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ap-dur-fast: 0ms;
+    --ap-dur: 0ms;
+    --ap-dur-slow: 0ms;
+  }
+}
+
+/* Scrollbars: standards first (Firefox, Chrome 121+), WebKit pseudo-elements as the detailed layer */
+* {
+  scrollbar-width: var(--ap-scrollbar-width);
+  scrollbar-color: var(--ap-scrollbar-thumb) var(--ap-scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: var(--ap-scrollbar-size);
+  height: var(--ap-scrollbar-size);
+  background: var(--ap-scrollbar-track);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--ap-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ap-scrollbar-thumb);
+  border-radius: var(--ap-scrollbar-radius);
+  border: 3px solid var(--ap-scrollbar-track);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ap-scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--ap-scrollbar-thumb-active);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Dense: thin bar for tables, menus and code blocks (data-scrollbar="dense" on any ancestor) */
+[data-scrollbar="dense"] {
+  --ap-scrollbar-size: 8px;
+  --ap-scrollbar-width: thin;
+}
+
+/* Overlay: track disappears, thumb only; the bar still has a token colour */
+[data-scrollbar="overlay"] {
+  --ap-scrollbar-size: 10px;
+  --ap-scrollbar-track: transparent;
+  --ap-scrollbar-width: thin;
+}
