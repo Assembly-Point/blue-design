@@ -5,27 +5,32 @@
  * Blue List and the others) import from @apds/ui. Buttons are the most used control, so
  * they are built once here and coloured from the theme tokens.
  *
- * What it gives you: five looks (primary, secondary, ghost, danger, pearl), an icon slot
+ * What it gives you: four looks (primary, secondary, ghost, danger), a pearl prop that adds the
+ * iridescent skin to any of them, an icon slot
  * (APDS puts an icon on every button), and a loading state that swaps the icon for a small
  * Spinner while the button stays disabled and marked aria-busy.
  *
  * Worth knowing: a button without children is icon-only, so it needs an aria-label. Each
  * press calls ripple() from ripple.ts: mouse clicks ripple from the pointer, keyboard presses
- * ripple from the centre.
+ * ripple from the centre. A label that changes (Copy for AI, then Copied) keeps the button's
+ * width: the text shrinks, then truncates, see buttonLabel.ts.
  */
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { type ButtonHTMLAttributes, type ReactNode, useRef } from 'react';
+import { useButtonLabelFit } from './buttonLabel';
 import { useUiT } from './catalog';
 import { cn } from './cn';
 import { ripple } from './ripple';
 import { Spinner } from './Spinner';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'pearl';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   /** Every button carries an icon. Without children it becomes an icon-only button: set aria-label. */
   icon?: ReactNode;
   loading?: boolean;
+  /** Pearl skin on top of any variant: an iridescent surface for the state that is on (a toggle, a selected choice). */
+  pearl?: boolean;
 }
 
 const variants: Record<ButtonVariant, string> = {
@@ -35,13 +40,13 @@ const variants: Record<ButtonVariant, string> = {
     'bg-bg text-fg border-line hover:border-acc hover:text-acc hover:bg-acc/10 active:bg-acc/20',
   ghost: 'bg-transparent text-fg border-transparent hover:bg-fg/10 active:bg-fg/20',
   danger: 'bg-bad text-white border-transparent hover:bg-bad/90 active:bg-bad/80',
-  pearl: 'apds-pearl border-white/70 hover:border-white active:brightness-90',
 };
 
 export function Button({
   variant = 'secondary',
   icon,
   loading,
+  pearl = false,
   disabled,
   className,
   children,
@@ -51,12 +56,19 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const t = useUiT();
+  const boxRef = useRef<HTMLButtonElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  // Keeps the width when the label changes, so neighbouring buttons never move.
+  useButtonLabelFit(boxRef, labelRef);
+  const hasLabel =
+    children !== undefined && children !== null && children !== false && children !== '';
   return (
     <button
+      ref={boxRef}
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      // Magic: every press ripples from where it landed; keyboard presses ripple from the centre.
+      // Every press ripples from where it landed; keyboard presses ripple from the centre.
       onPointerDown={(e) => {
         ripple(e.currentTarget, e.clientX, e.clientY);
         onPointerDown?.(e);
@@ -70,7 +82,9 @@ export function Button({
         'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
         // pointer-events-none: a disabled button gets no hover, press or ripple, so it never looks clickable.
         'disabled:pointer-events-none disabled:opacity-50',
-        variants[variant],
+        pearl
+          ? 'apds-pearl border-white/70 hover:border-white active:brightness-90'
+          : variants[variant],
         // Icon-only: a square target like shadcn's, not a squashed rectangle.
         !children && 'size-9 p-0',
         className,
@@ -82,7 +96,11 @@ export function Button({
       ) : (
         icon
       )}
-      {children}
+      {hasLabel && (
+        <span ref={labelRef} className="min-w-0 truncate">
+          {children}
+        </span>
+      )}
     </button>
   );
 }

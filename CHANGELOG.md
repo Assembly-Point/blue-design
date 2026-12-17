@@ -2,11 +2,46 @@
 - Each page now has its own link preview (title, description, address, 1200 x 630 card and an installable web manifest), so a pasted link shows the right card. Philosophy, Systems and Vetos references are removed.
   fr: Chaque page a maintenant son propre aperçu de lien (titre, description, adresse, carte 1200 x 630 et manifeste web installable), pour qu'un lien collé affiche la bonne carte. Les références à Philosophie, Systèmes et Vetos sont retirées.
 
+- New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
+  fr: Nouvelles pièces communes de formulaire et de retour : une case à cocher, un champ de texte multiligne avec compteur de caractères, une alerte en quatre tons et un squelette de chargement.
+
+- The glass style now blurs the panels behind it: the Appearance panel is frosted, not see-through, so its text is easy to read.
+  fr: Le style verre floute maintenant ce qui se trouve derrière les panneaux : le panneau Apparence est givré, et non transparent, donc son texte se lit facilement.
+- New Mini Unity demo page: a small editor with a 3D scene where the boxes fall and bounce on Play, a hierarchy to pick objects, and an inspector to edit them. Stop puts everything back.
+  fr: Nouvelle page de démo Mini Unity : un petit éditeur avec une scène 3D où les caisses tombent et rebondissent à Jouer, une hiérarchie pour choisir les objets et un inspecteur pour les modifier. Arrêter remet tout en place.
+- Buttons keep their size when their label changes (Copy for AI becoming Copied): the text shrinks or is cut instead, so the buttons around it no longer jump.
+  fr: Les boutons gardent leur taille quand leur texte change (Copier pour l’IA devenant Copié) : le texte rétrécit ou est coupé au lieu de faire bouger les boutons autour.
+- The Gantt chart shows a date ruler above the bars (a date every 7 days) and a red line for today when today is in the range.
+  fr: Le diagramme de Gantt affiche une règle de dates au-dessus des barres (une date toutes les 7 jours) et une ligne rouge pour aujourd’hui lorsque la date est dans la plage.
+
+- Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
+  fr: L’accueil est maintenant sa propre page (/onboarding, une page par étape) au lieu d’une carte par-dessus chaque page, et chaque étape a un bouton Précédent à côté de Suivant.
+
+- The assistant demo has a microphone button: speak a message, see the words appear as you talk, send it, and turn on voice replies to hear answers read aloud. Where the browser has no dictation, the page says so instead of showing a dead button.
+  fr: La démo de l'assistant a un bouton de micro : parlez, voyez les mots apparaître pendant que vous parlez, envoyez le message, et activez les réponses vocales pour entendre les réponses lues à voix haute. Si le navigateur ne fait pas de dictée, la page l'indique au lieu d'afficher un bouton inactif.
+- Added a Soundboard drum rack at the top of the audio page, with pads for click, tap, toggle on and toggle off.
+  fr: Ajout d’une table de batterie Soundboard en haut de la page audio, avec des tampons pour clic, tap, bascule activée et bascule désactivée.
+
+- The side panel shows an eye to hide each item and a grip to drag items into order on desktop. The Wiki entry opens into its pages.
+  fr: Le panneau latéral affiche un œil pour masquer chaque élément et une poignée pour les réordonner sur ordinateur. L'entrée Wiki s'ouvre sur ses pages.
+- The Builder, the demo, the charts, the 3D viewport and more wiki pages are now fully translated and follow the page language; the hard-coded text check now covers the apps too.
+  fr: Le Builder, la démo, les graphiques, la vue 3D et d’autres pages du wiki sont maintenant entièrement traduits et suivent la langue de la page; la vérification du texte codé en dur couvre aussi les apps.
+- The visual builder zooms and pans like a design tool: Ctrl+wheel or pinch zooms at the pointer, Space+drag or the middle button moves the page (it coasts), and a zoom bar gives 100% and fit to width. Free blocks now have eight resize handles (Shift keeps the shape, Alt turns the snap off).
+  fr: L’éditeur visuel zoome et se déplace comme un outil de design : Ctrl+molette ou pincement zoome sous le curseur, Espace+glisser ou le bouton du milieu déplace la page (avec inertie), et une barre de zoom donne 100 % et l’ajustement à la largeur. Les blocs libres ont huit poignées de redimensionnement (Maj garde les proportions, Alt coupe l’aimantation).
+
+- The Roadmap now tracks the verification findings (accessibility, phone layout, link previews, French, voice chat) and shows mobile, French and link previews as in progress instead of done.
+  fr: La feuille de route suit maintenant les constats de vérification (accessibilité, mobile, aperçus de liens, français, clavardage vocal) et affiche mobile, français et aperçus de liens comme en cours.
+
 - New History page lists every change to your profile settings, with filters, a side-by-side compare and a restore with Undo. The Status page now lists past incidents.
   fr: Nouvelle page Historique : elle liste chaque changement de votre profil, avec filtres, comparaison côte à côte et restauration avec Annuler. La page État affiche maintenant les incidents passés.
 
 - Saves now go to IndexedDB with autosave, the delete-all dialog shows a receipt of what was erased, the splash only shows on a cold start, each page has its own share card text, and the blog can be written in markdown.
   fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des données affiche un reçu de ce qui a été effacé, l'écran de démarrage n'apparaît qu'à froid, chaque page a son propre texte de carte de partage, et le blogue peut s'écrire en markdown.
+- The footer now shows the progress of the build that is running (queued, running with a time left, done or failed), and a notice appears when a newer version of the site is live.
+  fr: Le pied du panneau affiche maintenant l’avancement de la compilation en cours (en file, en cours avec le temps restant, terminé ou échec), et un avis apparaît quand une version plus récente du site est en ligne.
+- The side panel's Wiki entry now unfolds into the list of wiki pages, and on a selected folder the arrow sits inside the highlighted row.
+  fr: L’entrée Wiki du panneau latéral se déplie maintenant en liste des pages du wiki, et sur un dossier sélectionné la flèche est dans la ligne en surbrillance.
+
 - Audio now has a microphone: hear yourself through a loopback, see its level, and send it to the master with reverb, on the Audio page and on the new Audio > Microphone page. A new webcam component (with a demo page) previews the camera and takes photos.
   fr: L’audio a maintenant un microphone : entendez-vous en boucle de retour, voyez son niveau et envoyez-le au principal avec de la réverbération, sur la page Audio et sur la nouvelle page Audio > Microphone. Un nouveau composant de caméra (avec une page de démo) affiche l’aperçu et prend des photos.
 
@@ -56,6 +91,13 @@
 
 - Copy to clipboard demo: the Copy button now lines up with the text field.
 ## 2026-12-17
+
+- The home page is now a shelf of live components (button pearl toggle, outline, shimmer, glass, popup, menu, particles), like shadcn/ui.
+  fr: La page d’accueil est maintenant une vitrine de composants vivants (bouton perlé, contour, scintillement, verre, fenêtre, menu, particules), comme shadcn/ui.
+- Particles have their own page (/particles). Fireflies are tiny and blink, bubbles look like bubbles, embers are small glows, balloons and streamers are smaller.
+  fr: Les particules ont leur propre page (/particules). Les lucioles sont minuscules et clignotent, les bulles ressemblent à des bulles, les braises sont de petites lueurs, ballons et serpentins sont plus petits.
+- The magic page is gone. Its parts are now general: pearl is a prop on any button, the outline wraps any field, shimmer is an element, and liquid glass is the glass theme.
+  fr: La page magie a disparu. Ses éléments sont maintenant généraux : le perlé est une option de tout bouton, le contour entoure tout champ, le scintillement est un élément, et le verre liquide est un thème.
 
 - Every text in the app now has a clear key like Menu.Settings.Audio.Volume.Title, kept in a catalog next to its module, and a test checks the naming.
   fr: Chaque texte de l’app a maintenant une clé claire, comme Menu.Settings.Audio.Volume.Title, rangée dans un catalogue à côté de son module, et un test vérifie le nommage.

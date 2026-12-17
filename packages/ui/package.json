@@ -13,7 +13,7 @@
     "./theme.css": "./src/theme.css",
     "./build-info": "./build-info.mjs",
     "./stable-mode": "./stable-mode.mjs",
-    "./magic.css": "./src/magic.css",
+    "./effects.css": "./src/effects.css",
     "./responsive.css": "./src/responsive.css"
   },
   "dependencies": {

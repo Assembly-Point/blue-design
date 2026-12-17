@@ -16,7 +16,7 @@ test('wiki, demo and API are served by the Worker', async ({ page, request }) =>
   await page.goto('/design/');
   await expect(page.getByRole('heading', { level: 1, name: 'Elements' })).toBeVisible();
 
-  await page.goto('/design/demo/sync');
+  await page.goto('/design/demo/sync?lang=en');
   await page.getByLabel('New item').fill('smoke item');
   await page.getByRole('button', { name: 'Add' }).click();
   await expect(page.getByText('smoke item')).toBeVisible();
@@ -48,7 +48,7 @@ test('the phone drawer closes with Escape and with a tap outside', async ({ page
 });
 
 test('deleting a list item can be undone and removes only that item', async ({ page }) => {
-  await page.goto('/design/demo/sync');
+  await page.goto('/design/demo/sync?lang=en');
   const stamp = Date.now();
   for (const t of [`keep ${stamp}`, `drop ${stamp}`]) {
     await page.getByLabel('New item').fill(t);

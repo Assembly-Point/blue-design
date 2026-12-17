@@ -66,6 +66,10 @@ interface State {
   setProps: (id: string, patch: Record<string, unknown>) => void;
   patchNode: (id: string, patch: Partial<Pick<BNode, 'name' | 'hidden' | 'locked'>>) => void;
   setPos: (id: string, pos: Pos | undefined) => void;
+  /** Moves and resizes a free block in one history step (drag on a resize handle). */
+  setBox: (id: string, pos: Pos, size: { w?: number; h?: number } | undefined) => void;
+  zoom: number;
+  setZoom: (z: number) => void;
   wrapInStack: (id: string) => void;
   meta: (patch: Partial<Pick<Project, 'name' | 'theme' | 'skin'>>) => void;
 }
@@ -211,6 +215,18 @@ export const useBuilder = create<State>()((set, get) => {
         `props:${id}:${Object.keys(patch).join(',')}`,
       ),
     patchNode: (id, patch) => edit((root) => updateNode(root, id, (n) => ({ ...n, ...patch }))),
+    zoom: 1,
+    setZoom: (z) => set({ zoom: Math.min(4, Math.max(0.1, Math.round(z * 1000) / 1000)) }),
+    setBox: (id, pos, size) =>
+      edit(
+        (root) =>
+          updateNode(root, id, (n) => {
+            const next = { ...n, pos, size };
+            if (!size) delete next.size;
+            return next;
+          }),
+        `box:${id}`,
+      ),
     setPos: (id, pos) =>
       edit(
         (root) =>

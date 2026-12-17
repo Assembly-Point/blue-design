@@ -59,11 +59,35 @@ const PAGE_COPY: Record<string, PageCopy> = {
     'Les composants vivants de l’APDS, prêts à copier dans chaque application.',
     'Live APDS components, ready to copy into every app.',
   ),
-  magic: page(
-    'Effets',
-    'Magic',
-    'Les effets et les interactions de l’APDS, en direct.',
-    'APDS effects and interactions, live.',
+  particles: page(
+    'Particules',
+    'Particles',
+    'Les particules de l’APDS, en direct, avec leur réglage de qualité.',
+    'APDS particles, live, with their quality setting.',
+  ),
+  onboarding: page(
+    'Accueil',
+    'Onboarding',
+    'La première visite de l’APDS, pas à pas.',
+    'The first APDS visit, step by step.',
+  ),
+  'onboarding/theme': page(
+    'Accueil · Thème',
+    'Onboarding theme',
+    'Choisir le thème de l’APDS dès la première visite.',
+    'Choose the APDS theme on the first visit.',
+  ),
+  'onboarding/tour': page(
+    'Accueil · Visite',
+    'Onboarding tour',
+    'La visite guidée de l’APDS, en quelques écrans.',
+    'The APDS guided tour, in a few screens.',
+  ),
+  automations: page(
+    'Automatisations',
+    'Automations',
+    'Les règles qui agissent à la place de l’utilisateur, sur demande.',
+    'Rules that act for the user, on request.',
   ),
   audio: page(
     'Audio',
@@ -352,6 +376,12 @@ const PAGE_COPY: Record<string, PageCopy> = {
     'Demo docs',
     'Un éditeur de documents, avec titres et listes.',
     'A document editor, with headings and lists.',
+  ),
+  'demo/mini-unity': page(
+    'Démo · Mini Unity',
+    'Demo mini Unity',
+    'La démo Mini Unity de l’APDS, en direct.',
+    'The APDS Mini Unity demo, live.',
   ),
   'demo/3d': page(
     'Démo · 3D',
