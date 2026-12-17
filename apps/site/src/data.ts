@@ -1,3 +1,4 @@
+import { createApiCall } from '@apds/core';
 import { HealthSchema } from '@apds/core/schemas';
 import { useQuery } from '@tanstack/react-query';
 
@@ -13,11 +14,9 @@ export interface Roadmap {
   items: RoadmapItem[];
 }
 
-async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
-  if (!res.ok) throw new Error(`${url}: ${res.status}`);
-  return (await res.json()) as T;
-}
+const call = createApiCall('');
+const getJson = <T>(url: string) =>
+  call<T>(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
 
 export const useRoadmap = () =>
   useQuery({

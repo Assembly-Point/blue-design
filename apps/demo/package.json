@@ -14,6 +14,7 @@
     "@apds/core": "*",
     "@apds/feedback": "*",
     "@apds/i18n": "*",
+    "@apds/system-client": "*",
     "@apds/tokens": "*",
     "@apds/three": "*",
     "@apds/ui": "*",

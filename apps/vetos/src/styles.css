@@ -132,6 +132,10 @@ body {
   font-size: 0.85rem;
   color: var(--v-mute);
 }
+.v-sync[data-sync="signin"] {
+  color: var(--v-warn);
+  text-decoration: underline;
+}
 .v-sync[data-sync="offline"] {
   color: var(--v-warn);
 }

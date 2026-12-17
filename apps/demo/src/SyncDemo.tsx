@@ -1,6 +1,6 @@
 import type { Item } from '@apds/core/schemas';
 import { Button, cn, Input } from '@apds/ui';
-import { useQuery } from '@tanstack/react-query';
+import { useSyncedQuery } from '@apds/system-client';
 import {
   CheckCircle2,
   Circle,
@@ -20,15 +20,14 @@ import { itemsStore, useItems } from './store';
 import { UndoQueue } from './undoQueue';
 
 function useServerSync() {
-  // TanStack Query owns the pull; the store owns the data and the queued changes.
-  return useQuery({
-    queryKey: ['items-sync'],
-    queryFn: async () => {
-      await itemsStore.getState().refresh();
-      return Date.now();
-    },
-    refetchInterval: 15_000,
-  });
+  // Query owns the server list, the sync store owns queued changes; useSyncedQuery merges them.
+  const synced = useSyncedQuery(itemsStore, ['items']);
+  const { refetch } = synced;
+  useEffect(() => {
+    const t = setInterval(() => void refetch(), 15_000);
+    return () => clearInterval(t);
+  }, [refetch]);
+  return synced;
 }
 
 function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void }) {

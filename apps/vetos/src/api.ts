@@ -1,3 +1,4 @@
+import { ApiError, createApiCall } from '@apds/core';
 import {
   type Decision,
   type PostVetos,
@@ -7,22 +8,21 @@ import {
 
 const URL_VETOS = '/design/api/vetos';
 
+const call = createApiCall('');
+
+/** True when the Worker refused a write because nobody (or a non-admin) is signed in. */
+export const isAuthError = (e: unknown): boolean =>
+  e instanceof ApiError && (e.status === 401 || e.status === 403);
+
 /** Typed client for GET /design/api/vetos. Throws on a network or schema failure. */
 export async function fetchVetos(): Promise<Decision[]> {
-  const res = await fetch(URL_VETOS, { headers: { accept: 'application/json' } });
-  if (!res.ok) throw new Error(`GET vetos ${res.status}`);
-  return VetosResponseSchema.parse(await res.json()).decisions;
+  return VetosResponseSchema.parse(await call<unknown>(URL_VETOS)).decisions;
 }
 
 /** Typed client for POST /design/api/vetos. Sends in chunks the Worker accepts (500 max). */
 export async function postVetos(decisions: Decision[]): Promise<void> {
   for (let i = 0; i < decisions.length; i += 500) {
     const body: PostVetos = PostVetosSchema.parse({ decisions: decisions.slice(i, i + 500) });
-    const res = await fetch(URL_VETOS, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error(`POST vetos ${res.status}`);
+    await call(URL_VETOS, { method: 'POST', json: body });
   }
 }

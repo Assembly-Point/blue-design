@@ -6,6 +6,7 @@ import {
   Languages,
   Layers,
   LoaderCircle,
+  LogIn,
   Monitor,
   Moon,
   Palette,
@@ -62,10 +63,25 @@ const SYNC_ICON: Record<SyncState, ReactNode> = {
   pending: <RefreshCw size={16} aria-hidden="true" />,
   saving: <LoaderCircle size={16} aria-hidden="true" className="v-spin" />,
   offline: <CloudOff size={16} aria-hidden="true" />,
+  signin: <LogIn size={16} aria-hidden="true" />,
 };
 
 export function SyncBadge({ sync, lang }: { sync: SyncState; lang: UrlState['lang'] }) {
   if (sync === 'idle') return null;
+  if (sync === 'signin') {
+    const returnTo = encodeURIComponent(location.pathname + location.search);
+    return (
+      <a
+        className="v-sync"
+        data-sync={sync}
+        role="status"
+        href={`/design/api/auth/login?returnTo=${returnTo}`}
+      >
+        {SYNC_ICON[sync]}
+        {t(lang, 'signin')}
+      </a>
+    );
+  }
   return (
     <span className="v-sync" data-sync={sync} role="status">
       {SYNC_ICON[sync]}
