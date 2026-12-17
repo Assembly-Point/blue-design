@@ -250,17 +250,6 @@ body {
   border-color: var(--v-acc);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--v-acc) 40%, transparent);
 }
-.v-card[data-verdict="keep"],
-.v-card[data-verdict="yes"] {
-  border-left: 4px solid var(--v-ok);
-}
-.v-card[data-verdict="veto"],
-.v-card[data-verdict="no"] {
-  border-left: 4px solid var(--v-bad);
-}
-.v-card[data-verdict="maybe"] {
-  border-left: 4px solid var(--v-warn);
-}
 .v-card header {
   display: flex;
   flex-wrap: wrap;

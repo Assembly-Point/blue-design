@@ -7,6 +7,7 @@ const ROLE: Record<string, string> = {
   mute: 'text-muted',
   acc: 'accent',
   'acc-fg': 'accent-text',
+  'acc-solid': 'accent-solid',
   bad: 'danger',
 };
 

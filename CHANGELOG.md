@@ -1,6 +1,14 @@
 # Changelog
 
 ## 2026-12-17
+- Entity data can now sync: local edits are recorded as upserts and removes, and a batch of changes is applied with full validation (a bad change leaves the data untouched).
+  fr: Les données d’entités peuvent maintenant se synchroniser : les modifications locales sont enregistrées (ajouts, mises à jour, suppressions) et un lot de changements s'applique avec validation complète (un changement invalide laisse les données intactes).
+- First-run onboarding: welcome, language, appearance and a closing step (fr and en), opened once per session until finished or skipped; the splash bar can show known progress and stays static under reduced motion.
+  fr: Premier lancement : bienvenue, langue, apparence puis une étape de fin (fr et en), ouvert une fois par session jusqu’à ce qu’on le termine ou le passe ; la barre de démarrage peut montrer une progression connue et reste fixe avec le mouvement réduit.
+- Files: the API has a storage route (/design/api/files) to upload, download and delete files; it answers 503 "storage not configured" until the FILES bucket is bound.
+  fr: Fichiers : l'API a une route de stockage (/design/api/files) pour téléverser, télécharger et supprimer des fichiers ; elle répond 503 « storage not configured » tant que le bucket FILES n'est pas lié.
+- Data demo page (/data): a timeline (Gantt), a mind map and a rich-text document with bold, italic and heading buttons that saves itself as you type.
+  fr: Page de démonstration des données (/data) : un échéancier, une carte mentale et un document enrichi avec boutons gras, italique et titres, qui s’enregistre pendant que vous écrivez.
 - Link previews: the Builder and Vetos now show a rich card (title, description, 1200 by 630 image) when pasted in Messenger, Facebook or X.
   fr: Aperçus de liens : le Builder et Vetos affichent maintenant une carte riche (titre, description, image de 1200 sur 630) quand on les colle dans Messenger, Facebook ou X.
 - Builder toolbar, layer buttons, palette items and menus now show press and keyboard focus feedback.
