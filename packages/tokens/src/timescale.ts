@@ -12,7 +12,16 @@
  * JS loops (particles, three) call scaledDt(dt, element) once per frame.
  */
 
+import { localAdapter, registerKey } from '@apds/core/storage';
+
 export const TIMESCALE_KEY = 'apds:timescale';
+registerKey({
+  key: TIMESCALE_KEY,
+  version: 1,
+  label: 'Animation speed',
+  fallback: 1,
+  format: 'string',
+});
 export const MIN_TIMESCALE = 0.05;
 export const MAX_TIMESCALE = 4;
 
@@ -73,7 +82,7 @@ function paint(doc: Document): void {
 export function setTimescale(v: number): void {
   globalScale = clampTimescale(v);
   try {
-    globalThis.localStorage?.setItem(TIMESCALE_KEY, String(globalScale));
+    localAdapter().setItem(TIMESCALE_KEY, String(globalScale));
   } catch {
     // Storage blocked: the scale still applies for this session.
   }
@@ -84,7 +93,7 @@ export function setTimescale(v: number): void {
 /** Loads the saved scale and starts catching new animations. Returns a stop function. */
 export function installTimescale(doc: Document = document): () => void {
   try {
-    globalScale = clampTimescale(globalThis.localStorage?.getItem(TIMESCALE_KEY) ?? 1);
+    globalScale = clampTimescale(localAdapter().getItem(TIMESCALE_KEY) ?? 1);
   } catch {
     globalScale = 1;
   }

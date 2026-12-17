@@ -22,7 +22,7 @@ import {
   QualityDemo,
   StatsDemo,
   XYDemo,
-} from './componentDemos';
+} from './demos/componentDemos';
 
 export interface VariantMeta {
   id: string;

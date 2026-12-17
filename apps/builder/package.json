@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "@apds/adaptive": "*",
+    "@apds/core": "*",
     "@apds/feedback": "*",
+    "@apds/specs": "*",
     "@apds/shell": "*",
     "@apds/tokens": "*",
     "@apds/ui": "*",

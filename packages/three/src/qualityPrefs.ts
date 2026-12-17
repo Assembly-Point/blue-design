@@ -12,6 +12,7 @@
  * Worth knowing: the saved value lives under PREFS_KEY with PREFS_VERSION. Bump the version when the
  * shape changes, so an old save never crashes a new build (it is ignored, not migrated).
  */
+import { registerKey } from '@apds/core/storage';
 import {
   type AaMode,
   QUALITY_PRESETS,
@@ -22,6 +23,15 @@ import {
 
 export const PREFS_KEY = 'apds.three.quality';
 export const PREFS_VERSION = 1;
+
+// Written by serializePrefs (its own versioned text), read by parseStored; the registry makes it exportable.
+registerKey({
+  key: PREFS_KEY,
+  version: PREFS_VERSION,
+  label: '3D quality preferences',
+  fallback: null,
+  format: 'json',
+});
 
 export type Auto<T> = 'auto' | T;
 export type Toggle = Auto<'on' | 'off'>;

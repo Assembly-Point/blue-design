@@ -1,5 +1,5 @@
 /**
- * variants.ts: the share-card designs (poster, panel, centred...) the wiki shows and the Vetos page reviews.
+ * variants.ts: the share-card designs (poster, panel, centred...) the wiki shows.
  *
  * Where it lives: packages/meta, next to card.ts. Each variant is one way of laying out the 1200 x 630 card.
  * The wiki previews them as React components, and route.ts uses the default one when a page does not choose.

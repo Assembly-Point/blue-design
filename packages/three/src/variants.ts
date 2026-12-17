@@ -1,7 +1,7 @@
 /**
  * variants.ts: the list of 3D variants the design wiki shows, one entry per demo.
  *
- * Where it lives: packages/three, next to demos.tsx. The wiki and the Vetos page read this list so the team
+ * Where it lives: packages/three, next to demos.tsx. The wiki read this list so the team
  * can compare each 3D component (scene, hero, viewer, picker, map, material, quality comparison) and veto
  * the ones they dislike.
  *
@@ -20,7 +20,7 @@ import {
   QualityCompareDemo,
   SceneDemo,
   ViewportDemo,
-} from './componentDemos';
+} from './demos/componentDemos';
 
 export interface VariantMeta {
   id: string;

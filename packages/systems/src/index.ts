@@ -10,6 +10,8 @@
  * Gotcha: this file only re-exports, so importing it has no side effects. The gallery reads the
  * combined variants list from variants.ts, not from here.
  */
+import './storage-keys';
+
 export * from './assistant';
 export * from './automations';
 export * from './kit';

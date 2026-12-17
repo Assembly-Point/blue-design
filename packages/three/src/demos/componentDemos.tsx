@@ -1,7 +1,7 @@
 /**
  * demos.tsx: live 3D demos for the design wiki, one per 3D building block.
  *
- * Where it lives: packages/three. The wiki and the Vetos page render these demos so a designer can
+ * Where it lives: packages/three. The wiki render these demos so a designer can
  * try the hero visuals, the viewer, the picker, the map, the materials and the scene itself.
  *
  * What it gives you: SceneDemo, HeroDemo (dot, fold or hex), ViewportDemo, PickerDemo, MapDemo and
@@ -12,13 +12,13 @@
  * themselves, never this file.
  */
 import { OrbitControls } from '@react-three/drei';
-import { DotHero, FoldCardHero, HexTerrainHero } from './heroes';
-import { MapExtrusion } from './MapExtrusion';
-import { Pickable, PickerProvider } from './Picker';
-import { Scene } from './Scene';
-import { StudioFloor } from './StudioFloor';
-import { ComparisonRig, MaterialShowcase } from './showcase';
-import { Viewport3D } from './Viewport3D';
+import { DotHero, FoldCardHero, HexTerrainHero } from '../heroes';
+import { MapExtrusion } from '../MapExtrusion';
+import { Pickable, PickerProvider } from '../Picker';
+import { Scene } from '../Scene';
+import { StudioFloor } from '../StudioFloor';
+import { ComparisonRig, MaterialShowcase } from '../showcase';
+import { Viewport3D } from '../Viewport3D';
 
 const frame = (h: number): React.CSSProperties => ({ height: h, position: 'relative' });
 

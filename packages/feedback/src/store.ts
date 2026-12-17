@@ -15,6 +15,8 @@
  * existing entry and increases its count, instead of adding a new line. The list is capped, so
  * the history cannot grow without limit.
  */
+import { localAdapter, registerKey, watchKey } from '@apds/core/storage';
+
 export type Level = 'info' | 'success' | 'warning' | 'error';
 
 export interface Notification {
@@ -220,23 +222,25 @@ export function createNotificationStore(opts: StoreOptions = {}): NotificationSt
 
 /** Fires when another tab writes the given key (the `storage` event). */
 export function watchStorageKey(key: string): (onChange: () => void) => () => void {
-  return (onChange) => {
-    if (typeof window === 'undefined') return () => {};
-    const on = (e: StorageEvent) => {
-      if (e.key === key || e.key === null) onChange();
-    };
-    window.addEventListener('storage', on);
-    return () => window.removeEventListener('storage', on);
-  };
+  return (onChange) =>
+    watchKey(key, (c) => {
+      if (c.remote) onChange();
+    });
 }
 
 export function browserStorage(): StorageLike | null {
-  try {
-    return typeof localStorage === 'undefined' ? null : localStorage;
-  } catch {
-    return null;
-  }
+  return localAdapter();
 }
+
+// Own envelope ({ v, items }), read by parseInbox; the registry makes it exportable and deletable.
+registerKey({
+  key: 'apds.inbox.v2',
+  version: 2,
+  label: 'Notifications inbox',
+  fallback: null,
+  format: 'json',
+  legacyKeys: ['apds.inbox'],
+});
 
 /** Shared app-wide store, persisted in localStorage when available. */
 export const notifications = createNotificationStore({

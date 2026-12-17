@@ -12,6 +12,7 @@
  * Worth knowing: the automatic downgrade is always reversible. Any manual choice the person makes
  * overrides it, and that choice is kept after a reload.
  */
+import { localAdapter } from '@apds/core/storage';
 import { useSyncExternalStore } from 'react';
 import { downgrade, type QualityTier } from './quality';
 import {
@@ -42,12 +43,7 @@ function emit(next: QualityState) {
 function load() {
   if (loaded) return;
   loaded = true;
-  if (typeof localStorage === 'undefined') return;
-  try {
-    state = { ...state, prefs: parseStored(localStorage.getItem(PREFS_KEY)) };
-  } catch {
-    /* storage blocked: keep defaults */
-  }
+  state = { ...state, prefs: parseStored(localAdapter().getItem(PREFS_KEY)) };
 }
 
 export function getQualityState(): QualityState {
@@ -58,11 +54,8 @@ export function getQualityState(): QualityState {
 export function setQualityPrefs(patch: Partial<QualityPrefs>): void {
   load();
   const prefs = { ...state.prefs, ...patch };
-  try {
-    localStorage.setItem(PREFS_KEY, serializePrefs(prefs));
-  } catch {
-    /* quota or blocked: still apply for this page */
-  }
+  // Quota or private mode: the choice still applies for this page.
+  localAdapter().setItem(PREFS_KEY, serializePrefs(prefs));
   // A manual choice ends any automatic downgrade.
   emit({ prefs, autoTier: null, undoTier: null });
 }

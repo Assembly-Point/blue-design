@@ -1,7 +1,7 @@
 /**
  * variants.tsx: the profile's design options (card and inline layouts) for the gallery
  *
- * Context: the team compares the profile card in the gallery and votes on it in the Vetos page. The
+ * Context: the team compares the profile card in the gallery. The
  * gallery needs a person to show, so this file uses a made-up sample profile and the default preferences.
  * What it implements: a small demo that keeps the profile and preferences in local state, and two
  * VariantMeta entries, one for the card layout and one for the inline layout. Edits made in the demo

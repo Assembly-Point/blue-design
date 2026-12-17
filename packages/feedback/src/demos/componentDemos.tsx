@@ -1,18 +1,18 @@
 import { Bell, Copy, Plus, Shuffle, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { AsyncButton } from './AsyncButton';
-import { NotificationBell } from './Bell';
-import { ConfirmSheet, InlineConfirm } from './Confirm';
-import { ErrorBlock } from './ErrorBlock';
-import { OfflineStrip } from './Offline';
-import { PushPrompt } from './PushPrompt';
-import { PushToggle } from './PushToggle';
-import { createPendingQueue } from './queue';
-import { Sheet } from './Sheet';
-import { createNotificationStore } from './store';
-import { ToastHost, type ToastVariant } from './ToastHost';
-import { createToastStore } from './toasts';
-import { Btn } from './ui';
+import { AsyncButton } from '../AsyncButton';
+import { NotificationBell } from '../Bell';
+import { ConfirmSheet, InlineConfirm } from '../Confirm';
+import { ErrorBlock } from '../ErrorBlock';
+import { OfflineStrip } from '../Offline';
+import { PushPrompt } from '../PushPrompt';
+import { PushToggle } from '../PushToggle';
+import { createPendingQueue } from '../queue';
+import { Sheet } from '../Sheet';
+import { createNotificationStore } from '../store';
+import { ToastHost, type ToastVariant } from '../ToastHost';
+import { createToastStore } from '../toasts';
+import { Btn } from '../ui';
 
 const wait = (ms: number, signal: AbortSignal) =>
   new Promise<string>((res, rej) => {

@@ -1,5 +1,6 @@
-import { createI18n, defineMessages } from '@apds/i18n';
+import { localAdapter, registerKey } from '@apds/core/storage';
 import { Documents, Gantt, MindMap } from '@apds/data';
+import { createI18n, defineMessages } from '@apds/i18n';
 import { useMemo } from 'react';
 
 // Timeline, mind map and rich-text document, each saved or laid out from plain data.
@@ -62,6 +63,7 @@ const messages = defineMessages(
 const { useT } = createI18n(messages);
 
 const DOC_KEY = 'apds:demo:document';
+registerKey({ key: DOC_KEY, version: 1, label: 'Demo documents', fallback: null, format: 'json' });
 
 /** Sample data for the timeline, the mind map and one autosaved document. */
 export function DataDemo() {
@@ -69,7 +71,14 @@ export function DataDemo() {
 
   const tasks = useMemo(
     () => [
-      { id: 'design', title: t('taskDesign'), start: '2026-12-21', end: '2026-12-23', progress: 1, tone: 'ok' as const },
+      {
+        id: 'design',
+        title: t('taskDesign'),
+        start: '2026-12-21',
+        end: '2026-12-23',
+        progress: 1,
+        tone: 'ok' as const,
+      },
       { id: 'build', title: t('taskBuild'), start: '2026-12-23', end: '2027-01-06', progress: 0.4 },
       { id: 'ship', title: t('taskShip'), start: '2027-01-07', progress: 0, tone: 'warn' as const },
     ],
@@ -106,17 +115,14 @@ export function DataDemo() {
       <h1 className="text-2xl font-semibold text-fg">{t('title')}</h1>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('timelineTitle')}</h2>
-        <Gantt
-          tasks={tasks}
-          labels={{ title: t('timelineTitle'), empty: t('timelineEmpty') }}
-        />
+        <Gantt tasks={tasks} labels={{ title: t('timelineTitle'), empty: t('timelineEmpty') }} />
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('mapTitle')}</h2>
         <MindMap nodes={nodes} labels={{ title: t('mapTitle'), empty: t('mapEmpty') }} />
       </section>
       <Documents
-        store={window.localStorage}
+        store={localAdapter()}
         storeKey={DOC_KEY}
         defaultTitle={t('docTitlePlaceholder')}
         labels={documentLabels}
