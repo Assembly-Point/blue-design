@@ -40,6 +40,12 @@ function ActionBtn({ t }: { t: Toast }) {
   );
 }
 
+/** "(2)" after the title when identical toasts folded together. */
+function Count({ t }: { t: Toast }) {
+  if (t.count < 2) return null;
+  return <span className="ml-1.5 font-normal tabular-nums opacity-70">({t.count})</span>;
+}
+
 function Countdown({ t, paused }: { t: Toast; paused?: boolean }) {
   if (!t.ms) return null;
   return (
@@ -115,7 +121,10 @@ export function ToastHost({
           >
             <LevelIcon level={t.level} />
             <p className="min-w-0 flex-1 text-sm">
-              <span className="font-semibold">{t.title}</span>
+              <span className="font-semibold">
+                {t.title}
+                <Count t={t} />
+              </span>
               {t.body && <span className={muted}> {t.body}</span>}
             </p>
             <ActionBtn t={t} />
@@ -127,9 +136,12 @@ export function ToastHost({
             role="status"
             className="pointer-events-auto relative flex w-full max-w-md items-center gap-3 overflow-hidden rounded-lg bg-[var(--ap-inverse,#27272a)] py-2 pr-2 pl-4 text-[var(--ap-on-inverse,#fafafa)] shadow-lg"
           >
-            <p className="min-w-0 flex-1 text-sm">{t.title}</p>
+            <p className="min-w-0 flex-1 text-sm">
+              {t.title}
+              <Count t={t} />
+            </p>
             <ActionBtn t={t} />
-            <Countdown t={t} paused={paused} />
+            <Countdown key={t.count} t={t} paused={paused} />
           </div>
         ) : (
           <div
@@ -142,7 +154,10 @@ export function ToastHost({
           >
             <LevelIcon level={t.level} className="mt-0.5 size-5" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold">{t.title}</p>
+              <p className="text-sm font-semibold">
+                {t.title}
+                <Count t={t} />
+              </p>
               {t.body && <p className={cx('text-sm', muted)}>{t.body}</p>}
               {t.action && (
                 <div className="mt-2">
@@ -151,7 +166,7 @@ export function ToastHost({
               )}
             </div>
             <Dismiss store={store} t={t} lang={lang} />
-            <Countdown t={t} paused={paused} />
+            <Countdown key={t.count} t={t} paused={paused} />
           </div>
         ),
       )}

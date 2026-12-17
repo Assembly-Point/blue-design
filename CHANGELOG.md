@@ -1,8 +1,24 @@
 # Changelog
 
 ## 2026-12-17
+- Language: the wiki header and menu now switch between French and English with a language button, and the wiki chrome is translated.
+  fr: Langue : l’en-tête et le menu du wiki basculent entre le français et l’anglais avec un bouton de langue, et l’interface du wiki est traduite.
+- Offline: saves are kept on this device first and sent to the cloud when the connection returns, so a dropped connection never loses work.
+  fr: Hors ligne : les enregistrements sont d’abord conservés sur cet appareil, puis envoyés au nuage au retour de la connexion, pour ne jamais perdre de travail.
+- Sign in: a Sign in with Google button and a Security panel (account, accounts on this browser, sessions and devices, sign out everywhere) are ready to mount.
+  fr: Connexion : un bouton Se connecter avec Google et un panneau Sécurité (compte, comptes sur cet appareil, sessions et appareils, déconnexion partout) sont prêts à être affichés.
+- About: new About, Credits, Brand and Licences pages under /about, plus Wiki and Developer docs index pages at /wiki and /docs.
+  fr: À propos : nouvelles pages À propos, Crédits, Marque et Licences sous /about, ainsi que les pages index Wiki et Documentation développeur à /wiki et /docs.
+- Icons: the vvd-icons set is available as a `VvdIcon` component (outline or filled, themed with the current colour).
+  fr: Icônes : le jeu vvd-icons est disponible sous forme de composant `VvdIcon` (contour ou plein, à la couleur du thème).
+- Notifications: identical toasts now stack into one with a count, like Saved (2), (3), and the timer restarts each time.
+  fr: Notifications : les messages identiques s’empilent en un seul avec un compteur, par exemple Enregistré (2), (3), et le délai repart à chaque fois.
 - Audio: a new sound library plays effects for clicks, hovers, scrolling and typing, generated on the fly or from sample files, with generated music, a narrator, and a mixer (Main, SFX, Music, Narrator) with EQ, reverb and rhythm sync. Try it in the demo under Audio.
   fr: Audio : nouvelle bibliothèque de sons pour les clics, survols, défilements et saisies, générés à la volée ou issus d’échantillons, avec musique générée, narrateur et console de mixage (Principal, Effets, Musique, Narrateur) dotée d’égaliseur, de réverbération et de synchro rythmique. À essayer dans la démo, sous Audio.
+- History: filter the timeline by step name and by date range (from and to).
+  fr: Historique : filtrer la liste par nom d’étape et par plage de dates (du et au).
+- Charts: a new 2D map shows regions shaded by value, with a table fallback and keyboard focus.
+  fr: Graphiques : nouvelle carte 2D qui colore les régions selon leur valeur, avec un tableau de secours et la navigation au clavier.
 - A new Comparisons page puts APDS next to shadcn/ui, MUI, Chakra UI and Ant Design, with what each is best at and where APDS is behind.
   fr: Nouvelle page Comparaisons qui met APDS à côté de shadcn/ui, MUI, Chakra UI et Ant Design, avec leurs forces et les retards d’APDS.
 - Dark themes: buttons and selected options now use a darker fill so white text is easy to read.

@@ -47,6 +47,31 @@ describe('toast store', () => {
     expect(onUndo).not.toHaveBeenCalled();
   });
 
+  it('folds identical toasts into one with a count and restarts the clock', () => {
+    const s = createToastStore();
+    const a = s.show({ title: 'Saved', ms: 1000 });
+    vi.advanceTimersByTime(800);
+    const b = s.show({ title: 'Saved', ms: 1000 });
+    s.show({ title: 'Saved', ms: 1000 });
+    expect(b).toBe(a);
+    expect(s.getState()).toHaveLength(1);
+    expect(s.getState()[0]?.count).toBe(3);
+    vi.advanceTimersByTime(900);
+    expect(s.getState()).toHaveLength(1);
+    vi.advanceTimersByTime(200);
+    expect(s.getState()).toHaveLength(0);
+  });
+
+  it('keeps different or actionable toasts apart', () => {
+    const s = createToastStore();
+    s.show({ title: 'A' });
+    s.show({ title: 'A', level: 'error' });
+    s.show({ title: 'A', body: 'x' });
+    s.undoable({ title: 'A', onUndo: () => {} });
+    s.undoable({ title: 'A', onUndo: () => {} });
+    expect(s.getState()).toHaveLength(5);
+  });
+
   it('manual dismiss does not commit', () => {
     const s = createToastStore();
     const onCommit = vi.fn();

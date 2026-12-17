@@ -15,6 +15,8 @@ export interface Toast {
   /** 0 keeps it until dismissed. */
   ms: number;
   at: number;
+  /** How many identical toasts folded into this one (shown as "(2)"). */
+  count: number;
   action?: ToastAction;
 }
 
@@ -85,6 +87,20 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
       return () => subs.delete(fn);
     },
     show({ level = 'info', title, body, ms = 4000, action, onExpire }) {
+      // Identical plain toasts fold into one with a count; ones with an action or expiry stay apart.
+      if (!action && !onExpire) {
+        const dup = items.find((x) => !x.action && x.level === level && x.title === title && x.body === body);
+        if (dup) {
+          const t = timers.get(dup.id);
+          if (t) clearTimeout(t);
+          timers.delete(dup.id);
+          set(items.map((x) => (x.id === dup.id ? { ...x, count: x.count + 1, ms, at: now() } : x)));
+          if (ms > 0 && !paused) arm(dup.id, ms);
+          else if (ms > 0) left.set(dup.id, ms);
+          else left.delete(dup.id);
+          return dup.id;
+        }
+      }
       const id = `t${++seq}`;
       if (onExpire) expire.set(id, onExpire);
       const wrapped = action && {
@@ -96,7 +112,7 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
           store.dismiss(id);
         },
       };
-      set([...items, { id, level, title, body, ms, at: now(), action: wrapped }]);
+      set([...items, { id, level, title, body, ms, at: now(), count: 1, action: wrapped }]);
       if (ms > 0 && !paused) arm(id, ms);
       else if (ms > 0) left.set(id, ms);
       return id;
