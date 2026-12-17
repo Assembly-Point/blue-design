@@ -9,6 +9,7 @@ export {
   useBackdrop,
 } from './backdrop';
 export { cn } from './cn';
+export { type CopyState, copyText, useCopy } from './clipboard';
 export { Dialog, type DialogProps } from './Dialog';
 export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
 export { Glass } from './Glass';

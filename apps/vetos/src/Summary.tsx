@@ -1,3 +1,4 @@
+import { copyText } from '@apds/ui';
 import {
   componentsOf,
   type ExportRow,
@@ -117,8 +118,7 @@ export function Summary({ variants, ui }: { variants: RegisteredVariant[]; ui: U
               type="button"
               className="v-btn"
               onClick={async () => {
-                await navigator.clipboard?.writeText(text());
-                setCopied(id);
+                if (await copyText(text())) setCopied(id);
               }}
             >
               <ClipboardCopy size={16} aria-hidden="true" />
