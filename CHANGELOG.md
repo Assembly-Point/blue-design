@@ -13,6 +13,8 @@
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
   fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
+- The Comparisons page has about 30 more live side-by-side demos: switch, tabs, toast, alert, confirm, sheet, resizable panels, data table, bar chart, donut, sparkline, stat tile, progress and heatmap against shadcn/ui, plus tabs, alert, table and progress against MUI, Ant Design and Chakra UI.
+  fr: La page Comparaisons compte une trentaine de démos côte à côte de plus : interrupteur, onglets, toast, alerte, confirmation, panneau, panneaux redimensionnables, tableau, graphiques, tuile de statistique, progression et carte thermique face à shadcn/ui, et onglets, alerte, tableau et progression face à MUI, Ant Design et Chakra UI.
 - Demo: four work-app examples at /design/demo/github (repo file tree and pull requests), /gmail (inbox with search and a reading pane), /sheets (spreadsheet grid with formulas) and /docs (document with a clickable outline).
   fr: Démo : quatre exemples d’applications de travail à /design/demo/github (arborescence du dépôt et demandes de fusion), /gmail (boîte de réception avec recherche et volet de lecture), /sheets (grille de calcul avec formules) et /docs (document avec plan cliquable).
 - Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @apds/ui, used on the Offline list demo).
