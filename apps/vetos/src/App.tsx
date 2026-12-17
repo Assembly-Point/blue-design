@@ -251,7 +251,7 @@ export function App() {
             className="v-split"
             defaultSize={18}
             min={10}
-            max={40}
+            max={30}
             start={
               <aside className="v-side" aria-label={say('components')}>
                 <Button

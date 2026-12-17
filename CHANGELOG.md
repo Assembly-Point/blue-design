@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Vetos now shows one design at a time with a short explanation, big Keep, Veto and Maybe buttons that stay in view, and moves to the next undecided one; display options are in a Display popup and comments are optional.
+  fr: Vetos montre un design à la fois avec une courte explication, de grands boutons Garder, Veto et Peut-être toujours visibles, et passe au suivant sans décision; les options d’affichage sont dans une fenêtre Affichage et les commentaires sont facultatifs.
 - Footer component with build version, time since build, commit and live app status.
   fr: Composant de pied de page avec version, temps écoulé depuis la compilation, commit et état de l’application.
 - Wiki: a new Audio page explains the sound library and lets you try the sounds and the mixer.
