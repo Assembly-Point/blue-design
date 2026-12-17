@@ -25,14 +25,8 @@ import { LabsSettingsPage } from './LabsSettings';
 import { Layout } from './Layout';
 import { Magic } from './Magic';
 import { NotFound } from './NotFound';
-<<<<<<< HEAD
 import { OnboardingSettingsPage } from './Onboarding';
-import { Components, Elements, Philosophy } from './pages';
-||||||| merged common ancestors
-import { Components, Elements, Philosophy } from './pages';
-=======
 import { Components, Elements } from './pages';
->>>>>>> origin/main
 import { Roadmap } from './Roadmap';
 import { Status } from './Status';
 import { Tests } from './TestsPage';
