@@ -1,5 +1,13 @@
-import { Button, MagicOutline, sparkleBurst, useMicLevel } from '@apds/ui';
-import { Mic, MicOff, Send, Sparkles } from 'lucide-react';
+import {
+  getAudio,
+  type Lang,
+  SpeechButton,
+  speechLabels,
+  speechLocale,
+  useSpeechRecognition,
+} from '@apds/audio';
+import { Button, Outline, sparkleBurst } from '@apds/ui';
+import { Send, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useAppT } from './catalog.app';
 
@@ -25,14 +33,23 @@ export function Assistant() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState('');
   const [focused, setFocused] = useState(false);
-  const [listening, setListening] = useState(false);
   const [thinking, setThinking] = useState(false);
-  const mic = useMicLevel(listening);
+  const [voiceReplies, setVoiceReplies] = useState(false);
+  const lang: Lang = (document.documentElement.lang || '').startsWith('en') ? 'en' : 'fr';
+  const labels = speechLabels(lang);
+  const speech = useSpeechRecognition({ lang: speechLocale(lang) });
   const box = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
+  // What was already typed before dictation started: the spoken words are added after it.
+  const typedBefore = useRef('');
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (speech.transcript) {
+      setText([typedBefore.current, speech.transcript].filter(Boolean).join(' '));
+    }
+  }, [speech.transcript]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: scroll whenever the thread changes
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -41,15 +58,22 @@ export function Assistant() {
   const send = (value: string) => {
     const q = value.trim();
     if (!q || thinking) return;
+    speech.stop();
     setMessages((m) => [...m, { id: nextId++, from: 'me', text: q }]);
     setText('');
-    setListening(false);
     setThinking(true);
+    const speakReply = voiceReplies;
     timer.current = window.setTimeout(() => {
       const reply = REPLIES[Math.floor(Math.random() * REPLIES.length)] as string;
       setMessages((m) => [...m, { id: nextId++, from: 'assistant', text: reply }]);
       setThinking(false);
+      if (speakReply) void getAudio().narrator.speak(reply, { lang: speechLocale(lang) });
     }, 1600);
+  };
+
+  const dictate = () => {
+    if (!speech.listening) typedBefore.current = text.trim();
+    speech.toggle();
   };
 
   const onSubmit = (e: FormEvent) => {
@@ -57,7 +81,7 @@ export function Assistant() {
     send(text);
   };
 
-  const magic = focused || listening || thinking;
+  const magic = focused || speech.listening || thinking;
   const hasText = text.trim().length > 0;
 
   return (
@@ -73,12 +97,7 @@ export function Assistant() {
         {messages.length === 0 && !thinking && (
           <div className="flex flex-wrap gap-2">
             {SUGGESTIONS.map((s) => (
-              <Button
-                key={s}
-                variant="pearl"
-                icon={<Sparkles className="size-4" />}
-                onClick={() => send(s)}
-              >
+              <Button key={s} pearl icon={<Sparkles className="size-4" />} onClick={() => send(s)}>
                 {s}
               </Button>
             ))}
@@ -105,7 +124,7 @@ export function Assistant() {
       </div>
 
       <form onSubmit={onSubmit} className="sticky bottom-4">
-        <MagicOutline active={magic} getLevel={listening && !mic.error ? mic.getLevel : undefined}>
+        <Outline active={magic}>
           <div className="apds-field flex items-end gap-2 rounded-apds border border-line bg-bg p-2">
             <Sparkles className="mt-2 ml-1 size-4 shrink-0 text-mute" aria-hidden />
             <textarea
@@ -114,7 +133,7 @@ export function Assistant() {
               value={text}
               aria-label={t('Demo.Assistant.Input.Label')}
               placeholder={
-                listening
+                speech.listening
                   ? t('Demo.Assistant.Input.Listening.Placeholder')
                   : t('Demo.Assistant.Input.Placeholder')
               }
@@ -129,17 +148,17 @@ export function Assistant() {
               }}
               className="apds-bare max-h-40 min-h-9 min-w-0 flex-1 resize-none border-0 bg-transparent py-2 text-sm text-fg outline-none [field-sizing:content] placeholder:text-mute"
             />
+            <SpeechButton speech={{ ...speech, toggle: dictate }} lang={lang} />
             <Button
               type="button"
-              variant={listening ? 'pearl' : 'ghost'}
-              aria-pressed={listening}
-              aria-label={
-                listening
-                  ? t('Demo.Assistant.Voice.Stop.Label')
-                  : t('Demo.Assistant.Voice.Start.Label')
-              }
-              icon={listening ? <MicOff className="size-4" /> : <Mic className="size-4" />}
-              onClick={() => setListening((v) => !v)}
+              variant="ghost"
+              pearl={voiceReplies}
+              aria-pressed={voiceReplies}
+              aria-label={labels.reply}
+              title={labels.reply}
+              className="size-11 min-h-11 min-w-11 p-0"
+              icon={voiceReplies ? <Volume2 className="size-5" /> : <VolumeX className="size-5" />}
+              onClick={() => setVoiceReplies((v) => !v)}
             />
             <Button
               type="submit"
@@ -154,14 +173,7 @@ export function Assistant() {
               }}
             />
           </div>
-        </MagicOutline>
-        {mic.error && (
-          <p className="m-0 mt-2 text-sm text-bad">
-            {mic.error === 'denied'
-              ? t('Demo.Assistant.Mic.Denied.Error')
-              : t('Demo.Assistant.Mic.Unavailable.Error')}
-          </p>
-        )}
+        </Outline>
       </form>
     </div>
   );

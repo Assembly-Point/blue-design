@@ -11,7 +11,7 @@ export const ROUTES = {
   '/design': [
     'elements',
     'components',
-    'magic',
+    'particles',
     'audio',
     'audio/microphone',
     'roadmap',
