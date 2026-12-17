@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-12-17
+- Footer component with build version, time since build, commit and live app status.
+  fr: Composant de pied de page avec version, temps écoulé depuis la compilation, commit et état de l’application.
+- Wiki: a new Audio page explains the sound library and lets you try the sounds and the mixer.
+  fr: Wiki : nouvelle page Audio qui explique la bibliothèque de sons et permet d’essayer les sons et la console de mixage.
 - Resizable sections: the split helper's keyboard steps and saved sizes are now tested, and the Demo's resizable section uses them.
   fr: Sections redimensionnables : les pas au clavier et les tailles mémorisées du séparateur sont maintenant testés, et la section redimensionnable de la Démo les utilise.
 - Right-click menus: the Demo page has a menu that opens at the pointer (or on long press), with submenus, keyboard navigation and Escape to return focus.
