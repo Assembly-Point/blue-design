@@ -9,7 +9,7 @@ import {
 import { NotificationBell, ToastHost } from '@apds/feedback';
 import { useLocale } from '@apds/i18n';
 import { Meta, pageMeta } from '@apds/meta';
-import { BuildBanner, BuildCi, SwUpdateBanner } from '@apds/shell';
+import { BuildBanner, BuildCi, MobileNav, type NavItem, SwUpdateBanner } from '@apds/shell';
 import { BlueLightFilter } from '@apds/tokens';
 import { Button, cn, Dialog, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
@@ -21,6 +21,10 @@ import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
 import { NAV, navLabel, navTree } from './nav';
 import { OnboardingGate } from './Onboarding';
+
+/** Pages on the phone bottom bar; the others wait in the More sheet. */
+const MOBILE_PINNED = ['/elements', '/components', '/roadmap', '/wiki'];
+
 import { pageEntries } from './paletteEntries';
 import { matchesShortcut } from './shortcutStore';
 
@@ -87,6 +91,14 @@ export function Layout() {
   }, [open]);
 
   const tree = navTree(t, locale === 'fr' ? 'fr' : 'en');
+  /** Phone bottom bar: the four most used pages, the rest of NAV in the More sheet. */
+  const mobileItems: NavItem[] = NAV.map((n) => ({
+    id: n.to,
+    label: navLabel(t, n),
+    icon: <n.Icon className="size-5" aria-hidden />,
+    pinned: MOBILE_PINNED.includes(n.to),
+  }));
+  const activePath = path.replace(/\/+$/, '') || '/';
 
   const commands: PaletteItem[] = [
     ...pageEntries(t).map((e) => ({
@@ -239,12 +251,12 @@ export function Layout() {
       />
       {/* The footer floats over the bottom of the page column; the page scrolls underneath and keeps clear of it. */}
       <div inert={open || undefined} className="relative flex min-w-0 flex-1 flex-col">
-        <main className="min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-32 md:pt-10 md:pb-24">
+        <main className="min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px)+1rem)] md:pt-10 md:pb-24">
           <div className="mx-auto max-w-[72rem]">
             <Outlet />
           </div>
         </main>
-        <div className="absolute inset-x-0 bottom-0 z-10">
+        <div className="absolute inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-10 md:bottom-0">
           <Footer
             lang={locale === 'fr' ? 'fr' : 'en'}
             healthUrl="/design/api/health"
@@ -254,6 +266,12 @@ export function Layout() {
           />
         </div>
       </div>
+      <MobileNav
+        items={mobileItems}
+        active={activePath}
+        onSelect={(id) => void navigate({ to: id })}
+        maxBar={4}
+      />
       <PaletteHost
         items={commands}
         placeholder={t('Site.Search.Placeholder')}
