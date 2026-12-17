@@ -1,11 +1,38 @@
-// Copies site/ to dist/design and stamps the build version and time.
-import { cpSync, rmSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+// Builds the wiki to dist/design and the demo to dist/design/demo, then stamps version.json.
 import { execSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { ROUTES } from './routes.mjs';
+import { build } from 'vite';
+
 rmSync('dist', { recursive: true, force: true });
-mkdirSync('dist', { recursive: true });
-cpSync('site', 'dist/design', { recursive: true });
+mkdirSync('dist/design', { recursive: true });
+
+// Order matters: the site build empties dist/design, the demo build adds dist/design/demo.
+for (const app of ['site', 'demo']) {
+  await build({ root: `apps/${app}`, configFile: `apps/${app}/vite.config.ts`, logLevel: 'warn' });
+}
+
+// The roadmap has one source of truth: site/roadmap.json.
+copyFileSync('site/roadmap.json', 'dist/design/roadmap.json');
+if (existsSync('site/404.html')) copyFileSync('site/404.html', 'dist/design/404.html');
+
+// Real paths without #: write one index.html per known route so the host serves them with 200,
+// and anything else falls to 404.html with a real 404 status.
+for (const [base, routes] of Object.entries(ROUTES)) {
+  const index = `dist${base}/index.html`;
+  if (!existsSync(index)) continue;
+  for (const r of routes) {
+    mkdirSync(`dist${base}/${r}`, { recursive: true });
+    copyFileSync(index, `dist${base}/${r}/index.html`);
+  }
+}
+
 let sha = 'dev';
-try { sha = execSync('git rev-parse --short HEAD').toString().trim(); } catch {}
+try {
+  sha = execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
+    .toString()
+    .trim();
+} catch {}
 const v = { sha, built: new Date().toISOString() };
 writeFileSync('dist/design/version.json', JSON.stringify(v));
 console.log(`built ${v.sha} at ${v.built}`);

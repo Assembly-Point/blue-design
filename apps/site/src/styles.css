@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "@apds/ui/theme.css";
+@source "../../../packages/ui/src";
+
+body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}

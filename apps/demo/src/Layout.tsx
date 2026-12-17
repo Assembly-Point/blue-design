@@ -1,0 +1,89 @@
+import {
+  Button,
+  type Command,
+  CommandPalette,
+  notify,
+  ThemeToggle,
+  Toaster,
+  useTheme,
+} from '@apds/ui';
+import { Link, Outlet, useNavigate } from '@tanstack/react-router';
+import { Bell, BookOpen, ListChecks, Moon, Shapes, WifiOff } from 'lucide-react';
+import { itemsStore } from './store';
+
+export function Layout() {
+  const navigate = useNavigate();
+  const toggleTheme = useTheme((s) => s.toggle);
+
+  const commands: Command[] = [
+    {
+      id: 'components',
+      label: 'Go to components',
+      icon: <Shapes className="size-4" />,
+      run: () => void navigate({ to: '/' }),
+    },
+    {
+      id: 'sync',
+      label: 'Go to offline list',
+      icon: <ListChecks className="size-4" />,
+      run: () => void navigate({ to: '/sync' }),
+    },
+    { id: 'theme', label: 'Toggle theme', icon: <Moon className="size-4" />, run: toggleTheme },
+    {
+      id: 'offline',
+      label: 'Toggle offline mode',
+      icon: <WifiOff className="size-4" />,
+      run: () => {
+        const s = itemsStore.getState();
+        s.setOnline(!s.online);
+      },
+    },
+    {
+      id: 'toast',
+      label: 'Show a notification',
+      icon: <Bell className="size-4" />,
+      run: () => notify({ kind: 'success', title: 'Hello from the palette' }),
+    },
+    {
+      id: 'wiki',
+      label: 'Open the wiki',
+      icon: <BookOpen className="size-4" />,
+      run: () => window.location.assign('/design/'),
+    },
+  ];
+
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-4xl flex-col gap-6 px-5 py-6">
+      <header className="flex flex-wrap items-center gap-2">
+        <span className="mr-2 flex items-center gap-2 font-semibold">
+          <i className="block size-4.5 rounded-full bg-acc" />
+          APDS demo
+        </span>
+        <Link to="/" className="no-underline" activeOptions={{ exact: true }}>
+          <Button variant="ghost" icon={<Shapes className="size-4" />}>
+            Components
+          </Button>
+        </Link>
+        <Link to="/sync" className="no-underline">
+          <Button variant="ghost" icon={<ListChecks className="size-4" />}>
+            Offline list
+          </Button>
+        </Link>
+        <a href="/design/" className="no-underline">
+          <Button variant="ghost" icon={<BookOpen className="size-4" />}>
+            Wiki
+          </Button>
+        </a>
+        <span className="ml-auto flex items-center gap-2 text-xs text-mute">
+          Ctrl+K
+          <ThemeToggle />
+        </span>
+      </header>
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <CommandPalette commands={commands} />
+      <Toaster />
+    </div>
+  );
+}

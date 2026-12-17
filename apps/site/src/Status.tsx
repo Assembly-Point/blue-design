@@ -1,0 +1,48 @@
+import { cn } from '@apds/ui';
+import { useHealth, useVersion } from './data';
+
+function Row({
+  ok,
+  pending,
+  name,
+  note,
+}: {
+  ok?: boolean;
+  pending?: boolean;
+  name: string;
+  note?: string;
+}) {
+  return (
+    <div className="flex items-center gap-2.5 border-b border-line py-3">
+      <span
+        className={cn('size-2.5 rounded-full', pending ? 'bg-mute' : ok ? 'bg-ok' : 'bg-bad')}
+        role="img"
+        aria-label={pending ? 'checking' : ok ? 'working' : 'down'}
+      />
+      {name}
+      <span className="ml-auto text-sm text-mute">{note}</span>
+    </div>
+  );
+}
+
+export function Status() {
+  const health = useHealth();
+  const version = useVersion();
+  const h = health.data;
+  const v = version.data;
+  return (
+    <>
+      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">Status</h1>
+      <p className="m-0 mb-7 text-[17px] text-mute">What is running right now.</p>
+      <Row
+        ok={!!v}
+        pending={version.isPending}
+        name="alderoberge.com/design"
+        note={v ? `build ${v.sha} · ${v.built.replace('T', ' ').slice(0, 16)} UTC` : undefined}
+      />
+      <Row ok={h?.ok} pending={health.isPending} name="API (Worker)" note="/design/api/health" />
+      <Row ok={h?.db} pending={health.isPending} name="Database (D1)" />
+      <Row ok={h?.kv} pending={health.isPending} name="Cache (KV)" />
+    </>
+  );
+}

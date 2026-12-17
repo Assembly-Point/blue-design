@@ -1,0 +1,28 @@
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+} from '@tanstack/react-router';
+import { Layout } from './Layout';
+import { NotFound } from './NotFound';
+import { Components, Elements, Philosophy, Systems } from './pages';
+import { Roadmap } from './Roadmap';
+import { Status } from './Status';
+
+const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });
+
+const page = (path: string, component: () => React.JSX.Element) =>
+  createRoute({ getParentRoute: () => rootRoute, path, component });
+
+const routeTree = rootRoute.addChildren([
+  page('/', Philosophy),
+  page('/philosophy', Philosophy),
+  page('/elements', Elements),
+  page('/components', Components),
+  page('/systems', Systems),
+  page('/roadmap', Roadmap),
+  page('/status', Status),
+]);
+
+// Real paths (no #): every page is a URL. The build writes one index.html per route and the Worker serves a real 404 for the rest.
+export const router = createRouter({ routeTree, basepath: '/design' });

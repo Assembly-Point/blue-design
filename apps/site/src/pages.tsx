@@ -1,0 +1,187 @@
+import { Button, Dropdown, Input } from '@apds/ui';
+import { Circle, Download, Plus, Search, Trash2 } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { type RoadmapItem, useRoadmap } from './data';
+
+const H1 = ({ children }: { children: ReactNode }) => (
+  <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">{children}</h1>
+);
+const Lead = ({ children }: { children: ReactNode }) => (
+  <p className="m-0 mb-7 text-[17px] text-mute">{children}</p>
+);
+const H2 = ({ children }: { children: ReactNode }) => (
+  <h2 className="mt-9 mb-2.5 text-xl font-semibold">{children}</h2>
+);
+
+type ShapeKind = 'circle' | 'square' | 'tri' | 'text';
+
+function Shape({ kind }: { kind: ShapeKind }) {
+  const base = 'size-14';
+  if (kind === 'circle') return <div className={`${base} rounded-full bg-acc`} />;
+  if (kind === 'square') return <div className={`${base} rounded-lg bg-ok`} />;
+  if (kind === 'tri')
+    return (
+      <div className={`${base} bg-warn`} style={{ clipPath: 'polygon(50% 6%,96% 92%,4% 92%)' }} />
+    );
+  return <div className={`${base} grid place-items-center text-3xl font-bold`}>Aa</div>;
+}
+
+function Card({ kind, title, text }: { kind: ShapeKind; title: string; text: string }) {
+  return (
+    <div className="rounded-apds border border-line bg-panel p-[18px]">
+      <Shape kind={kind} />
+      <h3 className="mt-3 mb-1 text-base font-semibold">{title}</h3>
+      <p className="m-0 text-sm text-mute">{text}</p>
+    </div>
+  );
+}
+
+const Grid = ({ children }: { children: ReactNode }) => (
+  <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3.5">{children}</div>
+);
+
+export function Philosophy() {
+  return (
+    <>
+      <H1>Computers should be our friends</H1>
+      <Lead>
+        One design system for every app we make: simple first, detail on demand, never in your way.
+      </Lead>
+      <blockquote className="my-6 border-l-[3px] border-acc py-1.5 pl-4 text-mute italic">
+        A quote from Ninajirachi goes here (waiting for the exact words).
+      </blockquote>
+      <H2>Principles</H2>
+      <Grid>
+        <Card kind="circle" title="Friendly" text="Warm, forgiving, never cold or hostile." />
+        <Card
+          kind="square"
+          title="Popups over page changes"
+          text="Stay where you are; open things on top."
+        />
+        <Card kind="tri" title="Icons everywhere" text="Every button and dropdown carries one." />
+        <Card
+          kind="circle"
+          title="Yours to shape"
+          text="Themes, scale, language, shortcuts, units."
+        />
+      </Grid>
+    </>
+  );
+}
+
+export function Elements() {
+  return (
+    <>
+      <H1>Elements</H1>
+      <Lead>The point is the only thing there ever is. Everything else is shaped from it.</Lead>
+      <Grid>
+        <Card
+          kind="circle"
+          title="Circle: the point"
+          text="The first shape. A person, an item, a status, a beginning."
+        />
+        <Card
+          kind="square"
+          title="Square: content"
+          text="Holds things: cards, panels, windows, cells."
+        />
+        <Card
+          kind="tri"
+          title="Triangle: direction"
+          text="Arrows, warnings, play, expand and collapse."
+        />
+        <Card
+          kind="text"
+          title="Text"
+          text="Labels and meaning, always legible, always translatable."
+        />
+        <Card kind="circle" title="Icon" text="A tiny picture that speaks first. From vvd-icons." />
+      </Grid>
+    </>
+  );
+}
+
+function RoadmapRows({ groups }: { groups: string[] }) {
+  const { data, isPending, isError } = useRoadmap();
+  if (isPending) return <p className="text-mute">Loading</p>;
+  if (isError) return <p className="text-bad">Could not load the roadmap.</p>;
+  return (
+    <>
+      {groups.map((g) => (
+        <section key={g}>
+          <H2>{g}</H2>
+          {data.items
+            .filter((i: RoadmapItem) => i.g === g)
+            .map((i) => (
+              <div key={i.t} className="flex items-center gap-2.5 border-b border-line py-3">
+                <span
+                  className={`rounded-full border border-line px-2.5 text-xs ${STATUS_COLOR[i.s]}`}
+                >
+                  {i.s}
+                </span>
+                {i.t}
+              </div>
+            ))}
+        </section>
+      ))}
+    </>
+  );
+}
+
+export const STATUS_COLOR = {
+  done: 'text-ok',
+  doing: 'text-acc',
+  next: 'text-warn',
+  later: 'text-mute',
+} as const;
+
+export function Components() {
+  return (
+    <>
+      <H1>Components</H1>
+      <Lead>
+        Buttons, dropdowns, inputs, menus: elements combined into one job. Live from @apds/ui.
+      </Lead>
+      <div className="flex flex-wrap items-center gap-3 rounded-apds border border-line bg-panel p-5">
+        <Button variant="primary" icon={<Plus className="size-4" />}>
+          Primary
+        </Button>
+        <Button icon={<Download className="size-4" />}>Secondary</Button>
+        <Button variant="ghost" icon={<Search className="size-4" />}>
+          Ghost
+        </Button>
+        <Button variant="danger" icon={<Trash2 className="size-4" />}>
+          Danger
+        </Button>
+        <Dropdown
+          label="Dropdown"
+          icon={<Circle className="size-4" />}
+          items={[
+            { id: 'a', label: 'First', icon: <Circle className="size-4" />, onSelect: () => {} },
+            { id: 'b', label: 'Second', icon: <Circle className="size-4" />, onSelect: () => {} },
+          ]}
+        />
+        <Input label="Input" icon={<Search className="size-4" />} placeholder="Type here" />
+      </div>
+      <p>
+        <a className="text-acc" href="/design/demo/">
+          Every component and the sync engine run in the demo.
+        </a>
+      </p>
+      <RoadmapRows groups={['Components']} />
+    </>
+  );
+}
+
+export function Systems() {
+  return (
+    <>
+      <H1>Systems</H1>
+      <Lead>
+        Groups of components, or groups of systems: settings, search, saves, history, the full app
+        shell.
+      </Lead>
+      <RoadmapRows groups={['Systems', 'App shell']} />
+    </>
+  );
+}

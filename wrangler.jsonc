@@ -15,14 +15,12 @@
     {
       "binding": "DB",
       "database_name": "apds",
-      // PLACEHOLDER: run `wrangler d1 create apds` and paste the real id here.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "4db0f795-d4cb-4f1c-a3ac-47f7eb5d231d",
       "migrations_dir": "worker/migrations"
     }
   ],
   "kv_namespaces": [
-    // PLACEHOLDER: run `wrangler kv namespace create CACHE` and paste the real id here.
-    { "binding": "CACHE", "id": "00000000000000000000000000000000" }
+    { "binding": "CACHE", "id": "bea16aad417d46eaa7158afcc324b6c8" }
   ],
   "observability": { "enabled": true }
 }

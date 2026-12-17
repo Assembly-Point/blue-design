@@ -1,0 +1,18 @@
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+} from '@tanstack/react-router';
+import { Layout } from './Layout';
+import { NotFound } from './NotFound';
+import { Showcase } from './Showcase';
+import { SyncDemo } from './SyncDemo';
+
+const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });
+
+const routeTree = rootRoute.addChildren([
+  createRoute({ getParentRoute: () => rootRoute, path: '/', component: Showcase }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/sync', component: SyncDemo }),
+]);
+
+export const router = createRouter({ routeTree, basepath: '/design/demo' });

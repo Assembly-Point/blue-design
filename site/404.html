@@ -19,5 +19,5 @@ const w=location.pathname.replace(/^\/design\/?/,'').replace(/\/$/,'').toLowerCa
 const d=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
 const s=pages.map(p=>[d(w,p[0]),p]).sort((a,b)=>a[0]-b[0]);
 const best=s[0][0]<=Math.max(3,w.length/2)?s[0][1][0]:null;
-document.getElementById('l').innerHTML=(best?`<a class="b best" href="/design/#${best}">Did you mean “${best}”?</a>`:'')+pages.map(p=>`<a class="b" href="/design/#${p[0]}">${p[1]}</a>`).join('');
+document.getElementById('l').innerHTML=(best?`<a class="b best" href="/design/${best}">Did you mean “${best}”?</a>`:'')+pages.map(p=>`<a class="b" href="/design/${p[0]}">${p[1]}</a>`).join('');
 </script></main></body></html>
