@@ -10,6 +10,7 @@
   "dependencies": {
     "@apds/adaptive": "*",
     "@apds/audio": "*",
+    "@apds/automations": "*",
     "@apds/charts": "*",
     "@apds/commands": "*",
     "@apds/core": "*",
