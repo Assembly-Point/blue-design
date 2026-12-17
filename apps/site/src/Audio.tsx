@@ -32,21 +32,22 @@ const SOUNDBOARD = ['click', 'tap', 'toggleOn', 'toggleOff'];
 
 const SOUNDS = ['open', 'close', 'success', 'error', 'bounce'];
 
-const BUSES: [string, string][] = [
-  ['Main', 'The master fader after everything else.'],
-  ['SFX', 'Clicks, scrolls, bounces: every sound effect.'],
-  ['Music', 'Generated music (Chill, Ambient, Pulse) or a looping sample.'],
-  ['Narrator', 'Spoken lines. SFX and music duck while it speaks.'],
-];
+// Bus and event names are identifiers from @apds/audio: only the descriptions are translated.
+const BUSES = [
+  ['Site.Audio.Bus.Main.Name', 'Site.Audio.Bus.Main.Text'],
+  ['Site.Audio.Bus.Sfx.Name', 'Site.Audio.Bus.Sfx.Text'],
+  ['Site.Audio.Bus.Music.Name', 'Site.Audio.Bus.Music.Text'],
+  ['Site.Audio.Bus.Narrator.Name', 'Site.Audio.Bus.Narrator.Text'],
+] as const;
 
-const EVENTS: [string, string][] = [
-  ['ui:click, ui:toggle, ui:hover', 'From attachDom(): buttons, links, switches and checkboxes.'],
-  ['ui:scroll', 'One tick every 90 px scrolled, louder when you scroll fast.'],
-  ['ui:type', 'Keys typed in an input or textarea.'],
-  ['notify:success, notify:error, notify:info', 'Emit these from toasts and notifications.'],
-  ['beat', 'Every beat while music or the metronome runs: { beat, bar, beatInBar }.'],
-  ['your:event', 'engine.map("your:event", "sound") plays any sound for any event.'],
-];
+const EVENTS = [
+  ['ui:click, ui:toggle, ui:hover', 'Site.Audio.Event.Ui.Text'],
+  ['ui:scroll', 'Site.Audio.Event.Scroll.Text'],
+  ['ui:type', 'Site.Audio.Event.Type.Text'],
+  ['notify:success, notify:error, notify:info', 'Site.Audio.Event.Notify.Text'],
+  ['beat', 'Site.Audio.Event.Beat.Text'],
+  ['your:event', 'Site.Audio.Event.Custom.Text'],
+] as const;
 
 export function Audio() {
   const audio = getAudio();
@@ -131,7 +132,7 @@ audio.update({ sync: '1/8', sfx: { send: [0.3, 0] } });`}</Code>
       <ul className="m-0 grid gap-2 p-0">
         {BUSES.map(([name, text]) => (
           <li key={name} className="list-none text-sm">
-            <b>{name}</b> <span className="text-mute">{text}</span>
+            <b>{t(name)}</b> <span className="text-mute">{t(text)}</span>
           </li>
         ))}
       </ul>
@@ -150,7 +151,7 @@ audio.update({ sync: '1/8', sfx: { send: [0.3, 0] } });`}</Code>
         {EVENTS.map(([k, v]) => (
           <div key={k} className="contents">
             <dt className="font-mono text-xs">{k}</dt>
-            <dd className="m-0 text-mute">{v}</dd>
+            <dd className="m-0 text-mute">{t(v)}</dd>
           </div>
         ))}
       </dl>
