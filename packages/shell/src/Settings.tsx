@@ -1,3 +1,16 @@
+/**
+ * Settings.tsx: the Settings window of every APDS app, with its sections and a search box.
+ *
+ * Context: each app has one place where people change how it looks, speaks and behaves. This is
+ * that place, the same in every app, so a user who learns it in one app knows it in the next. It
+ * is opened from the app chrome (see Layout.tsx) and reached by URL under /settings/*.
+ * What it implements: SettingsWindow shows the sections (appearance, performance, language,
+ * shortcuts, data, experimental, debug, about) as a side list on wide screens and as tabs on
+ * phones. Each section is built from the parts already in the shell and from @apds/tokens and
+ * @apds/adaptive. A search box filters every setting (searchSettings), and arrow keys move between
+ * sections. settingsIndex builds the searchable list from the message table.
+ * Gotcha: the section is kept in the URL, so a link to a section opens it directly.
+ */
 import { BatteryLeaf, PerformanceSettings } from '@apds/adaptive';
 import { ThemePicker } from '@apds/tokens';
 import {
@@ -8,10 +21,14 @@ import {
   Info,
   Keyboard,
   Languages,
+  Music,
   Palette,
+  RotateCcw,
   Search,
+  ShieldCheck,
   Terminal,
   Trash2,
+  UserRound,
 } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useMemo, useRef, useState } from 'react';
 import { About, type AboutProps } from './About';
@@ -22,8 +39,8 @@ import { useFlags } from './flags';
 import { type Lang, type MsgKey, useT } from './messages';
 import { Btn, Row, Switch } from './parts';
 import {
+  availableSections,
   nextIndex,
-  SECTION_IDS,
   type SectionId,
   type SettingEntry,
   searchSettings,
@@ -40,6 +57,9 @@ const ICONS: Record<SectionId, ReactNode> = {
   experimental: <FlaskConical size={16} />,
   debug: <Bug size={16} />,
   about: <Info size={16} />,
+  profile: <UserRound size={16} />,
+  audio: <Music size={16} />,
+  security: <ShieldCheck size={16} />,
 };
 
 export interface SettingsProps {
@@ -52,6 +72,11 @@ export interface SettingsProps {
   shortcuts?: { action: string; keys: string }[];
   exportSources?: readonly DataSource[];
   wipe?: WipeTargets;
+  /** App-supplied content. Replaces a built-in section, or adds one (profile, audio, security). */
+  extra?: Partial<Record<SectionId, ReactNode>>;
+  /** Sections that get a "reset this section" button. */
+  resettable?: readonly SectionId[];
+  onReset?: (s: SectionId) => void;
 }
 
 /** Index that feeds the search box. Labels come from the same messages as the UI. */
@@ -66,6 +91,9 @@ export function settingsIndex(t: (k: MsgKey) => string): SettingEntry[] {
     },
     { id: 'language', section: 'language', label: t('language'), keywords: 'français english' },
     { id: 'shortcuts', section: 'shortcuts', label: t('shortcuts'), keywords: 'keyboard clavier' },
+    { id: 'profile', section: 'profile', label: t('profile'), keywords: 'name nom avatar' },
+    { id: 'audio', section: 'audio', label: t('audio'), keywords: 'sound son volume music musique' },
+    { id: 'security', section: 'security', label: t('security'), keywords: 'session sign out' },
     { id: 'export', section: 'data', label: t('exportAll'), keywords: 'backup json' },
     { id: 'delete', section: 'data', label: t('deleteAll'), keywords: 'erase effacer' },
     { id: 'experimental', section: 'experimental', label: t('experimentalSwitch') },
@@ -80,7 +108,13 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
   const [flags, setFlag] = useFlags();
   const [exp, setExp] = useState(false);
   const [del, setDel] = useState(false);
+  const custom = p.extra?.[id];
+  if (custom !== undefined) return custom;
   switch (id) {
+    case 'profile':
+    case 'audio':
+    case 'security':
+      return null;
     case 'appearance':
       return <ThemePicker variant="list" locale={p.lang} />;
     case 'performance':
@@ -169,14 +203,15 @@ export function SettingsWindow(p: SettingsProps) {
   const t = useT();
   const [q, setQ] = useState('');
   const idx = useMemo(() => settingsIndex(t), [t]);
-  const hits = q.trim() ? searchSettings(idx, q) : [];
+  const ids = availableSections(Object.keys(p.extra ?? {}));
+  const hits = q.trim() ? searchSettings(idx.filter((e) => ids.includes(e.section)), q) : [];
   const nav = useRef<HTMLDivElement>(null);
   const onKey = (e: KeyboardEvent) => {
-    const i = SECTION_IDS.indexOf(p.section);
-    const n = nextIndex(e.key, i, SECTION_IDS.length);
+    const i = ids.indexOf(p.section);
+    const n = nextIndex(e.key, i, ids.length);
     if (n !== i) {
       e.preventDefault();
-      const next = SECTION_IDS[n] as SectionId;
+      const next = ids[n] as SectionId;
       p.onSection(next);
       nav.current?.querySelector<HTMLElement>(`[data-s="${next}"]`)?.focus();
     }
@@ -225,7 +260,7 @@ export function SettingsWindow(p: SettingsProps) {
       <div className="aps aps-set" data-variant="scroll">
         {search}
         {results}
-        {SECTION_IDS.map((id) => (
+        {ids.map((id) => (
           <section key={id} id={`set-${id}`} aria-labelledby={`h-${id}`}>
             <h3 className="aps-h" id={`h-${id}`}>
               {t(id as MsgKey)}
@@ -248,7 +283,7 @@ export function SettingsWindow(p: SettingsProps) {
           ref={nav}
           onKeyDown={onKey}
         >
-          {SECTION_IDS.map((id) => (
+          {ids.map((id) => (
             <Btn
               key={id}
               role="tab"
@@ -268,6 +303,13 @@ export function SettingsWindow(p: SettingsProps) {
         {results || (
           <>
             <h3 className="aps-h">{t(p.section as MsgKey)}</h3>
+            {p.onReset && p.resettable?.includes(p.section) && (
+              <Btn
+                icon={<RotateCcw size={16} />}
+                label={t('resetSection')}
+                onClick={() => p.onReset?.(p.section)}
+              />
+            )}
             <Section id={p.section} p={p} />
           </>
         )}

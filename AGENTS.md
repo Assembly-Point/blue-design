@@ -131,6 +131,7 @@ I paste each command into a fresh PowerShell window, so every command:
 - **Resizable sections (Alex, 2026-12-17):** every section shown on a page (side panels, inspector, lists next to details, dock) is resizable: drag divider, arrow keys, double-click to reset, size remembered per id, stacks on phones. Use `SplitPane` from @apds/ui. Example: the tree on /design/urls.
 - **Font (Alex, 2026-12-17):** Lexend is the default font, self-hosted via @fontsource-variable/lexend (no CDN). Monospace only for ids, paths and versions.
 - **Adaptive performance (Alex, 2026-12-17):** every app detects an underpowered device (low memory or cores, battery saver, slow connection, reduced-motion, sustained low fps) and switches to economy mode (battery and leaf icon): fewer animations, lighter 3D, lower pixel ratio, no heavy effects. Always visible, always reversible (Undo), user override wins. Module: packages/adaptive, part of performance with the perf panel and the 3D quality tiers.
+- **Accent (decided by Claude, Alex said "you decide", 2026-12-17):** mint (#7CF2C4 on dark, #0b6b4c on light) is the default accent: it is the Assembly Point green dot, so it ties the system to the brand and stays distinct from GitHub blue. Skins may override it.
 - **Run:** `cd "C:\Users\demersa\Documents\GitHub\apds"; node scripts/build.mjs; npx serve dist` (site at /design/)
 - **Check:** `npm run check`. Deploy: push to `main` (Deploy workflow, `wrangler deploy`, route `alderoberge.com/design*`).
 - **Changelog file:** `CHANGELOG.md`

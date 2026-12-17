@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { buildDefines } from '@apds/ui/build-info';
 import { stableMode } from '@apds/ui/stable-mode';
 import { defineConfig, type Plugin } from 'vite';
 
@@ -17,6 +18,7 @@ const roadmap = (): Plugin => ({
 
 export default defineConfig({
   base: '/design/',
+  define: buildDefines(new URL('./package.json', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
   plugins: [react(), tailwindcss(), stableMode(), roadmap()],
   build: { outDir: '../../dist/design', emptyOutDir: true },
   server: { port: 5174, proxy: { '/design/api': 'http://localhost:8787' } },

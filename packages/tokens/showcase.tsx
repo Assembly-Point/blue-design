@@ -1,3 +1,14 @@
+/**
+ * showcase.tsx: a page that shows every colour, size and control of @apds/tokens at once.
+ *
+ * Context: this is not an app. It is a reference for designers and developers, mounted from a dev
+ * page or from the vetoes review page, so the owner can see the whole look in one place, in light and
+ * dark, in every skin and at every text scale.
+ * What it implements: TokensShowcase lays out the colour roles (background, surfaces, text, accent,
+ * status colours), the sample controls, the blue-light filter (BlueLightFilter) and the variant
+ * list from variants.ts.
+ * Gotcha: it is for review only. Do not import it into a shipped app's routes.
+ */
 /* Tokens showcase (not an app). Mount <TokensShowcase /> from a dev page or the veto page. */
 import { BlueLightFilter } from './src/BlueLightFilter';
 import { type Locale, t } from './src/messages';

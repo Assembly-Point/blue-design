@@ -1,3 +1,16 @@
+/**
+ * messages.ts: the French and English text of the feedback kit (bell, inbox, toasts, confirms).
+ *
+ * Where it lives: packages/feedback. APDS UI text lives in message files, never hard-coded in
+ * the components, so the kit follows the language of the page it runs in.
+ *
+ * What it gives you: MSG is the table of keys, each with a fr and an en string (the French
+ * is written in Quebec French). currentLang() reads the page language, useLang(forced) is the
+ * hook that re-renders when it changes, and tr(key, lang) looks a string up.
+ *
+ * Worth knowing: add a key to MSG in both languages at once. A missing language would show an
+ * undefined string, and a native speaker should check any new French copy.
+ */
 import { useEffect, useState } from 'react';
 
 export type Lang = 'fr' | 'en';
@@ -42,6 +55,30 @@ export const MSG = {
   dismissAll: { fr: 'Tout fermer', en: 'Dismiss all' },
   more: { fr: 'de plus', en: 'more' },
   times: { fr: 'fois', en: 'times' },
+  pushLabel: { fr: 'Notifications système', en: 'System notifications' },
+  pushHint: {
+    fr: 'Recevoir une alerte même quand l’application est fermée.',
+    en: 'Get an alert even when the app is closed.',
+  },
+  pushOn: { fr: 'Activées', en: 'On' },
+  pushOff: { fr: 'Désactivées', en: 'Off' },
+  pushBusy: { fr: 'Un instant…', en: 'One moment…' },
+  pushDenied: {
+    fr: 'Bloquées. Autorisez-les dans les réglages du site du navigateur.',
+    en: 'Blocked. Allow them in the browser site settings.',
+  },
+  pushUnsupported: {
+    fr: 'Ce navigateur ne peut pas afficher de notifications système.',
+    en: 'This browser cannot show system notifications.',
+  },
+  pushUnconfigured: {
+    fr: 'Les notifications système ne sont pas encore configurées.',
+    en: 'System notifications are not set up yet.',
+  },
+  pushError: {
+    fr: 'Le réglage n’a pas pu être enregistré. Réessayez.',
+    en: 'The setting could not be saved. Try again.',
+  },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type MsgKey = keyof typeof MSG;

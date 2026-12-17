@@ -36,6 +36,7 @@
   --ap-chart-6: light-dark(#008a17, #0aac23);
   --ap-chart-7: light-dark(#6a4ce2, #9887ef);
   --ap-chart-8: light-dark(#ec4647, #eb6263);
+  --ap-chart-ink: #0b1220;
   --ap-chart-grid: light-dark(#e7e7e7, #303030);
   --ap-chart-axis: light-dark(#c2c2c2, #474747);
   --ap-chart-gap: var(--ap-surface);

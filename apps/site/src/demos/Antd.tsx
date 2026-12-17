@@ -1,5 +1,5 @@
 import { Button, Dropdown, Input } from '@apds/ui';
-import { Check, Copy, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Check, Copy, Pencil, Plus } from 'lucide-react';
 import { useState } from 'react';
 import './antd-look.css';
 import { Chakra } from './Chakra';

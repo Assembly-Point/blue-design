@@ -1,3 +1,14 @@
+/**
+ * crossQuestions.ts: the 22 questions every variant must answer for the whole family of apps.
+ *
+ * Where it lives: apps/vetos/src, read by CrossApp.tsx. The questions themselves come from the
+ * synthesis document (docs/SYNTHESIS.md, section 3).
+ * Problem: the same component is used by many apps, and a variant can look fine in one while
+ * breaking another. A shared checklist makes the review consistent from one variant to the next.
+ * What it does: exports the list of questions. Each has a stable id, cross/01 to cross/22, used
+ * as the key of every saved answer.
+ * Gotcha: keep the ids stable even when wording changes. Renumbering would orphan answers already saved.
+ */
 /** The 22 cross-app questions from docs/SYNTHESIS.md section 3. Ids are stable: cross/01 to cross/22. */
 export interface CrossQuestion {
   id: string;

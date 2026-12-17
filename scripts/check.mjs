@@ -31,6 +31,7 @@ for (const script of [
   'scripts/check-tokens.mjs',
   'scripts/check-exports.mjs',
   'scripts/check-layers.mjs',
+  'scripts/check-requirements.mjs',
 ]) {
   const r = spawnSync(process.execPath, [script], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);

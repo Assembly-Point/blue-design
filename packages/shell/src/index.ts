@@ -36,6 +36,7 @@ export { resizePanel, sizeForWidth, type TabDef, visibleTabs } from './layout-ma
 export { type Lang, LangContext, messages, useT } from './messages';
 export { effectiveGain, loadMixer, type MixerState, saveMixer } from './mixer';
 export { DockTabs, MobileNav, type NavItem, type TabItem, Tabs } from './Nav';
+export { type NotFoundRoute, SmartNotFound, suggestRoutes } from './NotFound';
 export { Btn, Row, Switch } from './parts';
 export { SecurityPanel } from './SecurityPanel';
 export { type SettingsProps, SettingsWindow, settingsIndex } from './Settings';
@@ -47,5 +48,14 @@ export {
   sectionFromSearch,
   withSection,
 } from './settings-nav';
+export {
+  type BuildPayload,
+  buildCiFetcher,
+  ciFromBuild,
+  fetchBuildSha,
+  isNewBuild,
+} from './build-live';
+export { BuildBanner, BuildCi } from './LiveBuild';
+export { NewBuildBanner } from './NewBuildBanner';
 export { UpdateChangelog, UpdatePill, UpdateStrip, useNewVersion } from './Update';
 export { fetchVersion, isNewer, type VersionInfo } from './version';

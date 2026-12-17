@@ -89,7 +89,7 @@ export function Assistant() {
             key={m.id}
             className={
               m.from === 'me'
-                ? 'max-w-[85%] self-end rounded-apds bg-acc px-3.5 py-2 text-sm text-acc-fg'
+                ? 'max-w-[85%] self-end rounded-apds bg-acc-solid px-3.5 py-2 text-sm text-acc-fg'
                 : 'max-w-[85%] self-start rounded-apds border border-line bg-panel px-3.5 py-2 text-sm'
             }
           >

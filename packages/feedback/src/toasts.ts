@@ -1,3 +1,17 @@
+/**
+ * toasts.ts: the short messages that pop up for a few seconds ("Saved", "Deleted, Undo?").
+ *
+ * Where it lives: packages/feedback. announce() feeds this store, and ToastHost.tsx draws the
+ * toasts on screen. Toasts are for quick feedback; anything the person must read later goes
+ * to the notification store (store.ts) too.
+ *
+ * What it gives you: createToastStore(now) returns a store with add (ToastInput), dismiss and
+ * getState()/subscribe() for React. A toast can carry one action button, such as Undo or Open
+ * (ToastAction). The store keeps at most MAX_TOASTS (20) at once, dropping the oldest.
+ *
+ * Worth knowing: the clock is passed in as now (default Date.now), so a test can control time
+ * and check when a toast expires without waiting.
+ */
 import type { Level } from './store';
 
 export interface ToastAction {

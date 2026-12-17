@@ -1,3 +1,13 @@
+/**
+ * CrossApp.tsx: the cross-app questions panel of Vetos, asking how a variant fits every app at once.
+ *
+ * Where it lives: apps/vetos/src, a section of App.tsx, fed by CROSS_QUESTIONS in crossQuestions.ts.
+ * Problem: a component that looks right in one app can break the others (Folding, Hexalt, Storage,
+ * and so on). Before a veto is final, the reviewer should answer the same questions for every app.
+ * What it does: lists the questions one by one, lets the reviewer answer each, and keeps the
+ * open question in the URL through the set callback, so the same question reopens from a link.
+ * Gotcha: question ids (cross/01 to cross/22) are the keys of saved answers. Never renumber them.
+ */
 import { Button } from '@apds/ui';
 import { Check, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';

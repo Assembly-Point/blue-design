@@ -1,12 +1,14 @@
 import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { announce, NotificationBell, ToastHost } from '@apds/feedback';
+import { BuildBanner, BuildCi } from '@apds/shell';
 import { BlueLightFilter, useTheme } from '@apds/tokens';
 import { Button, Footer, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate } from '@tanstack/react-router';
 import {
   Bell,
   BookOpen,
+  CalendarRange,
   ListChecks,
   Moon,
   Search,
@@ -102,6 +104,11 @@ export function Layout() {
             Audio
           </Button>
         </Link>
+        <Link to="/data" className="no-underline">
+          <Button variant="ghost" icon={<CalendarRange className="size-4" />}>
+            Data
+          </Button>
+        </Link>
         <a href="/design/" className="no-underline">
           <Button variant="ghost" icon={<BookOpen className="size-4" />}>
             Wiki
@@ -116,6 +123,7 @@ export function Layout() {
           >
             <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
           </Button>
+          <BuildCi />
           <EconomyButton />
           <NotificationBell />
           <ThemeToggle />
@@ -130,6 +138,7 @@ export function Layout() {
         links={[{ label: 'Changelog', href: '/design/changelog' }]}
       />
       <PaletteHost items={commands} />
+      <BuildBanner />
       <ToastHost />
       <BlueLightFilter />
     </div>
