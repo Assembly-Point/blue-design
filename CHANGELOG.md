@@ -2,9 +2,20 @@
 
 - The Philosophy and Systems pages are gone: the Components page shows the live components, and system progress (with its progress bars) now lives on the Roadmap. Old links still work.
   fr: Les pages Philosophie et Systèmes n’existent plus : la page Composants montre les composants en direct, et l’avancement des systèmes (avec ses barres) est maintenant dans la feuille de route. Les anciens liens fonctionnent toujours.
+- A side panel folder that has its own page (About) is now a link: click it to open the page and unfold it, with no duplicate entry inside.
+  fr: Un dossier du panneau latéral qui a sa propre page (À propos) est maintenant un lien : un clic ouvre la page et déplie le dossier, sans doublon à l’intérieur.
 
 - Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
   fr: La documentation et les démos en direct forment maintenant une seule application : les démos s’ouvrent depuis le panneau latéral, avec le même menu, la même recherche et le même thème.
+
+- Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
+  fr: La documentation et les démos en direct forment maintenant une seule application : les démos s’ouvrent depuis le panneau latéral, avec le même menu, la même recherche et le même thème.
+
+- Charts: axis labels and values are now readable in dark mode.
+  fr: Graphiques : les étiquettes des axes et les valeurs sont maintenant lisibles en mode sombre.
+
+- Mixer: new Routing view draws the channels, the two effect sends and the main bus as nodes joined by cables, like FL Studio. Drag a cable's knob to set its level, click it to connect or cut, or drag from a node's dot to another node to patch them.
+  fr: Mélangeur : une nouvelle vue Routage dessine les canaux, les deux départs d'effets et le bus principal comme des nœuds reliés par des câbles, comme dans FL Studio. Glissez le bouton d'un câble pour régler son niveau, cliquez pour le brancher ou le couper, ou glissez d'un point de sortie vers un autre nœud pour les relier.
 
 - Every demo page (including 3D), Tests, Credits, Brand, Licences and the settings pages are now in the side panel and the search palette.
   fr: Toutes les pages de la démo (dont la 3D), Tests, Crédits, Marque, Licences et les réglages sont maintenant dans le panneau latéral et la recherche.

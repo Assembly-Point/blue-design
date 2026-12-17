@@ -9,15 +9,15 @@
 import { type KeyboardEvent, type ReactNode, useRef } from 'react';
 import { cn } from './cn';
 
-export interface TabItem {
+export interface LineTabItem {
   id: string;
   label: string;
   icon?: ReactNode;
   disabled?: boolean;
 }
 
-export interface TabsProps {
-  tabs: TabItem[];
+export interface LineTabsProps {
+  tabs: LineTabItem[];
   value: string;
   onChange: (id: string) => void;
   /** Accessible name of the tab list. Required. */
@@ -28,7 +28,7 @@ export interface TabsProps {
 export const tabId = (id: string) => `tab-${id}`;
 export const tabPanelId = (id: string) => `tabpanel-${id}`;
 
-export function Tabs({ tabs, value, onChange, label, className }: TabsProps) {
+export function LineTabs({ tabs, value, onChange, label, className }: LineTabsProps) {
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
   const enabled = tabs.filter((t) => !t.disabled);
 
@@ -48,6 +48,7 @@ export function Tabs({ tabs, value, onChange, label, className }: TabsProps) {
     if (next < 0) return;
     e.preventDefault();
     const t = enabled[next];
+    if (!t) return;
     onChange(t.id);
     refs.current[t.id]?.focus();
   };

@@ -103,12 +103,14 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
       leafT('/wiki'),
       leafT('/docs'),
       leafT('/blog'),
-      folder('about', tr('Site.Page.About.Title'), Info, [
-        leafT('/about'),
-        page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
-        page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
-        page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
-      ]),
+      {
+        ...folder('about', tr('Site.Page.About.Title'), Info, [
+          page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
+          page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
+          page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
+        ]),
+        href: '/about',
+      },
       folder('settings', tr('Site.Nav.Settings.Label'), Settings, [
         page('/settings/appearance', tr('Site.Palette.Appearance.Title'), Palette),
         page('/settings/audio', tr('Site.Palette.Audio.Title'), Volume2),
