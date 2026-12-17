@@ -1,7 +1,7 @@
 /**
- * SystemsPage.tsx: the /systems page, the full task tree of APDS with a progress bar at every level.
+ * SystemsPage.tsx: the system progress tree shown on the /roadmap page, the full task tree of APDS with a progress bar at every level.
  *
- * Where it lives: apps/site/src, the /systems route. The tree is the `c` (children) field of site/roadmap.json.
+ * Where it lives: apps/site/src, shown by Roadmap.tsx. The tree is the `c` (children) field of site/roadmap.json.
  * Problem: "how far along is the whole system?" needs an answer that adds up. A flat list hides
  * which parts are blocked, and a single percentage hides the detail.
  * What it does: shows the tasks as a nested tree you can expand and collapse, with a bar per task
@@ -289,22 +289,6 @@ export function SystemsProgress() {
           </section>
         );
       })}
-    </>
-  );
-}
-
-export function Systems() {
-  const t = usePagesT();
-  const site = useSiteT();
-  return (
-    <>
-      <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
-        {site('Site.Page.Systems.Title')}
-      </h1>
-      <p className="m-0 mb-7 max-w-[48rem] text-[1.0625rem] text-mute">
-        {t('Site.Systems.Description')}
-      </p>
-      <SystemsProgress />
     </>
   );
 }

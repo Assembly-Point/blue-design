@@ -16,18 +16,25 @@ import { Audio } from './Audio';
 import { Blog } from './Blog';
 import { BlogPostPage } from './BlogPost';
 import { Comparisons } from './Comparisons';
+import { DeveloperToolsPage } from './DeveloperTools';
 import { Docs, Wiki } from './Docs';
 import { TopicPage } from './DocTopicPage';
+import { demoRoutes } from './demo/routes';
 import { ALL_TOPICS, topicPath } from './docTopics';
+import { LabsSettingsPage } from './LabsSettings';
 import { Layout } from './Layout';
 import { Magic } from './Magic';
+import { Microphone } from './Microphone';
 import { NotFound } from './NotFound';
-import { Components, Elements, Philosophy } from './pages';
+import { OnboardingSettingsPage } from './Onboarding';
+import { Components, Elements } from './pages';
 import { Roadmap } from './Roadmap';
+import { SectionPage } from './SectionPage';
 import { Status } from './Status';
-import { Systems } from './SystemsPage';
 import { Tests } from './TestsPage';
 import { Urls } from './Urls';
+
+const SECTION_IDS = ['design', 'layers', 'reference', 'project', 'help', 'settings'];
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });
 
@@ -35,13 +42,12 @@ const page = (path: string, component: () => React.JSX.Element) =>
   createRoute({ getParentRoute: () => rootRoute, path, component });
 
 const routeTree = rootRoute.addChildren([
-  page('/', Philosophy),
-  page('/philosophy', Philosophy),
+  page('/', Elements),
   page('/elements', Elements),
   page('/components', Components),
-  page('/systems', Systems),
   page('/magic', Magic),
   page('/audio', Audio),
+  page('/audio/microphone', Microphone),
   page('/roadmap', Roadmap),
   page('/status', Status),
   page('/tests', Tests),
@@ -53,10 +59,15 @@ const routeTree = rootRoute.addChildren([
   page('/about/licenses', Licenses),
   page('/settings/appearance', () => <AppearanceSettingsPage />),
   page('/settings/audio', () => <AudioSettingsPage />),
+  page('/settings/experimental', LabsSettingsPage),
+  page('/about/developer', DeveloperToolsPage),
+  page('/settings/onboarding', () => <OnboardingSettingsPage />),
   page('/wiki', Wiki),
   page('/docs', Docs),
   page('/blog', Blog),
   page('/blog/$slug', BlogPostPage),
+  ...SECTION_IDS.map((id) => page(`/section/${id}`, () => <SectionPage id={id} />)),
+  ...demoRoutes(rootRoute),
   ...ALL_TOPICS.map((topic) => page(`/${topicPath(topic)}`, () => <TopicPage topic={topic} />)),
 ]);
 

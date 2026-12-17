@@ -1,7 +1,7 @@
 /**
- * build.mjs: builds the wiki and the demo into dist, then stamps the version
- * This script produces the folder the Worker serves: the wiki goes to dist/design and the demo to dist/design/demo.
- * The order matters: the site build empties dist/design, so the demo is built afterwards and added on top.
+ * build.mjs: builds the one app (docs and live demos) and the builder into dist, then stamps the version
+ * This script produces the folder the Worker serves: the site, which holds the docs and the demos, goes to dist/design.
+ * The order matters: the site build empties dist/design, so the builder is built afterwards and added on top.
  * It reads the routes from routes.mjs so the static pages match the app's URLs.
  * At the end it writes dist/design/version.json, the file the version display reads.
  * Run it through npm run build, which the deploy and the Playwright tests both rely on.
@@ -17,8 +17,8 @@ import { seoFiles } from './seo-files.mjs';
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/design', { recursive: true });
 
-// Order matters: the site build empties dist/design, the demo build adds dist/design/demo.
-for (const app of ['site', 'demo', 'builder']) {
+// Order matters: the site build empties dist/design, the builder build adds dist/design/builder.
+for (const app of ['site', 'builder']) {
   await build({ root: `apps/${app}`, configFile: `apps/${app}/vite.config.ts`, logLevel: 'warn' });
 }
 

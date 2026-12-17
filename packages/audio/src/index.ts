@@ -10,4 +10,5 @@ export { AudioSettingsPage } from './AudioSettingsPage';
 export { audioMessages, type Lang } from './catalog';
 export * from './core';
 export { getAudio, useAudioEvent, useAudioSettings, useUiSounds } from './hooks';
+export { MicrophonePanel, useMic } from './MicrophonePanel';
 export { AudioMixer } from './Mixer';

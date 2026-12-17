@@ -207,6 +207,12 @@ export class AudioEngine {
     return this.graph?.buses[bus].input ?? null;
   }
 
+  /** Where an outside source (the microphone) connects to reach the master: master EQ, main fader and compressor. */
+  masterInput(): AudioNode | null {
+    this.ensure();
+    return this.graph?.mix ?? null;
+  }
+
   // ---- sounds ----
 
   register(name: string, def: SoundDef) {

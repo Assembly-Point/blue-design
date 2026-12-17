@@ -165,7 +165,7 @@ export function ToastHost({
             role={t.level === 'error' ? 'alert' : 'status'}
             className={cx(
               surface,
-              'apds-toast pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg p-3 shadow-lg sm:w-80 sm:max-w-[92vw]',
+              'apds-toast pointer-events-auto relative flex min-w-64 w-full items-start gap-3 overflow-hidden rounded-lg p-3 shadow-lg sm:w-80 sm:max-w-[92vw]',
             )}
           >
             <Pulse key={t.count} t={t} />

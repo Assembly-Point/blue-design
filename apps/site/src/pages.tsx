@@ -1,20 +1,18 @@
 /**
- * pages.tsx: the four main "layer" pages of the wiki (Philosophy, Elements, Components, Systems) in one file.
+ * pages.tsx: the two "layer" pages of the wiki (Elements, Components) in one file.
  *
  * Where it lives: apps/site/src, the routes for those four layers in router.tsx.
- * Problem: APDS is taught in four layers, from principles down to whole systems. Each page must
+ * Problem: APDS is taught in layers, from basic shapes up to components. Each page must
  * teach its layer with live examples, not only text, and keep the same look.
- * What it does: Philosophy states the principles, Elements shows the basic shapes and icons,
- * Components shows the variants, and Systems shows how the pieces combine. Each page reads the
- * roadmap for its status badges (STATUS_COLOR gives the colour of each status).
+ * What it does: Elements shows the basic shapes and icons, Components shows the live components.
+ * STATUS_COLOR gives the colour of each roadmap status; system progress lives on the Roadmap page.
  * Gotcha: the status colours are shared with the Roadmap, so change STATUS_COLOR in one place only.
  */
 import { Button, Dropdown, Input, SpinnerGallery } from '@apds/ui';
-import { Circle, Download, Plus, Quote, Search, Trash2 } from 'lucide-react';
+import { Circle, Download, Plus, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ComponentGallery } from './ComponentGallery';
 import { useWikiT, type WikiKey } from './catalog.wiki';
-import { type RoadmapItem, useRoadmap } from './data';
 import { useSiteT } from './i18n';
 import { SpecCatalog } from './SpecCatalog';
 
@@ -57,63 +55,6 @@ const Grid = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3.5">{children}</div>
 );
 
-export function Philosophy() {
-  const t = useWikiT();
-  return (
-    <>
-      <H1>{t('Site.Layers.Philosophy.Hero.Title')}</H1>
-      <Lead>{t('Site.Layers.Philosophy.Hero.Description')}</Lead>
-      <figure
-        className="my-6 flex max-w-[48rem] items-center gap-3 rounded-apds border border-dashed border-line px-4 py-3 text-mute"
-        aria-label={t('Site.Layers.Philosophy.Quote.Label')}
-      >
-        <Quote className="size-5 shrink-0" aria-hidden />
-        <figcaption className="text-sm italic">
-          {t('Site.Layers.Philosophy.Quote.Empty')}
-        </figcaption>
-      </figure>
-      <H2>{t('Site.Layers.Philosophy.Principles.Title')}</H2>
-      <Grid>
-        <Card
-          kind="circle"
-          title={t('Site.Layers.Philosophy.Principles.Friendly.Title')}
-          text={t('Site.Layers.Philosophy.Principles.Friendly.Description')}
-        />
-        <Card
-          kind="square"
-          title={t('Site.Layers.Philosophy.Principles.Popups.Title')}
-          text={t('Site.Layers.Philosophy.Principles.Popups.Description')}
-        />
-        <Card
-          kind="tri"
-          title={t('Site.Layers.Philosophy.Principles.Icons.Title')}
-          text={t('Site.Layers.Philosophy.Principles.Icons.Description')}
-        />
-        <Card
-          kind="circle"
-          title={t('Site.Layers.Philosophy.Principles.Shape.Title')}
-          text={t('Site.Layers.Philosophy.Principles.Shape.Description')}
-        />
-        <Card
-          kind="square"
-          title={t('Site.Layers.Philosophy.Principles.Resize.Title')}
-          text={t('Site.Layers.Philosophy.Principles.Resize.Description')}
-        />
-        <Card
-          kind="text"
-          title={t('Site.Layers.Philosophy.Principles.Font.Title')}
-          text={t('Site.Layers.Philosophy.Principles.Font.Description')}
-        />
-        <Card
-          kind="tri"
-          title={t('Site.Layers.Philosophy.Principles.Performance.Title')}
-          text={t('Site.Layers.Philosophy.Principles.Performance.Description')}
-        />
-      </Grid>
-    </>
-  );
-}
-
 export function Elements() {
   const t = useWikiT();
   const site = useSiteT();
@@ -151,34 +92,6 @@ export function Elements() {
       <H2>{t('Site.Layers.Elements.Spinners.Title')}</H2>
       <SpinnerGallery />
       <SpecCatalog layer="element" />
-    </>
-  );
-}
-
-function RoadmapRows({ groups }: { groups: string[] }) {
-  const t = useWikiT();
-  const { data, isPending, isError } = useRoadmap();
-  if (isPending) return <p className="text-mute">{t('Site.Layers.Roadmap.Loading')}</p>;
-  if (isError) return <p className="text-bad">{t('Site.Layers.Roadmap.Error')}</p>;
-  return (
-    <>
-      {groups.map((g) => (
-        <section key={g}>
-          <H2>{g}</H2>
-          {data.items
-            .filter((i: RoadmapItem) => i.g === g)
-            .map((i) => (
-              <div key={i.t} className="flex items-center gap-2.5 border-b border-line py-3">
-                <span
-                  className={`rounded-full border border-line px-2.5 text-xs ${STATUS_COLOR[i.s]}`}
-                >
-                  {i.s}
-                </span>
-                {i.t}
-              </div>
-            ))}
-        </section>
-      ))}
     </>
   );
 }
@@ -263,19 +176,6 @@ export function Components() {
           {t('Site.Layers.Components.Demo.Action')}
         </a>
       </p>
-      <RoadmapRows groups={['Components']} />
-    </>
-  );
-}
-
-export function Systems() {
-  const t = useWikiT();
-  const site = useSiteT();
-  return (
-    <>
-      <H1>{site('Site.Page.Systems.Title')}</H1>
-      <Lead>{t('Site.Layers.Systems.Hero.Description')}</Lead>
-      <RoadmapRows groups={['Systems', 'App shell']} />
     </>
   );
 }

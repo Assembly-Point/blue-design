@@ -11,7 +11,7 @@
  */
 
 import { BuildBanner } from '@apds/shell';
-import { Footer } from '@apds/ui';
+import { Footer, SplitPane } from '@apds/ui';
 import { Info, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Canvas } from './Canvas';
@@ -20,6 +20,7 @@ import { type MsgKey, useT } from './catalog';
 import { downloadHtml } from './export';
 import { Inspector } from './Inspector';
 import { Layers } from './Layers';
+import type { BNode } from './model';
 import { Palette } from './Palette';
 import { loadProject, saveProject } from './persist';
 import { openPreview } from './preview';
@@ -27,12 +28,18 @@ import { useBuilder } from './store';
 import { Toolbar } from './Toolbar';
 import { tokenVars } from './tokens';
 
+/** Fills the body and gives the panes a height to scroll in. */
+const SPLIT = 'h-full md:[grid-template-rows:minmax(0,1fr)]';
+
 export const SHORTCUTS: [string, MsgKey][] = [
   ['Ctrl+Z', 'Builder.Shortcuts.Undo.Label'],
   ['Ctrl+Shift+Z or Ctrl+Y', 'Builder.Shortcuts.Redo.Label'],
   ['Delete or Backspace', 'Builder.Shortcuts.DeleteSelection.Label'],
   ['Ctrl+D', 'Builder.Shortcuts.Duplicate.Label'],
-  ['Ctrl+C, Ctrl+V', 'Builder.Shortcuts.CopyPaste.Label'],
+  ['Ctrl+C, Ctrl+X, Ctrl+V', 'Builder.Shortcuts.CopyPaste.Label'],
+  ['Ctrl+G', 'Builder.Shortcuts.WrapStack.Label'],
+  ['Ctrl+A', 'Builder.Shortcuts.SelectFirst.Label'],
+  ['Tab, Shift+Tab', 'Builder.Shortcuts.SelectNext.Label'],
   ['Arrow keys', 'Builder.Shortcuts.Nudge.Label'],
   ['[ and ]', 'Builder.Shortcuts.Order.Label'],
   ['Escape', 'Builder.Shortcuts.Deselect.Label'],
@@ -48,6 +55,8 @@ const KEY_NAME: Record<string, MsgKey> = {
   'Right click': 'Builder.Shortcuts.RightClick.Keys',
 };
 
+const flat = (ns: BNode[]): BNode[] => ns.flatMap((n) => [n, ...flat(n.children)]);
+
 function useShortcuts(onHelp: () => void) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -62,8 +71,17 @@ function useShortcuts(onHelp: () => void) {
       else if (mod && k === 'y') st.redo();
       else if (mod && k === 'd' && sel) st.duplicate(sel);
       else if (mod && k === 'c' && sel) st.copy(sel);
+      else if (mod && k === 'x' && sel) st.cut(sel);
       else if (mod && k === 'v') st.paste();
-      else if (mod && k === 'e') downloadHtml(st.project);
+      else if (mod && k === 'g' && sel) st.wrapInStack(sel);
+      else if (mod && k === 'a') st.select(flat(st.project.root)[0]?.id ?? null);
+      else if (k === 'tab' && !mod) {
+        const ids = flat(st.project.root).map((n) => n.id);
+        const at = sel ? ids.indexOf(sel) : -1;
+        const next = ids[(at + (e.shiftKey ? -1 : 1) + ids.length) % ids.length];
+        if (!ids.length) handled = false;
+        else st.select(next ?? null);
+      } else if (mod && k === 'e') downloadHtml(st.project);
       else if (mod && e.shiftKey && k === 'p') openPreview();
       else if ((k === 'delete' || k === 'backspace') && sel) st.remove(sel);
       else if (k === 'escape') st.select(null);
@@ -122,7 +140,8 @@ export function App() {
   const { project } = useBuilder();
   const [menu, setMenu] = useState<MenuState | null>(null);
   const [help, setHelp] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
+  const notice = useBuilder((s) => s.notice);
+  const setNotice = useBuilder((s) => s.say);
   const t = useT();
   const toggleHelp = useCallback(() => setHelp((h) => !h), []);
   const closeMenu = useCallback(() => setMenu(null), []);
@@ -134,7 +153,7 @@ export function App() {
     if (!notice) return;
     const t = setTimeout(() => setNotice(null), 4000);
     return () => clearTimeout(t);
-  }, [notice]);
+  }, [notice, setNotice]);
 
   return (
     <div
@@ -143,17 +162,51 @@ export function App() {
       style={tokenVars(project.theme, project.skin)}
     >
       <Toolbar onHelp={toggleHelp} onNotice={setNotice} />
-      <BuildBanner />
-      <aside className="ab-left">
-        <Palette />
-        <Layers onMenu={(id, x, y) => setMenu({ id, x, y })} />
-      </aside>
-      <main className="ab-main">
-        <Canvas onContextMenu={(id, x, y) => setMenu({ id, x, y })} />
-      </main>
-      <aside className="ab-right">
-        <Inspector />
-      </aside>
+      <div className="ab-banner">
+        <BuildBanner />
+      </div>
+      <div className="ab-body">
+        <SplitPane
+          id="builder-left"
+          className={SPLIT}
+          defaultSize={17}
+          min={12}
+          max={35}
+          start={
+            <aside className="ab-left">
+              <Palette />
+            </aside>
+          }
+          end={
+            <SplitPane
+              id="builder-right"
+              className={SPLIT}
+              defaultSize={72}
+              min={40}
+              max={85}
+              start={
+                <main className="ab-main">
+                  <Canvas onContextMenu={(id, x, y) => setMenu({ id, x, y })} />
+                </main>
+              }
+              end={
+                <aside className="ab-right">
+                  <SplitPane
+                    id="builder-right-rows"
+                    direction="vertical"
+                    className="h-full"
+                    defaultSize={45}
+                    min={15}
+                    max={80}
+                    start={<Layers onMenu={(id, x, y) => setMenu({ id, x, y })} />}
+                    end={<Inspector />}
+                  />
+                </aside>
+              }
+            />
+          }
+        />
+      </div>
       <Footer
         className="ab-footer"
         healthUrl="/design/api/health"

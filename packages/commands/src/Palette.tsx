@@ -116,15 +116,23 @@ export function openCommandPalette(): void {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
 
+const isDefaultPaletteKey = (e: KeyboardEvent) =>
+  (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k';
+
 /** Palette with the global Ctrl/Cmd+K toggle (capture phase). Pass a variant id. */
 export function PaletteHost({
   variant = 'spotlight',
+  shortcut = isDefaultPaletteKey,
   ...p
-}: Omit<PaletteProps, 'open' | 'onClose'> & { variant?: PaletteVariantId }) {
+}: Omit<PaletteProps, 'open' | 'onClose'> & {
+  variant?: PaletteVariantId;
+  /** Decides whether a key press toggles the palette. Read on each press, so it may read live settings. */
+  shortcut?: (e: KeyboardEvent) => boolean;
+}) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+      if (shortcut(e)) {
         e.preventDefault();
         e.stopPropagation();
         setOpen((o) => !o);
@@ -137,7 +145,7 @@ export function PaletteHost({
       document.removeEventListener('keydown', on, true);
       window.removeEventListener(OPEN_EVENT, onOpen);
     };
-  }, []);
+  }, [shortcut]);
   // Every run is remembered (ids only), so the next empty palette lists it first.
   const [recent, setRecent] = useState<string[]>(loadRecent);
   const items = useMemo(

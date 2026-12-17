@@ -72,6 +72,7 @@ export const shellMessages = registerCatalog(
         'Un fichier JSON avec toutes vos données sur cet appareil.',
       'Menu.Settings.Data.Export.Download.Action': 'Télécharger',
       'Menu.Settings.Data.Delete.Title': 'Supprimer mes données',
+      'Menu.Settings.Data.Delete.WillRemove': 'Seront effacés :',
       'Menu.Settings.Data.Delete.Description':
         'Efface toutes vos données sur cet appareil. Cette action est définitive.',
       'Menu.Settings.Data.Delete.Confirm.Action': 'Tout supprimer',
@@ -187,6 +188,7 @@ export const shellMessages = registerCatalog(
       'Menu.Settings.Data.Export.Description': 'A JSON file with all your data on this device.',
       'Menu.Settings.Data.Export.Download.Action': 'Download',
       'Menu.Settings.Data.Delete.Title': 'Delete my data',
+      'Menu.Settings.Data.Delete.WillRemove': 'Will be erased:',
       'Menu.Settings.Data.Delete.Description':
         'Erases all your data on this device. This cannot be undone.',
       'Menu.Settings.Data.Delete.Confirm.Action': 'Delete everything',

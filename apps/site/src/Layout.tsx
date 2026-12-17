@@ -1,19 +1,25 @@
 import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
-import { ToastHost } from '@apds/feedback';
+import { NotificationBell, ToastHost } from '@apds/feedback';
 import { useLocale } from '@apds/i18n';
 import { BuildBanner, BuildCi } from '@apds/shell';
+import { BlueLightFilter } from '@apds/tokens';
 import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
-import { ExternalLink, Menu, Search, X } from 'lucide-react';
+import { Menu, Newspaper, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { postText, SITE_POSTS } from './blog-posts';
 import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
 import { NAV, navLabel, navTree } from './nav';
+import { OnboardingGate } from './Onboarding';
 import { pageEntries } from './paletteEntries';
+import { matchesShortcut } from './shortcutStore';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 const menuButton = () => document.getElementById('site-menu');
+/** Module level so the palette's listener is set up once; it reads the saved binding on each press. */
+const matchesPalette = (e: KeyboardEvent) => matchesShortcut(e, 'palette');
 
 export function Layout() {
   const [open, setOpen] = useState(false);
@@ -26,7 +32,9 @@ export function Layout() {
   useEffect(() => {
     setOpen(false);
     const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
-    document.title = current ? `APDS · ${navLabel(t, current)}` : 'Assembly Point Design System';
+    const demo = DEMO_PAGES.find((p) => demoHref(p) === (path.replace(/\/+$/, '') || '/'));
+    const name = demo ? t(demo.key as never) : current && navLabel(t, current);
+    document.title = name ? `APDS · ${name}` : 'Assembly Point Design System';
   }, [path, t]);
 
   // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.
@@ -81,23 +89,27 @@ export function Layout() {
       keywords: e.keywords,
       run: () => void navigate({ to: e.to }),
     })),
+    ...SITE_POSTS.map((post) => {
+      const text = postText(post, locale === 'fr' ? 'fr' : 'en');
+      return {
+        id: `/blog/${post.slug}`,
+        label: text.title,
+        icon: Newspaper,
+        keywords: [...(post.tags ?? []), text.summary],
+        run: () => void navigate({ to: '/blog/$slug', params: { slug: post.slug } }),
+      };
+    }),
     ...NAV.map((n) => ({
       id: n.to,
       label: navLabel(t, n),
       icon: n.Icon,
       run: () => void navigate({ to: n.to }),
     })),
-    {
-      id: 'demo',
-      label: t('Site.Demo.Open.Action'),
-      icon: ExternalLink,
-      run: () => window.location.assign('/design/demo/'),
-    },
-    ...DEMO_PAGES.filter((p) => p.slug).map((p) => ({
-      id: `demo:${p.slug}`,
+    ...DEMO_PAGES.map((p) => ({
+      id: demoHref(p),
       label: `${t('Site.Demo.Label')}: ${t(p.key as never)}`,
       icon: p.Icon,
-      run: () => window.location.assign(demoHref(p)),
+      run: () => void navigate({ to: demoHref(p) }),
     })),
   ];
 
@@ -196,6 +208,7 @@ export function Layout() {
             <ThemeToggle />
             <BuildCi lang={locale} />
             <EconomyButton />
+            <NotificationBell />
             <LanguageSwitcher variant="toggle" />
             <button
               type="button"
@@ -230,9 +243,15 @@ export function Layout() {
           />
         </div>
       </main>
-      <PaletteHost items={commands} placeholder={t('Site.Search.Placeholder')} />
+      <PaletteHost
+        items={commands}
+        placeholder={t('Site.Search.Placeholder')}
+        shortcut={matchesPalette}
+      />
       <BuildBanner lang={locale} />
+      <OnboardingGate />
       <ToastHost />
+      <BlueLightFilter />
     </div>
   );
 }

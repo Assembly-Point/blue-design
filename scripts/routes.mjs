@@ -9,12 +9,11 @@
 
 export const ROUTES = {
   '/design': [
-    'philosophy',
     'elements',
     'components',
-    'systems',
     'magic',
     'audio',
+    'audio/microphone',
     'roadmap',
     'status',
     'urls',
@@ -26,6 +25,12 @@ export const ROUTES = {
     'about/credits',
     'about/brand',
     'about/licenses',
+    'section/design',
+    'section/layers',
+    'section/reference',
+    'section/project',
+    'section/help',
+    'section/settings',
     'wiki',
     'wiki/elements',
     'wiki/components',
@@ -39,19 +44,20 @@ export const ROUTES = {
     // Keep in step with SITE_POSTS in apps/site/src/blog-posts.ts (one static page per post).
     'blog',
     'blog/welcome',
-  ],
-  '/design/demo': [
-    'sync',
-    'assistant',
-    'settings',
-    'audio',
-    'issues',
-    'data',
-    'github',
-    'gmail',
-    'sheets',
-    'docs',
-    '3d',
+    // The live demos are part of the same app.
+    'demo',
+    'demo/sync',
+    'demo/assistant',
+    'demo/settings',
+    'demo/audio',
+    'demo/camera',
+    'demo/issues',
+    'demo/data',
+    'demo/github',
+    'demo/gmail',
+    'demo/sheets',
+    'demo/docs',
+    'demo/3d',
   ],
   // Apps with no public pages yet: they still get their own robots.txt and sitemap.xml.
   '/design/builder': [],
@@ -59,6 +65,8 @@ export const ROUTES = {
 
 // Renamed or guessed URLs keep working: [from, to]. Written to dist/_redirects as permanent redirects.
 export const REDIRECTS = [
+  ['/design/philosophy', '/design/elements'],
+  ['/design/systems', '/design/roadmap'],
   ['/design/url-structure', '/design/urls'],
   ['/design/url-structure/', '/design/urls'],
 ];

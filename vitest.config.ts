@@ -16,7 +16,6 @@ const nodeTests = [
   'scripts/**/*.test.ts',
   'worker/**/*.test.ts',
   'apps/builder/**/*.test.ts',
-  'apps/demo/**/*.test.ts',
   'apps/site/**/*.test.ts',
   'scripts/**/*.test.mjs',
 ];

@@ -8,25 +8,15 @@
  * sources, and lets the reader fire a sound or add a custom one through getAudio.
  * Gotcha: audio starts only after a click, as every browser requires, so the first press may be the one that unlocks it.
  */
-import { AudioMixer, getAudio } from '@apds/audio';
+import { AudioMixer, getAudio, MicrophonePanel } from '@apds/audio';
 import { useLocale } from '@apds/i18n';
 import { Button } from '@apds/ui';
+import { Link } from '@tanstack/react-router';
 import { Music, Waves } from 'lucide-react';
-import type { ReactNode } from 'react';
 import { usePagesT } from './catalog.pages';
+import { H1, H2, Lead } from './Headings';
 import { useSiteT } from './i18n';
 
-const H1 = ({ children }: { children: ReactNode }) => (
-  <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
-    {children}
-  </h1>
-);
-const Lead = ({ children }: { children: ReactNode }) => (
-  <p className="m-0 mb-7 max-w-[48rem] text-[1.0625rem] text-mute">{children}</p>
-);
-const H2 = ({ children }: { children: ReactNode }) => (
-  <h2 className="mt-9 mb-2.5 text-xl font-semibold">{children}</h2>
-);
 const Code = ({ children }: { children: string }) => (
   <pre
     // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable code block must be reachable by keyboard
@@ -97,6 +87,17 @@ export function Audio() {
           </Button>
         </div>
         <AudioMixer lang={locale === 'fr' ? 'fr' : 'en'} />
+      </div>
+
+      <H2>{site('Site.Page.Microphone.Title')}</H2>
+      <p className="m-0 mb-3 max-w-[48rem] text-sm text-mute">
+        {site('Site.Audio.Microphone.Text')}{' '}
+        <Link to="/audio/microphone" className="text-acc">
+          {site('Site.Audio.Microphone.Link')}
+        </Link>
+      </p>
+      <div className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
+        <MicrophonePanel lang={locale === 'fr' ? 'fr' : 'en'} />
       </div>
 
       <H2>{t('Site.Audio.Use.Title')}</H2>

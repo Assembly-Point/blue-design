@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 // Importing a module registers its catalog: every package's catalog must be listed here.
 import '../../../apps/builder/src/catalog';
-import '../../../apps/demo/src/catalog.showcase';
-import '../../../apps/demo/src/catalog.app';
-import '../../../apps/demo/src/catalog.demos';
+import '../../../apps/site/src/demo/catalog.showcase';
+import '../../../apps/site/src/demo/catalog.app';
+import '../../../apps/site/src/demo/catalog.demos';
 import '../../../apps/site/src/i18n';
 import '../../../apps/site/src/catalog.live';
 import '../../../apps/site/src/catalog.magic';

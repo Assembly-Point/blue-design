@@ -6,8 +6,10 @@
  * navigation of the site and this demo's own header, not in a box.)
  */
 import {
+  Badge,
   Button,
   Input,
+  LineTabs,
   ListeningOrb,
   Slider,
   Switch,
@@ -23,6 +25,7 @@ export function SliderSwitchDemo() {
   const t = useDemosT();
   const [volume, setVolume] = useState(40);
   const [on, setOn] = useState(true);
+  const [tab, setTab] = useState('one');
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       <Slider
@@ -32,7 +35,33 @@ export function SliderSwitchDemo() {
         format={(v) => `${v}%`}
         disabled={!on}
       />
-      <Switch label={t('Demo.Ui.Switch.Sound.Label')} checked={on} onChange={setOn} />
+      <div className="flex items-center gap-3">
+        <Switch label={t('Demo.Ui.Switch.Sound.Label')} checked={on} onChange={setOn} />
+        <Switch
+          label={t('Demo.Ui.Switch.Disabled.Label')}
+          checked={false}
+          onChange={() => {}}
+          disabled
+        />
+        <Badge tone="accent">{t('Demo.Ui.Badge.New.Label')}</Badge>
+        <Badge tone="ok" variant="solid">
+          {t('Demo.Ui.Badge.Live.Label')}
+        </Badge>
+        <Badge tone="warn" variant="outline">
+          {t('Demo.Ui.Badge.Beta.Label')}
+        </Badge>
+        <Badge tone="bad">3</Badge>
+      </div>
+      <LineTabs
+        label={t('Demo.Ui.Tabs.Label')}
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: 'one', label: t('Demo.Ui.Tabs.One.Label') },
+          { id: 'two', label: t('Demo.Ui.Tabs.Two.Label') },
+          { id: 'three', label: t('Demo.Ui.Tabs.Three.Label'), disabled: true },
+        ]}
+      />
     </div>
   );
 }

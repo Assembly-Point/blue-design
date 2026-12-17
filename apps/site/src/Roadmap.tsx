@@ -11,11 +11,14 @@
  */
 import { Button } from '@apds/ui';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { useState } from 'react';
 import { usePagesT } from './catalog.pages';
 import { useRoadmap } from './data';
 import { useSiteT } from './i18n';
 import { STATUS_COLOR } from './pages';
+import { filterRoadmapItems, RoadmapFilter, readRoadmapFilter } from './RoadmapFilter';
 import { RoadmapVotes } from './RoadmapVotes';
+import { SystemsProgress } from './SystemsPage';
 
 const LABELS = {
   doing: 'Site.Roadmap.Doing.Title',
@@ -28,6 +31,15 @@ export function Roadmap() {
   const t = usePagesT();
   const site = useSiteT();
   const { data, isPending, isError, refetch, isFetching } = useRoadmap();
+  const [filter, setFilter] = useState(() => readRoadmapFilter(window.location.search));
+  const filterLabels = {
+    all: t('Site.Roadmap.Filter.All.Label'),
+    doing: t(LABELS.doing),
+    next: t(LABELS.next),
+    later: t(LABELS.later),
+    done: t(LABELS.done),
+  };
+  const items = data ? filterRoadmapItems(data.items, filter) : [];
   return (
     <>
       <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">
@@ -57,14 +69,18 @@ export function Roadmap() {
           </Button>
         </div>
       )}
-      {data && (
+      {data && <RoadmapFilter value={filter} onChange={setFilter} labels={filterLabels} />}
+      {data && items.length === 0 && (
+        <p className="text-mute">{site('Site.Roadmap.Filter.Empty')}</p>
+      )}
+      {data && items.length > 0 && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] items-start gap-3.5">
           {(Object.keys(LABELS) as Array<keyof typeof LABELS>).map((s) => (
             <section key={s}>
               <h2 className={`mt-0 mb-2.5 text-xl font-semibold ${STATUS_COLOR[s]}`}>
                 {t(LABELS[s])}
               </h2>
-              {data.items
+              {items
                 .filter((i) => i.s === s)
                 .map((i) => (
                   <div
@@ -79,6 +95,8 @@ export function Roadmap() {
           ))}
         </div>
       )}
+      <h2 className="mt-10 mb-3 text-2xl font-semibold">{t('Site.Roadmap.Progress.Title')}</h2>
+      <SystemsProgress />
       <RoadmapVotes />
     </>
   );

@@ -14,31 +14,29 @@ import {
   BookOpen,
   Circle,
   Code2,
-  ExternalLink,
   FlaskConical,
   FolderTree,
   Heart,
   Info,
   ListChecks,
+  Mic,
   Newspaper,
   Palette,
   Scale,
   Settings,
   Sparkles,
   Square,
-  Triangle,
   Users,
   Volume2,
 } from 'lucide-react';
 import { DEMO_PAGES, demoHref } from './demoPages';
 
 export const NAV = [
-  { to: '/philosophy', key: 'Site.Page.Philosophy.Title', Icon: Heart },
   { to: '/elements', key: 'Site.Page.Elements.Title', Icon: Circle },
   { to: '/components', key: 'Site.Page.Components.Title', Icon: Square },
-  { to: '/systems', key: 'Site.Page.Systems.Title', Icon: Triangle },
   { to: '/magic', key: 'Site.Page.Magic.Title', Icon: Sparkles },
   { to: '/audio', key: 'Site.Page.Audio.Title', Icon: Volume2 },
+  { to: '/audio/microphone', key: 'Site.Page.Microphone.Title', Icon: Mic },
   { to: '/urls', key: 'Site.Page.Urls.Title', Icon: FolderTree },
   { to: '/comparisons', key: 'Site.Page.Comparisons.Title', Icon: Scale },
   { to: '/roadmap', key: 'Site.Page.Roadmap.Title', Icon: ListChecks },
@@ -83,18 +81,20 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     id,
     label,
     children,
+    href: `/section/${id}`,
     icon: <Icon className="size-4 shrink-0" aria-hidden />,
   });
   return [
     folder('design', tr('Site.Nav.Design.Label'), Sparkles, [
       folder('layers', tr('Site.Nav.Layers.Label'), Heart, [
-        leafT('/philosophy'),
         leafT('/elements'),
         leafT('/components'),
-        leafT('/systems'),
       ]),
       leafT('/magic'),
-      leafT('/audio'),
+      folder('audio', tr('Site.Page.Audio.Title'), Volume2, [
+        leafT('/audio'),
+        leafT('/audio/microphone'),
+      ]),
     ]),
     folder('reference', tr('Site.Nav.Reference.Label'), FolderTree, [
       leafT('/urls'),
@@ -109,27 +109,32 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
       leafT('/wiki'),
       leafT('/docs'),
       leafT('/blog'),
-      folder('about', tr('Site.Page.About.Title'), Info, [
-        leafT('/about'),
-        page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
-        page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
-        page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
-      ]),
+      {
+        ...folder('about', tr('Site.Page.About.Title'), Info, [
+          page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
+          page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
+          page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
+        ]),
+        href: '/about',
+      },
       folder('settings', tr('Site.Nav.Settings.Label'), Settings, [
         page('/settings/appearance', tr('Site.Palette.Appearance.Title'), Palette),
         page('/settings/audio', tr('Site.Palette.Audio.Title'), Volume2),
       ]),
     ]),
-    folder(
-      'demo',
-      tr('Site.Demo.Label'),
-      ExternalLink,
-      DEMO_PAGES.map((p) => ({
-        id: `demo:${p.slug || 'components'}`,
-        label: tr(p.key),
-        href: demoHref(p),
-        icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
-      })),
-    ),
+    {
+      ...folder(
+        'demo',
+        tr('Site.Demo.Label'),
+        FlaskConical,
+        DEMO_PAGES.filter((p) => p.slug).map((p) => ({
+          id: `demo:${p.slug || 'components'}`,
+          label: tr(p.key),
+          href: demoHref(p),
+          icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
+        })),
+      ),
+      href: '/demo',
+    },
   ];
 }
