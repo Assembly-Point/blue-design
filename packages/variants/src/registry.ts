@@ -1,0 +1,34 @@
+import type { RegisteredVariant, VariantMeta } from './types';
+
+export const variantKey = (v: Pick<VariantMeta, 'component' | 'id'>): string =>
+  `${v.component}/${v.id}`;
+
+/** Folder name of a package from a glob path such as `../../ui/src/variants.ts`. */
+export function layerOf(path: string): string {
+  const m = /\.\.\/([^/]+)\/(?:src\/)?variants\.tsx?$/.exec(path);
+  return m?.[1] ?? 'unknown';
+}
+
+/** Turns glob results into a flat, de-duplicated, ordered list. Pure, so it can be tested. */
+export function buildRegistry(modules: Record<string, unknown>): RegisteredVariant[] {
+  const seen = new Set<string>();
+  const out: RegisteredVariant[] = [];
+  for (const path of Object.keys(modules).sort()) {
+    const list = (modules[path] as { variants?: unknown }).variants;
+    if (!Array.isArray(list)) continue;
+    const layer = layerOf(path);
+    for (const raw of list as VariantMeta[]) {
+      if (!raw || typeof raw.id !== 'string' || typeof raw.component !== 'string') continue;
+      const key = variantKey(raw);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ ...raw, layer, key });
+    }
+  }
+  return out;
+}
+
+/** Component names in first-seen order. */
+export const componentsOf = (variants: RegisteredVariant[]): string[] => [
+  ...new Set(variants.map((v) => v.component)),
+];

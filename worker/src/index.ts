@@ -1,5 +1,3 @@
-import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
-import { Scalar } from '@scalar/hono-api-reference';
 import {
   CreateItemSchema,
   ErrorSchema,
@@ -7,16 +5,20 @@ import {
   ItemSchema,
   UpdateItemSchema,
 } from '@apds/core/schemas';
+import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
+import { Scalar } from '@scalar/hono-api-reference';
 import { eq, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/d1';
 import { items } from './db/schema';
 import type { Env } from './env';
 import { tracing } from './otel';
 import { systemRoutes } from './routes/system';
+import { vetos } from './routes/vetos';
 
 const app = new OpenAPIHono<{ Bindings: Env }>().basePath('/design/api');
 app.use('*', tracing());
 app.route('/', systemRoutes);
+app.route('/vetos', vetos);
 
 const db = (env: Env) => drizzle(env.DB);
 const json = <S extends z.ZodType>(schema: S) => ({ content: { 'application/json': { schema } } });
@@ -39,10 +41,7 @@ app.openapi(
         .then(() => true)
         .catch(() => false),
     ]);
-    return c.json(
-      { ok: dbOk && kvOk, service: 'apds', time: Date.now(), db: dbOk, kv: kvOk },
-      200,
-    );
+    return c.json({ ok: dbOk && kvOk, service: 'apds', time: Date.now(), db: dbOk, kv: kvOk }, 200);
   },
 );
 
@@ -78,7 +77,9 @@ app.openapi(
     if (created) return c.json(created, 201);
     const [existing] = await db(c.env).select().from(items).where(eq(items.id, id));
     // The id was just checked to exist, so existing is set unless it was deleted in between.
-    return existing ? c.json(existing, 200) : c.json(ItemSchema.parse({ ...body, id, rev: 0, updatedAt: 0 }), 200);
+    return existing
+      ? c.json(existing, 200)
+      : c.json(ItemSchema.parse({ ...body, id, rev: 0, updatedAt: 0 }), 200);
   },
 );
 
@@ -94,7 +95,10 @@ app.openapi(
     },
   }),
   async (c) => {
-    const [row] = await db(c.env).select().from(items).where(eq(items.id, c.req.valid('param').id));
+    const [row] = await db(c.env)
+      .select()
+      .from(items)
+      .where(eq(items.id, c.req.valid('param').id));
     return row ? c.json(row, 200) : c.json({ error: 'Not found' }, 404);
   },
 );
@@ -130,14 +134,20 @@ app.openapi(
     responses: { 204: { description: 'Deleted' } },
   }),
   async (c) => {
-    await db(c.env).delete(items).where(eq(items.id, c.req.valid('param').id));
+    await db(c.env)
+      .delete(items)
+      .where(eq(items.id, c.req.valid('param').id));
     return c.body(null, 204);
   },
 );
 
 app.doc('/openapi.json', {
   openapi: '3.1.0',
-  info: { title: 'APDS API', version: '0.2.0', description: 'Assembly Point Design System demo API' },
+  info: {
+    title: 'APDS API',
+    version: '0.2.0',
+    description: 'Assembly Point Design System demo API',
+  },
   servers: [{ url: '/' }],
 });
 app.get('/docs', Scalar({ url: '/design/api/openapi.json', pageTitle: 'APDS API' }));

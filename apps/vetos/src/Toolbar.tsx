@@ -1,0 +1,164 @@
+import {
+  Cloud,
+  CloudOff,
+  Filter,
+  Languages,
+  Layers,
+  LoaderCircle,
+  Monitor,
+  Moon,
+  Palette,
+  RefreshCw,
+  Smartphone,
+  Sun,
+  SunMoon,
+  Tablet,
+  ZoomIn,
+} from 'lucide-react';
+import type { ReactNode } from 'react';
+import { type MessageKey, t } from './i18n';
+import type { SyncState } from './store';
+import { type Frame, SCALES, SKINS, type UrlState } from './url';
+
+function Seg<T extends string | number>({
+  label,
+  icon,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  icon: ReactNode;
+  value: T;
+  options: { value: T; text: string; icon?: ReactNode }[];
+  onChange: (v: T) => void;
+}) {
+  return (
+    <fieldset className="v-seg v-fieldset">
+      <legend className="v-sr">{label}</legend>
+      <span className="v-seg-icon" aria-hidden="true">
+        {icon}
+      </span>
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          className="v-chip"
+          aria-pressed={o.value === value}
+          title={o.text}
+          onClick={() => onChange(o.value)}
+        >
+          {o.icon}
+          <span>{o.text}</span>
+        </button>
+      ))}
+    </fieldset>
+  );
+}
+
+const SYNC_ICON: Record<SyncState, ReactNode> = {
+  idle: <Cloud size={16} aria-hidden="true" />,
+  saved: <Cloud size={16} aria-hidden="true" />,
+  pending: <RefreshCw size={16} aria-hidden="true" />,
+  saving: <LoaderCircle size={16} aria-hidden="true" className="v-spin" />,
+  offline: <CloudOff size={16} aria-hidden="true" />,
+};
+
+export function SyncBadge({ sync, lang }: { sync: SyncState; lang: UrlState['lang'] }) {
+  if (sync === 'idle') return null;
+  return (
+    <span className="v-sync" data-sync={sync} role="status">
+      {SYNC_ICON[sync]}
+      {t(lang, sync as MessageKey)}
+    </span>
+  );
+}
+
+export function Toolbar({
+  ui,
+  set,
+  layers,
+}: {
+  ui: UrlState;
+  set: (p: Partial<UrlState>) => void;
+  layers: string[];
+}) {
+  const say = (k: MessageKey) => t(ui.lang, k);
+  const px = 14;
+  return (
+    <div className="v-toolbar">
+      <Seg
+        label={say('mode')}
+        icon={<Sun size={px} />}
+        value={ui.mode}
+        onChange={(mode) => set({ mode })}
+        options={[
+          { value: 'light', text: say('light'), icon: <Sun size={px} aria-hidden="true" /> },
+          { value: 'dark', text: say('dark'), icon: <Moon size={px} aria-hidden="true" /> },
+          { value: 'auto', text: say('auto'), icon: <SunMoon size={px} aria-hidden="true" /> },
+        ]}
+      />
+      <Seg
+        label={say('skin')}
+        icon={<Palette size={px} />}
+        value={ui.skin}
+        onChange={(skin) => set({ skin })}
+        options={SKINS.map((s) => ({ value: s, text: s }))}
+      />
+      <Seg
+        label={say('scale')}
+        icon={<ZoomIn size={px} />}
+        value={ui.scale}
+        onChange={(scale) => set({ scale })}
+        options={SCALES.map((s) => ({ value: s, text: `${s}%` }))}
+      />
+      <Seg
+        label={say('language')}
+        icon={<Languages size={px} />}
+        value={ui.lang}
+        onChange={(lang) => set({ lang })}
+        options={[
+          { value: 'fr', text: 'FR' },
+          { value: 'en', text: 'EN' },
+        ]}
+      />
+      <Seg<Frame>
+        label={say('frame')}
+        icon={<Monitor size={px} />}
+        value={ui.frame}
+        onChange={(frame) => set({ frame })}
+        options={[
+          { value: 'fit', text: say('fit') },
+          { value: 'phone', text: say('phone'), icon: <Smartphone size={px} aria-hidden="true" /> },
+          { value: 'tablet', text: say('tablet'), icon: <Tablet size={px} aria-hidden="true" /> },
+          {
+            value: 'desktop',
+            text: say('desktop'),
+            icon: <Monitor size={px} aria-hidden="true" />,
+          },
+        ]}
+      />
+      <label className="v-select">
+        <Layers size={px} aria-hidden="true" />
+        <span className="v-sr">{say('layer')}</span>
+        <select value={ui.layer} onChange={(e) => set({ layer: e.target.value })}>
+          <option value="">{`${say('layer')}: ${say('allLayers')}`}</option>
+          {layers.map((l) => (
+            <option key={l} value={l}>
+              {l}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button
+        type="button"
+        className="v-chip"
+        aria-pressed={ui.undecided}
+        onClick={() => set({ undecided: !ui.undecided })}
+      >
+        <Filter size={px} aria-hidden="true" />
+        <span>{say('undecided')}</span>
+      </button>
+    </div>
+  );
+}

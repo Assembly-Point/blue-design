@@ -1,0 +1,18 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { App } from './App';
+import './styles.css';
+
+// Each package's own stylesheet, so its variants look right in the frames (tokens come from styles.css).
+import.meta.glob(['../../../packages/*/src/*.css', '!../../../packages/{tokens,ui}/**'], {
+  eager: true,
+});
+
+const root = document.getElementById('root');
+if (root) {
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}

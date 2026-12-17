@@ -1,0 +1,67 @@
+import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
+import {
+  type Decision,
+  PostVetosSchema,
+  VetosResponseSchema,
+} from '../../../packages/variants/src/schemas';
+import type { Env } from '../env';
+
+const json = <S extends z.ZodType>(schema: S) => ({ content: { 'application/json': { schema } } });
+
+interface Row {
+  id: string;
+  kind: 'variant' | 'cross';
+  verdict: Decision['verdict'];
+  comment: string;
+  updated_at: number;
+}
+
+/** Owner decisions from the vetos gallery. Last write wins per id, judged by updatedAt. */
+export const vetos = new OpenAPIHono<{ Bindings: Env }>();
+
+vetos.openapi(
+  createRoute({
+    method: 'get',
+    path: '/',
+    summary: 'All saved variant and cross-app decisions',
+    responses: { 200: { description: 'Decisions', ...json(VetosResponseSchema) } },
+  }),
+  async (c) => {
+    const { results } = await c.env.DB.prepare(
+      'select id, kind, verdict, comment, updated_at from vetos order by updated_at',
+    ).all<Row>();
+    const decisions = results.map((r) => ({
+      id: r.id,
+      kind: r.kind,
+      verdict: r.verdict,
+      comment: r.comment,
+      updatedAt: r.updated_at,
+    }));
+    return c.json({ decisions }, 200);
+  },
+);
+
+vetos.openapi(
+  createRoute({
+    method: 'post',
+    path: '/',
+    summary: 'Save decisions (an older write never replaces a newer one)',
+    request: { body: { required: true, ...json(PostVetosSchema) } },
+    responses: {
+      200: { description: 'How many were stored', ...json(z.object({ saved: z.number() })) },
+    },
+  }),
+  async (c) => {
+    const { decisions } = c.req.valid('json');
+    const stmt = c.env.DB.prepare(
+      `insert into vetos (id, kind, verdict, comment, updated_at) values (?1, ?2, ?3, ?4, ?5)
+       on conflict(id) do update set kind = excluded.kind, verdict = excluded.verdict,
+         comment = excluded.comment, updated_at = excluded.updated_at
+       where excluded.updated_at > vetos.updated_at`,
+    );
+    await c.env.DB.batch(
+      decisions.map((d) => stmt.bind(d.id, d.kind, d.verdict, d.comment, d.updatedAt)),
+    );
+    return c.json({ saved: decisions.length }, 200);
+  },
+);

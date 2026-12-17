@@ -4,5 +4,10 @@
     "lib": ["ES2023"],
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["src", "drizzle.config.ts", "../packages/core/src/schemas.ts"]
+  "include": [
+    "src",
+    "drizzle.config.ts",
+    "../packages/core/src/schemas.ts",
+    "../packages/variants/src/schemas.ts"
+  ]
 }

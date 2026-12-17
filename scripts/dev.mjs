@@ -5,6 +5,7 @@ const jobs = [
   ['worker', 'npx wrangler dev --port 8787'],
   ['site', 'npx vite apps/site'],
   ['demo', 'npx vite apps/demo'],
+  ['vetos', 'npx vite apps/vetos'],
 ];
 const procs = jobs.map(([name, cmd]) => {
   const p = spawn(cmd, { shell: true, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -14,7 +15,7 @@ const procs = jobs.map(([name, cmd]) => {
   return p;
 });
 console.log(
-  'site http://localhost:5174/design/  demo http://localhost:5175/design/demo/  api http://localhost:8787/design/api/docs',
+  'site http://localhost:5174/design/  demo http://localhost:5175/design/demo/  vetos http://localhost:5176/design/vetos/  api http://localhost:8787/design/api/docs',
 );
 process.on('SIGINT', () => {
   for (const p of procs) p.kill();
