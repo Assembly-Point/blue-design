@@ -7,6 +7,7 @@ import {
   useBounds,
 } from '@react-three/drei';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { QualityPanel } from './QualityPanel';
 import { Scene, type SceneProps, useSceneEnv } from './Scene';
 
 type FitFn = () => void;
@@ -55,6 +56,8 @@ export interface Viewport3DProps extends Omit<SceneProps, 'children'> {
   grid?: boolean;
   /** Show the Fit / Grid toolbar. */
   toolbar?: boolean;
+  /** Show the Quality panel (auto, presets and per-key overrides). */
+  qualityPanel?: boolean;
   height?: number | string;
 }
 
@@ -66,6 +69,7 @@ export function Viewport3D({
   children,
   grid: gridProp = true,
   toolbar = true,
+  qualityPanel = true,
   height = 360,
   ...scene
 }: Viewport3DProps) {
@@ -108,6 +112,7 @@ export function Viewport3D({
           maxDistance={40}
         />
       </Scene>
+      {qualityPanel && scene.quality === undefined && <QualityPanel />}
       {toolbar && (
         <div style={{ position: 'absolute', left: 8, bottom: 8, display: 'flex', gap: 6 }}>
           <ToolButton label="Fit to content (F)" onClick={doFit}>

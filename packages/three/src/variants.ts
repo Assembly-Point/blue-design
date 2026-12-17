@@ -1,5 +1,13 @@
 import { createElement as h, type ReactNode } from 'react';
-import { HeroDemo, MapDemo, PickerDemo, SceneDemo, ViewportDemo } from './demos';
+import {
+  HeroDemo,
+  MapDemo,
+  MaterialDemo,
+  PickerDemo,
+  QualityCompareDemo,
+  SceneDemo,
+  ViewportDemo,
+} from './demos';
 
 export interface VariantMeta {
   id: string;
@@ -86,5 +94,19 @@ export const variants: VariantMeta[] = [
     name: 'Map by category',
     note: 'Same data with one token colour per region.',
     render: () => h(MapDemo, { colorMode: 'category' }),
+  },
+  {
+    id: 'viewport-materials',
+    component: 'Viewport3D',
+    name: 'Material showcase',
+    note: 'Generated PBR textures (albedo, normal, roughness) on a studio floor with shadows, AO and contact shadows.',
+    render: () => h(MaterialDemo, {}),
+  },
+  {
+    id: 'scene-quality-compare',
+    component: 'Scene',
+    name: 'Quality comparison',
+    note: 'Low and Ultra side by side on the same turntable: shadows, ambient occlusion, SMAA and textures.',
+    render: () => h(QualityCompareDemo, {}),
   },
 ];

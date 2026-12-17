@@ -68,6 +68,8 @@ export function MapExtrusion({
         return (
           <mesh
             key={f.id}
+            castShadow
+            receiveShadow
             geometry={geoms[i]}
             position={[0, 0, isHover && !reducedMotion ? 0.12 : 0]}
             onPointerOver={(e) => {

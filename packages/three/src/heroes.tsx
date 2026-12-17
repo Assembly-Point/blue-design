@@ -1,8 +1,8 @@
 import { useFrame } from '@react-three/fiber';
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { useSceneEnv } from './env';
 import { foldAngle, hexPatch, terrainHeight } from './geo';
-import { useSceneEnv } from './Scene';
 
 /** Seconds of animation time that stops advancing for reduced motion and offscreen. */
 function useAnimTime(): React.MutableRefObject<number> {
@@ -40,7 +40,7 @@ export function DotHero({ rings = 3 }: { rings?: number }) {
 
   return (
     <group>
-      <mesh ref={core}>
+      <mesh ref={core} castShadow>
         <sphereGeometry args={[0.9, Math.round(24 + 24 * quality.detail), 24]} />
         <meshStandardMaterial
           color={tokens.acc}
@@ -66,6 +66,8 @@ export function DotHero({ rings = 3 }: { rings?: number }) {
                   key={`s-${radius}-${a}`}
                   position={[Math.cos(a) * radius, 0, Math.sin(a) * radius]}
                   rotation={[0, -a, 0]}
+                  castShadow
+                  receiveShadow
                 >
                   {isSquare ? (
                     <boxGeometry args={[0.32, 0.32, 0.32]} />
@@ -110,7 +112,7 @@ export function FoldCardHero({ period = 6 }: { period?: number }) {
   });
 
   const panel = (color: string, key: string) => (
-    <mesh key={key} position={[0, 0, 0]}>
+    <mesh key={key} position={[0, 0, 0]} castShadow receiveShadow>
       <boxGeometry args={[w, h, 0.03]} />
       <meshStandardMaterial color={color} roughness={0.85} />
     </mesh>
@@ -190,9 +192,15 @@ export function HexTerrainHero({ radius }: { radius?: number }) {
 
   return (
     <group rotation={[0, 0.3, 0]}>
-      <instancedMesh key={cells.length} ref={ref} args={[undefined, undefined, cells.length]}>
+      <instancedMesh
+        key={cells.length}
+        ref={ref}
+        args={[undefined, undefined, cells.length]}
+        castShadow
+        receiveShadow
+      >
         <cylinderGeometry args={[0.5, 0.5, 1, 6]} />
-        <meshStandardMaterial roughness={0.7} flatShading />
+        <meshStandardMaterial roughness={0.7} metalness={0.05} flatShading />
       </instancedMesh>
     </group>
   );

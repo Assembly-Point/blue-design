@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { probeBrowser, type QualitySettings, type QualityTier, resolveQuality } from './quality';
+import {
+  probeBrowser,
+  QUALITY_PRESETS,
+  type QualitySettings,
+  type QualityTier,
+  resolveQuality,
+} from './quality';
+import { applyPrefs } from './qualityPrefs';
+import { useQualityState } from './qualityStore';
 import { readDomTokens, type SceneTokens, TOKEN_DEFAULTS } from './tokens';
 
 /** True while the user asks for reduced motion. */
@@ -36,15 +44,24 @@ export function useSceneTokens(): SceneTokens {
   return tokens;
 }
 
-/** Quality settings: fixed tier, or a one-time GPU probe for 'auto'. */
+let probed: QualitySettings | null = null;
+/** The GPU probe runs once per page; every Scene and the panel share it. */
+export function probedQuality(): QualitySettings {
+  probed ??= resolveQuality('auto', probeBrowser);
+  return probed;
+}
+
+/**
+ * Quality settings. A fixed tier ignores everything else (used by comparison views).
+ * 'auto' = GPU probe, then the player's per-key overrides, then the fps advisor's downgrade if one is active.
+ */
 export function useQuality(setting: QualityTier | 'auto' = 'auto'): QualitySettings {
-  const [q, setQ] = useState(() =>
-    resolveQuality(setting === 'auto' ? 'medium' : setting, probeBrowser),
-  );
-  useEffect(() => {
-    setQ(resolveQuality(setting, probeBrowser));
-  }, [setting]);
-  return q;
+  const state = useQualityState();
+  if (setting !== 'auto') return QUALITY_PRESETS[setting];
+  const base = state.autoTier
+    ? { ...QUALITY_PRESETS[state.autoTier], reason: 'auto-downgrade' }
+    : probedQuality();
+  return applyPrefs(base, state.autoTier ? { ...state.prefs, preset: 'auto' } : state.prefs);
 }
 
 /** True while the element is on screen and the tab is visible. */

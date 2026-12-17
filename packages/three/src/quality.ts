@@ -1,47 +1,117 @@
 /** GPU quality tiers. Pure logic (no WebGL needed) so it is unit-testable. */
 
-export type QualityTier = 'low' | 'medium' | 'high';
+export type QualityTier = 'low' | 'medium' | 'high' | 'ultra';
+export const TIERS: readonly QualityTier[] = ['low', 'medium', 'high', 'ultra'];
+
+/** none: raw edges. msaa: hardware multisampling on the canvas. smaa: post-process (needed with the AO chain). */
+export type AaMode = 'none' | 'msaa' | 'smaa';
 
 export interface QualitySettings {
   tier: QualityTier;
+  /** WebGL context attribute: true only for the 'msaa' mode. Fixed at canvas creation. */
   antialias: boolean;
+  aa: AaMode;
   /** R3F `dpr` min/max clamp. */
   dpr: [number, number];
   powerPreference: WebGLPowerPreference;
   /** Multiplier for instance counts, segments and particle counts. */
   detail: number;
   shadows: boolean;
+  /** Edge length of the key light shadow map. */
+  shadowMapSize: number;
+  /** PCF is crisp, PCFSoft blurs the edge. */
+  shadowSoft: boolean;
+  ao: boolean;
+  /** GTAO samples per pixel. */
+  aoSamples: number;
+  bloom: boolean;
+  /** Generated environment (image based lighting). */
+  ibl: boolean;
+  contactShadows: boolean;
+  /** Edge length of the generated PBR textures. */
+  textureSize: number;
+  anisotropy: number;
   reason: string;
 }
 
-export const QUALITY_PRESETS: Record<QualityTier, QualitySettings> = {
+type Preset = Omit<QualitySettings, 'tier' | 'reason'>;
+
+const PRESET_BODY: Record<QualityTier, Preset> = {
   low: {
-    tier: 'low',
     antialias: false,
+    aa: 'none',
     dpr: [1, 1],
     powerPreference: 'default',
     detail: 0.4,
     shadows: false,
-    reason: 'preset',
+    shadowMapSize: 512,
+    shadowSoft: false,
+    ao: false,
+    aoSamples: 0,
+    bloom: false,
+    ibl: false,
+    contactShadows: false,
+    textureSize: 128,
+    anisotropy: 1,
   },
   medium: {
-    tier: 'medium',
     antialias: true,
+    aa: 'msaa',
     dpr: [1, 1.5],
     powerPreference: 'high-performance',
     detail: 0.75,
-    shadows: false,
-    reason: 'preset',
+    shadows: true,
+    shadowMapSize: 1024,
+    shadowSoft: false,
+    ao: false,
+    aoSamples: 0,
+    bloom: false,
+    ibl: true,
+    contactShadows: true,
+    textureSize: 256,
+    anisotropy: 4,
   },
   high: {
-    tier: 'high',
-    antialias: true,
+    antialias: false,
+    aa: 'smaa',
     dpr: [1, 2],
     powerPreference: 'high-performance',
     detail: 1,
     shadows: true,
-    reason: 'preset',
+    shadowMapSize: 2048,
+    shadowSoft: true,
+    ao: true,
+    aoSamples: 8,
+    bloom: false,
+    ibl: true,
+    contactShadows: true,
+    textureSize: 512,
+    anisotropy: 8,
   },
+  ultra: {
+    antialias: false,
+    aa: 'smaa',
+    dpr: [1, 2],
+    powerPreference: 'high-performance',
+    detail: 1.25,
+    shadows: true,
+    shadowMapSize: 4096,
+    shadowSoft: true,
+    ao: true,
+    aoSamples: 16,
+    bloom: true,
+    ibl: true,
+    contactShadows: true,
+    textureSize: 1024,
+    anisotropy: 16,
+  },
+};
+
+export const QUALITY_PRESETS: Record<QualityTier, QualitySettings> = {
+  low: { tier: 'low', reason: 'preset', ...PRESET_BODY.low },
+  medium: { tier: 'medium', reason: 'preset', ...PRESET_BODY.medium },
+  high: { tier: 'high', reason: 'preset', ...PRESET_BODY.high },
+  ultra: { tier: 'ultra', reason: 'preset', ...PRESET_BODY.ultra },
 };
 
 const BEEFY_GPU =
@@ -88,7 +158,8 @@ export function resolveQuality(
 
 /** Step one tier down (used when measured fps is poor). Never goes below low. */
 export function downgrade(tier: QualityTier): QualityTier {
-  return tier === 'high' ? 'medium' : 'low';
+  const i = TIERS.indexOf(tier);
+  return TIERS[Math.max(0, i - 1)] ?? 'low';
 }
 
 /** Reads the GPU renderer string via a throwaway WebGL context. Browser only. */

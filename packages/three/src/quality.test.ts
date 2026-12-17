@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chooseQuality, downgrade, QUALITY_PRESETS, resolveQuality } from './quality';
+import { chooseQuality, downgrade, QUALITY_PRESETS, resolveQuality, TIERS } from './quality';
 
 describe('chooseQuality', () => {
   it('keeps mobile and save-data on low', () => {
@@ -21,9 +21,28 @@ describe('chooseQuality', () => {
     expect(q.tier).toBe('medium');
     expect(q.dpr).toEqual([1, 1.5]);
   });
-  it('orders detail low < medium < high', () => {
-    expect(QUALITY_PRESETS.low.detail).toBeLessThan(QUALITY_PRESETS.medium.detail);
-    expect(QUALITY_PRESETS.medium.detail).toBeLessThan(QUALITY_PRESETS.high.detail);
+  it('orders detail, shadow maps, textures and anisotropy up the tiers', () => {
+    const keys = ['detail', 'shadowMapSize', 'textureSize', 'anisotropy'] as const;
+    for (const k of keys)
+      for (let i = 1; i < TIERS.length; i++) {
+        const lo = QUALITY_PRESETS[TIERS[i - 1] as 'low'][k];
+        const hi = QUALITY_PRESETS[TIERS[i] as 'low'][k];
+        expect(hi).toBeGreaterThanOrEqual(lo);
+      }
+  });
+  it('tier table: what each tier turns on', () => {
+    const t = (n: 'low' | 'medium' | 'high' | 'ultra') => QUALITY_PRESETS[n];
+    expect([t('low').shadows, t('low').ao, t('low').aa]).toEqual([false, false, 'none']);
+    expect([t('medium').shadows, t('medium').ao, t('medium').aa]).toEqual([true, false, 'msaa']);
+    expect([t('high').ao, t('high').aa, t('high').bloom]).toEqual([true, 'smaa', false]);
+    expect([t('ultra').aoSamples, t('ultra').shadowMapSize, t('ultra').bloom]).toEqual([
+      16,
+      4096,
+      true,
+    ]);
+  });
+  it('MSAA is a context attribute only for the msaa mode', () => {
+    for (const q of Object.values(QUALITY_PRESETS)) expect(q.antialias).toBe(q.aa === 'msaa');
   });
 });
 
@@ -38,6 +57,7 @@ describe('resolveQuality / downgrade', () => {
     expect(resolveQuality('auto', () => ({ mobile: true })).tier).toBe('low');
   });
   it('steps down and stops at low', () => {
+    expect(downgrade('ultra')).toBe('high');
     expect(downgrade('high')).toBe('medium');
     expect(downgrade('medium')).toBe('low');
     expect(downgrade('low')).toBe('low');

@@ -1,49 +1,65 @@
-import { Canvas } from '@react-three/fiber';
-import { createContext, type ReactNode, useCallback, useContext, useRef, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { Effects, needsComposer } from './Effects';
+import { EnvCtx, type SceneEnv, useSceneEnv } from './env';
 import { useInView, useQuality, useReducedMotion, useSceneTokens } from './hooks';
-import type { QualitySettings, QualityTier } from './quality';
+import { Lighting } from './Lighting';
+import { QualityToast } from './QualityPanel';
+import type { QualityTier } from './quality';
+import { ADVISOR_START, advise } from './qualityPrefs';
+import { applyAutoDowngrade } from './qualityStore';
 import { StatsOverlay, StatsProbe, useStatsState } from './stats';
-import type { SceneTokens } from './tokens';
 
-export interface SceneEnv {
-  tokens: SceneTokens;
-  quality: QualitySettings;
-  reducedMotion: boolean;
-  /** False while offscreen: animate nothing. */
-  active: boolean;
+export type { SceneEnv };
+export { useSceneEnv };
+/** Kept for older imports: the light rig is now <Lighting>. */
+export const SceneLights = Lighting;
+
+/** Material programs keep their shadow chunks, so a shadow on/off flip needs one recompile (Hexalt lesson). */
+function ShadowSync({ enabled }: { enabled: boolean }) {
+  const scene = useThree((s) => s.scene);
+  const first = useRef(true);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `enabled` is the trigger, not a value read inside
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    scene.traverse((obj) => {
+      const mat = (obj as { material?: unknown }).material as
+        | { needsUpdate: boolean }
+        | { needsUpdate: boolean }[]
+        | undefined;
+      if (!mat) return;
+      for (const m of Array.isArray(mat) ? mat : [mat]) m.needsUpdate = true;
+    });
+  }, [enabled, scene]);
+  return null;
 }
 
-const EnvCtx = createContext<SceneEnv | null>(null);
-
-/** Token, quality and motion state for the scene a component lives in. */
-export function useSceneEnv(): SceneEnv {
-  const v = useContext(EnvCtx);
-  if (!v) throw new Error('useSceneEnv must be used inside <Scene>');
-  return v;
-}
-
-/** Token-driven light rig: hemisphere sky from fg/panel, key light, accent rim. */
-export function SceneLights() {
-  const { tokens, quality } = useSceneEnv();
-  return (
-    <>
-      <hemisphereLight args={[tokens.fg, tokens.panel, tokens.dark ? 0.55 : 0.8]} />
-      <directionalLight
-        position={[4, 6, 5]}
-        intensity={tokens.dark ? 1.1 : 1.4}
-        castShadow={quality.shadows}
-      />
-      <pointLight position={[-4, 2, -3]} color={tokens.acc} intensity={tokens.dark ? 18 : 8} />
-    </>
-  );
+/** Chess-style advisor: if frames stay slow for 4 s, drop one tier (the toast offers Undo). */
+function FpsAdvisor({ tier, active }: { tier: QualityTier; active: boolean }) {
+  const state = useRef({ ...ADVISOR_START });
+  const smooth = useRef(16);
+  const born = useRef(performance.now());
+  useFrame((_, dt) => {
+    const now = performance.now();
+    // Skip shader compilation at start and long pauses (tab switches).
+    if (!active || now - born.current < 3000 || dt > 0.25) return;
+    smooth.current += (dt * 1000 - smooth.current) * 0.1;
+    const out = advise(state.current, smooth.current, now, tier);
+    state.current = out.state;
+    if (out.step) applyAutoDowngrade(tier);
+  });
+  return null;
 }
 
 export interface SceneProps {
   children: ReactNode;
-  /** 'auto' probes the GPU once. */
+  /** 'auto' follows the GPU probe, the player's Quality panel and the fps advisor. A tier is fixed. */
   quality?: QualityTier | 'auto';
   camera?: { position: [number, number, number]; fov?: number };
-  /** Stay transparent over the page instead of drawing the --apds-bg colour. */
+  /** Stay transparent over the page instead of drawing the --apds-bg colour (no post effects). */
   transparent?: boolean;
   /** Show the fps and draw-call overlay. */
   stats?: boolean;
@@ -51,12 +67,14 @@ export interface SceneProps {
   label?: string;
   className?: string;
   style?: React.CSSProperties;
+  /** Use the built-in <Lighting> rig. */
   lights?: boolean;
 }
 
 /**
- * The canvas wrapper every APDS 3D piece uses: quality tier, reduced motion, offscreen pause,
- * context-lost recovery, token-driven lighting. Fills its parent (give the parent a height).
+ * The canvas wrapper every APDS 3D piece uses: quality tier, shadows, post effects (AO, SMAA, bloom),
+ * reduced motion, offscreen pause, context-lost recovery, token-driven lighting.
+ * Fills its parent (give the parent a height).
  */
 export function Scene({
   children,
@@ -90,7 +108,10 @@ export function Scene({
     });
   }, []);
 
-  const env: SceneEnv = { tokens, quality, reducedMotion, active: inView && !lost };
+  const active = inView && !lost;
+  const env: SceneEnv = { tokens, quality, reducedMotion, active };
+  const post = !transparent && needsComposer(quality);
+  const auto = qualitySetting === 'auto';
 
   return (
     <div
@@ -101,10 +122,11 @@ export function Scene({
       style={{ position: 'relative', width: '100%', height: '100%', minHeight: 160, ...style }}
     >
       <Canvas
-        key={`${generation}-${quality.tier}`}
-        frameloop={env.active ? 'always' : 'never'}
+        // MSAA and power preference are context attributes: only they force a remount.
+        key={`${generation}-${quality.antialias}-${quality.powerPreference}`}
+        frameloop={active ? 'always' : 'never'}
         dpr={quality.dpr}
-        shadows={quality.shadows}
+        shadows={quality.shadows ? (quality.shadowSoft ? 'soft' : 'percentage') : false}
         camera={camera}
         gl={{
           antialias: quality.antialias,
@@ -115,12 +137,16 @@ export function Scene({
       >
         <EnvCtx.Provider value={env}>
           {!transparent && <color attach="background" args={[tokens.bg]} />}
-          {lights && <SceneLights />}
+          {lights && <Lighting />}
           {children}
+          <ShadowSync enabled={quality.shadows} />
+          {post && <Effects quality={quality} exposure={tokens.dark ? 1 : 0.9} />}
+          {auto && <FpsAdvisor tier={quality.tier} active={active} />}
           {stats && <StatsProbe onStats={setPerf} />}
         </EnvCtx.Provider>
       </Canvas>
       {stats && <StatsOverlay stats={perf} />}
+      {auto && <QualityToast />}
       {lost && (
         <div
           role="status"

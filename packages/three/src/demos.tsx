@@ -3,6 +3,8 @@ import { DotHero, FoldCardHero, HexTerrainHero } from './heroes';
 import { MapExtrusion } from './MapExtrusion';
 import { Pickable, PickerProvider } from './Picker';
 import { Scene } from './Scene';
+import { StudioFloor } from './StudioFloor';
+import { ComparisonRig, MaterialShowcase } from './showcase';
 import { Viewport3D } from './Viewport3D';
 
 const frame = (h: number): React.CSSProperties => ({ height: h, position: 'relative' });
@@ -30,9 +32,24 @@ export function HeroDemo({ kind }: { kind: 'dot' | 'fold' | 'hex' }) {
               : { position: [0, 3.5, 9], fov: 42 }
         }
       >
-        {kind === 'dot' && <DotHero rings={3} />}
-        {kind === 'fold' && <FoldCardHero />}
-        {kind === 'hex' && <HexTerrainHero />}
+        {kind === 'dot' && (
+          <>
+            <StudioFloor y={-1.6} kind="floor" />
+            <DotHero rings={3} />
+          </>
+        )}
+        {kind === 'fold' && (
+          <>
+            <StudioFloor y={-1.25} kind="paper" />
+            <FoldCardHero />
+          </>
+        )}
+        {kind === 'hex' && (
+          <>
+            <StudioFloor y={-0.05} kind="brushed" animated />
+            <HexTerrainHero />
+          </>
+        )}
       </Scene>
     </div>
   );
@@ -42,7 +59,8 @@ export function ViewportDemo({ grid }: { grid: boolean }) {
   return (
     <Viewport3D grid={grid} camera={{ position: [5, 4, 6], fov: 45 }}>
       <FoldCardHero />
-      <mesh position={[3, 0.5, 1]}>
+      <StudioFloor y={-1.1} kind="floor" radius={14} />
+      <mesh position={[3, 0.5, 1]} castShadow receiveShadow>
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial color="#2f81f7" />
       </mesh>
@@ -61,11 +79,12 @@ export function PickerDemo({ gizmo }: { gizmo: boolean }) {
     <div style={frame(320)}>
       <Scene label="Picker" camera={{ position: [0, 3, 6], fov: 45 }}>
         <OrbitControls makeDefault enableDamping />
+        <StudioFloor y={0} radius={9} kind="floor" />
         <PickerProvider>
           {SHAPES.map((s) => (
             <Pickable key={s.id} id={s.id} position={s.pos} gizmo={gizmo ? 'translate' : undefined}>
               {(outline) => (
-                <mesh>
+                <mesh castShadow receiveShadow>
                   {s.geo === 'box' && <boxGeometry args={[1, 1, 1]} />}
                   {s.geo === 'sphere' && <sphereGeometry args={[0.6, 32, 24]} />}
                   {s.geo === 'cone' && <coneGeometry args={[0.6, 1.1, 3]} />}
@@ -86,5 +105,60 @@ export function MapDemo({ colorMode }: { colorMode: 'value' | 'category' }) {
     <Viewport3D grid={false} height={340} camera={{ position: [0, 6, 7], fov: 40 }}>
       <MapExtrusion colorMode={colorMode} />
     </Viewport3D>
+  );
+}
+
+export function MaterialDemo() {
+  return (
+    <Viewport3D grid={false} height={380} camera={{ position: [0, 3.2, 7], fov: 40 }}>
+      <MaterialShowcase />
+    </Viewport3D>
+  );
+}
+
+function Label({ text }: { text: string }) {
+  return (
+    <span
+      style={{
+        position: 'absolute',
+        left: 8,
+        top: 8,
+        zIndex: 3,
+        padding: '2px 8px',
+        font: '12px system-ui, sans-serif',
+        color: 'var(--apds-fg, #e6edf3)',
+        background: 'color-mix(in srgb, var(--apds-panel, #151b23) 88%, transparent)',
+        border: '1px solid var(--apds-line, #262e38)',
+        borderRadius: 6,
+      }}
+    >
+      {text}
+    </span>
+  );
+}
+
+/** Low and Ultra side by side on the same turntable: compare shadows, AO, antialiasing and textures. */
+export function QualityCompareDemo() {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+        gap: 8,
+      }}
+    >
+      {(['low', 'ultra'] as const).map((tier) => (
+        <div key={tier} style={frame(320)}>
+          <Scene
+            quality={tier}
+            label={`Quality ${tier}`}
+            camera={{ position: [0, 3.2, 6], fov: 40 }}
+          >
+            <ComparisonRig />
+          </Scene>
+          <Label text={tier === 'low' ? 'Low' : 'Ultra'} />
+        </div>
+      ))}
+    </div>
   );
 }
