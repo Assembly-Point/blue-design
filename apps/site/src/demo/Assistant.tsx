@@ -1,4 +1,4 @@
-import { Button, MagicOutline, sparkleBurst, useMicLevel } from '@apds/ui';
+import { Button, Outline, sparkleBurst, useMicLevel } from '@apds/ui';
 import { Mic, MicOff, Send, Sparkles } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useAppT } from './catalog.app';
@@ -57,7 +57,7 @@ export function Assistant() {
     send(text);
   };
 
-  const magic = focused || listening || thinking;
+  const outlined = focused || listening || thinking;
   const hasText = text.trim().length > 0;
 
   return (
@@ -73,12 +73,7 @@ export function Assistant() {
         {messages.length === 0 && !thinking && (
           <div className="flex flex-wrap gap-2">
             {SUGGESTIONS.map((s) => (
-              <Button
-                key={s}
-                variant="pearl"
-                icon={<Sparkles className="size-4" />}
-                onClick={() => send(s)}
-              >
+              <Button key={s} pearl icon={<Sparkles className="size-4" />} onClick={() => send(s)}>
                 {s}
               </Button>
             ))}
@@ -105,7 +100,7 @@ export function Assistant() {
       </div>
 
       <form onSubmit={onSubmit} className="sticky bottom-4">
-        <MagicOutline active={magic} getLevel={listening && !mic.error ? mic.getLevel : undefined}>
+        <Outline active={outlined} getLevel={listening && !mic.error ? mic.getLevel : undefined}>
           <div className="apds-field flex items-end gap-2 rounded-apds border border-line bg-bg p-2">
             <Sparkles className="mt-2 ml-1 size-4 shrink-0 text-mute" aria-hidden />
             <textarea
@@ -131,7 +126,8 @@ export function Assistant() {
             />
             <Button
               type="button"
-              variant={listening ? 'pearl' : 'ghost'}
+              variant="ghost"
+              pearl={listening}
               aria-pressed={listening}
               aria-label={
                 listening
@@ -154,7 +150,7 @@ export function Assistant() {
               }}
             />
           </div>
-        </MagicOutline>
+        </Outline>
         {mic.error && (
           <p className="m-0 mt-2 text-sm text-bad">
             {mic.error === 'denied'
