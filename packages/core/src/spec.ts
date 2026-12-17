@@ -113,8 +113,21 @@ export function specProps(spec: ComponentSpec, stored: Record<string, unknown> =
   return parsed.success ? (parsed.data as Record<string, unknown>) : { ...spec.defaults };
 }
 
-export const specToHtml = (spec: ComponentSpec, props: Record<string, unknown>, children = '') =>
-  elToHtml(spec.el(specProps(spec, props) as never), children);
+/**
+ * Headless output: structure, classes and aria only, with no inline style. An app that loads its
+ * own skin (CSS on the ap-* classes and --ap-* tokens) restyles every component without forking.
+ */
+export const headless = (el: El): El => ({ ...el, style: undefined });
+
+export const specToHtml = (
+  spec: ComponentSpec,
+  props: Record<string, unknown>,
+  children = '',
+  opts: { headless?: boolean } = {},
+) => {
+  const el = spec.el(specProps(spec, props) as never);
+  return elToHtml(opts.headless ? headless(el) : el, children);
+};
 
 /** The contract check: returns one sentence per problem, empty when the spec is complete. */
 export function specIssues(spec: ComponentSpec, knownI18nKeys?: ReadonlySet<string>): string[] {

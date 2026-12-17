@@ -4,7 +4,7 @@
  * Where it lives: @apds/specs. The builder canvas, the wiki demos and the Vetos variants all use it,
  * and the HTML export uses elToHtml from @apds/core, so both outputs come from the same El.
  */
-import { type ComponentSpec, type El, specProps } from '@apds/core';
+import { type ComponentSpec, type El, headless, specProps } from '@apds/core';
 import { createElement, type ReactNode } from 'react';
 
 const VOID = new Set(['img', 'input', 'br', 'hr']);
@@ -29,4 +29,8 @@ export const specToReact = (
   spec: ComponentSpec,
   props: Record<string, unknown> = {},
   children?: ReactNode,
-): ReactNode => elToReact(spec.el(specProps(spec, props) as never), children);
+  opts: { headless?: boolean } = {},
+): ReactNode => {
+  const el = spec.el(specProps(spec, props) as never);
+  return elToReact(opts.headless ? headless(el) : el, children);
+};

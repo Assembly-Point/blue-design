@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { type ComponentSpec, SPEC_STATES, specIssues, specManifest } from '@apds/core';
+import { type ComponentSpec, SPEC_STATES, specIssues, specManifest, specToHtml } from '@apds/core';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -68,5 +68,23 @@ describe('the spec contract', () => {
       expect(body).not.toMatch(/\btext:\s*['"`]/);
       expect(body).not.toMatch(/>[A-Za-z][^<$]*</);
     }
+  });
+
+  it('headless output drops inline styles and keeps structure, so a skin can restyle it', () => {
+    for (const spec of BUILTIN_SPECS) {
+      const plain = specToHtml(spec, {}, '', { headless: true });
+      expect(plain, spec.id).not.toContain('style=');
+      expect(plain, spec.id).toMatch(/^<[a-z0-9]+/);
+      expect(plain, spec.id).toContain('class="ap-');
+    }
+  });
+
+  it('skins come from tokens: no raw colours outside var(--ap-*) fallbacks', () => {
+    for (const spec of BUILTIN_SPECS)
+      for (const v of spec.variants) {
+        const html = specToHtml(spec, v.props as Record<string, unknown>);
+        const bare = html.replace(/var\([^)]*\)/g, '');
+        expect(bare, `${spec.id}/${v.id}`).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/);
+      }
   });
 });
