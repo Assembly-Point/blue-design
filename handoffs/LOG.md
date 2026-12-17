@@ -22,3 +22,6 @@
   2026-12-17 claude: renamed every catalog key to PascalCase dotted paths (shell, adaptive, audio, tokens, feedback, data, ui, commands, systems, site); ratchet test in packages/i18n/src/catalogs.test.ts
   2026-12-17 claude: align Copy button with input in CopyDemo (items-end). apps/demo/src/UiBasicsDemo.tsx
   2026-12-17 claude: import charts.css in the site so chart axis labels use theme text colour (readable in dark mode). apps/site/src/styles.css
+2026-12-17 claude: align Copy button with input in CopyDemo (items-end). apps/demo/src/UiBasicsDemo.tsx
+2026-12-17 claude: import charts.css in the site so chart axis labels use theme text colour (readable in dark mode). apps/site/src/styles.css
+- 2026-12-17 claude: Chakra-style Switch, new Badge and Tabs in @apds/ui, demoed in Slider and Switch section (packages/ui/src/{Switch,Badge,Tabs}.tsx)
