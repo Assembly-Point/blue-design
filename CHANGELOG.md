@@ -5,6 +5,8 @@
 ## 2026-12-17
 - Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
   fr: Vetos masque les composants à variante unique (rien à comparer); « Inclure les variantes seules » dans Affichage les ramène.
+- Vetos: the components panel is now the shared side panel: resize, collapse, sections per layer, hide and reorder, and a drawer on phones.
+  fr: Vetos : le panneau des composants est maintenant le panneau latéral commun : redimensionner, réduire, sections par couche, masquer et réorganiser, et un tiroir sur téléphone.
 - Economy mode: the leaf and battery icon now sits in the top bar of the site, the Builder, Vetos and every shell app; it is tinted while the device saves power and opens the performance panel.
   fr: Mode économie : l'icône feuille et pile est maintenant dans la barre du haut du site, du Builder, de Vetos et de chaque application ; elle est teintée quand l'appareil économise et ouvre le panneau de performance.
 - Vetos tabs, chips, buttons and list rows now show press feedback, and selected rows still react to hover.
