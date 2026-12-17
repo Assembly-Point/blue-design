@@ -26,7 +26,7 @@ Alex (voice): in the design demo assistant, the star is not aligned with the inp
 ## Changelog line
 
 The assistant's star now lines up with the text in its input, and the microphone and send icons are larger.
-  fr: L'étoile de l'assistant est maintenant alignée avec le texte de son champ, et les icônes du microphone et de l'envoi sont plus grandes.
+fr: L'étoile de l'assistant est maintenant alignée avec le texte de son champ, et les icônes du microphone et de l'envoi sont plus grandes.
 
 ## Retro
 
