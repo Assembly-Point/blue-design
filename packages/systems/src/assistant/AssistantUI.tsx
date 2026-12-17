@@ -18,6 +18,13 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { Btn, card, frosted, tk } from '../kit';
 import { type AssistantProps, AVATAR_ICON, PersonaChips, VoiceConsent } from './AssistantSettings';
+import {
+  IDLE_RECALL,
+  isLeaveKey,
+  type RecallState,
+  recallOnArrow,
+  sentPrompts,
+} from './composerKeys';
 import { useAssistantT } from './messages';
 import type { Voice } from './voice';
 
@@ -95,13 +102,16 @@ export function Composer({
   const t = useAssistantT(lang);
   const draft = useStore(assistant.store, (s) => s.draft);
   const busy = useStore(assistant.store, (s) => s.busy);
+  const messages = useStore(assistant.store, (s) => s.messages);
   const [listening, setListening] = useState<(() => void) | null>(null);
+  const recall = useRef<RecallState>(IDLE_RECALL);
   const setDraft = (d: string) => assistant.store.setState({ draft: d });
   const submit = () => void assistant.send(draft);
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
+        recall.current = IDLE_RECALL;
         submit();
       }}
       style={{ display: 'flex', gap: 6 }}
@@ -110,7 +120,37 @@ export function Composer({
         aria-label={t('Assistant.Composer.Placeholder')}
         placeholder={t('Assistant.Composer.Placeholder')}
         value={draft}
-        onChange={(e) => setDraft(e.target.value)}
+        onChange={(e) => {
+          recall.current = IDLE_RECALL;
+          setDraft(e.target.value);
+        }}
+        onKeyDown={(e) => {
+          if (isLeaveKey(e.key)) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.currentTarget.blur();
+            return;
+          }
+          const input = e.currentTarget;
+          const step = recallOnArrow(
+            {
+              key: e.key,
+              value: input.value,
+              selectionStart: input.selectionStart,
+              selectionEnd: input.selectionEnd,
+              ctrlKey: e.ctrlKey,
+              metaKey: e.metaKey,
+              altKey: e.altKey,
+              shiftKey: e.shiftKey,
+            },
+            sentPrompts(messages),
+            recall.current,
+          );
+          if (step === null) return;
+          e.preventDefault();
+          recall.current = step.state;
+          setDraft(step.text);
+        }}
         style={{
           flex: 1,
           minHeight: 40,

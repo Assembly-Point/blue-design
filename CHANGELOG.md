@@ -11,6 +11,11 @@
   fr: Le français : les libellés Aujourd’hui, À l’instant et les confirmations de suppression ont les apostrophes typographiques et l’espacement québécois ; les titres de la page d’accueil, Tests, Marque, Crédits et Licences sont maintenant en français.
 - New Inputs page in the demo: a live keyboard, mouse and trackpad, touch and pinch, pen pressure, gamepad, clipboard and device sensors, with the camera and microphone linked.
   fr: Nouvelle page Entrées dans la démo : clavier, souris et pavé tactile, tactile et pincement, pression du stylet, manette, presse-papiers et capteurs de l’appareil, avec la caméra et le micro reliés.
+## 2026-12-17
+
+- The assistant message box recalls your previous messages with the Up and Down arrows, and Escape hands the keyboard back to the app.
+  fr: La zone de message de l’assistant rappelle vos messages précédents avec les flèches Haut et Bas, et Échap rend le clavier à l’application.
+
 - The Appearance settings now show the selected option clearly: each choice sits on a track, and the chosen one is a solid green pill, in every skin, light and dark.
   fr: Les réglages d’apparence montrent maintenant clairement l’option choisie : chaque choix repose sur une piste, et celui qui est retenu est une pastille verte pleine, dans chaque style, en clair et en sombre.
 - Guided wizard: the step logic (next, back, skip, jump to a finished step, reset, progress) is in place and tested; the screens come next.
