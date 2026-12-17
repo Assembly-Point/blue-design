@@ -3,6 +3,8 @@
 - Buttons keep their size when their label changes (Copy for AI becoming Copied): the text shrinks or is cut instead, so the buttons around it no longer jump.
   fr: Les boutons gardent leur taille quand leur texte change (Copier pour l’IA devenant Copié) : le texte rétrécit ou est coupé au lieu de faire bouger les boutons autour.
 
+- The side panel shows an eye to hide each item and a grip to drag items into order on desktop. The Wiki entry opens into its pages.
+  fr: Le panneau latéral affiche un œil pour masquer chaque élément et une poignée pour les réordonner sur ordinateur. L'entrée Wiki s'ouvre sur ses pages.
 - The Builder, the demo, the charts, the 3D viewport and more wiki pages are now fully translated and follow the page language; the hard-coded text check now covers the apps too.
   fr: Le Builder, la démo, les graphiques, la vue 3D et d’autres pages du wiki sont maintenant entièrement traduits et suivent la langue de la page; la vérification du texte codé en dur couvre aussi les apps.
 - The Roadmap now tracks the verification findings (accessibility, phone layout, link previews, French, voice chat) and shows mobile, French and link previews as in progress instead of done.
@@ -13,6 +15,9 @@
 
 - Saves now go to IndexedDB with autosave, the delete-all dialog shows a receipt of what was erased, the splash only shows on a cold start, each page has its own share card text, and the blog can be written in markdown.
   fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des données affiche un reçu de ce qui a été effacé, l'écran de démarrage n'apparaît qu'à froid, chaque page a son propre texte de carte de partage, et le blogue peut s'écrire en markdown.
+- The side panel's Wiki entry now unfolds into the list of wiki pages, and on a selected folder the arrow sits inside the highlighted row.
+  fr: L’entrée Wiki du panneau latéral se déplie maintenant en liste des pages du wiki, et sur un dossier sélectionné la flèche est dans la ligne en surbrillance.
+
 - Audio now has a microphone: hear yourself through a loopback, see its level, and send it to the master with reverb, on the Audio page and on the new Audio > Microphone page. A new webcam component (with a demo page) previews the camera and takes photos.
   fr: L’audio a maintenant un microphone : entendez-vous en boucle de retour, voyez son niveau et envoyez-le au principal avec de la réverbération, sur la page Audio et sur la nouvelle page Audio > Microphone. Un nouveau composant de caméra (avec une page de démo) affiche l’aperçu et prend des photos.
 
@@ -62,6 +67,13 @@
 
 - Copy to clipboard demo: the Copy button now lines up with the text field.
 ## 2026-12-17
+
+- The home page is now a shelf of live components (button pearl toggle, outline, shimmer, glass, popup, menu, particles), like shadcn/ui.
+  fr: La page d’accueil est maintenant une vitrine de composants vivants (bouton perlé, contour, scintillement, verre, fenêtre, menu, particules), comme shadcn/ui.
+- Particles have their own page (/particles). Fireflies are tiny and blink, bubbles look like bubbles, embers are small glows, balloons and streamers are smaller.
+  fr: Les particules ont leur propre page (/particules). Les lucioles sont minuscules et clignotent, les bulles ressemblent à des bulles, les braises sont de petites lueurs, ballons et serpentins sont plus petits.
+- The magic page is gone. Its parts are now general: pearl is a prop on any button, the outline wraps any field, shimmer is an element, and liquid glass is the glass theme.
+  fr: La page magie a disparu. Ses éléments sont maintenant généraux : le perlé est une option de tout bouton, le contour entoure tout champ, le scintillement est un élément, et le verre liquide est un thème.
 
 - Every text in the app now has a clear key like Menu.Settings.Audio.Volume.Title, kept in a catalog next to its module, and a test checks the naming.
   fr: Chaque texte de l’app a maintenant une clé claire, comme Menu.Settings.Audio.Volume.Title, rangée dans un catalogue à côté de son module, et un test vérifie le nommage.
