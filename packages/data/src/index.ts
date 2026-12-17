@@ -1,3 +1,14 @@
+/**
+ * index.ts: public entry point of @apds/data, the data views and entity store every APDS app reuses.
+ *
+ * Context: packages/data gives apps their lists and records: tables, card grids, sheets, kanban,
+ * calendar, gantt, mind map, tree and inspector, all built on one entity store. Apps import from
+ * '@apds/data' and do not reach into src/ files, so this barrel is the contract they see.
+ * What it exports: the views and their props, the shared table and tree rules, the entity store
+ * (defineEntity, createWorld, useQuery and persistWorld), and the field description used by the
+ * Inspector.
+ * Gotcha: a new public symbol must be re-exported here, or no app can import it.
+ */
 export * from './board-model';
 export { Calendar, type CalendarProps } from './Calendar';
 export { CardGrid } from './CardGrid';
