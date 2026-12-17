@@ -10,6 +10,7 @@
     "./variants": "./src/variants.ts"
   },
   "dependencies": {
+    "@apds/core": "*",
     "@apds/feedback": "*",
     "lucide-react": "^1.94.0"
   },

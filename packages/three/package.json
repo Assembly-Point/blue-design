@@ -1,5 +1,7 @@
 {
-  "dependencies": {},
+  "dependencies": {
+    "@apds/core": "*"
+  },
   "exports": {
     ".": "./src/index.ts"
   },

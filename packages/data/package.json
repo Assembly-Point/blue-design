@@ -8,6 +8,7 @@
     "./variants": "./src/variants.ts"
   },
   "dependencies": {
+    "@apds/core": "*",
     "@apds/ui": "*",
     "lucide-react": "^1.94.0",
     "zod": "^4.6.6"

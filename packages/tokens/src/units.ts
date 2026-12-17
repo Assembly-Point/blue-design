@@ -1,3 +1,4 @@
+import { registerKey } from '@apds/core/storage';
 import { createStore, type KeyValueStorage, type Store } from './theme';
 
 export const UNITS = ['mm', 'in', 'both'] as const;
@@ -8,6 +9,13 @@ export interface UnitsState {
 }
 
 export const UNITS_KEY = 'ap.units';
+registerKey({
+  key: UNITS_KEY,
+  version: 1,
+  label: 'Length units',
+  fallback: { units: 'mm' } as UnitsState,
+  format: 'json',
+});
 export const MM_PER_INCH = 25.4;
 
 export function normalizeUnits(raw: unknown): UnitsState {
