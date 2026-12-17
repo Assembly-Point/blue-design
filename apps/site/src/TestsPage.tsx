@@ -1,3 +1,13 @@
+/**
+ * TestsPage.tsx: the public /tests page, the latest test results for the build that is live.
+ *
+ * Where it lives: apps/site/src, the /tests route. CI writes the data file, the page only reads it.
+ * Problem: a visitor (or a reviewer) wants to know the tests passed for this exact build, not an old one.
+ * What it does: loads /design/test-results.json through useTestResults and shows the passing and
+ * failing tests, next to the build they ran on.
+ * Gotcha: the page never runs tests. If the file is missing or stale, it shows that, instead of
+ * a green result that nothing produced.
+ */
 import { cn } from '@apds/ui';
 import { RotateCw } from 'lucide-react';
 import { ConsolePanel } from './ConsolePanel';
@@ -40,8 +50,7 @@ export function Tests() {
         <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <h1 className="text-2xl font-semibold">{t('tests.title')}</h1>
           <p className="text-mute">
-            {t('tests.build', { build: <code className="font-mono">{build}</code> })} ·{' '}
-            {t('tests.ran', { ran: when })}
+            {t('tests.build', { build })} · {t('tests.ran', { ran: when })}
           </p>
         </header>
         <p>

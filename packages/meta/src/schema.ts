@@ -1,3 +1,16 @@
+/**
+ * schema.ts: the rules a page's link-preview metadata must follow, written as zod schemas.
+ *
+ * Where it lives: packages/meta, the first thing build.ts runs. It is the single place that says what a valid
+ * preview looks like, so every app is held to the same standard.
+ *
+ * What it gives you: metaSchema checks the title, description, url, site name, locale (a value like fr_CA),
+ * and the image (imageSchema: url, width defaulting to 1200, height, alt text). MetaInput is what a caller
+ * passes in, MetaData is the cleaned result with defaults filled, and HeadTag is one tag in the output.
+ *
+ * Worth knowing: the locale must be of the form fr_CA (two lowercase letters, an underscore, two uppercase),
+ * so a typo is caught by the schema instead of shipping a wrong preview.
+ */
 import { z } from 'zod';
 
 const url = z.url();

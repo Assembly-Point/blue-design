@@ -1,3 +1,15 @@
+/**
+ * LookParts.tsx: the shared lookalike menu, modal and switch used by the Ant Design and Chakra demos.
+ *
+ * Where it lives: apps/site/src/demos, imported by Antd.tsx and Chakra.tsx. It is the one place the
+ * two lookalikes share their behaviour.
+ * Problem: the two comparison pages need the same menus and dialogs, styled differently. Writing them
+ * twice would let the behaviour drift apart and make the comparison unfair.
+ * What it does: LookMenu is a dropdown that closes on an outside click. LookModal is a dialog with a
+ * prefix-styled look. LookSwitch is a toggle. Each takes a CSS prefix (p) so the look is set by the page.
+ * Gotcha: the ApdsModal export is the real APDS dialog, placed beside the lookalike, so it must keep
+ * the same content as the lookalike modals.
+ */
 import { Button, Dialog } from '@apds/ui';
 import { Check, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';

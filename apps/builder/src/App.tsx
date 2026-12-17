@@ -16,6 +16,7 @@ import { ContextMenu, type MenuState } from './ContextMenu';
 import { downloadHtml } from './export';
 import { Inspector } from './Inspector';
 import { Layers } from './Layers';
+import { BuildBanner } from '@apds/shell';
 import { Palette } from './Palette';
 import { loadProject, saveProject } from './persist';
 import { openPreview } from './preview';
@@ -132,6 +133,7 @@ export function App() {
       style={tokenVars(project.theme, project.skin)}
     >
       <Toolbar onHelp={toggleHelp} onNotice={setNotice} />
+      <BuildBanner />
       <aside className="ab-left">
         <Palette />
         <Layers onMenu={(id, x, y) => setMenu({ id, x, y })} />

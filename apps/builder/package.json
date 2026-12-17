@@ -12,6 +12,7 @@
     "@apds/adaptive": "*",
     "@apds/core": "*",
     "@apds/feedback": "*",
+    "@apds/shell": "*",
     "@apds/tokens": "*",
     "@apds/ui": "*",
     "lucide-react": "^1.94.0",

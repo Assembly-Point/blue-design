@@ -1,3 +1,16 @@
+/**
+ * theme.ts: the theme of every APDS app: the skins, the light, dark or automatic mode, and the text scale.
+ *
+ * Context: the same app can look different for each person (a skin, a mode, a bigger text). The
+ * choice is stored in the browser and written onto <html> as attributes, so the token CSS, written
+ * once for the whole suite, does the rest. firstPaint.ts applies the saved choice before first paint.
+ * What it implements: the lists of valid values (SKINS, MODES, SCALES) and their types, the theme
+ * state, the stored key names (THEME_KEY and the older LEGACY_THEME_KEY), and createThemeStore and
+ * resolveMode (the store that keeps the choice and the function that turns "auto" into light or dark
+ * from the system setting). The blue-light filter settings are kept alongside the theme.
+ * Gotcha: a value outside these lists is never written to <html>. Add a new skin here and in the CSS
+ * together, or it will silently fall back to the default.
+ */
 import { registerKey } from '@apds/core/storage';
 import { type BlueFilter, DEFAULT_FILTER, normalizeFilter } from './blueFilter';
 

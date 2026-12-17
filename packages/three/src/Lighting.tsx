@@ -1,3 +1,17 @@
+/**
+ * Lighting.tsx: the default light rig every 3D scene in APDS starts from.
+ *
+ * Where it lives: packages/three. Scene.tsx mounts it (it is exported there as SceneLights), so
+ * an app gets a sensible studio light without writing any lighting code.
+ *
+ * What it gives you: <Lighting extent intensity /> adds a key light whose shadow covers an area of
+ * half-size "extent", plus an environment reflection built from drei's Environment and Lightformer
+ * shapes. intensity is an overall multiplier.
+ *
+ * Worth knowing: the shadow area is only as big as extent, so a bigger scene needs a bigger value
+ * or its shadows will stop at the edge. The lights read the quality tier through useSceneEnv, so
+ * shadow and environment detail drop on economy devices.
+ */
 import { Environment, Lightformer } from '@react-three/drei';
 import { useSceneEnv } from './env';
 

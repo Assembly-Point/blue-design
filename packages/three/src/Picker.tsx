@@ -1,3 +1,17 @@
+/**
+ * Picker.tsx: lets a person click, hover and select 3D objects, with an outline and optional gizmo.
+ *
+ * Where it lives: packages/three. A scene wraps its objects in PickerProvider, and each clickable
+ * object uses Pickable. Demos and the builder use it to pick a shape and edit it.
+ *
+ * What it gives you: PickerProvider keeps the selected and hovered ids in React state, usePicker()
+ * reads and changes them, and Pickable makes any object selectable by id. SelectionOutline draws
+ * the highlight around the selected object (drei's Outlines). TransformControls (drei's move gizmo)
+ * is imported here for editing.
+ *
+ * Worth knowing: the selection is plain React state, not part of the scene graph, so an app can
+ * store or sync it like any other value.
+ */
 import { Outlines, TransformControls } from '@react-three/drei';
 import type { ThreeEvent } from '@react-three/fiber';
 import { createContext, type ReactNode, useContext, useMemo, useState } from 'react';

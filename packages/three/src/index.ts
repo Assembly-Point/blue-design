@@ -1,3 +1,16 @@
+/**
+ * index.ts: the public door of @apds/three. Apps import 3D pieces only from here.
+ *
+ * Where it lives: packages/three, the package root. Every component, hook and pure helper the apps
+ * need is re-exported below, so a file inside the package can move without breaking an app.
+ *
+ * What it gives you, grouped: the scene and its lights and effects (Scene, Lighting, Effects), the
+ * objects (heroes, MapExtrusion, StudioFloor, the picker), the quality system (hooks, QualityPanel
+ * and its tiers), the geometry helpers (geo) and the perf overlay (stats).
+ *
+ * Worth knowing: add new exports here. demos.tsx is deliberately left out, because production code
+ * must not depend on demo data. variants is exported for the wiki only.
+ */
 export * from './Effects';
 export * from './geo';
 export * from './heroes';

@@ -2,7 +2,7 @@
  * types.ts: the contract every package follows to offer design options to the gallery
  *
  * Context: a component is often shown in several variants (for example rounded or square
- * buttons), and the team compares them side by side on the gallery and the Vetos page. Each
+ * buttons), and the team compares them side by side on the gallery. Each
  * package declares its options in a variants file; this file says exactly what one option is.
  * What it defines: VariantMeta (the id, component, name, note and a render function a stage
  * calls), VariantContext (the mode, skin, language and scale the stage passes to render), and

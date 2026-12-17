@@ -1,3 +1,15 @@
+/**
+ * fake.ts: an offline stand-in for the real AI service, used for demos, tests and previews
+ *
+ * Context: the assistant must be demonstrable without an API key, without a network, and without
+ * spending money. This provider implements the same contract as a real one (see types.ts), but
+ * answers with a canned sentence that quotes the last message back to the person.
+ * What it implements: createFakeProvider({ delayMs, fail }) returns a provider whose stream yields the
+ * reply one word at a time, with a short pause between words (15 ms by default) so streaming looks real.
+ * fail: true makes it throw, which lets a test check the error state of the chat. It stops early when
+ * the request is aborted.
+ * Gotcha: this is for demos and tests only, never a production answer.
+ */
 import type { AssistantProvider } from './types';
 
 /** Offline provider: echoes a canned reply word by word. */

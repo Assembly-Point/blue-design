@@ -1,5 +1,16 @@
+/**
+ * variants.ts: the design options of the command UI (menus, palettes, history, shortcuts, search)
+ *
+ * Context: the team compares design options in the gallery.
+ * The command kit has several of them: three context-menu shapes (floating, bottom sheet, inline
+ * kebab), three palette shapes, history panels and shortcut panels. Each is declared here as a
+ * variant that the registry in @apds/variants picks up.
+ * What it implements: one entry per option, with a short name, a one-line note that says what makes
+ * it different, and a render function that shows the matching demo from demos.tsx.
+ * Gotcha: keep each id unique, because the builder and the gallery refer to variants by id.
+ */
 import { createElement, type ReactNode } from 'react';
-import { DemoContextMenu, DemoHistory, DemoPalette, DemoShortcuts } from './demos';
+import { DemoContextMenu, DemoHistory, DemoPalette, DemoShortcuts } from './componentDemos';
 
 export interface VariantMeta {
   id: string;

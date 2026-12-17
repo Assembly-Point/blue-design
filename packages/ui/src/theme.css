@@ -67,8 +67,8 @@ body {
 /* Popup backdrop: blur and darkness come from two variables the user can change (see backdrop.tsx). */
 .apds-dialog::backdrop {
   background: rgb(0 0 0 / var(--ap-backdrop-dim));
-  backdrop-filter: blur(var(--ap-backdrop-blur));
-  -webkit-backdrop-filter: blur(var(--ap-backdrop-blur));
+  backdrop-filter: blur(var(--ap-backdrop-blur-user, var(--ap-backdrop-blur)));
+  -webkit-backdrop-filter: blur(var(--ap-backdrop-blur-user, var(--ap-backdrop-blur)));
 }
 
 /* Themed range slider: filled part in the accent colour, track and thumb from tokens. */

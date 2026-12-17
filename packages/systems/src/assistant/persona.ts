@@ -1,3 +1,14 @@
+/**
+ * persona.ts: turns the persona settings (tone, length, reply language) into the system prompt
+ *
+ * Context: the person chooses how the assistant behaves in the settings: warm or formal, short or
+ * detailed, French or English. The model only knows what it is told, so these choices must become
+ * one clear system prompt sent with every request. This file builds that prompt.
+ * What it implements: buildSystemPrompt(persona) combines a line for the name and tone, a line for the
+ * answer length, a line for the reply language (auto means "the language the user writes in"; fr asks
+ * for Quebec French), and a fixed rule that the model never uses em dashes, which is the house style.
+ * Gotcha: an empty name falls back to "the assistant", so the prompt is never left with a blank name.
+ */
 import type { Persona } from './types';
 
 const TONE = {

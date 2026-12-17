@@ -1,4 +1,17 @@
-/** Reads the canonical --ap-* CSS variables so 3D follows skins and light/dark. */
+/**
+ * tokens.ts: the colour bridge between the page theme and the 3D scenes.
+ *
+ * Where it lives: packages/three. Every colour a 3D object uses comes from here, so a 3D view follows the
+ * active skin and light or dark mode, the same as the HTML around it.
+ *
+ * What it gives you: SceneTokens (background, panel, line, fg, mute and colours). readDomTokens() reads
+ * the --ap-* CSS variables from the page, and TOKEN_DEFAULTS are the fallback values. parseColor, toHex,
+ * luminance and mixColors are the small colour helpers that turn CSS strings into numbers for Three.js
+ * and back.
+ *
+ * Worth knowing: change a colour in the theme CSS, not in a 3D file. The colour helpers are tested in
+ * tokens.test.ts.
+ */
 
 export interface SceneTokens {
   bg: string;

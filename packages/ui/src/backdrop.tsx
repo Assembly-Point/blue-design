@@ -41,11 +41,18 @@ export function backdropVars(blur: number, dim: number): Record<string, string> 
   return { '--ap-backdrop-blur': `${b}px`, '--ap-backdrop-dim': String(d / 100) };
 }
 
-function apply(blur: number, dim: number) {
+/**
+ * Writes the vars. The person's own blur goes to --ap-backdrop-blur-user as well: economy mode
+ * zeroes --ap-backdrop-blur, but an explicit choice wins ("user override wins"), so the popup
+ * reads the -user var first. Left unset until the person has actually moved the slider.
+ */
+function apply(blur: number, dim: number, chosen: boolean) {
   if (typeof document === 'undefined') return;
-  for (const [k, v] of Object.entries(backdropVars(blur, dim))) {
-    document.documentElement.style.setProperty(k, v);
-  }
+  const st = document.documentElement.style;
+  const vars = backdropVars(blur, dim);
+  for (const [k, v] of Object.entries(vars)) st.setProperty(k, v);
+  if (chosen) st.setProperty('--ap-backdrop-blur-user', vars['--ap-backdrop-blur'] ?? null);
+  else st.removeProperty('--ap-backdrop-blur-user');
 }
 
 // zustand persist writes { state, version } under this name; the registry makes it exportable.
@@ -69,11 +76,11 @@ export const useBackdrop = create<BackdropState>()(
             BACKDROP_LIMITS.blur.max,
           );
           const dim = clamp(patch.dim ?? s.dim, BACKDROP_LIMITS.dim.min, BACKDROP_LIMITS.dim.max);
-          apply(blur, dim);
+          apply(blur, dim, true);
           return { blur, dim };
         }),
       reset: () => {
-        apply(BACKDROP_DEFAULTS.blur, BACKDROP_DEFAULTS.dim);
+        apply(BACKDROP_DEFAULTS.blur, BACKDROP_DEFAULTS.dim, false);
         set({ ...BACKDROP_DEFAULTS });
       },
     }),
@@ -83,7 +90,7 @@ export const useBackdrop = create<BackdropState>()(
       storage: createJSONStorage(() => localAdapter()),
       partialize: (s) => ({ blur: s.blur, dim: s.dim }),
       onRehydrateStorage: () => (s) => {
-        if (s) apply(s.blur, s.dim);
+        if (s) apply(s.blur, s.dim, s.blur !== BACKDROP_DEFAULTS.blur);
       },
     },
   ),

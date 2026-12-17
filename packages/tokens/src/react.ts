@@ -1,3 +1,14 @@
+/**
+ * react.ts: the React hooks that let any component read and change the theme, units and filter.
+ *
+ * Context: @apds/tokens keeps the look of an APDS app (skin, mode, scale, units, blue-light filter)
+ * in small stores outside React. These hooks connect the stores to components, so a change made in
+ * one place (the ThemePicker, for example) updates the whole app at once.
+ * What it implements: themeStore and unitsStore (the shared stores), useTheme and useUnits (read and
+ * change the settings), and useFilterOpacity (the overlay opacity the BlueLightFilter draws). The
+ * stores are created in theme.ts and units.ts, and the timescale is installed here on start.
+ * Gotcha: the stores read window.localStorage only in a browser, so server rendering gets defaults.
+ */
 import { localAdapter } from '@apds/core/storage';
 import { useCallback, useSyncExternalStore } from 'react';
 import { type BlueFilter, filterOpacity } from './blueFilter';

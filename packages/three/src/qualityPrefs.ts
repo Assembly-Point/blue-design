@@ -1,4 +1,17 @@
-/** Player overrides on top of the auto tier, persisted in versioned localStorage. Pure and testable. */
+/**
+ * qualityPrefs.ts: the person's graphics choices (tier, anti-aliasing, resolution, shadows) and how
+ * they are saved.
+ *
+ * Where it lives: packages/three, between quality.ts (the presets) and qualityStore.ts (the live
+ * state). It is pure logic, so the save format can be tested without a browser canvas.
+ *
+ * What it gives you: QualityPrefs holds each choice, where 'auto' means "let the device decide" (see
+ * Auto and Toggle). DEFAULT_PREFS is all-auto. parseStored() reads what was saved, falling back to the
+ * defaults for anything missing or broken. advise() holds the rule that suggests a lower tier.
+ *
+ * Worth knowing: the saved value lives under PREFS_KEY with PREFS_VERSION. Bump the version when the
+ * shape changes, so an old save never crashes a new build (it is ignored, not migrated).
+ */
 import { registerKey } from '@apds/core/storage';
 import {
   type AaMode,
