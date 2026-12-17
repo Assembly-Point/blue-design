@@ -3,6 +3,11 @@
 - New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
   fr: Nouvelles pièces communes de formulaire et de retour : une case à cocher, un champ de texte multiligne avec compteur de caractères, une alerte en quatre tons et un squelette de chargement.
 
+- Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
+  fr: L’accueil est maintenant sa propre page (/onboarding, une page par étape) au lieu d’une carte par-dessus chaque page, et chaque étape a un bouton Précédent à côté de Suivant.
+
+- The assistant demo has a microphone button: speak a message, see the words appear as you talk, send it, and turn on voice replies to hear answers read aloud. Where the browser has no dictation, the page says so instead of showing a dead button.
+  fr: La démo de l'assistant a un bouton de micro : parlez, voyez les mots apparaître pendant que vous parlez, envoyez le message, et activez les réponses vocales pour entendre les réponses lues à voix haute. Si le navigateur ne fait pas de dictée, la page l'indique au lieu d'afficher un bouton inactif.
 - Added a Soundboard drum rack at the top of the audio page, with pads for click, tap, toggle on and toggle off.
   fr: Ajout d’une table de batterie Soundboard en haut de la page audio, avec des tampons pour clic, tap, bascule activée et bascule désactivée.
 
@@ -10,6 +15,9 @@
   fr: Le panneau latéral affiche un œil pour masquer chaque élément et une poignée pour les réordonner sur ordinateur. L'entrée Wiki s'ouvre sur ses pages.
 - The Builder, the demo, the charts, the 3D viewport and more wiki pages are now fully translated and follow the page language; the hard-coded text check now covers the apps too.
   fr: Le Builder, la démo, les graphiques, la vue 3D et d’autres pages du wiki sont maintenant entièrement traduits et suivent la langue de la page; la vérification du texte codé en dur couvre aussi les apps.
+- The visual builder zooms and pans like a design tool: Ctrl+wheel or pinch zooms at the pointer, Space+drag or the middle button moves the page (it coasts), and a zoom bar gives 100% and fit to width. Free blocks now have eight resize handles (Shift keeps the shape, Alt turns the snap off).
+  fr: L’éditeur visuel zoome et se déplace comme un outil de design : Ctrl+molette ou pincement zoome sous le curseur, Espace+glisser ou le bouton du milieu déplace la page (avec inertie), et une barre de zoom donne 100 % et l’ajustement à la largeur. Les blocs libres ont huit poignées de redimensionnement (Maj garde les proportions, Alt coupe l’aimantation).
+
 - The Roadmap now tracks the verification findings (accessibility, phone layout, link previews, French, voice chat) and shows mobile, French and link previews as in progress instead of done.
   fr: La feuille de route suit maintenant les constats de vérification (accessibilité, mobile, aperçus de liens, français, clavardage vocal) et affiche mobile, français et aperçus de liens comme en cours.
 

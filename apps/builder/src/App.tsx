@@ -41,6 +41,10 @@ export const SHORTCUTS: [string, MsgKey][] = [
   ['Ctrl+A', 'Builder.Shortcuts.SelectFirst.Label'],
   ['Tab, Shift+Tab', 'Builder.Shortcuts.SelectNext.Label'],
   ['Arrow keys', 'Builder.Shortcuts.Nudge.Label'],
+  ['Ctrl+wheel or pinch', 'Builder.Shortcuts.Zoom.Label'],
+  ['Ctrl+= , Ctrl+- , Ctrl+0, Ctrl+1', 'Builder.Shortcuts.ZoomKeys.Label'],
+  ['Space+drag or middle button', 'Builder.Shortcuts.Pan.Label'],
+  ['Drag a handle', 'Builder.Shortcuts.Resize.Label'],
   ['[ and ]', 'Builder.Shortcuts.Order.Label'],
   ['Escape', 'Builder.Shortcuts.Deselect.Label'],
   ['Ctrl+E', 'Builder.Shortcuts.ExportHtml.Label'],
@@ -54,6 +58,8 @@ const KEY_NAME: Record<string, MsgKey> = {
   'Arrow keys': 'Builder.Shortcuts.Arrows.Keys',
   'Right click': 'Builder.Shortcuts.RightClick.Keys',
 };
+const zoomEvent = (how: string) =>
+  window.dispatchEvent(new CustomEvent('ab-zoom', { detail: how }));
 
 const flat = (ns: BNode[]): BNode[] => ns.flatMap((n) => [n, ...flat(n.children)]);
 
@@ -71,6 +77,10 @@ function useShortcuts(onHelp: () => void) {
       else if (mod && k === 'y') st.redo();
       else if (mod && k === 'd' && sel) st.duplicate(sel);
       else if (mod && k === 'c' && sel) st.copy(sel);
+      else if (mod && (k === '=' || k === '+')) zoomEvent('in');
+      else if (mod && (k === '-' || k === '_')) zoomEvent('out');
+      else if (mod && k === '0') zoomEvent('reset');
+      else if (mod && k === '1') zoomEvent('fit');
       else if (mod && k === 'x' && sel) st.cut(sel);
       else if (mod && k === 'v') st.paste();
       else if (mod && k === 'g' && sel) st.wrapInStack(sel);
