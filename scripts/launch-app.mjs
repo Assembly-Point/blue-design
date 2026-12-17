@@ -75,9 +75,13 @@ const APPS = {
 
 const up = (port) =>
   new Promise((res) => {
-    const s = net.connect({ port, host: '127.0.0.1' }, () => (s.destroy(), res(true)));
+    const done = (ok) => {
+      s.destroy();
+      res(ok);
+    };
+    const s = net.connect({ port, host: '127.0.0.1' }, () => done(true));
     s.on('error', () => res(false));
-    s.setTimeout(1500, () => (s.destroy(), res(false)));
+    s.setTimeout(1500, () => done(false));
   });
 
 const [a, b] = process.argv.slice(2);

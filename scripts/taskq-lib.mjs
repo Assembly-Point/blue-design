@@ -85,10 +85,11 @@ export class Queue {
   }
 
   /** Highest priority (1 = most urgent), oldest first. */
-  claim(kind, agent, now = new Date()) {
+  claim(kind, agent, now = new Date(), app = '') {
     const candidates = this.ids('pending')
       .map((id) => ({ id, ...this.read('pending', id) }))
       .filter((t) => (kind === 'any' || t.meta.kind === kind) && t.meta.blocked !== 'true')
+      .filter((t) => !app || t.meta.app === app)
       .sort(
         (a, b) => a.meta.priority - b.meta.priority || a.meta.created.localeCompare(b.meta.created),
       );

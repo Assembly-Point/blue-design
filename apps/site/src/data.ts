@@ -1,7 +1,7 @@
 /**
  * data.ts: the data hooks the wiki reads from the server, with their types and their fallbacks.
  *
- * Where it lives: apps/site/src. Used by the Roadmap, Status, Tests and Systems pages.
+ * Where it lives: apps/site/src. Used by the Roadmap, Status and Tests pages.
  * Problem: those pages need the same data (roadmap, version, health, test results) with the same
  * loading, error and retry behaviour, and the types must match what the server really sends.
  * What it does: defines RoadmapStatus and RoadmapItem, and wraps each source in a TanStack Query

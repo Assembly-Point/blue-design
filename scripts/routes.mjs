@@ -42,7 +42,6 @@ export const ROUTES = {
     'wiki',
     'wiki/elements',
     'wiki/components',
-    'wiki/systems',
     'wiki/themes',
     'docs',
     'docs/tokens',
