@@ -4,6 +4,8 @@
 
 - The footer now floats over the bottom of every page with a details panel (version, build time, commit, connection and each health check) and clickable version and status. Pages no longer scroll into empty space sideways, and the component catalogue no longer stretches past the screen.
   fr: Le pied de page flotte maintenant en bas de chaque page avec un panneau de détails (version, date de compilation, révision, connexion et chaque vérification) et des éléments cliquables. Les pages ne défilent plus vers un espace vide sur le côté, et le catalogue des composants ne dépasse plus l'écran.
+- New Inputs page in the demo: a live keyboard, mouse and trackpad, touch and pinch, pen pressure, gamepad, clipboard and device sensors, with the camera and microphone linked.
+  fr: Nouvelle page Entrées dans la démo : clavier, souris et pavé tactile, tactile et pincement, pression du stylet, manette, presse-papiers et capteurs de l’appareil, avec la caméra et le micro reliés.
 - The Appearance settings now show the selected option clearly: each choice sits on a track, and the chosen one is a solid green pill, in every skin, light and dark.
   fr: Les réglages d’apparence montrent maintenant clairement l’option choisie : chaque choix repose sur une piste, et celui qui est retenu est une pastille verte pleine, dans chaque style, en clair et en sombre.
 - New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
@@ -41,6 +43,8 @@
 
 - Saves now go to IndexedDB with autosave, the delete-all dialog shows a receipt of what was erased, the splash only shows on a cold start, each page has its own share card text, and the blog can be written in markdown.
   fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des données affiche un reçu de ce qui a été effacé, l'écran de démarrage n'apparaît qu'à froid, chaque page a son propre texte de carte de partage, et le blogue peut s'écrire en markdown.
+- The Comparisons page now lets you turn each design system on or off (shadcn/ui, MUI, Chakra UI, Ant Design), so you can see all of them at once or only the ones you pick.
+  fr: La page Comparaisons permet maintenant d’activer ou de désactiver chaque système de design (shadcn/ui, MUI, Chakra UI, Ant Design), pour tous les voir ou seulement ceux que vous choisissez.
 - The footer now shows the progress of the build that is running (queued, running with a time left, done or failed), and a notice appears when a newer version of the site is live.
   fr: Le pied du panneau affiche maintenant l’avancement de la compilation en cours (en file, en cours avec le temps restant, terminé ou échec), et un avis apparaît quand une version plus récente du site est en ligne.
 - The side panel's Wiki entry now unfolds into the list of wiki pages, and on a selected folder the arrow sits inside the highlighted row.
