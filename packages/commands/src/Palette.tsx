@@ -1,9 +1,25 @@
+/**
+ * Palette.tsx: the command palette (Ctrl+K): one search box that finds commands, pages and results
+ *
+ * Context: APDS apps let a power user jump anywhere without a mouse. The palette is that one
+ * place: type to find a command, a page, or an item, with scope chips to narrow it and prefix
+ * modes ("> " for commands, "/" for pages) to switch what is searched. It is one of the controls
+ * the team compares on the gallery, so three looks are provided.
+ * What it implements: usePalette holds the query, the active row, the mode and scope, the ranking
+ * (fuzzy, via fuzzy.ts), the async sources and an optional AI fallback that only runs when nothing
+ * matches. Three presentations share that logic: SpotlightPalette (a centred card), TopBarPalette
+ * (a drop-down under the top bar) and SheetPalette (a bottom sheet for phones). PaletteHost mounts
+ * the palette once, and openCommandPalette() opens it from anywhere.
+ * Gotcha: each async search gets its own AbortController, so a slow answer for an old query is
+ * dropped instead of overwriting the results for the one on screen.
+ */
 import { CornerDownLeft, Search, Sparkles, X } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Kbd } from './ContextMenu';
 import { highlightRuns, rank } from './fuzzy';
 import { type Lang, MSG, pick, useLang } from './i18n';
 import { type PaletteItem, type PaletteMode, type PaletteSource, parseQuery } from './logic';
+import { loadRecent, orderByRecent, recordRecent, saveRecent } from './recents';
 import { btnStyle, font, kbdStyle, overlayStyle, panelStyle, T } from './tokens';
 
 export interface PaletteProps {
@@ -17,6 +33,8 @@ export interface PaletteProps {
   modes?: PaletteMode[];
   /** Scope chips. A chip filters items and sources by `group`/`scope`. */
   scopes?: string[];
+  /** Ids run most recently, newest first. With an empty query these items are listed first. */
+  recent?: string[];
   /** Last resort when nothing matches: return suggestions from an AI. */
   aiFallback?: (query: string, signal: AbortSignal) => Promise<PaletteItem[]>;
   lang?: Lang;
@@ -76,7 +94,8 @@ function usePalette(p: PaletteProps) {
   }, [sources, query]);
 
   const rows: Row[] = useMemo(() => {
-    const base = mode ? [] : p.items.filter((i) => !scope || i.group === scope);
+    const scoped = mode ? [] : p.items.filter((i) => !scope || i.group === scope);
+    const base = !query && p.recent?.length ? orderByRecent(scoped, p.recent) : scoped;
     const ranked = rank(
       base,
       query,
@@ -87,7 +106,7 @@ function usePalette(p: PaletteProps) {
       .map((r) => ({ item: r.item, indices: r.indices }));
     const extra = asyncRows.map((item) => ({ item, indices: [] as number[] }));
     return [...ranked, ...extra];
-  }, [p.items, query, mode, scope, asyncRows]);
+  }, [p.items, p.recent, query, mode, scope, asyncRows]);
 
   useEffect(() => {
     const ctl = new AbortController();
@@ -553,7 +572,24 @@ export function PaletteHost({
       window.removeEventListener(OPEN_EVENT, onOpen);
     };
   }, []);
-  const props = { ...p, open, onClose: () => setOpen(false) };
+  // Every run is remembered (ids only), so the next empty palette lists it first.
+  const [recent, setRecent] = useState<string[]>(loadRecent);
+  const items = useMemo(
+    () =>
+      p.items.map((it) => ({
+        ...it,
+        run: () => {
+          setRecent((r) => {
+            const next = recordRecent(r, it.id);
+            saveRecent(next);
+            return next;
+          });
+          it.run();
+        },
+      })),
+    [p.items],
+  );
+  const props = { ...p, items, recent, open, onClose: () => setOpen(false) };
   return variant === 'topbar' ? (
     <TopBarPalette {...props} />
   ) : variant === 'sheet' ? (

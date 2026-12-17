@@ -12,6 +12,7 @@ import { Button, cn } from '@apds/ui';
 import {
   Activity,
   AudioLines,
+  ArrowRightToLine,
   Mic,
   Music,
   Pause,
@@ -21,20 +22,23 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { type ReactNode, useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
+import { EqEditor } from './EqEditor';
 import type { AudioEngine } from './engine';
 import { getAudio, useAudioSettings } from './hooks';
 import { detectLang, type Lang, type MsgKey, t } from './messages';
+import { Meter } from './Meter';
 import {
   BPM_MAX,
   BPM_MIN,
   DEFAULT_SETTINGS,
-  EQ_PRESETS,
-  EQ_RANGE,
   type MixerChannel,
   MUSIC_STYLES,
+  SEND_EFFECTS,
+  type SendState,
   SYNC_GRIDS,
 } from './settings';
+import { Spectrogram } from './Spectrogram';
 
 interface Props {
   engine?: AudioEngine;
@@ -48,32 +52,6 @@ const ICONS: Record<MixerChannel, ReactNode> = {
   music: <Music className="size-4" />,
   narrator: <Mic className="size-4" />,
 };
-
-/** A level meter that paints itself every frame without re-rendering React. */
-function Meter({ engine, channel }: { engine: AudioEngine; channel: MixerChannel }) {
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    let raf = 0;
-    let shown = 0;
-    const loop = () => {
-      const v = engine.level(channel);
-      shown = v > shown ? v : shown * 0.88; // quick attack, slow release
-      if (bar.current) bar.current.style.transform = `scaleY(${shown.toFixed(3)})`;
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [engine, channel]);
-  return (
-    <div className="relative h-full w-2 overflow-hidden rounded-full bg-fg/10" aria-hidden>
-      <div
-        ref={bar}
-        className="absolute inset-x-0 bottom-0 h-full origin-bottom rounded-full bg-gradient-to-t from-ok via-acc to-bad"
-        style={{ transform: 'scaleY(0)' }}
-      />
-    </div>
-  );
-}
 
 const vertical = { writingMode: 'vertical-lr', direction: 'rtl' } as const;
 
@@ -90,7 +68,7 @@ function Strip({
   const c = s[channel];
   const label = t(channel, lang);
   return (
-    <div className="flex w-20 flex-col items-center gap-2 rounded-apds-sm border border-line bg-bg p-2">
+    <div className="flex w-24 flex-col items-center gap-2 rounded-apds-sm border border-line bg-bg p-2">
       <span className="flex items-center gap-1 text-xs font-medium">
         {ICONS[channel]}
         {label}
@@ -107,9 +85,52 @@ function Strip({
           aria-label={`${label}: ${t('volume', lang)}`}
           onChange={(e) => engine.update({ [channel]: { volume: Number(e.target.value) } })}
         />
-        <Meter engine={engine} channel={channel} />
+        <Meter engine={engine} channel={channel} title={t('peakReset', lang)} />
       </div>
       <span className="text-xs text-mute tabular-nums">{Math.round(c.volume * 100)}%</span>
+      {channel !== 'main' && (
+        <>
+          <button
+            type="button"
+            aria-pressed={c.toMain}
+            title={t('routeMain', lang)}
+            onClick={() => engine.update({ [channel]: { toMain: !c.toMain } })}
+            className={cn(
+              'flex w-full cursor-pointer items-center justify-center gap-1 rounded-apds-sm border px-1 py-0.5 text-[11px] transition-colors',
+              c.toMain
+                ? 'border-acc bg-acc-solid text-acc-fg'
+                : 'border-line bg-bg text-mute hover:text-fg',
+            )}
+          >
+            <ArrowRightToLine className="size-3" />
+            {t('main', lang)}
+          </button>
+          {([0, 1] as const).map((i) => (
+            <label key={i} className="flex w-full flex-col text-[10px] text-mute">
+              <span className="flex justify-between">
+                <span>
+                  {t('send', lang)} {i ? 'B' : 'A'}
+                </span>
+                <span className="tabular-nums">{Math.round(c.send[i] * 100)}%</span>
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.01}
+                value={c.send[i]}
+                className="w-full cursor-pointer accent-acc"
+                aria-label={`${label}: ${t('send', lang)} ${i ? 'B' : 'A'}`}
+                onChange={(e) => {
+                  const send: [number, number] = [c.send[0], c.send[1]];
+                  send[i] = Number(e.target.value);
+                  engine.update({ [channel]: { send } });
+                }}
+              />
+            </label>
+          ))}
+        </>
+      )}
       <Button
         variant={c.muted ? 'danger' : 'ghost'}
         icon={c.muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
@@ -194,6 +215,64 @@ function Seg<T extends string>({
   );
 }
 
+function SendPanel({
+  engine,
+  lang,
+  index,
+  send,
+}: {
+  engine: AudioEngine;
+  lang: Lang;
+  index: number;
+  send: SendState;
+}) {
+  const name = index ? 'B' : 'A';
+  const set = (patch: Partial<SendState>) => {
+    const sends = engine.getSettings().sends.map((x, k) => (k === index ? { ...x, ...patch } : x));
+    engine.update({ sends });
+  };
+  return (
+    <Group
+      title={`${t('send', lang)} ${name}: ${t(send.effect, lang)}`}
+      icon={<AudioLines className="size-4" />}
+    >
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Seg
+          label={t('effect', lang)}
+          value={send.effect}
+          options={SEND_EFFECTS.map((id) => ({ id, label: t(id, lang) }))}
+          onChange={(effect) => set({ effect })}
+        />
+        <Slider
+          label={t(send.effect === 'reverb' ? 'room' : 'time', lang)}
+          value={Math.round(send.size * 100)}
+          min={0}
+          max={100}
+          step={1}
+          unit="%"
+          onChange={(v) => set({ size: v / 100 })}
+        />
+        <Slider
+          label={t('returnLevel', lang)}
+          value={Math.round(send.level * 100)}
+          min={0}
+          max={100}
+          step={1}
+          unit="%"
+          onChange={(v) => set({ level: v / 100 })}
+        />
+      </div>
+      <EqEditor
+        idPrefix={`send-${name}`}
+        bands={send.eq}
+        lang={lang}
+        height={150}
+        onChange={(eq) => set({ eq })}
+      />
+    </Group>
+  );
+}
+
 function Group({ title, icon, children }: { title: string; icon: ReactNode; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2 rounded-apds-sm border border-line bg-bg p-3">
@@ -220,56 +299,27 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
         {(['main', 'sfx', 'music', 'narrator'] as MixerChannel[]).map((ch) => (
           <Strip key={ch} engine={engine} channel={ch} lang={lang} />
         ))}
-        <Group title={tr('eq')} icon={<SlidersVertical className="size-4" />}>
-          <div className="flex gap-3">
-            {(['low', 'mid', 'high'] as const).map((band) => (
-              <Slider
-                key={band}
-                vert
-                label={tr(band)}
-                value={s.eq[band]}
-                min={-EQ_RANGE}
-                max={EQ_RANGE}
-                step={0.5}
-                unit=" dB"
-                onChange={(v) => engine.update({ eq: { [band]: v } })}
-              />
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-1">
-            {Object.entries(EQ_PRESETS).map(([name, eq]) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => engine.update({ eq })}
-                className="cursor-pointer rounded-apds-sm border border-line bg-bg px-2 py-0.5 text-xs hover:border-acc hover:text-acc"
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        </Group>
-        <Group title={tr('reverb')} icon={<AudioLines className="size-4" />}>
-          <Slider
-            label={tr('mix')}
-            value={Math.round(s.reverb.mix * 100)}
-            min={0}
-            max={100}
-            step={1}
-            unit="%"
-            onChange={(v) => engine.update({ reverb: { mix: v / 100 } })}
-          />
-          <Slider
-            label={tr('room')}
-            value={Math.round(s.reverb.size * 100)}
-            min={0}
-            max={100}
-            step={1}
-            unit="%"
-            onChange={(v) => engine.update({ reverb: { size: v / 100 } })}
-          />
-        </Group>
       </div>
+
+      <Group title={`${tr('eq')} (${tr('main')})`} icon={<SlidersVertical className="size-4" />}>
+        <EqEditor
+          idPrefix="master-eq"
+          bands={s.eq}
+          engine={engine}
+          lang={lang}
+          onChange={(eq) => engine.update({ eq })}
+        />
+      </Group>
+
+      <div className="grid gap-3 md:grid-cols-2">
+        {s.sends.map((send, i) => (
+          <SendPanel key={i === 0 ? 'a' : 'b'} engine={engine} lang={lang} index={i} send={send} />
+        ))}
+      </div>
+
+      <Group title={tr('spectrogram')} icon={<Activity className="size-4" />}>
+        <Spectrogram engine={engine} lang={lang} />
+      </Group>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-apds-sm border border-line bg-bg p-3">
         <Button

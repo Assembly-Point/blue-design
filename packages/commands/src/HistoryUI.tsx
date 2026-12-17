@@ -1,3 +1,17 @@
+/**
+ * HistoryUI.tsx: the undo and redo controls and the history panels (timeline, split, scrub, diff)
+ *
+ * Context: APDS apps let people undo and redo, and show what changed. The rules (the past and
+ * future stacks, the cap, the labelled steps) live in history.ts; this file is the React side that
+ * draws them. The same state can be looked at in several ways, so there is one panel per view.
+ * What it implements: useHistory(initial) is the hook an app calls. It gives the current state, a
+ * set that records a labelled step, undo, redo, jump to a step, and the entries for a panel.
+ * UndoToolbar shows the two buttons. TimelineHistoryPanel lists the steps, SplitHistoryPanel shows
+ * the list beside the diff, ScrubHistoryPanel lets you move back through time, and DiffView shows
+ * the line differences between two states.
+ * Gotcha: the diff views compare the states as text (stringify), so they only make sense for
+ * states that have a readable text form. Ctrl+Z and Ctrl+Y are ignored while typing in a field.
+ */
 import { GitCompare, History, Redo2, Undo2 } from 'lucide-react';
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {

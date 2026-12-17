@@ -82,3 +82,7 @@ export function updateProfile(
 export function updatePreferences(data: ProfileData, patch: Partial<Preferences>): ProfileData {
   return { ...data, preferences: parsePreferences({ ...data.preferences, ...patch }) };
 }
+/** Reset of the profile section: preferences go back to defaults, the name and colour are kept. */
+export function resetPreferences(data: ProfileData): ProfileData {
+  return { ...data, preferences: { ...defaultPreferences } };
+}

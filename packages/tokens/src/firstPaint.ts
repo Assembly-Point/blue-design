@@ -1,3 +1,16 @@
+/**
+ * firstPaint.ts: a tiny script that applies the saved theme before the page is first drawn.
+ *
+ * Context: @apds/tokens stores the user's skin, mode (light or dark) and text scale in the browser.
+ * If the app waited for JavaScript to apply them, people would see a flash of the wrong theme on
+ * every visit. So the page head runs this script first, and the theme is on <html> before any CSS.
+ * What it implements: FIRST_PAINT_SCRIPT (the script text, built from the same keys and lists as
+ * theme.ts so they cannot drift apart) and FIRST_PAINT_HTML (the same as a ready <script> tag for
+ * the Vite index.html or a server head). It also reads the older theme key so returning users keep
+ * their choice.
+ * Gotcha: the script is a string, so it cannot import anything. It must stay self-contained, and any
+ * change to theme.ts must still produce valid script text.
+ */
 import { LEGACY_THEME_KEY, SCALES, SKINS, THEME_KEY } from './theme';
 
 /**

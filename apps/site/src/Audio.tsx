@@ -99,7 +99,7 @@ await audio.loadSamples();
 
 audio.music.start();                  // generated, on the shared beat clock
 audio.narrator.speak('Welcome.', { lang: 'en-US' });
-audio.update({ sync: '1/8', eq: { low: 4 }, reverb: { mix: 0.3 } });`}</Code>
+audio.update({ sync: '1/8', sfx: { send: [0.3, 0] } });`}</Code>
 
       <H2>Mixer</H2>
       <ul className="m-0 grid gap-2 p-0">

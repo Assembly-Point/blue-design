@@ -1,3 +1,13 @@
+/**
+ * Toolbar.tsx: the top bar of Vetos, with the view switch, filters, language and theme, and the save status.
+ *
+ * Where it lives: apps/vetos/src, above the views in App.tsx.
+ * Problem: a reviewer must switch views, filter the variants and check that their decisions are
+ * saved, all without losing their place.
+ * What it does: draws the view tabs, the frame and theme controls, the language switch, and
+ * SyncBadge, which shows whether the decisions are pending, saving, saved or offline (from store.ts).
+ * Gotcha: each control writes to the URL, not to local state, so the toolbar always matches a link.
+ */
 import { Button } from '@apds/ui';
 import {
   Cloud,

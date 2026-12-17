@@ -1,3 +1,14 @@
+/**
+ * messages.ts: the words of the theme controls (Appearance, skins, modes, units), in French and English.
+ *
+ * Context: @apds/tokens draws the Appearance controls that every APDS app shows. Their labels must
+ * follow the language the person chose, so the text lives here instead of in each component.
+ * What it implements: the Locale type ('fr' or 'en'), the messages table keyed by dotted ids such as
+ * 'theme.title', the MessageKey type (the valid ids, so a typo is caught at build time), and t, the
+ * function that returns the text for a key in the chosen language.
+ * Gotcha: use typographic apostrophes and Québec French spelling in the French strings, as the
+ * rest of the product does.
+ */
 export type Locale = 'fr' | 'en';
 
 export const messages = {

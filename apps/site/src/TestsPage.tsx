@@ -40,8 +40,7 @@ export function Tests() {
         <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <h1 className="text-2xl font-semibold">{t('tests.title')}</h1>
           <p className="text-mute">
-            {t('tests.build', { build: <code className="font-mono">{build}</code> })} ·{' '}
-            {t('tests.ran', { ran: when })}
+            {t('tests.build', { build })} · {t('tests.ran', { ran: when })}
           </p>
         </header>
         <p>

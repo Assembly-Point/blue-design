@@ -24,6 +24,7 @@ import {
 import { lazy, type ReactNode, Suspense, useState } from 'react';
 import { AdaptiveSection } from './AdaptiveSection';
 import { FilesDemo } from './FilesDemo';
+import { FuzzyDemo, ScrollbarDemo, ShareCardDemo, UndoDemo } from './FeatureDemos';
 import { PromptDemo } from './PromptDemo';
 import { CopyDemo, ListeningOrbDemo, SliderSwitchDemo, VvdIconDemo } from './UiBasicsDemo';
 
@@ -282,6 +283,22 @@ export function Showcase() {
 
       <Section title="Adaptive performance" wide>
         <AdaptiveSection />
+      </Section>
+
+      <Section title="Link preview (share card)" wide>
+        <ShareCardDemo />
+      </Section>
+
+      <Section title="Themed scrollbars" wide>
+        <ScrollbarDemo />
+      </Section>
+
+      <Section title="Fuzzy search">
+        <FuzzyDemo />
+      </Section>
+
+      <Section title="Undo a delete">
+        <UndoDemo />
       </Section>
     </div>
   );

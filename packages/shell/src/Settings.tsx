@@ -41,7 +41,6 @@ import { Btn, Row, Switch } from './parts';
 import {
   availableSections,
   nextIndex,
-  SECTION_IDS,
   type SectionId,
   type SettingEntry,
   searchSettings,
@@ -204,14 +203,15 @@ export function SettingsWindow(p: SettingsProps) {
   const t = useT();
   const [q, setQ] = useState('');
   const idx = useMemo(() => settingsIndex(t), [t]);
-  const hits = q.trim() ? searchSettings(idx, q) : [];
+  const ids = availableSections(Object.keys(p.extra ?? {}));
+  const hits = q.trim() ? searchSettings(idx.filter((e) => ids.includes(e.section)), q) : [];
   const nav = useRef<HTMLDivElement>(null);
   const onKey = (e: KeyboardEvent) => {
-    const i = SECTION_IDS.indexOf(p.section);
-    const n = nextIndex(e.key, i, SECTION_IDS.length);
+    const i = ids.indexOf(p.section);
+    const n = nextIndex(e.key, i, ids.length);
     if (n !== i) {
       e.preventDefault();
-      const next = SECTION_IDS[n] as SectionId;
+      const next = ids[n] as SectionId;
       p.onSection(next);
       nav.current?.querySelector<HTMLElement>(`[data-s="${next}"]`)?.focus();
     }
@@ -260,7 +260,7 @@ export function SettingsWindow(p: SettingsProps) {
       <div className="aps aps-set" data-variant="scroll">
         {search}
         {results}
-        {SECTION_IDS.map((id) => (
+        {ids.map((id) => (
           <section key={id} id={`set-${id}`} aria-labelledby={`h-${id}`}>
             <h3 className="aps-h" id={`h-${id}`}>
               {t(id as MsgKey)}
@@ -283,7 +283,7 @@ export function SettingsWindow(p: SettingsProps) {
           ref={nav}
           onKeyDown={onKey}
         >
-          {SECTION_IDS.map((id) => (
+          {ids.map((id) => (
             <Btn
               key={id}
               role="tab"
@@ -303,6 +303,13 @@ export function SettingsWindow(p: SettingsProps) {
         {results || (
           <>
             <h3 className="aps-h">{t(p.section as MsgKey)}</h3>
+            {p.onReset && p.resettable?.includes(p.section) && (
+              <Btn
+                icon={<RotateCcw size={16} />}
+                label={t('resetSection')}
+                onClick={() => p.onReset?.(p.section)}
+              />
+            )}
             <Section id={p.section} p={p} />
           </>
         )}
