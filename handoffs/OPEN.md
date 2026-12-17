@@ -3,4 +3,4 @@
 - Check the Comparisons page in light mode and on a phone, and verify the competitor ratings against current docs (handoffs/2026-12-17-2025-claude-comparisons-page.md).
 - [ ] packages/feedback ErrorBlock.tsx: switch to useCopy from @apds/ui (add the dependency first)
 - 2026-12-17 claude: swarm left 25 partial roadmap slices (ThemePicker not mounted in shell Settings, Documents component, palette AI mode, site i18n pages); packages/tokens first-paint test fails (apps/*/index.html script differs from FIRST_PAINT_SCRIPT); ui Particles.tsx vs particles.ts casing clash.
-- [ ] Wire a FileDropZone demo (page + area, link/import toggle) into apps/demo and check drag overlay in a browser; image converters (OffscreenCanvas) are untested in tests
+- [x] FileDropZone demo wired in apps/demo Showcase (FilesDemo.tsx), checked in browser; image converters run (webp). Still untested: real OS drag, folder drops

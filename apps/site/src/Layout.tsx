@@ -2,6 +2,7 @@ import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { ToastHost } from '@apds/feedback';
 import { LanguageSwitcher } from '@apds/i18n';
+import { BlueLightFilter } from '@apds/tokens';
 import { Button, cn, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { ExternalLink, Menu, Search, X } from 'lucide-react';

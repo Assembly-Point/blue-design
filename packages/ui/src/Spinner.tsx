@@ -7,16 +7,15 @@
  *
  * What it gives you: <Spinner kind="ring" tone="accent" size={48} /> with several kinds
  * (comet ring, dual ring, stretch ring and more) and three tones (rainbow, accent, mono).
- * Each kind has a cursor mode in SPINNER_CURSOR, so the spinner reacts to the pointer
- * (follows it, avoids it, tilts...) through trackCursor from cursor.ts.
+ * Each kind has a calm cursor mode in SPINNER_CURSOR (spin faster, aim, trace, jump...)
+ * handled by trackCursor from cursor.ts, and a click gives it a short kick.
  *
  * Worth knowing: count says how many child elements the CSS expects for that kind, and 0
- * means the kind draws an SVG instead. sparkleBurst from ripple.ts fires on some kinds.
+ * means the kind draws an SVG instead. The heart holds still and big on hover and pumps on click.
  */
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react';
 import { cn } from './cn';
-import { type CursorMode, trackCursor } from './cursor';
-import { sparkleBurst } from './ripple';
+import { type CursorMode, kick, trackCursor } from './cursor';
 
 export type SpinnerTone = 'rainbow' | 'accent' | 'mono';
 
@@ -67,31 +66,31 @@ export const SPINNER_KINDS = [
 
 export type SpinnerKind = (typeof SPINNER_KINDS)[number]['id'];
 
-/** How each spinner behaves around the pointer by default. */
+/** How each spinner reacts to a nearby pointer. Kept calm: most just spin a little faster. */
 export const SPINNER_CURSOR: Record<SpinnerKind, CursorMode> = {
-  ring: 'follow',
-  dual: 'orbit',
-  material: 'attract',
-  dots: 'avoid',
-  bounce: 'avoid',
-  bars: 'grow',
-  orbit: 'follow',
-  atom: 'tilt',
-  ripple: 'attract',
-  pulse: 'grow',
+  ring: 'speed',
+  dual: 'speed',
+  material: 'none',
+  dots: 'speed',
+  bounce: 'none',
+  bars: 'bars',
+  orbit: 'speed',
+  atom: 'speed',
+  ripple: 'none',
+  pulse: 'none',
   grid: 'shrink',
   flip: 'axis',
-  fold: 'avoid',
-  morph: 'follow',
-  heart: 'grow',
+  fold: 'none',
+  morph: 'none',
+  heart: 'none',
   triangle: 'trace',
   square: 'trace',
-  dna: 'tilt',
+  dna: 'none',
   radar: 'hands',
-  ball: 'avoid',
+  ball: 'jump',
   clock: 'hands',
   pacman: 'aim',
-  spiral: 'attract',
+  spiral: 'speed',
 };
 
 export interface SpinnerProps {
@@ -103,7 +102,7 @@ export interface SpinnerProps {
   /** Accessible name, read by screen readers. */
   label?: string;
   className?: string;
-  /** Pointer behaviour: its own default (auto), a specific one, or off. Hover holds it still and big, tap or click lets it run. */
+  /** Pointer behaviour: its own default (auto), a specific one, or off. A click or tap kicks it. */
   react?: CursorMode | 'auto' | 'off';
 }
 
@@ -141,7 +140,7 @@ function svgFor(kind: SpinnerKind): ReactNode {
   }
 }
 
-/** A loading indicator. Pure CSS, themeable, reacts to the pointer, and pops when tapped. */
+/** A loading indicator. Pure CSS, themeable, calmly reacts to a nearby pointer, and kicks when tapped. */
 export function Spinner({
   kind = 'ring',
   size = 40,
@@ -152,9 +151,8 @@ export function Spinner({
 }: SpinnerProps) {
   const meta = SPINNER_KINDS.find((k) => k.id === kind) ?? SPINNER_KINDS[0];
   const mode: CursorMode =
-    react === 'auto' ? SPINNER_CURSOR[meta.id] : react === 'off' ? 'follow' : react;
+    react === 'auto' ? SPINNER_CURSOR[meta.id] : react === 'off' ? 'none' : react;
   const wrap = useRef<HTMLSpanElement>(null);
-  const [hue, setHue] = useState(0);
   const modeRef = useRef(mode);
   modeRef.current = mode;
   const live = react !== 'off';
@@ -166,20 +164,16 @@ export function Spinner({
   const runTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(runTimer.current), []);
 
-  // Hover holds the spinner still and big; a tap or click lets it run for a moment.
-  const pop = (e: React.PointerEvent | React.KeyboardEvent) => {
-    setHue((h) => h + 70 + Math.random() * 80);
+  // A click or tap kicks the spinner; the heart also pumps for a moment (it is held still on hover).
+  const press = () => {
     const w = wrap.current;
-    if (!w || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!w) return;
+    kick(w);
     w.dataset.run = '1';
     window.clearTimeout(runTimer.current);
     runTimer.current = window.setTimeout(() => {
       delete w.dataset.run;
     }, 1800);
-    const r = w.getBoundingClientRect();
-    const x = 'clientX' in e ? e.clientX : r.left + r.width / 2;
-    const y = 'clientY' in e ? e.clientY : r.top + r.height / 2;
-    sparkleBurst(x, y, 9);
   };
 
   const children: ReactNode =
@@ -193,18 +187,18 @@ export function Spinner({
               {
                 '--i': i,
                 '--d': (i % 3) + Math.floor(i / 3),
-                scale: meta.id === 'grid' ? `var(--s${i}, 1)` : undefined,
+                scale:
+                  meta.id === 'grid'
+                    ? `var(--s${i}, 1)`
+                    : meta.id === 'bars'
+                      ? `1 var(--s${i}, 1)`
+                      : undefined,
               } as CSSProperties
             }
           />
         ));
   return (
-    <span
-      ref={wrap}
-      className="apds-sp-wrap"
-      style={{ filter: hue ? `hue-rotate(${hue}deg)` : undefined }}
-      onPointerDown={pop}
-    >
+    <span ref={wrap} className="apds-sp-wrap" data-kind={meta.id} onPointerDown={press}>
       <span
         // biome-ignore lint/a11y/useSemanticElements: a status indicator that is also a tap target
         role="status"

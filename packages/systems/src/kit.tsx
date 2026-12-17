@@ -7,6 +7,7 @@ const ROLE: Record<string, string> = {
   mute: 'text-muted',
   acc: 'accent',
   'acc-fg': 'accent-text',
+  'acc-solid': 'accent-solid',
   bad: 'danger',
 };
 
@@ -21,7 +22,6 @@ export const frosted: CSSProperties = {
   WebkitBackdropFilter: 'blur(14px) saturate(1.3)',
   border: `1px solid ${tk('line')}`,
 };
-  'acc-solid': 'accent-solid',
 
 export const card: CSSProperties = {
   background: tk('panel'),

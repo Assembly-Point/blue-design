@@ -11,6 +11,7 @@ import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build } from 'vite';
 import { REDIRECTS, ROUTES } from './routes.mjs';
+import { seoFiles } from './seo-files.mjs';
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/design', { recursive: true });
@@ -33,6 +34,11 @@ for (const [base, routes] of Object.entries(ROUTES)) {
     mkdirSync(`dist${base}/${r}`, { recursive: true });
     copyFileSync(index, `dist${base}/${r}/index.html`);
   }
+}
+
+// sitemap.xml and robots.txt for every app base, built from the same route list.
+for (const f of seoFiles(ROUTES)) {
+  writeFileSync(f.path, f.content);
 }
 
 const redirects = REDIRECTS.map(([from, to]) => `${from} ${to} 301`);

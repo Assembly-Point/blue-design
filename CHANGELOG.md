@@ -3,6 +3,34 @@
 ## 2026-12-17
 - Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
   fr: Vetos masque les composants à variante unique (rien à comparer); « Inclure les variantes seules » dans Affichage les ramène.
+- Vetos tabs, chips, buttons and list rows now show press feedback, and selected rows still react to hover.
+  fr: Les onglets, pastilles, boutons et lignes de Vetos réagissent au clic, et les lignes choisies réagissent aussi au survol.
+- Particles: five nature presets (rain with splashes, shooting stars, aurora, golden dust, lightning), each as a burst or a continuous mood.
+  fr: Particules : cinq effets de nature (pluie avec éclaboussures, étoiles filantes, aurore, poussière dorée, éclair), chacun en rafale ou en ambiance continue.
+- The offline list has a Backups panel: save to this device or to your cloud account (signed in, private to you), back up now, and export the list as JSON.
+  fr: La liste hors ligne a un panneau Sauvegardes : enregistrer sur cet appareil ou dans votre compte infonuagique (connecté, privé pour vous), sauvegarder maintenant et exporter la liste en JSON.
+- Notification settings: a switch turns system notifications on or off, even when the app is closed. It asks for permission only when you click it.
+  fr: Réglages des notifications : un interrupteur active ou désactive les notifications système, même lorsque l’application est fermée. La permission n’est demandée qu’au clic.
+- Every app now ships a sitemap.xml (its public pages) and a robots.txt (private settings and API kept out of search).
+  fr: Chaque application publie maintenant un sitemap.xml (ses pages publiques) et un robots.txt (réglages et API privés exclus des moteurs de recherche).
+- Spinners are calmer: they no longer chase or run from the cursor. Rings spin faster as it nears, equalizer bars lean toward it, the bouncing ball jumps where it points, and a click kicks any spinner; the heart stays big and still on hover and pumps on click.
+  fr: Les indicateurs de chargement sont plus calmes : ils ne poursuivent ni ne fuient plus le curseur. Les anneaux accélèrent à son approche, les barres de l’égaliseur se penchent vers lui, la balle rebondit à l’endroit visé et un clic donne une impulsion; le cœur reste gros et immobile au survol et bat au clic.
+- Yellow light filter: a warm overlay you can turn on, schedule (automatic start and end) and dim now also covers the Site, Builder and Vetos (set it in Settings, Appearance).
+  fr: Filtre de lumière jaune : une couche chaude qu’on peut activer, programmer (début et fin automatiques) et atténuer, couvre maintenant aussi le Site, le Builder et Vetos (réglage dans Paramètres, Apparence).
+- Entity data can now sync: local edits are recorded as upserts and removes, and a batch of changes is applied with full validation (a bad change leaves the data untouched).
+  fr: Les données d’entités peuvent maintenant se synchroniser : les modifications locales sont enregistrées (ajouts, mises à jour, suppressions) et un lot de changements s'applique avec validation complète (un changement invalide laisse les données intactes).
+- First-run onboarding: welcome, language, appearance and a closing step (fr and en), opened once per session until finished or skipped; the splash bar can show known progress and stays static under reduced motion.
+  fr: Premier lancement : bienvenue, langue, apparence puis une étape de fin (fr et en), ouvert une fois par session jusqu’à ce qu’on le termine ou le passe ; la barre de démarrage peut montrer une progression connue et reste fixe avec le mouvement réduit.
+- Files: the API has a storage route (/design/api/files) to upload, download and delete files; it answers 503 "storage not configured" until the FILES bucket is bound.
+  fr: Fichiers : l'API a une route de stockage (/design/api/files) pour téléverser, télécharger et supprimer des fichiers ; elle répond 503 « storage not configured » tant que le bucket FILES n'est pas lié.
+- Data demo page (/data): a timeline (Gantt), a mind map and a rich-text document with bold, italic and heading buttons that saves itself as you type.
+  fr: Page de démonstration des données (/data) : un échéancier, une carte mentale et un document enrichi avec boutons gras, italique et titres, qui s’enregistre pendant que vous écrivez.
+- Link previews: the Builder and Vetos now show a rich card (title, description, 1200 by 630 image) when pasted in Messenger, Facebook or X.
+  fr: Aperçus de liens : le Builder et Vetos affichent maintenant une carte riche (titre, description, image de 1200 sur 630) quand on les colle dans Messenger, Facebook ou X.
+- Builder toolbar, layer buttons, palette items and menus now show press and keyboard focus feedback.
+  fr: Les boutons du Builder (barre d'outils, calques, palette, menus) réagissent au clic et au clavier.
+- Particles: five occasion presets on the Magic page: balloons, streamers, petals, leaves and spooky.
+  fr: Particules : cinq effets de circonstance sur la page Magic : ballons, serpentins, pétales, feuilles et sinistre.
 - Dev servers have a Live / Stable toggle (top right, `?stable=1`): Stable freezes hot reload and hides broken builds until you click Refresh.
   fr: Les serveurs de dev ont un bouton Direct / Stable (en haut à droite, `?stable=1`) : Stable fige le rechargement à chaud et masque les builds cassés jusqu’à ce que vous cliquiez sur Actualiser.
 - Vetos now shows one design at a time with a short explanation, big Keep, Veto and Maybe buttons that stay in view, and moves to the next undecided one; display options are in a Display popup and comments are optional.
@@ -69,6 +97,8 @@
   fr: La page Comparaisons ajoute des démos shadcn/ui et des démos côte à côte pour MUI, Ant Design et Chakra UI.
 - Dark themes: buttons and selected options now use a darker fill so white text is easy to read.
   fr: Thèmes sombres : les boutons et options sélectionnées ont un fond plus foncé pour que le texte blanc se lise bien.
+- Dark themes: every filled control (primary buttons, language and mixer choices, calendar today, chat bubbles, 3D toolbar) uses the darker fill, and chart labels use a fixed dark ink.
+  fr: Thèmes sombres : tous les contrôles remplis (boutons principaux, choix de langue et de mixeur, aujourd'hui du calendrier, bulles de clavardage, barre 3D) ont le fond plus foncé, et les étiquettes de graphique ont une encre foncée fixe.
 - Vetos: variants to compare are lettered A, B, C and each component says in one line what to do (Keep, Veto or Maybe).
   fr: Vetos : les variantes à comparer sont lettrées A, B, C et chaque composant dit en une ligne quoi faire (Garder, Veto ou Peut-être).
 - A new Assistant demo page with a chat box whose shimmering magic outline lights up while you type, speak or wait.
