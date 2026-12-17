@@ -5,4 +5,4 @@
 2026-12-17 claude: identical toasts fold into one with (n) count; packages/feedback/src/toasts.ts, ToastHost.tsx, toasts.test.ts
 2026-12-17 claude: Dropdown rows react to hover/focus/press, check when selected (packages/ui Dropdown.tsx, theme.css)
 2026-12-17 claude: press/hover states on Button, Input, SpinnerGallery pills (packages/ui)
-2026-12-17 claude: smooth light/dark transition (ap-theme-fade class set by the theme store, eased in tokens.css); packages/tokens/src/{theme.ts,tokens.css}
+2026-12-17 claude: notification QoL via 10 haiku agents (pulse, +N, dismiss all, error duration, announce count, inbox helpers, clearRead); packages/feedback/src, e2e/toast-stacking.spec.ts

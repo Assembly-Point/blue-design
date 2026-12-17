@@ -73,8 +73,6 @@ function Pulse({ t }: { t: Toast }) {
   );
 }
 
-const dismissAllLabel = { fr: 'Tout fermer', en: 'Dismiss all' } as const;
-
 const css = `
 @keyframes apds-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @keyframes apds-pulse{from{opacity:.35}to{opacity:0}}
@@ -195,14 +193,14 @@ export function ToastHost({
             <span
               className={cx(surface, 'rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums')}
             >
-              +{hidden}
+              +{hidden} {MSG.more[lang]}
             </span>
           )}
           {list.length >= 2 && (
             <Btn
               iconOnly
-              aria-label={dismissAllLabel[lang]}
-              title={dismissAllLabel[lang]}
+              aria-label={MSG.dismissAll[lang]}
+              title={MSG.dismissAll[lang]}
               icon={<Trash2 className="size-4" aria-hidden />}
               className="border-transparent"
               onClick={() => {

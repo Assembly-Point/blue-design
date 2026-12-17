@@ -1,8 +1,8 @@
 # Changelog
 
 ## 2026-12-17
-- Switching between light and dark (or a skin) now fades smoothly instead of snapping.
-  fr: Le passage entre le mode clair et le mode sombre (ou une apparence) se fait maintenant en douceur, sans coupure.
+- Notifications: repeated toasts now flash, extra ones show a +N chip, a Dismiss all button clears the stack, errors stay longer, screen readers hear the repeat count, the bell shows (n) on repeated entries and caps at 99+, and the inbox can clear read items.
+  fr: Notifications : les messages répétés clignotent, les surplus affichent une pastille +N, un bouton Tout fermer vide la pile, les erreurs restent plus longtemps, les lecteurs d’écran entendent le nombre de répétitions, la cloche affiche (n) sur les entrées répétées avec un plafond à 99+, et la boîte de réception peut effacer les éléments lus.
 - Vetos: the left panel is resizable, Ctrl+K opens a command palette, the Changelog tab lists what changed, and the buttons now come from the design system.
   fr: Vetos : le panneau de gauche est redimensionnable, Ctrl+K ouvre la palette de commandes, l’onglet Nouveautés liste les changements et les boutons viennent du système de design.
 - Buttons, inputs and colour pills now react to hover, press and keyboard focus (colour only, no movement).

@@ -1,19 +1,17 @@
 import { expect, test } from '@playwright/test';
 
-// Identical toasts stack into one with a (n) count. Different toasts stay separate.
-test('identical toasts stack into one with a count, different toasts stay separate', async ({
-  page,
-}) => {
+// Identical toasts stack into one with a (n) count; a different one stays separate.
+test('identical toasts stack into one with a count', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/design/demo/');
 
   const toasts = page.locator('[aria-live="polite"]').getByRole('status');
+  const info = page.getByRole('button', { name: 'info', exact: true });
 
-  await page.getByRole('button', { name: 'Fire the same toast 5 times' }).click();
-  const stacked = toasts.filter({ hasText: /\(5\)/ });
-  await expect(stacked).toHaveCount(1);
-  await expect(stacked).toBeVisible();
+  for (let i = 0; i < 3; i++) await info.click();
+  await expect(toasts.filter({ hasText: 'A info notification' })).toHaveCount(1);
+  await expect(toasts.filter({ hasText: /\(3\)/ })).toHaveCount(1);
 
-  await page.getByRole('button', { name: 'Fire a different toast each time' }).click();
-  await expect.poll(() => toasts.count()).toBeGreaterThan(1);
+  await page.getByRole('button', { name: 'success', exact: true }).click();
+  await expect(toasts).toHaveCount(2);
 });
