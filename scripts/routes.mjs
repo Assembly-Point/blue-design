@@ -74,6 +74,7 @@ export const ROUTES = {
     'demo/inputs/clipboard',
     'demo/inputs/sensors',
     'demo/3d',
+    'demo/mini-unity',
   ],
   // Apps with no public pages yet: they still get their own robots.txt and sitemap.xml.
   '/design/builder': [],

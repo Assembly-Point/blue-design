@@ -27,25 +27,32 @@ interface PickerState {
 
 const PickerCtx = createContext<PickerState | null>(null);
 
-/** Selection state for a set of <Pickable> meshes. Click empty space (via onMiss) to clear. */
+/**
+ * Selection state for a set of <Pickable> meshes. Click empty space (via onMiss) to clear.
+ * Pass `selected` to control the selection from outside (a hierarchy list, for example); leave it
+ * out and the provider keeps its own state, as before.
+ */
 export function PickerProvider({
   children,
   initial = null,
+  selected: controlled,
   onChange,
 }: {
   children: ReactNode;
   initial?: string | null;
+  selected?: string | null;
   onChange?: (id: string | null) => void;
 }) {
-  const [selected, setSelected] = useState<string | null>(initial);
+  const [internal, setInternal] = useState<string | null>(initial);
   const [hovered, hover] = useState<string | null>(null);
+  const selected = controlled === undefined ? internal : controlled;
   const value = useMemo<PickerState>(
     () => ({
       selected,
       hovered,
       hover,
       select: (id) => {
-        setSelected(id);
+        setInternal(id);
         onChange?.(id);
       },
     }),
