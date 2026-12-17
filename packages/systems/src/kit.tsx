@@ -22,7 +22,6 @@ export const frosted: CSSProperties = {
   WebkitBackdropFilter: 'blur(14px) saturate(1.3)',
   border: `1px solid ${tk('line')}`,
 };
-  'acc-solid': 'accent-solid',
 
 export const card: CSSProperties = {
   background: tk('panel'),
