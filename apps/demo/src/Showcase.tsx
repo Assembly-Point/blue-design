@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { lazy, type ReactNode, Suspense, useState } from 'react';
 import { AdaptiveSection } from './AdaptiveSection';
+import { PromptDemo } from './PromptDemo';
 
 const Spinner3D = lazy(() => import('./Spinner3D'));
 
@@ -119,6 +120,10 @@ export function Showcase() {
           </p>
           <BackdropControls />
         </Dialog>
+      </Section>
+
+      <Section title="Prompt (ask a question)">
+        <PromptDemo />
       </Section>
 
       <Section title="Notifications">
