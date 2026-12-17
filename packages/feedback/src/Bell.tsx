@@ -289,7 +289,7 @@ export function NotificationBell({
               </button>
             )}
           </label>
-          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
+          <div className="flex flex-wrap gap-1.5">
             <Chip
               on={filter.level === 'all' && !filter.unreadOnly}
               icon={<ListFilter className="size-3.5" aria-hidden />}
@@ -401,7 +401,7 @@ export function NotificationBell({
                         />
                       )}
                     </button>
-                    <span className="flex shrink-0 flex-col gap-0.5 py-1.5 sm:flex-row">
+                    <span className="flex shrink-0 flex-row gap-0.5 py-1.5">
                       {(n.href || n.onOpen) && (
                         <Btn
                           iconOnly

@@ -28,6 +28,7 @@ interface NotificationState {
 
 let seq = 0;
 
+/** @deprecated Use the `notifications` store and `NotificationBell` from `@apds/feedback`. */
 export const useNotifications = create<NotificationState>()((set) => ({
   toasts: [],
   history: [],
@@ -41,6 +42,7 @@ export const useNotifications = create<NotificationState>()((set) => ({
 }));
 
 /** Call from anywhere, React or not. */
+/** @deprecated Use `announce` from `@apds/feedback` (top-right toasts plus the notification inbox). */
 export const notify = (n: Parameters<NotificationState['notify']>[0]) =>
   useNotifications.getState().notify(n);
 
@@ -81,6 +83,7 @@ function ToastItem({ toast }: { toast: Notice }) {
 }
 
 /** Mount once near the root. */
+/** @deprecated Use `ToastHost` from `@apds/feedback`. */
 export function Toaster() {
   const toasts = useNotifications((s) => s.toasts);
   return (

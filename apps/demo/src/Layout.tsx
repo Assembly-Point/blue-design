@@ -1,14 +1,14 @@
+import { announce, NotificationBell, ToastHost } from '@apds/feedback';
 import {
   Button,
   type Command,
   CommandPalette,
-  notify,
+  openCommandPalette,
   ThemeToggle,
-  Toaster,
   useTheme,
 } from '@apds/ui';
 import { Link, Outlet, useNavigate } from '@tanstack/react-router';
-import { Bell, BookOpen, ListChecks, Moon, Shapes, WifiOff } from 'lucide-react';
+import { Bell, BookOpen, ListChecks, Moon, Search, Shapes, WifiOff } from 'lucide-react';
 import { itemsStore } from './store';
 
 export function Layout() {
@@ -42,7 +42,7 @@ export function Layout() {
       id: 'toast',
       label: 'Show a notification',
       icon: <Bell className="size-4" />,
-      run: () => notify({ kind: 'success', title: 'Hello from the palette' }),
+      run: () => announce({ level: 'success', title: 'Hello from the palette', source: 'Palette' }),
     },
     {
       id: 'wiki',
@@ -53,7 +53,7 @@ export function Layout() {
   ];
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-4xl flex-col gap-6 px-5 py-6">
+    <div className="mx-auto flex min-h-dvh max-w-4xl flex-col gap-6 px-5 py-6 min-[1500px]:max-w-6xl min-[2200px]:max-w-[96rem] [@media(max-height:479px)]:gap-3 [@media(max-height:479px)]:py-2">
       <header className="flex flex-wrap items-center gap-2">
         <span className="mr-2 flex items-center gap-2 font-semibold">
           <i className="block size-4.5 rounded-full bg-acc" />
@@ -74,8 +74,16 @@ export function Layout() {
             Wiki
           </Button>
         </a>
-        <span className="ml-auto flex items-center gap-2 text-xs text-mute">
-          Ctrl+K
+        <span className="ml-auto flex items-center gap-1 text-xs text-mute">
+          <Button
+            variant="ghost"
+            icon={<Search className="size-4" />}
+            aria-label="Search commands"
+            onClick={openCommandPalette}
+          >
+            <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
+          </Button>
+          <NotificationBell />
           <ThemeToggle />
         </span>
       </header>
@@ -83,7 +91,7 @@ export function Layout() {
         <Outlet />
       </main>
       <CommandPalette commands={commands} />
-      <Toaster />
+      <ToastHost />
     </div>
   );
 }
