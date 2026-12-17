@@ -14,6 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
+      # The reused runner workspace may hold CRLF files from before .gitattributes forced LF; rewrite them.
+      - run: git rm -rq --cached . && git reset -q --hard
       - run: npm ci
       - run: npm run check
       - run: node scripts/build.mjs
