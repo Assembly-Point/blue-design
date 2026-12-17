@@ -1,3 +1,17 @@
+/**
+ * ErrorBlock.tsx: the friendly error panel shown when something breaks on screen.
+ *
+ * Where it lives: packages/feedback. Apps place it where a failed view or action would
+ * otherwise show a blank page or a raw stack trace.
+ *
+ * What it gives you: a title (default "Something went wrong"), a plain message, a Retry
+ * button when onRetry is given, and a "Copy for AI" button. Copy for AI builds a text report
+ * with buildErrorReport (error, route, build, user agent), so a person can paste it into a
+ * chat and get help quickly.
+ *
+ * Worth knowing: the copied report is plain text, so no secrets or form values should be
+ * added to context. Pass only route and build information.
+ */
 import { Check, ClipboardCopy, RotateCcw } from 'lucide-react';
 import { useCopy } from '@apds/ui';
 import { buildErrorReport, type ErrorContext } from './errorReport';

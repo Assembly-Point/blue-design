@@ -30,6 +30,13 @@ const routeTree = rootRoute.addChildren([
   }),
   createRoute({
     getParentRoute: () => rootRoute,
+    path: '/data',
+    component: lazyRouteComponent(() =>
+      import('./DataDemo').then((m) => ({ default: m.DataDemo })),
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
     path: '/3d',
     component: lazyRouteComponent(() => import('./Scene3D')),
   }),

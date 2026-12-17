@@ -1,3 +1,14 @@
+/**
+ * variants.tsx: the onboarding tour's design options (clickable dots, step rail) for the gallery
+ *
+ * Context: the team compares the tour's looks in the gallery and votes on them in the Vetos page. The
+ * gallery needs a short sample tour to show each look, so this file holds three sample steps (welcome,
+ * pick a look, done) and renders the tour with them.
+ * What it implements: the sample steps, and one VariantMeta per look: dots on top that jump to any
+ * step, and a labelled step rail beside the content for desktop. Both pass no-op skip and finish
+ * handlers, so the gallery never changes saved progress.
+ * Gotcha: the sample steps are English text only, so this demo is not a translation check.
+ */
 import type { VariantMeta } from '../kit';
 import { Onboarding } from './Onboarding';
 import { OnboardingFlow } from './OnboardingFlow';

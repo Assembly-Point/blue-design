@@ -17,6 +17,7 @@ import {
   EditorDemo,
   ForceDemo,
   HeatDemo,
+  MapDemo,
   PerfDemo,
   QualityDemo,
   StatsDemo,
@@ -94,6 +95,13 @@ export const variants: VariantMeta[] = [
     name: 'Dots 7x24',
     note: 'Area-scaled dots: reads without colour, good for print and forced colours.',
     render: () => h(HeatDemo, { variant: 'dots' }),
+  },
+  {
+    id: 'map-2d',
+    component: 'Map2D',
+    name: 'Choropleth',
+    note: 'Flat regions shaded by value, keyboard focus per region, table twin.',
+    render: () => h(MapDemo),
   },
   {
     id: 'stat-tiles',

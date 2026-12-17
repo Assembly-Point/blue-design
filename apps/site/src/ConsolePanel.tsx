@@ -1,0 +1,74 @@
+import { cn, useCopy } from '@apds/ui';
+import { Copy, Trash2 } from 'lucide-react';
+import { useSyncExternalStore } from 'react';
+import { consoleBuffer, entriesToText, type LogEntry } from './debugLog';
+import { useSiteT } from './i18n';
+
+const LEVEL_CLASS: Record<LogEntry['level'], string> = {
+  log: 'text-mute',
+  info: 'text-mute',
+  debug: 'text-mute',
+  warn: 'text-acc',
+  error: 'text-bad',
+};
+
+/** The browser console buffer, newest last, with copy and clear. Shown on /tests. */
+export function ConsolePanel() {
+  const t = useSiteT();
+  const entries = useSyncExternalStore(
+    consoleBuffer.subscribe,
+    () => consoleBuffer.entries(),
+    () => [],
+  );
+  const { copy, state } = useCopy();
+
+  const label =
+    state === 'copied'
+      ? t('tests.console.copied')
+      : state === 'failed'
+        ? t('tests.console.failed')
+        : t('tests.console.copy');
+
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="console-title">
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="console-title" className="text-xl font-semibold">
+          {t('tests.console.title')}
+        </h2>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => copy(entriesToText(entries))}
+            disabled={entries.length === 0}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-3 text-sm hover:bg-mute/10 disabled:opacity-50"
+          >
+            <Copy className="size-4" aria-hidden />
+            {label}
+          </button>
+          <button
+            type="button"
+            onClick={() => consoleBuffer.clear()}
+            disabled={entries.length === 0}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-3 text-sm hover:bg-mute/10 disabled:opacity-50"
+          >
+            <Trash2 className="size-4" aria-hidden />
+            {t('tests.console.clear')}
+          </button>
+        </div>
+      </header>
+      {entries.length === 0 ? (
+        <p className="text-mute">{t('tests.console.empty')}</p>
+      ) : (
+        <ol className="m-0 flex max-h-96 list-none flex-col overflow-auto rounded-md border border-line bg-panel p-0 font-mono text-sm">
+          {entries.map((e) => (
+            <li key={e.id} className="flex gap-2 border-b border-line px-3 py-1.5 last:border-b-0">
+              <span className="shrink-0 text-mute">{e.time.slice(11, 19)}</span>
+              <span className={cn('shrink-0 uppercase', LEVEL_CLASS[e.level])}>{e.level}</span>
+              <span className="min-w-0 flex-1 whitespace-pre-wrap break-words">{e.text}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}

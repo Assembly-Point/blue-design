@@ -1,3 +1,18 @@
+/**
+ * index.ts: the public door of @apds/feedback. Apps import only from here.
+ *
+ * Where it lives: packages/feedback, the package root. Every component, hook, store and helper
+ * the apps need is re-exported below, so a file deep inside the package can move without breaking
+ * an app.
+ *
+ * What it gives you, grouped: the buttons and popups (AsyncButton, ConfirmSheet, InlineConfirm,
+ * Sheet, ErrorBlock), the notification system (NotificationBell, announce, the store), the
+ * toasts, the offline strip and pending queue, the push permission helpers, the async runner
+ * and its hooks, the error report, and the message helpers for French and English.
+ *
+ * Worth knowing: add a new export here, not in an app. Demos.tsx is deliberately not
+ * exported, because production code must not depend on demo data.
+ */
 export { AsyncButton } from './AsyncButton';
 export { type AnnounceInput, announce } from './announce';
 export { type AsyncRunner, type AsyncState, type AsyncStatus, createAsyncRunner } from './async';
@@ -27,6 +42,16 @@ export {
 export { type Lang, MSG, useLang } from './messages';
 export { OfflineStrip } from './Offline';
 export { PushPrompt } from './PushPrompt';
+export { PushToggle } from './PushToggle';
+export {
+  type PushManagerLike,
+  type PushSub,
+  type PushSubscriptionJSON,
+  subscribePush,
+  unsubscribePush,
+  urlBase64ToUint8Array,
+} from './pushSubscribe';
+export { type PushStatus, usePushSubscription } from './usePushSubscription';
 export {
   type PushPermission,
   pushPermission,

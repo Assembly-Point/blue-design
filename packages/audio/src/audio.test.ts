@@ -23,16 +23,28 @@ describe('settings', () => {
   it('sanitises garbage back to defaults and clamps ranges', () => {
     expect(sanitize('nope')).toEqual(DEFAULT_SETTINGS);
     const s = sanitize({ eq: { low: 99 }, bpm: 5, sync: 'weird', sfx: { volume: -3 } });
-    expect(s.eq.low).toBe(12);
+    expect(s.eq[0]?.g).toBe(12);
     expect(s.bpm).toBe(60);
     expect(s.sync).toBe('off');
     expect(s.sfx.volume).toBe(0);
   });
 
   it('patches nested values without losing siblings', () => {
-    const s = patchSettings(DEFAULT_SETTINGS, { eq: { high: 6 }, music: { muted: true } });
-    expect(s.eq).toEqual({ low: 0, mid: 0, high: 6 });
-    expect(s.music).toEqual({ volume: DEFAULT_SETTINGS.music.volume, muted: true });
+    const s = patchSettings(DEFAULT_SETTINGS, { music: { muted: true } });
+    expect(s.music).toEqual({ ...DEFAULT_SETTINGS.music, muted: true });
+    expect(s.music.send).toEqual([0.18, 0]);
+  });
+
+  it('keeps routing and sends, and replaces band lists whole', () => {
+    const s = patchSettings(DEFAULT_SETTINGS, {
+      sfx: { toMain: false, send: [0, 0.5] },
+      eq: DEFAULT_SETTINGS.eq.map((b, i) => (i === 4 ? { ...b, g: 6 } : b)),
+    });
+    expect(s.sfx.toMain).toBe(false);
+    expect(s.sfx.send).toEqual([0, 0.5]);
+    expect(s.eq[4]?.g).toBe(6);
+    expect(s.eq).toHaveLength(5);
+    expect(s.sends).toHaveLength(2);
   });
 
   it('round-trips through storage', () => {

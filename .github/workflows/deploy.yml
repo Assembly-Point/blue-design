@@ -17,4 +17,5 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: node scripts/build.mjs
+      - run: npm run test:report
       - run: npx --yes wrangler@4 deploy

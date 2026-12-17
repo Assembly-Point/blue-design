@@ -1,3 +1,18 @@
+/**
+ * engine.ts: runs an automation step by step, with retries, timeouts and checkpoints so it can resume
+ *
+ * Context: an automation might call the network, wait, or ask the assistant, so a run can fail
+ * halfway. The engine must keep going where it can, try again where a retry might help, and save
+ * progress so a run survives a reload. The graph itself is checked by model.ts first (see levels).
+ * What it implements: runWorkflow() walks the workflow in dependency order, so each node receives its
+ * upstream outputs. Each step runs through a handler, with a timeout (30 seconds by default) and
+ * retries after the delays in RETRY_DELAYS_MS. A PermanentError skips the retries, because bad
+ * settings will not fix themselves. After every step settles, the checkpoint callback receives the
+ * run, so the host can store it. runWorkflow() resumes an interrupted run: steps already done are
+ * not executed again, so side effects never repeat. Independent branches run in parallel. Each step
+ * ends as done, failed or skipped, and the run ends as done or failed.
+ * Gotcha: a failed step marks its downstream steps skipped, so they never run with missing inputs.
+ */
 import { levels, type NodeRegistry, type WfNode, type Workflow } from './model';
 
 /** Throw to skip retries (bad settings will not fix themselves). */

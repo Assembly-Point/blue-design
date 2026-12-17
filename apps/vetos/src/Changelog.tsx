@@ -1,3 +1,14 @@
+/**
+ * Changelog.tsx: the "what changed" view inside Vetos, a readable list of the project's changelog.
+ *
+ * Where it lives: apps/vetos/src, one of the four views of App.tsx, opened from the toolbar.
+ * Problem: a reviewer deciding on variants needs to know what changed recently, without leaving
+ * the page or opening the repository.
+ * What it does: parseChangelog turns CHANGELOG.md into days of entries (an English line with its
+ * French line under it), and Changelog shows them in the language the reviewer picked.
+ * Gotcha: the parser expects the exact format `## date`, then `- line` and an indented `fr:` line,
+ * so keep to that format when writing entries.
+ */
 import { History } from 'lucide-react';
 import raw from '../../../CHANGELOG.md?raw';
 import type { Lang } from './i18n';

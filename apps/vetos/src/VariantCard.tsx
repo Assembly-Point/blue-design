@@ -1,3 +1,15 @@
+/**
+ * VariantCard.tsx: one card per component variant in the Vetos gallery, with its live preview and verdict buttons.
+ *
+ * Where it lives: apps/vetos/src, drawn many times by the gallery view in App.tsx.
+ * Problem: the reviewer needs to see a variant, decide on it in one click, and add a note, with
+ * the current decision always visible on the card.
+ * What it does: renders the variant (through Frame in the chosen width and mode), shows the verdict
+ * buttons from VERDICT_BUTTONS (Keep, Maybe, Veto, each with an icon), and a comment field that
+ * saves through the store.
+ * Gotcha: VERDICT_BUTTONS is the one list of verdicts. Adding a verdict here also needs the store
+ * and the exporters to know it.
+ */
 import { Button } from '@apds/ui';
 import type { RegisteredVariant } from '@apds/variants';
 import { Check, CircleHelp, X } from 'lucide-react';

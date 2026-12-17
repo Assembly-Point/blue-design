@@ -1,3 +1,13 @@
+/**
+ * demos.tsx: small live examples of every shell piece, used by the demo app and the variants list.
+ *
+ * Context: the shell is documented with real, working examples, not pictures. The demo app and the
+ * wiki render these, and the variants catalogue (variants.ts) names each one.
+ * What it implements: DemoShell (an app shell with a sidebar and tabs), DemoSettings (the Settings
+ * window in one of its layouts), DemoUpdate (the strip, the pill or the changelog), DemoCi (the CI
+ * pill with a fake fetcher), DemoMixer, DemoCredits, DemoLicenses and DemoSplash.
+ * Gotcha: DemoCi uses a fake fetcher, so the demos show sample data instead of a live build.
+ */
 import { BarChart3, Settings as Cog, FileText, Home, Users } from 'lucide-react';
 import { useState } from 'react';
 import { CreditsCarousel, CreditsRoll, Licenses } from './About';

@@ -1,3 +1,15 @@
+/**
+ * ci-progress.ts: the arithmetic for the build progress shown by CiPill: how far along and how long left.
+ *
+ * Context: CiPill.tsx shows the state of the newest CI run of an app. A progress bar that only says
+ * "running" is not much use, so the estimate uses how long the last few runs took.
+ * What it implements: CiStatus and CiRun (the run as the server reports it), CiFetcher (the function
+ * that asks for the run), median, ciProgress (the share of the estimated duration already spent,
+ * 0 to 1), ciEtaSeconds (the seconds left, or null when there is no history), isActive (queued or
+ * running) and formatEta (a short label such as "2 min").
+ * Gotcha: the estimate depends on past run durations, so a new app with no history shows progress
+ * without a reliable time left.
+ */
 export type CiStatus = 'queued' | 'running' | 'done' | 'failed';
 
 export interface CiRun {

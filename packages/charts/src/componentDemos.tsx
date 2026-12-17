@@ -17,6 +17,8 @@ import { ForceGraph } from './ForceGraph';
 import { GraphicsQuality } from './GraphicsQuality';
 import type { Graph } from './graphModel';
 import { Heatmap } from './Heatmap';
+import { Map2D } from './Map2D';
+import type { MapRegion } from './map2dModel';
 import { useChartMotion } from './motion';
 import { NodeEditor } from './NodeEditor';
 import { PerfPanel } from './PerfPanel';
@@ -85,6 +87,25 @@ export const DonutDemo = ({ half }: { half?: boolean }) => (
 const heatGrid = demoGrid();
 export const HeatDemo = ({ variant }: { variant: 'cells' | 'dots' }) => (
   <Heatmap title="Activity by day and hour" grid={heatGrid} variant={variant} unit=" events" />
+);
+
+/** Sample outlines only (four plain boxes, not real borders). Real maps load outlines from a repo file. */
+const demoRegions: MapRegion[] = [
+  { id: 'north', name: 'North', value: 42, rings: [box(-80, 50, -70, 55)] },
+  { id: 'east', name: 'East', value: 17, rings: [box(-70, 45, -60, 50)] },
+  { id: 'west', name: 'West', value: 96, rings: [box(-80, 40, -70, 45)] },
+  { id: 'south', name: 'South', value: 63, rings: [box(-70, 40, -60, 45)] },
+];
+function box(w: number, s: number, e: number, n: number): [number, number][] {
+  return [
+    [w, s],
+    [e, s],
+    [e, n],
+    [w, n],
+  ];
+}
+export const MapDemo = () => (
+  <Map2D title="Sample regions by value" regions={demoRegions} unit="%" />
 );
 
 export function StatsDemo({ meters }: { meters?: boolean }) {
