@@ -2,6 +2,9 @@
 
 - The assistant demo has a microphone button: speak a message, see the words appear as you talk, send it, and turn on voice replies to hear answers read aloud. Where the browser has no dictation, the page says so instead of showing a dead button.
   fr: La démo de l'assistant a un bouton de micro : parlez, voyez les mots apparaître pendant que vous parlez, envoyez le message, et activez les réponses vocales pour entendre les réponses lues à voix haute. Si le navigateur ne fait pas de dictée, la page l'indique au lieu d'afficher un bouton inactif.
+- Added a Soundboard drum rack at the top of the audio page, with pads for click, tap, toggle on and toggle off.
+  fr: Ajout d’une table de batterie Soundboard en haut de la page audio, avec des tampons pour clic, tap, bascule activée et bascule désactivée.
+
 - The side panel shows an eye to hide each item and a grip to drag items into order on desktop. The Wiki entry opens into its pages.
   fr: Le panneau latéral affiche un œil pour masquer chaque élément et une poignée pour les réordonner sur ordinateur. L'entrée Wiki s'ouvre sur ses pages.
 - The Builder, the demo, the charts, the 3D viewport and more wiki pages are now fully translated and follow the page language; the hard-coded text check now covers the apps too.
@@ -14,6 +17,8 @@
 
 - Saves now go to IndexedDB with autosave, the delete-all dialog shows a receipt of what was erased, the splash only shows on a cold start, each page has its own share card text, and the blog can be written in markdown.
   fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des données affiche un reçu de ce qui a été effacé, l'écran de démarrage n'apparaît qu'à froid, chaque page a son propre texte de carte de partage, et le blogue peut s'écrire en markdown.
+- The footer now shows the progress of the build that is running (queued, running with a time left, done or failed), and a notice appears when a newer version of the site is live.
+  fr: Le pied du panneau affiche maintenant l’avancement de la compilation en cours (en file, en cours avec le temps restant, terminé ou échec), et un avis apparaît quand une version plus récente du site est en ligne.
 - The side panel's Wiki entry now unfolds into the list of wiki pages, and on a selected folder the arrow sits inside the highlighted row.
   fr: L’entrée Wiki du panneau latéral se déplie maintenant en liste des pages du wiki, et sur un dossier sélectionné la flèche est dans la ligne en surbrillance.
 
