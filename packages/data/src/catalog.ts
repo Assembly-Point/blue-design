@@ -38,6 +38,10 @@ export const dataMessages = registerCatalog(
       'Data.Gantt.Today.Label': 'Aujourd’hui',
       'Data.Gantt.Keys':
         'Glissez pour déplacer, bords pour redimensionner. Flèches pour déplacer, Maj + flèches pour redimensionner',
+      'Data.Gantt.Zoom.Label': 'Échelle',
+      'Data.Gantt.Zoom.Day': 'Jour',
+      'Data.Gantt.Zoom.Week': 'Semaine',
+      'Data.Gantt.Zoom.Month': 'Mois',
       'Data.MindMap.Title': 'Carte mentale',
       'Data.MindMap.Empty': 'Aucun sujet',
       'Data.Inspector.Title': 'Inspecteur',
@@ -110,6 +114,10 @@ export const dataMessages = registerCatalog(
       'Data.Gantt.Today.Label': 'Today',
       'Data.Gantt.Keys':
         'Drag to move, drag the edges to resize. Arrows move, Shift + arrows resize',
+      'Data.Gantt.Zoom.Label': 'Zoom',
+      'Data.Gantt.Zoom.Day': 'Day',
+      'Data.Gantt.Zoom.Week': 'Week',
+      'Data.Gantt.Zoom.Month': 'Month',
       'Data.MindMap.Title': 'Mind map',
       'Data.MindMap.Empty': 'No topics',
       'Data.Inspector.Title': 'Inspector',

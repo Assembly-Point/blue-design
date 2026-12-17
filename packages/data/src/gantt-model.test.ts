@@ -6,7 +6,10 @@ import {
   ganttTicks,
   ganttTodayOffset,
   moveBar,
+  parseGanttZoom,
+  pxPerDay,
   resizeBar,
+  todayIndex,
 } from './gantt-model';
 
 const tasks: GanttTask[] = [
@@ -128,5 +131,32 @@ describe('ganttTodayOffset', () => {
   it('is null when today is outside the range', () => {
     expect(ganttTodayOffset(range, new Date(2026, 0, 4), 24)).toBeNull();
     expect(ganttTodayOffset(range, new Date(2026, 0, 26), 24)).toBeNull();
+  });
+});
+
+describe('zoom', () => {
+  it('shrinks the day column from day to week to month', () => {
+    expect(pxPerDay('day')).toBeGreaterThan(pxPerDay('week'));
+    expect(pxPerDay('week')).toBeGreaterThan(pxPerDay('month'));
+  });
+
+  it('reads a known zoom from the URL and falls back to week', () => {
+    expect(parseGanttZoom('day')).toBe('day');
+    expect(parseGanttZoom('month')).toBe('month');
+    expect(parseGanttZoom('galaxy')).toBe('week');
+    expect(parseGanttZoom(null)).toBe('week');
+  });
+});
+
+describe('todayIndex', () => {
+  const r = { start: new Date(2026, 0, 5), days: 17 };
+
+  it('returns the column of today inside the range', () => {
+    expect(todayIndex(r, new Date(2026, 0, 9))).toBe(4);
+  });
+
+  it('is -1 when today is outside the range', () => {
+    expect(todayIndex(r, new Date(2026, 0, 4))).toBe(-1);
+    expect(todayIndex(r, new Date(2026, 0, 22))).toBe(-1);
   });
 });

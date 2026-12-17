@@ -24,6 +24,8 @@
 - The assistant message box recalls your previous messages with the Up and Down arrows, and Escape hands the keyboard back to the app.
   fr: La zone de message de l’assistant rappelle vos messages précédents avec les flèches Haut et Bas, et Échap rend le clavier à l’application.
 
+- Timeline: zoom by day, week or month from the buttons or with ctrl plus the mouse wheel, the zoom stays in the link, and today's column is highlighted.
+  fr: Échéancier : zoom par jour, semaine ou mois avec les boutons ou Ctrl plus la molette, le zoom reste dans le lien, et la colonne d’aujourd’hui est mise en évidence.
 - The Appearance settings now show the selected option clearly: each choice sits on a track, and the chosen one is a solid green pill, in every skin, light and dark.
   fr: Les réglages d’apparence montrent maintenant clairement l’option choisie : chaque choix repose sur une piste, et celui qui est retenu est une pastille verte pleine, dans chaque style, en clair et en sombre.
 - Guided wizard: the step logic (next, back, skip, jump to a finished step, reset, progress) is in place and tested; the screens come next.
