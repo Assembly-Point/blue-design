@@ -16,4 +16,6 @@ export interface Env {
   FILES?: R2Bucket;
   /** Comma separated extra origins allowed to call the API with credentials. Unset: same-origin only. */
   ALLOWED_ORIGINS?: string;
+  /** Anthropic API key for the assistant (wrangler secret). Unset: POST /ai/chat answers 503. */
+  ANTHROPIC_API_KEY?: string;
 }
