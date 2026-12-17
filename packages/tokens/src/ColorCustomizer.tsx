@@ -77,7 +77,7 @@ export function ColorCustomizer({ tr }: { tr: Tr }) {
         <div className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-2">
           {COLOR_ROLES.map((role) => {
             const label = tr(ROLE_KEY[role]);
-            const value = stored[role] ?? current?.[role] ?? '#000000';
+            const value = stored[role] ?? current?.[role] ?? '';
             return (
               <div
                 key={role}

@@ -30,4 +30,4 @@ fr: Cinq nouveaux styles (Arctique, Sable, Violet, Rosé et Forêt), et chaque c
 
 ## Retro
 
-Duration: ~25 min; Verified how: tokens tests (30 pass), tsc, Biome, screenshots of Appearance page (light/desktop with custom colours, dark/phone with Forêt); Not run: full npm run check, a11y e2e, real Facebook-style tests. Palettes are public themes, Blue List / Card Studio / VVD repos not reachable from this session; Faster next time: ; Perfect? no; Follow-up:
+Duration: ~25 min; Verified how: tokens tests (30 pass), tsc, Biome, screenshots of Appearance page (light/desktop with custom colours, dark/phone with Forêt); Not run: a11y e2e, the Playwright suite. Palettes are public themes, Blue List / Card Studio / VVD repos not reachable from this session; Faster next time: ; Perfect? no; Follow-up:
