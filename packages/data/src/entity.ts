@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { z } from 'zod';
+import type { z } from 'zod';
 
 /** A component is a named, Zod-described bag of fields. An entity owns any subset of them. */
 export type ComponentMap = Record<string, z.ZodType>;
@@ -68,7 +68,11 @@ export function runQuery<C extends ComponentMap>(
   const s = q.sort;
   if (s) {
     const sign = s.dir === 'desc' ? -1 : 1;
-    out.sort((a, b) => sign * cmp(readField(a.data, s.component, s.field), readField(b.data, s.component, s.field)));
+    out.sort(
+      (a, b) =>
+        sign *
+        cmp(readField(a.data, s.component, s.field), readField(b.data, s.component, s.field)),
+    );
   }
   return out;
 }
@@ -81,7 +85,11 @@ export interface World<C extends ComponentMap> {
   /** Replace or add one component, validated. */
   set<K extends keyof C & string>(id: string, component: K, value: unknown): void;
   /** Merge fields into one component, validated as a whole. */
-  patch<K extends keyof C & string>(id: string, component: K, fields: Record<string, unknown>): void;
+  patch<K extends keyof C & string>(
+    id: string,
+    component: K,
+    fields: Record<string, unknown>,
+  ): void;
   unset<K extends keyof C & string>(id: string, component: K): void;
   remove(id: string): void;
   query(q?: Query<C>): Entity<C>[];

@@ -1,0 +1,130 @@
+import { useState } from 'react';
+import { virtualWindow } from './table-model';
+import {
+  ColumnMenu,
+  cellContent,
+  EditableCell,
+  GroupToggle,
+  SearchBox,
+  SortHeader,
+} from './table-parts';
+import { type DataTableProps, type DataTableState, useDataTable } from './use-data-table';
+
+export const ROW_H = 36;
+
+/** Scroll-driven window over fixed-height items so 10k rows stay cheap. */
+export function useVirtual(count: number, height: number, rowH = ROW_H) {
+  const [top, setTop] = useState(0);
+  return {
+    win: virtualWindow(top, height, rowH, count),
+    onScroll: (e: React.UIEvent<HTMLElement>) => setTop(e.currentTarget.scrollTop),
+  };
+}
+
+export function TableToolbar<T>({
+  table,
+  count,
+  extra,
+}: {
+  table: DataTableState<T>;
+  count: number;
+  extra?: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-center gap-2 pb-2">
+      <SearchBox value={table.query} onChange={table.setQuery} />
+      <span className="hidden text-xs whitespace-nowrap text-mute sm:inline" aria-live="polite">
+        {count} rows
+      </span>
+      {extra}
+      <ColumnMenu table={table} />
+    </div>
+  );
+}
+
+/** Ledger variant: dense, ruled rows, grouped sections, inline edit, virtualised body. */
+export function DataTable<T>(props: DataTableProps<T>) {
+  const table = useDataTable(props);
+  const { rowId, onEdit, height = 420, emptyText = 'Nothing matches' } = props;
+  const { win, onScroll } = useVirtual(table.display.length, height);
+  const slice = table.display.slice(win.start, win.end);
+  const span = table.visible.length;
+  return (
+    <section aria-label={`${props.id} table`} className="text-fg">
+      <TableToolbar table={table} count={table.processed.length} />
+      <div
+        onScroll={onScroll}
+        style={{ maxHeight: height }}
+        className="overflow-auto rounded-apds border border-line bg-bg"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: scroll region must be keyboard reachable
+        tabIndex={0}
+      >
+        <table className="w-full border-collapse text-sm" style={{ tableLayout: 'fixed' }}>
+          <thead className="sticky top-0 z-10">
+            <tr>
+              {table.visible.map((c) => (
+                <SortHeader
+                  key={c.id}
+                  col={c}
+                  sort={table.sort}
+                  onSort={table.toggleSort}
+                  width={table.widthOf(c)}
+                  onResize={(w) => table.resize(c.id, w)}
+                  draggable
+                  onDropOn={(from) => table.reorder(from, table.prefs.order.indexOf(c.id))}
+                />
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {win.padTop > 0 && (
+              <tr aria-hidden style={{ height: win.padTop }}>
+                <td colSpan={span} />
+              </tr>
+            )}
+            {slice.map((item, i) =>
+              item.kind === 'group' ? (
+                <tr key={`g-${item.key}`} style={{ height: ROW_H }} className="bg-panel">
+                  <td colSpan={span} className="px-3">
+                    <GroupToggle
+                      label={item.key}
+                      count={item.count}
+                      collapsed={item.collapsed}
+                      onToggle={() => table.toggleGroup(item.key)}
+                    />
+                  </td>
+                </tr>
+              ) : (
+                <tr
+                  key={rowId(item.row)}
+                  style={{ height: ROW_H }}
+                  className="border-b border-line/60 hover:bg-fg/5"
+                  data-index={win.start + i}
+                >
+                  {table.visible.map((c) => (
+                    <td key={c.id} className="truncate px-3 py-1.5">
+                      <EditableCell
+                        editable={!!c.editable && !!onEdit}
+                        value={String(c.accessor(item.row) ?? '')}
+                        display={cellContent(c, item.row)}
+                        onCommit={(v) => onEdit?.(item.row, c.id, v)}
+                      />
+                    </td>
+                  ))}
+                </tr>
+              ),
+            )}
+            {win.padBottom > 0 && (
+              <tr aria-hidden style={{ height: win.padBottom }}>
+                <td colSpan={span} />
+              </tr>
+            )}
+          </tbody>
+        </table>
+        {table.display.length === 0 && (
+          <p className="p-6 text-center text-sm text-mute">{emptyText}</p>
+        )}
+      </div>
+    </section>
+  );
+}

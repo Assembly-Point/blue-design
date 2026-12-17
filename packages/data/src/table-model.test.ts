@@ -36,7 +36,11 @@ describe('table model', () => {
     expect(nextSort(nextSort(a, 'n'), 'v')).toEqual({ col: 'v', dir: 'asc' });
   });
   it('sorts naturally with empties last', () => {
-    expect(sortRows(rows, cols, { col: 'n', dir: 'asc' }).map((r) => r.n)).toEqual(['a', 'b2', 'b10']);
+    expect(sortRows(rows, cols, { col: 'n', dir: 'asc' }).map((r) => r.n)).toEqual([
+      'a',
+      'b2',
+      'b10',
+    ]);
     expect(sortRows(rows, cols, { col: 'v', dir: 'asc' }).map((r) => r.v)).toEqual([1, 3, null]);
   });
   it('filters across columns', () => {

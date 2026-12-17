@@ -34,7 +34,11 @@ export function nextSort(current: SortState | null, col: string): SortState {
   return { col, dir: 'asc' };
 }
 
-export function sortRows<T>(rows: readonly T[], cols: readonly Column<T>[], sort: SortState | null): T[] {
+export function sortRows<T>(
+  rows: readonly T[],
+  cols: readonly Column<T>[],
+  sort: SortState | null,
+): T[] {
   const out = [...rows];
   const col = sort && cols.find((c) => c.id === sort.col);
   if (!sort || !col) return out;
@@ -50,7 +54,11 @@ export function filterRows<T>(rows: readonly T[], cols: readonly Column<T>[], qu
   const q = query.trim().toLowerCase();
   if (!q) return [...rows];
   return rows.filter((r) =>
-    cols.some((c) => String(c.accessor(r) ?? '').toLowerCase().includes(q)),
+    cols.some((c) =>
+      String(c.accessor(r) ?? '')
+        .toLowerCase()
+        .includes(q),
+    ),
   );
 }
 
@@ -115,7 +123,10 @@ export function defaultPrefs<T>(cols: readonly Column<T>[]): ColumnPrefs {
 }
 
 /** Merge stored prefs with the current column set: unknown ids drop, new ones append. */
-export function reconcilePrefs<T>(cols: readonly Column<T>[], stored: Partial<ColumnPrefs> | null): ColumnPrefs {
+export function reconcilePrefs<T>(
+  cols: readonly Column<T>[],
+  stored: Partial<ColumnPrefs> | null,
+): ColumnPrefs {
   const ids = cols.map((c) => c.id);
   const order = (stored?.order ?? []).filter((id) => ids.includes(id));
   for (const id of ids) if (!order.includes(id)) order.push(id);
@@ -145,9 +156,14 @@ export interface TableUrlState {
 }
 
 /** Encode as `<id>.s=col:dir`, `<id>.q=text`, `<id>.f.col=value` so many tables share one URL. */
-export function encodeTableUrl(id: string, state: TableUrlState, base: URLSearchParams): URLSearchParams {
+export function encodeTableUrl(
+  id: string,
+  state: TableUrlState,
+  base: URLSearchParams,
+): URLSearchParams {
   const p = new URLSearchParams(base);
-  for (const k of [...p.keys()]) if (k === `${id}.s` || k === `${id}.q` || k.startsWith(`${id}.f.`)) p.delete(k);
+  for (const k of [...p.keys()])
+    if (k === `${id}.s` || k === `${id}.q` || k.startsWith(`${id}.f.`)) p.delete(k);
   if (state.sort) p.set(`${id}.s`, `${state.sort.col}:${state.sort.dir}`);
   if (state.query) p.set(`${id}.q`, state.query);
   for (const [c, v] of Object.entries(state.filters)) if (v) p.set(`${id}.f.${c}`, v);
@@ -166,13 +182,21 @@ export function decodeTableUrl(id: string, p: URLSearchParams): TableUrlState {
   };
 }
 
-export function applyFilters<T>(rows: readonly T[], cols: readonly Column<T>[], filters: Record<string, string>): T[] {
+export function applyFilters<T>(
+  rows: readonly T[],
+  cols: readonly Column<T>[],
+  filters: Record<string, string>,
+): T[] {
   const active = Object.entries(filters).filter(([, v]) => v);
   if (!active.length) return [...rows];
   return rows.filter((r) =>
     active.every(([id, v]) => {
       const c = cols.find((x) => x.id === id);
-      return c ? String(c.accessor(r) ?? '').toLowerCase().includes(v.toLowerCase()) : true;
+      return c
+        ? String(c.accessor(r) ?? '')
+            .toLowerCase()
+            .includes(v.toLowerCase())
+        : true;
     }),
   );
 }
