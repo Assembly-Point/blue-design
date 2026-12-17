@@ -1,3 +1,14 @@
+/**
+ * index.ts: public entry point of @apds/shell, the app chrome every APDS app reuses.
+ *
+ * Context: packages/shell is the set of screens and pieces around the content of an app: the layout,
+ * the navigation, Settings, About, the mixer, the update banners, the debug log and the security
+ * panel. Apps import from '@apds/shell' and do not reach into src/ files, so this barrel is the contract.
+ * What it exports: the layout (AppShell, Widget), the navigation (MobileNav, Tabs, DockTabs), Settings,
+ * About and its credits and licences, the mixer, the update and build status pieces, the debug log,
+ * the data export and delete dialogs, the message table, and the storage and flag helpers.
+ * Gotcha: a new public symbol must be re-exported here, or no app can import it.
+ */
 export {
   About,
   type AboutProps,
@@ -36,6 +47,7 @@ export { resizePanel, sizeForWidth, type TabDef, visibleTabs } from './layout-ma
 export { type Lang, LangContext, messages, useT } from './messages';
 export { effectiveGain, loadMixer, type MixerState, saveMixer } from './mixer';
 export { DockTabs, MobileNav, type NavItem, type TabItem, Tabs } from './Nav';
+export { type NotFoundRoute, SmartNotFound, suggestRoutes } from './NotFound';
 export { Btn, Row, Switch } from './parts';
 export { SecurityPanel } from './SecurityPanel';
 export { type SettingsProps, SettingsWindow, settingsIndex } from './Settings';

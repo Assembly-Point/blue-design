@@ -1,3 +1,14 @@
+/**
+ * demos.tsx: sample tasks and small demo components that show every @apds/data view working.
+ *
+ * Context: the data views of @apds/data are documented on the wiki and in the demo app. Those pages
+ * need believable records, and they need the same ones every time so screenshots and tests agree.
+ * What it implements: the Task entity (a title, a plan with status, estimate, due date and owner,
+ * and look settings), seedTasks (a repeatable list of tasks), and one demo per view: LedgerDemo
+ * (10,000 rows), SheetDemo, CardsDemo, TreeDemo, InspectorDemo, KanbanDemo and CalendarDemo.
+ * The point is the one-data-source idea: every demo reads the same entity model.
+ * Gotcha: the demo data is seeded, so changing the seed or the sample names changes every screenshot.
+ */
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import type { BoardItem } from './board-model';

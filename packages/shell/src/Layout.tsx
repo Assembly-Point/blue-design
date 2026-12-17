@@ -11,6 +11,7 @@
  * Gotcha: the resize handles are keyboard accessible and report their value to assistive tech,
  * so keep each rail's min and max sensible.
  */
+import { EconomyButton } from '@apds/adaptive';
 import { Maximize2, Menu, Minimize2, PanelBottom, PanelRight } from 'lucide-react';
 import {
   type CSSProperties,
@@ -106,6 +107,7 @@ export function AppShell({
         )}
         <strong style={{ flex: 1, minWidth: 0 }}>{title}</strong>
         {topActions}
+        <EconomyButton />
         {inspector && (
           <Btn
             className="aps-ghost"

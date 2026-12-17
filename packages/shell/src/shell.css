@@ -555,3 +555,15 @@
   padding: 0;
   min-width: 0;
 }
+
+.aps-notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.aps-notfound-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

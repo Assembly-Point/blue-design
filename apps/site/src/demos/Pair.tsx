@@ -1,3 +1,15 @@
+/**
+ * Pair.tsx: one row of the comparison pages, the APDS component beside a lookalike of another system.
+ *
+ * Where it lives: apps/site/src/demos. Every comparison demo (Antd, Chakra, Mui, MoreComponents)
+ * builds its rows with this component, so all rows look alike.
+ * Problem: a side-by-side is only useful if both halves are framed the same way, with the same title
+ * and the same spacing, so the eye compares the controls, not the frames.
+ * What it does: lays out the title, the real APDS component on the left and the other system on the
+ * right, with the other system's name as a label. The themeClass prop applies that system's look to its own half.
+ * Gotcha: the lookalike must set its own background and text colour through themeClass. Otherwise it
+ * inherits the APDS colours and the comparison is no longer fair.
+ */
 import type { ReactNode } from 'react';
 
 /** One demo row: the real APDS component on the left, a lookalike of another system on the right.

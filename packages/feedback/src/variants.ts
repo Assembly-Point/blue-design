@@ -2,8 +2,8 @@
  * variants.ts: the list of feedback variants the design wiki shows, one entry per demo.
  *
  * Where it lives: packages/feedback, next to Demos.tsx. Each component ships several variants
- * (toast levels, bell popover or panel, sheet placements, and so on), and the wiki and the Vetos
- * page read this list so the team can compare them and veto the ones they dislike.
+ * (toast levels, bell popover or panel, sheet placements, and so on), and the wiki
+ * read this list to compare them.
  *
  * What it gives you: `variants` is an array of entries with an id, a component name, a
  * display name and a render function that draws the matching demo from Demos.tsx.
@@ -22,7 +22,7 @@ import {
   PushDemo,
   SheetDemo,
   ToastDemo,
-} from './Demos';
+} from './componentDemos';
 
 export type VariantMeta = {
   id: string;

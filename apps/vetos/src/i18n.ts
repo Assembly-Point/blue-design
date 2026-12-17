@@ -1,3 +1,14 @@
+/**
+ * i18n.ts: every label of the Vetos page, in French and English, in one place.
+ *
+ * Where it lives: apps/vetos/src, read by every component through the t() helper.
+ * Problem: the product is bilingual (French first). Labels scattered through the components
+ * drift apart and leave gaps, so they all live in one dictionary.
+ * What it does: defines the two dictionaries (fr is the source of truth, en mirrors it), the Lang
+ * type, and t(lang, key), which returns the text for a key in the chosen language.
+ * Gotcha: MessageKey is taken from the French dictionary, so a key added only to English is a
+ * type error. Add the French text first, then the English.
+ */
 export type Lang = 'fr' | 'en';
 
 const NBSP = ' ';
@@ -21,6 +32,7 @@ const fr = {
   layer: 'Couche',
   allLayers: 'Toutes',
   undecided: 'Sans décision',
+  singles: 'Inclure les variantes seules',
   decided: 'décidées',
   keep: 'Garder',
   veto: 'Veto',
@@ -49,6 +61,7 @@ const fr = {
   pending: 'En attente',
   saving: 'Enregistrement',
   offline: `Hors ligne${NBSP}: gardé sur cet appareil`,
+  signin: 'Se connecter pour enregistrer',
   emptyTitle: 'Aucune variante',
   emptyBody: 'Aucun paquet n’exporte encore de variantes.',
   noMatch: 'Rien ne correspond à ces filtres.',
@@ -96,6 +109,7 @@ const en: Record<MessageKey, string> = {
   layer: 'Layer',
   allLayers: 'All',
   undecided: 'Undecided',
+  singles: 'Include single variants',
   decided: 'decided',
   keep: 'Keep',
   veto: 'Veto',
@@ -124,6 +138,7 @@ const en: Record<MessageKey, string> = {
   pending: 'Pending',
   saving: 'Saving',
   offline: 'Offline: kept on this device',
+  signin: 'Sign in to save',
   emptyTitle: 'No variants',
   emptyBody: 'No package exports variants yet.',
   noMatch: 'Nothing matches these filters.',

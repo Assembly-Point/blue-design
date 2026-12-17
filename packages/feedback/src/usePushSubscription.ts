@@ -11,17 +11,21 @@ export type PushStatus =
   | 'busy'
   | 'error';
 
-/** Service worker registration, or null when the browser has none or it is not ready yet. */
-async function readyRegistration(): Promise<RegistrationLike | null> {
+/**
+ * Current service worker registration, or null when none is installed.
+ * Uses getRegistration, not ready: ready never resolves when no worker was registered.
+ */
+async function currentRegistration(): Promise<RegistrationLike | null> {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return null;
-  if (!('PushManager' in window)) return null;
-  return (await navigator.serviceWorker.ready) as unknown as RegistrationLike;
+  if (typeof window === 'undefined' || !('PushManager' in window)) return null;
+  const reg = await navigator.serviceWorker.getRegistration();
+  return (reg as unknown as RegistrationLike | undefined) ?? null;
 }
 
 /**
  * Tracks whether this browser receives Web Push and switches it on or off.
  * enable() must run from a click: it asks for notification permission first.
- * Without a VAPID public key the hook reports 'unconfigured' and never subscribes.
+ * Without a VAPID public key or a service worker the hook reports 'unconfigured' and never subscribes.
  */
 export function usePushSubscription(vapidPublicKey?: string) {
   const [status, setStatus] = useState<PushStatus>('busy');
@@ -33,8 +37,8 @@ export function usePushSubscription(vapidPublicKey?: string) {
       if (perm === 'unsupported') return alive && setStatus('unsupported');
       if (!vapidPublicKey) return alive && setStatus('unconfigured');
       if (perm === 'denied') return alive && setStatus('denied');
-      const reg = await readyRegistration();
-      if (!reg) return alive && setStatus('unsupported');
+      const reg = await currentRegistration();
+      if (!reg) return alive && setStatus('unconfigured');
       const sub = perm === 'granted' ? await reg.pushManager.getSubscription() : null;
       if (alive) setStatus(sub ? 'on' : 'off');
     })().catch(() => alive && setStatus('error'));
@@ -50,8 +54,8 @@ export function usePushSubscription(vapidPublicKey?: string) {
       const perm = await requestPushPermission();
       if (perm === 'denied') return setStatus('denied');
       if (perm !== 'granted') return setStatus('off');
-      const reg = await readyRegistration();
-      if (!reg) return setStatus('unsupported');
+      const reg = await currentRegistration();
+      if (!reg) return setStatus('unconfigured');
       await subscribePush(reg, vapidPublicKey);
       setStatus('on');
     } catch {
@@ -62,7 +66,7 @@ export function usePushSubscription(vapidPublicKey?: string) {
   const disable = useCallback(async () => {
     setStatus('busy');
     try {
-      const reg = await readyRegistration();
+      const reg = await currentRegistration();
       if (reg) await unsubscribePush(reg);
       setStatus('off');
     } catch {

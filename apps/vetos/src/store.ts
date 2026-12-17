@@ -1,10 +1,23 @@
+/**
+ * store.ts: keeps the Vetos decisions on the device first, then syncs them to the server.
+ *
+ * Where it lives: apps/vetos/src. Read by the views and the toolbar, and written by the verdict buttons.
+ * Problem: a veto is a decision that must never be lost. Reviewers may work offline, switch
+ * devices, or close the tab mid-review, and the page must still show and keep what they chose.
+ * What it does: holds the decisions in a Zustand store persisted to localStorage. Each change is
+ * saved at once, marked dirty, and sent with flush() after a short pause. pull() brings in the
+ * server copy and merges it with mergeDecisions. The sync state (idle, pending, saving, saved,
+ * offline) drives the SyncBadge.
+ * Gotcha: a local change always wins over a stale server copy until it is confirmed. The dirty
+ * list is what makes that safe, so do not clear it outside flush().
+ */
 import { comment, type DecisionMap, decide, mergeDecisions } from '@apds/variants/decisions';
 import type { Decision, Verdict } from '@apds/variants/schemas';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { fetchVetos, postVetos } from './api';
+import { fetchVetos, isAuthError, postVetos } from './api';
 
-export type SyncState = 'idle' | 'pending' | 'saving' | 'saved' | 'offline';
+export type SyncState = 'idle' | 'pending' | 'saving' | 'saved' | 'offline' | 'signin';
 
 interface VetoStore {
   decisions: DecisionMap;
@@ -48,8 +61,9 @@ export const useVetos = create<VetoStore>()(
               (id) => get().decisions[id]?.updatedAt !== sent.find((d) => d.id === id)?.updatedAt,
             );
             set({ dirty: still, sync: still.length ? 'pending' : 'saved' });
-          } catch {
-            set({ sync: 'offline' });
+          } catch (e) {
+            // 401/403: decisions stay on this device until the owner signs in.
+            set({ sync: isAuthError(e) ? 'signin' : 'offline' });
           }
         },
         pull: async () => {

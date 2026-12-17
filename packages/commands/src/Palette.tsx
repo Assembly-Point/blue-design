@@ -1,5 +1,21 @@
-import { useEffect, useState } from 'react';
+/**
+ * Palette.tsx: the command palette (Ctrl+K): one search box that finds commands, pages and results
+ *
+ * Context: APDS apps let a power user jump anywhere without a mouse. The palette is that one
+ * place: type to find a command, a page, or an item, with scope chips to narrow it and prefix
+ * modes ("> " for commands, "/" for pages) to switch what is searched. It is one of the controls
+ * the team compares on the gallery, so three looks are provided.
+ * What it implements: usePalette holds the query, the active row, the mode and scope, the ranking
+ * (fuzzy, via fuzzy.ts), the async sources and an optional AI fallback that only runs when nothing
+ * matches. Three presentations share that logic: SpotlightPalette (a centred card),
+ * TopBarPalette (a drop-down under the top bar) and SheetPalette (a bottom sheet for phones).
+ * PaletteHost mounts the palette once, and openCommandPalette() opens it from anywhere.
+ * Gotcha: each async search gets its own AbortController, so a slow answer for an old query is
+ * dropped instead of overwriting the results for the one on screen.
+ */
+import { useEffect, useMemo, useState } from 'react';
 import { MSG, pick, useLang } from './i18n';
+import { loadRecent, recordRecent, saveRecent } from './recents';
 import { Chips, ResultList, SearchField, Shell } from './PaletteParts';
 import { panelStyle, T } from './tokens';
 import { type PaletteProps, usePalette } from './usePalette';
@@ -122,7 +138,24 @@ export function PaletteHost({
       window.removeEventListener(OPEN_EVENT, onOpen);
     };
   }, []);
-  const props = { ...p, open, onClose: () => setOpen(false) };
+  // Every run is remembered (ids only), so the next empty palette lists it first.
+  const [recent, setRecent] = useState<string[]>(loadRecent);
+  const items = useMemo(
+    () =>
+      p.items.map((it) => ({
+        ...it,
+        run: () => {
+          setRecent((r) => {
+            const next = recordRecent(r, it.id);
+            saveRecent(next);
+            return next;
+          });
+          it.run();
+        },
+      })),
+    [p.items],
+  );
+  const props = { ...p, items, recent, open, onClose: () => setOpen(false) };
   return variant === 'topbar' ? (
     <TopBarPalette {...props} />
   ) : variant === 'sheet' ? (

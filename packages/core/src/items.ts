@@ -10,6 +10,7 @@
  * edited items, so the UI updates at once and reconciles when the server answers.
  * Gotcha: the API base defaults to '/design/api'; pass another base for a different host.
  */
+import { ApiError, type ApiInit, createApiCall } from './api';
 import { validate } from './validate';
 import {
   type CreateItem,
@@ -25,21 +26,19 @@ export function itemsTransport(
   base = '/design/api',
   fetcher: typeof fetch = (...a) => fetch(...a),
 ): Transport<Item, CreateItem, UpdateItem> {
-  async function call<R>(path: string, init?: RequestInit): Promise<R> {
-    let res: Response;
+  const api = createApiCall(base, fetcher);
+  // Network failures and 5xx/429 are worth retrying; other 4xx are final rejections.
+  async function call<R>(path: string, init?: ApiInit): Promise<R> {
     try {
-      res = await fetcher(`${base}${path}`, {
-        ...init,
-        headers: { 'content-type': 'application/json' },
-      });
-    } catch {
+      return await api<R>(path, init);
+    } catch (e) {
+      if (e instanceof ApiError)
+        throw new TransportError(
+          `Server answered ${e.status}`,
+          e.status >= 500 || e.status === 429,
+        );
       throw new TransportError('Network unreachable', true);
     }
-    if (res.ok) return (res.status === 204 ? undefined : await res.json()) as R;
-    throw new TransportError(
-      `Server answered ${res.status}`,
-      res.status >= 500 || res.status === 429,
-    );
   }
   return {
     // Server answers are untrusted too: check them against the shared schemas before the store sees them.
@@ -49,13 +48,13 @@ export function itemsTransport(
         ItemSchema,
         await call<unknown>('/items', {
           method: 'POST',
-          body: JSON.stringify({ ...input, id }),
+          json: { ...input, id },
         }),
       ),
     update: async (id, patch) =>
       validate(
         ItemSchema,
-        await call<unknown>(`/items/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
+        await call<unknown>(`/items/${id}`, { method: 'PATCH', json: patch }),
       ),
     remove: (id) => call<void>(`/items/${id}`, { method: 'DELETE' }),
   };

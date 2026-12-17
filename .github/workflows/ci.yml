@@ -17,5 +17,6 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run lint
+      - run: node scripts/check-layers.mjs
       - run: npm run typecheck
       - run: npm run test

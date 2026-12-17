@@ -1,3 +1,14 @@
+/**
+ * Magic.tsx: the "magic" wiki page, a gallery of the visual effects APDS ships (glass, particles, orbs).
+ *
+ * Where it lives: apps/site/src, the wiki page that shows the effects in one place.
+ * Problem: effects are easy to overuse and hard to judge from code. Designers need to see each one
+ * next to its controls, to decide when it is worth the cost on a phone.
+ * What it does: shows the glass surfaces, the particle presets (PARTICLE_PRESETS) and the listening
+ * orb, with dialogs and dropdowns to tune them live.
+ * Gotcha: these effects are heavy by design, so check them on a phone as well as on a laptop, and
+ * look at how economy mode lightens them.
+ */
 import {
   Button,
   Dialog,

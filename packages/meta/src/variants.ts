@@ -16,7 +16,7 @@ import { type CardTokens, darkSkin, renderCentered, renderPanel, renderPoster } 
 
 export interface VariantMeta {
   id: string;
-  /** React preview of the card, for the wiki and the Vetos page. */
+  /** React preview of the card, for the wiki. */
   component: (props: CardTokens) => ReactElement;
   name: string;
   note: string;
