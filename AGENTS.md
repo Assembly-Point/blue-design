@@ -129,3 +129,15 @@ I paste each command into a fresh PowerShell window, so every command:
 - **Run:** `cd "C:\Users\demersa\Documents\GitHub\apds"; node scripts/build.mjs; npx serve dist` (site at /design/)
 - **Check:** `npm run check`. Deploy: push to `main` (Deploy workflow, `wrangler deploy`, route `alderoberge.com/design*`).
 - **Changelog file:** `CHANGELOG.md`
+
+## Working with many agents
+Many agents and Alex work here at once. Standing rules, on top of sections 1 and 3 above:
+- Commit small and push `main` right after each working piece; fetch and fast-forward before every edit session and push.
+- `npm run sync -- --mine <your paths>` does fetch, merge, check and push, and stops if incoming changes touch a dirty file that is not yours.
+- Never destroy work (no reset --hard, checkout --, restore, clean, stash, rebase, force-push). Never stage with `git add -A` or `.`.
+- Conflicts: resolve each file on its merits, keep both intents, regenerate lockfiles, never take one whole side; if two behaviours exclude each other, stop and list both for Alex.
+- Own paths only: each agent owns named folders; read others' files, do not edit them without re-reading first.
+- Bigger work or a dirty tree you do not own: use `git worktree add ..apds-<slug> -b agent/<slug> origin/main`, merge back, then remove it.
+- One handoff file per task in `handoffs/` (`YYYY-MM-DD-HHMM-<agent>-<slug>.md`); the monitor agent writes `*-review-*` handoffs: fix them, tick the boxes, mark them Done.
+- Append-only: CHANGELOG.md, handoffs/LOG.md, OPEN.md, MEMORY.md (merge=union).
+
