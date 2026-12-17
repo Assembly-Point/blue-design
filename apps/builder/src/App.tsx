@@ -1,0 +1,174 @@
+import { Info, X } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { Canvas } from './Canvas';
+import { ContextMenu, type MenuState } from './ContextMenu';
+import { downloadHtml } from './export';
+import { Inspector } from './Inspector';
+import { Layers } from './Layers';
+import { Palette } from './Palette';
+import { loadProject, saveProject } from './persist';
+import { openPreview } from './preview';
+import { useBuilder } from './store';
+import { Toolbar } from './Toolbar';
+import { tokenVars } from './tokens';
+
+export const SHORTCUTS: [string, string][] = [
+  ['Ctrl+Z', 'Undo'],
+  ['Ctrl+Shift+Z or Ctrl+Y', 'Redo'],
+  ['Delete or Backspace', 'Delete selection'],
+  ['Ctrl+D', 'Duplicate'],
+  ['Ctrl+C, Ctrl+V', 'Copy and paste'],
+  ['Arrow keys', 'Nudge 1px (Shift: 8px)'],
+  ['[ and ]', 'Send backward, bring forward'],
+  ['Escape', 'Deselect'],
+  ['Ctrl+E', 'Export HTML'],
+  ['Ctrl+Shift+P', 'Open live preview'],
+  ['Right click', 'Context menu'],
+  ['?', 'This list'],
+];
+
+function useShortcuts(onHelp: () => void) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('input, textarea, select, [contenteditable]')) return;
+      const st = useBuilder.getState();
+      const mod = e.ctrlKey || e.metaKey;
+      const k = e.key.toLowerCase();
+      const sel = st.selected;
+      let handled = true;
+      if (mod && k === 'z') (e.shiftKey ? st.redo : st.undo)();
+      else if (mod && k === 'y') st.redo();
+      else if (mod && k === 'd' && sel) st.duplicate(sel);
+      else if (mod && k === 'c' && sel) st.copy(sel);
+      else if (mod && k === 'v') st.paste();
+      else if (mod && k === 'e') downloadHtml(st.project);
+      else if (mod && e.shiftKey && k === 'p') openPreview();
+      else if ((k === 'delete' || k === 'backspace') && sel) st.remove(sel);
+      else if (k === 'escape') st.select(null);
+      else if (k === '?') onHelp();
+      else if (k === '[' && sel) st.shift(sel, -1);
+      else if (k === ']' && sel) st.shift(sel, 1);
+      else if (sel && k.startsWith('arrow')) {
+        const d = e.shiftKey ? 8 : 1;
+        st.nudge(
+          sel,
+          k === 'arrowleft' ? -d : k === 'arrowright' ? d : 0,
+          k === 'arrowup' ? -d : k === 'arrowdown' ? d : 0,
+        );
+      } else handled = false;
+      if (handled) e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onHelp]);
+}
+
+/** Loads the saved project once, then autosaves to IndexedDB on every change. */
+function useAutosave() {
+  useEffect(() => {
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let ready = false;
+    loadProject()
+      .then((p) => {
+        if (alive && p) useBuilder.getState().load(p);
+      })
+      .catch(() => useBuilder.getState().setSaved('error'))
+      .finally(() => {
+        ready = true;
+      });
+    const unsub = useBuilder.subscribe((s, prev) => {
+      if (!ready || s.project === prev.project) return;
+      s.setSaved('saving');
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        saveProject(useBuilder.getState().project).then(
+          () => useBuilder.getState().setSaved('saved'),
+          () => useBuilder.getState().setSaved('error'),
+        );
+      }, 400);
+    });
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      unsub();
+    };
+  }, []);
+}
+
+export function App() {
+  const { project } = useBuilder();
+  const [menu, setMenu] = useState<MenuState | null>(null);
+  const [help, setHelp] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const toggleHelp = useCallback(() => setHelp((h) => !h), []);
+  const closeMenu = useCallback(() => setMenu(null), []);
+
+  useShortcuts(toggleHelp);
+  useAutosave();
+
+  useEffect(() => {
+    if (!notice) return;
+    const t = setTimeout(() => setNotice(null), 4000);
+    return () => clearTimeout(t);
+  }, [notice]);
+
+  return (
+    <div
+      className="ab-app"
+      data-theme={project.theme}
+      style={tokenVars(project.theme, project.skin)}
+    >
+      <Toolbar onHelp={toggleHelp} onNotice={setNotice} />
+      <aside className="ab-left">
+        <Palette />
+        <Layers onMenu={(id, x, y) => setMenu({ id, x, y })} />
+      </aside>
+      <main className="ab-main">
+        <Canvas onContextMenu={(id, x, y) => setMenu({ id, x, y })} />
+      </main>
+      <aside className="ab-right">
+        <Inspector />
+      </aside>
+      {menu && <ContextMenu menu={menu} onClose={closeMenu} />}
+      {notice && (
+        <div className="ab-notice" role="status">
+          <Info size={14} aria-hidden /> {notice}
+        </div>
+      )}
+      {help && (
+        <div
+          className="ab-modal"
+          role="dialog"
+          aria-label="Keyboard shortcuts"
+          onPointerDown={() => setHelp(false)}
+        >
+          <div className="ab-card" onPointerDown={(e) => e.stopPropagation()}>
+            <header>
+              <strong>Keyboard shortcuts</strong>
+              <button
+                type="button"
+                className="ab-icon-btn"
+                aria-label="Close"
+                onClick={() => setHelp(false)}
+              >
+                <X size={14} aria-hidden />
+              </button>
+            </header>
+            <dl>
+              {SHORTCUTS.map(([k, d]) => (
+                <div key={k}>
+                  <dt>
+                    <kbd>{k}</kbd>
+                  </dt>
+                  <dd>{d}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

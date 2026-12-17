@@ -1,0 +1,131 @@
+import {
+  ArrowDown,
+  ArrowUp,
+  ClipboardPaste,
+  Copy,
+  CopyPlus,
+  CornerLeftUp,
+  EyeOff,
+  Group,
+  Lock,
+  Trash2,
+} from 'lucide-react';
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { findNode, locate } from './model';
+import { useBuilder } from './store';
+
+interface Item {
+  label: string;
+  icon: ReactNode;
+  hint?: string;
+  run: () => void;
+  disabled?: boolean;
+}
+
+export interface MenuState {
+  id: string | null;
+  x: number;
+  y: number;
+}
+
+export function ContextMenu({ menu, onClose }: { menu: MenuState; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState({ x: menu.x, y: menu.y });
+  const st = useBuilder.getState();
+
+  useLayoutEffect(() => {
+    const r = ref.current?.getBoundingClientRect();
+    if (!r) return;
+    setAt({
+      x: Math.min(menu.x, window.innerWidth - r.width - 8),
+      y: Math.min(menu.y, window.innerHeight - r.height - 8),
+    });
+  }, [menu.x, menu.y]);
+
+  useEffect(() => {
+    const close = () => onClose();
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('pointerdown', close);
+    window.addEventListener('keydown', key);
+    window.addEventListener('blur', close);
+    return () => {
+      window.removeEventListener('pointerdown', close);
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('blur', close);
+    };
+  }, [onClose]);
+
+  const id = menu.id;
+  const loc = id ? locate(st.project.root, id) : undefined;
+  const node = id ? findNode(st.project.root, id) : undefined;
+  const items: Item[] = [];
+  if (id && node && loc) {
+    items.push(
+      {
+        label: 'Duplicate',
+        icon: <CopyPlus size={14} />,
+        hint: 'Ctrl+D',
+        run: () => st.duplicate(id),
+      },
+      { label: 'Copy', icon: <Copy size={14} />, hint: 'Ctrl+C', run: () => st.copy(id) },
+      {
+        label: 'Paste',
+        icon: <ClipboardPaste size={14} />,
+        hint: 'Ctrl+V',
+        run: () => st.paste(),
+        disabled: !st.clipboard,
+      },
+      { label: 'Bring forward', icon: <ArrowDown size={14} />, run: () => st.shift(id, 1) },
+      { label: 'Send backward', icon: <ArrowUp size={14} />, run: () => st.shift(id, -1) },
+      { label: 'Wrap in stack', icon: <Group size={14} />, run: () => st.wrapInStack(id) },
+      {
+        label: 'Select parent',
+        icon: <CornerLeftUp size={14} />,
+        run: () => st.select(loc.parent?.id ?? null),
+        disabled: !loc.parent,
+      },
+      {
+        label: node.locked ? 'Unlock' : 'Lock',
+        icon: <Lock size={14} />,
+        run: () => st.patchNode(id, { locked: !node.locked }),
+      },
+      { label: 'Hide', icon: <EyeOff size={14} />, run: () => st.patchNode(id, { hidden: true }) },
+      { label: 'Delete', icon: <Trash2 size={14} />, hint: 'Del', run: () => st.remove(id) },
+    );
+  } else {
+    items.push({
+      label: 'Paste',
+      icon: <ClipboardPaste size={14} />,
+      hint: 'Ctrl+V',
+      run: () => st.paste(),
+      disabled: !st.clipboard,
+    });
+  }
+
+  return (
+    <div
+      ref={ref}
+      className="ab-menu"
+      role="menu"
+      style={{ left: at.x, top: at.y }}
+      onPointerDown={(e) => e.stopPropagation()}
+    >
+      {items.map((it) => (
+        <button
+          key={it.label}
+          type="button"
+          role="menuitem"
+          disabled={it.disabled}
+          onClick={() => {
+            it.run();
+            onClose();
+          }}
+        >
+          {it.icon}
+          <span>{it.label}</span>
+          {it.hint && <kbd>{it.hint}</kbd>}
+        </button>
+      ))}
+    </div>
+  );
+}

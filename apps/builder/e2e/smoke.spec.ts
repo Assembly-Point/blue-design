@@ -1,0 +1,37 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+
+test('drag a button onto the canvas and export it as HTML', async ({ page }) => {
+  await page.goto('/design/builder/');
+  await page.evaluate(() => indexedDB.deleteDatabase('apds-builder'));
+  await page.reload();
+
+  await page.getByTestId('palette-button').dragTo(page.getByTestId('canvas'), {
+    targetPosition: { x: 200, y: 120 },
+  });
+  await expect(page.getByTestId('canvas').getByRole('button', { name: 'Button' })).toBeVisible();
+  await expect(page.getByTestId('inspector')).toBeVisible();
+
+  // Edit through the inspector generated from the Zod schema.
+  await page.getByLabel('Label', { exact: true }).fill('Launch');
+  await expect(page.getByTestId('canvas').getByRole('button', { name: 'Launch' })).toBeVisible();
+
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export HTML' }).click();
+  const file = await (await download).path();
+  const html = await readFile(file, 'utf8');
+  expect(html).toContain('<!doctype html>');
+  expect(html).toContain('<button class="ap-btn"');
+  expect(html).toContain('Launch');
+  expect(html).toContain('--ap-acc:');
+
+  // Undo removes it, autosave survives a reload.
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(page.getByTestId('canvas').getByRole('button', { name: 'Launch' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Redo', exact: true }).click();
+  await expect(page.getByText('Saved locally')).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId('canvas').locator('.ap-btn')).toHaveCount(1);
+});
