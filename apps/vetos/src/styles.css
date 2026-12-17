@@ -99,6 +99,18 @@ body {
   background: color-mix(in srgb, var(--v-acc) 22%, transparent);
   border-color: var(--v-acc);
 }
+/* Press and hover-on-selected feedback: colour only, never size. */
+.v-tab:active,
+.v-chip:active,
+.v-btn:active,
+.v-side-item:active {
+  background: color-mix(in srgb, var(--v-acc) 34%, transparent);
+}
+.v-tab[aria-current="page"]:hover,
+.v-chip[aria-pressed="true"]:hover,
+.v-side-item[aria-current="true"]:hover {
+  background: color-mix(in srgb, var(--v-acc) 30%, transparent);
+}
 :focus-visible {
   outline: 2px solid var(--v-acc);
   outline-offset: 2px;
