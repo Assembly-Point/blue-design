@@ -1,0 +1,221 @@
+import type { ComponentType, ReactNode } from 'react';
+import {
+  AutoIcon,
+  CheckIcon,
+  FilterIcon,
+  MoonIcon,
+  PaletteIcon,
+  RulerIcon,
+  SunIcon,
+  TextSizeIcon,
+} from './icons';
+import { type Locale, type MessageKey, t } from './messages';
+import { useTheme, useUnits } from './react';
+import { MODES, type Mode, SCALES, SKINS, type Skin } from './theme';
+import { UNITS } from './units';
+
+export type PickerVariant = 'chips' | 'list' | 'swatches';
+
+const MODE_ICON: Record<Mode, ComponentType> = { light: SunIcon, dark: MoonIcon, auto: AutoIcon };
+
+const control =
+  'inline-flex items-center gap-2 border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-surface-fill)] text-[var(--ap-text)] text-[length:var(--ap-text-sm)] rounded-[var(--ap-radius-md)] px-3 py-2 cursor-pointer transition-colors duration-[var(--ap-dur-fast)] hover:bg-[var(--ap-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-focus)]';
+const selected =
+  'aria-pressed:bg-[var(--ap-accent-soft)] aria-pressed:border-[var(--ap-accent)] aria-pressed:text-[var(--ap-text)]';
+
+interface Opt<V> {
+  value: V;
+  label: string;
+  icon?: ReactNode;
+}
+
+function Radios<V extends string | number>(props: {
+  label: string;
+  options: Opt<V>[];
+  value: V;
+  onChange: (v: V) => void;
+  layout?: 'row' | 'column';
+}) {
+  const { label, options, value, onChange, layout = 'row' } = props;
+  return (
+    <fieldset
+      aria-label={label}
+      className={`m-0 min-w-0 border-0 p-0 flex gap-2 ${layout === 'column' ? 'flex-col items-stretch' : 'flex-wrap'}`}
+    >
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          aria-pressed={o.value === value}
+          className={`${control} ${selected}`}
+          onClick={() => onChange(o.value)}
+        >
+          {o.icon}
+          {o.label}
+          {o.value === value && layout === 'column' ? (
+            <span className="ml-auto">
+              <CheckIcon />
+            </span>
+          ) : null}
+        </button>
+      ))}
+    </fieldset>
+  );
+}
+
+function Swatch({ skin }: { skin: Skin }) {
+  // Scoped data-skin makes the preview use that skin's own tokens, in the current mode.
+  return (
+    <span
+      data-skin={skin}
+      className="inline-grid size-10 place-items-center overflow-hidden"
+      style={{
+        background: 'var(--ap-bg)',
+        border: 'var(--ap-border-width) solid var(--ap-border-strong)',
+        borderRadius: 'var(--ap-radius-md)',
+        boxShadow: 'var(--ap-shadow-sm)',
+      }}
+    >
+      <span
+        className="size-4"
+        style={{ background: 'var(--ap-accent)', borderRadius: 'var(--ap-radius-sm)' }}
+      />
+    </span>
+  );
+}
+
+export function ThemePicker({
+  variant = 'chips',
+  locale = 'fr',
+}: {
+  variant?: PickerVariant;
+  locale?: Locale;
+}) {
+  const theme = useTheme();
+  const { units, setUnits } = useUnits();
+  const tr = (k: MessageKey) => t(locale, k);
+  const skinOptions: Opt<Skin>[] = SKINS.map((s) => ({
+    value: s,
+    label: tr(`skin.${s}` as MessageKey),
+    icon: variant === 'chips' ? <PaletteIcon /> : undefined,
+  }));
+  const modeOptions: Opt<Mode>[] = MODES.map((m) => {
+    const Icon = MODE_ICON[m];
+    return { value: m, label: tr(`mode.${m}` as MessageKey), icon: <Icon /> };
+  });
+  const row = (label: string, icon: ReactNode, body: ReactNode) => (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center gap-2 text-[length:var(--ap-text-sm)] font-medium text-[var(--ap-text-muted)]">
+        {icon}
+        {label}
+      </div>
+      {body}
+    </div>
+  );
+  const skinRadios = (layout: 'row' | 'column') => (
+    <Radios
+      label={tr('theme.skin')}
+      options={skinOptions}
+      value={theme.skin}
+      onChange={(skin) => theme.set({ skin })}
+      layout={layout}
+    />
+  );
+
+  const skinBody =
+    variant === 'list' ? (
+      skinRadios('column')
+    ) : variant === 'swatches' ? (
+      <fieldset
+        aria-label={tr('theme.skin')}
+        className="m-0 min-w-0 border-0 p-0 grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2"
+      >
+        {SKINS.map((s) => (
+          <button
+            key={s}
+            type="button"
+            aria-pressed={s === theme.skin}
+            className={`${control} ${selected} flex-col`}
+            onClick={() => theme.set({ skin: s })}
+          >
+            <Swatch skin={s} />
+            {tr(`skin.${s}` as MessageKey)}
+          </button>
+        ))}
+      </fieldset>
+    ) : (
+      skinRadios('row')
+    );
+
+  return (
+    <section
+      aria-label={tr('theme.title')}
+      className="flex flex-col gap-4 rounded-[var(--ap-radius-lg)] border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-surface-fill)] p-4 text-[var(--ap-text)] shadow-[var(--ap-shadow-md)] backdrop-blur-[var(--ap-blur)]"
+    >
+      {row(tr('theme.skin'), <PaletteIcon />, skinBody)}
+      {row(
+        tr('theme.mode'),
+        <SunIcon />,
+        <Radios
+          label={tr('theme.mode')}
+          options={modeOptions}
+          value={theme.mode}
+          onChange={(mode) => theme.setMode(mode)}
+        />,
+      )}
+      {row(
+        tr('theme.scale'),
+        <TextSizeIcon />,
+        <Radios
+          label={tr('theme.scale')}
+          options={SCALES.map((s) => ({ value: s, label: `${s}%` }))}
+          value={theme.scale}
+          onChange={(scale) => theme.set({ scale })}
+        />,
+      )}
+      {row(
+        tr('theme.units'),
+        <RulerIcon />,
+        <Radios
+          label={tr('theme.units')}
+          options={UNITS.map((u) => ({ value: u, label: tr(`units.${u}` as MessageKey) }))}
+          value={units}
+          onChange={setUnits}
+        />,
+      )}
+      {row(
+        tr('theme.filter'),
+        <FilterIcon />,
+        <div className="flex flex-wrap items-center gap-3 text-[length:var(--ap-text-sm)]">
+          <label className="inline-flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={theme.blue.on}
+              onChange={(e) => theme.setBlue({ on: e.target.checked })}
+            />
+            {tr('filter.on')}
+          </label>
+          <label className="inline-flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={theme.blue.automatic}
+              onChange={(e) => theme.setBlue({ automatic: e.target.checked })}
+            />
+            {tr('filter.automatic')}
+          </label>
+          <label className="inline-flex items-center gap-2">
+            {tr('filter.strength')}
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={theme.blue.strength}
+              onChange={(e) => theme.setBlue({ strength: Number(e.target.value) })}
+            />
+          </label>
+        </div>,
+      )}
+    </section>
+  );
+}

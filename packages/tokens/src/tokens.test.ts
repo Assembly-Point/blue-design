@@ -27,15 +27,25 @@ const at = (h: number, m = 0) => new Date(2026, 0, 1, h, m);
 
 function memory(initial: Record<string, string> = {}): KeyValueStorage & { data: typeof initial } {
   const data = { ...initial };
-  return { data, getItem: (k) => data[k] ?? null, setItem: (k, v) => void (data[k] = v) };
+  return {
+    data,
+    getItem: (k) => data[k] ?? null,
+    setItem: (k, v) => {
+      data[k] = v;
+    },
+  };
 }
 
 function fakeEl() {
   const attrs: Record<string, string> = {};
   return {
     attrs,
-    setAttribute: (k: string, v: string) => void (attrs[k] = v),
-    removeAttribute: (k: string) => void delete attrs[k],
+    setAttribute: (k: string, v: string) => {
+      attrs[k] = v;
+    },
+    removeAttribute: (k: string) => {
+      delete attrs[k];
+    },
   };
 }
 
