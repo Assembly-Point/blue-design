@@ -14,6 +14,7 @@
 
 import type { Locale } from '@apds/i18n/core';
 import type { ComponentType, ReactNode } from 'react';
+import { ColorCustomizer } from './ColorCustomizer';
 import { type MessageKey, useTokensT } from './catalog';
 import {
   AutoIcon,
@@ -37,6 +38,11 @@ const SKIN_KEY: Record<Skin, MessageKey> = {
   glass: 'Tokens.Theme.Skin.Glass.Label',
   soft: 'Tokens.Theme.Skin.Soft.Label',
   candy: 'Tokens.Theme.Skin.Candy.Label',
+  arctic: 'Tokens.Theme.Skin.Arctic.Label',
+  sable: 'Tokens.Theme.Skin.Sable.Label',
+  violet: 'Tokens.Theme.Skin.Violet.Label',
+  rose: 'Tokens.Theme.Skin.Rose.Label',
+  foret: 'Tokens.Theme.Skin.Foret.Label',
 };
 const MODE_KEY: Record<Mode, MessageKey> = {
   light: 'Tokens.Theme.Mode.Light.Label',
@@ -249,6 +255,7 @@ export function ThemePicker({
           </label>
         </div>,
       )}
+      <ColorCustomizer tr={tr} />
     </section>
   );
 }
