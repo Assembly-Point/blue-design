@@ -1,3 +1,4 @@
+import { Button } from '@apds/ui';
 import { Check, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { CROSS_QUESTIONS } from './crossQuestions';
@@ -52,28 +53,26 @@ function Card({
       {open && <p className="v-hint">{t(ui.lang, 'openQuestion')}</p>}
       <fieldset className="v-actions v-fieldset">
         <legend className="v-sr">{title}</legend>
-        <button
-          type="button"
+        <Button
           className="v-btn"
           data-verdict="yes"
+          icon={<Check size={16} aria-hidden="true" />}
           aria-pressed={d?.verdict === 'yes'}
           onClick={() => decide(id, 'cross', 'yes')}
         >
-          <Check size={16} aria-hidden="true" />
           {t(ui.lang, 'yes')}
           <kbd>Y</kbd>
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
           className="v-btn"
           data-verdict="no"
+          icon={<X size={16} aria-hidden="true" />}
           aria-pressed={d?.verdict === 'no'}
           onClick={() => decide(id, 'cross', 'no')}
         >
-          <X size={16} aria-hidden="true" />
           {t(ui.lang, 'no')}
           <kbd>N</kbd>
-        </button>
+        </Button>
       </fieldset>
       <textarea
         className="v-comment"

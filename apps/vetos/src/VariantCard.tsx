@@ -1,3 +1,4 @@
+import { Button } from '@apds/ui';
 import type { RegisteredVariant } from '@apds/variants';
 import { Check, CircleHelp, X } from 'lucide-react';
 import { Component, type ReactNode, useEffect, useRef } from 'react';
@@ -86,18 +87,17 @@ export function VariantCard({
       <fieldset className="v-actions v-fieldset">
         <legend className="v-sr">{variant.name}</legend>
         {VERDICT_BUTTONS.map(({ verdict, key, icon: Icon }) => (
-          <button
+          <Button
             key={verdict}
-            type="button"
             className="v-btn"
             data-verdict={verdict}
+            icon={<Icon size={16} aria-hidden="true" />}
             aria-pressed={d?.verdict === verdict}
             onClick={() => decide(variant.key, 'variant', verdict)}
           >
-            <Icon size={16} aria-hidden="true" />
             {t(ui.lang, verdict as MessageKey)}
             <kbd>{key}</kbd>
-          </button>
+          </Button>
         ))}
       </fieldset>
       <textarea
