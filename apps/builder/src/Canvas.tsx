@@ -12,13 +12,14 @@
  * shows a placeholder instead of blanking the whole stage.
  */
 
-import { ArrowDown, ArrowUp, Copy, Group, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Copy, Group, Maximize2, Minus, Plus, Trash2 } from 'lucide-react';
 import {
   Component,
   createContext,
   type ErrorInfo,
   type ReactNode,
   useContext,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -42,6 +43,11 @@ interface Drop {
   box?: Rect;
   guides: Guide[];
 }
+
+/** The zoom of the page being drawn. Measuring code divides screen pixels by it to get page pixels. */
+let Z = 1;
+/** Room around the page, in screen pixels, so it can be panned well past its edges. */
+const PAD = 160;
 
 const DragCtx = createContext<{ id: string; pos: Pos } | null>(null);
 
@@ -82,7 +88,12 @@ function NodeView({ node }: { node: BNode }) {
       data-node-id={node.id}
       data-container={def?.container ? 'true' : undefined}
       className={pos ? 'ap-abs' : undefined}
-      style={pos ? { left: pos.x, top: pos.y } : { display: 'contents' }}
+      data-sized={pos && (node.size?.w || node.size?.h) ? '' : undefined}
+      style={
+        pos
+          ? { left: pos.x, top: pos.y, width: node.size?.w, height: node.size?.h }
+          : { display: 'contents' }
+      }
     >
       {content}
     </div>
@@ -97,7 +108,7 @@ function boxEl(w: Element): Element {
 function relRect(el: Element, frame: Element): Rect {
   const r = el.getBoundingClientRect();
   const f = frame.getBoundingClientRect();
-  return { x: r.left - f.left, y: r.top - f.top, w: r.width, h: r.height };
+  return { x: (r.left - f.left) / Z, y: (r.top - f.top) / Z, w: r.width / Z, h: r.height / Z };
 }
 
 const sameRect = (a: Rect | null, b: Rect | null) =>
@@ -117,6 +128,148 @@ export function Canvas({ onContextMenu }: Props) {
   const [drop, setDrop] = useState<Drop | null>(null);
   const [, setTick] = useState(0);
   const [dragging, setDragging] = useState<{ id: string; pos: Pos } | null>(null);
+
+  const zoom = useBuilder((s) => s.zoom);
+  Z = zoom;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const anchor = useRef<{ cx: number; cy: number; ux: number; uy: number } | null>(null);
+  const glide = useRef(0);
+  const [frameH, setFrameH] = useState(640);
+  const [hand, setHand] = useState(false);
+  const [panning, setPanning] = useState(false);
+
+  /** Zooms about a screen point (the pointer, or the middle of the stage) so that point stays put. */
+  const zoomTo = (next: number, cx?: number, cy?: number) => {
+    const st = stageRef.current;
+    const f = frameRef.current;
+    if (!st || !f) return useBuilder.getState().setZoom(next);
+    const sr = st.getBoundingClientRect();
+    const fr = f.getBoundingClientRect();
+    const x = cx ?? sr.left + sr.width / 2;
+    const y = cy ?? sr.top + sr.height / 2;
+    anchor.current = { cx: x, cy: y, ux: (x - fr.left) / Z, uy: (y - fr.top) / Z };
+    useBuilder.getState().setZoom(next);
+  };
+  /** Eases to a zoom level instead of jumping, so buttons and shortcuts feel fluid. */
+  const glideTo = (target: number, cx?: number, cy?: number) => {
+    cancelAnimationFrame(glide.current);
+    const t = Math.min(4, Math.max(0.1, target));
+    const step = () => {
+      const z = useBuilder.getState().zoom;
+      const next = Math.abs(t - z) < 0.004 ? t : z + (t - z) * 0.3;
+      zoomTo(next, cx, cy);
+      if (next !== t) glide.current = requestAnimationFrame(step);
+    };
+    step();
+  };
+  const fit = () => {
+    const st = stageRef.current;
+    if (!st) return;
+    glideTo((st.clientWidth - 2 * 32) / DEVICES[useBuilder.getState().device]);
+    requestAnimationFrame(() =>
+      st.scrollTo({ left: (st.scrollWidth - st.clientWidth) / 2, top: 0 }),
+    );
+  };
+
+  // Keep the scroll so the point under the pointer does not move while zooming.
+  useLayoutEffect(() => {
+    const a = anchor.current;
+    const st = stageRef.current;
+    const f = frameRef.current;
+    if (!a || !st || !f) return;
+    anchor.current = null;
+    const fr = f.getBoundingClientRect();
+    st.scrollLeft += fr.left + a.ux * zoom - a.cx;
+    st.scrollTop += fr.top + a.uy * zoom - a.cy;
+  }, [zoom]);
+
+  // The page height follows its content; the scroll area needs it to size the zoomed page.
+  useLayoutEffect(() => {
+    const f = frameRef.current;
+    if (!f || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setFrameH(f.offsetHeight));
+    ro.observe(f);
+    return () => ro.disconnect();
+  }, []);
+
+  // Ctrl or pinch + wheel zooms at the pointer; plain wheel and trackpad swipes pan by scrolling.
+  useEffect(() => {
+    const st = stageRef.current;
+    if (!st) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      cancelAnimationFrame(glide.current);
+      const k = e.deltaMode === 1 ? 0.05 : 0.0035;
+      zoomTo(Z * Math.exp(-e.deltaY * k), e.clientX, e.clientY);
+    };
+    st.addEventListener('wheel', onWheel, { passive: false });
+    return () => st.removeEventListener('wheel', onWheel);
+  });
+
+  // Keyboard zoom comes from App as an event; Space turns the pointer into a hand to drag the page around.
+  useEffect(() => {
+    const onZoom = (e: Event) => {
+      const how = (e as CustomEvent<string>).detail;
+      const z = useBuilder.getState().zoom;
+      if (how === 'in') glideTo(z * 1.25);
+      else if (how === 'out') glideTo(z / 1.25);
+      else if (how === 'reset') glideTo(1);
+      else if (how === 'fit') fit();
+    };
+    const typing = (t: EventTarget | null) =>
+      !!(t as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable]');
+    const down = (e: KeyboardEvent) => {
+      if (e.code !== 'Space' || typing(e.target)) return;
+      e.preventDefault();
+      setHand(true);
+    };
+    const up = (e: KeyboardEvent) => e.code === 'Space' && setHand(false);
+    window.addEventListener('ab-zoom', onZoom);
+    window.addEventListener('keydown', down);
+    window.addEventListener('keyup', up);
+    return () => {
+      window.removeEventListener('ab-zoom', onZoom);
+      window.removeEventListener('keydown', down);
+      window.removeEventListener('keyup', up);
+    };
+  });
+
+  /** Drag the page around with Space or the middle button, and let it coast a little on release. */
+  const startPan = (e: React.PointerEvent) => {
+    const st = stageRef.current;
+    if (!st) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setPanning(true);
+    let lx = e.clientX;
+    let ly = e.clientY;
+    let vx = 0;
+    let vy = 0;
+    const move = (ev: PointerEvent) => {
+      vx = lx - ev.clientX;
+      vy = ly - ev.clientY;
+      st.scrollLeft += vx;
+      st.scrollTop += vy;
+      lx = ev.clientX;
+      ly = ev.clientY;
+    };
+    const coast = () => {
+      vx *= 0.92;
+      vy *= 0.92;
+      st.scrollLeft += vx;
+      st.scrollTop += vy;
+      if (Math.hypot(vx, vy) > 0.4) requestAnimationFrame(coast);
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      setPanning(false);
+      requestAnimationFrame(coast);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
 
   const frame = () => frameRef.current as HTMLDivElement;
   const wrapperOf = (id: string | null) =>
@@ -160,7 +313,7 @@ export function Canvas({ onContextMenu }: Props) {
       }
       if (container) break;
     }
-    const point = { x: cx - fr.left, y: cy - fr.top };
+    const point = { x: (cx - fr.left) / Z, y: (cy - fr.top) / Z };
 
     if (container) {
       const cEl = boxEl(container);
@@ -222,8 +375,8 @@ export function Canvas({ onContextMenu }: Props) {
     if (!id || d.parentId !== null) return;
     // The ghost was a guess (120x40). Once the real block is drawn, centre it on the pointer.
     const at = {
-      x: e.clientX - frame().getBoundingClientRect().left,
-      y: e.clientY - frame().getBoundingClientRect().top,
+      x: (e.clientX - frame().getBoundingClientRect().left) / Z,
+      y: (e.clientY - frame().getBoundingClientRect().top) / Z,
     };
     requestAnimationFrame(() => {
       const w = wrapperOf(id);
@@ -250,8 +403,8 @@ export function Canvas({ onContextMenu }: Props) {
     const startX = e.clientX;
     const startY = e.clientY;
     const grab = {
-      x: startX - frame().getBoundingClientRect().left - rect.x,
-      y: startY - frame().getBoundingClientRect().top - rect.y,
+      x: (startX - frame().getBoundingClientRect().left) / Z - rect.x,
+      y: (startY - frame().getBoundingClientRect().top) / Z - rect.y,
     };
     let active = false;
     let last: Drop | null = null;
@@ -261,15 +414,15 @@ export function Canvas({ onContextMenu }: Props) {
       active = true;
       const f = frame().getBoundingClientRect();
       // Position the dragged rect by the grab offset so snapping works on its edges.
-      const cx = ev.clientX - grab.x + rect.w / 2;
-      const cy = ev.clientY - grab.y + rect.h / 2;
+      const cx = (ev.clientX - f.left) / Z - grab.x + rect.w / 2;
+      const cy = (ev.clientY - f.top) / Z - grab.y + rect.h / 2;
       const d = computeDrop(ev.clientX, ev.clientY, id, rect);
       if (d.parentId === null) {
         const others = [...frame().querySelectorAll<HTMLElement>(':scope > [data-node-id]')]
           .filter((el) => el !== w)
           .map((el) => relRect(boxEl(el), frame()));
         const s = snapRect(
-          { x: cx - f.left - rect.w / 2, y: cy - f.top - rect.h / 2, w: rect.w, h: rect.h },
+          { x: cx - rect.w / 2, y: cy - rect.h / 2, w: rect.w, h: rect.h },
           others,
           { w: frame().clientWidth },
         );
@@ -298,64 +451,89 @@ export function Canvas({ onContextMenu }: Props) {
   const width = DEVICES[device];
 
   return (
-    <div
-      className="ab-stage"
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: the stage scrolls on small screens, so it must be keyboard reachable
-      tabIndex={0}
-      aria-label={t('Builder.Canvas.Area.Label')}
-      role="group"
-      onPointerDown={(e) => e.target === e.currentTarget && select(null)}
-    >
-      <div className="ab-frame-wrap" style={{ width }} data-testid="frame-wrap">
-        {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: pointer-driven design surface, keyboard handled globally */}
+    <div className="ab-canvas-root">
+      <div
+        ref={stageRef}
+        className={`ab-stage${hand ? ' is-hand' : ''}${panning ? ' is-panning' : ''}`}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the stage scrolls, so it must be keyboard reachable
+        tabIndex={0}
+        aria-label={t('Builder.Canvas.Area.Label')}
+        role="group"
+        onPointerDownCapture={(e) => (hand || e.button === 1) && startPan(e)}
+        onPointerDown={(e) => !(e.target as HTMLElement).closest('.ab-frame-wrap') && select(null)}
+      >
         <div
-          ref={frameRef}
-          className="ap-page ab-frame"
-          data-testid="canvas"
-          data-theme={project.theme}
-          data-skin={project.skin}
-          style={{ ...tokenVars(project.theme, project.skin), width, minHeight: 640 }}
-          onPointerDown={onPointerDown}
-          onClick={(e) => e.preventDefault()}
-          onLoadCapture={() => setTick((t) => t + 1)}
-          onDragStart={(e) => e.preventDefault()}
-          onPointerMove={(e) => !dragging && setHover(idAt(e.target))}
-          onPointerLeave={() => setHover(null)}
-          onContextMenu={(e) => {
-            e.preventDefault();
-            const id = idAt(e.target);
-            select(id);
-            onContextMenu(id, e.clientX, e.clientY);
-          }}
-          onDragOver={onPaletteOver}
-          onDragLeave={(e) => e.currentTarget === e.target && setDrop(null)}
-          onDrop={onPaletteDrop}
+          className="ab-zoomwrap"
+          style={{ width: width * zoom + 2 * PAD, height: frameH * zoom + 2 * PAD }}
         >
-          <style>{ELEMENT_CSS}</style>
-          <DragCtx.Provider value={dragging}>
-            {project.root.map((n) => (
-              <NodeView key={n.id} node={n} />
-            ))}
-          </DragCtx.Provider>
-          {project.root.length === 0 && !drop && (
-            <div className="ab-empty">{t('Builder.Canvas.Page.Empty')}</div>
-          )}
-          {selRect && selected && <SelectionBar id={selected} rect={selRect} />}
-          <div className="ab-overlay" aria-hidden>
-            {hoverRect && <Box r={hoverRect} cls="ab-hover" />}
-            {selRect && <Box r={selRect} cls="ab-selected" />}
-            {drop?.box && <Box r={drop.box} cls={drop.parentId ? 'ab-dropbox' : 'ab-ghost'} />}
-            {drop?.line && <Box r={drop.line} cls="ab-dropline" />}
-            {drop?.guides.map((g) => (
-              <div
-                key={`${g.axis}${g.at}`}
-                className={`ab-guide ab-guide-${g.axis}`}
-                style={g.axis === 'x' ? { left: g.at } : { top: g.at }}
-              />
-            ))}
+          <div
+            className="ab-frame-wrap"
+            style={{ width, left: PAD, top: PAD, transform: `scale(${zoom})` }}
+            data-testid="frame-wrap"
+          >
+            {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: pointer-driven design surface, keyboard handled globally */}
+            <div
+              ref={frameRef}
+              className="ap-page ab-frame"
+              data-testid="canvas"
+              data-theme={project.theme}
+              data-skin={project.skin}
+              style={{
+                ...tokenVars(project.theme, project.skin),
+                ...({ '--ab-z': zoom } as React.CSSProperties),
+                width,
+                minHeight: 640,
+              }}
+              onPointerDown={onPointerDown}
+              onClick={(e) => e.preventDefault()}
+              onLoadCapture={() => setTick((t) => t + 1)}
+              onDragStart={(e) => e.preventDefault()}
+              onPointerMove={(e) => !dragging && setHover(idAt(e.target))}
+              onPointerLeave={() => setHover(null)}
+              onContextMenu={(e) => {
+                e.preventDefault();
+                const id = idAt(e.target);
+                select(id);
+                onContextMenu(id, e.clientX, e.clientY);
+              }}
+              onDragOver={onPaletteOver}
+              onDragLeave={(e) => e.currentTarget === e.target && setDrop(null)}
+              onDrop={onPaletteDrop}
+            >
+              <style>{ELEMENT_CSS}</style>
+              <DragCtx.Provider value={dragging}>
+                {project.root.map((n) => (
+                  <NodeView key={n.id} node={n} />
+                ))}
+              </DragCtx.Provider>
+              {project.root.length === 0 && !drop && (
+                <div className="ab-empty">{t('Builder.Canvas.Page.Empty')}</div>
+              )}
+              {selRect && selected && <SelectionBar id={selected} rect={selRect} />}
+              {selRect && selected && <ResizeHandles id={selected} rect={selRect} />}
+              <div className="ab-overlay" aria-hidden>
+                {hoverRect && <Box r={hoverRect} cls="ab-hover" />}
+                {selRect && <Box r={selRect} cls="ab-selected" />}
+                {drop?.box && <Box r={drop.box} cls={drop.parentId ? 'ab-dropbox' : 'ab-ghost'} />}
+                {drop?.line && <Box r={drop.line} cls="ab-dropline" />}
+                {drop?.guides.map((g) => (
+                  <div
+                    key={`${g.axis}${g.at}`}
+                    className={`ab-guide ab-guide-${g.axis}`}
+                    style={g.axis === 'x' ? { left: g.at } : { top: g.at }}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
+      <ZoomBar
+        onIn={() => glideTo(zoom * 1.25)}
+        onOut={() => glideTo(zoom / 1.25)}
+        onReset={() => glideTo(1)}
+        onFit={fit}
+      />
     </div>
   );
 }
@@ -380,7 +558,7 @@ function SelectionBar({ id, rect }: { id: string; rect: Rect }) {
       className="ab-selbar"
       role="toolbar"
       aria-label={`${name} actions`}
-      style={{ left: rect.x, top: Math.max(rect.y - 30, 2) }}
+      style={{ left: rect.x, top: Math.max(rect.y - 30 / Z, 2 / Z), transform: `scale(${1 / Z})` }}
       onPointerDown={(e) => e.stopPropagation()}
       onContextMenu={(e) => e.stopPropagation()}
     >
@@ -390,6 +568,117 @@ function SelectionBar({ id, rect }: { id: string; rect: Rect }) {
       {act('Bring forward (])', () => st.shift(id, 1), ArrowUp)}
       {act('Send backward ([)', () => st.shift(id, -1), ArrowDown)}
       {act('Delete (Del)', () => st.remove(id), Trash2)}
+    </div>
+  );
+}
+
+const DIRS = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'] as const;
+type Dir = (typeof DIRS)[number];
+const snap8 = (n: number) => Math.round(n / 8) * 8;
+
+/** Eight grips on a free block. Shift keeps the shape on corners, Alt turns the 8px snap off. */
+function ResizeHandles({ id, rect }: { id: string; rect: Rect }) {
+  const node = useBuilder((s) => locate(s.project.root, id)?.node);
+  if (!node?.pos || node.locked) return null;
+  const begin = (dir: Dir) => (e: React.PointerEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const sx = e.clientX;
+    const sy = e.clientY;
+    const r0 = rect;
+    const move = (ev: PointerEvent) => {
+      const dx = (ev.clientX - sx) / Z;
+      const dy = (ev.clientY - sy) / Z;
+      let left = r0.x + (dir.includes('w') ? dx : 0);
+      let top = r0.y + (dir.includes('n') ? dy : 0);
+      let right = r0.x + r0.w + (dir.includes('e') ? dx : 0);
+      let bottom = r0.y + r0.h + (dir.includes('s') ? dy : 0);
+      if (!ev.altKey) {
+        if (dir.includes('w')) left = snap8(left);
+        if (dir.includes('e')) right = snap8(right);
+        if (dir.includes('n')) top = snap8(top);
+        if (dir.includes('s')) bottom = snap8(bottom);
+      }
+      let w = Math.max(16, right - left);
+      let h = Math.max(16, bottom - top);
+      if (ev.shiftKey && dir.length === 2) {
+        h = (w * r0.h) / r0.w;
+        if (dir.includes('n')) top = bottom - h;
+      }
+      if (dir.includes('w')) left = r0.x + r0.w - w;
+      if (dir.includes('n')) top = r0.y + r0.h - h;
+      w = Math.round(w);
+      h = Math.round(h);
+      useBuilder
+        .getState()
+        .setBox(
+          id,
+          { x: Math.max(0, Math.round(left)), y: Math.max(0, Math.round(top)) },
+          { w, h },
+        );
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div
+      className="ab-handles"
+      style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }}
+    >
+      {DIRS.map((d) => (
+        <span key={d} className="ab-handle" data-dir={d} onPointerDown={begin(d)} />
+      ))}
+    </div>
+  );
+}
+
+function ZoomBar(props: {
+  onIn: () => void;
+  onOut: () => void;
+  onReset: () => void;
+  onFit: () => void;
+}) {
+  const zoom = useBuilder((s) => s.zoom);
+  const t = useT();
+  return (
+    <div className="ab-zoombar" role="toolbar" aria-label={t('Builder.Zoom.Bar.Label')}>
+      <button
+        type="button"
+        aria-label={t('Builder.Zoom.Out.Label')}
+        title={t('Builder.Zoom.Out.Label')}
+        onClick={props.onOut}
+      >
+        <Minus size={14} aria-hidden />
+      </button>
+      <button
+        type="button"
+        className="ab-zoomval"
+        aria-label={t('Builder.Zoom.Reset.Label')}
+        title={t('Builder.Zoom.Reset.Label')}
+        onClick={props.onReset}
+      >
+        {Math.round(zoom * 100)}%
+      </button>
+      <button
+        type="button"
+        aria-label={t('Builder.Zoom.In.Label')}
+        title={t('Builder.Zoom.In.Label')}
+        onClick={props.onIn}
+      >
+        <Plus size={14} aria-hidden />
+      </button>
+      <button
+        type="button"
+        aria-label={t('Builder.Zoom.Fit.Label')}
+        title={t('Builder.Zoom.Fit.Label')}
+        onClick={props.onFit}
+      >
+        <Maximize2 size={14} aria-hidden />
+      </button>
     </div>
   );
 }
