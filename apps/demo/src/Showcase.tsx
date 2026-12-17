@@ -5,6 +5,7 @@ import {
   Dropdown,
   Input,
   notify,
+  SpinnerGallery,
   type ToastKind,
   useNotifications,
 } from '@apds/ui';
@@ -38,6 +39,10 @@ export function Showcase() {
   return (
     <div className="flex flex-col gap-5">
       <h1 className="m-0 text-3xl font-bold tracking-tight">Components</h1>
+
+      <Section title="Spinners">
+        <SpinnerGallery />
+      </Section>
 
       <Section title="Button">
         <Button variant="primary" icon={<Plus className="size-4" />}>
@@ -82,7 +87,7 @@ export function Showcase() {
             </Button>
           }
         >
-          <p className="mt-0 text-mute">
+          <p className="mb-4 mt-0 text-mute">
             Escape, the backdrop and the close button all dismiss it.
           </p>
           <BackdropControls />

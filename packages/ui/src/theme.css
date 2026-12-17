@@ -1,4 +1,5 @@
 /* APDS design tokens. Import after tailwindcss: @import "@apds/ui/theme.css"; */
+@import "./spinners.css";
 :root {
   --apds-bg: #0d1117;
   --apds-panel: #151b23;
@@ -66,4 +67,33 @@ body {
   background: rgb(0 0 0 / var(--apds-backdrop-dim, 0.5));
   backdrop-filter: blur(var(--apds-backdrop-blur, 4px));
   -webkit-backdrop-filter: blur(var(--apds-backdrop-blur, 4px));
+}
+
+/* Themed range slider: filled part in the accent colour, track and thumb from tokens. */
+.apds-range {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--apds-acc) var(--p, 50%), var(--apds-line) var(--p, 50%));
+  cursor: pointer;
+}
+.apds-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--apds-fg);
+  border: 2px solid var(--apds-acc);
+}
+.apds-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--apds-fg);
+  border: 2px solid var(--apds-acc);
+}
+.apds-range:focus-visible {
+  outline: 2px solid var(--apds-acc);
+  outline-offset: 4px;
 }

@@ -93,7 +93,8 @@ function Slider({
         max={max}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-2 min-w-0 flex-1 cursor-pointer accent-[var(--apds-acc)]"
+        className="apds-range min-w-0 flex-1"
+        style={{ '--p': `${((value - min) / (max - min)) * 100}%` } as React.CSSProperties}
       />
       <output className="w-12 text-right tabular-nums">
         {value}
