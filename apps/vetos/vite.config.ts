@@ -19,9 +19,9 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   base: '/design/vetos/',
-te first, then this app.
- * Problem: Vetos must be served at /design/vetos/ with the same base as the site, and its API calls
- * (/design/api) must reach the Wor  // The site build runs first and owns dist/design, so this build must not empty it.
+  plugins: [firstPaint(), react(), tailwindcss(), stableMode()],
+  define: buildDefines(new URL('./package.json', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
+  // The site build runs first and owns dist/design, so this build must not empty it.
   build: { outDir: '../../dist/design/vetos', emptyOutDir: false },
   server: { port: 5176, proxy: { '/design/api': 'http://localhost:8787' } },
 });
