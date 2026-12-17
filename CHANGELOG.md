@@ -3,6 +3,8 @@
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
   fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
+- Mixer: route each channel to main and/or two effect sends (reverb, echo, each with its own EQ), edit a 5-band EQ by dragging dots over the live spectrum, meters hold their peak and sink slowly, and a spectrogram shows the output. The metronome no longer gets reverb.
+  fr: Mélangeur : chaque canal peut aller au principal et/ou à deux départs d’effets (réverbération, écho, chacun avec son égaliseur), égaliseur à 5 bandes à glisser sur le spectre en direct, indicateurs qui retiennent leur crête puis redescendent doucement, et spectrogramme de la sortie. Le métronome n’a plus de réverbération.
 - The /tests page shows the latest test run (failing tests first, then the slowest), with the build it ran on, and a console panel that copies the browser's recent log lines.
   fr: La page /tests affiche le dernier passage des tests (les échecs d’abord, puis les plus lents), avec le build testé, et un panneau de console qui copie les dernières lignes du journal du navigateur.
 - Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
