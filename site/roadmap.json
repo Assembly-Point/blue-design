@@ -423,6 +423,28 @@
    "g": "App shell",
    "t": "sitemap.xml and robots.txt per app",
    "s": "next"
+  },
+  {
+   "g": "Components",
+   "t": "Resizable panels everywhere (SplitPane)",
+   "s": "doing"
+  },
+  {
+   "g": "Foundation",
+   "t": "Lexend as the default font",
+   "s": "doing"
+  },
+  {
+   "g": "Systems",
+   "t": "Audio settings page (/settings/audio): music and sfx",
+   "s": "next",
+   "src": "Chess mixer"
+  },
+  {
+   "g": "Systems",
+   "t": "Adaptive performance: detect weak devices, economy mode (battery and leaf icon)",
+   "s": "doing",
+   "src": "Chess perfAdvisor, Hexalt quality"
   }
  ]
 }

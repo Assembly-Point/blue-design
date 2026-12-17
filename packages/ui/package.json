@@ -6,9 +6,11 @@
   "exports": {
     ".": "./src/index.ts",
     "./theme.css": "./src/theme.css",
-    "./magic.css": "./src/magic.css"
+    "./magic.css": "./src/magic.css",
+    "./responsive.css": "./src/responsive.css"
   },
   "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
     "lucide-react": "^1.94.0",
     "zustand": "^5.1.0"
   },

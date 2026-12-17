@@ -1,7 +1,5 @@
 /* APDS design tokens. Import after tailwindcss: @import "@apds/ui/theme.css"; */
 @import "./spinners.css";
-@import "./spinners.css";
-@import "./spinners.css";
 :root {
   --apds-bg: #0d1117;
   --apds-panel: #151b23;
@@ -47,7 +45,7 @@
   --color-bad: var(--apds-bad);
   --radius-apds: var(--apds-radius);
   --radius-apds-sm: var(--apds-radius-sm);
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Lexend Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html,

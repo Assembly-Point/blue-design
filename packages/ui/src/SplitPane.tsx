@@ -1,0 +1,109 @@
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { cn } from './cn';
+
+export interface SplitPaneProps {
+  /** Left (or top) pane. */
+  start: ReactNode;
+  /** Right (or bottom) pane. */
+  end: ReactNode;
+  /** Saved under this key so the size is remembered (localStorage, versioned). */
+  id: string;
+  /** Initial size of the start pane in percent. */
+  defaultSize?: number;
+  /** Smallest and largest size of the start pane in percent. */
+  min?: number;
+  max?: number;
+  className?: string;
+}
+
+const KEY = (id: string) => `apds.split.v1.${id}`;
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+
+/**
+ * Two panes with a draggable divider. Every section shown on a page should be resizable:
+ * drag the divider, use the arrow keys (Shift for bigger steps), Home/End for the limits,
+ * double-click to reset. Below 768 px the panes stack and the divider is hidden.
+ */
+export function SplitPane({
+  start,
+  end,
+  id,
+  defaultSize = 50,
+  min = 20,
+  max = 80,
+  className,
+}: SplitPaneProps) {
+  const [size, setSize] = useState(() => {
+    try {
+      const saved = Number(localStorage.getItem(KEY(id)));
+      return saved ? clamp(saved, min, max) : defaultSize;
+    } catch {
+      return defaultSize;
+    }
+  });
+  const box = useRef<HTMLDivElement>(null);
+  const drag = useRef(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(KEY(id), String(size));
+    } catch {
+      /* private mode: the size just is not remembered */
+    }
+  }, [id, size]);
+
+  const move = useCallback(
+    (clientX: number) => {
+      const r = box.current?.getBoundingClientRect();
+      if (!r || r.width === 0) return;
+      setSize(clamp(((clientX - r.left) / r.width) * 100, min, max));
+    },
+    [min, max],
+  );
+
+  return (
+    <div
+      ref={box}
+      className={cn(
+        'grid gap-4 md:gap-0 md:[grid-template-columns:var(--split)_auto_1fr]',
+        className,
+      )}
+      style={{ '--split': `${size}%` } as React.CSSProperties}
+    >
+      <div className="min-w-0 md:pr-2">{start}</div>
+      {/* biome-ignore lint/a11y/useSemanticElements: a draggable divider is a separator with a value */}
+      <div
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize panels"
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-valuenow={Math.round(size)}
+        tabIndex={0}
+        className="group hidden w-3 cursor-col-resize touch-none select-none items-stretch justify-center outline-none md:flex"
+        onPointerDown={(e) => {
+          drag.current = true;
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => drag.current && move(e.clientX)}
+        onPointerUp={(e) => {
+          drag.current = false;
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }}
+        onDoubleClick={() => setSize(defaultSize)}
+        onKeyDown={(e) => {
+          const step = e.shiftKey ? 10 : 2;
+          if (e.key === 'ArrowLeft') setSize((s) => clamp(s - step, min, max));
+          else if (e.key === 'ArrowRight') setSize((s) => clamp(s + step, min, max));
+          else if (e.key === 'Home') setSize(min);
+          else if (e.key === 'End') setSize(max);
+          else return;
+          e.preventDefault();
+        }}
+      >
+        <span className="my-1 w-1 rounded-full bg-line transition-colors group-hover:bg-acc group-focus-visible:bg-acc group-active:bg-acc" />
+      </div>
+      <div className="min-w-0 md:pl-2">{end}</div>
+    </div>
+  );
+}

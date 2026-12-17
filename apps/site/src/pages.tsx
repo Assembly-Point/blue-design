@@ -64,6 +64,21 @@ export function Philosophy() {
           title="Yours to shape"
           text="Themes, scale, language, shortcuts, units."
         />
+        <Card
+          kind="square"
+          title="Resizable everywhere"
+          text="Every section on a page can be resized: drag the divider, or use the arrow keys."
+        />
+        <Card
+          kind="text"
+          title="Lexend by default"
+          text="Lexend is the default font: friendly, easy to read, made for reading speed."
+        />
+        <Card
+          kind="tri"
+          title="Adaptive performance"
+          text="The app notices a struggling device and switches to economy mode (battery and leaf icon): fewer animations, lighter 3D. You can always override it."
+        />
       </Grid>
     </>
   );
