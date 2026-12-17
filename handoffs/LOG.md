@@ -13,3 +13,4 @@
 - 2026-12-17 claude: popup blur slider now wins over auto economy mode (packages/ui/src/backdrop.tsx, theme.css)
 2026-12-17 claude: vetos press and hover-on-selected states (apps/vetos/src/styles.css)
 2026-12-17 | claude | add setup-github-runners.bat (canonical copy) | setup-github-runners.bat
+2026-12-17 claude: useFlip hook for smooth list reorder, used in Sync demo (packages/ui/src/useFlip.ts, apps/demo/src/SyncDemo.tsx)
