@@ -4,7 +4,7 @@
  * SubscriptionSchema validates the endpoint and keys exactly as the browser's PushManager returns them.
  * subscriptionKey hashes the endpoint, so the stored key is short and stable and the raw endpoint is never used as an id.
  * The route stores the subscription and answers with a small OK body.
- * This file only keeps the list of subscriptions, it does not send any push message.
+ * POST /send (admin token) encrypts a message per subscription and pushes it; GET /key shares the VAPID public key.
  */
 
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
@@ -140,7 +140,11 @@ push.openapi(
     }
 
     const message = new TextEncoder().encode(JSON.stringify(c.req.valid('json')));
-    const config = { publicKey: VAPID_PUBLIC_KEY, privateKey: VAPID_PRIVATE_KEY, subject: VAPID_SUBJECT };
+    const config = {
+      publicKey: VAPID_PUBLIC_KEY,
+      privateKey: VAPID_PRIVATE_KEY,
+      subject: VAPID_SUBJECT,
+    };
     const counts = { sent: 0, removed: 0, failed: 0 };
 
     for (const key of await listSubscriptionKeys(c.env.CACHE)) {

@@ -25,6 +25,7 @@ export const LAYERS = {
   audio: 2,
   systems: 2,
   feedback: 3,
+  automations: 4,
   adaptive: 4,
   charts: 5,
   three: 5,

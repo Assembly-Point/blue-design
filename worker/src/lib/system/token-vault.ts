@@ -29,7 +29,9 @@ async function vaultKey(keyB64: string, usage: 'encrypt' | 'decrypt'): Promise<C
 export async function sealSecret(keyB64: string, plaintext: string): Promise<string> {
   const key = await vaultKey(keyB64, 'encrypt');
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plaintext)));
+  const ct = new Uint8Array(
+    await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plaintext)),
+  );
   const out = new Uint8Array(iv.length + ct.length);
   out.set(iv, 0);
   out.set(ct, iv.length);
@@ -182,13 +184,21 @@ async function revokeRows(
 }
 
 /** Revokes the Google refresh tokens of the given sessions. Returns how many Google accepted. */
-export async function revokeGoogleGrants(env: SystemEnv, sids: string[], f: Fetch = fetch): Promise<number> {
+export async function revokeGoogleGrants(
+  env: SystemEnv,
+  sids: string[],
+  f: Fetch = fetch,
+): Promise<number> {
   if (sids.length === 0) return 0;
   const where = `id IN (${sids.map(() => '?').join(',')})`;
   return revokeRows(env, where, sids, f);
 }
 
 /** Revokes the Google refresh tokens of every session of one account (revoke-all). */
-export async function revokeGoogleGrantsForUser(env: SystemEnv, sub: string, f: Fetch = fetch): Promise<number> {
+export async function revokeGoogleGrantsForUser(
+  env: SystemEnv,
+  sub: string,
+  f: Fetch = fetch,
+): Promise<number> {
   return revokeRows(env, 'user_sub = ?', [sub], f);
 }

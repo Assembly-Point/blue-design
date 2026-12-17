@@ -15,6 +15,7 @@ function fakeRegistration(waiting: ServiceWorker | null = null) {
   return Object.assign(target, {
     waiting,
     installing: null as ServiceWorker | null,
+    dispatch: (type: string) => target.dispatchEvent(new Event(type)),
   }) as unknown as Pick<
     ServiceWorkerRegistration,
     'waiting' | 'installing' | 'addEventListener'
@@ -45,7 +46,7 @@ describe('watchRegistration', () => {
     watchRegistration(reg, () => true, onUpdate);
     const next = fakeWorker('installing');
     reg.installing = next;
-    reg.dispatchEvent(new Event('updatefound'));
+    reg.dispatch('updatefound');
     next.dispatchEvent(new Event('statechange'));
     expect(onUpdate).not.toHaveBeenCalled();
     (next as { state: string }).state = 'installed';
@@ -63,7 +64,7 @@ describe('watchRegistration', () => {
     });
     try {
       watchRegistration(fakeRegistration(worker), () => true, onUpdate);
-      const apply = onUpdate.mock.calls[0][0] as () => void;
+      const apply = onUpdate.mock.calls[0]?.[0] as () => void;
       apply();
       expect(worker.postMessage).toHaveBeenCalledWith({ type: 'SKIP_WAITING' });
     } finally {

@@ -25,6 +25,7 @@ export const shortcutMessages = registerCatalog(
       reset: 'Reset',
       'reset.all': 'Reset all',
       'reset.undo': 'Undo',
+      'Shortcut.Reset.Done': 'Shortcuts reset',
     },
   ),
 );

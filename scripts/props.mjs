@@ -7,7 +7,7 @@
  * <Name>Props, and records each member: component, prop, type, required, and its doc comment.
  * Gotcha: the component name is the interface name without "Props"; a missing interface yields no table.
  */
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from '@babel/parser';
@@ -21,7 +21,8 @@ export function propsFromSource(fileName, text) {
   const rows = [];
   for (const stmt of ast.program.body) {
     const decl = stmt.type === 'ExportNamedDeclaration' ? stmt.declaration : stmt;
-    if (!decl || decl.type !== 'TSInterfaceDeclaration' || !decl.id.name.endsWith('Props')) continue;
+    if (!decl || decl.type !== 'TSInterfaceDeclaration' || !decl.id.name.endsWith('Props'))
+      continue;
     const component = decl.id.name.slice(0, -'Props'.length);
     for (const member of decl.body.body) {
       if (member.type !== 'TSPropertySignature' || member.key.type !== 'Identifier') continue;
@@ -56,7 +57,9 @@ export function buildProps(srcDir = SRC) {
     if (!file.endsWith('.tsx') || file.endsWith('.test.tsx')) continue;
     rows.push(...propsFromSource(file, readFileSync(join(srcDir, file), 'utf8')));
   }
-  return rows.sort((a, b) => a.component.localeCompare(b.component) || a.prop.localeCompare(b.prop));
+  return rows.sort(
+    (a, b) => a.component.localeCompare(b.component) || a.prop.localeCompare(b.prop),
+  );
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

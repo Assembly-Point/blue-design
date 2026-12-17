@@ -11,7 +11,10 @@ export const SIGNIN_MESSAGE_SOURCE = 'apds-signin';
 
 export function popupResultPage(origin: string, status: SignInStatus): string {
   // JSON.stringify keeps the values as JS literals; "<" is escaped so no value can close the script tag.
-  const message = JSON.stringify({ source: SIGNIN_MESSAGE_SOURCE, status }).replace(/</g, '\\u003c');
+  const message = JSON.stringify({ source: SIGNIN_MESSAGE_SOURCE, status }).replace(
+    /</g,
+    '\\u003c',
+  );
   const target = JSON.stringify(origin).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en">

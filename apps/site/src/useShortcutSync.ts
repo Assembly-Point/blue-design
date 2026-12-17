@@ -29,6 +29,7 @@ export function useShortcutSync(): void {
   const bindings = useShortcuts();
   const id = profileIdOf(profile.profile.name);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: bindings is the trigger, not a value read
   useEffect(() => {
     if (!signedIn) return;
     let cancelled = false;

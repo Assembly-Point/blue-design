@@ -25,9 +25,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { installConsoleBuffer } from './debugLog';
 import { router } from './router';
-import { ShortcutSyncMount } from './useShortcutSync';
 import { startShowIds } from './showIds';
 import { registerServiceWorker } from './sw-register';
+import { ShortcutSyncMount } from './useShortcutSync';
 import './styles.css';
 
 installConsoleBuffer(console);

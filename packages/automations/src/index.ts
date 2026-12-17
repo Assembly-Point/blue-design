@@ -2,7 +2,7 @@
  * index.ts: the public surface of @apds/automations. Framework-free pieces first, then the React editor.
  */
 
-export { type AutoLang, automationKeys, t } from './i18n';
+export { type AutoLang, automationKeys } from './i18n';
 export {
   type Action,
   ActionSchema,

@@ -39,6 +39,7 @@ export function Layout() {
   const { locale } = useLocale();
 
   // Closes the drawer on each route change. The title and og/twitter tags come from <Meta> below.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: path is the trigger, not a value read
   useEffect(() => {
     setOpen(false);
   }, [path]);
