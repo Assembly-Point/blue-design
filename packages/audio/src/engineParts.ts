@@ -20,6 +20,8 @@ export interface PlayOptions {
   pan?: number;
   /** Override the mixer's rhythm sync for this hit. */
   sync?: SyncGrid | 'inherit';
+  /** Skip the channel strips and the sends: the sound goes straight to the master EQ and main (the metronome does). */
+  direct?: boolean;
 }
 
 export type PlayArgs = PlayOptions & { sound: string };
@@ -33,20 +35,40 @@ export interface BusNodes {
   duck: GainNode;
   level: GainNode;
   analyser: AnalyserNode;
+  /** 1 when the channel is routed to main. */
+  toMain: GainNode;
+  /** One gain per send: how much of the channel goes to each effect bus. */
+  sends: GainNode[];
+}
+
+/** A chain of EQ filters: connect into `input`, take sound from `output`. */
+export interface EqChain {
+  input: BiquadFilterNode;
+  output: BiquadFilterNode;
+  bands: BiquadFilterNode[];
+}
+
+export interface SendNodes {
+  input: GainNode;
+  reverbIn: GainNode;
+  echoIn: GainNode;
+  reverb: ConvolverNode;
+  delay: DelayNode;
+  eq: EqChain;
+  ret: GainNode;
+  irSize: number;
 }
 
 export interface Graph {
   buses: Record<BusName, BusNodes>;
+  sends: SendNodes[];
+  /** Everything meets here, before the master EQ. */
   mix: GainNode;
-  low: BiquadFilterNode;
-  mid: BiquadFilterNode;
-  high: BiquadFilterNode;
-  dry: GainNode;
-  reverb: ConvolverNode;
-  wet: GainNode;
+  eq: EqChain;
   main: GainNode;
   analyser: AnalyserNode;
-  irSize: number;
+  /** A bigger analyser on the main output, for the EQ backdrop and the spectrogram. */
+  spectrum: AnalyserNode;
 }
 
 export interface EngineOptions {
@@ -82,15 +104,3 @@ export function makeImpulse(c: BaseAudioContext, seconds: number): AudioBuffer {
 
 export const roomSeconds = (size: number) => 0.3 + size * 3.2;
 export const BUS_NAMES: BusName[] = ['sfx', 'music', 'narrator'];
-
-/** Loudness 0..~1 of an analyser: root mean square of its time-domain samples, scaled for meters. */
-export function analyserRms(a: AnalyserNode, buf: Float32Array<ArrayBuffer>): number {
-  a.getFloatTimeDomainData(buf);
-  let sum = 0;
-  for (let i = 0; i < buf.length; i++) sum += (buf[i] as number) ** 2;
-  return Math.sqrt(sum / buf.length) * 3;
-}
-
-/** The narrator has no analyser tap, so its meter is a decaying pulse that follows each spoken word. */
-export const speechLevel = (ageMs: number, gain: number): number =>
-  Math.exp(-ageMs / 160) * 0.7 * Math.sqrt(gain);

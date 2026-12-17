@@ -151,7 +151,7 @@ export class MusicPlayer {
       const info = { beat, bar: Math.floor(beat / 4), beatInBar: beat % 4, at: t };
       setTimeout(() => this.e.emit('beat', info), Math.max(0, (t - c.currentTime) * 1000));
       if (this._metronome)
-        this.e.play('metro', { pitch: info.beatInBar === 0 ? 7 : 0, sync: 'off' });
+        this.e.play('metro', { pitch: info.beatInBar === 0 ? 7 : 0, sync: 'off', direct: true });
     }
     if (this._mode !== 'generated') return;
     const out = this.e.busInput('music');

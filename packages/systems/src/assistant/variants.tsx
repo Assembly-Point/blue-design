@@ -1,3 +1,15 @@
+/**
+ * variants.tsx: the assistant's design options (dock, rail, persona chips, voice consent) for the gallery
+ *
+ * Context: the team compares the assistant's looks side by side.
+ * Each look needs a live example that the gallery can render with no real AI service behind it, so
+ * every demo here uses the offline fake provider (see fake.ts) and a fake speech environment.
+ * What it implements: three assistant controllers, each opened in one look (the dock and the rail
+ * start open, the chips start closed). Their VariantMeta entries pair each look with a short name and
+ * note. The voice demo drives a fake speech environment, so the consent screen can be seen without a
+ * microphone.
+ * Gotcha: the demos hold their own state, so a reviewer's clicks here never reach a real conversation.
+ */
 import type { VariantMeta } from '../kit';
 import { AssistantDock, AssistantRail, PersonaChips, VoiceConsent } from './AssistantUI';
 import { createFakeProvider } from './fake';

@@ -1,3 +1,15 @@
+/**
+ * entity-store.ts: saves an entity world to a key-value store and loads it back.
+ *
+ * Context: the entity world (entity.ts) lives in memory. Apps want their records to survive a
+ * reload, so this file writes the world to a store (localStorage in the browser) after each change
+ * and reads it back on start.
+ * What it implements: KeyValueStore (the two methods the store needs, so any wrapper fits),
+ * restoreWorld (loads and validates a saved world, or uses the seed records when nothing valid is
+ * saved) and persistWorld (saves now and on every change, and returns the function that stops it).
+ * Gotcha: JSON drops Date objects, so store dates as ISO strings and let the schema coerce them.
+ * A corrupt save never stops the app from starting; it falls back to the seed.
+ */
 import { type ComponentMap, createWorld, type Entity, type EntityDef, type World } from './entity';
 
 /** Minimal key-value store, satisfied by localStorage and any async-free wrapper. */

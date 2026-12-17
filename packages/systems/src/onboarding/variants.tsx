@@ -1,7 +1,7 @@
 /**
  * variants.tsx: the onboarding tour's design options (clickable dots, step rail) for the gallery
  *
- * Context: the team compares the tour's looks in the gallery and votes on them in the Vetos page. The
+ * Context: the team compares the tour's looks in the gallery. The
  * gallery needs a short sample tour to show each look, so this file holds three sample steps (welcome,
  * pick a look, done) and renders the tour with them.
  * What it implements: the sample steps, and one VariantMeta per look: dots on top that jump to any

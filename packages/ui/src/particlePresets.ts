@@ -3,7 +3,7 @@
  * snow, embers, bubbles, hearts, stardust, fireflies).
  *
  * Where it lives: packages/ui, between the engine (particleEngine.ts) and the callers
- * (Particles.tsx, particleApi.ts). It holds the design of each effect, not the drawing code.
+ * (ParticlesCanvas.tsx, particleApi.ts). It holds the design of each effect, not the drawing code.
  *
  * What it gives you: PRESETS maps each name to a label, a short "best used for" note, a
  * burst function for one-off effects and, for some presets, an ambient function for

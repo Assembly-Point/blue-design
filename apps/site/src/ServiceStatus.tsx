@@ -1,3 +1,13 @@
+/**
+ * ServiceStatus.tsx: the list of third-party services APDS depends on, each with its live state.
+ *
+ * Where it lives: apps/site/src, shown on the Status page.
+ * Problem: when a Google, Cloudflare or GitHub service is down, the cause is outside APDS. Visitors
+ * should see that at once, with a link to the provider's own status page.
+ * What it does: reads the service states the Worker reports (useServiceStatus) and shows a coloured
+ * dot with a label for ok, warn, down or unknown. An unknown state is grey, never green.
+ * Gotcha: the colours and labels map one-to-one from ServiceState in systemApi.ts. Add a state there first.
+ */
 import { cn } from '@apds/ui';
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { useSiteT } from './i18n';

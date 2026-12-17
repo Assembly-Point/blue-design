@@ -11,19 +11,19 @@
 import { BeatClock } from './clock';
 import { type DomOptions, installDom } from './dom';
 import {
-  analyserRms,
   BUS_NAMES,
   DEFAULT_MAP,
   type EngineOptions,
+  type EqChain,
   type EventMapping,
   type Graph,
   makeImpulse,
   type PlayOptions,
   roomSeconds,
   type SoundDef,
-  speechLevel,
 } from './engineParts';
 import { Emitter, type Handler } from './events';
+import { buildAudioGraph } from './graph';
 import { MusicPlayer } from './music';
 import { Narrator } from './narrator';
 import {
@@ -31,6 +31,7 @@ import {
   type BusName,
   channelGain,
   clamp,
+  type EqBand,
   loadSettings,
   type MixerChannel,
   patchSettings,
@@ -44,7 +45,7 @@ export type { EngineOptions, EventMapping, PlayArgs, PlayOptions, SoundDef } fro
 /**
  * Event-driven audio: apps emit events ("ui:click", "ball:bounce"), the engine maps them to sounds that are
  * either synthesised on the fly or decoded from sample files, runs them through a mixer
- * (Main, SFX, Music, Narrator) with EQ and reverb, and can lock them to a beat grid.
+ * (Main, SFX, Music, Narrator) with routing, two effect sends and a master EQ, and can lock them to a beat grid.
  */
 export class AudioEngine {
   readonly clock = new BeatClock();
@@ -138,65 +139,7 @@ export class AudioEngine {
   }
 
   private buildGraph(c: AudioContext) {
-    const g = (v = 1) => {
-      const n = c.createGain();
-      n.gain.value = v;
-      return n;
-    };
-    const analyser = () => {
-      const a = c.createAnalyser();
-      a.fftSize = 512;
-      return a;
-    };
-    const mix = g();
-    const low = c.createBiquadFilter();
-    low.type = 'lowshelf';
-    low.frequency.value = 140;
-    const mid = c.createBiquadFilter();
-    mid.type = 'peaking';
-    mid.frequency.value = 1100;
-    mid.Q.value = 0.8;
-    const high = c.createBiquadFilter();
-    high.type = 'highshelf';
-    high.frequency.value = 6000;
-    const dry = g();
-    const wet = g(0);
-    const reverb = c.createConvolver();
-    reverb.buffer = makeImpulse(c, roomSeconds(this.settings.reverb.size));
-    const main = g();
-    const comp = c.createDynamicsCompressor();
-    comp.threshold.value = -8;
-    comp.knee.value = 8;
-    comp.ratio.value = 6;
-    const an = analyser();
-    mix.connect(low).connect(mid).connect(high);
-    high.connect(dry).connect(main);
-    high.connect(reverb).connect(wet).connect(main);
-    main.connect(comp).connect(an);
-    comp.connect(c.destination);
-
-    const bus = () => {
-      const input = g();
-      const duck = g();
-      const level = g();
-      const a = analyser();
-      input.connect(duck).connect(level).connect(mix);
-      level.connect(a);
-      return { input, duck, level, analyser: a };
-    };
-    this.graph = {
-      buses: { sfx: bus(), music: bus(), narrator: bus() },
-      mix,
-      low,
-      mid,
-      high,
-      dry,
-      reverb,
-      wet,
-      main,
-      analyser: an,
-      irSize: this.settings.reverb.size,
-    };
+    this.graph = buildAudioGraph(c, this.settings);
   }
 
   private applyGraph() {
@@ -208,15 +151,35 @@ export class AudioEngine {
     const ramp = (p: AudioParam, v: number, k = 0.04) => p.setTargetAtTime(v, t, k);
     ramp(gr.main.gain, channelGain(s.main));
     for (const b of BUS_NAMES) ramp(gr.buses[b].level.gain, channelGain(s[b]));
-    ramp(gr.low.gain, s.eq.low);
-    ramp(gr.mid.gain, s.eq.mid);
-    ramp(gr.high.gain, s.eq.high);
-    ramp(gr.wet.gain, s.reverb.mix * 1.2);
-    ramp(gr.dry.gain, 1 - s.reverb.mix * 0.35);
-    if (Math.abs(s.reverb.size - gr.irSize) > 0.02) {
-      gr.reverb.buffer = makeImpulse(c, roomSeconds(s.reverb.size));
-      gr.irSize = s.reverb.size;
+    for (const b of BUS_NAMES) {
+      const bus = gr.buses[b];
+      ramp(bus.toMain.gain, s[b].toMain ? 1 : 0);
+      bus.sends.forEach((sg, i) => {
+        ramp(sg.gain, s[b].send[i] ?? 0);
+      });
     }
+    const applyEq = (chain: EqChain, bands: EqBand[]) =>
+      chain.bands.forEach((f, i) => {
+        const b = bands[i];
+        if (!b) return;
+        ramp(f.frequency, b.f);
+        ramp(f.gain, b.g);
+        ramp(f.Q, b.q);
+      });
+    applyEq(gr.eq, s.eq);
+    gr.sends.forEach((sn, i) => {
+      const st = s.sends[i];
+      if (!st) return;
+      ramp(sn.ret.gain, st.level);
+      ramp(sn.reverbIn.gain, st.effect === 'reverb' ? 1 : 0);
+      ramp(sn.echoIn.gain, st.effect === 'echo' ? 1 : 0);
+      ramp(sn.delay.delayTime, 0.08 + st.size * 0.7);
+      if (Math.abs(st.size - sn.irSize) > 0.02) {
+        sn.reverb.buffer = makeImpulse(c, roomSeconds(st.size));
+        sn.irSize = st.size;
+      }
+      applyEq(sn.eq, st.eq);
+    });
     this.clock.setBpm(s.bpm, t);
     this.applyDuck();
   }
@@ -316,7 +279,7 @@ export class AudioEngine {
     const vel = clamp((o.volume ?? 1) * (def.gain ?? 1), 0, 1.5);
     const pitch = o.pitch ?? 0;
 
-    let dest: AudioNode = this.graph.buses[bus].input;
+    let dest: AudioNode = o.direct ? this.graph.mix : this.graph.buses[bus].input;
     if (o.pan && c.createStereoPanner) {
       const p = c.createStereoPanner();
       p.pan.value = clamp(o.pan, -1, 1);
@@ -345,6 +308,8 @@ export class AudioEngine {
     return t;
   }
 
+  // ---- events ----
+
   /** Make an event play a sound. Pass null to silence an event. */
   map(type: string, mapping: EventMapping | null) {
     if (mapping === null) this.mappings.delete(type);
@@ -369,6 +334,21 @@ export class AudioEngine {
     return installDom(this, root, o);
   }
 
+  // ---- meters ----
+
+  /** Fill `out` with the main output spectrum in dB (bins span 0 to half the sample rate). Returns the sample rate, or 0 before audio starts. */
+  frequencyData(out: Float32Array<ArrayBuffer>): number {
+    const a = this.graph?.spectrum;
+    if (!a || !this._ctx) return 0;
+    a.getFloatFrequencyData(out);
+    return this._ctx.sampleRate;
+  }
+
+  /** How many frequency bins frequencyData() fills. */
+  get frequencyBins(): number {
+    return this.graph?.spectrum.frequencyBinCount ?? 2048;
+  }
+
   /** Current loudness 0..1 of a mixer channel, for level meters. */
   level(ch: MixerChannel): number {
     const gr = this.graph;
@@ -379,10 +359,14 @@ export class AudioEngine {
       buf = new Float32Array(new ArrayBuffer(a.fftSize * 4));
       this.meters.set(ch, buf);
     }
-    let v = analyserRms(a, buf);
+    a.getFloatTimeDomainData(buf);
+    let sum = 0;
+    for (let i = 0; i < buf.length; i++) sum += (buf[i] as number) ** 2;
+    let v = Math.sqrt(sum / buf.length) * 3;
     if (ch === 'narrator' && this.speaking) {
+      const age = performance.now() - this.speechPulse;
       const g = channelGain(this.settings.narrator) * channelGain(this.settings.main);
-      v = Math.max(v, speechLevel(performance.now() - this.speechPulse, g));
+      v = Math.max(v, Math.exp(-age / 160) * 0.7 * Math.sqrt(g));
     }
     return clamp(v, 0, 1);
   }

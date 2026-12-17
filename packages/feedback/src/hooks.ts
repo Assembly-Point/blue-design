@@ -1,3 +1,19 @@
+/**
+ * hooks.ts: the React glue of the feedback kit (stores, the network, focus and async actions).
+ *
+ * Where it lives: packages/feedback. The components (Bell, Sheet, Offline, AsyncButton and
+ * the rest) are thin views; the logic they need to talk to the stores and the browser lives here.
+ *
+ * What it gives you: useStore(store) subscribes to any store from store.ts, toasts.ts or
+ * queue.ts with useSyncExternalStore. useOnline() and usePendingCount(queue) track the network
+ * and the waiting actions. useToastCount() counts visible toasts. useAsync() runs an action
+ * with the state machine from async.ts. useBackToClose() makes the Android back button close
+ * a popup, and useFocusTrap() and useFocusRestore() keep keyboard focus inside a popup and
+ * return it to the button that opened it.
+ *
+ * Worth knowing: hooks read the stores through their getState and subscribe methods, so a
+ * new store only has to offer those two methods to work with useStore.
+ */
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { type AsyncRunner, type AsyncState, createAsyncRunner } from './async';
 import type { PendingQueue } from './queue';

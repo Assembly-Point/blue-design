@@ -1,14 +1,25 @@
+/**
+ * NotFound.tsx: the wiki's 404 page, which guesses the page you meant and lists the rest.
+ *
+ * Where it lives: apps/site/src, registered as the not-found component in router.tsx.
+ * Problem: a typo or an old link should land somewhere useful, not on a dead end.
+ * What it does: takes the path that was asked for, ranks the pages in NAV by how close their label is
+ * (rank from @apds/commands), and shows the top three guesses. With no guess it lists every page.
+ * Gotcha: the guesses come from NAV, so a page missing from NAV never shows up as a suggestion.
+ */
 import { rank } from '@apds/commands';
 import { Button } from '@apds/ui';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { Compass } from 'lucide-react';
-import { NAV } from './nav';
+import { useSiteT } from './i18n';
+import { NAV, navLabel } from './nav';
 
 /** A 404 that guides: it guesses the page you meant, then lists every page. */
 export function NotFound() {
+  const t = useSiteT();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const wanted = path.replace(/^\/+/, '');
-  const guesses = wanted ? rank(NAV, wanted, (n) => n.label).slice(0, 3) : [];
+  const guesses = wanted ? rank(NAV, wanted, (n) => navLabel(t, n)).slice(0, 3) : [];
   const list = guesses.length ? guesses.map((g) => g.item) : NAV;
 
   return (
@@ -20,10 +31,10 @@ export function NotFound() {
         {guesses.length > 0 ? ' Did you mean:' : ' Try one of these:'}
       </p>
       <div className="flex flex-wrap gap-2">
-        {list.map(({ to, label, Icon }) => (
-          <Link key={to} to={to} className="no-underline">
-            <Button variant="primary" icon={<Icon className="size-4" />}>
-              {label}
+        {list.map((n) => (
+          <Link key={n.to} to={n.to} className="no-underline">
+            <Button variant="primary" icon={<n.Icon className="size-4" />}>
+              {navLabel(t, n)}
             </Button>
           </Link>
         ))}

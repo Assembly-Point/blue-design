@@ -23,4 +23,4 @@ export {
   UndoStrip,
   WhyList,
 } from './Panel';
-export { connectAdaptiveToParticles, PARTICLE_QUALITY, particleQualityFor } from './particles';
+export { connectAdaptiveToParticles, PARTICLE_QUALITY, particleQualityFor } from './particleQuality';

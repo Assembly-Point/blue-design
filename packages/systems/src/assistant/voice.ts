@@ -1,4 +1,17 @@
-/** Voice is opt-in: nothing touches the microphone or speakers before explicit consent. */
+/**
+ * voice.ts: optional speech input (dictation) and spoken replies for the assistant, after consent
+ *
+ * Context: the assistant can listen to the person and read its answers aloud, which helps people who
+ * cannot type easily. But a microphone and a speaker are personal, so nothing here starts without an
+ * explicit yes first. Browser speech APIs differ between browsers, so this file also works out what
+ * the current browser can do.
+ * What it implements: envFromWindow() reads the browser's speech recognition and speech synthesis
+ * (including the WebKit prefixed name). canListen() and canSpeak() say whether each is available. The
+ * VoiceLoad state (idle, loading, ready, unsupported) tells the UI what to show. ConsentError is thrown
+ * when a voice action runs before consent was given.
+ * Gotcha: "unsupported" is a normal state (some browsers have no speech API), so the UI hides the voice
+ * buttons rather than showing an error.
+ */
 export type VoiceLoad = 'idle' | 'loading' | 'ready' | 'unsupported';
 
 export interface VoiceEnv {

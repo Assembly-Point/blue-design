@@ -1,5 +1,5 @@
 /**
- * Particles.tsx: the React face of the particle engine (sparkles, confetti, snow and so on).
+ * ParticlesCanvas.tsx: the React face of the particle engine (sparkles, confetti, snow and so on).
  *
  * Where it lives: packages/ui. It sits on top of particleEngine.ts (the canvas loop) and
  * particlePresets.ts (the named effects). Apps use it for celebrations, success moments

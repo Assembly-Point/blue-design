@@ -1,3 +1,17 @@
+/**
+ * ui.tsx: the shared look of the feedback kit (surfaces, muted text, button and level styles).
+ *
+ * Where it lives: packages/feedback. Every component of the kit styles itself with these
+ * constants, so the bell, the toasts, the sheets and the strips stay visually one family.
+ *
+ * What it gives you: cx() joins class names, surface and muted are the panel and secondary
+ * text colours, hoverBg is the subtle hover fill, and levelColor and levelIcon map each level
+ * (info, success, warning, error) to its colour and its icon. Btn is the small button used
+ * inside the kit. LevelIcon draws the icon of a level.
+ *
+ * Worth knowing: colours come from the --ap-* CSS variables of the design tokens, never from
+ * fixed hex values, so light, dark and every skin work without changes here.
+ */
 import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
 import type { Level } from './store';

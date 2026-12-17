@@ -1,4 +1,15 @@
-/** What kanban and calendar draw: a thin projection of any entity. */
+/**
+ * board-model.ts: the small shared model behind the kanban board and the calendar.
+ *
+ * Context: @apds/data shows records as cards on a board or as items on a calendar. Those two views
+ * do not need the whole record, only a thin copy of it: an id, a title, a column, a date and a tone.
+ * Apps project their own records into BoardItem and back out, so the views stay generic.
+ * What it implements: BoardItem, cardsByColumn (groups items by column, keeping the array order),
+ * moveCard (returns a new list with one card moved to a column, before another card or at the end),
+ * and the date helpers the calendar needs (ISO formatting and parsing, adding days, week starts,
+ * the month grid, and items grouped by day).
+ * Gotcha: dates are ISO strings (YYYY-MM-DD), parsed as local dates, so no timezone shift moves an item.
+ */
 export interface BoardItem {
   id: string;
   title: string;

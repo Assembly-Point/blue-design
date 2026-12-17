@@ -1,3 +1,15 @@
+/**
+ * url.ts: reads and writes the Vetos page state in the address bar, so every view is a link.
+ *
+ * Where it lives: apps/vetos/src. Used by App.tsx and the toolbar to read the current view and write changes.
+ * Problem: the project rule is that every page, tab and filter is in the URL, so a link restores
+ * the exact view a colleague was looking at. That needs one parser that always returns safe values.
+ * What it does: parseUrl turns the query string into a typed UrlState, falling back to a default
+ * for anything missing or invalid. FRAME_WIDTH maps each preview frame (fit, phone, tablet,
+ * desktop) to a pixel width. SCALES and SKINS come from the shared tokens package.
+ * Gotcha: an unknown value in the URL is replaced by the default, never shown as an error, so an
+ * old link keeps working after a change.
+ */
 import { SCALES, SKINS } from '@apds/tokens';
 import { useCallback, useEffect, useState } from 'react';
 import type { Lang } from './i18n';
@@ -19,6 +31,8 @@ export interface UrlState {
   component: string;
   layer: string;
   undecided: boolean;
+  /** Also list components that have a single variant (nothing to compare). Off by default. */
+  single: boolean;
   mode: 'light' | 'dark' | 'auto';
   skin: string;
   scale: number;
@@ -38,6 +52,7 @@ export function parseUrl(search: string): UrlState {
     component: p.get('c') ?? '',
     layer: p.get('layer') ?? '',
     undecided: p.get('undecided') === '1',
+    single: p.get('single') === '1',
     mode: pick(p.get('mode'), ['light', 'dark', 'auto'], 'auto'),
     skin: pick(p.get('skin'), SKINS, 'default'),
     scale: (SCALES as readonly number[]).includes(scale) ? scale : 100,
@@ -57,6 +72,7 @@ export function buildSearch(s: UrlState): string {
   put('c', s.component, '');
   put('layer', s.layer, '');
   put('undecided', s.undecided ? '1' : '', '');
+  put('single', s.single ? '1' : '', '');
   put('mode', s.mode, DEFAULTS.mode);
   put('skin', s.skin, DEFAULTS.skin);
   put('scale', String(s.scale), String(DEFAULTS.scale));

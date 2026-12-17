@@ -1,7 +1,7 @@
 /**
  * variants.tsx: the map's design options for the gallery, shown with three sample events
  *
- * Context: the team compares the map screen in the gallery and votes on it in the Vetos page. The
+ * Context: the team compares the map screen in the gallery. The
  * gallery needs a map that works with no real data, so this file gives MapShell three sample events
  * in three categories (culture, nature, sport) around one city, plus a blank basemap.
  * What it implements: the sample categories and events, and the VariantMeta entries that render

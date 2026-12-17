@@ -15,7 +15,12 @@ function git(args) {
 
 /** `packageJson` is the app's package.json path; CI SHA wins over local git. */
 export function buildDefines(packageJson) {
-  const version = packageJson ? JSON.parse(readFileSync(packageJson, 'utf8')).version : '';
+  let version = '';
+  try {
+    if (packageJson) version = JSON.parse(readFileSync(packageJson, 'utf8')).version;
+  } catch {
+    // An app without its own package.json just shows no version.
+  }
   const commit = (process.env.GITHUB_SHA || git('rev-parse HEAD')).slice(0, 7);
   return {
     __APDS_VERSION__: JSON.stringify(version ?? ''),

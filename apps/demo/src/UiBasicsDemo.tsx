@@ -62,6 +62,7 @@ export function VvdIconDemo() {
       <Button
         icon={<VvdIcon name={VVD_ICON_NAMES[0] ?? 'close'} variant={variant} />}
         onClick={() => setVariant(variant === 'outline' ? 'filled' : 'outline')}
+        className="self-start"
       >
         {variant}
       </Button>
@@ -86,7 +87,7 @@ export function CopyDemo() {
   return (
     <div className="flex w-full max-w-md items-center gap-2">
       <Input
-        aria-label="Text to copy"
+        label="Text to copy"
         value={text}
         onChange={(e) => setText(e.target.value)}
         className="flex-1"

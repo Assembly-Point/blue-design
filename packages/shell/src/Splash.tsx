@@ -14,6 +14,7 @@ export function Splash({
   delayMs = 400,
   logo,
   title,
+  progress,
 }: {
   ready: boolean;
   delayMs?: number;
@@ -22,6 +23,7 @@ export function Splash({
   /** 0 to 1 when the loader knows how far it is; omit for an indeterminate bar. */
   progress?: number;
 }) {
+  const pct = splashBarPercent(progress);
   const t = useT();
   const [late, setLate] = useState(false);
   const [skipped, setSkipped] = useState(false);
@@ -41,7 +43,7 @@ export function Splash({
       {logo}
       {title && <strong style={{ fontSize: '1.25rem' }}>{title}</strong>}
       <div className="aps-bar" aria-hidden>
-        <i />
+        {pct === null ? <i /> : <i style={{ width: `${pct}%`, animation: 'none' }} />}
       </div>
       <span className="aps-mute" style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
         <Loader2 size={14} className="animate-spin" aria-hidden />

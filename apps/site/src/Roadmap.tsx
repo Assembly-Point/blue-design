@@ -1,3 +1,14 @@
+/**
+ * Roadmap.tsx: the public /roadmap page, what is done, in progress, next and later for APDS.
+ *
+ * Where it lives: apps/site/src, the /roadmap route. The data comes from site/roadmap.json through data.ts.
+ * Problem: visitors and teammates ask "is X coming?" constantly. One honest, always-current list
+ * answers it, grouped by status.
+ * What it does: loads the roadmap with useRoadmap, groups the items into doing, next, later and
+ * done, and shows a retry when the load fails. Each item can take a vote (RoadmapVotes).
+ * Gotcha: a failed load shows an error with a retry button, never an empty list that looks like
+ * nothing is planned.
+ */
 import { Button } from '@apds/ui';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useRoadmap } from './data';
