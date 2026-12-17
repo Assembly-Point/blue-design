@@ -44,7 +44,6 @@ function MuiMenu() {
         Actions
       </button>
       {open && (
-        // biome-ignore lint/a11y/useSemanticElements: ARIA menu pattern
         <div
           id={id}
           className="mui-paper"

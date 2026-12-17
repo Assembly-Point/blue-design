@@ -100,7 +100,6 @@ export function SplitPane({
       <div className={vertical ? 'min-h-0 min-w-0 overflow-hidden' : 'min-w-0 md:pr-2'}>
         {start}
       </div>
-      {/* biome-ignore lint/a11y/useSemanticElements: a draggable divider is a separator with a value */}
       <div
         role="separator"
         aria-orientation={vertical ? 'horizontal' : 'vertical'}
