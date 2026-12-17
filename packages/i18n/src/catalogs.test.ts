@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // Importing a module registers its catalog: every package's catalog must be listed here.
+import '../../../apps/site/src/i18n';
 import '../../adaptive/src/catalog';
 import '../../audio/src/catalog';
 import '../../commands/src/i18n';
@@ -26,6 +27,7 @@ const ROOTS: Record<string, string | string[]> = {
   data: 'Data',
   feedback: 'Feedback',
   shell: ['Menu', 'Shell'],
+  site: 'Site',
   'systems.assistant': 'Assistant',
   'systems.automations': 'Automations',
   'systems.map': 'Map',
@@ -40,7 +42,25 @@ const ROOTS: Record<string, string | string[]> = {
 
 // Catalogs whose keys are not yet PascalCase paths. Rename the keys, then delete the name here:
 // the second test below fails for a catalog listed here that already follows the standard.
-const PENDING_KEY_RENAME = new Set<string>(Object.keys(ROOTS));
+const PENDING_KEY_RENAME = new Set<string>([
+  'adaptive',
+  'audio',
+  'commands',
+  'data',
+  'feedback',
+  'shell',
+  'site',
+  'systems.assistant',
+  'systems.automations',
+  'systems.map',
+  'systems.onboarding',
+  'systems.onboardingFlow',
+  'systems.onboardingSteps',
+  'systems.profile',
+  'systems.save',
+  'tokens',
+  'ui',
+]);
 
 const EXPECTED = [
   'adaptive',
@@ -49,6 +69,7 @@ const EXPECTED = [
   'data',
   'feedback',
   'shell',
+  'site',
   'systems.assistant',
   'systems.automations',
   'systems.map',
