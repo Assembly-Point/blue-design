@@ -1,22 +1,6 @@
 {
   "configurations": [
     {
-      "name": "demo",
-      "port": 5199,
-      "runtimeArgs": [
-        "run",
-        "dev",
-        "--workspace",
-        "apps/demo",
-        "--",
-        "--port",
-        "5199",
-        "--strictPort",
-        "--bypass-lock"
-      ],
-      "runtimeExecutable": "npm"
-    },
-    {
       "name": "dist",
       "port": 5188,
       "runtimeArgs": ["serve", "dist", "-l", "5188"],

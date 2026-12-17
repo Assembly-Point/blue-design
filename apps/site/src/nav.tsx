@@ -14,7 +14,6 @@ import {
   BookOpen,
   Circle,
   Code2,
-  ExternalLink,
   FlaskConical,
   FolderTree,
   Heart,
@@ -123,7 +122,7 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     folder(
       'demo',
       tr('Site.Demo.Label'),
-      ExternalLink,
+      FlaskConical,
       DEMO_PAGES.map((p) => ({
         id: `demo:${p.slug || 'components'}`,
         label: tr(p.key),

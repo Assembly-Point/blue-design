@@ -1,11 +1,12 @@
 import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
-import { ToastHost } from '@apds/feedback';
+import { NotificationBell, ToastHost } from '@apds/feedback';
 import { useLocale } from '@apds/i18n';
 import { BuildBanner, BuildCi } from '@apds/shell';
+import { BlueLightFilter } from '@apds/tokens';
 import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
-import { ExternalLink, Menu, Search, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
@@ -26,7 +27,9 @@ export function Layout() {
   useEffect(() => {
     setOpen(false);
     const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
-    document.title = current ? `APDS · ${navLabel(t, current)}` : 'Assembly Point Design System';
+    const demo = DEMO_PAGES.find((p) => demoHref(p) === (path.replace(/\/+$/, '') || '/'));
+    const name = demo ? t(demo.key as never) : current && navLabel(t, current);
+    document.title = name ? `APDS · ${name}` : 'Assembly Point Design System';
   }, [path, t]);
 
   // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.
@@ -87,17 +90,11 @@ export function Layout() {
       icon: n.Icon,
       run: () => void navigate({ to: n.to }),
     })),
-    {
-      id: 'demo',
-      label: t('Site.Demo.Open.Action'),
-      icon: ExternalLink,
-      run: () => window.location.assign('/design/demo/'),
-    },
-    ...DEMO_PAGES.filter((p) => p.slug).map((p) => ({
-      id: `demo:${p.slug}`,
+    ...DEMO_PAGES.map((p) => ({
+      id: demoHref(p),
       label: `${t('Site.Demo.Label')}: ${t(p.key as never)}`,
       icon: p.Icon,
-      run: () => window.location.assign(demoHref(p)),
+      run: () => void navigate({ to: demoHref(p) }),
     })),
   ];
 
@@ -196,6 +193,7 @@ export function Layout() {
             <ThemeToggle />
             <BuildCi lang={locale} />
             <EconomyButton />
+            <NotificationBell />
             <LanguageSwitcher variant="toggle" />
             <button
               type="button"
@@ -231,6 +229,7 @@ export function Layout() {
       <PaletteHost items={commands} placeholder={t('Site.Search.Placeholder')} />
       <BuildBanner lang={locale} />
       <ToastHost />
+      <BlueLightFilter />
     </div>
   );
 }

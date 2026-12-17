@@ -7,7 +7,7 @@
  * What it does: draws the small @apds/ui controls live (switch, slider, popup), then one card per
  * component package with what it holds and a link to where it runs in the demo.
  * Gotcha: this list is by hand; add a card when a package gains a component, and point `demo` at a
- * route that exists in apps/demo/src/router.tsx.
+ * route that exists in apps/site/src/demo/routes.tsx.
  */
 import { Button, Dialog, Slider, Switch } from '@apds/ui';
 import { AppWindow, ExternalLink, SlidersHorizontal } from 'lucide-react';

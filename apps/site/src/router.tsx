@@ -18,6 +18,7 @@ import { BlogPostPage } from './BlogPost';
 import { Comparisons } from './Comparisons';
 import { Docs, Wiki } from './Docs';
 import { TopicPage } from './DocTopicPage';
+import { demoRoutes } from './demo/routes';
 import { ALL_TOPICS, topicPath } from './docTopics';
 import { Layout } from './Layout';
 import { Magic } from './Magic';
@@ -57,6 +58,7 @@ const routeTree = rootRoute.addChildren([
   page('/docs', Docs),
   page('/blog', Blog),
   page('/blog/$slug', BlogPostPage),
+  ...demoRoutes(rootRoute),
   ...ALL_TOPICS.map((topic) => page(`/${topicPath(topic)}`, () => <TopicPage topic={topic} />)),
 ]);
 

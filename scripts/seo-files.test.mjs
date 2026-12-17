@@ -29,9 +29,9 @@ describe('seoFiles', () => {
     expect(txt).toContain(`Sitemap: ${ORIGIN}/design/sitemap.xml`);
   });
 
-  it('covers every app in the real route list, including the demo', () => {
+  it('covers every app in the real route list', () => {
     const paths = seoFiles(ROUTES).map((f) => f.path);
-    expect(paths).toContain('dist/design/demo/sitemap.xml');
+    expect(paths).toContain('dist/design/sitemap.xml');
     expect(paths).toContain('dist/design/builder/robots.txt');
   });
 });

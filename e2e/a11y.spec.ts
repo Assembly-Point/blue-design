@@ -1,5 +1,5 @@
 /**
- * a11y.spec.ts: automated accessibility check of every page of the site, the demo and the builder
+ * a11y.spec.ts: automated accessibility check of every page of the app (docs and demos) and the builder
  * It visits each route listed in scripts/routes.mjs (plus the root of each app) in light and dark, at phone size
  * (375x812) and desktop size (1280x800), runs axe-core on the rendered page, and fails when axe reports a
  * serious or critical violation. The failure message lists every violation with its rule, the page, and the
@@ -15,7 +15,7 @@ import { ROUTES } from '../scripts/routes.mjs';
 
 const paths: string[] = [];
 for (const [base, pages] of Object.entries(ROUTES)) {
-  if (base !== '/design/demo') paths.push(`${base}/`);
+  paths.push(`${base}/`);
   for (const p of pages) paths.push(`${base}/${p}`);
 }
 

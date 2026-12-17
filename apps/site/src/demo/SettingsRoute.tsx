@@ -36,7 +36,7 @@ export function SettingsRoute() {
   const lang = locale === 'en' ? 'en' : 'fr';
 
   const onSection = (s: SectionId) => {
-    void navigate({ to: '/settings', search: { settings: s } });
+    void navigate({ to: '/demo/settings', search: { settings: s } });
   };
 
   const onReset = (s: SectionId) => {
