@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { type QualitySettings, type QualityTier, probeBrowser, resolveQuality } from './quality';
-import { type SceneTokens, TOKEN_DEFAULTS, readDomTokens } from './tokens';
+import { probeBrowser, type QualitySettings, type QualityTier, resolveQuality } from './quality';
+import { readDomTokens, type SceneTokens, TOKEN_DEFAULTS } from './tokens';
 
 /** True while the user asks for reduced motion. */
 export function useReducedMotion(): boolean {
@@ -38,7 +38,9 @@ export function useSceneTokens(): SceneTokens {
 
 /** Quality settings: fixed tier, or a one-time GPU probe for 'auto'. */
 export function useQuality(setting: QualityTier | 'auto' = 'auto'): QualitySettings {
-  const [q, setQ] = useState(() => resolveQuality(setting === 'auto' ? 'medium' : setting, probeBrowser));
+  const [q, setQ] = useState(() =>
+    resolveQuality(setting === 'auto' ? 'medium' : setting, probeBrowser),
+  );
   useEffect(() => {
     setQ(resolveQuality(setting, probeBrowser));
   }, [setting]);

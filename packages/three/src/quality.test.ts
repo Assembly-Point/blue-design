@@ -7,7 +7,9 @@ describe('chooseQuality', () => {
     expect(chooseQuality({ saveData: true }).tier).toBe('low');
   });
   it('puts weak integrated GPUs on low', () => {
-    expect(chooseQuality({ renderer: 'ANGLE (Intel, Intel(R) UHD Graphics 620)' }).tier).toBe('low');
+    expect(chooseQuality({ renderer: 'ANGLE (Intel, Intel(R) UHD Graphics 620)' }).tier).toBe(
+      'low',
+    );
     expect(chooseQuality({ renderer: 'SwiftShader' }).tier).toBe('low');
   });
   it('puts discrete GPUs and big hosts on high', () => {

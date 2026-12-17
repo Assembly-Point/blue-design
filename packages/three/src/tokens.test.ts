@@ -19,7 +19,10 @@ describe('parseColor', () => {
 
 describe('readTokens', () => {
   it('reads --apds-* and normalises to hex', () => {
-    const vars: Record<string, string> = { '--apds-acc': ' rgb(255, 0, 0) ', '--apds-bg': '#ffffff' };
+    const vars: Record<string, string> = {
+      '--apds-acc': ' rgb(255, 0, 0) ',
+      '--apds-bg': '#ffffff',
+    };
     const t = readTokens((n) => vars[n] ?? '');
     expect(t.acc).toBe('#ff0000');
     expect(t.dark).toBe(false);

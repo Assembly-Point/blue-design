@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { SAMPLE_REGIONS, foldAngle, hexCount, hexPatch, projectFeatures, terrainHeight } from './geo';
+import {
+  foldAngle,
+  hexCount,
+  hexPatch,
+  projectFeatures,
+  SAMPLE_REGIONS,
+  terrainHeight,
+} from './geo';
 
 describe('hexPatch', () => {
   it('has 3r(r+1)+1 cells', () => {
@@ -34,7 +41,9 @@ describe('projectFeatures', () => {
     const pts = out.flatMap((f) => f.local.flat());
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
-    expect(Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys))).toBeCloseTo(8);
+    expect(
+      Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)),
+    ).toBeCloseTo(8);
     expect((Math.max(...xs) + Math.min(...xs)) / 2).toBeCloseTo(0);
   });
   it('scales height by value, tallest = maxHeight', () => {

@@ -71,8 +71,7 @@ export function chooseQuality(input: QualityInput = {}): QualitySettings {
   if (input.mobile) return pick('low', 'mobile');
   if (input.saveData) return pick('low', 'save-data');
   if (WEAK_GPU.test(renderer)) return pick('low', `weak-gpu:${renderer.slice(0, 48)}`);
-  const beefyHost =
-    (input.deviceMemory ?? 0) >= 8 || (input.hardwareConcurrency ?? 0) >= 8;
+  const beefyHost = (input.deviceMemory ?? 0) >= 8 || (input.hardwareConcurrency ?? 0) >= 8;
   if (BEEFY_GPU.test(renderer)) return pick('high', `beefy-gpu:${renderer.slice(0, 48)}`);
   if (beefyHost && (input.devicePixelRatio ?? 1) >= 1) return pick('high', 'beefy-host');
   return pick('medium', renderer ? `mid:${renderer.slice(0, 48)}` : 'mid-desktop');

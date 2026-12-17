@@ -1,0 +1,156 @@
+import {
+  Bounds,
+  GizmoHelper,
+  GizmoViewcube,
+  Grid,
+  OrbitControls,
+  useBounds,
+} from '@react-three/drei';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { Scene, type SceneProps, useSceneEnv } from './Scene';
+
+type FitFn = () => void;
+
+/** Registers the Bounds fit function so the DOM toolbar and the F key can call it. */
+function FitBridge({ register }: { register: (fn: FitFn) => void }) {
+  const bounds = useBounds();
+  useEffect(() => {
+    register(() => bounds.refresh().clip().fit());
+  }, [bounds, register]);
+  return null;
+}
+
+function Furniture({ grid }: { grid: boolean }) {
+  const { tokens, quality } = useSceneEnv();
+  return (
+    <>
+      {grid && (
+        <Grid
+          args={[20, 20]}
+          cellSize={0.5}
+          sectionSize={2.5}
+          cellColor={tokens.line}
+          sectionColor={tokens.mute}
+          fadeDistance={quality.tier === 'low' ? 14 : 24}
+          fadeStrength={1.5}
+          infiniteGrid
+        />
+      )}
+      <GizmoHelper alignment="top-right" margin={[56, 56]}>
+        <GizmoViewcube
+          color={tokens.panel}
+          textColor={tokens.fg}
+          strokeColor={tokens.line}
+          hoverColor={tokens.acc}
+          opacity={1}
+        />
+      </GizmoHelper>
+    </>
+  );
+}
+
+export interface Viewport3DProps extends Omit<SceneProps, 'children'> {
+  children: ReactNode;
+  /** Show the ground grid. */
+  grid?: boolean;
+  /** Show the Fit / Grid toolbar. */
+  toolbar?: boolean;
+  height?: number | string;
+}
+
+/**
+ * A 3D viewport frame: orbit, pan and zoom, a view cube, a grid, and fit-to-content
+ * (toolbar button or the F key).
+ */
+export function Viewport3D({
+  children,
+  grid: gridProp = true,
+  toolbar = true,
+  height = 360,
+  ...scene
+}: Viewport3DProps) {
+  const fit = useRef<FitFn | null>(null);
+  const [grid, setGrid] = useState(gridProp);
+  const register = useCallback((fn: FitFn) => {
+    fit.current = fn;
+  }, []);
+  const doFit = () => fit.current?.();
+
+  return (
+    <div
+      role="application"
+      aria-label="3D viewport. F fits to content, G toggles the grid."
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: application role hosts keyboard shortcuts
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'f' || e.key === 'F') doFit();
+        if (e.key === 'g' || e.key === 'G') setGrid((g) => !g);
+      }}
+      style={{
+        position: 'relative',
+        height,
+        border: '1px solid var(--apds-line, #262e38)',
+        borderRadius: 'var(--apds-radius, 10px)',
+        overflow: 'hidden',
+      }}
+    >
+      <Scene {...scene}>
+        <Bounds fit clip observe margin={1.3}>
+          <FitBridge register={register} />
+          {children}
+        </Bounds>
+        <Furniture grid={grid} />
+        <OrbitControls
+          makeDefault
+          enableDamping
+          dampingFactor={0.1}
+          minDistance={1.5}
+          maxDistance={40}
+        />
+      </Scene>
+      {toolbar && (
+        <div style={{ position: 'absolute', left: 8, bottom: 8, display: 'flex', gap: 6 }}>
+          <ToolButton label="Fit to content (F)" onClick={doFit}>
+            Fit
+          </ToolButton>
+          <ToolButton label="Toggle grid (G)" pressed={grid} onClick={() => setGrid((g) => !g)}>
+            Grid
+          </ToolButton>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ToolButton({
+  label,
+  pressed,
+  onClick,
+  children,
+}: {
+  label: string;
+  pressed?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      aria-pressed={pressed}
+      onClick={onClick}
+      style={{
+        padding: '4px 10px',
+        font: '12px system-ui, sans-serif',
+        color: pressed ? 'var(--apds-acc-fg, #fff)' : 'var(--apds-fg, #e6edf3)',
+        background: pressed ? 'var(--apds-acc, #2f81f7)' : 'var(--apds-panel, #151b23)',
+        border: '1px solid var(--apds-line, #262e38)',
+        borderRadius: 'var(--apds-radius-sm, 8px)',
+        cursor: 'pointer',
+      }}
+    >
+      {children}
+    </button>
+  );
+}

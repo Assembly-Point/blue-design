@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber';
-import { type ReactNode, createContext, useCallback, useContext, useRef, useState } from 'react';
+import { createContext, type ReactNode, useCallback, useContext, useRef, useState } from 'react';
 import { useInView, useQuality, useReducedMotion, useSceneTokens } from './hooks';
 import type { QualitySettings, QualityTier } from './quality';
 import { StatsOverlay, StatsProbe, useStatsState } from './stats';

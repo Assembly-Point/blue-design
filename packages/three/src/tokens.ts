@@ -58,7 +58,10 @@ export function parseColor(input: string): [number, number, number] | null {
 
 /** Channels to #rrggbb, so three.js always gets a format it parses. */
 export function toHex([r, g, b]: [number, number, number]): string {
-  const h = (v: number) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+  const h = (v: number) =>
+    Math.max(0, Math.min(255, Math.round(v)))
+      .toString(16)
+      .padStart(2, '0');
   return `#${h(r)}${h(g)}${h(b)}`;
 }
 

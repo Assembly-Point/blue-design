@@ -11,7 +11,14 @@ export interface PerfStats {
   textures: number;
 }
 
-export const EMPTY_STATS: PerfStats = { fps: 0, ms: 0, calls: 0, triangles: 0, geometries: 0, textures: 0 };
+export const EMPTY_STATS: PerfStats = {
+  fps: 0,
+  ms: 0,
+  calls: 0,
+  triangles: 0,
+  geometries: 0,
+  textures: 0,
+};
 
 /** Rolling fps from frame deltas. Pure so it can be tested. */
 export function foldFrames(deltas: number[]): { fps: number; ms: number } {
