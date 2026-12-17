@@ -13,17 +13,27 @@ export function registerServiceWorker(onUpdate: UpdateListener = () => {}): void
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('/design/sw.js', { scope: '/design/' })
-      .then((reg) => {
-        const notify = (worker: ServiceWorker) => onUpdate(() => applyUpdate(worker));
-        if (reg.waiting && navigator.serviceWorker.controller) notify(reg.waiting);
-        reg.addEventListener('updatefound', () => {
-          const next = reg.installing;
-          next?.addEventListener('statechange', () => {
-            if (next.state === 'installed' && navigator.serviceWorker.controller) notify(next);
-          });
-        });
-      })
+      .then((reg) => watchRegistration(reg, () => !!navigator.serviceWorker.controller, onUpdate))
       .catch(() => {});
+  });
+}
+
+/**
+ * Reports a worker that is waiting for the page to be closed (or already installed on top of a controlled page).
+ * isControlled is a getter so a late controller is seen at the moment a worker finishes installing.
+ */
+export function watchRegistration(
+  reg: Pick<ServiceWorkerRegistration, 'waiting' | 'installing' | 'addEventListener'>,
+  isControlled: () => boolean,
+  onUpdate: UpdateListener,
+): void {
+  const notify = (worker: ServiceWorker) => onUpdate(() => applyUpdate(worker));
+  if (reg.waiting && isControlled()) notify(reg.waiting);
+  reg.addEventListener('updatefound', () => {
+    const next = reg.installing;
+    next?.addEventListener('statechange', () => {
+      if (next.state === 'installed' && isControlled()) notify(next);
+    });
   });
 }
 

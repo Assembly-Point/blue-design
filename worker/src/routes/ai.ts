@@ -32,8 +32,7 @@ export type AskInput = z.infer<typeof AskSchema>;
 export type AskAnswer = z.infer<typeof AnswerSchema>;
 
 export type AskResult =
-  | { ok: true; answer: AskAnswer }
-  | { ok: false; status: 502 | 503; error: string };
+  { ok: true; answer: AskAnswer } | { ok: false; status: 502 | 503; error: string };
 
 const SYSTEM = [
   'You pick the one command that best answers the user question.',
@@ -94,7 +93,10 @@ aiRouter.openapi(
     summary: 'Pick the palette command that answers a plain-words question',
     request: { body: { required: true, ...json(AskSchema) } },
     responses: {
-      200: { description: 'The command id (or null) and a one-line explanation', ...json(AnswerSchema) },
+      200: {
+        description: 'The command id (or null) and a one-line explanation',
+        ...json(AnswerSchema),
+      },
       400: { description: 'Invalid question or command list', ...json(ErrorSchema) },
       429: { description: 'Too many questions', ...json(ErrorSchema) },
       502: { description: 'The model failed or answered badly', ...json(ErrorSchema) },

@@ -14,7 +14,6 @@ import { Dialog } from '@apds/ui';
 import { Download, RotateCw, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import { useT } from './catalog';
-import { archiveExport } from './export-archive';
 import {
   buildExport,
   collectExportFiles,
@@ -22,11 +21,12 @@ import {
   type WipeTargets,
   wipeAll,
 } from './data-ops';
+import { archiveExport } from './export-archive';
 import { Btn } from './parts';
 import './shell.css';
 
 function saveBytes(name: string, bytes: Uint8Array, type: string): void {
-  const url = URL.createObjectURL(new Blob([bytes], { type }));
+  const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type }));
   const a = document.createElement('a');
   a.href = url;
   a.download = name;

@@ -7,7 +7,7 @@
  * Gotcha: a store name with a slash or dots is kept as is inside data/, so the names must be unique.
  */
 import type { ExportBlob, ExportFile } from './data-ops';
-import { zipStore, type ZipEntry } from './zip';
+import { type ZipEntry, zipStore } from './zip';
 
 export function archiveExport(file: ExportFile, blobs: readonly ExportBlob[] = []): Uint8Array {
   const entries: ZipEntry[] = [

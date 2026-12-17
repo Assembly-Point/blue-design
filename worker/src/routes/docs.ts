@@ -130,7 +130,10 @@ docs.openapi(
     summary: 'List the last saved versions of one of your documents, newest first',
     request: { params: IdParam },
     responses: {
-      200: { description: 'Versions (no data; load one through GET /docs/:id)', ...json(VersionsSchema) },
+      200: {
+        description: 'Versions (no data; load one through GET /docs/:id)',
+        ...json(VersionsSchema),
+      },
       401: { description: 'Not signed in', ...json(ErrorSchema) },
     },
   }),

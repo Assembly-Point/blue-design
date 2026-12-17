@@ -86,10 +86,13 @@ export function createDriveAuth(opts: DriveAuthOptions): DriveAuth {
 
   const schedule = (ms: number) => {
     clearTimer(timer);
-    timer = setTimer(() => {
-      // Quiet renewal: prompt '' asks Google for a token without showing a popup.
-      client?.requestAccessToken({ prompt: '' });
-    }, Math.max(0, ms));
+    timer = setTimer(
+      () => {
+        // Quiet renewal: prompt '' asks Google for a token without showing a popup.
+        client?.requestAccessToken({ prompt: '' });
+      },
+      Math.max(0, ms),
+    );
   };
 
   const onToken = (r: TokenResponse) => {

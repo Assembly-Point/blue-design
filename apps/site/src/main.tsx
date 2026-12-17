@@ -15,7 +15,9 @@ import {
   connectAdaptiveToParticles,
   startAdaptive,
 } from '@apds/adaptive';
+import { startAutomations } from '@apds/automations';
 import { I18nProvider } from '@apds/i18n';
+import { setUpdateWaiting } from '@apds/shell';
 import { setParticleQuality } from '@apds/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
@@ -23,6 +25,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { installConsoleBuffer } from './debugLog';
 import { router } from './router';
+import { ShortcutSyncMount } from './useShortcutSync';
 import { startShowIds } from './showIds';
 import { registerServiceWorker } from './sw-register';
 import './styles.css';
@@ -30,9 +33,10 @@ import './styles.css';
 installConsoleBuffer(console);
 startShowIds();
 startAdaptive();
+startAutomations();
 connectAdaptiveToFeedback();
 connectAdaptiveToParticles(setParticleQuality);
-registerServiceWorker();
+registerServiceWorker(setUpdateWaiting);
 const queryClient = new QueryClient();
 
 const root = document.getElementById('root');
@@ -41,6 +45,7 @@ if (root) {
     <StrictMode>
       <I18nProvider>
         <QueryClientProvider client={queryClient}>
+          <ShortcutSyncMount />
           <RouterProvider router={router} />
         </QueryClientProvider>
       </I18nProvider>

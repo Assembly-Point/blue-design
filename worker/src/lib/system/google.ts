@@ -18,10 +18,18 @@ const GOOGLE = {
   jwks: 'https://www.googleapis.com/oauth2/v3/certs',
   issuers: ['https://accounts.google.com', 'accounts.google.com'],
 };
+/** The scopes asked at sign-in; the Connected services list shows exactly these. */
+export const GOOGLE_SIGNIN_SCOPES = ['openid', 'email', 'profile'] as const;
 const dec = new TextDecoder();
 const enc = new TextEncoder();
 
 export type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
+/** The tokens Google returned with the sign-in code; the refresh token is kept encrypted. */
+export interface GoogleGrant {
+  refreshToken: string | null;
+  accessToken: string | null;
+  expiresAt: number;
+}
 export class NotAllowedError extends Error {}
 export class SignInError extends Error {}
 
@@ -66,31 +74,46 @@ export function safeReturnPath(raw: string | null | undefined): string {
 
 export const redirectUri = (origin: string) => `${origin}/design/api/auth/callback`;
 
+export interface SignInOptions {
+  /** Add account: Google shows the account chooser and asks consent, so a refresh token is issued. */
+  addAccount?: boolean;
+  /** The sign-in runs in a popup: the callback answers with a page that posts the result to the opener. */
+  popup?: boolean;
+}
+
 export async function startGoogleSignIn(
   env: SystemEnv,
   origin: string,
   returnTo: string | null,
+  options: SignInOptions = {},
 ): Promise<{ location: string; state: string }> {
   if (!isConfigured(env)) throw new SignInError('Google sign-in is not configured');
   const verifier = randomToken();
   const nonce = randomToken();
   const state = await signToken(
     env.SESSION_SECRET as string,
-    { verifier, nonce, ret: safeReturnPath(returnTo) },
+    { verifier, nonce, ret: safeReturnPath(returnTo), popup: options.popup === true },
     600,
   );
   const params = new URLSearchParams({
     client_id: env.GOOGLE_CLIENT_ID as string,
     redirect_uri: redirectUri(origin),
     response_type: 'code',
-    scope: 'openid email profile',
-    prompt: 'select_account',
+    scope: GOOGLE_SIGNIN_SCOPES.join(' '),
+    access_type: 'offline',
     state,
     nonce,
     code_challenge: await sha256b64url(verifier),
     code_challenge_method: 'S256',
   });
+  if (options.addAccount) params.set('prompt', 'select_account consent');
   return { location: `${GOOGLE.authorize}?${params}`, state };
+}
+
+/** Whether a signed state came from a popup sign-in. Works on the callback even when sign-in failed. */
+export async function isPopupState(env: SystemEnv, state: string | null): Promise<boolean> {
+  if (!state || !env.SESSION_SECRET) return false;
+  return (await verifyToken(env.SESSION_SECRET, state))?.popup === true;
 }
 
 async function verifyIdToken(
@@ -145,7 +168,7 @@ export async function finishGoogleSignIn(
   stateCookie: string,
   f: Fetch = fetch,
   nowMs = Date.now(),
-): Promise<{ identity: GoogleIdentity; ret: string }> {
+): Promise<{ identity: GoogleIdentity; ret: string; popup: boolean; grant: GoogleGrant }> {
   if (!isConfigured(env)) throw new SignInError('Google sign-in is not configured');
   const code = url.searchParams.get('code');
   const state = url.searchParams.get('state');
@@ -169,7 +192,13 @@ export async function finishGoogleSignIn(
     }),
   });
   if (!tokenRes.ok) throw new SignInError('Google rejected the authorization code');
-  const idToken = ((await tokenRes.json()) as { id_token?: string }).id_token;
+  const tokens = (await tokenRes.json()) as {
+    id_token?: string;
+    access_token?: string;
+    refresh_token?: string;
+    expires_in?: number;
+  };
+  const idToken = tokens.id_token;
   if (!idToken) throw new SignInError('Google did not return an identity token');
 
   const id = await verifyIdToken(idToken, env.GOOGLE_CLIENT_ID as string, f, nowMs);
@@ -187,5 +216,11 @@ export async function finishGoogleSignIn(
       picture: typeof id.picture === 'string' ? id.picture : null,
     },
     ret: safeReturnPath(typeof claims.ret === 'string' ? claims.ret : null),
+    popup: claims.popup === true,
+    grant: {
+      refreshToken: tokens.refresh_token ?? null,
+      accessToken: tokens.access_token ?? null,
+      expiresAt: nowMs + (tokens.expires_in ?? 3600) * 1000,
+    },
   };
 }

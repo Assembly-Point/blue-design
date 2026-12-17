@@ -20,6 +20,7 @@ type Text = { fr: string; en: string };
 
 const T = {
   shareTitle: { fr: 'Aperçu de lien', en: 'Link preview' },
+  shareCheck: { fr: 'Vérifier avec Facebook', en: 'Check with Facebook' },
   shareHint: {
     fr: 'Carte partagée dans Messenger et Facebook, avec les balises og: et twitter:.',
     en: 'The card shared in Messenger and Facebook, with og: and twitter: tags.',
@@ -63,7 +64,9 @@ export function ShareCardDemo() {
   const card = pageCardText('demo', lang);
   const svg = renderPanel({ ...card, app: 'APDS', colors: darkSkin });
   const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  const tags = metaToHtml(pageMeta('/design', 'demo', lang));
+  const meta = pageMeta('/design', 'demo', lang);
+  const tags = metaToHtml(meta);
+  const debugHref = `https://developers.facebook.com/tools/debug/?q=${encodeURIComponent(meta.url ?? '')}`;
 
   return (
     <div className="flex w-full flex-col gap-3">
@@ -75,6 +78,14 @@ export function ShareCardDemo() {
         height={630}
         className="aspect-[1200/630] w-full max-w-xl rounded-apds"
       />
+      <a
+        href={debugHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="w-fit rounded-apds border border-line px-3 py-1.5 text-sm text-acc underline"
+      >
+        {pick(T.shareCheck, lang)}
+      </a>
       <details>
         <summary className="cursor-pointer text-sm text-mute">{pick(T.shareTitle, lang)}</summary>
         <pre className="mt-2 max-h-48 overflow-auto rounded-apds bg-surface p-3 text-xs whitespace-pre-wrap break-all">

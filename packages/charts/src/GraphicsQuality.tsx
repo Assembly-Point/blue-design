@@ -11,7 +11,8 @@
  * Gotcha: the reset control is hidden while the prefs are already at their defaults (isDefaultPrefs).
  */
 import { RotateCcw } from 'lucide-react';
-import { useId } from 'react';
+import { useId, useMemo } from 'react';
+import { readProbeInput } from './deviceProbe';
 import {
   DEFAULT_PREFS,
   FPS_CAPS,
@@ -19,6 +20,7 @@ import {
   type GfxSettings,
   isDefaultPrefs,
   type Preset,
+  probeTier,
   RESOLUTIONS,
   resolveQuality,
   type Tier,
@@ -84,14 +86,17 @@ const autoOpt = <T extends string | number | boolean>(auto: string) =>
 export function GraphicsQuality({
   prefs,
   onChange,
-  probed,
+  probed: probedOverride,
   variant = 'full',
 }: {
   prefs: GfxPrefs;
   onChange: (p: GfxPrefs) => void;
-  probed: { tier: Tier; reason: string };
+  /** Optional: when omitted, the tier is probed from this device's signals. */
+  probed?: { tier: Tier; reason: string };
   variant?: 'full' | 'simple';
 }) {
+  const deviceProbe = useMemo(() => probeTier(readProbeInput()), []);
+  const probed = probedOverride ?? deviceProbe;
   const r = resolveQuality(prefs, probed);
   const set = <K extends keyof GfxSettings>(k: K, v: 'auto' | GfxSettings[K]) =>
     onChange({ ...prefs, overrides: { ...prefs.overrides, [k]: v } });

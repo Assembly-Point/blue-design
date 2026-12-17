@@ -9,14 +9,19 @@
  * Gotcha: a data-change rule never reacts to APDS's own automation keys, so a rule cannot loop on its
  * own log writes. Re-entrant fires are dropped while a rule is running.
  */
+
+import { type Action, LOG_LIMIT, type LogEntry, type Rule } from './model';
 import { isScheduleDue, type ScheduleState } from './schedule';
-import { type Action, type LogEntry, type Rule, LOG_LIMIT } from './model';
 
 export interface RunnerPorts {
   rules(): Rule[];
   appendLog(entry: LogEntry, keepLast: number): void;
   commands: { run(id: string): boolean };
-  notify(input: { level: 'info' | 'success' | 'warning' | 'error'; title: string; body?: string }): void;
+  notify(input: {
+    level: 'info' | 'success' | 'warning' | 'error';
+    title: string;
+    body?: string;
+  }): void;
   now(): number;
 }
 

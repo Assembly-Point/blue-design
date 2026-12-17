@@ -29,6 +29,7 @@ import {
   Square,
   Users,
   Volume2,
+  Zap,
 } from 'lucide-react';
 import { DEMO_PAGES, demoHref } from './demoPages';
 
@@ -107,6 +108,7 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
       leafT('/status'),
       leafT('/history'),
       page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
+      page('/automations', tr('Site.Palette.Automations.Title'), Zap),
     ]),
     folder('help', tr('Site.Nav.Help.Label'), BookOpen, [
       leafT('/wiki'),

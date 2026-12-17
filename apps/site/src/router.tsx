@@ -13,6 +13,7 @@ import { createRootRoute, createRoute, createRouter } from '@tanstack/react-rout
 import { AboutIndex, Brand, Credits, Licenses } from './About';
 import { AppearanceSettingsPage } from './AppearanceSettings';
 import { Audio } from './Audio';
+import { Automations } from './Automations';
 import { Blog } from './Blog';
 import { BlogPostPage } from './BlogPost';
 import { Comparisons } from './Comparisons';
@@ -55,6 +56,7 @@ const routeTree = rootRoute.addChildren([
   page('/urls', Urls),
   page('/comparisons', Comparisons),
   page('/history', History),
+  page('/automations', Automations),
   page('/about', AboutIndex),
   page('/about/credits', Credits),
   page('/about/brand', Brand),
