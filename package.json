@@ -1,13 +1,42 @@
 {
   "name": "apds",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Assembly Point Design System: one reusable UI framework (web components, TypeScript) for every app.",
+  "description": "Assembly Point Design System: React + Tailwind UI kit, offline-first sync engine, wiki, demo and Hono Worker API.",
   "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "worker"
+  ],
   "scripts": {
+    "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
-    "deploy": "node scripts/build.mjs && npx --yes wrangler@4 deploy",
-    "check": "node scripts/check.mjs",
-    "test": "node scripts/check.mjs"
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p worker/tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run test && node scripts/check.mjs",
+    "db:generate": "drizzle-kit generate --config worker/drizzle.config.ts",
+    "db:migrate:local": "wrangler d1 migrations apply apds --local",
+    "deploy": "node scripts/build.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "drizzle-kit": "^0.31.11",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.175.0"
   }
 }

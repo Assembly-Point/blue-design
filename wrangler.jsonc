@@ -1,8 +1,28 @@
 {
-  // Serves alderoberge.com/design* from static files in dist/design.
+  // One Worker: Hono API on /design/api/*, static site and demo from ./dist.
   "name": "apds",
+  "main": "worker/src/index.ts",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "compatibility_flags": ["nodejs_compat"],
   "routes": [{ "pattern": "alderoberge.com/design*", "zone_name": "alderoberge.com" }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/design/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "apds",
+      // PLACEHOLDER: run `wrangler d1 create apds` and paste the real id here.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "kv_namespaces": [
+    // PLACEHOLDER: run `wrangler kv namespace create CACHE` and paste the real id here.
+    { "binding": "CACHE", "id": "00000000000000000000000000000000" }
+  ],
   "observability": { "enabled": true }
 }

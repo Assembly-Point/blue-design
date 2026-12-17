@@ -1,0 +1,62 @@
+/* APDS design tokens. Import after tailwindcss: @import "@apds/ui/theme.css"; */
+:root {
+  --apds-bg: #0d1117;
+  --apds-panel: #151b23;
+  --apds-line: #262e38;
+  --apds-fg: #e6edf3;
+  --apds-mute: #8b949e;
+  --apds-acc: #2f81f7;
+  --apds-acc-fg: #ffffff;
+  --apds-ok: #3fb950;
+  --apds-warn: #d29922;
+  --apds-bad: #f85149;
+  --apds-radius: 10px;
+  --apds-radius-sm: 8px;
+  --apds-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --apds-fast: 120ms;
+  --apds-normal: 220ms;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --apds-bg: #ffffff;
+  --apds-panel: #f6f8fa;
+  --apds-line: #d8dee4;
+  --apds-fg: #1f2328;
+  --apds-mute: #656d76;
+  --apds-acc: #0969da;
+  --apds-ok: #1a7f37;
+  --apds-warn: #9a6700;
+  --apds-bad: #cf222e;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--apds-bg);
+  --color-panel: var(--apds-panel);
+  --color-line: var(--apds-line);
+  --color-fg: var(--apds-fg);
+  --color-mute: var(--apds-mute);
+  --color-acc: var(--apds-acc);
+  --color-acc-fg: var(--apds-acc-fg);
+  --color-ok: var(--apds-ok);
+  --color-warn: var(--apds-warn);
+  --color-bad: var(--apds-bad);
+  --radius-apds: var(--apds-radius);
+  --radius-apds-sm: var(--apds-radius-sm);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html,
+body {
+  background: var(--apds-bg);
+  color: var(--apds-fg);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

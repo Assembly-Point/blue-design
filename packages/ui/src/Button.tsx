@@ -1,0 +1,49 @@
+import { Loader2 } from 'lucide-react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { cn } from './cn';
+
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  /** Every button carries an icon. Without children it becomes an icon-only button: set aria-label. */
+  icon?: ReactNode;
+  loading?: boolean;
+}
+
+const variants: Record<ButtonVariant, string> = {
+  primary: 'bg-acc text-acc-fg border-transparent hover:bg-acc/85',
+  secondary: 'bg-bg text-fg border-line hover:border-acc hover:text-acc',
+  ghost: 'bg-transparent text-fg border-transparent hover:bg-fg/10',
+  danger: 'bg-bad/10 text-bad border-bad/40 hover:bg-bad/20',
+};
+
+export function Button({
+  variant = 'secondary',
+  icon,
+  loading,
+  disabled,
+  className,
+  children,
+  type = 'button',
+  ...rest
+}: ButtonProps) {
+  return (
+    <button
+      type={type}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={cn(
+        'inline-flex items-center justify-center gap-2 rounded-apds-sm border px-3 py-1.5 text-sm font-medium',
+        'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
+        'disabled:cursor-not-allowed disabled:opacity-50',
+        variants[variant],
+        className,
+      )}
+      {...rest}
+    >
+      {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : icon}
+      {children}
+    </button>
+  );
+}
