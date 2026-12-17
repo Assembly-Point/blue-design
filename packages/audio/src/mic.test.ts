@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AudioEngine } from './engine';
 import { MicInput } from './mic';
 
-const param = () => ({ value: 0, setTargetAtTime: vi.fn((v: number) => {}) });
+const param = () => ({ value: 0, setTargetAtTime: vi.fn((_v: number) => {}) });
 const node = (extra: object = {}) => {
   const n: Record<string, unknown> = {
     gain: param(),

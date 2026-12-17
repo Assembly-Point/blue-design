@@ -50,6 +50,15 @@ export const DEFAULT_PREFS: GfxPrefs = {
   },
 };
 
+/** Catalog keys for the plain-language reasons, so the UI can show them in each language. */
+export type ReasonKey =
+  | 'Charts.Graphics.Reason.Weak'
+  | 'Charts.Graphics.Reason.Limited'
+  | 'Charts.Graphics.Reason.Discrete'
+  | 'Charts.Graphics.Reason.Dense'
+  | 'Charts.Graphics.Reason.Default'
+  | 'Charts.Graphics.Reason.Manual';
+
 export interface ProbeInput {
   renderer?: string;
   deviceMemory?: number;
@@ -61,28 +70,53 @@ const WEAK_GPU =
 const BEEFY_GPU = /rtx|radeon rx [5-9]|geforce (gtx )?(16|20|30|40|50)|apple m\d|arc a\d/i;
 
 /** Pick a tier from what the browser reveals, with a human reason. Pure, no WebGL needed. */
-export function probeTier(i: ProbeInput): { tier: Tier; reason: string } {
+export interface Probe {
+  tier: Tier;
+  /** English text, kept for callers without the catalog. The UI shows reasonKey instead. */
+  reason: string;
+  reasonKey?: ReasonKey;
+}
+
+export function probeTier(i: ProbeInput): Probe & { reasonKey: ReasonKey } {
   const r = i.renderer ?? '';
-  if (WEAK_GPU.test(r)) return { tier: 'low', reason: 'software or weak GPU' };
+  if (WEAK_GPU.test(r))
+    return {
+      tier: 'low',
+      reason: 'software or weak GPU',
+      reasonKey: 'Charts.Graphics.Reason.Weak',
+    };
   if ((i.deviceMemory ?? 8) <= 2 || (i.hardwareConcurrency ?? 8) <= 2)
-    return { tier: 'low', reason: 'limited memory or cores' };
+    return {
+      tier: 'low',
+      reason: 'limited memory or cores',
+      reasonKey: 'Charts.Graphics.Reason.Limited',
+    };
   if (BEEFY_GPU.test(r) && (i.deviceMemory ?? 8) >= 8)
-    return { tier: 'high', reason: 'discrete GPU' };
+    return { tier: 'high', reason: 'discrete GPU', reasonKey: 'Charts.Graphics.Reason.Discrete' };
   if ((i.devicePixelRatio ?? 1) >= 3 && !BEEFY_GPU.test(r))
-    return { tier: 'medium', reason: 'dense screen, unknown GPU' };
-  return { tier: 'medium', reason: 'default for this device' };
+    return {
+      tier: 'medium',
+      reason: 'dense screen, unknown GPU',
+      reasonKey: 'Charts.Graphics.Reason.Dense',
+    };
+  return {
+    tier: 'medium',
+    reason: 'default for this device',
+    reasonKey: 'Charts.Graphics.Reason.Default',
+  };
 }
 
 export interface Resolved {
   settings: GfxSettings;
   tier: Tier;
   reason: string;
+  reasonKey?: ReasonKey;
   /** keys whose value comes from a manual override */
   overridden: Array<keyof GfxSettings>;
 }
 
 /** Resolve prefs: preset (auto uses the probed tier or the advisor's level), then per-key overrides. */
-export function resolveQuality(prefs: GfxPrefs, probed: { tier: Tier; reason: string }): Resolved {
+export function resolveQuality(prefs: GfxPrefs, probed: Probe): Resolved {
   const tier = prefs.preset === 'auto' ? probed.tier : prefs.preset;
   const settings: GfxSettings = { ...PRESETS[tier] };
   const overridden: Array<keyof GfxSettings> = [];
@@ -93,10 +127,12 @@ export function resolveQuality(prefs: GfxPrefs, probed: { tier: Tier; reason: st
       overridden.push(k);
     }
   }
+  const auto = prefs.preset === 'auto';
   return {
     settings,
     tier,
-    reason: prefs.preset === 'auto' ? probed.reason : 'chosen by you',
+    reason: auto ? probed.reason : 'chosen by you',
+    reasonKey: auto ? probed.reasonKey : 'Charts.Graphics.Reason.Manual',
     overridden,
   };
 }

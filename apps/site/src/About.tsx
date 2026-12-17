@@ -127,7 +127,7 @@ export function Credits() {
       <section className="mb-7">
         <h2 className="mb-2 text-xl font-semibold">{t('Site.About.Credits.Design.Title')}</h2>
         <ul className="m-0 pl-5">
-          <li className="mb-1.5">Alexandre D. Roberge</li>
+          <li className="mb-1.5">{/* i18n-ignore: personal name */}Alexandre D. Roberge</li>
         </ul>
       </section>
       <section className="mb-7">

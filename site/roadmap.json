@@ -17,7 +17,7 @@
   },
   {
    "g": "Foundation",
-   "t": "Wiki shell: Philosophy, Elements, Components, Systems",
+   "t": "Wiki shell: Elements, Components (Philosophy and Systems pages cancelled)",
    "s": "done",
    "package": "packages/shell",
    "demoRoute": "/",
@@ -48,7 +48,7 @@
   {
    "g": "Foundation",
    "t": "Perfect mobile layout and mobile navigation",
-   "s": "done",
+   "s": "doing",
    "src": "Storage, Folding, Blue List",
    "package": "packages/shell",
    "demoRoute": "/",
@@ -57,7 +57,7 @@
   {
    "g": "Foundation",
    "t": "French and English, easy to author (message catalogs)",
-   "s": "done",
+   "s": "doing",
    "package": "packages/i18n",
    "demoRoute": "/",
    "testFile": "packages/i18n/src/i18n.test.ts"
@@ -1719,7 +1719,7 @@
   {
    "g": "App shell",
    "t": "Link previews: og and twitter metadata with a 1200x630 share image on every app and page",
-   "s": "done",
+   "s": "doing",
    "src": "Hexalt, Calendar, Assembly Point",
    "c": [
     {
@@ -2013,6 +2013,84 @@
    "package": "apps/site",
    "demoRoute": "/comparisons",
    "testFile": "e2e/smoke.spec.ts"
+  },
+  {
+   "g": "Verification",
+   "t": "Deploy and CI green on main (format fix pushed, Playwright specs updated)",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Accessibility: axe clean on every route, light and dark, 375 and 1280 (91 runs failing)",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Phone: bottom navigation, 44 px targets, landscape",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Link previews: own title, url and image per page; theme-color and manifest",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "French: page titles, hard-coded strings, missing keys",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Voice chat: speech recognition input like vvd-photo-metadata",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Variants exported from every component package",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Plain-JS apps: adoption guide",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "QA findings: a status line on every finding",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "launch.bat, setup.bat and unique dev ports",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Table sort: third click returns to neutral",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Licence decision (flagged on the Licenses page)",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Files over 400 lines split (5 left)",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
   }
  ]
 }

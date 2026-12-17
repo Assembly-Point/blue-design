@@ -1,6 +1,7 @@
 import { Button, Outline, sparkleBurst, useMicLevel } from '@apds/ui';
 import { Mic, MicOff, Send, Sparkles } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { useAppT } from './catalog.app';
 
 interface Message {
   id: number;
@@ -20,6 +21,7 @@ const REPLIES = [
 let nextId = 1;
 
 export function Assistant() {
+  const t = useAppT();
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState('');
   const [focused, setFocused] = useState(false);
@@ -62,11 +64,9 @@ export function Assistant() {
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
       <div>
         <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">
-          Assistant
+          {t('Demo.Assistant.Title')}
         </h1>
-        <p className="m-0 text-[1.0625rem] text-mute">
-          Click the box, type, or use your voice. The outline shimmers while it listens or thinks.
-        </p>
+        <p className="m-0 text-[1.0625rem] text-mute">{t('Demo.Assistant.Intro.Description')}</p>
       </div>
 
       <div aria-live="polite" className="flex min-h-40 flex-col gap-3">
@@ -92,7 +92,9 @@ export function Assistant() {
           </div>
         ))}
         {thinking && (
-          <span className="apds-shimmer self-start px-1 py-2 text-sm font-medium">Thinking</span>
+          <span className="apds-shimmer self-start px-1 py-2 text-sm font-medium">
+            {t('Demo.Assistant.Thinking.Loading')}
+          </span>
         )}
         <div ref={end} />
       </div>
@@ -105,8 +107,12 @@ export function Assistant() {
               ref={box}
               rows={1}
               value={text}
-              aria-label="Ask the assistant"
-              placeholder={listening ? 'Listening' : 'Ask me anything'}
+              aria-label={t('Demo.Assistant.Input.Label')}
+              placeholder={
+                listening
+                  ? t('Demo.Assistant.Input.Listening.Placeholder')
+                  : t('Demo.Assistant.Input.Placeholder')
+              }
               onChange={(e) => setText(e.target.value)}
               onFocus={() => setFocused(true)}
               onBlur={() => setFocused(false)}
@@ -123,14 +129,18 @@ export function Assistant() {
               variant="ghost"
               pearl={listening}
               aria-pressed={listening}
-              aria-label={listening ? 'Stop voice' : 'Start voice'}
+              aria-label={
+                listening
+                  ? t('Demo.Assistant.Voice.Stop.Label')
+                  : t('Demo.Assistant.Voice.Start.Label')
+              }
               icon={listening ? <MicOff className="size-4" /> : <Mic className="size-4" />}
               onClick={() => setListening((v) => !v)}
             />
             <Button
               type="submit"
               variant="primary"
-              aria-label="Send"
+              aria-label={t('Demo.Assistant.Send.Label')}
               disabled={!hasText || thinking}
               icon={<Send className="size-4" />}
               onClick={(e) => {
@@ -144,8 +154,8 @@ export function Assistant() {
         {mic.error && (
           <p className="m-0 mt-2 text-sm text-bad">
             {mic.error === 'denied'
-              ? 'Microphone blocked. Allow it in the browser to try.'
-              : 'This browser has no microphone access.'}
+              ? t('Demo.Assistant.Mic.Denied.Error')
+              : t('Demo.Assistant.Mic.Unavailable.Error')}
           </p>
         )}
       </form>

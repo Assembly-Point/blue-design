@@ -13,6 +13,7 @@
 import { Tree, type TreeNode } from '@apds/data';
 import { Layers as LayersIcon } from 'lucide-react';
 import { useMemo } from 'react';
+import { useT } from './catalog';
 import type { BNode } from './model';
 import { getComponent } from './registry';
 import { useBuilder } from './store';
@@ -58,10 +59,11 @@ export function Layers({ onMenu }: { onMenu: (id: string, x: number, y: number) 
   const project = useBuilder((s) => s.project);
   const selected = useBuilder((s) => s.selected);
   const nodes = useMemo(() => flatten(project.root, null), [project.root]);
+  const t = useT();
   return (
-    <section className="ab-panel" aria-label="Layers">
+    <section className="ab-panel" aria-label={t('Builder.Layers.Label')}>
       <header className="ab-panel-head">
-        <LayersIcon size={14} aria-hidden /> Layers
+        <LayersIcon size={14} aria-hidden /> {t('Builder.Layers.Title')}
         <span className="ab-count">{nodes.length}</span>
       </header>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: delegates the right click to the tree row under the pointer */}
@@ -78,7 +80,7 @@ export function Layers({ onMenu }: { onMenu: (id: string, x: number, y: number) 
         }}
       >
         {nodes.length === 0 ? (
-          <p className="ab-muted">Nothing yet. Drag a component onto the page.</p>
+          <p className="ab-muted">{t('Builder.Layers.Page.Empty')}</p>
         ) : (
           <Tree
             variant="layers"

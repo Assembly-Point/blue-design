@@ -12,6 +12,8 @@
 import { cn, SplitPane } from '@apds/ui';
 import { ChevronRight, File, Folder, FolderOpen } from 'lucide-react';
 import { useState } from 'react';
+import { usePagesT } from './catalog.pages';
+import { useSiteT } from './i18n';
 
 type Node = {
   path: string;
@@ -223,12 +225,14 @@ function Row({
 
 export function Urls() {
   const [sel, setSel] = useState<Node>(TREE);
+  const t = usePagesT();
+  const site = useSiteT();
   return (
     <>
-      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">URL structure</h1>
-      <p className="m-0 mb-7 text-[1.0625rem] text-mute">
-        A good site is a tree people can guess. Click a path to see what lives there.
-      </p>
+      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">
+        {site('Site.Page.Urls.Title')}
+      </h1>
+      <p className="m-0 mb-7 text-[1.0625rem] text-mute">{t('Site.Urls.Description')}</p>
       <SplitPane
         id="urls"
         defaultSize={52}
@@ -237,7 +241,7 @@ export function Urls() {
         start={
           <div
             role="tree"
-            aria-label="Recommended URL tree"
+            aria-label={t('Site.Urls.Tree.Label')}
             className="m-0 list-none rounded-lg border border-line bg-bg p-2"
           >
             <ul role="group" className="m-0 list-none p-0">
@@ -259,7 +263,7 @@ export function Urls() {
           </div>
         }
       />
-      <h2 className="mb-2 mt-9 text-xl font-semibold">Rules for every app</h2>
+      <h2 className="mb-2 mt-9 text-xl font-semibold">{t('Site.Urls.Rules.Title')}</h2>
       <ul className="m-0 pl-5">
         {RULES.map((r) => (
           <li key={r} className="mb-1.5">
