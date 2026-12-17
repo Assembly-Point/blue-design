@@ -1,19 +1,65 @@
-import { Button, CommandPalette, cn, ThemeToggle } from '@apds/ui';
+import { Button, CommandPalette, cn, openCommandPalette, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
-import { ExternalLink, Menu, Search } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ExternalLink, Menu, Search, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { NAV } from './nav';
+
+const FOCUSABLE = 'a[href], button:not([disabled])';
+const menuButton = () => document.getElementById('site-menu');
 
 export function Layout() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const drawer = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setOpen(false);
-    const current = NAV.find((n) => n.to === path);
+    const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
     document.title = current ? `APDS · ${current.label}` : 'Assembly Point Design System';
   }, [path]);
+
+  // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.
+  useEffect(() => {
+    if (!open) return;
+    const wide = window.matchMedia('(min-width: 768px)');
+    const close = () => {
+      setOpen(false);
+      menuButton()?.focus();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        close();
+      } else if (e.key === 'Tab') {
+        const items = [
+          menuButton(),
+          ...Array.from(drawer.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []),
+        ].filter((el): el is HTMLElement => !!el && el.offsetParent !== null);
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!first || !last) return;
+        const here = document.activeElement;
+        if (e.shiftKey && here === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && here === last) {
+          e.preventDefault();
+          first.focus();
+        } else if (!items.includes(here as HTMLElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    const onResize = () => wide.matches && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    wide.addEventListener('change', onResize);
+    drawer.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', onResize);
+    };
+  }, [open]);
 
   const commands = [
     ...NAV.map(({ to, label, Icon }) => ({
@@ -32,20 +78,53 @@ export function Layout() {
 
   return (
     <div className="flex h-dvh">
-      <Button
-        variant="secondary"
-        className="fixed top-3 left-3 z-20 md:hidden"
-        icon={<Menu className="size-4" />}
-        aria-label="Menu"
-        onClick={() => setOpen((o) => !o)}
-      />
+      <header className="fixed inset-x-0 top-0 z-30 flex h-(--apds-bar) items-center gap-2 border-b border-line bg-panel px-3 md:hidden">
+        <Button
+          id="site-menu"
+          variant="ghost"
+          icon={open ? <X className="size-4" /> : <Menu className="size-4" />}
+          aria-label={open ? 'Close the menu' : 'Menu'}
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen((o) => !o)}
+        />
+        <span className="flex items-center gap-2.5 font-semibold">
+          <i className="block size-4.5 rounded-full bg-acc" />
+          APDS
+        </span>
+        <span className="ml-auto flex items-center gap-1">
+          <Button
+            variant="ghost"
+            icon={<Search className="size-4" />}
+            aria-label="Search pages"
+            onClick={openCommandPalette}
+          />
+          <ThemeToggle />
+        </span>
+      </header>
+      {open && (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label="Close the menu"
+          className="fixed inset-0 z-10 cursor-default border-0 bg-black/50 backdrop-blur-[2px] md:hidden"
+          onClick={() => {
+            setOpen(false);
+            menuButton()?.focus();
+          }}
+        />
+      )}
       <nav
+        id="site-nav"
+        ref={drawer}
+        aria-label="Wiki pages"
         className={cn(
-          'fixed inset-y-0 left-0 z-10 flex w-64 flex-col gap-0.5 overflow-auto border-r border-line bg-panel p-3 transition-transform md:static md:translate-x-0',
-          open ? 'translate-x-0' : '-translate-x-full',
+          'fixed bottom-0 left-0 z-20 flex w-64 flex-col gap-0.5 overflow-auto border-r border-line bg-panel p-3 transition-transform',
+          'top-(--apds-bar) md:static md:top-auto md:translate-x-0',
+          open ? 'translate-x-0' : 'max-md:invisible -translate-x-full',
         )}
       >
-        <div className="flex items-center gap-2.5 px-2.5 pt-1 pb-4 font-semibold">
+        <div className="hidden items-center gap-2.5 px-2.5 pt-1 pb-4 font-semibold md:flex">
           <i className="block size-4.5 rounded-full bg-acc" />
           APDS
         </div>
@@ -66,16 +145,24 @@ export function Layout() {
           <ExternalLink className="size-4" aria-hidden />
           Demo
         </a>
-        <div className="mt-auto flex items-center gap-1.5 px-1.5 pt-3">
+        <div className="mt-auto hidden items-center gap-1.5 px-1.5 pt-3 md:flex">
           <ThemeToggle />
-          <span className="flex items-center gap-1.5 text-xs text-mute">
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            className="flex cursor-pointer items-center gap-1.5 rounded-apds-sm border-0 bg-transparent px-2 py-1.5 text-xs text-mute hover:bg-fg/10"
+          >
             <Search className="size-3.5" aria-hidden />
-            Ctrl+K
-          </span>
+            Search
+            <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
+          </button>
         </div>
       </nav>
-      <main className="min-w-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-16 pb-10 md:pt-10">
-        <div className="mx-auto max-w-3xl">
+      <main
+        inert={open || undefined}
+        className="min-w-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--apds-bar)+1rem)] pb-10 md:pt-10"
+      >
+        <div className="mx-auto max-w-[72rem]">
           <Outlet />
         </div>
       </main>

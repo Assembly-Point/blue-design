@@ -1,0 +1,36 @@
+/* Responsive rules shared by every app: touch targets, a thin bar in landscape, type that grows with the screen. */
+
+:root {
+  /* Height of the phone top bar. About 44 px on a landscape phone (short screen). */
+  --apds-bar: 3.5rem;
+}
+
+@media (max-height: 479px) {
+  :root {
+    --apds-bar: 2.75rem;
+  }
+}
+
+/* Base type grows from 16 px on a laptop to about 24 px on 4K; rem-based sizes follow. */
+html {
+  font-size: clamp(16px, 0.3vw + 12.2px, 26px);
+}
+
+/* Touch screens and phones: every control is at least 44x44 px. */
+@media (pointer: coarse), (max-width: 767px) {
+  :where(
+    button,
+    [role="button"],
+    [role="menuitem"],
+    summary,
+    select,
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"])
+  ) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  :where(nav a) {
+    min-height: 44px;
+  }
+}
