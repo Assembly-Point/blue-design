@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Add the listening orb: a pearl orb that glows and swells with your voice, on the Magic page.
+  fr: Ajout de l’orbe d’écoute : une orbe nacrée qui brille et gonfle avec votre voix, sur la page Magie.
 - The Systems page now breaks every system into tasks, sub tasks and sub sub tasks, each with a progress bar, plus section and overall progress, expand all and collapse all.
   fr: La page Systèmes découpe chaque système en tâches, sous-tâches et sous-sous-tâches, chacune avec sa barre de progression, plus la progression par section et globale, et tout déplier ou replier.
 - Dialogs and menus are now liquid glass, and keyboard focus draws a soft pearl halo on every control.

@@ -1,4 +1,13 @@
-import { Button, Dialog, Dropdown, Glass, Input, sparkleBurst } from '@apds/ui';
+import {
+  Button,
+  Dialog,
+  Dropdown,
+  Glass,
+  Input,
+  ListeningOrb,
+  sparkleBurst,
+  useMicLevel,
+} from '@apds/ui';
 import { Check, Copy, Mic, MicOff, Save, Share2, Sparkles, Trash2, Wand2 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 
@@ -41,13 +50,15 @@ const NEXT: { name: string; text: string; built: boolean }[] = [
     text: 'Keyboard focus draws a soft pearl halo on every control.',
     built: true,
   },
-  { name: 'Listening orb', text: 'A pearl orb that breathes with your voice.', built: false },
+  { name: 'Listening orb', text: 'A pearl orb that breathes with your voice.', built: true },
 ];
 
 export function Magic() {
   const [listening, setListening] = useState(false);
   const [saved, setSaved] = useState(false);
   const [dialog, setDialog] = useState(false);
+  const [orbOn, setOrbOn] = useState(false);
+  const mic = useMicLevel(orbOn);
 
   return (
     <>
@@ -219,6 +230,29 @@ export function Magic() {
       >
         <p className="m-0 text-sm text-mute">12 photos described. 3 waiting for you.</p>
       </Dialog>
+
+      <H2>Listening orb</H2>
+      <Note>It follows your microphone. Audio stays in the page and is never recorded.</Note>
+      <Stage className="flex flex-wrap items-center gap-5">
+        <ListeningOrb active={orbOn && !mic.error} getLevel={mic.getLevel} />
+        <div className="flex flex-col items-start gap-2">
+          <Button
+            variant={orbOn ? 'pearl' : 'primary'}
+            aria-pressed={orbOn}
+            icon={orbOn ? <MicOff className="size-4" /> : <Mic className="size-4" />}
+            onClick={() => setOrbOn((v) => !v)}
+          >
+            {orbOn ? 'Stop listening' : 'Listen'}
+          </Button>
+          {mic.error && (
+            <span className="text-sm text-bad">
+              {mic.error === 'denied'
+                ? 'Microphone blocked. Allow it in the browser to try.'
+                : 'This browser has no microphone access.'}
+            </span>
+          )}
+        </div>
+      </Stage>
 
       <H2>What is coming</H2>
       <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">

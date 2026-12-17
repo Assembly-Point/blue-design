@@ -20,6 +20,7 @@ export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
 export { type FuzzyMatch, type FuzzyResult, fuzzyMatch, fuzzySearch } from './fuzzy';
 export { Glass } from './Glass';
 export { Input, type InputProps } from './Input';
+export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
 export { MagicOutline, type MagicOutlineProps } from './MagicOutline';
 export { ripple, sparkleBurst } from './ripple';
 export {
