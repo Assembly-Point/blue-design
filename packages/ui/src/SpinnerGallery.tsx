@@ -20,8 +20,10 @@ export function SpinnerGallery({ size = 56 }: { size?: number }) {
             aria-pressed={tone === t}
             onClick={() => setTone(t)}
             className={cn(
-              'cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors',
-              tone === t ? 'border-acc bg-acc/15 text-acc' : 'border-line text-mute hover:text-fg',
+              'cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
+              tone === t
+                ? 'border-acc bg-acc/15 text-acc hover:bg-acc/25 active:bg-acc/35'
+                : 'border-line text-mute hover:border-acc hover:bg-acc/10 hover:text-fg active:bg-acc/20',
             )}
           >
             {t}

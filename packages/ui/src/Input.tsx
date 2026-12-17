@@ -28,8 +28,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <MagicOutline active={magic} getLevel={getLevel}>
         <div
           className={cn(
-            'apds-field relative flex items-center gap-2 rounded-apds-sm border bg-bg px-2.5 transition-colors focus-within:border-acc',
-            error ? 'border-bad' : 'border-line',
+            'apds-field relative flex items-center gap-2 rounded-apds-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
+            error ? 'border-bad' : 'border-line hover:border-mute',
           )}
         >
           {icon && <span className="text-mute">{icon}</span>}

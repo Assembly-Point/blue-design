@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Buttons, inputs and colour pills now react to hover, press and keyboard focus (colour only, no movement).
+  fr: Les boutons, champs et pastilles de couleur réagissent au survol, au clic et au clavier (couleur seulement, sans mouvement).
 - Dropdown menu rows now highlight on hover, keyboard focus and press (accent tint and bar), and show a check when selected.
   fr: Les lignes des menus déroulants s'illuminent au survol, au clavier et au clic, et affichent une coche quand elles sont choisies.
 - Audio settings: a page at /settings/audio to set the music and sound-effects volume and mute each one, with a reset.

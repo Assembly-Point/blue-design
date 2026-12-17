@@ -4,3 +4,4 @@
 2026-12-17 claude: added --ap-accent-solid (darker fill in dark skins, white --ap-accent-text) for filled controls; packages/tokens/src/{tokens,skins,tailwind}.css, packages/adaptive/src/adaptive.css, packages/feedback/src/ui.tsx
 2026-12-17 claude: identical toasts fold into one with (n) count; packages/feedback/src/toasts.ts, ToastHost.tsx, toasts.test.ts
 2026-12-17 claude: Dropdown rows react to hover/focus/press, check when selected (packages/ui Dropdown.tsx, theme.css)
+2026-12-17 claude: press/hover states on Button, Input, SpinnerGallery pills (packages/ui)

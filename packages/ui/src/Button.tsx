@@ -13,11 +13,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-acc text-acc-fg border-transparent hover:bg-acc/85',
-  secondary: 'bg-bg text-fg border-line hover:border-acc hover:text-acc',
-  ghost: 'bg-transparent text-fg border-transparent hover:bg-fg/10',
-  danger: 'bg-bad/10 text-bad border-bad/40 hover:bg-bad/20',
-  pearl: 'apds-pearl border-white/70',
+  primary: 'bg-acc text-acc-fg border-transparent hover:bg-acc/85 active:bg-acc/70',
+  secondary:
+    'bg-bg text-fg border-line hover:border-acc hover:text-acc hover:bg-acc/10 active:bg-acc/20',
+  ghost: 'bg-transparent text-fg border-transparent hover:bg-fg/10 active:bg-fg/20',
+  danger: 'bg-bad/10 text-bad border-bad/40 hover:bg-bad/20 active:bg-bad/30',
+  pearl: 'apds-pearl border-white/70 hover:border-white active:brightness-90',
 };
 
 export function Button({
