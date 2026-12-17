@@ -11,6 +11,9 @@
 
 ## 2026-12-17
 
+- The roadmap, its progress tree and its filter show French titles on French pages, and the component catalogue reads its states, accessibility notes and variant notes in French.
+  fr: La feuille de route, son arbre d’avancement et son filtre affichent les titres en français sur les pages françaises, et le catalogue des composants lit ses états, ses notes d’accessibilité et ses notes de variantes en français.
+
 - French: the Audio page describes the sound buses and events in French (names of code events stay as they are).
   fr: La page Audio décrit maintenant en français les bus et les événements sonores (les noms d’événements du code restent tels quels).
 - The footer now floats over the bottom of every page with a details panel (version, build time, commit, connection and each health check) and clickable version and status. Pages no longer scroll into empty space sideways, and the component catalogue no longer stretches past the screen.
