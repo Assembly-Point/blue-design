@@ -1,0 +1,254 @@
+import {
+  ChevronDown,
+  ChevronRight,
+  ChevronsDownUp,
+  ChevronsUpDown,
+  Eye,
+  EyeOff,
+  GripVertical,
+  Layers,
+  Lock,
+  LockOpen,
+  Search,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { IconButton } from './table-parts';
+import {
+  breadcrumb,
+  type DropPosition,
+  expandableIds,
+  moveNode,
+  type TreeNode,
+  toggleAll,
+  toggleFlag,
+  visibleRows,
+} from './tree-model';
+
+export interface TreeProps {
+  nodes: TreeNode[];
+  onChange: (nodes: TreeNode[]) => void;
+  selectedId?: string | null;
+  onSelect?: (id: string) => void;
+  /** outline: indented list, toggles on the right. layers: toggles on the left, guide lines, grip handles. */
+  variant?: 'outline' | 'layers';
+}
+
+const cx = (...p: Array<string | false | null | undefined>) => p.filter(Boolean).join(' ');
+
+export function Tree({
+  nodes,
+  onChange,
+  selectedId = null,
+  onSelect,
+  variant = 'outline',
+}: TreeProps) {
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(
+    () => new Set(expandableIds(nodes)),
+  );
+  const [filter, setFilter] = useState('');
+  const [drag, setDrag] = useState<string | null>(null);
+  const [drop, setDrop] = useState<{ id: string; pos: DropPosition } | null>(null);
+  const rows = useMemo(() => visibleRows(nodes, expanded, filter), [nodes, expanded, filter]);
+  const allOpen = expandableIds(nodes).every((id) => expanded.has(id));
+  const layers = variant === 'layers';
+
+  const toggleOpen = (id: string) =>
+    setExpanded((s) => {
+      const n = new Set(s);
+      if (!n.delete(id)) n.add(id);
+      return n;
+    });
+
+  const onKey = (e: React.KeyboardEvent, index: number) => {
+    const row = rows[index];
+    if (!row) return;
+    const focusAt = (i: number) => {
+      const target = rows[i];
+      if (target) {
+        onSelect?.(target.node.id);
+        (
+          e.currentTarget.parentElement?.querySelectorAll('[role=treeitem]')[i] as
+            | HTMLElement
+            | undefined
+        )?.focus();
+      }
+    };
+    if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+      e.preventDefault();
+      const sib = rows[index + (e.key === 'ArrowUp' ? -1 : 1)];
+      if (sib)
+        onChange(
+          moveNode(nodes, row.node.id, sib.node.id, e.key === 'ArrowUp' ? 'before' : 'after'),
+        );
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      focusAt(index + (e.key === 'ArrowDown' ? 1 : -1));
+    } else if (e.key === 'ArrowRight' && row.hasChildren && !row.open) toggleOpen(row.node.id);
+    else if (e.key === 'ArrowLeft' && row.open) toggleOpen(row.node.id);
+    else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelect?.(row.node.id);
+    }
+  };
+
+  const toggles = (r: (typeof rows)[number]) => (
+    <span className="flex items-center gap-0.5">
+      <IconButton
+        icon={
+          r.node.hidden || r.inheritedHidden ? (
+            <EyeOff className="size-4" />
+          ) : (
+            <Eye className="size-4" />
+          )
+        }
+        label={`${r.node.hidden ? 'Show' : 'Hide'} ${r.node.label}`}
+        pressed={!!r.node.hidden}
+        disabled={r.inheritedHidden}
+        onClick={() => onChange(toggleFlag(nodes, r.node.id, 'hidden'))}
+      />
+      <IconButton
+        icon={
+          r.node.locked || r.inheritedLocked ? (
+            <Lock className="size-4" />
+          ) : (
+            <LockOpen className="size-4" />
+          )
+        }
+        label={`${r.node.locked ? 'Unlock' : 'Lock'} ${r.node.label}`}
+        pressed={!!r.node.locked}
+        disabled={r.inheritedLocked}
+        onClick={() => onChange(toggleFlag(nodes, r.node.id, 'locked'))}
+      />
+    </span>
+  );
+
+  return (
+    <div className="text-fg">
+      <div className="flex items-center gap-2 pb-2">
+        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-apds-sm border border-line bg-bg px-2.5 focus-within:border-acc">
+          <Search className="size-4 shrink-0 text-mute" aria-hidden />
+          <input
+            type="search"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            placeholder="Filter"
+            aria-label="Filter tree"
+            className="w-full bg-transparent py-1.5 text-sm outline-none"
+          />
+        </label>
+        <IconButton
+          icon={
+            allOpen ? <ChevronsDownUp className="size-4" /> : <ChevronsUpDown className="size-4" />
+          }
+          label={allOpen ? 'Collapse all' : 'Expand all'}
+          onClick={() => setExpanded(toggleAll(nodes, expanded))}
+        />
+      </div>
+      <nav
+        aria-label="Breadcrumb"
+        className="flex min-h-6 flex-wrap items-center gap-1 pb-2 text-xs text-mute"
+      >
+        {selectedId ? (
+          breadcrumb(nodes, selectedId).map((n, i, a) => (
+            <span key={n.id} className="inline-flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => onSelect?.(n.id)}
+                className="cursor-pointer hover:text-acc"
+              >
+                {n.label}
+              </button>
+              {i < a.length - 1 && <ChevronRight className="size-3" aria-hidden />}
+            </span>
+          ))
+        ) : (
+          <span className="inline-flex items-center gap-1">
+            <Layers className="size-3" aria-hidden /> Nothing selected
+          </span>
+        )}
+      </nav>
+      <div role="tree" aria-label="Hierarchy" className="rounded-apds border border-line bg-bg p-1">
+        {rows.map((r, i) => {
+          const id = r.node.id;
+          const selected = id === selectedId;
+          const dim = r.node.hidden || r.inheritedHidden;
+          return (
+            <div
+              key={id}
+              role="treeitem"
+              aria-level={r.depth + 1}
+              aria-selected={selected}
+              aria-expanded={r.hasChildren ? r.open : undefined}
+              tabIndex={selected || (!selectedId && i === 0) ? 0 : -1}
+              draggable={!r.node.locked && !r.inheritedLocked}
+              onKeyDown={(e) => onKey(e, i)}
+              onClick={() => onSelect?.(id)}
+              onDragStart={(e) => {
+                e.dataTransfer.setData('text/plain', id);
+                setDrag(id);
+              }}
+              onDragEnd={() => {
+                setDrag(null);
+                setDrop(null);
+              }}
+              onDragOver={(e) => {
+                if (!drag || drag === id) return;
+                e.preventDefault();
+                const box = e.currentTarget.getBoundingClientRect();
+                const y = (e.clientY - box.top) / box.height;
+                setDrop({ id, pos: y < 0.25 ? 'before' : y > 0.75 ? 'after' : 'inside' });
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                if (drag && drop) onChange(moveNode(nodes, drag, drop.id, drop.pos));
+                setDrag(null);
+                setDrop(null);
+              }}
+              style={{ paddingLeft: 4 + r.depth * 16 }}
+              className={cx(
+                'relative flex items-center gap-1 rounded-apds-sm py-0.5 pr-1 text-sm transition-colors',
+                'focus-visible:outline-2 focus-visible:outline-acc',
+                selected ? 'bg-acc/15 text-acc' : 'hover:bg-fg/5',
+                dim && 'opacity-50',
+                layers && r.depth > 0 && 'border-l border-line',
+                drop?.id === id && drop.pos === 'inside' && 'ring-2 ring-acc',
+                drop?.id === id && drop.pos === 'before' && 'border-t-2 border-t-acc',
+                drop?.id === id && drop.pos === 'after' && 'border-b-2 border-b-acc',
+              )}
+            >
+              {layers && toggles(r)}
+              {r.hasChildren ? (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  aria-label={r.open ? `Collapse ${r.node.label}` : `Expand ${r.node.label}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleOpen(id);
+                  }}
+                  className="inline-flex size-6 cursor-pointer items-center justify-center rounded-apds-sm border-0 bg-transparent text-inherit hover:text-acc"
+                >
+                  {r.open ? (
+                    <ChevronDown className="size-4" />
+                  ) : (
+                    <ChevronRight className="size-4" />
+                  )}
+                </button>
+              ) : (
+                <span className="size-6" aria-hidden />
+              )}
+              {layers && (
+                <GripVertical className="size-4 shrink-0 cursor-grab text-mute" aria-hidden />
+              )}
+              <span className="flex-1 truncate">{r.node.label}</span>
+              {!layers && toggles(r)}
+            </div>
+          );
+        })}
+        {rows.length === 0 && <p className="p-4 text-center text-sm text-mute">Nothing matches</p>}
+      </div>
+    </div>
+  );
+}
