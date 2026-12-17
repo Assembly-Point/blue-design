@@ -1,3 +1,17 @@
+/**
+ * Confirm.tsx: the "are you sure?" step before something destructive happens.
+ *
+ * Where it lives: packages/feedback. Apps use it before a delete or any action that cannot
+ * easily be undone. The APDS popup rules apply here: the primary action goes last, on the right.
+ *
+ * What it gives you: InlineConfirm asks inside the page, right where the button was, for
+ * small actions. ConfirmSheet asks in a Sheet (popup) for bigger ones with a longer message.
+ * Both take an optional word the person must type (for example the project name) before the
+ * confirm button activates. wordMatches() does that check, ignoring case and spaces.
+ *
+ * Worth knowing: when a word is required, the confirm button stays disabled until the typed
+ * word matches, so a stray click cannot confirm by accident. Pass the exact word, not a hint.
+ */
 import { Check, Trash2, Undo } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { Sheet } from './Sheet';

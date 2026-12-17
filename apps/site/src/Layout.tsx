@@ -1,8 +1,8 @@
 import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { ToastHost } from '@apds/feedback';
-import { LanguageSwitcher } from '@apds/i18n';
-import { Button, cn, SidePanel, ThemeToggle } from '@apds/ui';
+import { LanguageSwitcher, useLocale } from '@apds/i18n';
+import { Button, cn, Footer, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { ExternalLink, Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -18,6 +18,7 @@ export function Layout() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const drawer = useRef<HTMLElement>(null);
   const t = useSiteT();
+  const { locale } = useLocale();
 
   useEffect(() => {
     setOpen(false);
@@ -202,6 +203,12 @@ export function Layout() {
       >
         <div className="mx-auto max-w-[72rem]">
           <Outlet />
+          <Footer
+            className="mt-12"
+            lang={locale === 'fr' ? 'fr' : 'en'}
+            healthUrl="/design/api/health"
+            commitUrl="https://github.com/AldeRoberge/apds/commit/"
+          />
         </div>
       </main>
       <PaletteHost items={commands} placeholder={t('search.placeholder')} />

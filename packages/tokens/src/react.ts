@@ -1,6 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import { type BlueFilter, filterOpacity } from './blueFilter';
 import { createThemeStore, type Mode, resolveMode, type Store, type ThemeState } from './theme';
+import { installTimescale } from './timescale';
 import { createUnitsStore, type UnitsState } from './units';
 
 const browser = typeof window !== 'undefined';
@@ -11,6 +12,7 @@ export const themeStore: Store<ThemeState> = createThemeStore(
   browser ? document.documentElement : undefined,
 );
 export const unitsStore: Store<UnitsState> = createUnitsStore(storage);
+if (browser) installTimescale();
 
 function useStore<T>(store: Store<T>): T {
   return useSyncExternalStore(store.subscribe, store.get, store.get);

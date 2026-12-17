@@ -18,6 +18,7 @@ export default defineConfig({
       'apps/vetos/**/*.test.ts',
       'apps/builder/**/*.test.ts',
       'apps/demo/**/*.test.ts',
+      'apps/site/**/*.test.ts',
     ],
   },
 });

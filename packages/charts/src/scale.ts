@@ -6,7 +6,7 @@
  * the charts agree with each other and the tests can check them without a browser.
  * What it implements: linearScale (a value to a pixel, with an invert function for pointer hits),
  * bandScale (equal bands for bars), niceStep and niceTicks (1, 2 or 5 times a power of ten),
- * extent, nearestIndex (for the crosshair), stack (stacked series), formatCompact (1.2k, 3.4M),
+ * extent, nearestIndex (for the crosshair), stack (stacked series), formatCompact (short labels),
  * canvasBacking (the sharp size for a high-density canvas) and arcPath (the SVG path for a slice).
  * Gotcha: a zero-length domain is widened to 1 so the division never divides by zero.
  */

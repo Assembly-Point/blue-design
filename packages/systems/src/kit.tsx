@@ -1,3 +1,17 @@
+/**
+ * kit.tsx: the small shared building blocks (token helpers, a button, card styles) every system uses
+ *
+ * Context: the systems (assistant, save, map and so on) must look like one product. Rather than
+ * each system styling its own button and card, they all start from this kit, which reads only the
+ * APDS design tokens (--ap-* CSS variables), so a skin, dark mode or the yellow filter applies to
+ * every system at once.
+ * What it implements: tk(role) turns a short role name (panel, line, fg, mute, acc, acc-fg, bad) into
+ * the canonical token. frosted and card are the shared surface styles. Btn is the button: it always
+ * shows an icon, marks the pressed state with aria-pressed, and changes colour only on hover and press.
+ * pick() chooses the French or English side of a bilingual message set. VariantMeta is the shape every
+ * system's variants file follows (see variants.ts).
+ * Gotcha: a disabled Btn keeps its look but shows a not-allowed cursor and half opacity.
+ */
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 
 const ROLE: Record<string, string> = {
@@ -7,6 +21,7 @@ const ROLE: Record<string, string> = {
   mute: 'text-muted',
   acc: 'accent',
   'acc-fg': 'accent-text',
+  'acc-solid': 'accent-solid',
   bad: 'danger',
 };
 
@@ -21,7 +36,6 @@ export const frosted: CSSProperties = {
   WebkitBackdropFilter: 'blur(14px) saturate(1.3)',
   border: `1px solid ${tk('line')}`,
 };
-  'acc-solid': 'accent-solid',
 
 export const card: CSSProperties = {
   background: tk('panel'),

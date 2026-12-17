@@ -1,3 +1,17 @@
+/**
+ * shortcuts.ts: turns keyboard presses into canonical combos and maps them to commands
+ *
+ * Context: every APDS app offers the same keyboard shortcuts (Ctrl+K for the palette, Ctrl+Z for
+ * undo) and lets people rebind them. Browsers report the same key in different ways (Ctrl on
+ * Windows, Cmd on macOS, "Esc" or "Escape"), so this file first reduces every press to one spelling.
+ * What it implements: normalizeCombo() writes any combo in the canonical order mod, alt, shift, key,
+ * where "mod" stands for Ctrl or Cmd. eventToCombo() does the same for a real keyboard event, and
+ * returns null for a bare modifier press. createShortcutMap() and installShortcuts() bind combos to
+ * registry commands, and findConflicts() reports two commands sharing one combo, which the rebind
+ * panel shows.
+ * Gotcha: a shifted symbol such as "?" already carries its shift in the character, so "shift" is
+ * not added in front of it.
+ */
 import type { CommandRegistry } from './registry';
 
 /** Canonical combo: modifiers in the order mod, alt, shift, then the lowercase key. "mod" is Ctrl or Cmd. */

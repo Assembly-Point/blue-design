@@ -1,3 +1,15 @@
+/**
+ * AudioMixer.tsx: the volume mixer for an app's sound buses (music, effects, voice and so on).
+ *
+ * Context: APDS apps with sound expose one mixer in Settings, so a user can set each part of the
+ * audio to its own level and mute it. The mixer state is saved between visits by mixer.ts.
+ * What it implements: useMixer (loads the saved state for the given buses, saves on each change and
+ * tells the app through onChange), MixerStrips (one vertical fader per bus with a master strip) and
+ * MixerList (the same controls as a plain list for narrow screens). Each bus has a mute button with
+ * an icon, not only a colour.
+ * Gotcha: the bus ids decide what is saved. Renaming a bus loses its saved volume, because the
+ * stored state is keyed by id.
+ */
 import { Music, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useT } from './messages';

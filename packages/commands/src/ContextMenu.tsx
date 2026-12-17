@@ -1,3 +1,18 @@
+/**
+ * ContextMenu.tsx: the right-click, long-press and three-dot menus, drawn in three shapes
+ *
+ * Context: APDS promises right-click menus on desktop and a comfortable equivalent on touch. The
+ * same list of actions (from the command registry, see logic.ts) must open as a floating menu at
+ * the pointer, as a bottom sheet on a phone, or as a visible three-dot button for people who
+ * cannot discover a right-click. This file draws all three from the same MenuItem list.
+ * What it implements: useContextMenu() handles the open state and the trigger (pointer position
+ * or long press). FloatingMenu is placed with clampToViewport so it never leaves the screen, and it
+ * uses roving focus with arrow keys, opens submenus, and returns focus to the opener on Escape.
+ * SheetMenu is the full-width phone variant, and KebabMenu is the inline three-dot button. MenuList
+ * draws the rows, and Kbd shows a shortcut in the platform's own keys (Cmd on Mac, Ctrl elsewhere).
+ * Gotcha: a row marked danger is drawn in the danger colour, and a disabled row stays visible but
+ * cannot be chosen.
+ */
 import { ChevronRight, EllipsisVertical } from 'lucide-react';
 import {
   type CSSProperties,

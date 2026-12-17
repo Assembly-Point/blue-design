@@ -8,7 +8,7 @@
  * step (one tick of forces), settle (runs ticks until the layout is still or a tick limit is hit),
  * and neighbours (the ids linked to a node, used for highlighting).
  * Why deterministic: the same input always gives the same picture, which keeps demos, tests and
- * screenshots stable. No DOM is touched, so the file runs in tests and in a worker.
+ * screenshots stable. No DOM is touched, so the file runs in plain tests.
  * Gotcha: a pinned body (fixed) keeps its position while being dragged.
  */
 /** Small deterministic force simulation: repulsion, springs, centring, damping. No DOM. */

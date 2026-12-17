@@ -2,6 +2,22 @@ import { rank } from '@apds/commands';
 
 export const SECTION_IDS = [
   'appearance',
+  'profile',
+  'performance',
+  'language',
+  'audio',
+  'shortcuts',
+  'security',
+  'data',
+  'experimental',
+  'debug',
+  'about',
+] as const;
+export type SectionId = (typeof SECTION_IDS)[number];
+
+/** Sections the shell draws itself. The others only show when the app supplies their content. */
+const BUILT_IN: readonly SectionId[] = [
+  'appearance',
   'performance',
   'language',
   'shortcuts',
@@ -9,8 +25,12 @@ export const SECTION_IDS = [
   'experimental',
   'debug',
   'about',
-] as const;
-export type SectionId = (typeof SECTION_IDS)[number];
+];
+
+/** Sections to show in the nav, in SECTION_IDS order. `provided` lists sections an app filled in. */
+export function availableSections(provided: readonly string[]): SectionId[] {
+  return SECTION_IDS.filter((id) => BUILT_IN.includes(id) || provided.includes(id));
+}
 
 export const isSection = (s: string | null | undefined): s is SectionId =>
   SECTION_IDS.includes(s as SectionId);

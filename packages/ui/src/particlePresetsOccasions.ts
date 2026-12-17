@@ -54,7 +54,7 @@ function petal(
     gy: 20,
     drag: 1.2,
     life,
-    size: rand(9, 15),
+    size: rand(13, 21),
     endSize: 0.8,
     rot: rand(0, 6.28),
     vr: rand(-2, 2),
@@ -82,7 +82,7 @@ function leaf(
     gy: 55,
     drag: 1.4,
     life,
-    size: rand(16, 26),
+    size: rand(20, 32),
     endSize: 0.9,
     rot: rand(0, 6.28),
     vr: rand(-3, 3),
@@ -161,7 +161,7 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
       }
     },
     ambient: {
-      rate: (w, h) => (w * h) / 42000,
+      rate: (w, h) => (w * h) / 15000,
       warm: 12,
       spawn: (e, w) => {
         const vy = rand(30, 70);
@@ -180,7 +180,7 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
       }
     },
     ambient: {
-      rate: (w, h) => (w * h) / 52000,
+      rate: (w, h) => (w * h) / 22000,
       warm: 14,
       spawn: (e, w) => {
         const vy = rand(40, 90);
@@ -206,7 +206,7 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
           sway: 40,
           swayF: rand(2, 4),
           shape: 'bat',
-          color: '#1a0f2b',
+          color: '#5a3a8a',
         });
       }
       for (let i = 0; i < n(14, k); i++) {
@@ -219,14 +219,14 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
           vy: Math.sin(a) * v,
           drag: 1.2,
           life: rand(1.6, 2.8),
-          size: rand(22, 48),
+          size: rand(16, 32),
           shape: 'glow',
           color: pick(GLOW),
         });
       }
     },
     ambient: {
-      rate: (w, h) => (w * h) / 38000,
+      rate: (w, h) => (w * h) / 30000,
       warm: 8,
       spawn: (e, w, h) => {
         if (Math.random() < 0.18) {
@@ -241,7 +241,7 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
             sway: rand(25, 50),
             swayF: rand(1.5, 3),
             shape: 'bat',
-            color: '#1a0f2b',
+            color: '#5a3a8a',
           });
           return;
         }
@@ -251,7 +251,7 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
           vx: rand(-10, 10),
           vy: rand(-14, -4),
           life: rand(4, 8),
-          size: rand(30, 70),
+          size: rand(18, 40),
           sway: rand(8, 20),
           swayF: rand(0.5, 1.2),
           shape: 'glow',

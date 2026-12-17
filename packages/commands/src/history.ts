@@ -1,3 +1,16 @@
+/**
+ * history.ts: a pure undo and redo stack with labelled steps, plus a timeline and a diff helper
+ *
+ * Context: the editors and the builder in APDS let people undo, redo and look back at earlier
+ * versions. This file keeps that logic free of React: the history is plain data, and each change
+ * is a whole new state, so jumping back is just picking an older one.
+ * What it implements: createHistory() starts a stack from an initial state. pushState() records a
+ * new state with a label, clears the redo branch, caps the past at 100 steps, and ignores a state
+ * equal to the current one. undo, redo and jumpTo move through the stack. timeline() lists the
+ * steps for a history panel, filterEntries() narrows them, and diffLines() compares two texts line
+ * by line for the DiffView.
+ * Gotcha: states are stored by reference, so pass immutable values (or a custom equality) to pushState.
+ */
 export interface HistoryEntry<T> {
   id: number;
   label: string;

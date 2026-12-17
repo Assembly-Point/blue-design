@@ -19,6 +19,8 @@ export interface UrlState {
   component: string;
   layer: string;
   undecided: boolean;
+  /** Also list components that have a single variant (nothing to compare). Off by default. */
+  single: boolean;
   mode: 'light' | 'dark' | 'auto';
   skin: string;
   scale: number;
@@ -38,6 +40,7 @@ export function parseUrl(search: string): UrlState {
     component: p.get('c') ?? '',
     layer: p.get('layer') ?? '',
     undecided: p.get('undecided') === '1',
+    single: p.get('single') === '1',
     mode: pick(p.get('mode'), ['light', 'dark', 'auto'], 'auto'),
     skin: pick(p.get('skin'), SKINS, 'default'),
     scale: (SCALES as readonly number[]).includes(scale) ? scale : 100,
@@ -57,6 +60,7 @@ export function buildSearch(s: UrlState): string {
   put('c', s.component, '');
   put('layer', s.layer, '');
   put('undecided', s.undecided ? '1' : '', '');
+  put('single', s.single ? '1' : '', '');
   put('mode', s.mode, DEFAULTS.mode);
   put('skin', s.skin, DEFAULTS.skin);
   put('scale', String(s.scale), String(DEFAULTS.scale));

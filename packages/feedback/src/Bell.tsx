@@ -1,3 +1,17 @@
+/**
+ * Bell.tsx: the notification bell and its inbox, the place where a person reads what happened.
+ *
+ * Where it lives: packages/feedback. Every app puts <NotificationBell /> in its header. It
+ * reads the notification store (store.ts) and the filter rules of inbox.ts.
+ *
+ * What it gives you: a bell with an unread count, opened as a popover (small, next to the
+ * bell) or as a full panel (the variant prop). Inside: search with highlighted matches, filters
+ * (all, unread, by level), mark one or all as read, and "Open" to follow a notification's
+ * href. Matching uses fuzzyMatch and highlightRuns from @apds/commands.
+ *
+ * Worth knowing: labels come from MSG in messages.ts, so the inbox follows the page language
+ * (fr or en). Empty and no-result states have their own copy, and the list stays usable on phones.
+ */
 import { highlightRuns } from '@apds/commands';
 import {
   Bell as BellIcon,

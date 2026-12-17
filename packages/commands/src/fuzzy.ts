@@ -1,3 +1,17 @@
+/**
+ * fuzzy.ts: forgiving search for the palette and the search box (accents, typos, partial words)
+ *
+ * Context: people type "reglages" and expect "Réglages", or "sauvgarder" and expect "Sauvegarder".
+ * The palette, SearchBox and roadmap search all need that tolerance, and they need the same rules,
+ * so the matching lives here once. Results are ranked, and the matched characters are returned so
+ * the UI can bold them (see HighlightText).
+ * What it implements: fold() removes accents and lowercases text while keeping one output character
+ * per input character, so highlight indices still line up. editDistance() is a Damerau-Levenshtein
+ * distance, where swapping two neighbouring letters counts as a single typo. fuzzyMatch() scores one
+ * text against a query, and rank() sorts a list of items by that score. highlightRuns() turns the
+ * matched indices into text runs to render.
+ * Gotcha: the indices refer to the original text, not the folded one, which is why fold keeps lengths.
+ */
 export interface Match {
   score: number;
   /** Indices in the original text to highlight. */

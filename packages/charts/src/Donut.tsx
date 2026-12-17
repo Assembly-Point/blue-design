@@ -7,7 +7,7 @@
  * slice under the pointer or focus in the centre. The half option draws a gauge-style semicircle
  * for compact cards. sliceAngles is the pure part: it turns values into angles, ignores zero and
  * negative values, and keeps a small gap between slices.
- * Gotcha: when every value is zero, sliceAngles returns empty arcs, so the ring is blank by design.
+ * Gotcha: when every value is zero, sliceAngles gives no arc, so no slices are drawn.
  */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { useState } from 'react';

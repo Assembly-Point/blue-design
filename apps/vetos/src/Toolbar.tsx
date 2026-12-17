@@ -158,6 +158,14 @@ export function Toolbar({
       >
         {say('undecided')}
       </Button>
+      <Button
+        className="v-chip"
+        icon={<Layers size={px} aria-hidden="true" />}
+        aria-pressed={ui.single}
+        onClick={() => set({ single: !ui.single })}
+      >
+        {say('singles')}
+      </Button>
     </div>
   );
 }

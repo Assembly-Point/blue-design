@@ -1,3 +1,13 @@
+/**
+ * SheetTable.tsx: the spreadsheet look of a data table: A1 cell references, row numbers, a formula bar.
+ *
+ * Context: some users think in spreadsheets, so @apds/data offers this variant of the same table
+ * (see DataTable.tsx and use-data-table.ts) for lists that people want to calculate over.
+ * What it implements: SheetTable shows the columns as letters and the rows as numbers, lets the
+ * user select a cell and edit it in a formula bar, and scrolls through the rows with the same
+ * windowing as the main table. A value that starts with = is evaluated when it is committed,
+ * with evalFormula from table-model.ts, which reads the numbers of other cells by reference.
+ */
 import { Check, Sigma, X } from 'lucide-react';
 import { useState } from 'react';
 import { ROW_H, TableToolbar, useVirtual } from './DataTable';

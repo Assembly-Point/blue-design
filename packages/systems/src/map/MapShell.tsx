@@ -1,3 +1,17 @@
+/**
+ * MapShell.tsx: the interactive map view: layers by category, a selected event, previous and next
+ *
+ * Context: some APDS apps show places on a map (events, sites, routes). This is the map screen they
+ * share: a basemap, one layer per category that can be switched on and off, and a card for the chosen
+ * event with previous and next buttons. The map engine (MapLibre) is loaded here, and the decisions
+ * (what to draw, what changed, which event is on top) come from model.ts, so they can be tested alone.
+ * What it implements: MapShell creates the map once, then uses diffLayers() so that a category change
+ * only touches the layers that actually changed, and the rest keep their GPU state. A click picks the
+ * topmost feature (pickTopmost). The selected event is written to the URL (withEventParam), so a link
+ * opens the same place, and readEventParam restores it on load. Loading and error states are shown as
+ * text, and every string comes from mapMessages in French and English.
+ * Gotcha: MapLibre needs a browser, so this file must not render during server rendering.
+ */
 import { ChevronLeft, ChevronRight, Layers, MapPin, X } from 'lucide-react';
 import type maplibregl from 'maplibre-gl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';

@@ -1,4 +1,17 @@
-/** Pure workflow model: no DOM, no network. Typed pins, cycle-checked wires. */
+/**
+ * model.ts: the pure data model of an automation (nodes, wires, pin types, levels) with no UI and no network
+ *
+ * Context: an automation is a graph. Before anything runs or is drawn, the app must know which
+ * nodes exist, which outputs can connect to which inputs, and whether the graph has a loop. This file
+ * answers those questions with plain data, so it can be tested without a browser.
+ * What it implements: NodeDef describes a kind of node (its category: trigger, logic or action, and the
+ * data type it takes and gives, such as Message, Text or Task). Workflow, WfNode and WfEdge hold one
+ * automation. createRegistry() indexes the available node kinds, and demoNodes is a small example
+ * catalog that apps replace with their own. makeNode() and connect() build the graph, and connect()
+ * refuses a wire that would create a cycle or join incompatible types. levels() groups nodes into
+ * layers of node ids, which is the order the graph is drawn in.
+ * Gotcha: triggers have no input type, so nothing can be wired into them.
+ */
 export type DataType = 'Message' | 'Text' | 'Task' | 'Any';
 export type NodeCategory = 'trigger' | 'logic' | 'action';
 

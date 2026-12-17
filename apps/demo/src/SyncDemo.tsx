@@ -1,3 +1,16 @@
+/**
+ * SyncDemo.tsx: an offline-first to-do list, the proof page for "works without a network".
+ *
+ * Where it lives: apps/demo/src, the /design/demo/sync route. It reads and writes the shared
+ * itemsStore from store.ts, the one list the whole demo uses.
+ * Problem: users add, edit and delete while on a train or a bad connection. Changes must be saved
+ * at once, shown at once, and sent to the server when it is back, with a clear undo if a delete
+ * was a mistake.
+ * What it does: lists items, lets you add, rename and delete them, and shows an online or offline
+ * badge. Deletes wait a few seconds in UndoQueue before they really happen, so Undo can stop them.
+ * The server push runs in useServerSync, which retries when the connection returns.
+ * Gotcha: a change the server rejects is rolled back and announced, so nothing silently disappears.
+ */
 import type { Item } from '@apds/core/schemas';
 import { Button, cn, Input } from '@apds/ui';
 import { useQuery } from '@tanstack/react-query';
@@ -16,6 +29,7 @@ import {
   X,
 } from 'lucide-react';
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { SaveBackup } from './SaveBackup';
 import { itemsStore, useItems } from './store';
 import { UndoQueue } from './undoQueue';
 

@@ -1,3 +1,14 @@
+/**
+ * Scene3D.tsx: the full 3D gallery page at /design/demo/3d, one scene per @apds/three variant.
+ *
+ * Where it lives: apps/demo/src, a lazy route in router.tsx. It is the big sibling of Spinner3D,
+ * which is a single preview inside the Showcase.
+ * Problem: each 3D variant must look right with the shared lighting, shadows, ambient occlusion
+ * and quality tiers. Reviewers need to pick a variant and see it at full size.
+ * What it does: lists every variant from @apds/three as a button and renders the chosen one in a
+ * Scene. The choice is saved in the URL (?v=...), so a link opens the same variant.
+ * Gotcha: an unknown ?v= value falls back to the first variant instead of showing an error.
+ */
 import { variants } from '@apds/three';
 import { useState } from 'react';
 

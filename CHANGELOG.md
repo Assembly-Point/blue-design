@@ -1,8 +1,14 @@
 # Changelog
 
 ## 2026-12-17
-- Dev servers have a Live / Stable toggle (top right, `?stable=1`): Stable freezes hot reload and hides broken builds until you click Refresh.
-  fr: Les serveurs de dev ont un bouton Direct / Stable (en haut à droite, `?stable=1`) : Stable fige le rechargement à chaud et masque les builds cassés jusqu’à ce que vous cliquiez sur Actualiser.
+- Particles: five nature presets (rain with splashes, shooting stars, aurora, golden dust, lightning), each as a burst or a continuous mood.
+  fr: Particules : cinq effets de nature (pluie avec éclaboussures, étoiles filantes, aurore, poussière dorée, éclair), chacun en rafale ou en ambiance continue.
+- Entity data can now sync: local edits are recorded as upserts and removes, and a batch of changes is applied with full validation (a bad change leaves the data untouched).
+  fr: Les données d’entités peuvent maintenant se synchroniser : les modifications locales sont enregistrées (ajouts, mises à jour, suppressions) et un lot de changements s'applique avec validation complète (un changement invalide laisse les données intactes).
+- First-run onboarding: welcome, language, appearance and a closing step (fr and en), opened once per session until finished or skipped; the splash bar can show known progress and stays static under reduced motion.
+  fr: Premier lancement : bienvenue, langue, apparence puis une étape de fin (fr et en), ouvert une fois par session jusqu’à ce qu’on le termine ou le passe ; la barre de démarrage peut montrer une progression connue et reste fixe avec le mouvement réduit.
+- Files: the API has a storage route (/design/api/files) to upload, download and delete files; it answers 503 "storage not configured" until the FILES bucket is bound.
+  fr: Fichiers : l'API a une route de stockage (/design/api/files) pour téléverser, télécharger et supprimer des fichiers ; elle répond 503 « storage not configured » tant que le bucket FILES n'est pas lié.
 - Vetos now shows one design at a time with a short explanation, big Keep, Veto and Maybe buttons that stay in view, and moves to the next undecided one; display options are in a Display popup and comments are optional.
   fr: Vetos montre un design à la fois avec une courte explication, de grands boutons Garder, Veto et Peut-être toujours visibles, et passe au suivant sans décision; les options d’affichage sont dans une fenêtre Affichage et les commentaires sont facultatifs.
 - Footer component with build version, time since build, commit and live app status.

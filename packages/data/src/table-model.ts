@@ -1,3 +1,15 @@
+/**
+ * table-model.ts: the pure rules of the data tables: sort, filter, group, columns and the URL.
+ *
+ * Context: every table in @apds/data (DataTable, CardGrid, SheetTable) runs on these rules, so
+ * they behave the same everywhere and can be tested without a browser.
+ * What it implements: the Column type (id, header, how to read a value, its type, whether it can
+ * sort or be edited), compareValues (blanks last, numbers as numbers, text naturally), sorting and
+ * filtering, the display list (rows with group headers), virtualWindow (which rows are on screen),
+ * saved column preferences (order, widths, visibility, reconciled when columns change), and the
+ * encoding of sort, search and filters into URL parameters so a link restores the view.
+ * Gotcha: URL and saved preferences are keyed by the table id, so renaming a table id resets them.
+ */
 export type SortDir = 'asc' | 'desc';
 export interface SortState {
   col: string;

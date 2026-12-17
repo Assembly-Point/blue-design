@@ -1,3 +1,15 @@
+/**
+ * IssuesDemo.tsx: a small ticket list that proves the list pattern works in French and English.
+ *
+ * Where it lives: apps/demo/src, one section of the Showcase page.
+ * Problem: most apps end up with a list you can filter, search and step through with the keyboard.
+ * Getting it right (labels, plural counts, empty state) in two languages is the thing that breaks.
+ * What it does: filters tickets by status (all, todo, doing, done), searches them, and shows a count
+ * and an empty message. Every string goes through defineMessages, so the French and English text
+ * are checked together.
+ * Gotcha: the default language is French (the product's first language), so add the English
+ * string in the same defineMessages call or the English page will show a missing key.
+ */
 import { createI18n, defineMessages } from '@apds/i18n';
 import { Button, cn } from '@apds/ui';
 import { Circle, CircleCheck, CircleDot, Search } from 'lucide-react';

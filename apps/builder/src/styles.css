@@ -494,3 +494,25 @@ kbd {
     animation: none;
   }
 }
+
+/* Press feedback: colour only, never size. */
+.ab-toolbar button:active:not(:disabled),
+.ab-select:active {
+  background: color-mix(in srgb, var(--ap-acc, #2f81f7) 25%, var(--ap-bg, #0d1117));
+}
+.ab-item:active {
+  background: color-mix(in srgb, var(--ap-acc, #2f81f7) 20%, transparent);
+}
+.ab-icon-btn:active {
+  background: color-mix(in srgb, currentColor 28%, transparent);
+}
+.ab-menu button:active:not(:disabled) {
+  filter: brightness(0.85);
+}
+.ab-toolbar button:focus-visible,
+.ab-icon-btn:focus-visible,
+.ab-item:focus-visible,
+.ab-menu button:focus-visible {
+  outline: 2px solid var(--ap-acc, #2f81f7);
+  outline-offset: 1px;
+}
