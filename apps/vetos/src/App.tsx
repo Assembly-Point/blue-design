@@ -10,8 +10,9 @@
  * Gotcha: every choice (view, filter, language, frame) lives in the URL through url.ts, so a link
  * restores exactly what was on screen.
  */
-import { type PaletteItem, SpotlightPalette } from '@apds/commands';
+
 import { EconomyButton } from '@apds/adaptive';
+import { type PaletteItem, SpotlightPalette } from '@apds/commands';
 import { Button, cn, Dialog, Footer, SidePanel, type SidePanelNode } from '@apds/ui';
 import {
   collectVariants,
@@ -37,6 +38,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCtrlKToggle, useMobileMenuDismiss } from './appHooks';
 import { Changelog } from './Changelog';
 import { CrossApp } from './CrossApp';
 import { CROSS_QUESTIONS } from './crossQuestions';
@@ -64,31 +66,8 @@ export function App() {
   const [display, setDisplay] = useState(false);
   const [menu, setMenu] = useState(false);
   const drawer = useRef<HTMLElement>(null);
-  // Window capture runs before the Ctrl+K listeners of the palette variants shown in the gallery,
-  // so only this palette opens.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        e.stopPropagation();
-        setPalette((o) => !o);
-      }
-    };
-    addEventListener('keydown', onKey, true);
-    return () => removeEventListener('keydown', onKey, true);
-  }, []);
-  useEffect(() => {
-    if (!menu) return;
-    const wide = window.matchMedia('(min-width: 768px)');
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
-    const onWide = () => wide.matches && setMenu(false);
-    addEventListener('keydown', onKey);
-    wide.addEventListener('change', onWide);
-    return () => {
-      removeEventListener('keydown', onKey);
-      wide.removeEventListener('change', onWide);
-    };
-  }, [menu]);
+  useCtrlKToggle(setPalette);
+  useMobileMenuDismiss(menu, setMenu);
   const decisions = useVetos((s) => s.decisions);
   const sync = useVetos((s) => s.sync);
   const decide = useVetos((s) => s.decide);
