@@ -13,6 +13,8 @@
 - New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
   fr: Nouvelles pièces communes de formulaire et de retour : une case à cocher, un champ de texte multiligne avec compteur de caractères, une alerte en quatre tons et un squelette de chargement.
 
+- Node editor model: pins can have types (a wire between different types is refused with a reason), nodes can be grouped, and the graph can report problems (loops, missing pins, unwired inputs) before you run it.
+  fr: Modèle de l’éditeur de nœuds : les broches peuvent avoir un type (un fil entre types différents est refusé avec une raison), les nœuds peuvent être regroupés, et le graphe peut signaler ses problèmes (boucles, broches absentes, entrées sans fil) avant l’exécution.
 - The glass style now blurs the panels behind it: the Appearance panel is frosted, not see-through, so its text is easy to read.
   fr: Le style verre floute maintenant ce qui se trouve derrière les panneaux : le panneau Apparence est givré, et non transparent, donc son texte se lit facilement.
 - Timeline bars can be dragged to move a task or dragged by their edges to resize it, snapping to whole days. With a bar focused, arrow keys move it one day and Shift plus arrows resize it.
