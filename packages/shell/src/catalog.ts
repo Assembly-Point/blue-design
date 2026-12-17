@@ -55,6 +55,7 @@ export const shellMessages = registerCatalog(
       'Shell.Update.Later.Action': 'Plus tard',
       'Shell.Update.WhatsNew.Title': 'Nouveautés',
       'Shell.Update.Changelog.Action': 'Journal des changements',
+      'Shell.Update.Unsaved.Confirm': 'Du travail non enregistré sera perdu. Recharger quand même?',
       'Shell.Ci.Status.Queued': 'En file',
       'Shell.Ci.Status.Running': 'En cours',
       'Shell.Ci.Status.Done': 'Terminé',
@@ -109,6 +110,12 @@ export const shellMessages = registerCatalog(
       'Menu.Settings.Security.Failed.Error': 'Action impossible, réessayez.',
       'Menu.Settings.Security.Consent.Shared':
         'Google partage avec cette app : votre nom, votre courriel et votre photo de profil. Rien d’autre.',
+      'Menu.Settings.Security.Delete.Action': 'Supprimer le compte',
+      'Menu.Settings.Security.Delete.Title': 'Supprimer le compte',
+      'Menu.Settings.Security.Delete.Description':
+        'Vos sessions et votre profil seront effacés. Cette action est définitive.',
+      'Menu.Settings.Security.Delete.Confirm.Label': 'Tapez le mot ci-dessous pour confirmer :',
+      'Menu.Settings.Security.Delete.Confirm.Action': 'Supprimer définitivement',
       'Menu.Settings.Profile.Title': 'Profil',
       'Menu.Settings.Reset.Action': 'Réinitialiser cette section',
       'Shell.Undo.Action': 'Annuler',
@@ -180,6 +187,7 @@ export const shellMessages = registerCatalog(
       'Shell.Update.Later.Action': 'Later',
       'Shell.Update.WhatsNew.Title': 'What’s new',
       'Shell.Update.Changelog.Action': 'Changelog',
+      'Shell.Update.Unsaved.Confirm': 'Unsaved work will be lost. Reload anyway?',
       'Shell.Ci.Status.Queued': 'Queued',
       'Shell.Ci.Status.Running': 'Running',
       'Shell.Ci.Status.Done': 'Done',
@@ -231,6 +239,12 @@ export const shellMessages = registerCatalog(
       'Menu.Settings.Security.Failed.Error': 'That did not work, try again.',
       'Menu.Settings.Security.Consent.Shared':
         'Google shares with this app: your name, email address and profile picture. Nothing else.',
+      'Menu.Settings.Security.Delete.Action': 'Delete account',
+      'Menu.Settings.Security.Delete.Title': 'Delete account',
+      'Menu.Settings.Security.Delete.Description':
+        'Your sessions and your profile will be erased. This cannot be undone.',
+      'Menu.Settings.Security.Delete.Confirm.Label': 'Type the word below to confirm:',
+      'Menu.Settings.Security.Delete.Confirm.Action': 'Delete permanently',
       'Menu.Settings.Profile.Title': 'Profile',
       'Menu.Settings.Reset.Action': 'Reset this section',
       'Shell.Undo.Action': 'Undo',

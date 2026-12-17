@@ -1,7 +1,8 @@
 import { idbKeyValue } from '@apds/core/storage';
 import { useLocale } from '@apds/i18n';
+import { registerUnsavedGuard } from '@apds/shell';
 import { BackupPanel, createCloudTarget, createIdbTarget, createSaveManager } from '@apds/systems';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { itemsStore } from './store';
 
 const DOC_ID = 'demo-items';
@@ -35,10 +36,16 @@ export function SaveBackup() {
     [],
   );
 
-  const backup = useCallback(
-    () => void manager.save({ id: DOC_ID, name: DOC_ID, data: snapshot(), updatedAt: Date.now() }),
-    [manager],
-  );
+  /** True from the first edit until a save completes, so a reload asks before losing the list. */
+  const unsaved = useRef(false);
+
+  const backup = useCallback(async () => {
+    const data = snapshot();
+    await manager.save({ id: DOC_ID, name: DOC_ID, data, updatedAt: Date.now() });
+    if (snapshot() === data) unsaved.current = false;
+  }, [manager]);
+
+  useEffect(() => registerUnsavedGuard(() => unsaved.current), []);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -55,6 +62,7 @@ export function SaveBackup() {
         }
       }
       unsubscribe = itemsStore.subscribe(() => {
+        unsaved.current = true;
         clearTimeout(timer);
         timer = setTimeout(backup, AUTOSAVE_MS);
       });
