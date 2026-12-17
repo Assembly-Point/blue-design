@@ -16,9 +16,12 @@ export {
 export { format, placeholders, type Values } from './format';
 export { DEFAULT_LOCALE, isLocale, LOCALES, type Locale, matchLocale } from './locale';
 export {
+  assertCatalog,
   assertParity,
   type Catalog,
   defineMessages,
+  type KeyIssue,
+  keyIssues,
   type Messages,
   parityIssues,
   registerCatalog,

@@ -102,6 +102,53 @@ export function parityIssues(messages: Messages): ParityIssue[] {
   return issues;
 }
 
+/** `Area.Section.Item.Part`: PascalCase segments, at least two, at most six. */
+const KEY_PATTERN = /^[A-Z][A-Za-z0-9]*(\.[A-Z][A-Za-z0-9]*){1,5}$/;
+
+export interface KeyIssue {
+  key: string;
+  problem: 'bad-shape' | 'wrong-root' | 'leaf-and-parent';
+  detail?: string;
+}
+
+/**
+ * Key-naming rules (see the README): PascalCase dotted path, every key under the
+ * module's root namespace, and no key that is also the parent of another
+ * (`Menu.Settings` next to `Menu.Settings.Title`).
+ */
+export function keyIssues(messages: Messages, root?: string | readonly string[]): KeyIssue[] {
+  const roots = root === undefined ? [] : [root].flat();
+  const issues: KeyIssue[] = [];
+  const keys = Object.keys(messages.fr).sort();
+  const all = new Set(keys);
+  for (const key of keys) {
+    if (!KEY_PATTERN.test(key)) {
+      issues.push({ key, problem: 'bad-shape', detail: 'expected Area.Section.Item (PascalCase)' });
+      continue;
+    }
+    if (roots.length && !roots.includes(key.split('.')[0] ?? '')) {
+      issues.push({ key, problem: 'wrong-root', detail: `expected root ${roots.join(' or ')}` });
+    }
+    const parts = key.split('.');
+    for (let i = 1; i < parts.length; i++) {
+      const parent = parts.slice(0, i).join('.');
+      if (all.has(parent)) issues.push({ key: parent, problem: 'leaf-and-parent', detail: key });
+    }
+  }
+  return issues;
+}
+
+/** Parity plus key naming in one call: the one-line test every module ships. */
+export function assertCatalog(messages: Messages, root?: string | readonly string[]): void {
+  assertParity(messages);
+  const issues = keyIssues(messages, root);
+  if (issues.length) {
+    throw new Error(
+      `i18n keys failed:\n${issues.map((i) => `  ${i.key}: ${i.problem} ${i.detail ?? ''}`).join('\n')}`,
+    );
+  }
+}
+
 /** Throws a readable error listing every parity problem. */
 export function assertParity(messages: Messages): void {
   const issues = parityIssues(messages);

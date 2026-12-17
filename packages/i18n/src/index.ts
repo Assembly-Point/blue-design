@@ -33,9 +33,12 @@ export {
   URL_PARAM,
 } from './locale';
 export {
+  assertCatalog,
   assertParity,
   type Catalog,
   defineMessages,
+  type KeyIssue,
+  keyIssues,
   type Messages,
   type ParityIssue,
   parityIssues,
