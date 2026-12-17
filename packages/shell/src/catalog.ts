@@ -76,7 +76,7 @@ export const shellMessages = registerCatalog(
         'Un fichier JSON avec toutes vos données sur cet appareil.',
       'Menu.Settings.Data.Export.Download.Action': 'Télécharger',
       'Menu.Settings.Data.Delete.Title': 'Supprimer mes données',
-      'Menu.Settings.Data.Delete.WillRemove': 'Seront effacés :',
+      'Menu.Settings.Data.Delete.WillRemove': 'Seront effacés :',
       'Menu.Settings.Data.Delete.Description':
         'Efface toutes vos données sur cet appareil. Cette action est définitive.',
       'Menu.Settings.Data.Delete.Confirm.Action': 'Tout supprimer',
@@ -114,7 +114,7 @@ export const shellMessages = registerCatalog(
       'Menu.Settings.Security.Delete.Title': 'Supprimer le compte',
       'Menu.Settings.Security.Delete.Description':
         'Vos sessions et votre profil seront effacés. Cette action est définitive.',
-      'Menu.Settings.Security.Delete.Confirm.Label': 'Tapez le mot ci-dessous pour confirmer :',
+      'Menu.Settings.Security.Delete.Confirm.Label': 'Tapez le mot ci-dessous pour confirmer :',
       'Menu.Settings.Security.Delete.Confirm.Action': 'Supprimer définitivement',
       'Menu.Settings.Profile.Title': 'Profil',
       'Menu.Settings.Reset.Action': 'Réinitialiser cette section',

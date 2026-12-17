@@ -42,7 +42,7 @@ const page = (titleFr: string, titleEn: string, descFr: string, descEn: string):
 /** Hand-written copy for every route in scripts/routes.mjs. Titles are unique, so each page gets its own card. */
 const PAGE_COPY: Record<string, PageCopy> = {
   '': page(
-    'Assembly Point Design System',
+    'Assembly Point : système de design',
     'Assembly Point Design System',
     SITE_DESCRIPTION.fr,
     SITE_DESCRIPTION.en,
