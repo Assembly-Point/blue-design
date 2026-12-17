@@ -1,5 +1,8 @@
 # Changelog
 
+- New splash screen component (`SplashScreen`) from Card Studio, with a list of loading steps and their state, a progress bar, and a retry hint when the app starts slowly.
+  fr: Nouveau composant d’écran de démarrage (`SplashScreen`) venu de Card Studio, avec la liste des étapes de chargement et leur état, une barre de progression, et un bouton de reprise si le démarrage est lent.
+
 - The Roadmap now tracks the verification findings (accessibility, phone layout, link previews, French, voice chat) and shows mobile, French and link previews as in progress instead of done.
   fr: La feuille de route suit maintenant les constats de vérification (accessibilité, mobile, aperçus de liens, français, clavardage vocal) et affiche mobile, français et aperçus de liens comme en cours.
 

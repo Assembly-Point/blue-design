@@ -61,6 +61,12 @@ export {
   type SpinnerTone,
 } from './Spinner';
 export { SpinnerGallery } from './SpinnerGallery';
+export {
+  SplashScreen,
+  type SplashScreenProps,
+  type SplashStep,
+  type SplashStepState,
+} from './SplashScreen';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { Switch, type SwitchProps } from './Switch';
 export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';

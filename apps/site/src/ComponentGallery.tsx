@@ -16,7 +16,7 @@ import { useState } from 'react';
 const PACKAGES = [
   {
     pkg: '@apds/ui',
-    what: 'Button, Dropdown, Input, Switch, Slider, Dialog, SidePanel, SplitPane, Spinner, Glass, file drop zone',
+    what: 'Button, Dropdown, Input, Switch, Slider, Dialog, SidePanel, SplitPane, Spinner, Splash screen with loading steps, Glass, file drop zone',
     demo: '/design/demo/',
   },
   {
