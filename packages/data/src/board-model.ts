@@ -1,0 +1,94 @@
+/** What kanban and calendar draw: a thin projection of any entity. */
+export interface BoardItem {
+  id: string;
+  title: string;
+  /** Kanban column id. */
+  column?: string;
+  /** ISO date, YYYY-MM-DD. */
+  date?: string;
+  tone?: 'acc' | 'ok' | 'warn' | 'bad';
+}
+
+export function cardsByColumn(
+  items: readonly BoardItem[],
+  columns: readonly string[],
+): Record<string, BoardItem[]> {
+  const out: Record<string, BoardItem[]> = Object.fromEntries(columns.map((c) => [c, []]));
+  for (const it of items) out[it.column ?? columns[0] ?? '']?.push(it);
+  return out;
+}
+
+/** Move a card to a column, placed before `beforeId` or at the end. Order is the array order. */
+export function moveCard(
+  items: readonly BoardItem[],
+  id: string,
+  column: string,
+  beforeId?: string,
+): BoardItem[] {
+  const card = items.find((i) => i.id === id);
+  if (!card || id === beforeId) return [...items];
+  const rest = items.filter((i) => i.id !== id);
+  const moved = { ...card, column };
+  const at = beforeId ? rest.findIndex((i) => i.id === beforeId) : -1;
+  if (at >= 0) {
+    rest.splice(at, 0, moved);
+    return rest;
+  }
+  let last = -1;
+  rest.forEach((i, idx) => {
+    if (i.column === column) last = idx;
+  });
+  rest.splice(last >= 0 ? last + 1 : rest.length, 0, moved);
+  return rest;
+}
+
+export const isoDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+export function parseIso(s: string): Date {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1);
+}
+
+export function addDays(d: Date, n: number): Date {
+  const out = new Date(d);
+  out.setDate(out.getDate() + n);
+  return out;
+}
+
+/** Start of the week containing `d`; weekStart 0 = Sunday, 1 = Monday. */
+export function startOfWeek(d: Date, weekStart = 1): Date {
+  const diff = (d.getDay() - weekStart + 7) % 7;
+  return addDays(new Date(d.getFullYear(), d.getMonth(), d.getDate()), -diff);
+}
+
+export function weekDays(d: Date, weekStart = 1): Date[] {
+  const s = startOfWeek(d, weekStart);
+  return Array.from({ length: 7 }, (_, i) => addDays(s, i));
+}
+
+/** Weeks covering the month, each 7 days, only as many weeks as needed. */
+export function monthGrid(year: number, month: number, weekStart = 1): Date[][] {
+  const first = new Date(year, month, 1);
+  const last = new Date(year, month + 1, 0);
+  const start = startOfWeek(first, weekStart);
+  const weeks: Date[][] = [];
+  for (let d = start; d <= last || weeks.length === 0 || weeks[weeks.length - 1]?.length !== 7; ) {
+    const week = Array.from({ length: 7 }, (_, i) => addDays(d, i));
+    weeks.push(week);
+    d = addDays(d, 7);
+    if (d > last) break;
+  }
+  return weeks;
+}
+
+export function itemsByDay(items: readonly BoardItem[]): Map<string, BoardItem[]> {
+  const map = new Map<string, BoardItem[]>();
+  for (const it of items) {
+    if (!it.date) continue;
+    const list = map.get(it.date);
+    if (list) list.push(it);
+    else map.set(it.date, [it]);
+  }
+  return map;
+}

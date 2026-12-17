@@ -157,7 +157,7 @@ export function createWorld<C extends ComponentMap>(
 
 /** Re-render when the world changes; returns the entities matching the query. */
 export function useQuery<C extends ComponentMap>(world: World<C>, q?: Query<C>): Entity<C>[] {
-  const snapshot = useSyncExternalStore(world.subscribe, world.all);
+  const snapshot = useSyncExternalStore(world.subscribe, world.all, world.all);
   return runQuery(snapshot, q);
 }
 

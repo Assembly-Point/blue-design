@@ -12,9 +12,11 @@ import { drizzle } from 'drizzle-orm/d1';
 import { items } from './db/schema';
 import type { Env } from './env';
 import { tracing } from './otel';
+import { systemRoutes } from './routes/system';
 
 const app = new OpenAPIHono<{ Bindings: Env }>().basePath('/design/api');
 app.use('*', tracing());
+app.route('/', systemRoutes);
 
 const db = (env: Env) => drizzle(env.DB);
 const json = <S extends z.ZodType>(schema: S) => ({ content: { 'application/json': { schema } } });
