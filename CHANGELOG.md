@@ -1,5 +1,8 @@
 # Changelog
 
+- 3D demos have display layer buttons: textures, X-ray, wireframe, scene, lights, shadows and ambient occlusion.
+  fr: Les démos 3D ont des boutons de couches d’affichage : textures, rayons X, fil de fer, scène, lumières, ombres et occlusion ambiante.
+
 - The Roadmap now tracks the verification findings (accessibility, phone layout, link previews, French, voice chat) and shows mobile, French and link previews as in progress instead of done.
   fr: La feuille de route suit maintenant les constats de vérification (accessibilité, mobile, aperçus de liens, français, clavardage vocal) et affiche mobile, français et aperçus de liens comme en cours.
 

@@ -25,7 +25,12 @@ const frame = (h: number): React.CSSProperties => ({ height: h, position: 'relat
 export function SceneDemo({ stats }: { stats?: boolean }) {
   return (
     <div style={frame(280)}>
-      <Scene stats={stats} label="Assembly Point dot" camera={{ position: [0, 3, 8], fov: 45 }}>
+      <Scene
+        displayLayers
+        stats={stats}
+        label="Assembly Point dot"
+        camera={{ position: [0, 3, 8], fov: 45 }}
+      >
         <DotHero rings={2} />
       </Scene>
     </div>
@@ -36,6 +41,7 @@ export function HeroDemo({ kind }: { kind: 'dot' | 'fold' | 'hex' }) {
   return (
     <div style={frame(360)}>
       <Scene
+        displayLayers
         label={kind}
         camera={
           kind === 'hex'
@@ -71,6 +77,7 @@ export function HeroDemo({ kind }: { kind: 'dot' | 'fold' | 'hex' }) {
 export function ViewportDemo({ grid }: { grid: boolean }) {
   return (
     <Viewport3D
+      displayLayers
       grid={grid}
       floor={{ y: -1.1, radius: 14, kind: 'floor' }}
       camera={{ position: [5, 4, 6], fov: 45 }}
@@ -93,7 +100,7 @@ const SHAPES: { id: string; pos: [number, number, number]; geo: 'box' | 'sphere'
 export function PickerDemo({ gizmo }: { gizmo: boolean }) {
   return (
     <div style={frame(320)}>
-      <Scene label="Picker" camera={{ position: [0, 3, 6], fov: 45 }}>
+      <Scene displayLayers label="Picker" camera={{ position: [0, 3, 6], fov: 45 }}>
         <OrbitControls makeDefault enableDamping />
         <StudioFloor y={0} radius={9} kind="floor" />
         <PickerProvider>
@@ -119,6 +126,7 @@ export function PickerDemo({ gizmo }: { gizmo: boolean }) {
 export function MapDemo({ colorMode }: { colorMode: 'value' | 'category' }) {
   return (
     <Viewport3D
+      displayLayers
       grid={false}
       height={340}
       floor={{ y: -0.02, radius: 12, kind: 'floor' }}
@@ -132,6 +140,7 @@ export function MapDemo({ colorMode }: { colorMode: 'value' | 'category' }) {
 export function MaterialDemo() {
   return (
     <Viewport3D
+      displayLayers
       grid={false}
       height={380}
       floor={{ kind: 'floor', radius: 9, repeat: 5 }}
@@ -176,6 +185,7 @@ export function QualityCompareDemo() {
       {(['low', 'ultra'] as const).map((tier) => (
         <div key={tier} style={frame(320)}>
           <Scene
+            displayLayers
             quality={tier}
             label={`Quality ${tier}`}
             camera={{ position: [0, 3.2, 6], fov: 40 }}

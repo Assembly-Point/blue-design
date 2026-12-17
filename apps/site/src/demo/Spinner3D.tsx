@@ -23,7 +23,7 @@ function Knot() {
 /** The showcase 3D area: same lighting, shadows and quality rig as the /3d page. */
 export default function Spinner3D() {
   return (
-    <Scene label="Spinning knot" camera={{ position: [0, 1.6, 4.5], fov: 45 }}>
+    <Scene displayLayers label="Spinning knot" camera={{ position: [0, 1.6, 4.5], fov: 45 }}>
       <StudioFloor y={-1.2} radius={8} kind="floor" />
       <Knot />
       <OrbitControls enableZoom={false} />

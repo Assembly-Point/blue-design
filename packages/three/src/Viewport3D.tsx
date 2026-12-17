@@ -38,7 +38,7 @@ function FitBridge({ register }: { register: (fn: FitFn) => void }) {
 function Furniture({ grid }: { grid: boolean }) {
   const { tokens, quality } = useSceneEnv();
   return (
-    <>
+    <group userData={{ apdsKeep: true }}>
       {grid && (
         <Grid
           args={[20, 20]}
@@ -60,7 +60,7 @@ function Furniture({ grid }: { grid: boolean }) {
           opacity={1}
         />
       </GizmoHelper>
-    </>
+    </group>
   );
 }
 
