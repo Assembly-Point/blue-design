@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Buttons now have a thin light rim highlight on their edge, brightest at the top left.
+  fr: Les boutons ont maintenant un fin liseré lumineux sur leur bordure, plus brillant en haut à gauche.
 - Add the listening orb: a pearl orb that glows and swells with your voice, on the Magic page.
   fr: Ajout de l’orbe d’écoute : une orbe nacrée qui brille et gonfle avec votre voix, sur la page Magie.
 - The Systems page now breaks every system into tasks, sub tasks and sub sub tasks, each with a progress bar, plus section and overall progress, expand all and collapse all.

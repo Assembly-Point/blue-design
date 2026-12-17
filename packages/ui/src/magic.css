@@ -39,63 +39,19 @@
   filter: drop-shadow(0 0 3px #ff9ad5);
 }
 
-/* Magic outline: a turning pearl border, a soft glow and twinkling stars */
+/* Magic outline: one canvas drawn by MagicOutline.tsx (turning pearl ring, voice ripples, sparkles) */
 .apds-magic {
   position: relative;
   border-radius: var(--apds-radius-sm);
 }
-.apds-magic::before,
-.apds-magic::after {
-  content: "";
+.apds-magic-canvas {
   position: absolute;
-  inset: -2px;
-  padding: 2px;
-  border-radius: calc(var(--apds-radius-sm) + 2px);
-  background: var(--apds-pearl);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  opacity: 0;
-  transition: opacity 400ms var(--apds-ease);
+  z-index: 5;
   pointer-events: none;
-  animation: apds-magic-spin 4s linear infinite;
-}
-.apds-magic::after {
-  inset: -5px;
-  padding: 5px;
-  border-radius: calc(var(--apds-radius-sm) + 5px);
-  filter: blur(8px);
-}
-.apds-magic[data-on="true"]::before {
-  opacity: 1;
-}
-.apds-magic[data-on="true"]::after {
-  opacity: 0.75;
-}
-.apds-magic > .apds-spark {
-  opacity: 0;
-}
-.apds-magic[data-on="true"] > .apds-spark {
-  animation: apds-twinkle 2.4s ease-in-out infinite;
 }
 @keyframes apds-magic-spin {
   to {
     --apds-magic-angle: 360deg;
-  }
-}
-@keyframes apds-twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.3) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1) rotate(45deg);
   }
 }
 
@@ -251,13 +207,31 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .apds-magic::before,
-  .apds-magic::after,
-  .apds-magic[data-on="true"] > .apds-spark,
   .apds-shimmer {
     animation: none;
   }
-  .apds-magic[data-on="true"] > .apds-spark {
-    opacity: 0.8;
-  }
+}
+
+/* Rim highlight: a 1px light edge, brightest at the top-left, on every APDS button. */
+button.relative:not(.apds-bare)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0) 62%,
+    rgba(255, 255, 255, 0.3)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
 }

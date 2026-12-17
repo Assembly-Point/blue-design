@@ -1,0 +1,266 @@
+/* Adaptive performance. Import after @apds/ui/theme.css: @import "@apds/adaptive/adaptive.css";
+   <html data-perf="full|balanced|economy"> is set by the controller; the data-perf-* flags below are
+   what the effects key off, so a person can keep blur or shadows even in economy. */
+
+/* Balanced: shorter motion, nothing removed. */
+:root[data-perf-motion="reduced"] *,
+:root[data-perf-motion="reduced"] *::before,
+:root[data-perf-motion="reduced"] *::after {
+  animation-duration: calc(var(--ap-dur, 200ms) * 0.6) !important;
+  transition-duration: calc(var(--ap-dur-fast, 120ms) * 0.6) !important;
+}
+
+/* Economy motion: no transitions, one-shot animations land instantly, loops stop. */
+:root[data-perf-motion="off"] *,
+:root[data-perf-motion="off"] *::before,
+:root[data-perf-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+:root[data-perf-motion="off"] [data-perf-loop],
+:root[data-perf-motion="off"] .animate-spin,
+:root[data-perf-motion="off"] .animate-pulse,
+:root[data-perf-motion="off"] .animate-bounce {
+  animation: none !important;
+}
+
+/* Blur: the token goes to 0 and any stray backdrop-filter is removed. */
+:root[data-perf-blur="off"] {
+  --apds-backdrop-blur: 0px;
+  --ap-blur: 0px;
+}
+:root[data-perf-blur="off"] *,
+:root[data-perf-blur="off"] *::before,
+:root[data-perf-blur="off"] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Shadows: flat. A hairline border keeps raised things readable. */
+:root[data-perf-shadows="off"] *,
+:root[data-perf-shadows="off"] *::before,
+:root[data-perf-shadows="off"] *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* ---- Components ---- */
+.apds-adp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ap-space-4, 12px);
+  padding: var(--ap-space-4, 16px);
+  border: 1px solid var(--apds-line, var(--ap-border));
+  border-radius: var(--apds-radius, var(--ap-radius-lg, 10px));
+  background: var(--apds-panel, var(--ap-surface));
+  color: var(--apds-fg, var(--ap-text));
+  max-width: 40rem;
+  width: 100%;
+}
+.apds-adp h3,
+.apds-adp h4 {
+  margin: 0;
+}
+.apds-adp__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.apds-adp__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--apds-acc, var(--ap-accent)) 16%, transparent);
+  color: var(--apds-acc, var(--ap-accent));
+  flex: none;
+}
+.apds-adp[data-mode="economy"] .apds-adp__icon {
+  background: color-mix(in srgb, var(--apds-ok, var(--ap-ok)) 18%, transparent);
+  color: var(--apds-ok, var(--ap-ok));
+}
+.apds-adp__sub,
+.apds-adp__mute {
+  color: var(--apds-mute, var(--ap-text-muted));
+  font-size: 0.8125rem;
+}
+.apds-adp__seg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--apds-line, var(--ap-border));
+  border-radius: var(--apds-radius, 10px);
+  background: var(--apds-bg, var(--ap-bg));
+}
+.apds-adp__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 2.5rem;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--apds-radius-sm, 8px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.apds-adp__btn:hover {
+  background: color-mix(in srgb, var(--apds-fg, var(--ap-text)) 8%, transparent);
+}
+.apds-adp__btn:has(input:checked),
+.apds-adp__btn[aria-pressed="true"] {
+  background: var(--apds-acc, var(--ap-accent));
+  color: var(--apds-acc-fg, #fff);
+}
+/* biome-ignore lint/style/noDescendingSpecificity: component rules, grouped by part */
+.apds-adp__btn:focus-visible,
+.apds-adp__btn:has(input:focus-visible),
+.apds-adp__toggle input:focus-visible,
+.apds-adp summary:focus-visible {
+  outline: 2px solid var(--apds-acc, var(--ap-focus));
+  outline-offset: 2px;
+}
+.apds-adp__btn--line {
+  border-color: var(--apds-line, var(--ap-border));
+}
+.apds-adp__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.apds-adp__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 2rem;
+  flex-wrap: wrap;
+}
+.apds-adp__row > :last-child {
+  margin-left: auto;
+}
+.apds-adp__dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--apds-ok, var(--ap-ok));
+  flex: none;
+}
+.apds-adp__dot[data-level="warn"] {
+  background: var(--apds-warn, var(--ap-warn));
+}
+.apds-adp__dot[data-level="bad"] {
+  background: var(--apds-bad, var(--ap-danger));
+}
+.apds-adp__dot[data-level="unknown"] {
+  background: var(--apds-line, var(--ap-border-strong));
+}
+.apds-adp__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 2.5rem;
+  cursor: pointer;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: component rules, grouped by part */
+.apds-adp__toggle input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--apds-acc, var(--ap-accent));
+}
+.apds-adp__undo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: var(--apds-radius-sm, 8px);
+  background: color-mix(in srgb, var(--apds-warn, var(--ap-warn)) 16%, transparent);
+}
+.apds-adp__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: component rules, grouped by part */
+.apds-adp summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 2.5rem;
+  font-weight: 600;
+}
+
+/* Badge and top bar button */
+.apds-econ {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 2.25rem;
+  padding: 0 12px 0 8px;
+  border: 1px solid color-mix(in srgb, var(--apds-ok, var(--ap-ok)) 50%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--apds-ok, var(--ap-ok)) 14%, transparent);
+  color: var(--apds-fg, var(--ap-text));
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.apds-econ:hover {
+  background: color-mix(in srgb, var(--apds-ok, var(--ap-ok)) 26%, transparent);
+}
+.apds-econ:focus-visible {
+  outline: 2px solid var(--apds-acc, var(--ap-focus));
+  outline-offset: 2px;
+}
+.apds-econ svg {
+  color: var(--apds-ok, var(--ap-ok));
+}
+.apds-econ--icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  min-height: 0;
+  padding: 0;
+  justify-content: center;
+  border-color: transparent;
+  background: transparent;
+}
+.apds-econ--icon[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--apds-ok, var(--ap-ok)) 18%, transparent);
+}
+.apds-adp__pop {
+  position: absolute;
+  z-index: var(--ap-z-dropdown, 50);
+  margin-top: 8px;
+  right: 0;
+}
+
+.apds-adp__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.apds-adp__bare {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.apds-adp__seg {
+  margin: 0;
+}

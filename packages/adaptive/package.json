@@ -1,0 +1,19 @@
+{
+  "name": "@apds/adaptive",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core.ts",
+    "./adaptive.css": "./src/adaptive.css",
+    "./variants": "./src/variants.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-dom": "*"
+  }
+}

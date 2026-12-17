@@ -1,2 +1,3 @@
 # Log (one line per small fix: date, agent, what, files). Add at the bottom.
 2026-12-17 claude: moved Systems sub task statuses from systemsTasks.ts into site/roadmap.json (c field); site/roadmap.json, apps/site/src/SystemsPage.tsx
+2026-12-17 claude: rim highlight on buttons (packages/ui/src/magic.css)
