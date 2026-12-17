@@ -21,9 +21,12 @@ import { Btn, muted } from './ui';
 export function PushPrompt({ onResult }: { onResult?: (p: PushPermission) => void }) {
   const t = useFeedbackT();
   const [state, setState] = useState<PushPermission>(pushPermission);
-  if (state === 'unsupported') return <p className={`text-sm ${muted}`}>{t('pushUnsupported')}</p>;
-  if (state === 'granted') return <p className={`text-sm ${muted}`}>{t('pushAreOn')}</p>;
-  if (state === 'denied') return <p className={`text-sm ${muted}`}>{t('pushBlocked')}</p>;
+  if (state === 'unsupported')
+    return <p className={`text-sm ${muted}`}>{t('Feedback.PushPrompt.Unsupported.Description')}</p>;
+  if (state === 'granted')
+    return <p className={`text-sm ${muted}`}>{t('Feedback.PushPrompt.Granted.Description')}</p>;
+  if (state === 'denied')
+    return <p className={`text-sm ${muted}`}>{t('Feedback.PushPrompt.Denied.Description')}</p>;
   return (
     <Btn
       icon={<BellRing className="size-4" aria-hidden />}
@@ -33,7 +36,7 @@ export function PushPrompt({ onResult }: { onResult?: (p: PushPermission) => voi
         onResult?.(p);
       }}
     >
-      {t('pushTurnOn')}
+      {t('Feedback.PushPrompt.TurnOn.Action')}
     </Btn>
   );
 }

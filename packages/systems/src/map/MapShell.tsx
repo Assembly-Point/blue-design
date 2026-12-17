@@ -12,7 +12,7 @@
  * comes from mapMessages in French and English.
  * Gotcha: MapLibre needs a browser, so this file must not render during server rendering.
  */
-import { defineNested } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
 import { ChevronLeft, ChevronRight, Layers, MapPin, X } from 'lucide-react';
 import type maplibregl from 'maplibre-gl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -30,28 +30,31 @@ import {
   withEventParam,
 } from './model';
 
-export const mapMessages = defineNested('systems.map', {
-  fr: {
-    categories: 'Catégories',
-    close: 'Fermer',
-    prev: 'Précédent',
-    next: 'Suivant',
-    of: 'sur',
-    empty: 'Aucun événement dans ces catégories',
-    loading: 'Chargement de la carte',
-    error: 'La carte n’a pas pu démarrer',
+export const mapMessages = defineMessages(
+  {
+    'Map.Categories.Label': 'Catégories',
+    'Map.Event.Close.Label': 'Fermer',
+    'Map.Event.Prev.Label': 'Précédent',
+    'Map.Event.Next.Label': 'Suivant',
+    'Map.Event.Of': 'sur',
+    'Map.Events.Empty': 'Aucun événement dans ces catégories',
+    'Map.Status.Loading': 'Chargement de la carte',
+    'Map.Status.Error': 'La carte n’a pas pu démarrer',
   },
-  en: {
-    categories: 'Categories',
-    close: 'Close',
-    prev: 'Previous',
-    next: 'Next',
-    of: 'of',
-    empty: 'No events in these categories',
-    loading: 'Loading map',
-    error: 'The map could not start',
+  {
+    'Map.Categories.Label': 'Categories',
+    'Map.Event.Close.Label': 'Close',
+    'Map.Event.Prev.Label': 'Previous',
+    'Map.Event.Next.Label': 'Next',
+    'Map.Event.Of': 'of',
+    'Map.Events.Empty': 'No events in these categories',
+    'Map.Status.Loading': 'Loading map',
+    'Map.Status.Error': 'The map could not start',
   },
-});
+);
+
+export const { useT: useMapT } = createI18n(mapMessages);
+registerCatalog('systems.map', mapMessages); // catalogs.test.ts reads this registry
 
 export interface MapCategory {
   id: string;
@@ -92,11 +95,11 @@ export function CategoryBar({
   onToggle,
   lang = 'fr',
 }: CategoryBarProps) {
-  const m = mapMessages.at(lang);
+  const t = useMapT(lang);
   return (
     <div
       role="toolbar"
-      aria-label={m.categories}
+      aria-label={t('Map.Categories.Label')}
       style={{
         ...frosted,
         borderRadius: 999,
@@ -131,7 +134,7 @@ export interface EventPanelProps {
 
 /** Detail panel with keyboard-friendly prev/next following the filtered list. */
 export function EventPanel({ event, ids, onSelect, lang = 'fr' }: EventPanelProps) {
-  const m = mapMessages.at(lang);
+  const t = useMapT(lang);
   const n = neighbours(ids, event.id);
   return (
     <article aria-label={event.title} style={{ display: 'grid', gap: 8 }}>
@@ -139,7 +142,11 @@ export function EventPanel({ event, ids, onSelect, lang = 'fr' }: EventPanelProp
         style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'start' }}
       >
         <h3 style={{ margin: 0, fontSize: 16 }}>{event.title}</h3>
-        <Btn aria-label={m.close} icon={<X size={16} />} onClick={() => onSelect(null)} />
+        <Btn
+          aria-label={t('Map.Event.Close.Label')}
+          icon={<X size={16} />}
+          onClick={() => onSelect(null)}
+        />
       </header>
       {event.date && <span style={{ color: tk('mute'), fontSize: 13 }}>{event.date}</span>}
       {event.summary && <p style={{ margin: 0 }}>{event.summary}</p>}
@@ -147,16 +154,16 @@ export function EventPanel({ event, ids, onSelect, lang = 'fr' }: EventPanelProp
         style={{ display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'space-between' }}
       >
         <Btn
-          aria-label={m.prev}
+          aria-label={t('Map.Event.Prev.Label')}
           icon={<ChevronLeft size={16} />}
           disabled={!n.prev}
           onClick={() => onSelect(n.prev)}
         />
         <span style={{ fontSize: 13, color: tk('mute') }}>
-          {n.index + 1} {m.of} {ids.length}
+          {n.index + 1} {t('Map.Event.Of')} {ids.length}
         </span>
         <Btn
-          aria-label={m.next}
+          aria-label={t('Map.Event.Next.Label')}
           icon={<ChevronRight size={16} />}
           disabled={!n.next}
           onClick={() => onSelect(n.next)}
@@ -221,7 +228,7 @@ export function MapShell({
   panel = 'side',
   height = 460,
 }: MapShellProps) {
-  const m = mapMessages.at(lang);
+  const t = useMapT(lang);
   const host = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const applied = useRef<LayerSpec[]>([]);
@@ -350,7 +357,7 @@ export function MapShell({
         >
           <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
             <MapPin size={16} aria-hidden />
-            {status === 'error' ? m.error : m.loading}
+            {status === 'error' ? t('Map.Status.Error') : t('Map.Status.Loading')}
           </span>
         </p>
       )}
@@ -387,7 +394,7 @@ export function MapShell({
           }}
         >
           <Layers size={14} aria-hidden style={{ verticalAlign: -2, marginRight: 6 }} />
-          {m.empty}
+          {t('Map.Events.Empty')}
         </p>
       )}
     </div>

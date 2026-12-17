@@ -20,19 +20,19 @@ export function Tests() {
   const q = useTestResults();
 
   if (q.isPending) {
-    return <p className="py-6 text-mute">{t('tests.loading')}</p>;
+    return <p className="py-6 text-mute">{t('Site.Tests.Loading')}</p>;
   }
   if (q.isError || !q.data) {
     return (
       <div className="flex flex-col items-start gap-3 py-6">
-        <p className="text-mute">{t('tests.none')}</p>
+        <p className="text-mute">{t('Site.Tests.Empty')}</p>
         <button
           type="button"
           onClick={() => q.refetch()}
           className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-3 hover:bg-mute/10"
         >
           <RotateCw className="size-4" aria-hidden />
-          {t('tests.retry')}
+          {t('Site.Tests.Retry.Action')}
         </button>
       </div>
     );
@@ -48,17 +48,17 @@ export function Tests() {
     <div className="flex flex-col gap-10 py-6">
       <section className="flex flex-col gap-4">
         <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h1 className="text-2xl font-semibold">{t('tests.title')}</h1>
+          <h1 className="text-2xl font-semibold">{t('Site.Tests.Title')}</h1>
           <p className="text-mute">
-            {t('tests.build', { build })} · {t('tests.ran', { ran: when })}
+            {t('Site.Tests.Build.Label', { build })} · {t('Site.Tests.Ran.Label', { ran: when })}
           </p>
         </header>
         <p>
-          <span className="text-ok">{t('tests.passing', { n: passed })}</span> ·{' '}
+          <span className="text-ok">{t('Site.Tests.Passing.Label', { n: passed })}</span> ·{' '}
           <span className={failed ? 'text-bad' : 'text-mute'}>
-            {t('tests.failing', { n: failed })}
+            {t('Site.Tests.Failing.Label', { n: failed })}
           </span>{' '}
-          · <span className="text-mute">{t('tests.skipped', { n: skipped })}</span>
+          · <span className="text-mute">{t('Site.Tests.Skipped.Label', { n: skipped })}</span>
         </p>
         <ul className="flex flex-col">
           {tests.map((x) => (
@@ -82,10 +82,10 @@ export function Tests() {
               </div>
               <span className="shrink-0 text-sm text-mute">
                 {x.status === 'pass'
-                  ? t('tests.status.pass')
+                  ? t('Site.Tests.Status.Pass')
                   : x.status === 'fail'
-                    ? t('tests.status.fail')
-                    : t('tests.status.skip')}
+                    ? t('Site.Tests.Status.Fail')
+                    : t('Site.Tests.Status.Skip')}
               </span>
             </li>
           ))}

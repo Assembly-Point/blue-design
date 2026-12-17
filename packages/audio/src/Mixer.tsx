@@ -32,6 +32,12 @@ interface Props {
   className?: string;
 }
 
+const STYLE_KEY: Record<'chill' | 'ambient' | 'pulse', MsgKey> = {
+  chill: 'Audio.Mixer.Chill.Label',
+  ambient: 'Audio.Mixer.Ambient.Label',
+  pulse: 'Audio.Mixer.Pulse.Label',
+};
+
 export function AudioMixer({ engine = getAudio(), lang = detectLang(), className }: Props) {
   const s = useAudioSettings(engine);
   const playing = engine.music.playing;
@@ -47,11 +53,14 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
         ))}
       </div>
 
-      <Group title={tr('routing')} icon={<Cable className="size-4" />}>
+      <Group title={tr('Audio.Mixer.Routing.Title')} icon={<Cable className="size-4" />}>
         <Patch engine={engine} lang={lang} />
       </Group>
 
-      <Group title={`${tr('eq')} (${tr('main')})`} icon={<SlidersVertical className="size-4" />}>
+      <Group
+        title={`${tr('Audio.Mixer.Eq.Title')} (${tr('Audio.Mixer.Main.Label')})`}
+        icon={<SlidersVertical className="size-4" />}
+      >
         <EqEditor
           idPrefix="master-eq"
           bands={s.eq}
@@ -67,7 +76,7 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
         ))}
       </div>
 
-      <Group title={tr('spectrogram')} icon={<Activity className="size-4" />}>
+      <Group title={tr('Audio.Mixer.Spectrogram.Title')} icon={<Activity className="size-4" />}>
         <Spectrogram engine={engine} lang={lang} />
       </Group>
 
@@ -81,16 +90,16 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
             engine.update({}); // repaint the buttons that read the player
           }}
         >
-          {playing ? tr('stop') : tr('play')}
+          {playing ? tr('Audio.Mixer.Stop.Action') : tr('Audio.Mixer.Play.Action')}
         </Button>
         <Seg
-          label={tr('style')}
+          label={tr('Audio.Mixer.Style.Label')}
           value={style}
-          options={MUSIC_STYLES.map((id) => ({ id, label: tr(id) }))}
+          options={MUSIC_STYLES.map((id) => ({ id, label: tr(STYLE_KEY[id]) }))}
           onChange={(musicStyle) => engine.update({ musicStyle })}
         />
         <Slider
-          label={tr('tempo')}
+          label={tr('Audio.Mixer.Tempo.Label')}
           value={s.bpm}
           min={BPM_MIN}
           max={BPM_MAX}
@@ -108,28 +117,33 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
               engine.update({});
             }}
           />
-          {tr('metronome')}
+          {tr('Audio.Mixer.Metronome.Label')}
         </label>
       </div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-apds-sm border border-line bg-bg p-3 text-xs">
-        <span className="text-mute">{tr('sync')}</span>
+        <span className="text-mute">{tr('Audio.Mixer.Sync.Label')}</span>
         <Seg
-          label={tr('sync')}
+          label={tr('Audio.Mixer.Sync.Label')}
           value={s.sync}
           options={SYNC_GRIDS.map((id) => ({
             id,
-            label: id === 'off' ? tr('off') : id === 'bar' ? tr('bar') : id,
+            label:
+              id === 'off'
+                ? tr('Audio.Mixer.Off.Label')
+                : id === 'bar'
+                  ? tr('Audio.Mixer.Bar.Label')
+                  : id,
           }))}
           onChange={(sync) => engine.update({ sync })}
         />
-        <span className="text-mute">{tr('source')}</span>
+        <span className="text-mute">{tr('Audio.Mixer.Source.Label')}</span>
         <Seg
-          label={tr('source')}
+          label={tr('Audio.Mixer.Source.Label')}
           value={s.sfxSource}
           options={[
-            { id: 'synth', label: tr('synth') },
-            { id: 'samples', label: tr('samples') },
+            { id: 'synth', label: tr('Audio.Mixer.Synth.Label') },
+            { id: 'samples', label: tr('Audio.Mixer.Samples.Label') },
           ]}
           onChange={(sfxSource) => engine.update({ sfxSource })}
         />
@@ -140,7 +154,7 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
             checked={s.duck}
             onChange={(e) => engine.update({ duck: e.target.checked })}
           />
-          {tr('duck')}
+          {tr('Audio.Mixer.Duck.Label')}
         </label>
         <Button
           variant="ghost"
@@ -148,7 +162,7 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
           className="ml-auto"
           onClick={() => engine.update(DEFAULT_SETTINGS)}
         >
-          {tr('reset')}
+          {tr('Audio.Mixer.Reset.Action')}
         </Button>
       </div>
     </div>

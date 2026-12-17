@@ -32,7 +32,7 @@ export function ErrorBlock({
   onRetry?: () => void;
 }) {
   const t = useFeedbackT();
-  const title = titleProp ?? t('somethingWrong');
+  const title = titleProp ?? t('Feedback.ErrorBlock.Title');
   const { copy: copyText, state } = useCopy(2500);
   const message = error instanceof Error ? error.message : String(error);
   const copy = () => copyText(buildErrorReport(error, context));
@@ -60,15 +60,17 @@ export function ErrorBlock({
           }
           onClick={copy}
         >
-          {state === 'copied' ? t('copied2') : t('copyForAi')}
+          {state === 'copied'
+            ? t('Feedback.ErrorBlock.Copied')
+            : t('Feedback.ErrorBlock.CopyForAi.Action')}
         </Btn>
         {onRetry && (
           <Btn icon={<RotateCcw className="size-4" aria-hidden />} onClick={onRetry}>
-            {t('tryAgain')}
+            {t('Feedback.ErrorBlock.TryAgain.Action')}
           </Btn>
         )}
         <span aria-live="polite" className={`text-xs ${muted}`}>
-          {state === 'failed' && t('couldNotCopy')}
+          {state === 'failed' && t('Feedback.ErrorBlock.CopyFailed.Error')}
         </span>
       </div>
     </div>

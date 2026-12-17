@@ -51,10 +51,10 @@ export function AsyncButton<T>({
             disabled
             icon={<Loader2 className="size-4 animate-spin" aria-hidden />}
           >
-            {t('working')}
+            {t('Feedback.AsyncButton.Loading')}
           </Btn>
           <Btn icon={<X className="size-4" aria-hidden />} onClick={a.cancel}>
-            {t('cancel')}
+            {t('Feedback.AsyncButton.Cancel.Action')}
           </Btn>
         </>
       ) : (
@@ -63,16 +63,16 @@ export function AsyncButton<T>({
           icon={a.status === 'success' ? <Check className="size-4" aria-hidden /> : icon}
           onClick={go}
         >
-          {a.status === 'success' ? (doneLabel ?? t('done')) : children}
+          {a.status === 'success' ? (doneLabel ?? t('Feedback.AsyncButton.Done')) : children}
         </Btn>
       )}
       <span role="status" aria-live="polite" className={`text-sm ${muted}`}>
-        {a.status === 'cancelled' && t('cancelled')}
+        {a.status === 'cancelled' && t('Feedback.AsyncButton.Cancelled')}
         {a.status === 'error' && (
           <span className="inline-flex items-center gap-2 text-[var(--ap-danger)]">
-            {describe(a, t('failed'))}
+            {describe(a, t('Feedback.AsyncButton.Failed'))}
             <Btn icon={<RotateCcw className="size-4" aria-hidden />} onClick={() => void a.retry()}>
-              {t('retry')}
+              {t('Feedback.AsyncButton.Retry.Action')}
             </Btn>
           </span>
         )}

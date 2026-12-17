@@ -20,6 +20,7 @@ test('a weak device switches to economy with a top-right toast, and Undo restore
     WebGLRenderingContext.prototype.getExtension = function (
       this: WebGLRenderingContext,
       name: string,
+      // biome-ignore lint/suspicious/noExplicitAny: mirrors the WebGL getParameter signature in a test stub
     ): any {
       return name === 'WEBGL_debug_renderer_info'
         ? null

@@ -47,7 +47,7 @@ export function MobileNav({
   };
   return (
     <>
-      <nav className="aps aps-mnav" aria-label={t('menu')}>
+      <nav className="aps aps-mnav" aria-label={t('Menu.Nav.Label')}>
         {pinned.map((i) => (
           <button
             key={i.id}
@@ -67,7 +67,7 @@ export function MobileNav({
             onClick={() => setOpen((v) => !v)}
           >
             <MoreHorizontal size={20} />
-            {t('more')}
+            {t('Menu.Nav.More.Label')}
           </button>
         )}
       </nav>
@@ -76,7 +76,7 @@ export function MobileNav({
           className="aps aps-sheet"
           role="dialog"
           aria-modal="true"
-          aria-label={t('more')}
+          aria-label={t('Menu.Nav.More.Label')}
           onClick={(e) => e.target === e.currentTarget && setOpen(false)}
           onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
         >
@@ -94,7 +94,7 @@ export function MobileNav({
             <Btn
               className="aps-sheet-item aps-ghost"
               icon={<X size={18} />}
-              label={t('close')}
+              label={t('Menu.Nav.Close.Label')}
               onClick={() => setOpen(false)}
             />
           </div>
@@ -200,7 +200,7 @@ export function Tabs({
             <Btn
               className="aps-ghost"
               icon={<ChevronDown size={16} />}
-              aria-label={t('more')}
+              aria-label={t('Menu.Nav.More.Label')}
               aria-expanded={menu}
               onClick={() => setMenu((v) => !v)}
               style={{ marginLeft: 'auto' }}

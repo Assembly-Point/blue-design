@@ -46,11 +46,11 @@ export function Wiki() {
   const t = useSiteT();
   return (
     <>
-      <H1>{t('wiki.title')}</H1>
-      <Lead>{t('wiki.lead')}</Lead>
+      <H1>{t('Site.Wiki.Title')}</H1>
+      <Lead>{t('Site.Wiki.Description')}</Lead>
       <h2 className="mb-2.5 mt-2 flex items-center gap-2 text-xl font-semibold">
         <BookOpen className="size-5 text-acc" aria-hidden />
-        {t('wiki.guides')}
+        {t('Site.Wiki.Guides.Title')}
       </h2>
       <TopicList topics={WIKI_TOPICS} />
     </>
@@ -61,15 +61,15 @@ export function Docs() {
   const t = useSiteT();
   return (
     <>
-      <H1>{t('docs.title')}</H1>
-      <Lead>{t('docs.lead')}</Lead>
+      <H1>{t('Site.Docs.Title')}</H1>
+      <Lead>{t('Site.Docs.Description')}</Lead>
       <h2 className="mb-2.5 mt-2 flex items-center gap-2 text-xl font-semibold">
         <Code2 className="size-5 text-acc" aria-hidden />
-        {t('docs.topics')}
+        {t('Site.Docs.Topics.Title')}
       </h2>
       <TopicList topics={DEV_TOPICS} />
       <p className="mt-7 text-mute">
-        {t('docs.api')}{' '}
+        {t('Site.Docs.Api.Label')}{' '}
         <a className="text-acc underline" href="/design/api/docs">
           /design/api/docs
         </a>

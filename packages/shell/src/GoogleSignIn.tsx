@@ -26,7 +26,7 @@ export function GoogleSignInButton({ returnTo }: { returnTo?: string }) {
   return (
     <a className="aps-btn" href={client.loginUrl(returnTo)} data-tone="primary">
       <LogIn size={16} aria-hidden />
-      <span>{t('signIn')}</span>
+      <span>{t('Menu.Settings.Security.SignIn.Action')}</span>
     </a>
   );
 }

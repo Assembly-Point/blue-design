@@ -24,16 +24,16 @@ export function ConsolePanel() {
 
   const label =
     state === 'copied'
-      ? t('tests.console.copied')
+      ? t('Site.Tests.Console.Copied')
       : state === 'failed'
-        ? t('tests.console.failed')
-        : t('tests.console.copy');
+        ? t('Site.Tests.Console.Copy.Error')
+        : t('Site.Tests.Console.Copy.Action');
 
   return (
     <section className="flex flex-col gap-3" aria-labelledby="console-title">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="console-title" className="text-xl font-semibold">
-          {t('tests.console.title')}
+          {t('Site.Tests.Console.Title')}
         </h2>
         <div className="flex gap-2">
           <button
@@ -52,12 +52,12 @@ export function ConsolePanel() {
             className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-3 text-sm hover:bg-mute/10 disabled:opacity-50"
           >
             <Trash2 className="size-4" aria-hidden />
-            {t('tests.console.clear')}
+            {t('Site.Tests.Console.Clear.Action')}
           </button>
         </div>
       </header>
       {entries.length === 0 ? (
-        <p className="text-mute">{t('tests.console.empty')}</p>
+        <p className="text-mute">{t('Site.Tests.Console.Empty')}</p>
       ) : (
         <ol className="m-0 flex max-h-96 list-none flex-col overflow-auto rounded-md border border-line bg-panel p-0 font-mono text-sm">
           {entries.map((e) => (

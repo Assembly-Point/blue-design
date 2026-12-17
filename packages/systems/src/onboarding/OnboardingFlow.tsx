@@ -1,4 +1,4 @@
-import { defineNested } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
 import { Languages, Monitor, Moon, Sun } from 'lucide-react';
 import { useMemo } from 'react';
 import { Btn } from '../kit';
@@ -9,10 +9,26 @@ import { type OnboardingLang, onboardingSteps } from './steps';
 
 export type ThemeChoice = 'auto' | 'light' | 'dark';
 
-const flowMessages = defineNested('systems.onboardingFlow', {
-  fr: { light: 'Clair', dark: 'Sombre', auto: 'Auto', langHint: 'Langue de l’interface' },
-  en: { light: 'Light', dark: 'Dark', auto: 'Auto', langHint: 'Interface language' },
-});
+const flowMessages = registerCatalog(
+  'systems.onboardingFlow',
+  defineMessages(
+    {
+      'Onboarding.Flow.Theme.Light': 'Clair',
+      'Onboarding.Flow.Theme.Dark': 'Sombre',
+      'Onboarding.Flow.Theme.Auto': 'Auto',
+      'Onboarding.Flow.Lang.Label': 'Langue de l’interface',
+    },
+    {
+      'Onboarding.Flow.Theme.Light': 'Light',
+      'Onboarding.Flow.Theme.Dark': 'Dark',
+      'Onboarding.Flow.Theme.Auto': 'Auto',
+      'Onboarding.Flow.Lang.Label': 'Interface language',
+    },
+  ),
+);
+
+const { useT } = createI18n(flowMessages);
+type FlowMsgKey = keyof typeof flowMessages.fr;
 
 export interface OnboardingFlowProps {
   lang: OnboardingLang;
@@ -38,12 +54,12 @@ export function OnboardingFlow({
   doneKey,
 }: OnboardingFlowProps) {
   const steps = useMemo(() => onboardingSteps(lang), [lang]);
-  const m = flowMessages.at(lang);
+  const t = useT(lang);
   const initialStep = store ? readProgress(store, progressKey, steps.length) : 0;
-  const themeOptions: [ThemeChoice, string, typeof Sun][] = [
-    ['light', m.light, Sun],
-    ['dark', m.dark, Moon],
-    ['auto', m.auto, Monitor],
+  const themeOptions: [ThemeChoice, FlowMsgKey, typeof Sun][] = [
+    ['light', 'Onboarding.Flow.Theme.Light', Sun],
+    ['dark', 'Onboarding.Flow.Theme.Dark', Moon],
+    ['auto', 'Onboarding.Flow.Theme.Auto', Monitor],
   ];
   const finish = () => {
     if (store) {
@@ -57,7 +73,7 @@ export function OnboardingFlow({
     <div
       key="lang"
       role="group"
-      aria-label={m.langHint}
+      aria-label={t('Onboarding.Flow.Lang.Label')}
       style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}
     >
       <Btn
@@ -86,7 +102,7 @@ export function OnboardingFlow({
           icon={<Icon size={16} />}
           onClick={() => onTheme(value)}
         >
-          {label}
+          {t(label)}
         </Btn>
       ))}
     </div>,

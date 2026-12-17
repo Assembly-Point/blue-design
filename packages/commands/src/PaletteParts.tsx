@@ -53,9 +53,11 @@ export function ResultList({
         maxHeight: 'min(60vh, 420px)',
       }}
     >
-      {pal.busy && <div style={{ padding: 10, color: T.mute }}>{msg('searching', lang)}</div>}
+      {pal.busy && (
+        <div style={{ padding: 10, color: T.mute }}>{msg('Commands.Palette.Loading', lang)}</div>
+      )}
       {!pal.busy && pal.shown.length === 0 && (
-        <div style={{ padding: 12, color: T.mute }}>{msg('noMatch', lang)}</div>
+        <div style={{ padding: 12, color: T.mute }}>{msg('Commands.Palette.Empty', lang)}</div>
       )}
       {pal.isAi && (
         <div
@@ -68,7 +70,7 @@ export function ResultList({
             alignItems: 'center',
           }}
         >
-          <Sparkles size={14} aria-hidden /> {msg('askAi', lang)}
+          <Sparkles size={14} aria-hidden /> {msg('Commands.Palette.AskAi.Action', lang)}
         </div>
       )}
       {pal.shown.map((r, i) => {
@@ -144,7 +146,7 @@ export function Chips({ pal, p, lang }: { pal: PaletteState; p: PaletteProps; la
       {p.scopes?.length ? (
         <>
           <button type="button" style={chip(pal.scope === null)} onClick={() => pal.setScope(null)}>
-            {msg('all', lang)}
+            {msg('Commands.Palette.All.Label', lang)}
           </button>
           {p.scopes.map((s) => (
             <button
@@ -177,7 +179,7 @@ export function Chips({ pal, p, lang }: { pal: PaletteState; p: PaletteProps; la
 }
 
 export function SearchField({ pal, p, lang }: { pal: PaletteState; p: PaletteProps; lang: Lang }) {
-  const ph = p.placeholder ?? msg('search', lang);
+  const ph = p.placeholder ?? msg('Commands.Palette.Search.Placeholder', lang);
   return (
     <div
       style={{
@@ -219,7 +221,7 @@ export function SearchField({ pal, p, lang }: { pal: PaletteState; p: PalettePro
       />
       <button
         type="button"
-        aria-label={msg('close', lang)}
+        aria-label={msg('Commands.Palette.Close.Label', lang)}
         onClick={p.onClose}
         style={{
           ...btnStyle,

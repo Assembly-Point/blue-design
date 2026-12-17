@@ -56,7 +56,7 @@ export {
 export { SpinnerGallery } from './SpinnerGallery';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { Switch, type SwitchProps } from './Switch';
-export { type TabItem, Tabs, type TabsProps, tabId, tabPanelId } from './Tabs';
+export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';
 export { ThemeToggle } from './ThemeToggle';
 export { useFlip } from './useFlip';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';

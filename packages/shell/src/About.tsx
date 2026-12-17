@@ -29,11 +29,11 @@ export function About({ name, version, builtAt, links = [] }: AboutProps) {
   return (
     <div className="aps" style={{ display: 'grid', gap: 4 }}>
       <h3 className="aps-h">{name}</h3>
-      <Row icon={<Award size={16} />} label={t('version')}>
+      <Row icon={<Award size={16} />} label={t('Menu.Settings.About.Version.Label')}>
         <code>{version}</code>
       </Row>
       {builtAt && (
-        <Row icon={<Award size={16} />} label={t('builtAt')}>
+        <Row icon={<Award size={16} />} label={t('Menu.Settings.About.BuiltAt.Label')}>
           <time dateTime={builtAt}>{new Date(builtAt).toLocaleString()}</time>
         </Row>
       )}
@@ -63,7 +63,7 @@ export interface Credit {
 export function CreditsRoll({ credits }: { credits: readonly Credit[] }) {
   const t = useT();
   return (
-    <section className="aps" aria-label={t('credits')}>
+    <section className="aps" aria-label={t('Menu.Settings.About.Credits.Title')}>
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard reachable */}
       <div className="aps-roll" tabIndex={0}>
         <div>
@@ -101,7 +101,7 @@ export function CreditsCarousel({
   return (
     <section
       className="aps"
-      aria-label={t('credits')}
+      aria-label={t('Menu.Settings.About.Credits.Title')}
       style={{ display: 'grid', gap: 8, textAlign: 'center' }}
     >
       <div aria-live="polite" style={{ minHeight: 64 }}>
@@ -111,17 +111,21 @@ export function CreditsCarousel({
       <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
         <Btn
           icon={<ChevronLeft size={16} />}
-          aria-label={t('previous')}
+          aria-label={t('Menu.Settings.About.Player.Previous.Label')}
           onClick={() => setI((i - 1 + n) % n)}
         />
         <Btn
           icon={playing ? <Pause size={16} /> : <Play size={16} />}
-          aria-label={playing ? t('pause') : t('play')}
+          aria-label={
+            playing
+              ? t('Menu.Settings.About.Player.Pause.Label')
+              : t('Menu.Settings.About.Player.Play.Label')
+          }
           onClick={() => setPlaying((p) => !p)}
         />
         <Btn
           icon={<ChevronRight size={16} />}
-          aria-label={t('next')}
+          aria-label={t('Menu.Settings.About.Player.Next.Label')}
           onClick={() => setI((i + 1) % n)}
         />
       </div>
@@ -148,12 +152,13 @@ export function Licenses({
   return (
     <div className="aps" style={{ display: 'grid', gap: 8 }}>
       <h3 className="aps-h">
-        <Scale size={16} style={{ verticalAlign: 'middle' }} /> {t('licenses')}
+        <Scale size={16} style={{ verticalAlign: 'middle' }} />{' '}
+        {t('Menu.Settings.About.Licenses.Title')}
       </h3>
-      <Row icon={<Scale size={16} />} label={t('licenseApds')}>
-        <strong>{apdsLicense ?? t('licenseUnset')}</strong>
+      <Row icon={<Scale size={16} />} label={t('Menu.Settings.About.Licenses.Apds.Label')}>
+        <strong>{apdsLicense ?? t('Menu.Settings.About.Licenses.Unset')}</strong>
       </Row>
-      <h4 className="aps-h">{t('thirdParty')}</h4>
+      <h4 className="aps-h">{t('Menu.Settings.About.Licenses.ThirdParty.Title')}</h4>
       {notices.map((n) => (
         <Row key={n.name} icon={<Scale size={16} />} label={n.name}>
           {n.url ? (

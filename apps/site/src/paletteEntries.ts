@@ -28,19 +28,64 @@ interface Def {
 const DEFS: Def[] = [
   {
     to: '/settings/appearance',
-    label: 'palette.appearance',
-    keywords: 'palette.appearance.kw',
+    label: 'Site.Palette.Appearance.Title',
+    keywords: 'Site.Palette.Appearance.Keywords',
     icon: Settings,
   },
-  { to: '/settings/audio', label: 'palette.audio', keywords: 'palette.audio.kw', icon: Settings },
-  { to: '/about', label: 'palette.about', keywords: 'palette.about.kw', icon: Info },
-  { to: '/about/credits', label: 'palette.credits', keywords: 'palette.credits.kw', icon: Info },
-  { to: '/about/brand', label: 'palette.brand', keywords: 'palette.brand.kw', icon: Info },
-  { to: '/about/licenses', label: 'palette.licenses', keywords: 'palette.licenses.kw', icon: Info },
-  { to: '/tests', label: 'palette.tests', keywords: 'palette.tests.kw', icon: FlaskConical },
-  { to: '/blog', label: 'palette.blog', keywords: 'palette.blog.kw', icon: Newspaper },
-  { to: '/wiki', label: 'palette.wiki', keywords: 'palette.wiki.kw', icon: BookOpen },
-  { to: '/docs', label: 'palette.docs', keywords: 'palette.docs.kw', icon: BookOpen },
+  {
+    to: '/settings/audio',
+    label: 'Site.Palette.Audio.Title',
+    keywords: 'Site.Palette.Audio.Keywords',
+    icon: Settings,
+  },
+  {
+    to: '/about',
+    label: 'Site.Palette.About.Title',
+    keywords: 'Site.Palette.About.Keywords',
+    icon: Info,
+  },
+  {
+    to: '/about/credits',
+    label: 'Site.Palette.Credits.Title',
+    keywords: 'Site.Palette.Credits.Keywords',
+    icon: Info,
+  },
+  {
+    to: '/about/brand',
+    label: 'Site.Palette.Brand.Title',
+    keywords: 'Site.Palette.Brand.Keywords',
+    icon: Info,
+  },
+  {
+    to: '/about/licenses',
+    label: 'Site.Palette.Licenses.Title',
+    keywords: 'Site.Palette.Licenses.Keywords',
+    icon: Info,
+  },
+  {
+    to: '/tests',
+    label: 'Site.Palette.Tests.Title',
+    keywords: 'Site.Palette.Tests.Keywords',
+    icon: FlaskConical,
+  },
+  {
+    to: '/blog',
+    label: 'Site.Palette.Blog.Title',
+    keywords: 'Site.Palette.Blog.Keywords',
+    icon: Newspaper,
+  },
+  {
+    to: '/wiki',
+    label: 'Site.Palette.Wiki.Title',
+    keywords: 'Site.Palette.Wiki.Keywords',
+    icon: BookOpen,
+  },
+  {
+    to: '/docs',
+    label: 'Site.Palette.Docs.Title',
+    keywords: 'Site.Palette.Docs.Keywords',
+    icon: BookOpen,
+  },
 ];
 
 /** Builds the entries. `t` translates a key from i18n.ts; keyword strings are comma separated. */

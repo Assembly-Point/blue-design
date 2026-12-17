@@ -27,9 +27,27 @@ import {
 } from './icons';
 import { useTheme, useUnits } from './react';
 import { MODES, type Mode, SCALES, SKINS, type Skin } from './theme';
-import { UNITS } from './units';
+import { UNITS, type Units } from './units';
 
 export type PickerVariant = 'chips' | 'list' | 'swatches';
+
+const SKIN_KEY: Record<Skin, MessageKey> = {
+  default: 'Tokens.Theme.Skin.Default.Label',
+  retro: 'Tokens.Theme.Skin.Retro.Label',
+  glass: 'Tokens.Theme.Skin.Glass.Label',
+  soft: 'Tokens.Theme.Skin.Soft.Label',
+  candy: 'Tokens.Theme.Skin.Candy.Label',
+};
+const MODE_KEY: Record<Mode, MessageKey> = {
+  light: 'Tokens.Theme.Mode.Light.Label',
+  dark: 'Tokens.Theme.Mode.Dark.Label',
+  auto: 'Tokens.Theme.Mode.Auto.Label',
+};
+const UNIT_KEY: Record<Units, MessageKey> = {
+  mm: 'Tokens.Theme.Units.Mm.Label',
+  in: 'Tokens.Theme.Units.In.Label',
+  both: 'Tokens.Theme.Units.Both.Label',
+};
 
 const MODE_ICON: Record<Mode, ComponentType> = { light: SunIcon, dark: MoonIcon, auto: AutoIcon };
 
@@ -111,12 +129,12 @@ export function ThemePicker({
   const tr = useTokensT(locale);
   const skinOptions: Opt<Skin>[] = SKINS.map((s) => ({
     value: s,
-    label: tr(`skin.${s}` as MessageKey),
+    label: tr(SKIN_KEY[s]),
     icon: variant === 'chips' ? <PaletteIcon /> : undefined,
   }));
   const modeOptions: Opt<Mode>[] = MODES.map((m) => {
     const Icon = MODE_ICON[m];
-    return { value: m, label: tr(`mode.${m}` as MessageKey), icon: <Icon /> };
+    return { value: m, label: tr(MODE_KEY[m]), icon: <Icon /> };
   });
   const row = (label: string, icon: ReactNode, body: ReactNode) => (
     <div className="flex flex-col gap-2">
@@ -129,7 +147,7 @@ export function ThemePicker({
   );
   const skinRadios = (layout: 'row' | 'column') => (
     <Radios
-      label={tr('theme.skin')}
+      label={tr('Tokens.Theme.Skin.Label')}
       options={skinOptions}
       value={theme.skin}
       onChange={(skin) => theme.set({ skin })}
@@ -142,7 +160,7 @@ export function ThemePicker({
       skinRadios('column')
     ) : variant === 'swatches' ? (
       <fieldset
-        aria-label={tr('theme.skin')}
+        aria-label={tr('Tokens.Theme.Skin.Label')}
         className="m-0 min-w-0 border-0 p-0 grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2"
       >
         {SKINS.map((s) => (
@@ -154,7 +172,7 @@ export function ThemePicker({
             onClick={() => theme.set({ skin: s })}
           >
             <Swatch skin={s} />
-            {tr(`skin.${s}` as MessageKey)}
+            {tr(SKIN_KEY[s])}
           </button>
         ))}
       </fieldset>
@@ -164,42 +182,42 @@ export function ThemePicker({
 
   return (
     <section
-      aria-label={tr('theme.title')}
+      aria-label={tr('Tokens.Theme.Title')}
       className="flex flex-col gap-4 rounded-[var(--ap-radius-lg)] border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-surface-fill)] p-4 text-[var(--ap-text)] shadow-[var(--ap-shadow-md)] backdrop-blur-[var(--ap-blur)]"
     >
-      {row(tr('theme.skin'), <PaletteIcon />, skinBody)}
+      {row(tr('Tokens.Theme.Skin.Label'), <PaletteIcon />, skinBody)}
       {row(
-        tr('theme.mode'),
+        tr('Tokens.Theme.Mode.Label'),
         <SunIcon />,
         <Radios
-          label={tr('theme.mode')}
+          label={tr('Tokens.Theme.Mode.Label')}
           options={modeOptions}
           value={theme.mode}
           onChange={(mode) => theme.setMode(mode)}
         />,
       )}
       {row(
-        tr('theme.scale'),
+        tr('Tokens.Theme.Scale.Label'),
         <TextSizeIcon />,
         <Radios
-          label={tr('theme.scale')}
+          label={tr('Tokens.Theme.Scale.Label')}
           options={SCALES.map((s) => ({ value: s, label: `${s}%` }))}
           value={theme.scale}
           onChange={(scale) => theme.set({ scale })}
         />,
       )}
       {row(
-        tr('theme.units'),
+        tr('Tokens.Theme.Units.Label'),
         <RulerIcon />,
         <Radios
-          label={tr('theme.units')}
-          options={UNITS.map((u) => ({ value: u, label: tr(`units.${u}` as MessageKey) }))}
+          label={tr('Tokens.Theme.Units.Label')}
+          options={UNITS.map((u) => ({ value: u, label: tr(UNIT_KEY[u]) }))}
           value={units}
           onChange={setUnits}
         />,
       )}
       {row(
-        tr('theme.filter'),
+        tr('Tokens.Theme.Filter.Title'),
         <FilterIcon />,
         <div className="flex flex-wrap items-center gap-3 text-[length:var(--ap-text-sm)]">
           <label className="inline-flex items-center gap-2">
@@ -208,7 +226,7 @@ export function ThemePicker({
               checked={theme.blue.on}
               onChange={(e) => theme.setBlue({ on: e.target.checked })}
             />
-            {tr('filter.on')}
+            {tr('Tokens.Theme.Filter.On.Label')}
           </label>
           <label className="inline-flex items-center gap-2">
             <input
@@ -216,10 +234,10 @@ export function ThemePicker({
               checked={theme.blue.automatic}
               onChange={(e) => theme.setBlue({ automatic: e.target.checked })}
             />
-            {tr('filter.automatic')}
+            {tr('Tokens.Theme.Filter.Automatic.Label')}
           </label>
           <label className="inline-flex items-center gap-2">
-            {tr('filter.strength')}
+            {tr('Tokens.Theme.Filter.Strength.Label')}
             <input
               type="range"
               min={0}

@@ -42,25 +42,7 @@ const ROOTS: Record<string, string | string[]> = {
 
 // Catalogs whose keys are not yet PascalCase paths. Rename the keys, then delete the name here:
 // the second test below fails for a catalog listed here that already follows the standard.
-const PENDING_KEY_RENAME = new Set<string>([
-  'adaptive',
-  'audio',
-  'commands',
-  'data',
-  'feedback',
-  'shell',
-  'site',
-  'systems.assistant',
-  'systems.automations',
-  'systems.map',
-  'systems.onboarding',
-  'systems.onboardingFlow',
-  'systems.onboardingSteps',
-  'systems.profile',
-  'systems.save',
-  'tokens',
-  'ui',
-]);
+const PENDING_KEY_RENAME = new Set<string>();
 
 const EXPECTED = [
   'adaptive',

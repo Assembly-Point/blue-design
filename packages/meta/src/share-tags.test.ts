@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-const apps = ['site', 'demo', 'builder'] as const;
+const apps = ['site', 'builder'] as const;
 const root = fileURLToPath(new URL('../../../apps/', import.meta.url));
 
 /** Returns the content of the meta tag with the given property or name, or undefined. */

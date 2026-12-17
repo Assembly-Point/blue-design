@@ -38,9 +38,9 @@ export function BlogPostPage() {
   if (!post) {
     return (
       <>
-        <H1>{t('blog.notFoundTitle')}</H1>
-        <p className="m-0 text-mute">{t('blog.notFound')}</p>
-        <BackLink label={t('blog.back')} />
+        <H1>{t('Site.Blog.NotFound.Title')}</H1>
+        <p className="m-0 text-mute">{t('Site.Blog.NotFound.Description')}</p>
+        <BackLink label={t('Site.Blog.Back.Action')} />
       </>
     );
   }
@@ -60,7 +60,7 @@ export function BlogPostPage() {
           </p>
         ))}
       </div>
-      <BackLink label={t('blog.back')} />
+      <BackLink label={t('Site.Blog.Back.Action')} />
     </article>
   );
 }

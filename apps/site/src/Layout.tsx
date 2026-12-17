@@ -8,8 +8,9 @@ import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@a
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
-import { DEMOS, NAV, navLabel, navTree } from './nav';
+import { NAV, navLabel, navTree } from './nav';
 import { pageEntries } from './paletteEntries';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
@@ -26,8 +27,8 @@ export function Layout() {
   useEffect(() => {
     setOpen(false);
     const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
-    const demo = DEMOS.find((d) => d.to === (path.replace(/\/+$/, '') || '/'));
-    const name = demo ? t(demo.key) : current && navLabel(t, current);
+    const demo = DEMO_PAGES.find((p) => demoHref(p) === (path.replace(/\/+$/, '') || '/'));
+    const name = demo ? t(demo.key as never) : current && navLabel(t, current);
     document.title = name ? `APDS · ${name}` : 'Assembly Point Design System';
   }, [path, t]);
 
@@ -89,11 +90,11 @@ export function Layout() {
       icon: n.Icon,
       run: () => void navigate({ to: n.to }),
     })),
-    ...DEMOS.map((d) => ({
-      id: d.to,
-      label: `${t('demo.label')}: ${t(d.key)}`,
-      icon: d.Icon,
-      run: () => void navigate({ to: d.to }),
+    ...DEMO_PAGES.map((p) => ({
+      id: `demo:${p.slug || 'components'}`,
+      label: `${t('Site.Demo.Label')}: ${t(p.key as never)}`,
+      icon: p.Icon,
+      run: () => void navigate({ to: demoHref(p) }),
     })),
   ];
 
@@ -104,7 +105,7 @@ export function Layout() {
           id="site-menu"
           variant="ghost"
           icon={open ? <X className="size-4" /> : <Menu className="size-4" />}
-          aria-label={open ? t('menu.close') : t('menu.open')}
+          aria-label={open ? t('Site.Menu.Close.Action') : t('Site.Menu.Open.Action')}
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen((o) => !o)}
@@ -117,7 +118,7 @@ export function Layout() {
           <Button
             variant="ghost"
             icon={<Search className="size-4" />}
-            aria-label={t('search.open')}
+            aria-label={t('Site.Search.Open.Action')}
             onClick={openCommandPalette}
           />
           <EconomyButton />
@@ -129,7 +130,7 @@ export function Layout() {
         <button
           type="button"
           tabIndex={-1}
-          aria-label={t('menu.close')}
+          aria-label={t('Site.Menu.Close.Action')}
           className="fixed inset-0 z-10 cursor-default border-0 bg-black/50 backdrop-blur-[2px] md:hidden"
           onClick={() => {
             setOpen(false);
@@ -141,19 +142,19 @@ export function Layout() {
         id="site"
         navId="site-nav"
         navRef={drawer}
-        ariaLabel={t('menu.label')}
+        ariaLabel={t('Site.Menu.Label')}
         nodes={tree}
         labels={{
-          collapse: t('panel.collapse'),
-          expand: t('panel.expand'),
-          resize: t('panel.resize'),
-          customize: t('panel.customize'),
-          done: t('panel.done'),
-          reset: t('panel.reset'),
-          hide: t('panel.hide'),
-          show: t('panel.show'),
-          up: t('panel.up'),
-          down: t('panel.down'),
+          collapse: t('Site.Panel.Collapse.Label'),
+          expand: t('Site.Panel.Expand.Label'),
+          resize: t('Site.Panel.Resize.Label'),
+          customize: t('Site.Panel.Customize.Label'),
+          done: t('Site.Panel.Done.Action'),
+          reset: t('Site.Panel.Reset.Action'),
+          hide: t('Site.Panel.Hide.Label'),
+          show: t('Site.Panel.Show.Label'),
+          up: t('Site.Panel.Up.Label'),
+          down: t('Site.Panel.Down.Label'),
         }}
         className={cn(
           'fixed bottom-0 left-0 z-20 transition-transform',
@@ -197,13 +198,13 @@ export function Layout() {
             <button
               type="button"
               onClick={openCommandPalette}
-              aria-label={rail ? t('search.label') : `${t('search.label')} Ctrl+K`}
+              aria-label={rail ? t('Site.Search.Label') : `${t('Site.Search.Label')} Ctrl+K`}
               className="flex cursor-pointer items-center gap-1.5 rounded-apds-sm border-0 bg-transparent px-2 py-1.5 text-xs text-mute hover:bg-fg/10"
             >
               <Search className="size-3.5" aria-hidden />
               {!rail && (
                 <>
-                  {t('search.label')}
+                  {t('Site.Search.Label')}
                   <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
                 </>
               )}
@@ -225,7 +226,7 @@ export function Layout() {
           />
         </div>
       </main>
-      <PaletteHost items={commands} placeholder={t('search.placeholder')} />
+      <PaletteHost items={commands} placeholder={t('Site.Search.Placeholder')} />
       <BuildBanner lang={locale} />
       <ToastHost />
       <BlueLightFilter />

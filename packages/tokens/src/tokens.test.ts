@@ -144,7 +144,7 @@ describe('first paint script', () => {
 
   it('is injected into the apps index.html files at build time from the single source', () => {
     const root = join(dirname(fileURLToPath(import.meta.url)), '../../../apps');
-    for (const app of ['demo', 'site'])
+    for (const app of ['site'])
       expect(readFileSync(join(root, app, 'index.html'), 'utf8')).toContain('<!--first-paint-->');
   });
 
