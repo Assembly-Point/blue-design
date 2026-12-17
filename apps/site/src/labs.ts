@@ -66,7 +66,7 @@ function update(patch: Partial<LabsState>): void {
 
 export const getLabs = (): LabsState => state;
 
-function subscribe(listener: () => void): () => void {
+export function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   return () => {
     listeners.delete(listener);

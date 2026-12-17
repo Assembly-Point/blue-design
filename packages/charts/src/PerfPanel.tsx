@@ -14,7 +14,8 @@
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { Undo2, Zap } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { QualityAdvisor } from './advisor';
+import { type Advice, QualityAdvisor } from './advisor';
+import { useT } from './catalog';
 import { DataTable } from './DataTable';
 import { useResizeObserver } from './hooks';
 import { seriesColor } from './palette';
@@ -33,6 +34,7 @@ function Timeline({
   selected: number;
   onSelect: (i: number) => void;
 }) {
+  const t = useT();
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const h = 72;
   const maxMs = Math.max(BUDGET * 2, ...frames.map((f) => f.ms));
@@ -46,7 +48,7 @@ function Timeline({
           width={size.width}
           height={h}
           role="listbox"
-          aria-label="Frame timeline, newest on the right. Arrow keys select a frame."
+          aria-label={t('Charts.Perf.Timeline.Label')}
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === 'ArrowLeft') onSelect(Math.max(0, selected - 1));
@@ -67,7 +69,10 @@ function Timeline({
                 key={f.t}
                 role="option"
                 aria-selected={i === selected}
-                aria-label={`Frame ${i + 1}, ${f.ms.toFixed(1)} ms`}
+                aria-label={t('Charts.Perf.Frame.Label', {
+                  index: i + 1,
+                  ms: f.ms.toFixed(1),
+                })}
                 x={i * bw}
                 y={y(f.ms)}
                 width={Math.max(1, bw - 1)}
@@ -85,6 +90,7 @@ function Timeline({
 }
 
 function Flame({ frame }: { frame: FrameRecord | undefined }) {
+  const t = useT();
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [focus, setFocus] = useState<[number, number]>([0, 1]);
   const [hot, setHot] = useState<string | null>(null);
@@ -104,7 +110,7 @@ function Flame({ frame }: { frame: FrameRecord | undefined }) {
           width={size.width}
           height={depth * rowH + 2}
           role="img"
-          aria-label={`Flamegraph of one ${frame.ms.toFixed(1)} ms frame`}
+          aria-label={t('Charts.Perf.Flame.Label', { ms: frame.ms.toFixed(1) })}
         >
           {boxes.map((b) => {
             const bx = x(b.x);
@@ -116,7 +122,10 @@ function Flame({ frame }: { frame: FrameRecord | undefined }) {
                 key={id}
                 role="button"
                 tabIndex={0}
-                aria-label={`${b.name}, ${b.dur.toFixed(2)} ms. Press Enter to zoom.`}
+                aria-label={t('Charts.Perf.Span.Label', {
+                  name: b.name,
+                  ms: b.dur.toFixed(2),
+                })}
                 className="apc-focus"
                 onClick={() => setFocus([b.x, b.x + b.w])}
                 onKeyDown={(e) => e.key === 'Enter' && setFocus([b.x, b.x + b.w])}
@@ -141,7 +150,9 @@ function Flame({ frame }: { frame: FrameRecord | undefined }) {
                     {b.name} {b.dur.toFixed(1)}
                   </text>
                 )}
-                <title>{`${b.name}: ${b.dur.toFixed(2)} ms`}</title>
+                <title>
+                  {t('Charts.Perf.Span.Tooltip', { name: b.name, ms: b.dur.toFixed(2) })}
+                </title>
               </g>
             );
           })}
@@ -153,7 +164,7 @@ function Flame({ frame }: { frame: FrameRecord | undefined }) {
           className="apc-focus mt-1 rounded px-1 text-xs text-[var(--ap-accent)]"
           onClick={() => setFocus([0, 1])}
         >
-          Reset zoom
+          {t('Charts.Perf.ResetZoom.Action')}
         </button>
       )}
     </div>
@@ -176,6 +187,7 @@ export function PerfPanel({
   quality,
   onQualityChange,
 }: PerfPanelProps) {
+  const t = useT();
   const s = useMemo(() => summarize(frames), [frames]);
   const worst = useMemo(
     () => frames.reduce((m, f, i) => (f.ms > (frames[m]?.ms ?? 0) ? i : m), 0),
@@ -186,7 +198,7 @@ export function PerfPanel({
   const frame = frames[idx];
 
   const advisor = useRef<QualityAdvisor | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Advice | null>(null);
   if (ladder && !advisor.current)
     advisor.current = new QualityAdvisor({ ladder, initial: quality });
   useEffect(() => {
@@ -199,20 +211,20 @@ export function PerfPanel({
     const adv = a.sample(Date.now(), s.fps);
     if (adv) {
       onQualityChange(adv.to, true);
-      setNotice(`Quality lowered ${adv.from} to ${adv.to} (${adv.reason}).`);
+      setNotice(adv);
     }
   }, [s.fps, s.frames]);
 
   const kpis = (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       <StatTile
-        label="FPS"
+        label={t('Charts.Perf.Fps.Label')}
         value={s.fps.toFixed(0)}
         trend={frames.slice(-40).map((f) => 1000 / f.ms)}
       />
-      <StatTile label="Frame avg" value={s.avgMs.toFixed(1)} unit="ms" />
-      <StatTile label="Frame p95" value={s.p95Ms.toFixed(1)} unit="ms" />
-      <StatTile label="Worst" value={s.worstMs.toFixed(1)} unit="ms" />
+      <StatTile label={t('Charts.Perf.FrameAvg.Label')} value={s.avgMs.toFixed(1)} unit="ms" />
+      <StatTile label={t('Charts.Perf.FrameP95.Label')} value={s.p95Ms.toFixed(1)} unit="ms" />
+      <StatTile label={t('Charts.Perf.Worst.Label')} value={s.worstMs.toFixed(1)} unit="ms" />
     </div>
   );
   const banner = notice && (
@@ -222,7 +234,12 @@ export function PerfPanel({
     >
       <span className="inline-flex items-center gap-1.5">
         <Zap size={14} aria-hidden="true" />
-        {notice}
+        {t('Charts.Perf.Quality.Lowered', {
+          from: notice.from,
+          to: notice.to,
+          fps: notice.fps,
+          seconds: notice.seconds,
+        })}
       </span>
       <button
         type="button"
@@ -236,7 +253,7 @@ export function PerfPanel({
         }}
       >
         <Undo2 size={12} aria-hidden="true" />
-        Undo
+        {t('Charts.Perf.Undo.Action')}
       </button>
     </div>
   );
@@ -244,20 +261,25 @@ export function PerfPanel({
   if (variant === 'compact') {
     return (
       <section
-        aria-label="Performance"
+        aria-label={t('Charts.Perf.Panel.Label')}
         className="flex flex-col gap-2 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
       >
         {banner}
-        <Meter label="FPS" value={s.fps} max={120} format={(v) => `${Math.round(v)} fps`} />
         <Meter
-          label="Frames over budget"
+          label={t('Charts.Perf.Fps.Label')}
+          value={s.fps}
+          max={120}
+          format={(v) => `${Math.round(v)} fps`}
+        />
+        <Meter
+          label={t('Charts.Perf.OverBudget.Label')}
           value={s.overBudget * 100}
           warn={10}
           bad={30}
           format={(v) => `${Math.round(v)}%`}
         />
         <Meter
-          label="Worst frame"
+          label={t('Charts.Perf.WorstFrame.Label')}
           value={s.worstMs}
           max={100}
           warn={33}
@@ -273,30 +295,34 @@ export function PerfPanel({
     : [];
   return (
     <section
-      aria-label="Performance"
+      aria-label={t('Charts.Perf.Panel.Label')}
       className="flex flex-col gap-3 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
     >
       {banner}
       {kpis}
       <Timeline frames={frames} selected={idx} onSelect={setPick} />
       <div className="text-xs text-[var(--ap-text-muted)]">
-        Frame {idx + 1} of {frames.length}: {frame ? frame.ms.toFixed(1) : 0} ms
+        {t('Charts.Perf.Frame.Position', {
+          index: idx + 1,
+          count: frames.length,
+          ms: frame ? frame.ms.toFixed(1) : '0',
+        })}
         {pick !== null && (
           <button
             type="button"
             className="apc-focus ml-2 rounded px-1 text-[var(--ap-accent)]"
             onClick={() => setPick(null)}
           >
-            Show slowest
+            {t('Charts.Perf.ShowSlowest.Action')}
           </button>
         )}
       </div>
       <Flame frame={frame} />
       <DataTable
-        caption="Self time per span in the selected frame"
+        caption={t('Charts.Perf.SelfTime.Caption')}
         columns={[
-          { key: 'name', label: 'Span' },
-          { key: 'ms', label: 'Self ms', numeric: true },
+          { key: 'name', label: t('Charts.Perf.SelfTime.Span.Label') },
+          { key: 'ms', label: t('Charts.Perf.SelfTime.Ms.Label'), numeric: true },
         ]}
         rows={rows}
       />

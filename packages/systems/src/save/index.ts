@@ -12,6 +12,7 @@
 export * from './adapters';
 export * from './drive';
 export * from './drive-api';
+export * from './idb-target';
 export * from './manager';
 export * from './offline';
 export * from './SaveUI';

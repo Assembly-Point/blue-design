@@ -16,6 +16,7 @@ import {
   updatePreferences,
   updateProfile,
 } from '@apds/systems';
+import { recordChange } from '@apds/systems/history';
 import { useSyncExternalStore } from 'react';
 
 /** Shown before anyone edits the profile. A brand, so it reads the same in fr and en. */
@@ -27,7 +28,16 @@ let before: ProfileData | null = null;
 const subs = new Set<() => void>();
 
 function commit(next: ProfileData, remember = true): void {
-  if (remember) before = state;
+  if (remember) {
+    before = state;
+    recordChange({
+      who: 'device',
+      type: 'settings',
+      subject: 'profile',
+      before: state,
+      after: next,
+    });
+  }
   state = next;
   saveProfile(store, state);
   for (const fn of subs) fn();
@@ -59,6 +69,11 @@ export function undoProfile(): void {
   const prev = before;
   before = null;
   commit(prev, false);
+}
+
+/** Puts a saved profile back (History restore). The History page already logs the restore. */
+export function restoreProfile(value: unknown): void {
+  if (value && typeof value === 'object') commit(value as ProfileData, false);
 }
 
 export function useProfileData(): ProfileData {
