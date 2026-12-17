@@ -54,7 +54,7 @@ export function Showcase() {
   };
 
   return (
-    <div className="grid items-start gap-5 min-[1500px]:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 min-[1500px]:grid-cols-2">
       <h1 className="m-0 text-3xl font-bold tracking-tight min-[1500px]:col-span-full">
         Components
       </h1>
@@ -150,7 +150,6 @@ export function Showcase() {
               announce({
                 level: (['info', 'success', 'warning'] as Level[])[i % 3],
                 title: `Burst ${i} of 5`,
-                key: `burst-${i}`,
                 source: 'Showcase',
               });
           }}
@@ -182,20 +181,20 @@ export function Showcase() {
               id: 'copy',
               label: 'Copy',
               icon: <Copy className="size-4" />,
-              onSelect: () => notify({ title: 'Copied' }),
+              onSelect: () => announce({ title: 'Copied' }),
             },
             {
               id: 'dl',
               label: 'Download',
               icon: <Download className="size-4" />,
-              onSelect: () => notify({ title: 'Downloading' }),
+              onSelect: () => announce({ title: 'Downloading' }),
             },
             {
               id: 'rm',
               label: 'Delete',
               icon: <Trash2 className="size-4" />,
               danger: true,
-              onSelect: () => notify({ kind: 'warning', title: 'Deleted' }),
+              onSelect: () => announce({ level: 'warning', title: 'Deleted' }),
             },
           ]}
         />
