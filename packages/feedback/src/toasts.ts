@@ -2,6 +2,8 @@ import type { Level } from './store';
 
 export interface ToastAction {
   label: string;
+  /** Icon on the button: arrow for Open (default Undo). */
+  icon?: 'open' | 'undo';
   run: () => void;
 }
 
@@ -42,6 +44,12 @@ export interface ToastStore {
     label?: string;
   }): string;
   dismiss(id: string): void;
+  /** Freezes every auto-dismiss clock (pointer over the stack, focus inside). */
+  pause(): void;
+  /** Restarts the clocks with the time each toast had left. */
+  resume(): void;
+  /** True while paused, so the progress bar can freeze too. */
+  isPaused(): boolean;
 }
 
 export function createToastStore(now: () => number = Date.now): ToastStore {
@@ -50,6 +58,22 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
   const subs = new Set<() => void>();
   const timers = new Map<string, ReturnType<typeof setTimeout>>();
   const expire = new Map<string, () => void>();
+  const left = new Map<string, number>();
+  const started = new Map<string, number>();
+  let paused = false;
+  const arm = (id: string, ms: number) => {
+    started.set(id, Date.now());
+    left.set(id, ms);
+    timers.set(
+      id,
+      setTimeout(() => {
+        const fn = expire.get(id);
+        expire.delete(id);
+        store.dismiss(id);
+        fn?.();
+      }, ms),
+    );
+  };
   const set = (n: Toast[]) => {
     items = n;
     for (const fn of subs) fn();
@@ -65,6 +89,7 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
       if (onExpire) expire.set(id, onExpire);
       const wrapped = action && {
         label: action.label,
+        icon: action.icon,
         run: () => {
           expire.delete(id);
           action.run();
@@ -72,17 +97,8 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
         },
       };
       set([...items, { id, level, title, body, ms, at: now(), action: wrapped }]);
-      if (ms > 0) {
-        timers.set(
-          id,
-          setTimeout(() => {
-            const fn = expire.get(id);
-            expire.delete(id);
-            store.dismiss(id);
-            fn?.();
-          }, ms),
-        );
-      }
+      if (ms > 0 && !paused) arm(id, ms);
+      else if (ms > 0) left.set(id, ms);
       return id;
     },
     undoable({ title, onUndo, onCommit, ms = 6000, label = 'Undo' }) {
@@ -98,8 +114,27 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
       if (t) clearTimeout(t);
       timers.delete(id);
       expire.delete(id);
+      left.delete(id);
+      started.delete(id);
       if (items.some((x) => x.id === id)) set(items.filter((x) => x.id !== id));
     },
+    pause() {
+      if (paused) return;
+      paused = true;
+      for (const [id, t] of timers) {
+        clearTimeout(t);
+        left.set(id, Math.max(200, (left.get(id) ?? 0) - (Date.now() - (started.get(id) ?? 0))));
+      }
+      timers.clear();
+      for (const fn of subs) fn();
+    },
+    resume() {
+      if (!paused) return;
+      paused = false;
+      for (const [id, ms] of left) if (!timers.has(id)) arm(id, ms);
+      for (const fn of subs) fn();
+    },
+    isPaused: () => paused,
   };
   return store;
 }

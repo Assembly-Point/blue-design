@@ -46,7 +46,7 @@ describe('notification store', () => {
     a.notify({ title: 'Kept' });
     const b = createNotificationStore({ storage: st });
     expect(b.getState().map((n) => n.title)).toEqual(['Kept']);
-    st.setItem('apds.inbox', '{oops');
+    st.setItem('apds.inbox.v2', '{oops');
     expect(createNotificationStore({ storage: st }).getState()).toEqual([]);
   });
 

@@ -7,6 +7,12 @@ export interface Notification {
   body?: string;
   /** Same key within the dedupe window folds into one entry with a count. */
   key?: string;
+  /** Where it came from (an app, a job, a person). Searchable and shown as a label. */
+  source?: string;
+  /** "Open" navigates here. Persisted. */
+  href?: string;
+  /** "Open" runs this instead of navigating. Lives in memory only, it is not persisted. */
+  onOpen?: () => void;
   at: number;
   count: number;
   read: boolean;
@@ -17,6 +23,9 @@ export interface NotifyInput {
   title: string;
   body?: string;
   key?: string;
+  source?: string;
+  href?: string;
+  onOpen?: () => void;
 }
 
 export interface StorageLike {
@@ -26,6 +35,8 @@ export interface StorageLike {
 
 export interface StoreOptions {
   storage?: StorageLike | null;
+  /** Called with a listener when another tab changes the storage; returns the unsubscribe. */
+  watch?: ((onChange: () => void) => () => void) | null;
   storageKey?: string;
   now?: () => number;
   /** Max inbox entries kept (oldest dropped). */
@@ -41,7 +52,10 @@ export interface NotificationStore {
   markRead(id: string): void;
   markAllRead(): void;
   remove(id: string): void;
+  markUnread(id: string): void;
   clear(): void;
+  /** Puts back entries removed by `remove` or `clear` (Undo). Existing ids are left alone. */
+  restore(items: readonly Notification[]): void;
   unreadCount(): number;
 }
 
@@ -55,40 +69,74 @@ export function calm(text: string): string {
   return lower.charAt(0).toUpperCase() + lower.slice(1);
 }
 
-function parse(raw: string | null): Notification[] {
+const VERSION = 2;
+const valid = (n: unknown): n is Notification =>
+  !!n &&
+  typeof (n as Notification).id === 'string' &&
+  typeof (n as Notification).title === 'string' &&
+  levels.includes((n as Notification).level);
+
+/** Reads `{v:2,items}`; a bare array is the old v1 shape and still loads. */
+export function parseInbox(raw: string | null): Notification[] {
   if (!raw) return [];
   try {
     const data: unknown = JSON.parse(raw);
-    if (!Array.isArray(data)) return [];
-    return data.filter(
-      (n): n is Notification =>
-        !!n && typeof n.id === 'string' && typeof n.title === 'string' && levels.includes(n.level),
-    );
+    const list = Array.isArray(data) ? data : (data as { items?: unknown })?.items;
+    return Array.isArray(list) ? list.filter(valid) : [];
   } catch {
     return [];
   }
 }
 
+/**
+ * Cross-tab merge: the other tab's list is the newest write, so it wins on what exists
+ * (removals, read flags, order). In-memory `onOpen` handlers of matching local ids are kept.
+ */
+export function mergeRemote(
+  local: readonly Notification[],
+  remote: readonly Notification[],
+): Notification[] {
+  const byId = new Map(local.map((n) => [n.id, n]));
+  return remote.map((n) => {
+    const mine = byId.get(n.id);
+    return mine?.onOpen ? { ...n, onOpen: mine.onOpen } : n;
+  });
+}
+
 export function createNotificationStore(opts: StoreOptions = {}): NotificationStore {
   const {
     storage = null,
-    storageKey = 'apds.inbox',
+    watch = null,
+    storageKey = 'apds.inbox.v2',
     now = Date.now,
     limit = 50,
     dedupeMs = 5000,
   } = opts;
-  let items: Notification[] = parse(storage?.getItem(storageKey) ?? null);
+  const legacyKey = storageKey.replace(/\.v\d+$/, '');
+  let items: Notification[] = parseInbox(
+    storage?.getItem(storageKey) ??
+      (legacyKey !== storageKey ? storage?.getItem(legacyKey) : null) ??
+      null,
+  );
   let seq = items.length;
   const subs = new Set<() => void>();
+  const emit = () => {
+    for (const fn of subs) fn();
+  };
   const commit = (next: Notification[]) => {
     items = next;
     try {
-      storage?.setItem(storageKey, JSON.stringify(items));
+      storage?.setItem(storageKey, JSON.stringify({ v: VERSION, items }));
     } catch {
       // Quota or private mode: the inbox still works in memory.
     }
-    for (const fn of subs) fn();
+    emit();
   };
+  watch?.(() => {
+    const remote = parseInbox(storage?.getItem(storageKey) ?? null);
+    items = mergeRemote(items, remote);
+    emit();
+  });
   return {
     getState: () => items,
     subscribe(fn) {
@@ -109,11 +157,14 @@ export function createNotificationStore(opts: StoreOptions = {}): NotificationSt
         return merged;
       }
       const n: Notification = {
-        id: `n${at.toString(36)}${(++seq).toString(36)}`,
+        id: `n${at.toString(36)}${(++seq).toString(36)}${Math.random().toString(36).slice(2, 5)}`,
         level,
         title,
         body: input.body,
         key: input.key,
+        source: input.source,
+        href: input.href,
+        onOpen: input.onOpen,
         at,
         count: 1,
         read: false,
@@ -122,10 +173,28 @@ export function createNotificationStore(opts: StoreOptions = {}): NotificationSt
       return n;
     },
     markRead: (id) => commit(items.map((n) => (n.id === id ? { ...n, read: true } : n))),
+    markUnread: (id) => commit(items.map((n) => (n.id === id ? { ...n, read: false } : n))),
     markAllRead: () => commit(items.map((n) => (n.read ? n : { ...n, read: true }))),
     remove: (id) => commit(items.filter((n) => n.id !== id)),
     clear: () => commit([]),
+    restore(back) {
+      const have = new Set(items.map((n) => n.id));
+      const add = back.filter((n) => !have.has(n.id));
+      if (add.length) commit([...items, ...add].sort((a, b) => b.at - a.at).slice(0, limit));
+    },
     unreadCount: () => items.filter((n) => !n.read).length,
+  };
+}
+
+/** Fires when another tab writes the given key (the `storage` event). */
+export function watchStorageKey(key: string): (onChange: () => void) => () => void {
+  return (onChange) => {
+    if (typeof window === 'undefined') return () => {};
+    const on = (e: StorageEvent) => {
+      if (e.key === key || e.key === null) onChange();
+    };
+    window.addEventListener('storage', on);
+    return () => window.removeEventListener('storage', on);
   };
 }
 
@@ -138,4 +207,7 @@ export function browserStorage(): StorageLike | null {
 }
 
 /** Shared app-wide store, persisted in localStorage when available. */
-export const notifications = createNotificationStore({ storage: browserStorage() });
+export const notifications = createNotificationStore({
+  storage: browserStorage(),
+  watch: watchStorageKey('apds.inbox.v2'),
+});

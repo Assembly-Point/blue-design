@@ -1,5 +1,7 @@
-import { Undo2, X } from 'lucide-react';
+import { ExternalLink, Undo2, X } from 'lucide-react';
+import { useState } from 'react';
 import { useStore } from './hooks';
+import { type Lang, MSG, useLang } from './messages';
 import { toasts as shared, type Toast, type ToastStore } from './toasts';
 import { Btn, cx, LevelIcon, levelColor, muted, surface } from './ui';
 
@@ -8,13 +10,19 @@ export type ToastVariant = 'toast' | 'snackbar' | 'rail';
 interface Props {
   variant?: ToastVariant;
   store?: ToastStore;
+  /** Most toasts shown at once for the `toast` variant, newest first. */
+  max?: number;
+  /** CSS length under the top bar. Defaults to the `--apds-topbar-h` variable (3.5rem). */
+  top?: string;
+  lang?: Lang;
 }
 
-function Dismiss({ store, t }: { store: ToastStore; t: Toast }) {
+function Dismiss({ store, t, lang }: { store: ToastStore; t: Toast; lang: Lang }) {
   return (
     <Btn
       iconOnly
-      aria-label="Dismiss"
+      aria-label={MSG.close[lang]}
+      title={MSG.close[lang]}
       icon={<X className="size-4" aria-hidden />}
       className="border-transparent"
       onClick={() => store.dismiss(t.id)}
@@ -24,14 +32,15 @@ function Dismiss({ store, t }: { store: ToastStore; t: Toast }) {
 
 function ActionBtn({ t }: { t: Toast }) {
   if (!t.action) return null;
+  const Icon = t.action.icon === 'open' ? ExternalLink : Undo2;
   return (
-    <Btn tone="primary" icon={<Undo2 className="size-4" aria-hidden />} onClick={t.action.run}>
+    <Btn tone="primary" icon={<Icon className="size-4" aria-hidden />} onClick={t.action.run}>
       {t.action.label}
     </Btn>
   );
 }
 
-function Countdown({ t }: { t: Toast }) {
+function Countdown({ t, paused }: { t: Toast; paused?: boolean }) {
   if (!t.ms) return null;
   return (
     <span
@@ -40,25 +49,59 @@ function Countdown({ t }: { t: Toast }) {
       style={{
         background: levelColor[t.level],
         animation: `apds-countdown ${t.ms}ms linear forwards`,
+        animationPlayState: paused ? 'paused' : 'running',
       }}
     />
   );
 }
 
-/** Mount once near the root. Three looks: corner cards, a timed undo bar, a top notice rail. */
-export function ToastHost({ variant = 'toast', store = shared }: Props) {
-  const list = useStore(store);
+const css = `
+@keyframes apds-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes apds-toast-in{from{opacity:0;transform:translateX(1.5rem)}to{opacity:1;transform:none}}
+@keyframes apds-toast-in-top{from{opacity:0;transform:translateY(-1rem)}to{opacity:1;transform:none}}
+.apds-toast{animation:apds-toast-in 220ms cubic-bezier(.2,.8,.2,1) both}
+@media (max-width:639px){.apds-toast{animation-name:apds-toast-in-top}}
+@media (prefers-reduced-motion:reduce){.apds-toast{animation:none}}
+`;
+
+/**
+ * Mount once near the root. Default `toast`: top right under the top bar, newest on top, full width
+ * on phones, paused while hovered or focused. Other looks: a timed undo bar, a top notice rail.
+ */
+export function ToastHost({
+  variant = 'toast',
+  store = shared,
+  max = 4,
+  top,
+  lang: forced,
+}: Props) {
+  const lang = useLang(forced);
+  const all = useStore(store);
+  const [paused, setPaused] = useState(false);
+  const hold = (on: boolean) => {
+    setPaused(on);
+    if (on) store.pause();
+    else store.resume();
+  };
+  const list = variant === 'toast' ? [...all].reverse().slice(0, max) : all;
   const place = {
-    toast: 'right-4 bottom-4 items-end',
+    toast:
+      'inset-x-3 items-stretch sm:inset-x-auto sm:right-4 sm:items-end top-[calc(env(safe-area-inset-top,0px)+var(--apds-topbar-h,3.5rem)+0.5rem)]',
     snackbar: 'inset-x-0 bottom-4 items-center px-3',
     rail: 'inset-x-0 top-0 items-stretch',
   }[variant];
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: hover and focus only pause the timers
     <div
       aria-live="polite"
-      className={cx('pointer-events-none fixed z-50 flex flex-col gap-2', place)}
+      onPointerEnter={() => hold(true)}
+      onPointerLeave={() => hold(false)}
+      onFocus={() => hold(true)}
+      onBlur={() => hold(false)}
+      style={variant === 'toast' && top ? { top } : undefined}
+      className={cx('pointer-events-none fixed z-[60] flex flex-col gap-2', place)}
     >
-      <style>{'@keyframes apds-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}'}</style>
+      <style>{css}</style>
       {list.map((t) =>
         variant === 'rail' ? (
           <div
@@ -76,7 +119,7 @@ export function ToastHost({ variant = 'toast', store = shared }: Props) {
               {t.body && <span className={muted}> {t.body}</span>}
             </p>
             <ActionBtn t={t} />
-            <Dismiss store={store} t={t} />
+            <Dismiss store={store} t={t} lang={lang} />
           </div>
         ) : variant === 'snackbar' ? (
           <div
@@ -86,7 +129,7 @@ export function ToastHost({ variant = 'toast', store = shared }: Props) {
           >
             <p className="min-w-0 flex-1 text-sm">{t.title}</p>
             <ActionBtn t={t} />
-            <Countdown t={t} />
+            <Countdown t={t} paused={paused} />
           </div>
         ) : (
           <div
@@ -94,7 +137,7 @@ export function ToastHost({ variant = 'toast', store = shared }: Props) {
             role={t.level === 'error' ? 'alert' : 'status'}
             className={cx(
               surface,
-              'pointer-events-auto relative flex w-80 max-w-[92vw] items-start gap-3 overflow-hidden rounded-lg p-3 shadow-lg',
+              'apds-toast pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg p-3 shadow-lg sm:w-80 sm:max-w-[92vw]',
             )}
           >
             <LevelIcon level={t.level} className="mt-0.5 size-5" />
@@ -107,8 +150,8 @@ export function ToastHost({ variant = 'toast', store = shared }: Props) {
                 </div>
               )}
             </div>
-            <Dismiss store={store} t={t} />
-            <Countdown t={t} />
+            <Dismiss store={store} t={t} lang={lang} />
+            <Countdown t={t} paused={paused} />
           </div>
         ),
       )}
