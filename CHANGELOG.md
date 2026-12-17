@@ -1,5 +1,6 @@
 # Changelog
 
+- Copy to clipboard demo: the Copy button now lines up with the text field.
 ## 2026-12-17
 
 - Icon-only buttons are now square, and the danger button is solid red, closer to the shadcn look.

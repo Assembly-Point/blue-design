@@ -85,7 +85,7 @@ export function CopyDemo() {
   const [text, setText] = useState('https://alderoberge.com/design');
   const { copy, state } = useCopy();
   return (
-    <div className="flex w-full max-w-md items-center gap-2">
+    <div className="flex w-full max-w-md items-end gap-2">
       <Input
         label="Text to copy"
         value={text}
