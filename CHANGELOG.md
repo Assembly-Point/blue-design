@@ -1,10 +1,13 @@
 # Changelog
+
+- New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
+  fr: Nouvelles pièces communes de formulaire et de retour : une case à cocher, un champ de texte multiligne avec compteur de caractères, une alerte en quatre tons et un squelette de chargement.
+
 - Audio now has a microphone: hear yourself through a loopback, see its level, and send it to the master with reverb, on the Audio page and on the new Audio > Microphone page. A new webcam component (with a demo page) previews the camera and takes photos.
   fr: L’audio a maintenant un microphone : entendez-vous en boucle de retour, voyez son niveau et envoyez-le au principal avec de la réverbération, sur la page Audio et sur la nouvelle page Audio > Microphone. Un nouveau composant de caméra (avec une page de démo) affiche l’aperçu et prend des photos.
 
 - Every side panel folder is now a page: click it to see its contents as cards and unfold it.
   fr: Chaque dossier du panneau latéral est maintenant une page : un clic affiche son contenu en cartes et le déplie.
-
 
 - The Philosophy and Systems pages are gone: the Components page shows the live components, and system progress (with its progress bars) now lives on the Roadmap. Old links still work.
   fr: Les pages Philosophie et Systèmes n’existent plus : la page Composants montre les composants en direct, et l’avancement des systèmes (avec ses barres) est maintenant dans la feuille de route. Les anciens liens fonctionnent toujours.
