@@ -1,36 +1,36 @@
 /**
  * Input.tsx: the shared text field, with a floating label, an icon, an error line and
- * an optional "magic" outline.
+ * an optional outline.
  *
  * Where it lives: packages/ui, the form control every app imports from @apds/ui so that
  * all forms look and behave the same in light and dark mode.
  *
  * What it gives you: a required label (shown above or inside the field), an optional icon
  * at the start, a trailing slot (for example a ListeningOrb while voice listens), and an
- * error message that is linked to the input for screen readers. Set magic to wrap the
- * field in a MagicOutline that glows and ripples, driven by getLevel for the voice loudness.
+ * error message that is linked to the input for screen readers. Set outline to wrap the
+ * field in an Outline that glows and ripples, driven by getLevel for the voice loudness.
  *
  * Worth knowing: it is a forwardRef component, so react-hook-form and focus code can reach
  * the native input. The id is generated with useId unless you pass your own.
  */
 import { forwardRef, type InputHTMLAttributes, type ReactNode, useId } from 'react';
 import { cn } from './cn';
-import { MagicOutline } from './MagicOutline';
+import { Outline } from './Outline';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   icon?: ReactNode;
   error?: string;
-  /** Magic outline: pearl border, glow and sparkles (for example while voice chat listens). */
-  magic?: boolean;
-  /** Voice loudness (0 to 1) for the magic outline's glow and ripples. */
+  /** Outline: a pearl border that glows and sparkles (for example while voice chat listens). */
+  outline?: boolean;
+  /** Voice loudness (0 to 1) for the outline glow and ripples. */
   getLevel?: () => number;
   /** Shown at the end of the field (for example a ListeningOrb while voice listens). */
   trailing?: ReactNode;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, icon, error, magic = false, getLevel, trailing, className, id, ...rest },
+  { label, icon, error, outline = false, getLevel, trailing, className, id, ...rest },
   ref,
 ) {
   const auto = useId();
@@ -40,7 +40,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <label htmlFor={inputId} className="text-sm font-medium">
         {label}
       </label>
-      <MagicOutline active={magic} getLevel={getLevel}>
+      <Outline active={outline} getLevel={getLevel}>
         <div
           className={cn(
             'apds-field relative flex items-center gap-2 rounded-apds-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
@@ -58,7 +58,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           />
           {trailing}
         </div>
-      </MagicOutline>
+      </Outline>
       {error && (
         <span id={`${inputId}-err`} className="text-sm text-bad">
           {error}
