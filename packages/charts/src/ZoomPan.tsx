@@ -1,3 +1,4 @@
+// biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { type KeyboardEvent, type ReactNode, useEffect, useRef } from 'react';
 import { pinchDistance, wheelFactor, wheelZooms, zoomKey } from './zoom';
 
@@ -81,7 +82,8 @@ export function ZoomPan({
   const up = (e: React.PointerEvent) => {
     pts.current.delete(e.pointerId);
     pinch.current = 0;
-    last.current = pts.current.size === 1 ? { ...[...pts.current.values()][0]! } : null;
+    const rest = pts.current.size === 1 ? [...pts.current.values()][0] : undefined;
+    last.current = rest ? { x: rest.x, y: rest.y } : null;
   };
   const key = (e: KeyboardEvent) => {
     if (onKey?.(e)) {
@@ -97,7 +99,6 @@ export function ZoomPan({
   };
 
   return (
-    // biome-ignore lint/a11y/useSemanticElements: a focusable gesture surface, no native equivalent
     <div
       ref={el}
       role="group"

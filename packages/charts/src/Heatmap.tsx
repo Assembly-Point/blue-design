@@ -1,3 +1,4 @@
+// biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { type KeyboardEvent, useRef, useState } from 'react';
 import { ChartShell } from './ChartShell';
 import { heatColor } from './palette';
@@ -14,11 +15,13 @@ export function normaliseGrid(grid: number[][]): number[][] {
 /** The busiest cell, for a one-line summary. */
 export function peakCell(grid: number[][]): { day: number; hour: number; value: number } | null {
   let best: { day: number; hour: number; value: number } | null = null;
-  grid.forEach((row, day) =>
-    row.forEach((value, hour) => {
+  for (let day = 0; day < grid.length; day++) {
+    const row = grid[day] ?? [];
+    for (let hour = 0; hour < row.length; hour++) {
+      const value = row[hour] ?? 0;
       if (!best || value > best.value) best = { day, hour, value };
-    }),
-  );
+    }
+  }
   return best;
 }
 
@@ -99,6 +102,7 @@ export function Heatmap({
               const y = T + d * ch;
               const active = hot?.[0] === d && hot[1] === h;
               return (
+                // biome-ignore lint/suspicious/noArrayIndexKey: fixed 7x24 grid, position is the identity
                 <g key={`${d}-${h}`}>
                   {variant === 'cells' ? (
                     <rect

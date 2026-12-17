@@ -25,14 +25,37 @@
   --apds-chart-grid: #e7e7e7;
   --apds-chart-axis: #c2c2c2;
 }
-.apc-svg text { fill: var(--apds-mute); font-size: 11px; font-family: inherit; }
-.apc-svg .apc-ink { fill: var(--apds-fg); }
-.apc-grid { stroke: var(--apds-chart-grid); stroke-width: 1; }
-.apc-axis { stroke: var(--apds-chart-axis); stroke-width: 1; }
-.apc-focus:focus-visible { outline: 2px solid var(--apds-acc); outline-offset: 2px; }
+.apc-svg text {
+  fill: var(--apds-mute);
+  font-size: 11px;
+  font-family: inherit;
+}
+.apc-svg .apc-ink {
+  fill: var(--apds-fg);
+}
+.apc-grid {
+  stroke: var(--apds-chart-grid);
+  stroke-width: 1;
+}
+.apc-axis {
+  stroke: var(--apds-chart-axis);
+  stroke-width: 1;
+}
+.apc-focus:focus-visible {
+  outline: 2px solid var(--apds-acc);
+  outline-offset: 2px;
+}
 .apc-tip {
-  position: absolute; pointer-events: none; z-index: 2; min-width: 8rem; max-width: 16rem;
-  background: var(--apds-bg); color: var(--apds-fg); border: 1px solid var(--apds-line);
-  border-radius: var(--apds-radius-sm); padding: 6px 8px; font-size: 12px;
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  min-width: 8rem;
+  max-width: 16rem;
+  background: var(--apds-bg);
+  color: var(--apds-fg);
+  border: 1px solid var(--apds-line);
+  border-radius: var(--apds-radius-sm);
+  padding: 6px 8px;
+  font-size: 12px;
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
 }

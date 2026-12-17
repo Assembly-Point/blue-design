@@ -1,0 +1,158 @@
+import { RotateCcw } from 'lucide-react';
+import { useId } from 'react';
+import {
+  DEFAULT_PREFS,
+  FPS_CAPS,
+  type GfxPrefs,
+  type GfxSettings,
+  isDefaultPrefs,
+  type Preset,
+  RESOLUTIONS,
+  resolveQuality,
+  type Tier,
+} from './quality';
+
+function Segmented<T extends string | number | boolean>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: Array<{ value: T; label: string }>;
+  onChange: (v: T) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <span id={id} className="text-sm text-[var(--apds-fg)]">
+        {label}
+      </span>
+      <div
+        role="radiogroup"
+        aria-labelledby={id}
+        className="inline-flex rounded-[var(--apds-radius-sm)] border border-[var(--apds-line)] p-0.5"
+      >
+        {options.map((o) => {
+          const on = o.value === value;
+          return (
+            // biome-ignore lint/a11y/useSemanticElements: styled segmented radio
+            <button
+              key={String(o.value)}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => onChange(o.value)}
+              className="apc-focus rounded-[6px] px-2 py-1 text-xs"
+              style={{
+                background: on ? 'var(--apds-acc)' : 'transparent',
+                color: on ? 'var(--apds-acc-fg)' : 'var(--apds-fg)',
+              }}
+            >
+              {o.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+const autoOpt = <T extends string | number | boolean>(auto: string) =>
+  ({
+    value: 'auto' as const,
+    label: auto,
+  }) as { value: 'auto' | T; label: string };
+
+/**
+ * Graphics quality block: a preset (auto, low, medium, high) plus per-key overrides.
+ * The status line shows what auto resolved to and why.
+ */
+export function GraphicsQuality({
+  prefs,
+  onChange,
+  probed,
+  variant = 'full',
+}: {
+  prefs: GfxPrefs;
+  onChange: (p: GfxPrefs) => void;
+  probed: { tier: Tier; reason: string };
+  variant?: 'full' | 'simple';
+}) {
+  const r = resolveQuality(prefs, probed);
+  const set = <K extends keyof GfxSettings>(k: K, v: 'auto' | GfxSettings[K]) =>
+    onChange({ ...prefs, overrides: { ...prefs.overrides, [k]: v } });
+  const toggles: Array<{ key: 'antialias' | 'shadows' | 'effects'; label: string }> = [
+    { key: 'antialias', label: 'Smooth edges' },
+    { key: 'shadows', label: 'Shadows' },
+    { key: 'effects', label: 'Effects' },
+  ];
+  return (
+    <section
+      aria-label="Graphics quality"
+      className="flex flex-col gap-3 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3"
+    >
+      <Segmented<Preset>
+        label="Quality"
+        value={prefs.preset}
+        options={[
+          { value: 'auto', label: `Auto (${probed.tier})` },
+          { value: 'low', label: 'Low' },
+          { value: 'medium', label: 'Medium' },
+          { value: 'high', label: 'High' },
+        ]}
+        onChange={(preset) => onChange({ ...prefs, preset })}
+      />
+      <p role="status" className="m-0 text-xs text-[var(--apds-mute)]">
+        {r.reason}, {r.settings.antialias ? 'smooth edges' : 'no smoothing'},{' '}
+        {r.settings.shadows ? 'shadows on' : 'shadows off'}
+        {r.overridden.length > 0 && `, ${r.overridden.length} custom`}
+      </p>
+      {variant === 'full' && (
+        <>
+          <Segmented<'auto' | number>
+            label="Resolution"
+            value={prefs.overrides.resolution}
+            options={[
+              autoOpt<number>('Auto'),
+              ...RESOLUTIONS.map((v) => ({ value: v, label: `${v}x` })),
+            ]}
+            onChange={(v) => set('resolution', v)}
+          />
+          <Segmented<'auto' | number>
+            label="Frame cap"
+            value={prefs.overrides.fpsCap}
+            options={[
+              autoOpt<number>('Auto'),
+              ...FPS_CAPS.map((v) => ({ value: v, label: v === 0 ? 'None' : String(v) })),
+            ]}
+            onChange={(v) => set('fpsCap', v)}
+          />
+          {toggles.map((t) => (
+            <Segmented<'auto' | boolean>
+              key={t.key}
+              label={t.label}
+              value={prefs.overrides[t.key]}
+              options={[
+                autoOpt<boolean>('Auto'),
+                { value: true, label: 'On' },
+                { value: false, label: 'Off' },
+              ]}
+              onChange={(v) => set(t.key, v)}
+            />
+          ))}
+        </>
+      )}
+      <button
+        type="button"
+        disabled={isDefaultPrefs(prefs)}
+        onClick={() => onChange(DEFAULT_PREFS)}
+        className="apc-focus inline-flex items-center gap-1.5 self-start rounded px-2 py-1 text-xs text-[var(--apds-fg)] enabled:hover:bg-[var(--apds-line)] disabled:opacity-40"
+      >
+        <RotateCcw size={12} aria-hidden="true" />
+        Reset
+      </button>
+    </section>
+  );
+}

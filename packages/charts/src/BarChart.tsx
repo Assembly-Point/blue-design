@@ -1,3 +1,4 @@
+// biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { useState } from 'react';
 import { ChartShell } from './ChartShell';
 import { useResizeObserver } from './hooks';
@@ -94,7 +95,10 @@ export function BarChart({
             role="status"
             style={{
               top: M.t,
-              left: Math.min(Math.max(0, band.start(hot) + band.width / 2 - 64), Math.max(0, w - 140)),
+              left: Math.min(
+                Math.max(0, band.start(hot) + band.width / 2 - 64),
+                Math.max(0, w - 140),
+              ),
             }}
           >
             <div className="font-medium">{d.label}</div>

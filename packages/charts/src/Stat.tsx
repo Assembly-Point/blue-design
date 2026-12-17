@@ -1,8 +1,14 @@
+// biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { AlertTriangle, CheckCircle2, OctagonAlert } from 'lucide-react';
 import { extent, linearScale } from './scale';
 
 /** Points for a sparkline polyline in a w x h box with `pad` px inset. */
-export function sparkPoints(values: number[], w: number, h: number, pad = 2): Array<[number, number]> {
+export function sparkPoints(
+  values: number[],
+  w: number,
+  h: number,
+  pad = 2,
+): Array<[number, number]> {
   if (values.length === 0) return [];
   const [lo, hi] = extent(values);
   const x = linearScale(0, Math.max(1, values.length - 1), pad, w - pad);
@@ -88,14 +94,16 @@ export function StatTile({
   deltaGoodWhen?: 'up' | 'down';
   trend?: number[];
 }) {
-  const good = delta === undefined ? null : (delta >= 0) === (deltaGoodWhen === 'up');
+  const good = delta === undefined ? null : delta >= 0 === (deltaGoodWhen === 'up');
   return (
     <div className="flex min-w-[8rem] flex-col gap-1 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3">
       <span className="text-xs text-[var(--apds-mute)]">{label}</span>
       <div className="flex items-end justify-between gap-2">
         <span className="text-2xl font-semibold leading-none tabular-nums text-[var(--apds-fg)]">
           {value}
-          {unit && <span className="ml-0.5 text-sm font-normal text-[var(--apds-mute)]">{unit}</span>}
+          {unit && (
+            <span className="ml-0.5 text-sm font-normal text-[var(--apds-mute)]">{unit}</span>
+          )}
         </span>
         {trend && <Sparkline values={trend} />}
       </div>

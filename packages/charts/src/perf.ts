@@ -75,7 +75,12 @@ export function selfTimes(spans: Span[]): Array<{ name: string; ms: number }> {
   const acc = new Map<string, number>();
   for (const s of spans) {
     const kids = spans
-      .filter((k) => k.depth === s.depth + 1 && k.start >= s.start && k.start + k.dur <= s.start + s.dur + 1e-9)
+      .filter(
+        (k) =>
+          k.depth === s.depth + 1 &&
+          k.start >= s.start &&
+          k.start + k.dur <= s.start + s.dur + 1e-9,
+      )
       .reduce((a, k) => a + k.dur, 0);
     acc.set(s.name, (acc.get(s.name) ?? 0) + Math.max(0, s.dur - kids));
   }

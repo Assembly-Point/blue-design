@@ -1,0 +1,201 @@
+// biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
+import { List, Network } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { DataTable } from './DataTable';
+import {
+  type Body,
+  type FLink,
+  type FNode,
+  initBodies,
+  neighbours,
+  settle,
+  step,
+} from './forceSim';
+import { useResizeObserver } from './hooks';
+import { seriesColor } from './palette';
+
+/**
+ * Force-directed graph with a list fallback (a sortable table of nodes and their links), which is
+ * the default under reduced motion or when the user switches to it. Drag a node to pin it;
+ * Enter or hover highlights its neighbours.
+ */
+export function ForceGraph({
+  title,
+  nodes,
+  links,
+  height = 320,
+  defaultView = 'graph',
+}: {
+  title: string;
+  nodes: FNode[];
+  links: FLink[];
+  height?: number;
+  defaultView?: 'graph' | 'list';
+}) {
+  const [ref, size] = useResizeObserver<HTMLDivElement>();
+  const [view, setView] = useState<'graph' | 'list'>(defaultView);
+  const [, tick] = useState(0);
+  const [hot, setHot] = useState<string | null>(null);
+  const bodies = useRef<Body[]>([]);
+  const alpha = useRef(1);
+  const dragging = useRef<string | null>(null);
+  const w = size.width;
+
+  useEffect(() => {
+    if (view !== 'graph' || w <= 0) return;
+    bodies.current = initBodies(nodes, w, height);
+    alpha.current = 1;
+    const reduce =
+      typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      settle(bodies.current, links, w, height);
+      tick((n) => n + 1);
+      return;
+    }
+    let raf = 0;
+    const loop = () => {
+      const k = step(bodies.current, links, w, height, alpha.current);
+      alpha.current = Math.max(0.02, alpha.current * 0.985);
+      tick((n) => n + 1);
+      if (k > 0.01 || dragging.current) raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [nodes, links, w, height, view]);
+
+  const pos = useMemo(() => new Map(bodies.current.map((b) => [b.id, b])), []);
+  const near = hot ? new Set([hot, ...neighbours(links, hot)]) : null;
+  const rows = nodes.map((n) => ({
+    name: n.label,
+    links: neighbours(links, n.id).length,
+    linked: neighbours(links, n.id)
+      .map((id) => nodes.find((x) => x.id === id)?.label ?? id)
+      .join(', '),
+  }));
+
+  const move = (e: React.PointerEvent, id: string) => {
+    if (dragging.current !== id) return;
+    const r = ref.current?.getBoundingClientRect();
+    const b = bodies.current.find((x) => x.id === id);
+    if (!r || !b) return;
+    b.x = e.clientX - r.left;
+    b.y = e.clientY - r.top;
+    alpha.current = Math.max(alpha.current, 0.3);
+  };
+
+  const toggle =
+    'apc-focus inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-[var(--apds-fg)]';
+  return (
+    <section
+      aria-label={title}
+      className="flex flex-col gap-2 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3"
+    >
+      <div className="flex items-center justify-between">
+        <h3 className="m-0 text-sm font-medium text-[var(--apds-fg)]">{title}</h3>
+        <div role="radiogroup" aria-label="View" className="inline-flex gap-1">
+          {(['graph', 'list'] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="radio"
+              aria-checked={view === v}
+              className={toggle}
+              style={{ background: view === v ? 'var(--apds-line)' : 'transparent' }}
+              onClick={() => setView(v)}
+            >
+              {v === 'graph' ? (
+                <Network size={13} aria-hidden="true" />
+              ) : (
+                <List size={13} aria-hidden="true" />
+              )}
+              {v === 'graph' ? 'Graph' : 'List'}
+            </button>
+          ))}
+        </div>
+      </div>
+      {view === 'list' ? (
+        <DataTable
+          caption={`${title}: nodes and their links`}
+          columns={[
+            { key: 'name', label: 'Node' },
+            { key: 'links', label: 'Links', numeric: true },
+            { key: 'linked', label: 'Linked to' },
+          ]}
+          rows={rows}
+        />
+      ) : (
+        <div ref={ref} className="relative w-full" style={{ height }}>
+          {w > 0 && (
+            <svg
+              className="apc-svg block"
+              width={w}
+              height={height}
+              role="group"
+              aria-label={title}
+            >
+              {links.map((l) => {
+                const a = pos.get(l.source);
+                const b = pos.get(l.target);
+                if (!a || !b) return null;
+                const dim = near && !(near.has(l.source) && near.has(l.target));
+                return (
+                  <line
+                    key={`${l.source}-${l.target}`}
+                    x1={a.x}
+                    y1={a.y}
+                    x2={b.x}
+                    y2={b.y}
+                    stroke="var(--apds-chart-axis)"
+                    strokeWidth={1.5}
+                    opacity={dim ? 0.25 : 1}
+                  />
+                );
+              })}
+              {nodes.map((n) => {
+                const b = pos.get(n.id);
+                if (!b) return null;
+                const dim = near && !near.has(n.id);
+                const deg = neighbours(links, n.id).length;
+                return (
+                  <g
+                    key={n.id}
+                    transform={`translate(${b.x} ${b.y})`}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`${n.label}, ${deg} links. Enter to highlight neighbours.`}
+                    className="apc-focus"
+                    opacity={dim ? 0.3 : 1}
+                    onPointerEnter={() => setHot(n.id)}
+                    onPointerLeave={() => dragging.current !== n.id && setHot(null)}
+                    onFocus={() => setHot(n.id)}
+                    onBlur={() => setHot(null)}
+                    onPointerDown={(e) => {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                      dragging.current = n.id;
+                      b.fixed = true;
+                    }}
+                    onPointerMove={(e) => move(e, n.id)}
+                    onPointerUp={() => {
+                      dragging.current = null;
+                      b.fixed = false;
+                    }}
+                  >
+                    <circle
+                      r={6 + Math.min(8, deg * 1.5)}
+                      fill={seriesColor(n.group ?? 0)}
+                      stroke="var(--apds-panel)"
+                      strokeWidth={2}
+                    />
+                    <text y={-12 - Math.min(8, deg * 1.5)} textAnchor="middle" className="apc-ink">
+                      {n.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

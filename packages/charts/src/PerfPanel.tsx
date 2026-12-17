@@ -1,0 +1,292 @@
+// biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
+import { Undo2, Zap } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { QualityAdvisor } from './advisor';
+import { DataTable } from './DataTable';
+import { useResizeObserver } from './hooks';
+import { seriesColor } from './palette';
+import { type FrameRecord, layoutFlame, selfTimes, summarize } from './perf';
+import { Meter, StatTile } from './Stat';
+import { linearScale } from './scale';
+
+const BUDGET = 1000 / 60;
+
+function Timeline({
+  frames,
+  selected,
+  onSelect,
+}: {
+  frames: FrameRecord[];
+  selected: number;
+  onSelect: (i: number) => void;
+}) {
+  const [ref, size] = useResizeObserver<HTMLDivElement>();
+  const h = 72;
+  const maxMs = Math.max(BUDGET * 2, ...frames.map((f) => f.ms));
+  const y = linearScale(0, maxMs, h - 2, 2);
+  const bw = frames.length ? size.width / frames.length : 0;
+  return (
+    <div ref={ref} className="w-full">
+      {size.width > 0 && (
+        <svg
+          className="apc-svg block"
+          width={size.width}
+          height={h}
+          role="listbox"
+          aria-label="Frame timeline, newest on the right. Arrow keys select a frame."
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowLeft') onSelect(Math.max(0, selected - 1));
+            else if (e.key === 'ArrowRight') onSelect(Math.min(frames.length - 1, selected + 1));
+            else return;
+            e.preventDefault();
+          }}
+        >
+          <line className="apc-grid" x1={0} x2={size.width} y1={y(BUDGET)} y2={y(BUDGET)} />
+          <text x={2} y={y(BUDGET) - 3}>
+            16.7 ms
+          </text>
+          {frames.map((f, i) => {
+            const slow = f.ms > BUDGET * 2;
+            const over = f.ms > BUDGET + 0.5;
+            return (
+              <rect
+                key={f.t}
+                role="option"
+                aria-selected={i === selected}
+                aria-label={`Frame ${i + 1}, ${f.ms.toFixed(1)} ms`}
+                x={i * bw}
+                y={y(f.ms)}
+                width={Math.max(1, bw - 1)}
+                height={h - 2 - y(f.ms)}
+                fill={slow ? 'var(--apds-bad)' : over ? 'var(--apds-warn)' : 'var(--apds-chart-1)'}
+                stroke={i === selected ? 'var(--apds-fg)' : 'none'}
+                onClick={() => onSelect(i)}
+              />
+            );
+          })}
+        </svg>
+      )}
+    </div>
+  );
+}
+
+function Flame({ frame }: { frame: FrameRecord | undefined }) {
+  const [ref, size] = useResizeObserver<HTMLDivElement>();
+  const [focus, setFocus] = useState<[number, number]>([0, 1]);
+  const [hot, setHot] = useState<string | null>(null);
+  const frameKey = frame?.t;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset the zoom when another frame is picked
+  useEffect(() => setFocus([0, 1]), [frameKey]);
+  const boxes = useMemo(() => (frame ? layoutFlame(frame.spans, frame.ms) : []), [frame]);
+  const rowH = 20;
+  const depth = Math.max(0, ...boxes.map((b) => b.depth)) + 1;
+  const x = linearScale(focus[0], focus[1], 0, size.width);
+  const zoomed = focus[0] > 0 || focus[1] < 1;
+  return (
+    <div ref={ref} className="w-full">
+      {size.width > 0 && frame && (
+        <svg
+          className="apc-svg block"
+          width={size.width}
+          height={depth * rowH + 2}
+          role="img"
+          aria-label={`Flamegraph of one ${frame.ms.toFixed(1)} ms frame`}
+        >
+          {boxes.map((b) => {
+            const bx = x(b.x);
+            const bw = x(b.x + b.w) - bx;
+            if (bx + bw < 0 || bx > size.width) return null;
+            const id = `${b.name}-${b.depth}-${b.x}`;
+            return (
+              <g
+                key={id}
+                role="button"
+                tabIndex={0}
+                aria-label={`${b.name}, ${b.dur.toFixed(2)} ms. Press Enter to zoom.`}
+                className="apc-focus"
+                onClick={() => setFocus([b.x, b.x + b.w])}
+                onKeyDown={(e) => e.key === 'Enter' && setFocus([b.x, b.x + b.w])}
+                onPointerEnter={() => setHot(id)}
+                onPointerLeave={() => setHot(null)}
+              >
+                <rect
+                  x={bx}
+                  y={b.depth * rowH + 1}
+                  width={Math.max(1, bw - 2)}
+                  height={rowH - 2}
+                  rx={3}
+                  fill={seriesColor(b.depth)}
+                  opacity={hot && hot !== id ? 0.6 : 1}
+                />
+                {bw > 44 && (
+                  <text
+                    x={bx + 5}
+                    y={b.depth * rowH + 14}
+                    style={{ fill: '#fff', pointerEvents: 'none' }}
+                  >
+                    {b.name} {b.dur.toFixed(1)}
+                  </text>
+                )}
+                <title>{`${b.name}: ${b.dur.toFixed(2)} ms`}</title>
+              </g>
+            );
+          })}
+        </svg>
+      )}
+      {zoomed && (
+        <button
+          type="button"
+          className="apc-focus mt-1 rounded px-1 text-xs text-[var(--apds-acc)]"
+          onClick={() => setFocus([0, 1])}
+        >
+          Reset zoom
+        </button>
+      )}
+    </div>
+  );
+}
+
+export interface PerfPanelProps {
+  frames: FrameRecord[];
+  variant?: 'full' | 'compact';
+  /** Quality rungs best to worst. With onQualityChange, the panel auto-lowers quality when fps sags. */
+  ladder?: string[];
+  quality?: string;
+  onQualityChange?: (level: string, auto: boolean) => void;
+}
+
+export function PerfPanel({
+  frames,
+  variant = 'full',
+  ladder,
+  quality,
+  onQualityChange,
+}: PerfPanelProps) {
+  const s = useMemo(() => summarize(frames), [frames]);
+  const worst = useMemo(
+    () => frames.reduce((m, f, i) => (f.ms > (frames[m]?.ms ?? 0) ? i : m), 0),
+    [frames],
+  );
+  const [pick, setPick] = useState<number | null>(null);
+  const idx = Math.min(pick ?? worst, Math.max(0, frames.length - 1));
+  const frame = frames[idx];
+
+  const advisor = useRef<QualityAdvisor | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  if (ladder && !advisor.current)
+    advisor.current = new QualityAdvisor({ ladder, initial: quality });
+  useEffect(() => {
+    if (quality) advisor.current?.setLevel(quality);
+  }, [quality]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: sample once per summary update
+  useEffect(() => {
+    const a = advisor.current;
+    if (!a || !onQualityChange || s.frames < 30) return;
+    const adv = a.sample(Date.now(), s.fps);
+    if (adv) {
+      onQualityChange(adv.to, true);
+      setNotice(`Quality lowered ${adv.from} to ${adv.to} (${adv.reason}).`);
+    }
+  }, [s.fps, s.frames]);
+
+  const kpis = (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <StatTile
+        label="FPS"
+        value={s.fps.toFixed(0)}
+        trend={frames.slice(-40).map((f) => 1000 / f.ms)}
+      />
+      <StatTile label="Frame avg" value={s.avgMs.toFixed(1)} unit="ms" />
+      <StatTile label="Frame p95" value={s.p95Ms.toFixed(1)} unit="ms" />
+      <StatTile label="Worst" value={s.worstMs.toFixed(1)} unit="ms" />
+    </div>
+  );
+  const banner = notice && (
+    <div
+      role="status"
+      className="flex items-center justify-between gap-2 rounded-[var(--apds-radius-sm)] border border-[var(--apds-line)] bg-[var(--apds-bg)] px-2 py-1.5 text-xs text-[var(--apds-fg)]"
+    >
+      <span className="inline-flex items-center gap-1.5">
+        <Zap size={14} aria-hidden="true" />
+        {notice}
+      </span>
+      <button
+        type="button"
+        className="apc-focus inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[var(--apds-acc)] hover:bg-[var(--apds-line)]"
+        onClick={() => {
+          const a = advisor.current;
+          if (a?.undo(Date.now())) {
+            onQualityChange?.(a.level, false);
+            setNotice(null);
+          }
+        }}
+      >
+        <Undo2 size={12} aria-hidden="true" />
+        Undo
+      </button>
+    </div>
+  );
+
+  if (variant === 'compact') {
+    return (
+      <section
+        aria-label="Performance"
+        className="flex flex-col gap-2 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3"
+      >
+        {banner}
+        <Meter label="FPS" value={s.fps} max={120} format={(v) => `${Math.round(v)} fps`} />
+        <Meter
+          label="Frames over budget"
+          value={s.overBudget * 100}
+          warn={10}
+          bad={30}
+          format={(v) => `${Math.round(v)}%`}
+        />
+        <Meter
+          label="Worst frame"
+          value={s.worstMs}
+          max={100}
+          warn={33}
+          bad={50}
+          format={(v) => `${v.toFixed(1)} ms`}
+        />
+      </section>
+    );
+  }
+
+  const rows = frame
+    ? selfTimes(frame.spans).map((t) => ({ name: t.name, ms: Number(t.ms.toFixed(2)) }))
+    : [];
+  return (
+    <section
+      aria-label="Performance"
+      className="flex flex-col gap-3 rounded-[var(--apds-radius)] border border-[var(--apds-line)] bg-[var(--apds-panel)] p-3"
+    >
+      {banner}
+      {kpis}
+      <Timeline frames={frames} selected={idx} onSelect={setPick} />
+      <div className="text-xs text-[var(--apds-mute)]">
+        Frame {idx + 1} of {frames.length}: {frame ? frame.ms.toFixed(1) : 0} ms
+        {pick !== null && (
+          <button
+            type="button"
+            className="apc-focus ml-2 rounded px-1 text-[var(--apds-acc)]"
+            onClick={() => setPick(null)}
+          >
+            Show slowest
+          </button>
+        )}
+      </div>
+      <Flame frame={frame} />
+      <DataTable
+        caption="Self time per span in the selected frame"
+        columns={[
+          { key: 'name', label: 'Span' },
+          { key: 'ms', label: 'Self ms', numeric: true },
+        ]}
+        rows={rows}
+      />
+    </section>
+  );
+}

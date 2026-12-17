@@ -8,7 +8,14 @@ export interface View {
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 /** Zoom a 2D view by `factor` keeping the screen point (px, py) fixed. */
-export function zoomAt(v: View, px: number, py: number, factor: number, minK = 0.2, maxK = 4): View {
+export function zoomAt(
+  v: View,
+  px: number,
+  py: number,
+  factor: number,
+  minK = 0.2,
+  maxK = 4,
+): View {
   const k = clamp(v.k * factor, minK, maxK);
   const f = k / v.k;
   return { k, x: px - (px - v.x) * f, y: py - (py - v.y) * f };
@@ -55,9 +62,7 @@ export const pinchDistance = (a: { x: number; y: number }, b: { x: number; y: nu
   Math.hypot(a.x - b.x, a.y - b.y);
 
 export type ZoomKeyAction =
-  | { type: 'zoom'; factor: number }
-  | { type: 'pan'; dx: number; dy: number }
-  | { type: 'reset' };
+  { type: 'zoom'; factor: number } | { type: 'pan'; dx: number; dy: number } | { type: 'reset' };
 
 /** Keyboard map: + / - zoom, arrows pan, 0 or Home reset. Returns null when the key is unused. */
 export function zoomKey(key: string): ZoomKeyAction | null {

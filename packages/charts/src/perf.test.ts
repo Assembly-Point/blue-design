@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { QualityAdvisor } from './advisor';
 import { layoutFlame, percentile, selfTimes, summarize } from './perf';
-import {
-  DEFAULT_PREFS,
-  isDefaultPrefs,
-  parsePrefs,
-  probeTier,
-  resolveQuality,
-} from './quality';
+import { DEFAULT_PREFS, isDefaultPrefs, parsePrefs, probeTier, resolveQuality } from './quality';
 
 const L = ['high', 'medium', 'low'];
 
@@ -121,7 +115,9 @@ describe('graphics quality', () => {
     expect(parsePrefs(JSON.stringify({ preset: 'bogus', overrides: { fpsCap: 77 } }))).toEqual(
       DEFAULT_PREFS,
     );
-    expect(parsePrefs(JSON.stringify({ preset: 'high', overrides: { fpsCap: 30 } })).overrides.fpsCap).toBe(30);
+    expect(
+      parsePrefs(JSON.stringify({ preset: 'high', overrides: { fpsCap: 30 } })).overrides.fpsCap,
+    ).toBe(30);
     expect(isDefaultPrefs(DEFAULT_PREFS)).toBe(true);
   });
 });

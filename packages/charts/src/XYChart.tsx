@@ -4,8 +4,8 @@ import { useResizeObserver } from './hooks';
 import { seriesColor } from './palette';
 import { extent, linearScale, nearestIndex, niceTicks, stack } from './scale';
 import type { XYData } from './types';
-import { clamp, panWindow, zoomWindow } from './zoom';
 import { ZoomPan } from './ZoomPan';
+import { clamp, panWindow, zoomWindow } from './zoom';
 
 export type XYKind = 'line' | 'area' | 'stack';
 
@@ -31,9 +31,7 @@ export function XYChart({
   const xLabel = data.xLabel ?? ((x: number) => String(x));
   const yLabel = data.yLabel ?? ((y: number) => String(Math.round(y * 100) / 100));
 
-  const shown = data.series
-    .map((s, i) => ({ s, i }))
-    .filter(({ s }) => !hidden.has(s.id));
+  const shown = data.series.map((s, i) => ({ s, i })).filter(({ s }) => !hidden.has(s.id));
   const w = size.width;
   const pw = Math.max(0, w - M.l - M.r);
   const ph = height - M.t - M.b;
@@ -114,7 +112,9 @@ export function XYChart({
           if (zoomed && e.key.startsWith('Arrow')) return false;
           if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
             const d = e.key === 'ArrowLeft' ? -1 : 1;
-            setCursor((c) => clamp((c ?? (d > 0 ? -1 : data.xs.length)) + d, 0, data.xs.length - 1));
+            setCursor((c) =>
+              clamp((c ?? (d > 0 ? -1 : data.xs.length)) + d, 0, data.xs.length - 1),
+            );
             return true;
           }
           if (e.key === 'Escape') {

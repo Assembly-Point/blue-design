@@ -26,7 +26,13 @@ export const RESOLUTIONS = [0.5, 0.75, 1, 1.5, 2];
 export const FPS_CAPS = [0, 30, 60, 120];
 export const DEFAULT_PREFS: GfxPrefs = {
   preset: 'auto',
-  overrides: { resolution: 'auto', fpsCap: 'auto', antialias: 'auto', shadows: 'auto', effects: 'auto' },
+  overrides: {
+    resolution: 'auto',
+    fpsCap: 'auto',
+    antialias: 'auto',
+    shadows: 'auto',
+    effects: 'auto',
+  },
 };
 
 export interface ProbeInput {
@@ -35,7 +41,8 @@ export interface ProbeInput {
   hardwareConcurrency?: number;
   devicePixelRatio?: number;
 }
-const WEAK_GPU = /swiftshader|llvmpipe|software|mali-4|adreno \(tm\) [23]\d\d|intel.*(hd|uhd) graphics [2-4]/i;
+const WEAK_GPU =
+  /swiftshader|llvmpipe|software|mali-4|adreno \(tm\) [23]\d\d|intel.*(hd|uhd) graphics [2-4]/i;
 const BEEFY_GPU = /rtx|radeon rx [5-9]|geforce (gtx )?(16|20|30|40|50)|apple m\d|arc a\d/i;
 
 /** Pick a tier from what the browser reveals, with a human reason. Pure, no WebGL needed. */
@@ -44,7 +51,8 @@ export function probeTier(i: ProbeInput): { tier: Tier; reason: string } {
   if (WEAK_GPU.test(r)) return { tier: 'low', reason: 'software or weak GPU' };
   if ((i.deviceMemory ?? 8) <= 2 || (i.hardwareConcurrency ?? 8) <= 2)
     return { tier: 'low', reason: 'limited memory or cores' };
-  if (BEEFY_GPU.test(r) && (i.deviceMemory ?? 8) >= 8) return { tier: 'high', reason: 'discrete GPU' };
+  if (BEEFY_GPU.test(r) && (i.deviceMemory ?? 8) >= 8)
+    return { tier: 'high', reason: 'discrete GPU' };
   if ((i.devicePixelRatio ?? 1) >= 3 && !BEEFY_GPU.test(r))
     return { tier: 'medium', reason: 'dense screen, unknown GPU' };
   return { tier: 'medium', reason: 'default for this device' };

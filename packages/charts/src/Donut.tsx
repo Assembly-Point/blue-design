@@ -1,3 +1,4 @@
+// biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { useState } from 'react';
 import { ChartShell, Legend } from './ChartShell';
 import { seriesColor } from './palette';

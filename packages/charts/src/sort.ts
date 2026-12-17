@@ -2,7 +2,11 @@ export type Cell = string | number;
 export type SortDir = 'asc' | 'desc';
 
 /** Stable sort of rows by one column; numbers numerically, text with locale compare. */
-export function sortRows<T extends Record<string, Cell>>(rows: T[], key: string, dir: SortDir): T[] {
+export function sortRows<T extends Record<string, Cell>>(
+  rows: T[],
+  key: string,
+  dir: SortDir,
+): T[] {
   const m = dir === 'asc' ? 1 : -1;
   return rows
     .map((r, i) => [r, i] as const)
