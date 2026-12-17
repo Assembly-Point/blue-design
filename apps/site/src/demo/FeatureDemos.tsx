@@ -11,7 +11,7 @@
  * the same useLang() as the rest of the commands package.
  */
 import { fold, type Lang, rank, SearchBox, useLang } from '@apds/commands';
-import { darkSkin, metaToHtml, renderPanel } from '@apds/meta';
+import { darkSkin, metaToHtml, pageCardText, pageMeta, renderPanel } from '@apds/meta';
 import { Button } from '@apds/ui';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { UndoQueue } from './undoQueue';
@@ -57,44 +57,20 @@ const SAMPLE_ITEMS: { fr: string; en: string; tags: string }[] = [
   { fr: 'Historique des changements', en: 'Change history', tags: 'undo annuler' },
 ];
 
-const SAMPLE_CARD = {
-  title: { fr: 'Assembly Point Design System', en: 'Assembly Point Design System' },
-  subtitle: { fr: 'Composants, systèmes et outils', en: 'Components, systems and tools' },
-};
-
 export function ShareCardDemo() {
   const lang = useLang();
-  const svg = useMemo(
-    () =>
-      renderPanel({
-        title: pick(SAMPLE_CARD.title, lang),
-        subtitle: pick(SAMPLE_CARD.subtitle, lang),
-        app: 'APDS',
-        colors: darkSkin,
-      }),
-    [lang],
-  );
+  // The same card and tags the build writes for this page (share-pages.mjs): the demo shows the real output.
+  const card = pageCardText('demo', lang);
+  const svg = renderPanel({ ...card, app: 'APDS', colors: darkSkin });
   const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  const tags = metaToHtml({
-    app: 'APDS',
-    description:
-      lang === 'fr'
-        ? 'Un système de design pour toutes les applications Assembly Point.'
-        : 'A design system shared by every Assembly Point app.',
-    url: 'https://alderoberge.com/design/demo',
-    image: {
-      url: 'https://alderoberge.com/design/demo/og.png',
-      alt: pick(SAMPLE_CARD.title, lang),
-    },
-    locale: lang === 'fr' ? 'fr_CA' : 'en_CA',
-  });
+  const tags = metaToHtml(pageMeta('/design', 'demo', lang));
 
   return (
     <div className="flex w-full flex-col gap-3">
       <p className="m-0 text-sm text-mute">{pick(T.shareHint, lang)}</p>
       <img
         src={src}
-        alt={pick(SAMPLE_CARD.title, lang)}
+        alt={card.title}
         width={1200}
         height={630}
         className="aspect-[1200/630] w-full max-w-xl rounded-apds"

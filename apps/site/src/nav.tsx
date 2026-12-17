@@ -17,6 +17,7 @@ import {
   FlaskConical,
   FolderTree,
   Heart,
+  History as HistoryIcon,
   Info,
   ListChecks,
   Newspaper,
@@ -39,6 +40,7 @@ export const NAV = [
   { to: '/comparisons', key: 'Site.Page.Comparisons.Title', Icon: Scale },
   { to: '/roadmap', key: 'Site.Page.Roadmap.Title', Icon: ListChecks },
   { to: '/status', key: 'Site.Page.Status.Title', Icon: Activity },
+  { to: '/history', key: 'Site.Page.History.Title', Icon: HistoryIcon },
   { to: '/wiki', key: 'Site.Page.Wiki.Title', Icon: BookOpen },
   { to: '/docs', key: 'Site.Page.Docs.Title', Icon: Code2 },
   { to: '/blog', key: 'Site.Page.Blog.Title', Icon: Newspaper },
@@ -98,6 +100,7 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     folder('project', tr('Site.Nav.Project.Label'), ListChecks, [
       leafT('/roadmap'),
       leafT('/status'),
+      leafT('/history'),
       page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
     ]),
     folder('help', tr('Site.Nav.Help.Label'), BookOpen, [

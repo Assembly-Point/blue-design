@@ -401,7 +401,7 @@
      "c": [
       {
        "t": "IndexedDB save and reload",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Autosave with a saved indicator",
@@ -476,11 +476,11 @@
      "c": [
       {
        "t": "Name exactly what will go",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Delete local data",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Delete cloud data",
@@ -488,7 +488,7 @@
       },
       {
        "t": "Receipt of what was deleted",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -553,7 +553,7 @@
      "c": [
       {
        "t": "Name and avatar",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Language and units",
@@ -624,7 +624,7 @@
      "c": [
       {
        "t": "Say what is shared before consent",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Delete the account",
@@ -864,7 +864,7 @@
       },
       {
        "t": "Persist and sync",
-       "s": "later"
+       "s": "done"
       }
      ]
     }
@@ -981,11 +981,11 @@
      "c": [
       {
        "t": "Timeline of changes",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Filter by person, type, date",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -994,11 +994,11 @@
      "c": [
       {
        "t": "Side by side diff",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Restore one version",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1068,7 +1068,7 @@
      "c": [
       {
        "t": "Show only on a cold start",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Never block longer than needed",
@@ -1145,7 +1145,7 @@
       },
       {
        "t": "Refresh when live",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1223,7 +1223,7 @@
       },
       {
        "t": "History of incidents",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1259,7 +1259,7 @@
      "c": [
       {
        "t": "Generate licenses from dependencies",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1744,7 +1744,7 @@
       },
       {
        "t": "Per page text",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1805,7 +1805,7 @@
       },
       {
        "t": "Markdown source",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1818,7 +1818,7 @@
       },
       {
        "t": "Per app feed",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1854,7 +1854,7 @@
       },
       {
        "t": "Test that every route is listed",
-       "s": "next"
+       "s": "done"
       }
      ]
     }

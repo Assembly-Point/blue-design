@@ -11,7 +11,7 @@
  */
 import { listDatabases } from '@apds/core/storage';
 import { Dialog } from '@apds/ui';
-import { Download, Trash2, X } from 'lucide-react';
+import { Download, RotateCw, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import { useT } from './catalog';
 import { buildExport, type DataSource, type WipeTargets, wipeAll } from './data-ops';
@@ -87,6 +87,40 @@ export function DeleteAllDialog({
   const t = useT();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string[]>([]);
+  // Null until the wipe ends; then it lists every database and key that was really removed.
+  const [receipt, setReceipt] = useState<string[] | null>(null);
+  if (receipt !== null) {
+    return (
+      <Dialog open={open} onClose={onClose} title={t('Menu.Settings.Data.Delete.Receipt.Title')}>
+        <div className="aps" style={{ display: 'grid', gap: 12 }}>
+          {receipt.length === 0 ? (
+            <p className="aps-mute" style={{ margin: 0 }}>
+              {t('Menu.Settings.Data.Delete.Receipt.Empty')}
+            </p>
+          ) : (
+            <ul className="aps-mute" style={{ margin: 0, paddingInlineStart: 20 }}>
+              {receipt.map((name) => (
+                <li key={name} style={{ fontFamily: 'var(--ap-font-mono, monospace)' }}>
+                  {name}
+                </li>
+              ))}
+            </ul>
+          )}
+          {failed.length > 0 && (
+            <p role="alert" style={{ margin: 0, color: 'var(--ap-danger)' }}>
+              {t('Menu.Settings.Data.Delete.Error')}: {failed.join(', ')}
+            </p>
+          )}
+          <Btn
+            tone="primary"
+            icon={<RotateCw size={16} />}
+            label={t('Menu.Settings.Data.Delete.Reload.Action')}
+            onClick={reload}
+          />
+        </div>
+      </Dialog>
+    );
+  }
   return (
     <Dialog open={open} onClose={onClose} title={t('Menu.Settings.Data.Delete.Title')}>
       <div className="aps" style={{ display: 'grid', gap: 12 }}>
@@ -124,8 +158,14 @@ export function DeleteAllDialog({
             disabled={busy}
             onClick={async () => {
               setBusy(true);
-              // Reload only after every IndexedDB delete has resolved, or the data comes back.
-              setFailed(await wipeAll(targets, reload));
+              // The user reloads from the receipt, after every IndexedDB delete has resolved.
+              const removed: string[] = [];
+              const fails = await wipeAll(targets, () => {}, {
+                onDeleted: (name) => removed.push(name),
+              });
+              setFailed(fails);
+              setReceipt(removed);
+              setBusy(false);
             }}
           />
         </div>

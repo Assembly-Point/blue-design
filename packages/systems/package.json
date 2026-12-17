@@ -9,6 +9,7 @@
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./history": "./src/history/model.ts",
     "./variants": "./src/variants.ts"
   },
   "dependencies": {
