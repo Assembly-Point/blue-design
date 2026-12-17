@@ -11,6 +11,8 @@
   fr: La liste hors ligne a un panneau Sauvegardes : enregistrer sur cet appareil ou dans votre compte infonuagique (connecté, privé pour vous), sauvegarder maintenant et exporter la liste en JSON.
 - Notification settings: a switch turns system notifications on or off. It asks for permission only when you click it, and says when they are not set up yet.
   fr: Réglages des notifications : un interrupteur active ou désactive les notifications système. La permission n’est demandée qu’au clic, et le réglage indique quand il n’est pas encore configuré.
+- Notification settings: a switch turns system notifications on or off, even when the app is closed. It asks for permission only when you click it.
+  fr: Réglages des notifications : un interrupteur active ou désactive les notifications système, même lorsque l’application est fermée. La permission n’est demandée qu’au clic.
 - Every app now ships a sitemap.xml (its public pages) and a robots.txt (private settings and API kept out of search).
   fr: Chaque application publie maintenant un sitemap.xml (ses pages publiques) et un robots.txt (réglages et API privés exclus des moteurs de recherche).
 - Spinners are calmer: they no longer chase or run from the cursor. Rings spin faster as it nears, equalizer bars lean toward it, the bouncing ball jumps where it points, and a click kicks any spinner; the heart stays big and still on hover and pumps on click.
