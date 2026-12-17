@@ -8,8 +8,9 @@ import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@a
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
-import { DEMOS, NAV, navLabel, navTree } from './nav';
+import { NAV, navLabel, navTree } from './nav';
 import { pageEntries } from './paletteEntries';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
@@ -26,8 +27,8 @@ export function Layout() {
   useEffect(() => {
     setOpen(false);
     const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
-    const demo = DEMOS.find((d) => d.to === (path.replace(/\/+$/, '') || '/'));
-    const name = demo ? t(demo.key) : current && navLabel(t, current);
+    const demo = DEMO_PAGES.find((p) => demoHref(p) === (path.replace(/\/+$/, '') || '/'));
+    const name = demo ? t(demo.key as never) : current && navLabel(t, current);
     document.title = name ? `APDS · ${name}` : 'Assembly Point Design System';
   }, [path, t]);
 
@@ -89,11 +90,11 @@ export function Layout() {
       icon: n.Icon,
       run: () => void navigate({ to: n.to }),
     })),
-    ...DEMOS.map((d) => ({
-      id: d.to,
-      label: `${t('Site.Demo.Label')}: ${t(d.key)}`,
-      icon: d.Icon,
-      run: () => void navigate({ to: d.to }),
+    ...DEMO_PAGES.map((p) => ({
+      id: demoHref(p),
+      label: `${t('Site.Demo.Label')}: ${t(p.key as never)}`,
+      icon: p.Icon,
+      run: () => void navigate({ to: demoHref(p) }),
     })),
   ];
 

@@ -12,29 +12,24 @@ import type { SidePanelNode } from '@apds/ui';
 import {
   Activity,
   BookOpen,
-  Box,
-  CalendarRange,
   Circle,
   Code2,
-  FileText,
   FlaskConical,
   FolderTree,
-  GitBranch,
   Heart,
   Info,
   ListChecks,
-  ListTodo,
-  Mail,
   Newspaper,
+  Palette,
   Scale,
   Settings,
-  Shapes,
-  Sheet,
   Sparkles,
   Square,
   Triangle,
+  Users,
   Volume2,
 } from 'lucide-react';
+import { DEMO_PAGES, demoHref } from './demoPages';
 
 export const NAV = [
   { to: '/philosophy', key: 'Site.Page.Philosophy.Title', Icon: Heart },
@@ -51,22 +46,6 @@ export const NAV = [
   { to: '/docs', key: 'Site.Page.Docs.Title', Icon: Code2 },
   { to: '/blog', key: 'Site.Page.Blog.Title', Icon: Newspaper },
   { to: '/about', key: 'Site.Page.About.Title', Icon: Info },
-] as const;
-
-/** The live demos, one per page under /demo: they share the layout, search and theme with the docs. */
-export const DEMOS = [
-  { to: '/demo', key: 'Site.Demo.Showcase.Label', Icon: Shapes },
-  { to: '/demo/sync', key: 'Site.Demo.Sync.Label', Icon: ListChecks },
-  { to: '/demo/assistant', key: 'Site.Demo.Assistant.Label', Icon: Sparkles },
-  { to: '/demo/audio', key: 'Site.Demo.Audio.Label', Icon: Volume2 },
-  { to: '/demo/data', key: 'Site.Demo.Data.Label', Icon: CalendarRange },
-  { to: '/demo/issues', key: 'Site.Demo.Issues.Label', Icon: ListTodo },
-  { to: '/demo/github', key: 'Site.Demo.Github.Label', Icon: GitBranch },
-  { to: '/demo/gmail', key: 'Site.Demo.Gmail.Label', Icon: Mail },
-  { to: '/demo/sheets', key: 'Site.Demo.Sheets.Label', Icon: Sheet },
-  { to: '/demo/docs', key: 'Site.Demo.Docs.Label', Icon: FileText },
-  { to: '/demo/3d', key: 'Site.Demo.ThreeD.Label', Icon: Box },
-  { to: '/demo/settings', key: 'Site.Demo.Settings.Label', Icon: Settings },
 ] as const;
 
 /** The translated label of a page. Keys live in the site catalog (apps/site/src/i18n.ts). */
@@ -87,6 +66,13 @@ const leaf = (t: (key: string) => string, to: (typeof NAV)[number]['to']): SideP
 export function navTree(t: (key: never) => string): SidePanelNode[] {
   const tr = t as unknown as (key: string) => string;
   const leafT = (to: (typeof NAV)[number]['to']) => leaf(tr, to);
+  /** A page that is not in NAV (settings, credits, tests): same shape as a NAV leaf. */
+  const page = (to: string, label: string, Icon: typeof Circle): SidePanelNode => ({
+    id: to,
+    label,
+    href: to,
+    icon: <Icon className="size-4 shrink-0" aria-hidden />,
+  });
   const folder = (
     id: string,
     label: string,
@@ -116,22 +102,32 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     folder('project', tr('Site.Nav.Project.Label'), ListChecks, [
       leafT('/roadmap'),
       leafT('/status'),
+      page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
     ]),
     folder('help', tr('Site.Nav.Help.Label'), BookOpen, [
       leafT('/wiki'),
       leafT('/docs'),
       leafT('/blog'),
-      leafT('/about'),
+      folder('about', tr('Site.Page.About.Title'), Info, [
+        leafT('/about'),
+        page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
+        page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
+        page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
+      ]),
+      folder('settings', tr('Site.Nav.Settings.Label'), Settings, [
+        page('/settings/appearance', tr('Site.Palette.Appearance.Title'), Palette),
+        page('/settings/audio', tr('Site.Palette.Audio.Title'), Volume2),
+      ]),
     ]),
     folder(
       'demo',
       tr('Site.Demo.Label'),
       FlaskConical,
-      DEMOS.map((d) => ({
-        id: d.to,
-        label: tr(d.key),
-        href: d.to,
-        icon: <d.Icon className="size-4 shrink-0" aria-hidden />,
+      DEMO_PAGES.map((p) => ({
+        id: `demo:${p.slug || 'components'}`,
+        label: tr(p.key),
+        href: demoHref(p),
+        icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
       })),
     ),
   ];
