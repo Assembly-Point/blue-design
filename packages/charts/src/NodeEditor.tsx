@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ChartsMsgKey, useT } from './catalog';
 import {
   commit,
   connect,
@@ -45,6 +46,7 @@ export function NodeEditor({
   height?: number;
   onChange?: (g: Graph) => void;
 }) {
+  const t = useT();
   const [hist, setHist] = useState(() => history(initial));
   const g = hist.present;
   const [ref, size] = useResizeObserver<HTMLDivElement>();
@@ -52,7 +54,8 @@ export function NodeEditor({
   const [sel, setSel] = useState<string | null>(null);
   const [selEdge, setSelEdge] = useState<string | null>(null);
   const [pending, setPending] = useState<PinRef | null>(null);
-  const [msg, setMsg] = useState('');
+  /** Last action message, kept as a catalog key so it follows the language. */
+  const [msg, setMsg] = useState<ChartsMsgKey | null>(null);
   const [drag, setDrag] = useState<{ id: string; dx: number; dy: number; g0: Graph } | null>(null);
   const [wireTo, setWireTo] = useState<{ x: number; y: number } | null>(null);
   const fitted = useRef(false);
@@ -85,8 +88,8 @@ export function NodeEditor({
     const r = connect(g, from, to, `e${Date.now().toString(36)}`);
     if (r.ok) {
       change(r.graph);
-      setMsg('Connected');
-    } else setMsg(r.reason);
+      setMsg('Charts.NodeEditor.Status.Connected');
+    } else setMsg(r.reasonKey);
     setPending(null);
     setWireTo(null);
   };
@@ -114,17 +117,16 @@ export function NodeEditor({
     : g.nodes;
   const nodeById = (id: string) => (drag ? nodes.find((n) => n.id === id) : byId.get(id));
 
-  ('apc-focus inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40');
   return (
     <div className="flex flex-col gap-1.5">
       <NodeToolbar
         {...{ readOnly, onZoom: zoomBy, onFit: fit, onUndo: doUndo, onRedo: doRedo }}
         canUndo={hist.past.length > 0}
         canRedo={hist.future.length > 0}
-        status={pending ? 'Pick an input pin to finish the wire (Esc cancels)' : msg}
+        status={pending ? t('Charts.NodeEditor.Status.Pending') : msg ? t(msg) : ''}
       />
       <ZoomPan
-        label="Node graph"
+        label={t('Charts.NodeEditor.Graph.Label')}
         zoomed
         className="overflow-hidden rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-bg)]"
         onZoom={(f, ax, ay) => setView((v) => zoomAt(v, ax * size.width, ay * height, f))}
@@ -159,7 +161,10 @@ export function NodeEditor({
               width={size.width}
               height={height}
               role="group"
-              aria-label={`${g.nodes.length} nodes, ${g.edges.length} wires`}
+              aria-label={t('Charts.NodeEditor.Summary.Label', {
+                nodes: g.nodes.length,
+                wires: g.edges.length,
+              })}
               onPointerDown={() => {
                 setSel(null);
                 setSelEdge(null);
@@ -245,7 +250,12 @@ export function NodeEditor({
                       transform={`translate(${n.x} ${n.y})`}
                       tabIndex={0}
                       role="button"
-                      aria-label={`${n.label}, ${n.kind}. ${n.inputs.length} inputs, ${n.outputs.length} outputs.`}
+                      aria-label={t('Charts.NodeEditor.Node.Label', {
+                        label: n.label,
+                        kind: n.kind,
+                        inputs: n.inputs.length,
+                        outputs: n.outputs.length,
+                      })}
                       className="apc-focus"
                       onFocus={() => setSel(n.id)}
                       onPointerDown={(ev) => {
@@ -327,7 +337,10 @@ export function NodeEditor({
                           strokeWidth={1.5}
                           tabIndex={readOnly ? -1 : 0}
                           role="button"
-                          aria-label={`${n.label} input ${p}`}
+                          aria-label={t('Charts.NodeEditor.Pin.Input.Label', {
+                            node: n.label,
+                            pin: p,
+                          })}
                           className="apc-focus"
                           onPointerDown={(ev) => ev.stopPropagation()}
                           onPointerUp={() => pending && tryConnect(pending, { node: n.id, pin: i })}
@@ -354,7 +367,10 @@ export function NodeEditor({
                           strokeWidth={1.5}
                           tabIndex={readOnly ? -1 : 0}
                           role="button"
-                          aria-label={`${n.label} output ${p}. Enter to start a wire.`}
+                          aria-label={t('Charts.NodeEditor.Pin.Output.Label', {
+                            node: n.label,
+                            pin: p,
+                          })}
                           className="apc-focus"
                           onPointerDown={(ev) => {
                             ev.stopPropagation();

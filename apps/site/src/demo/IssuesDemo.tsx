@@ -1,34 +1,9 @@
-import { createI18n, defineMessages } from '@apds/i18n';
 import { Button, cn } from '@apds/ui';
 import { Circle, CircleCheck, CircleDot, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useDemosT } from './catalog.demos';
 
 // Linear-like issue list: status filter, fuzzy-ish search, keyboard-friendly rows.
-
-const messages = defineMessages(
-  {
-    title: 'Tickets',
-    search: 'Rechercher un ticket',
-    all: 'Tous',
-    todo: 'À faire',
-    doing: 'En cours',
-    done: 'Terminé',
-    empty: 'Aucun ticket ne correspond.',
-    count: '{count} tickets',
-  },
-  {
-    title: 'Issues',
-    search: 'Search an issue',
-    all: 'All',
-    todo: 'Todo',
-    doing: 'In progress',
-    done: 'Done',
-    empty: 'No issue matches.',
-    count: '{count} issues',
-  },
-);
-
-const { useT } = createI18n(messages);
 
 type Status = 'todo' | 'doing' | 'done';
 
@@ -55,8 +30,21 @@ const STATUS_ICON: Record<Status, typeof Circle> = {
 const FILTERS = ['all', 'todo', 'doing', 'done'] as const;
 type Filter = (typeof FILTERS)[number];
 
+const FILTER_KEYS = {
+  all: 'Demo.Issues.Filter.All.Action',
+  todo: 'Demo.Issues.Filter.Todo.Action',
+  doing: 'Demo.Issues.Filter.Doing.Action',
+  done: 'Demo.Issues.Filter.Done.Action',
+} as const;
+
+const STATUS_KEYS = {
+  todo: 'Demo.Issues.Status.Todo.Label',
+  doing: 'Demo.Issues.Status.Doing.Label',
+  done: 'Demo.Issues.Status.Done.Label',
+} as const;
+
 export function IssuesDemo() {
-  const t = useT();
+  const t = useDemosT();
   const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
 
@@ -72,8 +60,8 @@ export function IssuesDemo() {
   return (
     <section className="mx-auto flex max-w-3xl flex-col gap-4 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">{t('title')}</h1>
-        <span className="text-sm opacity-70">{t('count', { count: rows.length })}</span>
+        <h1 className="text-xl font-semibold">{t('Demo.Issues.Title')}</h1>
+        <span className="text-sm opacity-70">{t('Demo.Issues.Count', { count: rows.length })}</span>
       </header>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -84,8 +72,8 @@ export function IssuesDemo() {
           />
           <input
             type="search"
-            aria-label={t('search')}
-            placeholder={t('search')}
+            aria-label={t('Demo.Issues.Search.Label')}
+            placeholder={t('Demo.Issues.Search.Placeholder')}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="w-full rounded-md border border-current/20 bg-transparent py-1.5 pr-3 pl-8 text-sm"
@@ -99,14 +87,14 @@ export function IssuesDemo() {
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
             >
-              {t(f)}
+              {t(FILTER_KEYS[f])}
             </Button>
           ))}
         </div>
       </div>
 
       {rows.length === 0 ? (
-        <p className="py-8 text-center opacity-70">{t('empty')}</p>
+        <p className="py-8 text-center opacity-70">{t('Demo.Issues.Empty')}</p>
       ) : (
         <ul className="divide-y divide-current/10 rounded-lg border border-current/10">
           {rows.map((issue) => {
@@ -116,7 +104,7 @@ export function IssuesDemo() {
                 key={issue.id}
                 className={cn('flex items-center gap-3 px-3 py-2 hover:bg-current/5')}
               >
-                <Icon aria-label={t(issue.status)} className="size-4 shrink-0" />
+                <Icon aria-label={t(STATUS_KEYS[issue.status])} className="size-4 shrink-0" />
                 <span className="font-mono text-xs opacity-70">{issue.id}</span>
                 <span className="min-w-0 flex-1 truncate">{issue.title}</span>
               </li>
