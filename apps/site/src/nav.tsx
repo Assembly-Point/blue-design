@@ -10,6 +10,7 @@ import {
   Sparkles,
   Square,
   Triangle,
+  Volume2,
 } from 'lucide-react';
 
 export const NAV = [
@@ -18,6 +19,7 @@ export const NAV = [
   { to: '/components', label: 'Components', Icon: Square },
   { to: '/systems', label: 'Systems', Icon: Triangle },
   { to: '/magic', label: 'Magic', Icon: Sparkles },
+  { to: '/audio', label: 'Audio', Icon: Volume2 },
   { to: '/urls', label: 'URL structure', Icon: FolderTree },
   { to: '/comparisons', label: 'Comparisons', Icon: Scale },
   { to: '/roadmap', label: 'Roadmap', Icon: ListChecks },
@@ -57,6 +59,7 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
         leaf('/systems'),
       ]),
       leaf('/magic'),
+      leaf('/audio'),
     ]),
     folder('reference', tr('nav.reference'), FolderTree, [leaf('/urls'), leaf('/comparisons')]),
     folder('project', tr('nav.project'), ListChecks, [leaf('/roadmap'), leaf('/status')]),

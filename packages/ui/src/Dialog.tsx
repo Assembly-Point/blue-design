@@ -33,13 +33,17 @@ export function Dialog({
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const pressedOnBackdrop = useRef(false);
+  const closedByProp = useRef(false);
   const label = closeLabel ?? defaultCloseLabel();
 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
+    if (!open && d.open) {
+      closedByProp.current = true;
+      d.close();
+    }
   }, [open]);
 
   return (
@@ -47,7 +51,14 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-label={title}
-      onClose={onClose}
+      onClose={() => {
+        // The native close event arrives after a close we caused ourselves: not a dismissal.
+        if (closedByProp.current) {
+          closedByProp.current = false;
+          return;
+        }
+        onClose();
+      }}
       onPointerDown={(e) => {
         pressedOnBackdrop.current = e.target === ref.current;
       }}

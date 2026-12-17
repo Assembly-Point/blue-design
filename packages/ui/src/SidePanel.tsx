@@ -82,7 +82,7 @@ const useWide = () => {
 const row =
   'flex min-w-0 items-center gap-2.5 rounded-apds-sm px-2.5 py-2 text-fg no-underline transition-colors hover:bg-fg/10 data-[status=active]:bg-acc/20 data-[status=active]:text-acc';
 const tool =
-  'inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-apds-sm border-0 bg-transparent p-0 text-mute transition-colors hover:bg-fg/10 hover:text-fg disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
+  'inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-apds-sm border-0 bg-transparent p-0 text-mute transition-colors hover:bg-fg/10 hover:text-fg disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
 
 /**
  * Resizable, collapsible side panel with nested collapsible sections.
@@ -145,7 +145,7 @@ export function SidePanel({
           disabled={i <= 0}
           onClick={() => setOrder(parent, moveBefore(ids, n.id, ids[i - 1] ?? null))}
         >
-          <MoveUp className="size-3.5" aria-hidden />
+          <MoveUp className="size-3" aria-hidden />
         </button>
         <button
           type="button"
@@ -154,7 +154,7 @@ export function SidePanel({
           disabled={i >= ids.length - 1}
           onClick={() => setOrder(parent, moveBefore(ids, n.id, ids[i + 2] ?? null))}
         >
-          <MoveDown className="size-3.5" aria-hidden />
+          <MoveDown className="size-3" aria-hidden />
         </button>
         <button
           type="button"
@@ -164,9 +164,9 @@ export function SidePanel({
           onClick={() => toggle('hidden', n.id)}
         >
           {hidden ? (
-            <EyeOff className="size-3.5" aria-hidden />
+            <EyeOff className="size-3" aria-hidden />
           ) : (
-            <Eye className="size-3.5" aria-hidden />
+            <Eye className="size-3" aria-hidden />
           )}
         </button>
       </span>
@@ -181,7 +181,7 @@ export function SidePanel({
       const section = !!n.children;
       const open = !state.closed.includes(n.id);
       const wrap = cn(
-        'flex min-w-0 items-center gap-1 rounded-apds-sm transition-colors',
+        'flex min-w-0 items-center gap-0.5 rounded-apds-sm transition-colors',
         isHidden && 'opacity-50',
         dragId === n.id && 'opacity-40',
       );
@@ -218,7 +218,7 @@ export function SidePanel({
         <div key={n.id} role="presentation" {...dnd}>
           <div className={wrap}>
             {editing && (
-              <GripVertical className="size-4 shrink-0 cursor-grab text-mute" aria-hidden />
+              <GripVertical className="size-3.5 shrink-0 cursor-grab text-mute" aria-hidden />
             )}
             <div className="min-w-0 flex-1">
               {section ? (
@@ -259,7 +259,7 @@ export function SidePanel({
             {editing && !rail && controls(n, siblings, parent)}
           </div>
           {section && open && !rail && (
-            <div className="ml-4 border-l border-line pl-1.5">
+            <div className="ml-2.5 border-l border-line pl-1">
               {list(n.children ?? [], n.id, depth + 1)}
             </div>
           )}
@@ -280,7 +280,12 @@ export function SidePanel({
         className,
       )}
     >
-      <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden p-3">
+      <div
+        className={cn(
+          'flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden',
+          rail ? 'p-2' : 'p-3',
+        )}
+      >
         {header?.(rail)}
         {list(nodes, '', 0)}
         {editing && (
@@ -293,7 +298,7 @@ export function SidePanel({
             }}
           >
             <RotateCcw className="size-4 shrink-0" aria-hidden />
-            {!rail && L.reset}
+            {!rail && <span className="truncate">{L.reset}</span>}
           </button>
         )}
         <div className="mt-auto flex flex-col gap-0.5 pt-3">

@@ -22,7 +22,7 @@ export interface PanelState {
   order: Record<string, string[]>;
 }
 
-export const PANEL_LIMITS = { min: 180, max: 440, default: 256, rail: 56 } as const;
+export const PANEL_LIMITS = { min: 180, max: 440, default: 256, rail: 72 } as const;
 
 const KEY = (id: string) => `apds.sidepanel.v1.${id}`;
 const EMPTY: PanelState = {

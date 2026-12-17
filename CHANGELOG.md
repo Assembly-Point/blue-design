@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- The left panel is now a reusable component: drag its edge to resize (double-click resets), collapse it to an icon rail, fold sections and sub sections, and hide or reorder pages in customize mode. Your layout is remembered.
+  fr: Le panneau de gauche est un composant réutilisable : glissez son bord pour le redimensionner (double-clic pour réinitialiser), réduisez-le en rail d’icônes, repliez les sections et sous-sections, et masquez ou réorganisez les pages en mode personnalisation. Votre disposition est mémorisée.
 - Magic: a new Particles system (sparkles, confetti, fireworks, snow, embers, bubbles, hearts, stardust, fireflies) that works inside any box or over the whole screen.
   fr: Magie : un nouveau système de particules (étincelles, confettis, feux d’artifice, neige, braises, bulles, cœurs, poussière d’étoiles, lucioles) qui fonctionne dans n’importe quelle boîte ou sur tout l’écran.
 - Notifications: repeated toasts now flash, extra ones show a +N chip, a Dismiss all button clears the stack, errors stay longer, screen readers hear the repeat count, the bell shows (n) on repeated entries and caps at 99+, and the inbox can clear read items.

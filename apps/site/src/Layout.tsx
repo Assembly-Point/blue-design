@@ -172,7 +172,7 @@ export function Layout() {
         footer={(rail) => (
           <div
             className={cn(
-              'hidden items-center gap-1.5 px-1.5 pb-2 md:flex',
+              'hidden flex-wrap items-center gap-1.5 px-1.5 pb-2 md:flex',
               rail && 'flex-col px-0',
             )}
           >
