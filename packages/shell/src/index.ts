@@ -61,6 +61,7 @@ export { Btn, Row } from './parts';
 export { SecurityPanel } from './SecurityPanel';
 export { type SettingsProps, SettingsWindow, settingsIndex } from './Settings';
 export { Splash } from './Splash';
+export { SwUpdateBanner } from './SwUpdateBanner';
 export {
   SECTION_IDS,
   type SectionId,
@@ -69,4 +70,6 @@ export {
   withSection,
 } from './settings-nav';
 export { UpdateChangelog, UpdatePill, UpdateStrip, useNewVersion } from './Update';
+export { canReload, hasUnsavedWork, registerUnsavedGuard } from './unsaved-guard';
+export { setUpdateWaiting } from './update-store';
 export { fetchVersion, isNewer, type VersionInfo } from './version';

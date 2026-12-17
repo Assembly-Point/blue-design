@@ -64,6 +64,15 @@ export const useLogout = () => {
   const done = useInvalidateAccount();
   return useMutation({ mutationFn: () => c.logout(), onSuccess: done });
 };
+/** Erases the signed-in account on the server, then invalidates every account-scoped query. */
+export const useDeleteAccount = () => {
+  const c = useSystemClient();
+  const done = useInvalidateAccount();
+  return useMutation({
+    mutationFn: (confirm: 'DELETE' | 'SUPPRIMER') => c.deleteAccount(confirm),
+    onSuccess: done,
+  });
+};
 export const useSwitchAccount = () => {
   const c = useSystemClient();
   const done = useInvalidateAccount();

@@ -113,6 +113,7 @@ export const ELEMENT_CSS = `
 .ap-page{margin:0;min-height:100vh;background:var(--ap-bg,#fff);color:var(--ap-fg,#1f2328);font-family:var(--ap-font,system-ui,sans-serif);font-size:16px;line-height:1.5;position:relative}
 .ap-page *,.ap-page *::before,.ap-page *::after{box-sizing:border-box}
 .ap-abs{position:absolute}
+.ap-abs[data-sized]>*{width:100%;height:100%;box-sizing:border-box}
 .ap-box{display:block}
 .ap-stack{display:flex}
 .ap-grid{display:grid}
