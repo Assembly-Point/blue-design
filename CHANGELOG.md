@@ -1,5 +1,7 @@
 # Changelog
 
+- New Mini Unity demo page: a small editor with a 3D scene where the boxes fall and bounce on Play, a hierarchy to pick objects, and an inspector to edit them. Stop puts everything back.
+  fr: Nouvelle page de démo Mini Unity : un petit éditeur avec une scène 3D où les caisses tombent et rebondissent à Jouer, une hiérarchie pour choisir les objets et un inspecteur pour les modifier. Arrêter remet tout en place.
 - Buttons keep their size when their label changes (Copy for AI becoming Copied): the text shrinks or is cut instead, so the buttons around it no longer jump.
   fr: Les boutons gardent leur taille quand leur texte change (Copier pour l’IA devenant Copié) : le texte rétrécit ou est coupé au lieu de faire bouger les boutons autour.
 - Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
