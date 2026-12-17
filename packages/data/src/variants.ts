@@ -12,6 +12,7 @@
 import { createElement, type ReactNode } from 'react';
 import {
   CalendarDemo,
+  CardGridDemo,
   InspectorDemo,
   KanbanDemo,
   LedgerDemo,
@@ -33,6 +34,13 @@ export const variants: VariantMeta[] = [
     name: 'Ledger',
     note: 'Dense ruled rows, grouped sections, inline edit, 10,000 rows virtualised, sort icons on every header.',
     render: () => createElement(LedgerDemo),
+  },
+  {
+    id: 'data-card-grid-selectable',
+    component: 'CardGrid',
+    name: 'Selectable cards',
+    note: 'Cards that select like files: click, shift and ctrl selection, arrow keys, Enter to open, Ctrl+A, and a selection count.',
+    render: () => createElement(CardGridDemo),
   },
   {
     id: 'tree-outline',
