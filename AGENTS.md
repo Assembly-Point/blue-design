@@ -26,7 +26,7 @@ Never destroy work:
 - Stage files by name, only the ones you changed. Never `git add -A` or `git add .`.
 - If work is lost: stop, run nothing that changes the tree, check `git reflog` and `git fsck --lost-found`, and tell me exactly which files.
 
-Land finished work on `main` without asking:
+Land finished work on `main` without asking (projects whose section says "PR workflow" or CLAUDE.md "Git workflow" land it by pull request instead of a direct push):
 
 1. Commit small, with a Conventional Commit subject (`feat:`, `fix:`, `docs:`, `chore:`). The handoff file and the changelog line go in the same commit.
 2. Integrate: `git fetch origin`, then `git merge --ff-only origin/main`. If that fails, merge `origin/main` and resolve each conflicting file on its own merits. Never take one side wholesale (`--ours`/`--theirs` on everything, "Accept all"). If the project has a sync command (`npm run sync`), use it instead.
@@ -140,12 +140,11 @@ I paste each command into a fresh PowerShell window, so every command:
 
 Many agents and Alex work here at once. Standing rules, on top of sections 1 and 3 above:
 
-- Commit small and push `main` right after each working piece; fetch and fast-forward before every edit session and push.
-- `npm run sync -- --mine <your paths>` does fetch, merge and push (add `--check` to run `npm run check` first), and stops if incoming changes touch a dirty file that is not yours.
-- Never destroy work (no reset --hard, checkout --, restore, clean, stash, rebase, force-push). Never stage with `git add -A` or `.`.
+- Commit small on your own `agent/<slug>` branch and land it by pull request (see CLAUDE.md, "Git workflow"). Never push `main`.
+- Never destroy work (no reset --hard, checkout --, restore, clean, stash, force-push). Only exception: rebase your own `agent/*` branch onto `origin/main` and `--force-with-lease` it. Never stage with `git add -A` or `.`.
 - Conflicts: resolve each file on its merits, keep both intents, regenerate lockfiles, never take one whole side; if two behaviours exclude each other, stop and list both for Alex.
 - Own paths only: each agent owns named folders; read others' files, do not edit them without re-reading first.
-- Bigger work or a dirty tree you do not own: use `git worktree add ..apds-<slug> -b agent/<slug> origin/main`, merge back, then remove it.
+- Always work in `git worktree add ..apds-<slug> -b agent/<slug> origin/main`; merge by PR, then remove the worktree.
 - One handoff file per task in `handoffs/` (`YYYY-MM-DD-HHMM-<agent>-<slug>.md`); the monitor agent writes `*-review-*` handoffs: fix them, tick the boxes, mark them Done.
 - Before every push run `npx biome check --write` on the files you changed: Deploy runs `npm run check`, and one unformatted file blocks the whole site.
 - Append-only: CHANGELOG.md, handoffs/LOG.md, OPEN.md, MEMORY.md (merge=union).
