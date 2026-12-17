@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Footer component with build version, time since build, commit and live app status.
+  fr: Composant de pied de page avec version, temps écoulé depuis la compilation, commit et état de l’application.
 - The to-do list now checks every answer from the server against the shared schema, so a malformed reply is reported clearly instead of breaking the list.
   fr: La liste de tâches vérifie maintenant chaque réponse du serveur avec le schéma partagé : une réponse mal formée est signalée clairement au lieu de briser la liste.
 - Audio settings: the volume sliders use the shared slider and show the percent, and the switch component is now in the design system.
