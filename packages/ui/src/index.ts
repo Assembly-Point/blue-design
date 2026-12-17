@@ -23,6 +23,14 @@ export {
   type SpinnerTone,
 } from './Spinner';
 export { SpinnerGallery } from './SpinnerGallery';
+export {
+  SPINNER_KINDS,
+  Spinner,
+  type SpinnerKind,
+  type SpinnerProps,
+  type SpinnerTone,
+} from './Spinner';
+export { SpinnerGallery } from './SpinnerGallery';
 export { ThemeToggle } from './ThemeToggle';
 export { type Notice, notify, Toaster, type ToastKind, useNotifications } from './Toast';
 export { initTheme, type Theme, useTheme } from './theme';

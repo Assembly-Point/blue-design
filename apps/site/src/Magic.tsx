@@ -84,9 +84,9 @@ export function Magic() {
       <H2>Magic outline</H2>
       <Note>For anything that listens. Turn on voice and the field comes alive.</Note>
       <Stage>
-        <div className="flex items-end gap-3">
+        <div className="flex flex-wrap items-end gap-3">
           <Input
-            className="flex-1"
+            className="min-w-48 flex-1"
             label="Describe the photo"
             placeholder={listening ? 'Listening' : 'Type or use your voice'}
             magic={listening}
