@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Add 23 animated, colourful loading spinners (comet ring, atom, helix, radar, chomper and more) in rainbow, accent and mono tones, shown on the Elements page and used by loading buttons.
+  fr: Ajout de 23 indicateurs de chargement animés et colorés (anneau, atome, hélice, radar et plus), en tons arc-en-ciel, accent et mono, visibles sur la page Éléments et utilisés par les boutons en chargement.
 - Add a Magic section to the docs: buttons ripple from where you press and bounce off their edges, plus the magic outline, pearl, liquid glass, shimmer and sparkle effects.
   fr: Ajout d’une section Magie à la documentation : les boutons ondulent depuis le clic et rebondissent sur les bords, avec le contour magique, la nacre, le verre liquide, le scintillement et les étincelles.
 - Add a vetos gallery to compare every component variant and record keep, veto or maybe decisions.

@@ -1,0 +1,843 @@
+/* APDS loading spinners. Pure CSS, sized in em from --sp-size, coloured by --c1..--c5.
+   Tones: rainbow (palette + slow hue cycle), accent (theme colour), mono (currentColor). */
+.apds-sp {
+  --sp-size: 40px;
+  --c1: #2f81f7;
+  --c2: #a371f7;
+  --c3: #f778ba;
+  --c4: #ffa657;
+  --c5: #3fb950;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  font-size: var(--sp-size);
+  line-height: 1;
+  color: var(--c1);
+  vertical-align: middle;
+}
+.apds-sp--rainbow {
+  animation: apds-sp-hue 6s linear infinite;
+}
+.apds-sp--accent {
+  --c1: var(--apds-acc, #2f81f7);
+  --c2: color-mix(in srgb, var(--c1) 75%, white);
+  --c3: color-mix(in srgb, var(--c1) 55%, white);
+  --c4: color-mix(in srgb, var(--c1) 85%, black);
+  --c5: color-mix(in srgb, var(--c1) 65%, black);
+}
+.apds-sp--mono {
+  --c1: currentColor;
+  --c2: currentColor;
+  --c3: currentColor;
+  --c4: currentColor;
+  --c5: currentColor;
+  color: inherit;
+}
+.apds-sp i,
+.apds-sp svg {
+  position: absolute;
+  display: block;
+}
+.apds-sp i {
+  box-sizing: border-box;
+}
+
+@keyframes apds-sp-hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+@keyframes apds-sp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes apds-sp-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ring: conic gradient tail */
+.sp-ring i {
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0, var(--c3), var(--c2), var(--c1));
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 0.12em),
+    #000 calc(100% - 0.11em)
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 0.12em), #000 calc(100% - 0.11em));
+  animation: apds-sp-spin 0.9s linear infinite;
+}
+
+/* dual ring */
+.sp-dual i {
+  border: 0.1em solid transparent;
+  border-radius: 50%;
+}
+.sp-dual i:nth-child(1) {
+  inset: 0;
+  border-top-color: var(--c1);
+  border-bottom-color: var(--c2);
+  animation: apds-sp-spin 1s linear infinite;
+}
+.sp-dual i:nth-child(2) {
+  inset: 0.2em;
+  border-left-color: var(--c3);
+  border-right-color: var(--c4);
+  animation: apds-sp-spin-rev 0.7s linear infinite;
+}
+
+/* bounce */
+.sp-bounce i {
+  top: 0.38em;
+  width: 0.26em;
+  height: 0.26em;
+  border-radius: 50%;
+  animation: apds-sp-bounce 0.6s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+  animation-delay: calc(var(--i) * 0.15s);
+  left: calc(var(--i) * 0.37em);
+  background: var(--c1);
+}
+.sp-bounce i:nth-child(2) {
+  background: var(--c2);
+}
+.sp-bounce i:nth-child(3) {
+  background: var(--c3);
+}
+@keyframes apds-sp-bounce {
+  from {
+    transform: translateY(0.28em) scale(1.15, 0.8);
+  }
+  to {
+    transform: translateY(-0.3em) scale(0.9, 1.1);
+  }
+}
+
+/* equalizer bars */
+.sp-bars i {
+  bottom: 0;
+  left: calc(var(--i) * 0.2em + 0.02em);
+  width: 0.14em;
+  height: 1em;
+  border-radius: 0.07em;
+  background: linear-gradient(to top, var(--c1), var(--c2));
+  transform-origin: bottom;
+  animation: apds-sp-bars 1s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+.sp-bars i:nth-child(even) {
+  background: linear-gradient(to top, var(--c3), var(--c4));
+}
+@keyframes apds-sp-bars {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* orbit: three planets */
+.sp-orbit i {
+  border-radius: 50%;
+  border: 0.02em solid color-mix(in srgb, var(--c1) 25%, transparent);
+}
+.sp-orbit i::after {
+  content: "";
+  position: absolute;
+  top: -0.08em;
+  left: 50%;
+  width: 0.14em;
+  height: 0.14em;
+  margin-left: -0.07em;
+  border-radius: 50%;
+  background: var(--c2);
+  box-shadow: 0 0 0.2em var(--c2);
+}
+.sp-orbit i:nth-child(1) {
+  inset: 0;
+  animation: apds-sp-spin 1.6s linear infinite;
+}
+.sp-orbit i:nth-child(2) {
+  inset: 0.2em;
+  animation: apds-sp-spin-rev 1.2s linear infinite;
+}
+.sp-orbit i:nth-child(2)::after {
+  background: var(--c3);
+  box-shadow: 0 0 0.2em var(--c3);
+}
+.sp-orbit i:nth-child(3) {
+  inset: 0.4em;
+  animation: apds-sp-spin 0.8s linear infinite;
+}
+.sp-orbit i:nth-child(3)::after {
+  background: var(--c4);
+  box-shadow: 0 0 0.2em var(--c4);
+}
+
+/* ripple */
+.sp-ripple i {
+  inset: 0;
+  border: 0.05em solid var(--c1);
+  border-radius: 50%;
+  opacity: 0;
+  animation: apds-sp-ripple 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+.sp-ripple i:nth-child(2) {
+  border-color: var(--c2);
+  animation-delay: -0.6s;
+}
+.sp-ripple i:nth-child(3) {
+  border-color: var(--c3);
+  animation-delay: -1.2s;
+}
+@keyframes apds-sp-ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* pulse: breathing orb that changes colour */
+.sp-pulse i {
+  inset: 0.1em;
+  border-radius: 50%;
+  background: var(--c1);
+  animation: apds-sp-pulse 1.6s ease-in-out infinite;
+}
+@keyframes apds-sp-pulse {
+  0% {
+    transform: scale(0.3);
+    background: var(--c1);
+    opacity: 1;
+  }
+  33% {
+    background: var(--c2);
+  }
+  66% {
+    background: var(--c3);
+  }
+  100% {
+    transform: scale(1.05);
+    background: var(--c4);
+    opacity: 0;
+  }
+}
+
+/* dots: twelve around a circle, each its own hue */
+.sp-dots i {
+  top: 0.43em;
+  left: 0.43em;
+  width: 0.14em;
+  height: 0.14em;
+  border-radius: 50%;
+  background: var(--c1);
+  transform: rotate(calc(var(--i) * 30deg)) translateY(-0.4em);
+  animation: apds-sp-fade 1.2s linear infinite;
+  animation-delay: calc(var(--i) * 0.1s - 1.2s);
+}
+.apds-sp--rainbow.sp-dots i {
+  background: hsl(calc(var(--i) * 30) 90% 60%);
+}
+@keyframes apds-sp-fade {
+  0% {
+    opacity: 1;
+    scale: 1.3;
+  }
+  100% {
+    opacity: 0.1;
+    scale: 0.6;
+  }
+}
+
+/* grid: 3x3 cube wave */
+.sp-grid {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 0.06em;
+}
+.sp-grid i {
+  position: static;
+  border-radius: 0.06em;
+  background: var(--c1);
+  animation: apds-sp-cube 1.3s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.1s);
+}
+.sp-grid i:nth-child(3n + 2) {
+  background: var(--c2);
+}
+.sp-grid i:nth-child(3n) {
+  background: var(--c3);
+}
+@keyframes apds-sp-cube {
+  0%,
+  70%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.1);
+  }
+}
+
+/* flip */
+.sp-flip i {
+  inset: 0.1em;
+  border-radius: 0.1em;
+  background: var(--c1);
+  animation: apds-sp-flip 1.6s ease-in-out infinite;
+}
+@keyframes apds-sp-flip {
+  0% {
+    transform: perspective(3em) rotateX(0) rotateY(0);
+    background: var(--c1);
+  }
+  25% {
+    transform: perspective(3em) rotateX(-180deg) rotateY(0);
+    background: var(--c2);
+  }
+  50% {
+    transform: perspective(3em) rotateX(-180deg) rotateY(-180deg);
+    background: var(--c3);
+  }
+  75% {
+    transform: perspective(3em) rotateX(0) rotateY(-180deg);
+    background: var(--c4);
+  }
+  100% {
+    transform: perspective(3em) rotateX(0) rotateY(-360deg);
+    background: var(--c1);
+  }
+}
+
+/* folding cube */
+.sp-fold {
+  transform: rotate(45deg) scale(0.7);
+}
+.sp-fold i {
+  width: 50%;
+  height: 50%;
+  transform-origin: 100% 100%;
+}
+.sp-fold i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c1);
+  animation: apds-sp-fold 2.4s linear infinite both;
+  animation-delay: calc(var(--i) * 0.3s);
+  transform-origin: 100% 100%;
+}
+.sp-fold i:nth-child(1) {
+  top: 0;
+  left: 0;
+}
+.sp-fold i:nth-child(2) {
+  top: 0;
+  right: 0;
+  transform: rotate(90deg);
+}
+.sp-fold i:nth-child(2)::before {
+  background: var(--c2);
+}
+.sp-fold i:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+.sp-fold i:nth-child(3)::before {
+  background: var(--c3);
+}
+.sp-fold i:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  transform: rotate(270deg);
+}
+.sp-fold i:nth-child(4)::before {
+  background: var(--c4);
+}
+@keyframes apds-sp-fold {
+  0%,
+  10% {
+    transform: perspective(1.4em) rotateX(-180deg);
+    opacity: 0;
+  }
+  25%,
+  75% {
+    transform: perspective(1.4em) rotateX(0);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: perspective(1.4em) rotateY(180deg);
+    opacity: 0;
+  }
+}
+
+/* atom */
+.sp-atom i {
+  border-radius: 50%;
+}
+.sp-atom i:nth-child(1) {
+  inset: 0.43em;
+  background: radial-gradient(circle, var(--c3), var(--c1));
+  animation: apds-sp-pulse-core 1.2s ease-in-out infinite;
+}
+.sp-atom i:nth-child(n + 2) {
+  inset: 0.05em 0;
+  border: 0.035em solid var(--c1);
+  animation: apds-sp-atom 1.6s linear infinite;
+}
+.sp-atom i:nth-child(n + 2)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -0.07em;
+  width: 0.12em;
+  height: 0.12em;
+  margin-top: -0.06em;
+  border-radius: 50%;
+  background: var(--c4);
+  box-shadow: 0 0 0.15em var(--c4);
+}
+.sp-atom i:nth-child(2) {
+  --r: 0deg;
+  border-color: var(--c1);
+}
+.sp-atom i:nth-child(3) {
+  --r: 60deg;
+  border-color: var(--c2);
+  animation-delay: -0.5s;
+}
+.sp-atom i:nth-child(4) {
+  --r: 120deg;
+  border-color: var(--c3);
+  animation-delay: -1s;
+}
+@keyframes apds-sp-atom {
+  from {
+    transform: rotate(var(--r)) rotateY(0deg);
+  }
+  to {
+    transform: rotate(var(--r)) rotateY(360deg);
+  }
+}
+@keyframes apds-sp-pulse-core {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+/* morph blob */
+.sp-morph i {
+  inset: 0.08em;
+  background: linear-gradient(135deg, var(--c1), var(--c2) 50%, var(--c3));
+  animation: apds-sp-morph 2.4s ease-in-out infinite;
+}
+@keyframes apds-sp-morph {
+  0%,
+  100% {
+    border-radius: 50%;
+    transform: rotate(0) scale(1);
+  }
+  25% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    transform: rotate(90deg) scale(0.85);
+  }
+  50% {
+    border-radius: 10%;
+    transform: rotate(180deg) scale(1);
+  }
+  75% {
+    border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+    transform: rotate(270deg) scale(0.85);
+  }
+}
+
+/* heart (svg) */
+.sp-heart svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--c3);
+  animation: apds-sp-beat 1.1s ease-in-out infinite;
+}
+@keyframes apds-sp-beat {
+  0%,
+  40%,
+  80%,
+  100% {
+    transform: scale(0.8);
+    fill: var(--c3);
+  }
+  20% {
+    transform: scale(1);
+    fill: var(--c1);
+  }
+  60% {
+    transform: scale(0.95);
+    fill: var(--c2);
+  }
+}
+
+/* svg traces: triangle, square, material ring */
+.sp-triangle svg,
+.sp-square svg,
+.sp-material svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.sp-triangle path,
+.sp-square rect {
+  stroke-dasharray: 28 72;
+  animation:
+    apds-sp-trace 1.6s linear infinite,
+    apds-sp-stroke 3.2s linear infinite;
+}
+.sp-triangle path.sp-ghost,
+.sp-square rect.sp-ghost {
+  stroke: color-mix(in srgb, var(--c1) 22%, transparent);
+  stroke-dasharray: none;
+  animation: none;
+}
+@keyframes apds-sp-trace {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes apds-sp-stroke {
+  0%,
+  100% {
+    stroke: var(--c1);
+  }
+  25% {
+    stroke: var(--c2);
+  }
+  50% {
+    stroke: var(--c3);
+  }
+  75% {
+    stroke: var(--c4);
+  }
+}
+.sp-material svg {
+  animation: apds-sp-spin 1.8s linear infinite;
+}
+.sp-material circle {
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 0;
+  animation:
+    apds-sp-dash 1.4s ease-in-out infinite,
+    apds-sp-stroke 5.6s linear infinite;
+}
+@keyframes apds-sp-dash {
+  0% {
+    stroke-dasharray: 4 96;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 70 30;
+    stroke-dashoffset: -25;
+  }
+  100% {
+    stroke-dasharray: 4 96;
+    stroke-dashoffset: -98;
+  }
+}
+
+/* dna helix */
+.sp-dna {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sp-dna i {
+  position: relative;
+  width: 0.08em;
+  height: 100%;
+}
+.sp-dna i::before,
+.sp-dna i::after {
+  content: "";
+  position: absolute;
+  left: -0.03em;
+  top: 0.43em;
+  width: 0.14em;
+  height: 0.14em;
+  border-radius: 50%;
+  animation: apds-sp-dna 1.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.14s);
+}
+.sp-dna i::before {
+  background: var(--c1);
+}
+.sp-dna i::after {
+  background: var(--c3);
+  animation-direction: alternate-reverse;
+}
+@keyframes apds-sp-dna {
+  from {
+    transform: translateY(-0.36em) scale(1.2);
+  }
+  to {
+    transform: translateY(0.36em) scale(0.55);
+  }
+}
+
+/* radar */
+.sp-radar i:nth-child(1) {
+  inset: 0;
+  border-radius: 50%;
+  border: 0.03em solid var(--c1);
+  background:
+    radial-gradient(
+      circle,
+      transparent 0.14em,
+      color-mix(in srgb, var(--c1) 20%, transparent) 0.15em,
+      transparent 0.16em
+    ),
+    radial-gradient(
+      circle,
+      transparent 0.31em,
+      color-mix(in srgb, var(--c1) 20%, transparent) 0.32em,
+      transparent 0.33em
+    );
+}
+.sp-radar i:nth-child(2) {
+  inset: 0.03em;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 60%,
+    color-mix(in srgb, var(--c5) 20%, transparent),
+    var(--c5)
+  );
+  animation: apds-sp-spin 1.4s linear infinite;
+}
+.sp-radar i:nth-child(n + 3) {
+  width: 0.08em;
+  height: 0.08em;
+  border-radius: 50%;
+  background: var(--c4);
+  animation: apds-sp-blip 1.4s ease-out infinite;
+}
+.sp-radar i:nth-child(3) {
+  top: 0.28em;
+  left: 0.64em;
+  animation-delay: -0.35s;
+}
+.sp-radar i:nth-child(4) {
+  top: 0.66em;
+  left: 0.3em;
+  background: var(--c3);
+  animation-delay: -0.95s;
+}
+@keyframes apds-sp-blip {
+  0% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* bouncing ball with shadow */
+.sp-ball i:nth-child(1) {
+  left: 0.33em;
+  top: 0;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff8, transparent 40%), var(--c1);
+  animation:
+    apds-sp-drop 0.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate,
+    apds-sp-ballcolor 3.2s linear infinite;
+}
+.sp-ball i:nth-child(2) {
+  left: 0.3em;
+  bottom: 0.02em;
+  width: 0.4em;
+  height: 0.07em;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 40%, transparent);
+  animation: apds-sp-shadow 0.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes apds-sp-drop {
+  0% {
+    transform: translateY(0) scale(0.92, 1.1);
+  }
+  88% {
+    transform: translateY(0.55em) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0.62em) scale(1.25, 0.7);
+  }
+}
+@keyframes apds-sp-shadow {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+@keyframes apds-sp-ballcolor {
+  0%,
+  100% {
+    background-color: var(--c1);
+  }
+  25% {
+    background-color: var(--c2);
+  }
+  50% {
+    background-color: var(--c3);
+  }
+  75% {
+    background-color: var(--c4);
+  }
+}
+
+/* clock */
+.sp-clock i:nth-child(1) {
+  inset: 0.03em;
+  border-radius: 50%;
+  border: 0.07em solid var(--c1);
+  animation: apds-sp-ringcolor 4s linear infinite;
+}
+.sp-clock i:nth-child(n + 2) {
+  left: calc(50% - 0.035em);
+  bottom: 50%;
+  width: 0.07em;
+  border-radius: 0.04em;
+  transform-origin: bottom;
+  animation: apds-sp-spin 1s linear infinite;
+}
+.sp-clock i:nth-child(2) {
+  height: 0.32em;
+  background: var(--c2);
+}
+.sp-clock i:nth-child(3) {
+  height: 0.22em;
+  background: var(--c3);
+  animation-duration: 6s;
+}
+@keyframes apds-sp-ringcolor {
+  0%,
+  100% {
+    border-color: var(--c1);
+  }
+  33% {
+    border-color: var(--c4);
+  }
+  66% {
+    border-color: var(--c5);
+  }
+}
+
+/* pac-man */
+.sp-pacman i:nth-child(1) {
+  top: 0.2em;
+  left: 0;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--c4);
+  clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%, 100% 70%, 50% 50%, 100% 30%);
+  animation: apds-sp-chomp 0.45s ease-in-out infinite alternate;
+}
+.sp-pacman i:nth-child(n + 2) {
+  top: 0.45em;
+  left: 0.95em;
+  width: 0.1em;
+  height: 0.1em;
+  border-radius: 50%;
+  background: var(--c1);
+  animation: apds-sp-eat 1.2s linear infinite;
+  animation-delay: calc(var(--i) * -0.4s + 0.4s);
+}
+.sp-pacman i:nth-child(3) {
+  background: var(--c2);
+}
+.sp-pacman i:nth-child(4) {
+  background: var(--c3);
+}
+@keyframes apds-sp-chomp {
+  to {
+    clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%, 100% 50%, 50% 50%, 100% 50%);
+  }
+}
+@keyframes apds-sp-eat {
+  0% {
+    transform: translateX(0.1em);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-0.65em);
+    opacity: 1;
+  }
+}
+
+/* spiral galaxy */
+.sp-spiral {
+  animation: apds-sp-spin 2.4s linear infinite;
+}
+.apds-sp--rainbow.sp-spiral {
+  animation:
+    apds-sp-spin 2.4s linear infinite,
+    apds-sp-hue 6s linear infinite;
+}
+.sp-spiral i {
+  top: 0.46em;
+  left: 0.46em;
+  width: calc(0.04em + var(--i) * 0.006em);
+  height: calc(0.04em + var(--i) * 0.006em);
+  margin: calc(var(--i) * -0.003em);
+  border-radius: 50%;
+  background: var(--c1);
+  transform: rotate(calc(var(--i) * 28deg)) translateY(calc(-0.05em - var(--i) * 0.026em));
+  animation: apds-sp-twinkle 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.07s);
+}
+.sp-spiral i:nth-child(3n + 2) {
+  background: var(--c2);
+}
+.sp-spiral i:nth-child(3n) {
+  background: var(--c3);
+}
+@keyframes apds-sp-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apds-sp,
+  .apds-sp *,
+  .apds-sp *::before,
+  .apds-sp *::after {
+    animation-duration: 3s !important;
+  }
+}

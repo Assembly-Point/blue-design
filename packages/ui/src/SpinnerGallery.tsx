@@ -1,0 +1,45 @@
+import { Palette } from 'lucide-react';
+import { useState } from 'react';
+import { cn } from './cn';
+import { SPINNER_KINDS, Spinner, type SpinnerTone } from './Spinner';
+
+const TONES: SpinnerTone[] = ['rainbow', 'accent', 'mono'];
+
+/** Every spinner on one page, with a colour switch. */
+export function SpinnerGallery({ size = 56 }: { size?: number }) {
+  const [tone, setTone] = useState<SpinnerTone>('rainbow');
+  return (
+    <div className="flex w-full flex-col gap-4">
+      <fieldset className="m-0 flex flex-wrap items-center gap-2 border-0 p-0">
+        <legend className="sr-only">Colour</legend>
+        <Palette className="size-4 text-mute" aria-hidden />
+        {TONES.map((t) => (
+          <button
+            key={t}
+            type="button"
+            aria-pressed={tone === t}
+            onClick={() => setTone(t)}
+            className={cn(
+              'cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors',
+              tone === t ? 'border-acc bg-acc/15 text-acc' : 'border-line text-mute hover:text-fg',
+            )}
+          >
+            {t}
+          </button>
+        ))}
+      </fieldset>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3">
+        {SPINNER_KINDS.map((k) => (
+          <figure
+            key={k.id}
+            title={k.note}
+            className="m-0 flex flex-col items-center gap-3 rounded-apds border border-line bg-bg px-2 py-5"
+          >
+            <Spinner kind={k.id} tone={tone} size={size} label={k.name} />
+            <figcaption className="text-center text-xs text-mute">{k.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
