@@ -27,7 +27,7 @@ function riseBalloon(
     gy: -10,
     drag: 0.8,
     life,
-    size: rand(34, 58),
+    size: rand(16, 26),
     endSize: 1,
     sway: rand(10, 24),
     swayF: rand(0.8, 1.6),
@@ -98,11 +98,11 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
     label: 'Balloons',
     use: 'Birthdays and celebrations.',
     burst(e, x, y, k) {
-      for (let i = 0; i < n(9, k); i++)
+      for (let i = 0; i < n(5, k); i++)
         riseBalloon(e, x, y, rand(-70, 70), rand(-260, -120), rand(2.6, 4));
     },
     ambient: {
-      rate: (w) => w / 130,
+      rate: (w) => w / 300,
       warm: 6,
       spawn: (e, w) => {
         const vy = -rand(50, 110);
@@ -125,7 +125,7 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
           gy: 560,
           drag: 2.1,
           life: rand(1.8, 3),
-          size: rand(26, 52),
+          size: rand(12, 20),
           rot: rand(0, 6.28),
           vr: rand(-7, 7),
           shape: 'ribbon',

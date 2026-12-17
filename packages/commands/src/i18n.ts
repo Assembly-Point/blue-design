@@ -6,6 +6,7 @@
  * one with its lang prop. Command labels supplied by apps stay {fr, en} pairs read with localized().
  */
 import {
+  createI18n,
   currentLocale,
   defineMessages,
   type Locale,
@@ -24,6 +25,8 @@ export const commandsMessages = registerCatalog(
       'Commands.History.Empty': 'Aucun résultat',
       'Commands.Palette.Empty': 'Aucun résultat',
       'Commands.Palette.Search.Placeholder': 'Rechercher une commande',
+      'Commands.Palette.Voice.Start': 'Dicter la recherche',
+      'Commands.Palette.Voice.Stop': 'Arrêter la dictée',
       'Commands.Palette.Label': 'Rechercher une commande',
       'Commands.Shortcuts.Close.Label': 'Fermer',
       'Commands.Palette.Close.Label': 'Fermer',
@@ -57,11 +60,15 @@ export const commandsMessages = registerCatalog(
       'Commands.History.Filter.Label': 'Filtrer les étapes',
       'Commands.History.DateFrom.Label': 'Du',
       'Commands.History.DateTo.Label': 'Au',
+      'Commands.Demo.ContextMenu.Target.Description':
+        'Clic droit ici, ou appui prolongé sur tactile',
     },
     {
       'Commands.History.Empty': 'No match',
       'Commands.Palette.Empty': 'No match',
       'Commands.Palette.Search.Placeholder': 'Search commands',
+      'Commands.Palette.Voice.Start': 'Dictate the search',
+      'Commands.Palette.Voice.Stop': 'Stop dictation',
       'Commands.Palette.Label': 'Search commands',
       'Commands.Shortcuts.Close.Label': 'Close',
       'Commands.Palette.Close.Label': 'Close',
@@ -95,11 +102,15 @@ export const commandsMessages = registerCatalog(
       'Commands.History.Filter.Label': 'Filter steps',
       'Commands.History.DateFrom.Label': 'From',
       'Commands.History.DateTo.Label': 'To',
+      'Commands.Demo.ContextMenu.Target.Description': 'Right-click here, or long-press on touch',
     },
   ),
 );
 
 export type MsgKey = keyof typeof commandsMessages.fr;
+
+/** Reactive text for components (follows the app's locale). */
+export const { useT: useCommandsT } = createI18n(commandsMessages);
 
 /** One of this package's strings in a language (the current one by default). */
 export const msg = (key: MsgKey, lang: Lang = currentLocale()): string =>

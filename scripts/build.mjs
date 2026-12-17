@@ -8,11 +8,14 @@
  */
 
 import { execSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build, createServer } from 'vite';
 import { writeBlogFeed } from './blog-feed.mjs';
+import { writeLicenses } from './licenses.mjs';
 import { REDIRECTS, ROUTES } from './routes.mjs';
 import { seoFiles } from './seo-files.mjs';
+import { writeSharePages } from './share-pages.mjs';
+import { buildServiceWorker, cacheNameFor, listPrecacheAssets } from './sw-generator.mjs';
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/design', { recursive: true });
@@ -37,6 +40,9 @@ for (const app of ['site', 'builder']) {
 // The roadmap has one source of truth: site/roadmap.json.
 copyFileSync('site/roadmap.json', 'dist/design/roadmap.json');
 if (existsSync('site/404.html')) copyFileSync('site/404.html', 'dist/design/404.html');
+// Playwright JSON report, when CI ran the e2e suite, so /tests can summarise it.
+if (existsSync('playwright-report/results.json'))
+  copyFileSync('playwright-report/results.json', 'dist/design/playwright-report.json');
 
 // Real paths without #: write one index.html per known route so the host serves them with 200,
 // and anything else falls to 404.html with a real 404 status.
@@ -48,6 +54,9 @@ for (const [base, routes] of Object.entries(ROUTES)) {
     copyFileSync(index, `dist${base}/${r}/index.html`);
   }
 }
+
+// Each page gets its own og:/twitter: tags and share card (share-pages.mjs), after the page files exist.
+await writeSharePages(ROUTES);
 
 // The blog's RSS feed for readers who follow by feed reader (the site posts are the source).
 await writeBlogFeed('dist/design/blog');
@@ -70,4 +79,14 @@ try {
 } catch {}
 const v = { sha, built: new Date().toISOString() };
 writeFileSync('dist/design/version.json', JSON.stringify(v));
+
+// Offline service worker: precaches the built shell and is named after this build (sw-generator.mjs).
+{
+  const files = readdirSync('dist/design', { recursive: true }).map((f) => f.replaceAll('\\', '/'));
+  const assets = listPrecacheAssets(files);
+  writeFileSync('dist/design/sw.js', buildServiceWorker({ assets, cacheName: cacheNameFor(sha) }));
+}
+
+// Third-party licences, read from the installed packages, for /about/licenses.
+writeLicenses('dist/design/licenses.json');
 console.log(`built ${v.sha} at ${v.built}`);

@@ -63,5 +63,9 @@ export function demoRoutes(root: AnyRoute) {
       '/demo/3d',
       lazyRouteComponent(() => import('./Scene3D')),
     ),
+    lazy(
+      '/demo/mini-unity',
+      lazyRouteComponent(() => import('./MiniUnityDemo')),
+    ),
   ];
 }

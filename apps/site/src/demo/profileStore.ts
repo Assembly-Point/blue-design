@@ -16,7 +16,9 @@ import {
   updatePreferences,
   updateProfile,
 } from '@apds/systems';
+import { recordChange } from '@apds/systems/history';
 import { useSyncExternalStore } from 'react';
+import { setShortcutProfile } from '../shortcutStore';
 
 /** Shown before anyone edits the profile. A brand, so it reads the same in fr and en. */
 const FALLBACK: Profile = { name: 'APDS', color: '#2f81f7' };
@@ -26,9 +28,33 @@ let state: ProfileData = loadProfile(store, FALLBACK);
 let before: ProfileData | null = null;
 const subs = new Set<() => void>();
 
+/** Stable id for a profile's per-person settings (shortcuts): its name, slugged. */
+export function profileIdOf(name: string): string {
+  return (
+    name
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 40) || 'default'
+  );
+}
+
+setShortcutProfile(profileIdOf(state.profile.name));
+
 function commit(next: ProfileData, remember = true): void {
-  if (remember) before = state;
+  if (remember) {
+    before = state;
+    recordChange({
+      who: 'device',
+      type: 'settings',
+      subject: 'profile',
+      before: state,
+      after: next,
+    });
+  }
   state = next;
+  setShortcutProfile(profileIdOf(state.profile.name));
   saveProfile(store, state);
   for (const fn of subs) fn();
 }
@@ -59,6 +85,11 @@ export function undoProfile(): void {
   const prev = before;
   before = null;
   commit(prev, false);
+}
+
+/** Puts a saved profile back (History restore). The History page already logs the restore. */
+export function restoreProfile(value: unknown): void {
+  if (value && typeof value === 'object') commit(value as ProfileData, false);
 }
 
 export function useProfileData(): ProfileData {

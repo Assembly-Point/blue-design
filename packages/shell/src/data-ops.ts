@@ -80,6 +80,8 @@ export async function wipeAll(
   deps: {
     deleteDb?: (name: string) => Promise<void>;
     storage?: Pick<Storage, 'length' | 'key' | 'removeItem'>;
+    /** Called with the name of each database or key actually removed, to build the receipt. */
+    onDeleted?: (name: string) => void;
   } = {},
 ): Promise<string[]> {
   const failures: string[] = [];
@@ -89,6 +91,7 @@ export async function wipeAll(
   for (const name of [...new Set([...t.databases, ...registeredDbs])]) {
     try {
       await deleteDb(name);
+      deps.onDeleted?.(`IndexedDB: ${name}`);
     } catch {
       failures.push(name);
     }
@@ -107,7 +110,10 @@ export async function wipeAll(
         const k = st.key(i);
         if (k && (prefixes.some((p) => k.startsWith(p)) || owned(k))) keys.push(k);
       }
-      for (const k of keys) st.removeItem(k);
+      for (const k of keys) {
+        st.removeItem(k);
+        deps.onDeleted?.(`${area === 'local' ? 'Local' : 'Session'}: ${k}`);
+      }
     };
     sweep(deps.storage ?? localAdapter(), 'local', t.localKeyPrefixes);
     sweep(sessionAdapter(), 'session', []);
@@ -123,4 +129,32 @@ export async function wipeAll(
   }
   reload();
   return failures;
+}
+
+/** A file the export archive carries as is (an original upload, a picture, a PDF...). */
+export interface ExportBlob {
+  name: string;
+  data: Uint8Array | string;
+}
+export type ExportFilesHook = () => Promise<readonly ExportBlob[]> | readonly ExportBlob[];
+
+const exportFileHooks = new Set<ExportFilesHook>();
+
+/** Registers a hook that returns original files for the export. Returns the unregister function. */
+export function registerExportFiles(hook: ExportFilesHook): () => void {
+  exportFileHooks.add(hook);
+  return () => exportFileHooks.delete(hook);
+}
+
+/** Runs every hook; a failing hook is skipped so one broken store never blocks the export. */
+export async function collectExportFiles(): Promise<ExportBlob[]> {
+  const out: ExportBlob[] = [];
+  for (const hook of exportFileHooks) {
+    try {
+      out.push(...(await hook()));
+    } catch {
+      // skipped: the JSON export still goes out
+    }
+  }
+  return out;
 }

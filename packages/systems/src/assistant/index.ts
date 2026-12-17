@@ -11,6 +11,8 @@
  */
 export * from './AssistantUI';
 export * from './fake';
+export * from './http-provider';
+export * from './persist';
 export * from './persona';
 export * from './store';
 export * from './types';

@@ -1,5 +1,5 @@
-/* APDS Magic: sparkle, pearl, liquid glass, glimmer. Import after theme.css: @import "@apds/ui/magic.css"; */
-@property --ap-magic-angle {
+/* APDS effects: the outline, shimmer, pearl and liquid glass surfaces. Import after theme.css: @import "@apds/ui/effects.css"; */
+@property --ap-outline-angle {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
@@ -7,7 +7,7 @@
 
 :root {
   --ap-pearl-stops: #ff9ad5, #ffd29a, #fff59a, #9affc8, #9ad5ff, #c59aff, #ff9ad5;
-  --ap-pearl: conic-gradient(from var(--ap-magic-angle), var(--ap-pearl-stops));
+  --ap-pearl: conic-gradient(from var(--ap-outline-angle), var(--ap-pearl-stops));
 }
 
 /* Ripple: rings are drawn by ripple.ts inside a clipped layer */
@@ -39,19 +39,19 @@
   filter: drop-shadow(0 0 3px #ff9ad5);
 }
 
-/* Magic outline: one canvas drawn by MagicOutline.tsx (turning pearl ring, voice ripples, sparkles) */
-.apds-magic {
+/* Outline: one canvas drawn by Outline.tsx (turning pearl ring, voice ripples, sparkles) */
+.apds-outline {
   position: relative;
   border-radius: var(--ap-radius-sm);
 }
-.apds-magic-canvas {
+.apds-outline-canvas {
   position: absolute;
   z-index: 5;
   pointer-events: none;
 }
-@keyframes apds-magic-spin {
+@keyframes apds-outline-spin {
   to {
-    --ap-magic-angle: 360deg;
+    --ap-outline-angle: 360deg;
   }
 }
 
@@ -77,9 +77,23 @@
     0 2px 14px rgba(255, 154, 213, 0.5);
 }
 
-/* Liquid glass: blur, a bright rim and a highlight that follows the pointer */
-.apds-glass-surface,
+/* Surfaces (panels, popups, menus) are solid by default. The glass skin turns them into liquid glass:
+   blur, a bright rim and a highlight that follows the pointer. The skin is the only switch. */
+.apds-glass,
+.apds-glass-surface {
+  color: var(--ap-text);
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border);
+}
 .apds-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--ap-radius-md) + 6px);
+  --mx: 30%;
+  --my: 0%;
+}
+[data-skin="glass"] .apds-glass,
+[data-skin="glass"] .apds-glass-surface {
   --ap-glass-alpha: 35%;
   color: var(--ap-text);
   background:
@@ -94,17 +108,10 @@
     0 12px 32px rgba(10, 8, 30, 0.25);
 }
 /* Popups (dialogs, menus) stay more opaque so text is always readable. */
-.apds-glass-surface {
+[data-skin="glass"] .apds-glass-surface {
   --ap-glass-alpha: 62%;
 }
-.apds-glass {
-  --mx: 30%;
-  --my: 0%;
-  position: relative;
-  overflow: hidden;
-  border-radius: calc(var(--ap-radius-md) + 6px);
-}
-.apds-glass::before {
+[data-skin="glass"] .apds-glass::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -174,7 +181,7 @@
   filter: blur(22px);
   opacity: calc(var(--lvl) * 0.9);
   transform: scale(calc(0.8 + var(--lvl) * 0.5));
-  animation: apds-magic-spin 7s linear infinite;
+  animation: apds-outline-spin 7s linear infinite;
 }
 .apds-orb-core {
   position: absolute;
@@ -196,7 +203,7 @@
 .apds-orb[data-on="true"] > .apds-orb-core {
   filter: none;
   opacity: 1;
-  animation: apds-magic-spin 7s linear infinite;
+  animation: apds-outline-spin 7s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .apds-orb::before,

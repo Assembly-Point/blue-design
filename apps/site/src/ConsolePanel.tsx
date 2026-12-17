@@ -1,3 +1,4 @@
+import { toasts } from '@apds/feedback';
 import { cn, useCopy } from '@apds/ui';
 import { Copy, Trash2 } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
@@ -11,6 +12,19 @@ const LEVEL_CLASS: Record<LogEntry['level'], string> = {
   warn: 'text-acc',
   error: 'text-bad',
 };
+
+/** Clears the console buffer and offers Undo for a few seconds; Undo puts the lines back. */
+function clearWithUndo(title: string, undoLabel: string): void {
+  const saved = consoleBuffer.entries();
+  if (saved.length === 0) return;
+  consoleBuffer.clear();
+  toasts.undoable({
+    title,
+    label: undoLabel,
+    onUndo: () => consoleBuffer.restore(saved),
+    onCommit: () => {},
+  });
+}
 
 /** The browser console buffer, newest last, with copy and clear. Shown on /tests. */
 export function ConsolePanel() {
@@ -47,7 +61,9 @@ export function ConsolePanel() {
           </button>
           <button
             type="button"
-            onClick={() => consoleBuffer.clear()}
+            onClick={() =>
+              clearWithUndo(t('Site.Tests.Console.Cleared'), t('Site.Tests.Console.Undo'))
+            }
             disabled={entries.length === 0}
             className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-3 text-sm hover:bg-mute/10 disabled:opacity-50"
           >

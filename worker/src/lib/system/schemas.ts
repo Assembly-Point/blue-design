@@ -107,6 +107,15 @@ export const ServiceRowSchema = z
     page: z.string().nullable(),
     uptime24h: z.number().min(0).max(100).nullable().describe('Percent of ok samples, last 24 h'),
     history: z.array(ServiceState).describe('Most recent samples, oldest first, at most 48'),
+    incidents: z
+      .array(
+        z.object({
+          start: z.number().describe('Epoch ms of the first bad sample'),
+          end: z.number().describe('Epoch ms of the last bad sample'),
+          state: z.enum(['warn', 'down']).describe('Worst state reached'),
+        }),
+      )
+      .describe('Outages in the last 48 h, newest first'),
   })
   .openapi('ServiceRow');
 export const StatusReportSchema = z

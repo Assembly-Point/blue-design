@@ -17,7 +17,7 @@
   },
   {
    "g": "Foundation",
-   "t": "Wiki shell: Philosophy, Elements, Components, Systems",
+   "t": "Wiki shell: Elements, Components (Philosophy and Systems pages cancelled)",
    "s": "done",
    "package": "packages/shell",
    "demoRoute": "/",
@@ -48,7 +48,7 @@
   {
    "g": "Foundation",
    "t": "Perfect mobile layout and mobile navigation",
-   "s": "done",
+   "s": "doing",
    "src": "Storage, Folding, Blue List",
    "package": "packages/shell",
    "demoRoute": "/",
@@ -57,7 +57,7 @@
   {
    "g": "Foundation",
    "t": "French and English, easy to author (message catalogs)",
-   "s": "done",
+   "s": "doing",
    "package": "packages/i18n",
    "demoRoute": "/",
    "testFile": "packages/i18n/src/i18n.test.ts"
@@ -401,7 +401,7 @@
      "c": [
       {
        "t": "IndexedDB save and reload",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Autosave with a saved indicator",
@@ -476,11 +476,11 @@
      "c": [
       {
        "t": "Name exactly what will go",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Delete local data",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Delete cloud data",
@@ -488,7 +488,7 @@
       },
       {
        "t": "Receipt of what was deleted",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -553,7 +553,7 @@
      "c": [
       {
        "t": "Name and avatar",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Language and units",
@@ -624,7 +624,7 @@
      "c": [
       {
        "t": "Say what is shared before consent",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Delete the account",
@@ -864,7 +864,7 @@
       },
       {
        "t": "Persist and sync",
-       "s": "later"
+       "s": "done"
       }
      ]
     }
@@ -981,11 +981,11 @@
      "c": [
       {
        "t": "Timeline of changes",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Filter by person, type, date",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -994,11 +994,11 @@
      "c": [
       {
        "t": "Side by side diff",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Restore one version",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1068,7 +1068,7 @@
      "c": [
       {
        "t": "Show only on a cold start",
-       "s": "next"
+       "s": "done"
       },
       {
        "t": "Never block longer than needed",
@@ -1145,7 +1145,7 @@
       },
       {
        "t": "Refresh when live",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1223,7 +1223,7 @@
       },
       {
        "t": "History of incidents",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1259,7 +1259,7 @@
      "c": [
       {
        "t": "Generate licenses from dependencies",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1719,7 +1719,7 @@
   {
    "g": "App shell",
    "t": "Link previews: og and twitter metadata with a 1200x630 share image on every app and page",
-   "s": "done",
+   "s": "doing",
    "src": "Hexalt, Calendar, Assembly Point",
    "c": [
     {
@@ -1744,7 +1744,7 @@
       },
       {
        "t": "Per page text",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1805,7 +1805,7 @@
       },
       {
        "t": "Markdown source",
-       "s": "next"
+       "s": "done"
       }
      ]
     },
@@ -1818,7 +1818,7 @@
       },
       {
        "t": "Per app feed",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -1854,7 +1854,7 @@
       },
       {
        "t": "Test that every route is listed",
-       "s": "next"
+       "s": "done"
       }
      ]
     }
@@ -2003,7 +2003,7 @@
    "t": "Particles: weather and occasion effects",
    "s": "done",
    "package": "packages/adaptive",
-   "demoRoute": "/magic",
+   "demoRoute": "/particles",
    "testFile": "packages/adaptive/src/particleQuality.test.ts"
   },
   {
@@ -2013,6 +2013,84 @@
    "package": "apps/site",
    "demoRoute": "/comparisons",
    "testFile": "e2e/smoke.spec.ts"
+  },
+  {
+   "g": "Verification",
+   "t": "Deploy and CI green on main (format fix pushed, Playwright specs updated)",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Accessibility: axe clean on every route, light and dark, 375 and 1280 (91 runs failing)",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Phone: bottom navigation, 44 px targets, landscape",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Link previews: own title, url and image per page; theme-color and manifest",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "French: page titles, hard-coded strings, missing keys",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Voice chat: speech recognition input like vvd-photo-metadata",
+   "s": "doing",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Variants exported from every component package",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Plain-JS apps: adoption guide",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "QA findings: a status line on every finding",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "launch.bat, setup.bat and unique dev ports",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Table sort: third click returns to neutral",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Licence decision (flagged on the Licenses page)",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
+  },
+  {
+   "g": "Verification",
+   "t": "Files over 400 lines split (5 left)",
+   "s": "next",
+   "src": "docs/VERIFICATION-REPORT.md"
   }
  ]
 }

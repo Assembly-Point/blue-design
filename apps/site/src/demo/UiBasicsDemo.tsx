@@ -19,40 +19,47 @@ import {
 } from '@apds/ui';
 import { Check, ClipboardCopy, Mic, MicOff } from 'lucide-react';
 import { useCallback, useState } from 'react';
+import { useDemosT } from './catalog.demos';
 
 export function SliderSwitchDemo() {
+  const t = useDemosT();
   const [volume, setVolume] = useState(40);
   const [on, setOn] = useState(true);
   const [tab, setTab] = useState('one');
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       <Slider
-        label="Volume"
+        label={t('Demo.Ui.Slider.Volume.Label')}
         value={volume}
         onChange={setVolume}
         format={(v) => `${v}%`}
         disabled={!on}
       />
       <div className="flex items-center gap-3">
-        <Switch label="Sound on" checked={on} onChange={setOn} />
-        <Switch label="Disabled" checked={false} onChange={() => {}} disabled />
-        <Badge tone="accent">New</Badge>
+        <Switch label={t('Demo.Ui.Switch.Sound.Label')} checked={on} onChange={setOn} />
+        <Switch
+          label={t('Demo.Ui.Switch.Disabled.Label')}
+          checked={false}
+          onChange={() => {}}
+          disabled
+        />
+        <Badge tone="accent">{t('Demo.Ui.Badge.New.Label')}</Badge>
         <Badge tone="ok" variant="solid">
-          Live
+          {t('Demo.Ui.Badge.Live.Label')}
         </Badge>
         <Badge tone="warn" variant="outline">
-          Beta
+          {t('Demo.Ui.Badge.Beta.Label')}
         </Badge>
         <Badge tone="bad">3</Badge>
       </div>
       <LineTabs
-        label="Sections"
+        label={t('Demo.Ui.Tabs.Label')}
         value={tab}
         onChange={setTab}
         tabs={[
-          { id: 'one', label: 'One' },
-          { id: 'two', label: 'Two' },
-          { id: 'three', label: 'Three', disabled: true },
+          { id: 'one', label: t('Demo.Ui.Tabs.One.Label') },
+          { id: 'two', label: t('Demo.Ui.Tabs.Two.Label') },
+          { id: 'three', label: t('Demo.Ui.Tabs.Three.Label'), disabled: true },
         ]}
       />
     </div>
@@ -60,6 +67,7 @@ export function SliderSwitchDemo() {
 }
 
 export function ListeningOrbDemo() {
+  const t = useDemosT();
   const [active, setActive] = useState(true);
   // A fake voice: a slow wave with a faster ripple, read every frame by the orb.
   const getLevel = useCallback(() => {
@@ -68,18 +76,24 @@ export function ListeningOrbDemo() {
   }, []);
   return (
     <div className="flex items-center gap-4">
-      <ListeningOrb active={active} getLevel={getLevel} size={72} label="Listening" />
+      <ListeningOrb
+        active={active}
+        getLevel={getLevel}
+        size={72}
+        label={t('Demo.Ui.Orb.Listening.Label')}
+      />
       <Button
         icon={active ? <MicOff size={16} /> : <Mic size={16} />}
         onClick={() => setActive(!active)}
       >
-        {active ? 'Stop' : 'Listen'}
+        {active ? t('Demo.Ui.Orb.Stop.Action') : t('Demo.Ui.Orb.Listen.Action')}
       </Button>
     </div>
   );
 }
 
 export function VvdIconDemo() {
+  const t = useDemosT();
   const [variant, setVariant] = useState<'outline' | 'filled'>('outline');
   return (
     <div className="flex w-full flex-col gap-3">
@@ -88,7 +102,7 @@ export function VvdIconDemo() {
         onClick={() => setVariant(variant === 'outline' ? 'filled' : 'outline')}
         className="self-start"
       >
-        {variant}
+        {variant === 'outline' ? t('Demo.Ui.Icon.Outline.Action') : t('Demo.Ui.Icon.Filled.Action')}
       </Button>
       <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2 p-0">
         {VVD_ICON_NAMES.slice(0, 48).map((name) => (
@@ -106,12 +120,13 @@ export function VvdIconDemo() {
 }
 
 export function CopyDemo() {
+  const t = useDemosT();
   const [text, setText] = useState('https://alderoberge.com/design');
   const { copy, state } = useCopy();
   return (
     <div className="flex w-full max-w-md items-end gap-2">
       <Input
-        label="Text to copy"
+        label={t('Demo.Ui.Copy.Text.Label')}
         value={text}
         onChange={(e) => setText(e.target.value)}
         className="flex-1"
@@ -121,7 +136,11 @@ export function CopyDemo() {
         variant={state === 'failed' ? 'danger' : 'secondary'}
         onClick={() => copy(text)}
       >
-        {state === 'copied' ? 'Copied' : state === 'failed' ? 'Failed' : 'Copy'}
+        {state === 'copied'
+          ? t('Demo.Ui.Copy.Copied.Action')
+          : state === 'failed'
+            ? t('Demo.Ui.Copy.Failed.Action')
+            : t('Demo.Ui.Copy.Copy.Action')}
       </Button>
     </div>
   );

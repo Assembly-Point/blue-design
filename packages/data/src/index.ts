@@ -45,6 +45,8 @@ export {
 } from './fields';
 export { Gantt, type GanttLabels, type GanttProps } from './Gantt';
 export { type GanttBar, type GanttTask, ganttBars, ganttRange } from './gantt-model';
+export { Hierarchy, type HierarchyProps, type HierarchyRow } from './Hierarchy';
+export * from './hierarchy-model';
 export { FieldControl, Inspector, type InspectorProps } from './Inspector';
 export { Kanban, type KanbanColumn, type KanbanProps } from './Kanban';
 export { MindMap, type MindMapLabels, type MindMapProps } from './MindMap';
