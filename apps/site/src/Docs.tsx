@@ -1,3 +1,4 @@
+import { Input } from '@apds/ui';
 import { Link } from '@tanstack/react-router';
 /**
  * Docs.tsx: the wiki's documentation pages, the reference a developer reads before building with APDS.
@@ -9,10 +10,11 @@ import { Link } from '@tanstack/react-router';
  * Gotcha: the route paths are the public URLs. Renaming one breaks every link to it, so add a redirect first.
  */
 import { BookOpen, Code2 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { DEV_TOPICS, type DocTopic, topicPath, WIKI_TOPICS } from './docTopics';
 import { useSiteT } from './i18n';
 import { useLang } from './useLang';
+import { searchTopics } from './wikiSearch';
 
 const H1 = ({ children }: { children: ReactNode }) => (
   <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
@@ -44,6 +46,9 @@ function TopicList({ topics }: { topics: DocTopic[] }) {
 
 export function Wiki() {
   const t = useSiteT();
+  const lang = useLang();
+  const [query, setQuery] = useState('');
+  const results = searchTopics(WIKI_TOPICS, query, lang);
   return (
     <>
       <H1>{t('wiki.title')}</H1>
@@ -52,7 +57,19 @@ export function Wiki() {
         <BookOpen className="size-5 text-acc" aria-hidden />
         {t('wiki.guides')}
       </h2>
-      <TopicList topics={WIKI_TOPICS} />
+      <Input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder={t('wiki.search.placeholder')}
+        aria-label={t('wiki.search.label')}
+        className="mb-4 max-w-[28rem]"
+      />
+      {results.length > 0 ? (
+        <TopicList topics={results} />
+      ) : (
+        <p className="m-0 text-mute">{t('wiki.search.empty')}</p>
+      )}
     </>
   );
 }

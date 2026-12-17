@@ -72,6 +72,15 @@ export function AudioSettingsPage({ engine = getAudio(), lang = detectLang(), cl
                 </Button>
                 <Button
                   type="button"
+                  disabled={ch.muted}
+                  aria-label={`${t('preview', lang)}: ${label}`}
+                  title={t('preview', lang)}
+                  onClick={() => engine.play('click', { bus })}
+                >
+                  {t('preview', lang)}
+                </Button>
+                <Button
+                  type="button"
                   aria-label={`${t('reset', lang)}: ${label}`}
                   title={t('reset', lang)}
                   onClick={() => setChannel(bus, DEFAULT_SETTINGS[bus])}

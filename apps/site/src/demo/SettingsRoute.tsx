@@ -14,6 +14,7 @@ import { useTheme } from '@apds/tokens';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { ProfileSettings, toThemeMode } from './ProfileSettings';
 import { resetProfilePreferences } from './profileStore';
+import { ShortcutSettings } from './ShortcutSettings';
 
 declare const __APDS_VERSION__: string | undefined;
 declare const __APDS_BUILD_TIME__: string | undefined;
@@ -58,6 +59,7 @@ export function SettingsRoute() {
       wipe={{ databases: ['apds'], localKeyPrefixes: ['apds:'] }}
       extra={{
         profile: <ProfileSettings />,
+        shortcuts: <ShortcutSettings />,
         audio: <AudioSettingsPage />,
         security: <SecurityPanel />,
       }}

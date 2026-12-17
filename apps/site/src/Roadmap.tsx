@@ -11,14 +11,27 @@
  */
 import { Button } from '@apds/ui';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { useState } from 'react';
 import { useRoadmap } from './data';
+import { useSiteT } from './i18n';
 import { STATUS_COLOR } from './pages';
+import { filterRoadmapItems, RoadmapFilter, readRoadmapFilter } from './RoadmapFilter';
 import { RoadmapVotes } from './RoadmapVotes';
 
 const LABELS = { doing: 'In progress', next: 'Next', later: 'Later', done: 'Done' } as const;
+const FILTER_LABELS = {
+  all: 'All',
+  doing: 'In progress',
+  next: 'Next',
+  later: 'Later',
+  done: 'Done',
+} as const;
 
 export function Roadmap() {
   const { data, isPending, isError, refetch, isFetching } = useRoadmap();
+  const [filter, setFilter] = useState(() => readRoadmapFilter(window.location.search));
+  const t = useSiteT();
+  const items = data ? filterRoadmapItems(data.items, filter) : [];
   return (
     <>
       <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">Roadmap</h1>
@@ -42,14 +55,16 @@ export function Roadmap() {
           </Button>
         </div>
       )}
-      {data && (
+      {data && <RoadmapFilter value={filter} onChange={setFilter} labels={FILTER_LABELS} />}
+      {data && items.length === 0 && <p className="text-mute">{t('roadmap.filter.empty')}</p>}
+      {data && items.length > 0 && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] items-start gap-3.5">
           {(Object.keys(LABELS) as Array<keyof typeof LABELS>).map((s) => (
             <section key={s}>
               <h2 className={`mt-0 mb-2.5 text-xl font-semibold ${STATUS_COLOR[s]}`}>
                 {LABELS[s]}
               </h2>
-              {data.items
+              {items
                 .filter((i) => i.s === s)
                 .map((i) => (
                   <div

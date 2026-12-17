@@ -9,11 +9,14 @@
  * the download works without the app running.
  * Gotcha: the library names are not translated, on purpose. Translate the words around them only.
  */
-import { Button, cn } from '@apds/ui';
+import { Button, cn, Switch } from '@apds/ui';
 import { Link } from '@tanstack/react-router';
 import { Award, Download, FileText, Info, Palette } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
+import { useVersion } from './data';
 import { useSiteT } from './i18n';
+import { DEV_TAPS, setDevMode, useLabs } from './labs';
+import { useLabsT } from './labs.i18n';
 
 const H1 = ({ children }: { children: ReactNode }) => (
   <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
@@ -26,6 +29,19 @@ const Lead = ({ children }: { children: ReactNode }) => (
 
 export function AboutIndex() {
   const t = useSiteT();
+  const tl = useLabsT();
+  const labs = useLabs();
+  const version = useVersion();
+  const [taps, setTaps] = useState(0);
+  const onVersionTap = () => {
+    const next = taps + 1;
+    if (next >= DEV_TAPS) {
+      setDevMode(true);
+      setTaps(0);
+    } else {
+      setTaps(next);
+    }
+  };
   const sections = [
     { to: '/about/credits', label: t('about.credits'), text: t('about.credits.text'), Icon: Award },
     { to: '/about/brand', label: t('about.brand'), text: t('about.brand.text'), Icon: Palette },
@@ -53,6 +69,30 @@ export function AboutIndex() {
           </Link>
         ))}
       </div>
+      <p className="mt-7 font-mono text-sm text-mute">
+        <button
+          type="button"
+          onClick={onVersionTap}
+          className="cursor-default border-0 bg-transparent p-0 font-mono text-mute"
+        >
+          {version.data ? `${version.data.sha} · ${version.data.built}` : '…'}
+        </button>
+      </p>
+      <section className="mt-4 flex max-w-[48rem] flex-col gap-3 rounded-apds border border-line bg-panel p-4">
+        <div className="flex items-center gap-4">
+          <span className="mr-auto font-semibold">{tl('labs.dev.toggle')}</span>
+          <Switch
+            label={tl('labs.dev.toggle')}
+            checked={labs.devMode}
+            onChange={(on) => setDevMode(on)}
+          />
+        </div>
+        {labs.devMode && (
+          <Link to="/about/developer" className="text-acc">
+            {tl('labs.dev.open')}
+          </Link>
+        )}
+      </section>
     </>
   );
 }

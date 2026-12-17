@@ -9,6 +9,7 @@
  * data-ops.ts). Both use the shared Dialog from @apds/ui, with the primary action last.
  * Gotcha: wiping is permanent, so every store the app owns must be listed in its wipe targets.
  */
+import { listDatabases } from '@apds/core/storage';
 import { Dialog } from '@apds/ui';
 import { Download, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
@@ -65,6 +66,13 @@ export function ExportAllDialog({
   );
 }
 
+/** The exact names DeleteAllDialog will erase: databases (targets plus registered ones) and key prefixes. */
+export function willRemove(t: WipeTargets): string[] {
+  const dbs = [...t.databases, ...listDatabases().map((d) => d.name)];
+  const keys = t.localKeyPrefixes.map((p) => `localStorage: ${p}*`);
+  return [...new Set([...dbs.map((d) => `IndexedDB: ${d}`), ...keys])];
+}
+
 export function DeleteAllDialog({
   open,
   onClose,
@@ -83,6 +91,16 @@ export function DeleteAllDialog({
     <Dialog open={open} onClose={onClose} title={t('deleteAll')}>
       <div className="aps" style={{ display: 'grid', gap: 12 }}>
         <p style={{ margin: 0 }}>{t('deleteBody')}</p>
+        <div style={{ margin: 0 }}>
+          <p style={{ margin: '0 0 4px' }}>{t('deleteWillRemove')}</p>
+          <ul className="aps-mute" style={{ margin: 0, paddingInlineStart: 20 }}>
+            {willRemove(targets).map((name) => (
+              <li key={name} style={{ fontFamily: 'var(--ap-font-mono, monospace)' }}>
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
         {failed.length > 0 && (
           <p role="alert" style={{ margin: 0, color: 'var(--ap-danger)' }}>
             {t('deleteFailed')}: {failed.join(', ')}
