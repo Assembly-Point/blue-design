@@ -1,13 +1,3 @@
-/**
- * NotFound.tsx: the page shown when someone opens a demo address that does not exist.
- *
- * Where it lives: apps/demo/src, registered as notFoundComponent in router.tsx and rendered
- * inside the Layout, so the navigation stays visible.
- * Problem: a mistyped or old link should not show a blank screen. It should say what happened and
- * offer a way back to the pages that do exist.
- * What it does: shows a short message and two buttons, to the components page and to the offline list.
- * Gotcha: the two links are hard-coded. If a route is renamed in router.tsx, update them here.
- */
 import { Button } from '@apds/ui';
 import { Link } from '@tanstack/react-router';
 import { Compass, ListChecks, Shapes } from 'lucide-react';

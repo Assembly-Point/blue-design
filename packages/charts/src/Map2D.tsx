@@ -21,28 +21,18 @@ import { heatColor } from './palette';
  * Regions are focusable with the keyboard; hover or focus shows the name and value.
  * Pass the data in (no network). Shapes are plain [lon, lat] rings.
  */
-/** Table column titles. Apps pass translated labels (charts do not read the app language). */
-export interface Map2DLabels {
-  region: string;
-  value: string;
-}
-
-export const MAP2D_LABELS_EN: Map2DLabels = { region: 'Region', value: 'Value' };
-
 export function Map2D({
   title,
   regions,
   unit = '',
   width = 600,
   height = 400,
-  labels = MAP2D_LABELS_EN,
 }: {
   title: string;
   regions: MapRegion[];
   unit?: string;
   width?: number;
   height?: number;
-  labels?: Map2DLabels;
 }) {
   const shapes = useMemo(() => projectRegions(regions, width, height), [regions, width, height]);
   const [hot, setHot] = useState<string | null>(null);
@@ -53,8 +43,8 @@ export function Map2D({
       title={title}
       table={{
         columns: [
-          { key: 'name', label: labels.region },
-          { key: 'value', label: labels.value, numeric: true },
+          { key: 'name', label: 'Region' },
+          { key: 'value', label: 'Value', numeric: true },
         ],
         rows: regions.map((r) => ({ name: r.name, value: `${r.value}${unit}` })),
       }}

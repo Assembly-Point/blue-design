@@ -1,15 +1,3 @@
-/**
- * demos.tsx: small working examples of each command control, used by the gallery and the Vetos page
- *
- * Context: a design option is only useful if the team can try it. Each variant in variants.ts needs
- * a live example to render, so that a reviewer can click the context menu, open the palette or undo
- * a change before voting. This file builds those examples from a fake set of commands (new, copy,
- * cut, paste, theme and so on), each one held in its own small command registry.
- * What it implements: DemoContextMenu, DemoPalette, DemoHistory and DemoShortcuts each render one
- * control with the sample commands, and accept the variant kind they should show (for example
- * floating or sheet). They are demos only: the actions change example state and never touch app data.
- * Gotcha: the examples exist so the gallery can show each option, and they are not meant as app code.
- */
 import {
   Clipboard,
   Copy,

@@ -1,16 +1,3 @@
-/**
- * gantt-model.ts: the date arithmetic behind the Gantt chart, with no React.
- *
- * Context: Gantt.tsx draws tasks as bars on a timeline, with each task starting on a date and
- * lasting some days. This file works out where every bar goes, so the picture can be trusted and
- * tested without a screen.
- * What it implements: GanttTask (the input: title, start, end, progress), GanttBar (the output:
- * the day offset, the span in days and the progress), daysBetween (whole days between two dates),
- * ganttRange (the first start and last end, or null when there are no tasks), and ganttBars
- * (places each task on a timeline that begins at a given day).
- * Gotcha: ganttRange returns null for an empty list, so the chart can show its empty state.
- * GanttBar.offset counts days from the range start, and span is at least 1 day.
- */
 /** Pure Gantt geometry: day offsets and bar spans. No React import. */
 import { parseIso } from './board-model';
 

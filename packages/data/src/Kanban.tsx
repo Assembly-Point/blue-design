@@ -1,16 +1,3 @@
-/**
- * Kanban.tsx: a board of cards in columns, for tracking work through stages.
- *
- * Context: @apds/data shows the same records in several shapes. This is the board view: each card
- * sits in one column (for example To do, Doing, Done) and moves when the user drags it or uses
- * the arrow buttons. The card list is the same BoardItem list the calendar uses.
- * What it implements: Kanban renders the columns with their cards in the order of the array
- * (cardsByColumn) and reports every move as a new item list through onChange. Two layouts exist:
- * lanes (side-by-side columns with drag and drop, for desktop) and tabs (one column at a time,
- * for phones). Moving a card is pure logic in board-model.ts (moveCard).
- * Gotcha: the component never edits its own data. The app must store the new list it receives,
- * or the board will snap back to the old order.
- */
 import { ArrowLeft, ArrowRight, GripVertical } from 'lucide-react';
 import { useState } from 'react';
 import { type BoardItem, cardsByColumn, moveCard } from './board-model';

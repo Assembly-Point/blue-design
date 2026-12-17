@@ -1,17 +1,3 @@
-/**
- * AutomationsUI.tsx: the screens for building and watching automations (a graph, its steps, its run history)
- *
- * Context: an automation is a small workflow: a trigger (such as a schedule or a webhook) feeds
- * steps (filter, template, ask the assistant, create a note) that run in order. People need to see
- * that graph, build it by connecting nodes, and check whether each run worked. This file draws those
- * views; the rules behind them are in model.ts and engine.ts.
- * What it implements: WorkflowGraph draws nodes and wires in layers (levels), and lets you connect or
- * remove nodes, with WireError messages when a link is not allowed. WorkflowSteps lists each step of
- * a run with its status icon (pending, running, done, failed, skipped), its attempts and its timing.
- * RunHistoryList shows past runs, newest first. autoMessages holds every visible string in French and
- * English, and the controls pick the language with pick() from kit.tsx.
- * Gotcha: each status has its own icon as well as its colour, so a status is never shown by colour alone.
- */
 import {
   AlertTriangle,
   Bot,

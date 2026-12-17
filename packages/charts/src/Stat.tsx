@@ -161,15 +161,19 @@ export function Meter({
           {L && <span className="sr-only"> {L.label}</span>}
         </span>
       </div>
-      <div aria-hidden="true" className="h-2 overflow-hidden rounded-[4px] bg-[var(--ap-border)]">
+      <div
+        role="meter"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={max}
+        aria-valuenow={value}
+        className="h-2 overflow-hidden rounded-[4px] bg-[var(--ap-border)]"
+      >
         <div
           className="h-full rounded-[4px]"
           style={{ width: `${pct}%`, background: L ? L.color : 'var(--ap-chart-1)' }}
         />
       </div>
-      <meter className="sr-only" min={0} max={max} value={value} aria-label={label}>
-        {format(value)}
-      </meter>
     </div>
   );
 }

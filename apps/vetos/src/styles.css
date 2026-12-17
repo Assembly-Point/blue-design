@@ -539,11 +539,3 @@ body {
   background: var(--v-panel);
   border-top: 1px solid var(--v-line);
 }
-.v-menu {
-  display: none;
-}
-@media (max-width: 767px) {
-  .v-menu {
-    display: inline-flex;
-  }
-}

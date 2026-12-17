@@ -6,7 +6,7 @@
  * What it implements: XYChart draws one to three kinds of series (line, area or stack) on a nice
  * scale. A crosshair follows the pointer and shows every series at that x. Legend items toggle
  * series on and off. Ctrl or Cmd plus the wheel, pinch, and drag zoom and pan the x window, with
- * arrow keys as well (ZoomPan, zoom.ts). The window starts at the full data extent.
+ * arrow keys as well (ZoomPan, zoom.ts). Zoom is limited to the data extent.
  * Gotcha: when zoomable is false the window stays at full extent, and the zoom gestures are off.
  */
 import { useMemo, useState } from 'react';

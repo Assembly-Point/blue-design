@@ -8,8 +8,7 @@
  * moveNode, a generic undo and redo history (commit, undo, redo, capped at 100 steps), geometry
  * helpers (pin positions, node height, wire paths, fitView), detailAt (how much to draw at a zoom
  * level) and topoOrder (a run order for the flow, or null when it has a cycle).
- * Gotcha: the edit functions (connect, removeNodes, moveNode...) return a new graph and never
- * mutate the one they get, so the undo history stays valid.
+ * Gotcha: every function returns a new graph and never mutates the one it gets, so history works.
  */
 /** Pure node-graph model: connect rules, cycle check, history, geometry. */
 

@@ -17,8 +17,6 @@ import { ForceGraph } from './ForceGraph';
 import { GraphicsQuality } from './GraphicsQuality';
 import type { Graph } from './graphModel';
 import { Heatmap } from './Heatmap';
-import { Map2D } from './Map2D';
-import type { MapRegion } from './map2dModel';
 import { useChartMotion } from './motion';
 import { NodeEditor } from './NodeEditor';
 import { PerfPanel } from './PerfPanel';

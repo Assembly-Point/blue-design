@@ -1,17 +1,3 @@
-/**
- * store.ts: the state and actions of one assistant conversation (messages, draft, persona, streaming)
- *
- * Context: the chat panel, the dock and the rail all show the same conversation, and the assistant
- * must keep answering while the person closes and reopens the panel. The state therefore lives in
- * a small Zustand store, outside any React component, and the UI subscribes to it.
- * What it implements: createAssistant(provider) returns a controller. send(text) adds the person's
- * message and an empty reply, streams the provider's chunks into that reply, and marks it done. stop()
- * aborts the stream in flight. setPersona() changes the tone, length or language. open, close and
- * clear manage the panel and the history. Each request carries the system prompt built from the
- * persona (see persona.ts), so a change of persona applies to the next message.
- * Gotcha: send() ignores a new message while one is still streaming (busy), so two replies never
- * overlap. A provider error is written into the reply's error field instead of thrown to the UI.
- */
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import { buildSystemPrompt } from './persona';
 import { type AssistantProvider, type ChatMessage, defaultPersona, type Persona } from './types';

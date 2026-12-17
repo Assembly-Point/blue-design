@@ -2,7 +2,6 @@ import { Loader2, SkipForward } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useT } from './messages';
 import { Btn } from './parts';
-import { splashBarPercent } from './splash-math';
 import './shell.css';
 
 /**
@@ -14,16 +13,12 @@ export function Splash({
   delayMs = 400,
   logo,
   title,
-  progress,
 }: {
   ready: boolean;
   delayMs?: number;
   logo?: ReactNode;
   title?: string;
-  /** 0 to 1 when the loader knows how far it is; omit for an indeterminate bar. */
-  progress?: number;
 }) {
-  const pct = splashBarPercent(progress);
   const t = useT();
   const [late, setLate] = useState(false);
   const [skipped, setSkipped] = useState(false);
@@ -43,7 +38,7 @@ export function Splash({
       {logo}
       {title && <strong style={{ fontSize: '1.25rem' }}>{title}</strong>}
       <div className="aps-bar" aria-hidden>
-        {pct === null ? <i /> : <i style={{ width: `${pct}%`, animation: 'none' }} />}
+        <i />
       </div>
       <span className="aps-mute" style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
         <Loader2 size={14} className="animate-spin" aria-hidden />

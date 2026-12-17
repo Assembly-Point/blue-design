@@ -1,14 +1,3 @@
-/**
- * audioSamples.ts: sample sounds made in code, so the audio demo works without shipping audio files.
- *
- * Where it lives: apps/demo/src, used by AudioDemo.tsx. Samples are generated when first needed.
- * Problem: the mixer has a "Samples" source that needs real recorded sounds. Shipping files would
- * make the demo heavy and tie it to licensed audio. A synthesised stand-in shows the whole path.
- * What it does: builds a marimba-like hit (a decaying sine with an overtone), and a two-bar drum
- * and bass loop at LOOP_BPM (96), then turns them into WAV data URLs with wavDataUrl. The loop is
- * made once and cached. setupDemoSounds gives the engine these samples for each UI sound.
- * Gotcha: this is a stand-in. Replace it with real recordings before a sound goes into a product.
- */
 import { type AudioEngine, wavDataUrl } from '@apds/audio/core';
 
 const RATE = 22050;

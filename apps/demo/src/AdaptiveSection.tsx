@@ -1,15 +1,3 @@
-/**
- * AdaptiveSection.tsx: the "adaptive performance" block of the demo, showing the device-aware mode live.
- *
- * Where it lives: apps/demo/src, one section of the Showcase page at /design/demo.
- * Problem: APDS switches to economy mode on weak devices (low memory, battery saver, slow network,
- * reduced motion). A developer needs to see what that changes, and to flip it, without a real
- * weak phone.
- * What it does: shows the current performance profile as plain numbers (pixel ratio, shadows,
- * target fps, particles), a button to toggle economy mode, and a device simulator that fakes a
- * weak device so every effect can be checked on a fast laptop.
- * Gotcha: the user's own choice always wins over the detected mode, so a forced "full" stays full.
- */
 import '@apds/adaptive/adaptive.css';
 import {
   AdaptivePerformancePanel,

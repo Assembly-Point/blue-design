@@ -1,13 +1,10 @@
 import type { SidePanelNode } from '@apds/ui';
 import {
   Activity,
-  BookOpen,
   Circle,
-  Code2,
   ExternalLink,
   FolderTree,
   Heart,
-  Info,
   ListChecks,
   Scale,
   Sparkles,
@@ -27,9 +24,6 @@ export const NAV = [
   { to: '/comparisons', label: 'Comparisons', Icon: Scale },
   { to: '/roadmap', label: 'Roadmap', Icon: ListChecks },
   { to: '/status', label: 'Status', Icon: Activity },
-  { to: '/wiki', label: 'Wiki', Icon: BookOpen },
-  { to: '/docs', label: 'Developer docs', Icon: Code2 },
-  { to: '/about', label: 'About', Icon: Info },
 ] as const;
 
 const leaf = (to: (typeof NAV)[number]['to']): SidePanelNode => {
@@ -69,11 +63,6 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     ]),
     folder('reference', tr('nav.reference'), FolderTree, [leaf('/urls'), leaf('/comparisons')]),
     folder('project', tr('nav.project'), ListChecks, [leaf('/roadmap'), leaf('/status')]),
-    folder('help', tr('nav.help'), BookOpen, [
-      leaf('/wiki'),
-      leaf('/docs'),
-      leaf('/about'),
-    ]),
     {
       id: 'demo',
       label: tr('demo.label'),

@@ -1,4 +1,3 @@
-import { scaledDt } from '@apds/tokens';
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Group } from 'three';
@@ -47,7 +46,7 @@ export function MaterialShowcase() {
   const root = useRef<Group>(null);
   useFrame((_, dt) => {
     if (root.current && active && !reducedMotion)
-      root.current.rotation.y += scaledDt(Math.min(dt, 0.05)) * 0.25;
+      root.current.rotation.y += Math.min(dt, 0.05) * 0.25;
   });
   return (
     <>

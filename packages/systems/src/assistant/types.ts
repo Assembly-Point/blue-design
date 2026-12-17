@@ -1,15 +1,3 @@
-/**
- * types.ts: the shapes the assistant uses for messages, requests, providers and the persona
- *
- * Context: the assistant can be wired to any AI service. These types are the contract between the
- * chat UI and whichever backend answers, so the UI never needs to know which service is in use.
- * What it defines: ChatMessage (one turn, with flags for a reply still streaming or an error), the
- * AssistantRequest sent to a provider, and AssistantProvider, which is anything that can stream text
- * chunks given a request and an AbortSignal. Persona describes how the assistant speaks (tone, length,
- * reply language, name and avatar), and defaultPersona is the starting point. AVATARS lists the icon
- * keys a persona can use.
- * Gotcha: the avatar is an icon key, never an emoji, to keep the UI consistent with the design rules.
- */
 export type Role = 'user' | 'assistant';
 export interface ChatMessage {
   id: string;

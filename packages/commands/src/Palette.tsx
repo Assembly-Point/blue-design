@@ -1,19 +1,3 @@
-/**
- * Palette.tsx: the command palette (Ctrl+K): one search box that finds commands, pages and results
- *
- * Context: APDS apps let a power user jump anywhere without a mouse. The palette is that one
- * place: type to find a command, a page, or an item, with scope chips to narrow it and prefix
- * modes ("> " for commands, "/" for pages) to switch what is searched. It is one of the controls
- * the team compares on the gallery, so three looks are provided.
- * What it implements: usePalette holds the query, the active row, the mode and scope, the ranking
- * (fuzzy, via fuzzy.ts), the async sources (each one gets an AbortSignal that is cancelled when
- * the query changes) and an optional AI fallback that only runs when nothing matches. Three
- * presentations share that logic: SpotlightPalette (a centred card), TopBarPalette (a drop-down
- * under the top bar) and SheetPalette (a bottom sheet for phones). PaletteHost mounts the palette
- * once and listens for the open shortcut, and openCommandPalette() opens it from anywhere.
- * Gotcha: each async search gets its own AbortController, so a slow answer for an old query is
- * dropped instead of overwriting the results for the one on screen.
- */
 import { CornerDownLeft, Search, Sparkles, X } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Kbd } from './ContextMenu';

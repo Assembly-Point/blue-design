@@ -1,5 +1,5 @@
 import { type PaletteItem, SpotlightPalette } from '@apds/commands';
-import { Button, cn, Dialog, SidePanel, type SidePanelNode } from '@apds/ui';
+import { Button, Dialog, SplitPane } from '@apds/ui';
 import {
   collectVariants,
   componentsOf,
@@ -15,15 +15,13 @@ import {
   Layers,
   LayoutGrid,
   ListChecks,
-  Menu,
   Moon,
   Search,
   SlidersHorizontal,
   Sun,
   Table2,
-  X,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Changelog } from './Changelog';
 import { CrossApp } from './CrossApp';
 import { CROSS_QUESTIONS } from './crossQuestions';
@@ -49,8 +47,6 @@ export function App() {
   const [ui, set] = useUrlState();
   const [palette, setPalette] = useState(false);
   const [display, setDisplay] = useState(false);
-  const [menu, setMenu] = useState(false);
-  const drawer = useRef<HTMLElement>(null);
   // Window capture runs before the Ctrl+K listeners of the palette variants shown in the gallery,
   // so only this palette opens.
   useEffect(() => {
@@ -64,18 +60,6 @@ export function App() {
     addEventListener('keydown', onKey, true);
     return () => removeEventListener('keydown', onKey, true);
   }, []);
-  useEffect(() => {
-    if (!menu) return;
-    const wide = window.matchMedia('(min-width: 768px)');
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
-    const onWide = () => wide.matches && setMenu(false);
-    addEventListener('keydown', onKey);
-    wide.addEventListener('change', onWide);
-    return () => {
-      removeEventListener('keydown', onKey);
-      wide.removeEventListener('change', onWide);
-    };
-  }, [menu]);
   const decisions = useVetos((s) => s.decisions);
   const sync = useVetos((s) => s.sync);
   const decide = useVetos((s) => s.decide);
@@ -85,25 +69,18 @@ export function App() {
     const found = collectVariants();
     return found.length ? found : SAMPLE_VARIANTS;
   }, []);
-  // Components with one variant have nothing to compare: hidden unless asked for (ui.single).
-  const pool = useMemo(() => {
-    if (ui.single) return all;
-    const count = new Map<string, number>();
-    for (const v of all) count.set(v.component, (count.get(v.component) ?? 0) + 1);
-    return all.filter((v) => (count.get(v.component) ?? 0) > 1);
-  }, [all, ui.single]);
-  const layers = useMemo(() => [...new Set(pool.map((v) => v.layer))], [pool]);
+  const layers = useMemo(() => [...new Set(all.map((v) => v.layer))], [all]);
   const say = (k: MessageKey) => t(ui.lang, k);
 
   const shown = useMemo(
     () =>
-      pool.filter(
+      all.filter(
         (v) =>
           (!ui.layer || v.layer === ui.layer) &&
           (!ui.component || v.component === ui.component) &&
           (!ui.undecided || !decisions[v.key]?.verdict),
       ),
-    [pool, ui.layer, ui.component, ui.undecided, decisions],
+    [all, ui.layer, ui.component, ui.undecided, decisions],
   );
   const navIds = useMemo(
     () =>
@@ -192,7 +169,7 @@ export function App() {
       icon: Filter,
       run: () => set({ undecided: !ui.undecided }),
     },
-    ...componentsOf(pool).map((c) => ({
+    ...componentsOf(all).map((c) => ({
       id: `c-${c}`,
       label: c,
       icon: Layers,
@@ -206,43 +183,9 @@ export function App() {
     return `${p.decided}/${p.total}`;
   };
 
-  // Left panel: "All" then one section per layer holding its components. Leaf id -> component filter.
-  const compOf: Record<string, string> = { all: '' };
-  const sideNodes: SidePanelNode[] = [
-    {
-      id: 'all',
-      label: say('allLayers'),
-      icon: <LayoutGrid className="size-4 shrink-0" aria-hidden />,
-    },
-    ...layers.map((layer) => ({
-      id: `layer/${layer}`,
-      label: layer,
-      icon: <Layers className="size-4 shrink-0" aria-hidden />,
-      children: componentsOf(pool.filter((v) => v.layer === layer)).map((c) => {
-        compOf[`${layer}/${c}`] = c;
-        return {
-          id: `${layer}/${c}`,
-          label: c,
-          icon: <LayoutGrid className="size-4 shrink-0" aria-hidden />,
-        };
-      }),
-    })),
-  ];
-
   return (
     <div className="v-app" data-chrome-lang={ui.lang}>
       <header className="v-top">
-        {ui.view === 'gallery' && (
-          <Button
-            variant="ghost"
-            className="v-menu"
-            icon={menu ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
-            aria-label={menu ? say('menuClose') : say('menuOpen')}
-            aria-expanded={menu}
-            aria-controls="vetos-nav"
-            onClick={() => setMenu((o) => !o)}
-          />
-        )}
         <h1>{say('title')}</h1>
         <nav className="v-tabs" aria-label="Views">
           {TABS.map(({ view, label, icon: Icon }) => (
@@ -301,69 +244,46 @@ export function App() {
         </div>
       )}
 
-      {menu && ui.view === 'gallery' && (
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-label={say('menuClose')}
-          className="fixed inset-0 z-10 cursor-default border-0 bg-black/50 md:hidden"
-          onClick={() => setMenu(false)}
-        />
-      )}
       <div className="v-body">
         {ui.view === 'gallery' ? (
-          <>
-            <SidePanel
-              id="vetos"
-              navId="vetos-nav"
-              navRef={drawer}
-              ariaLabel={say('components')}
-              nodes={sideNodes}
-              labels={{
-                collapse: say('panelCollapse'),
-                expand: say('panelExpand'),
-                resize: say('panelResize'),
-                customize: say('panelCustomize'),
-                done: say('panelDone'),
-                reset: say('panelReset'),
-                hide: say('panelHide'),
-                show: say('panelShow'),
-                up: say('panelUp'),
-                down: say('panelDown'),
-              }}
-              className={cn(
-                'fixed inset-y-0 left-0 z-20 transition-transform',
-                'md:sticky md:inset-y-auto md:top-14 md:z-auto md:h-[calc(100dvh-3.5rem)] md:translate-x-0 md:self-start',
-                menu ? 'translate-x-0' : 'max-md:invisible -translate-x-full',
-              )}
-              renderLink={(n, { className, children }) => {
-                const comp = compOf[n.id];
-                const count = comp === undefined || comp === '' ? null : compCount(comp);
-                return (
-                  <button
-                    type="button"
-                    className={cn(
-                      className,
-                      'w-full cursor-pointer border-0 bg-transparent text-left font-inherit',
-                    )}
-                    title={n.label}
-                    aria-current={comp !== undefined && ui.component === comp ? 'true' : undefined}
-                    data-status={comp !== undefined && ui.component === comp ? 'active' : undefined}
-                    onClick={() => {
-                      if (comp !== undefined) set({ component: comp });
-                      setMenu(false);
-                    }}
+          <SplitPane
+            id="vetos-side"
+            className="v-split"
+            defaultSize={18}
+            min={10}
+            max={30}
+            start={
+              <aside className="v-side" aria-label={say('components')}>
+                <Button
+                  variant="ghost"
+                  className="v-side-item"
+                  icon={<LayoutGrid size={14} aria-hidden="true" />}
+                  aria-current={ui.component === '' ? 'true' : undefined}
+                  onClick={() => set({ component: '' })}
+                >
+                  {say('allLayers')}
+                </Button>
+                {componentsOf(all).map((c) => (
+                  <Button
+                    key={c}
+                    variant="ghost"
+                    className="v-side-item"
+                    icon={<Layers size={14} aria-hidden="true" />}
+                    aria-current={ui.component === c ? 'true' : undefined}
+                    onClick={() => set({ component: c })}
                   >
-                    {children}
-                    {count && <small className="ml-auto shrink-0 text-mute">{count}</small>}
-                  </button>
-                );
-              }}
-            />
-            <main className="v-main">
-              <Review shown={shown} ui={ui} set={set} />
-            </main>
-          </>
+                    <span>{c}</span>
+                    <small>{compCount(c)}</small>
+                  </Button>
+                ))}
+              </aside>
+            }
+            end={
+              <main className="v-main">
+                <Review shown={shown} ui={ui} set={set} />
+              </main>
+            }
+          />
         ) : (
           <main className="v-main">
             {ui.view === 'decisions' && <CrossApp ui={ui} set={set} />}

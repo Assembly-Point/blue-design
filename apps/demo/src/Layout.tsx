@@ -1,14 +1,3 @@
-/**
- * Layout.tsx: the shell around every page of the demo, with the navigation, the global tools and the outlet.
- *
- * Where it lives: apps/demo/src, the root route in router.tsx. Every demo page renders inside its Outlet.
- * Problem: the demo must show the APDS chrome every app gets (menu, command palette, notifications,
- * theme, economy mode, offline indicator) in one place, so the pages stay about their own topic.
- * What it does: draws the header and side navigation, the light and dark toggle, the economy button,
- * the notification bell, the blue light filter, the command palette (Ctrl+K), and the toast host.
- * It also reads the offline list (itemsStore) to show the offline state.
- * Gotcha: the command palette lists the same routes as this navigation. Add a page in both places.
- */
 import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { announce, NotificationBell, ToastHost } from '@apds/feedback';
@@ -18,7 +7,6 @@ import { Link, Outlet, useNavigate } from '@tanstack/react-router';
 import {
   Bell,
   BookOpen,
-  CalendarRange,
   ListChecks,
   Moon,
   Search,
@@ -112,11 +100,6 @@ export function Layout() {
         <Link to="/audio" className="no-underline">
           <Button variant="ghost" icon={<Volume2 className="size-4" />}>
             Audio
-          </Button>
-        </Link>
-        <Link to="/data" className="no-underline">
-          <Button variant="ghost" icon={<CalendarRange className="size-4" />}>
-            Data
           </Button>
         </Link>
         <a href="/design/" className="no-underline">

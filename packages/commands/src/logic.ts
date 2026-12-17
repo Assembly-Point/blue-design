@@ -1,17 +1,3 @@
-/**
- * logic.ts: the pure rules behind menus and palettes (positioning, query parsing, item building)
- *
- * Context: the menus and the palette in packages/commands are drawn by React components, but the
- * decisions they make are plain logic: where a floating menu must sit so it stays on screen, which
- * mode a typed query belongs to ("> save" means command mode), and how registry commands become
- * menu or palette rows. Keeping that logic here, without React, lets it be unit tested.
- * What it implements: clampToViewport() moves a box inside the viewport by flipping it before
- * sliding it. parseQuery() splits a raw query into a palette mode (by its prefix) and the rest.
- * menuFromRegistry() turns a list of command ids into MenuItems, skipping unknown or unavailable
- * ids, and "-" becomes a separator. itemsFromRegistry() does the same for the palette, with each
- * command's French and English labels added as search keywords.
- * Gotcha: a menu entry whose children are all unavailable is dropped, so you never see an empty submenu.
- */
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Lang } from './i18n';

@@ -1,16 +1,3 @@
-/**
- * Inspector.tsx: the properties panel that edits the selected item, one control per field.
- *
- * Context: in an APDS app, selecting something (a shape, a record, a task) opens its properties
- * in the Inspector. The fields are described as data (SectionSpec, FieldSpec in fields.ts), so
- * the panel builds its controls from the spec and the caller never writes form markup.
- * What it implements: Inspector groups fields into collapsible sections and shows them docked in
- * a right-hand column or as a floating, draggable card. FieldControl renders one control per field
- * type (text, number, range, boolean, select, colour, date). Each change is coerced to the right
- * type (coerceField) and reported with its section id and key.
- * Gotcha: the spec decides the control, never the caller, so a new field type needs a new case in
- * FieldControl before the panel can show it.
- */
 import {
   ChevronDown,
   ChevronRight,

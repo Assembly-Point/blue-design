@@ -1,15 +1,4 @@
-/**
- * undoQueue.ts: a small timer that gives a destructive action a short undo window.
- *
- * Where it lives: apps/demo/src, used by SyncDemo.tsx when an item is deleted.
- * Problem: a delete that happens at once is final and frightening. Users want a few seconds to
- * change their mind, without a confirmation dialog for every action.
- * What it does: schedule(key, commit) waits six seconds (the default), then runs commit. Calling
- * undo(key) before that cancels it. Each key has its own timer, so undoing one delete never stops
- * another. has(key) tells the UI whether an undo is still possible.
- * Gotcha: the timer lives in memory. A page reload inside the window cancels the delete, so the
- * item comes back rather than being lost.
- */
+/** Delays a destructive action so it can be undone. Each key is independent: undoing one never touches the others. */
 export class UndoQueue {
   private timers = new Map<string, { timer: ReturnType<typeof setTimeout>; commit: () => void }>();
 

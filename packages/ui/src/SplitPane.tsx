@@ -15,7 +15,6 @@
  */
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { cn } from './cn';
-import { clampSize as clamp, splitKey as KEY, stepSize } from './splitMath';
 
 export interface SplitPaneProps {
   /** Left (or top) pane. */
@@ -32,6 +31,8 @@ export interface SplitPaneProps {
   className?: string;
 }
 
+const KEY = (id: string) => `apds.split.v1.${id}`;
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
 /**
  * Two panes with a draggable divider. Every section shown on a page should be resizable:
@@ -106,9 +107,12 @@ export function SplitPane({
         }}
         onDoubleClick={() => setSize(defaultSize)}
         onKeyDown={(e) => {
-          const next = stepSize(size, e.key, e.shiftKey, min, max);
-          if (next === null) return;
-          setSize(next);
+          const step = e.shiftKey ? 10 : 2;
+          if (e.key === 'ArrowLeft') setSize((s) => clamp(s - step, min, max));
+          else if (e.key === 'ArrowRight') setSize((s) => clamp(s + step, min, max));
+          else if (e.key === 'Home') setSize(min);
+          else if (e.key === 'End') setSize(max);
+          else return;
           e.preventDefault();
         }}
       >

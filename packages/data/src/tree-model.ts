@@ -1,15 +1,3 @@
-/**
- * tree-model.ts: the pure rules of the outline tree (children, ancestors, visible rows, moves).
- *
- * Context: Tree.tsx shows nested items such as layers, sections or folders. The tree is kept as a
- * flat list where each node names its parent, which is easy to store and to move. This file holds
- * the rules for reading and changing that list, so the component only draws it.
- * What it implements: TreeNode (id, parentId, label, hidden and locked flags), TreeRow (a node with
- * its depth and state), childrenOf, ancestorIds, breadcrumb, expandableIds, visibleRows (the rows to
- * draw for a set of open branches, carrying hidden and locked state down from the ancestors),
- * moveNode (before, after or inside), toggleFlag and toggleAll.
- * Gotcha: moveNode refuses to drop a node into its own descendants, which would create a cycle.
- */
 export interface TreeNode {
   id: string;
   parentId: string | null;

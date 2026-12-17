@@ -1,4 +1,3 @@
-import { scaledDt } from '@apds/tokens';
 import { useFrame } from '@react-three/fiber';
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
@@ -10,7 +9,7 @@ function useAnimTime(): React.MutableRefObject<number> {
   const { reducedMotion, active } = useSceneEnv();
   const t = useRef(0);
   useFrame((_, dt) => {
-    if (!reducedMotion && active) t.current += scaledDt(Math.min(dt, 0.05));
+    if (!reducedMotion && active) t.current += Math.min(dt, 0.05);
   });
   return t;
 }

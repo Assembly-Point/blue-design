@@ -5,7 +5,5 @@ export * from './messages';
 export { themeStore, unitsStore, useFilterOpacity, useTheme, useUnits } from './react';
 export { type PickerVariant, ThemePicker } from './ThemePicker';
 export * from './theme';
-export * from './timescale';
-export { TimeScale, TimescaleControl, useTimescale } from './TimescaleControl';
 export * from './units';
 export { type VariantMeta, variants } from './variants';

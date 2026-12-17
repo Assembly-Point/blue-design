@@ -1,16 +1,3 @@
-/**
- * use-data-table.ts: the React hook that holds the state of every data table in @apds/data.
- *
- * Context: DataTable, CardGrid and SheetTable all show the same rows with the same sort, search,
- * filters and column layout. Instead of each one keeping its own copy, they call this hook, which
- * owns the state and returns it in one object.
- * What it implements: useDataTable takes the DataTableProps (a stable id, the rows, the columns,
- * how to read each row's id, optional grouping and editing) and returns the processed rows, the
- * visible columns in order, the sort, the search text, the filters, and the handlers to change
- * them. The state is saved per table id in localStorage, and mirrored into the page URL (unless
- * urlSync is false), so a shared link opens the same view.
- * Gotcha: keep the id unique per table. It keys both the saved layout and the URL parameters.
- */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   applyFilters,

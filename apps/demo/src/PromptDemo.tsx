@@ -1,14 +1,3 @@
-/**
- * PromptDemo.tsx: a gallery of the Prompt dialog, the question box that asks before a risky action.
- *
- * Where it lives: apps/demo/src, one section of the Showcase page.
- * Problem: a question such as "Delete this?" must be clear, must show the consequence, and must
- * never trap the user. Each app needs the same look for yes/no, warnings and destructive choices.
- * What it does: lists ready-made cases (yes/no, a warning, a delete) and opens each one as a live
- * Prompt, then shows which choice was picked.
- * Gotcha: the primary action sits on the right, as the popup rules require. Keep that order when
- * adding a case.
- */
 import { Button, PROMPT_CHOICES, Prompt, type PromptChoice, type PromptTone } from '@apds/ui';
 import { HelpCircle, ShieldAlert, Trash2 } from 'lucide-react';
 import { useState } from 'react';

@@ -14,7 +14,6 @@
  */
 export type { ContextMenuProps, ContextTrigger } from './ContextMenu';
 export { FloatingMenu, Kbd, KebabMenu, MenuList, SheetMenu, useContextMenu } from './ContextMenu';
-export { DemoContextMenu } from './demos';
 export { editDistance, fold, fuzzyMatch, highlightRuns, rank } from './fuzzy';
 export { HighlightText } from './HighlightText';
 export type { UseHistory } from './HistoryUI';

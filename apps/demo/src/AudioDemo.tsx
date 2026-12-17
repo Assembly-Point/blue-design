@@ -1,15 +1,3 @@
-/**
- * AudioDemo.tsx: the sound lab of the demo, a playground for the APDS audio engine at /design/demo/audio.
- *
- * Where it lives: apps/demo/src, a lazy-loaded route in router.tsx, so the audio code is only
- * fetched when someone opens this page.
- * Problem: UI sounds (click, success, error...) and background loops should be easy to try and
- * mix before an app ships them. Developers need to hear the mixer, the samples and the mic in one place.
- * What it does: plays each UI sound, runs a looping beat, and shows the AudioMixer with its
- * sources (synthesised or sample). The mic button reads live input through the engine.
- * Gotcha: browsers only start audio after a user click, so nothing plays until a button is pressed.
- * Sample files come from audioSamples.ts; they are generated in code, not downloaded.
- */
 import { AudioMixer, getAudio, useAudioEvent, useAudioSettings } from '@apds/audio';
 import { Button, Input } from '@apds/ui';
 import { CirclePlus, Disc3, Mic, MicOff, Music2, Trash2, Waves } from 'lucide-react';

@@ -3,19 +3,6 @@ export { Calendar, type CalendarProps } from './Calendar';
 export { CardGrid } from './CardGrid';
 export { DataTable } from './DataTable';
 export {
-  type DocumentLabels,
-  type DocumentProps,
-  Documents,
-} from './Documents';
-export {
-  type DocumentState,
-  emptyDocument,
-  readDocument,
-  sanitizeHtml,
-  wordCount,
-  writeDocument,
-} from './document-model';
-export {
   type Bag,
   type ComponentMap,
   createWorld,
@@ -29,7 +16,6 @@ export {
   type World,
 } from './entity';
 export { type KeyValueStore, persistWorld, restoreWorld } from './entity-store';
-export { applyChanges, type Change, diffEntities, recordChanges } from './entity-sync';
 export {
   coerceField,
   type FieldSpec,

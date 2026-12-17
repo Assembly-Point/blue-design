@@ -89,10 +89,6 @@ const fr = {
   securityExpires: 'Expire le',
   securityNotConfigured: 'La connexion Google n’est pas configurée sur ce serveur.',
   securityFailed: 'Action impossible, réessayez.',
-  profile: 'Profil',
-  resetSection: 'Réinitialiser cette section',
-  resetDone: 'Section réinitialisée',
-  undo: 'Annuler',
 } as const;
 
 export type MsgKey = keyof typeof fr;
@@ -184,10 +180,6 @@ const en: Record<MsgKey, string> = {
   securityExpires: 'Expires',
   securityNotConfigured: 'Google sign-in is not set up on this server.',
   securityFailed: 'That did not work, try again.',
-  profile: 'Profile',
-  resetSection: 'Reset this section',
-  resetDone: 'Section reset',
-  undo: 'Undo',
 };
 
 export const messages: Record<Lang, Record<MsgKey, string>> = { fr, en };

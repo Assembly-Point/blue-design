@@ -12,7 +12,6 @@
     "@apds/commands": "*",
     "@apds/audio": "*",
     "@apds/core": "*",
-    "@apds/data": "*",
     "@apds/feedback": "*",
     "@apds/i18n": "*",
     "@apds/tokens": "*",

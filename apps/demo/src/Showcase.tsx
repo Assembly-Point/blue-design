@@ -1,5 +1,3 @@
-import { DemoContextMenu } from '@apds/commands';
-import { TimescaleControl } from '@apds/tokens';
 import { announce, type Level, toasts } from '@apds/feedback';
 import {
   BackdropControls,
@@ -72,7 +70,6 @@ export function Showcase() {
       </h1>
 
       <Section title="Spinners" wide>
-        <TimescaleControl />
         <SpinnerGallery />
       </Section>
 
@@ -238,10 +235,6 @@ export function Showcase() {
           Press <kbd className="rounded border border-line px-1.5">Ctrl</kbd> +{' '}
           <kbd className="rounded border border-line px-1.5">K</kbd> and type any part of a command.
         </p>
-      </Section>
-
-      <Section title="Right-click menu">
-        <DemoContextMenu kind="floating" />
       </Section>
 
       <Section title="3D (React Three Fiber)" wide>

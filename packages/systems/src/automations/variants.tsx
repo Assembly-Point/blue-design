@@ -1,14 +1,3 @@
-/**
- * variants.tsx: the automations design options (graph, steps, run history) with a live demo workflow
- *
- * Context: the team compares the automation screens in the gallery and votes on them in the Vetos page.
- * Each look needs a working example, so this file seeds a small "Morning digest" workflow (a schedule
- * feeding a template, the assistant and a note) and runs it through the real engine with fake steps.
- * What it implements: one VariantMeta per look, each rendering the matching screen from AutomationsUI
- * with the seeded workflow. The demo uses the demo node catalog from model.ts and the engine's
- * PermanentError, so the gallery shows the same behaviour the apps get.
- * Gotcha: the example is seeded in this file, so every review starts from the same workflow.
- */
 import { useState } from 'react';
 import type { VariantMeta } from '../kit';
 import { RunHistoryList, WorkflowGraph, WorkflowSteps } from './AutomationsUI';

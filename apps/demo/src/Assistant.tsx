@@ -1,14 +1,3 @@
-/**
- * Assistant.tsx: a chat-style input demo, the "ask the assistant" page at /design/demo/assistant.
- *
- * Where it lives: apps/demo/src, one route in router.tsx, linked from the demo's side navigation.
- * Problem: APDS needs a polished prompt box (text, voice, suggestions, send) that feels alive
- * without a real model behind it. This page shows the pattern so each app can copy it.
- * What it does: a message list, suggestion chips, a text field with a send button, and a voice
- * button that drives a live mic-level meter (useMicLevel). Replies come from a fixed list.
- * Gotcha: the replies are canned on purpose ("there is no model behind it"). Do not read this
- * page as a real assistant. Wire a real backend before shipping it.
- */
 import { Button, MagicOutline, sparkleBurst, useMicLevel } from '@apds/ui';
 import { Mic, MicOff, Send, Sparkles } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';

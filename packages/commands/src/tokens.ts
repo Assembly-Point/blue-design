@@ -1,17 +1,3 @@
-/**
- * tokens.ts: the colours, radii and base styles the command UI uses, read from the APDS design tokens
- *
- * Context: the palette, menus and history panel are drawn by this package, not by @apds/ui, so
- * they need to look like the rest of the app without importing its components. They read the same
- * --ap-* CSS variables that the design system defines, so a skin or a dark-mode switch restyles
- * them automatically.
- * What it implements: T maps each role (background, panel, line, text, muted text, accent, danger,
- * radii, transition speed) to a CSS variable with a fallback colour. The fallback only keeps the
- * palette readable when the token stylesheet has not loaded. font, panelStyle and kbdStyle are the
- * shared base styles for a panel and for a keyboard hint.
- * Gotcha: the fallback colours are dark-theme values, so a light theme must load the tokens or the
- * panel will look dark.
- */
 import type { CSSProperties } from 'react';
 
 const v = (name: string, fallback: string) => `var(--ap-${name}, ${fallback})`;
