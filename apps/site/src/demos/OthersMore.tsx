@@ -43,7 +43,7 @@ function LookTabs({ p, label }: { p: string; label: string }) {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!d) return;
     e.preventDefault();
-    setId(order[(order.indexOf(id) + d + order.length) % order.length]);
+    setId(order[(order.indexOf(id) + d + order.length) % order.length] ?? id);
   };
   return (
     <div>
