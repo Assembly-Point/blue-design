@@ -1,0 +1,17 @@
+diff a/packages/audio/src/catalog.ts b/packages/audio/src/catalog.ts	(rejected hunks)
+@@ -52,6 +52,7 @@ export const audioMessages = registerCatalog(
+       ambient: 'Ambiance',
+       pulse: 'Pulsation',
+       reset: 'Réinitialiser',
++      preview: 'Écouter',
+       echo: 'Écho',
+       send: 'Départ',
+       sendTo: 'Départ vers',
+@@ -101,6 +102,7 @@ export const audioMessages = registerCatalog(
+       ambient: 'Ambient',
+       pulse: 'Pulse',
+       reset: 'Reset',
++      preview: 'Preview',
+       echo: 'Echo',
+       send: 'Send',
+       sendTo: 'Send to',

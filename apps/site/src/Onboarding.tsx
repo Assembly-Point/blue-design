@@ -73,7 +73,7 @@ function OnboardingCard() {
   const lang = locale === 'en' ? 'en' : 'fr';
   const { p, next, skip } = useOnboarding();
   const last = p.step >= LAST_STEP;
-  const title = ['onboarding.welcome.title', 'onboarding.theme.title', 'onboarding.tour.title'][
+  const title = ['Site.Onboarding.Welcome.Title', 'Site.Onboarding.Theme.Title', 'Site.Onboarding.Tour.Title'][
     p.step
   ];
   return (
@@ -89,34 +89,34 @@ function OnboardingCard() {
           variant="ghost"
           icon={<X aria-hidden="true" className="size-4" />}
           onClick={skip}
-          aria-label={t('onboarding.skip')}
+          aria-label={t('Site.Onboarding.Skip.Action')}
         />
       </div>
       <div className="mt-3">
         {p.step === 0 && (
           <div className="space-y-3">
-            <p className="text-sm text-mute">{t('onboarding.welcome.body')}</p>
+            <p className="text-sm text-mute">{t('Site.Onboarding.Welcome.Body')}</p>
             <LanguageSwitcher variant="toggle" />
           </div>
         )}
         {p.step === 1 && (
           <div className="space-y-3">
-            <p className="text-sm text-mute">{t('onboarding.theme.body')}</p>
+            <p className="text-sm text-mute">{t('Site.Onboarding.Theme.Body')}</p>
             <ThemePicker variant="swatches" locale={lang} />
           </div>
         )}
         {p.step === 2 && (
           <ul className="list-disc space-y-1 pl-5 text-sm text-mute">
-            <li>{t('onboarding.tour.menu')}</li>
-            <li>{t('onboarding.tour.search')}</li>
-            <li>{t('onboarding.tour.settings')}</li>
+            <li>{t('Site.Onboarding.Tour.Menu')}</li>
+            <li>{t('Site.Onboarding.Tour.Search')}</li>
+            <li>{t('Site.Onboarding.Tour.Settings')}</li>
           </ul>
         )}
       </div>
       <div className="mt-4 flex justify-end gap-2">
         {!last && (
           <Button variant="ghost" onClick={skip}>
-            {t('onboarding.skip')}
+            {t('Site.Onboarding.Skip.Action')}
           </Button>
         )}
         <Button
@@ -124,7 +124,7 @@ function OnboardingCard() {
           icon={last ? undefined : <ChevronRight aria-hidden="true" className="size-4" />}
           onClick={last ? skip : next}
         >
-          {last ? t('onboarding.finish') : t('onboarding.next')}
+          {last ? t('Site.Onboarding.Finish.Action') : t('Site.Onboarding.Next.Action')}
         </Button>
       </div>
     </section>
@@ -143,9 +143,9 @@ export function OnboardingSettingsPage() {
   const { p, restart } = useOnboarding();
   return (
     <div className="max-w-[48rem] space-y-3">
-      <p className="text-sm text-mute">{t('onboarding.settings.body')}</p>
+      <p className="text-sm text-mute">{t('Site.Onboarding.Settings.Body')}</p>
       <Button onClick={restart} disabled={!p.done && p.step === 0}>
-        {t('onboarding.replay')}
+        {t('Site.Onboarding.Replay.Action')}
       </Button>
     </div>
   );

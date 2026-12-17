@@ -61,14 +61,14 @@ export function Wiki() {
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder={t('wiki.search.placeholder')}
-        aria-label={t('wiki.search.label')}
+        placeholder={t('Site.Wiki.Search.Placeholder')}
+        aria-label={t('Site.Wiki.Search.Label')}
         className="mb-4 max-w-[28rem]"
       />
       {results.length > 0 ? (
         <TopicList topics={results} />
       ) : (
-        <p className="m-0 text-mute">{t('wiki.search.empty')}</p>
+        <p className="m-0 text-mute">{t('Site.Wiki.Search.Empty')}</p>
       )}
     </>
   );

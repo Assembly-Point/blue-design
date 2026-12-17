@@ -75,7 +75,7 @@ export function RoadmapFilter({
   return (
     <div className="mb-6 flex flex-wrap items-center gap-3">
       <label className="relative min-w-[12rem] flex-1">
-        <span className="sr-only">{t('roadmap.filter.search')}</span>
+        <span className="sr-only">{t('Site.Roadmap.Filter.Search.Label')}</span>
         <Search
           className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-mute"
           aria-hidden
@@ -83,13 +83,13 @@ export function RoadmapFilter({
         <input
           type="search"
           value={local.q}
-          placeholder={t('roadmap.filter.placeholder')}
+          placeholder={t('Site.Roadmap.Filter.Placeholder')}
           onChange={(e) => update({ ...local, q: e.target.value })}
           className="min-h-10 w-full rounded-md border border-line bg-panel py-2 pr-3 pl-9 text-sm"
         />
       </label>
       <label className="flex items-center gap-2 text-sm text-mute">
-        {t('roadmap.filter.status')}
+        {t('Site.Roadmap.Filter.Status.Label')}
         <select
           value={local.s}
           onChange={(e) => update({ ...local, s: e.target.value as RoadmapStatusFilter })}

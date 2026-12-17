@@ -1,0 +1,37 @@
+diff a/apps/site/src/Layout.tsx b/apps/site/src/Layout.tsx	(rejected hunks)
+@@ -6,14 +6,19 @@ import { BuildBanner, BuildCi } from '@apds/shell';
+ import { BlueLightFilter } from '@apds/tokens';
+ import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
+ import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
+-import { Menu, Search, X } from 'lucide-react';
++import { Menu, Newspaper, Search, X } from 'lucide-react';
+ import { useEffect, useRef, useState } from 'react';
++import { postText, SITE_POSTS } from './blog-posts';
+ import { useSiteT } from './i18n';
+ import { DEMOS, NAV, navLabel, navTree } from './nav';
++import { OnboardingGate } from './Onboarding';
+ import { pageEntries } from './paletteEntries';
++import { matchesShortcut } from './shortcutStore';
+ 
+ const FOCUSABLE = 'a[href], button:not([disabled])';
+ const menuButton = () => document.getElementById('site-menu');
++/** Module level so the palette's listener is set up once; it reads the saved binding on each press. */
++const matchesPalette = (e: KeyboardEvent) => matchesShortcut(e, 'palette');
+ 
+ export function Layout() {
+   const [open, setOpen] = useState(false);
+@@ -225,8 +240,13 @@ export function Layout() {
+           />
+         </div>
+       </main>
+-      <PaletteHost items={commands} placeholder={t('search.placeholder')} />
++      <PaletteHost
++        items={commands}
++        placeholder={t('search.placeholder')}
++        shortcut={matchesPalette}
++      />
+       <BuildBanner lang={locale} />
++      <OnboardingGate />
+       <ToastHost />
+       <BlueLightFilter />
+     </div>

@@ -56,7 +56,7 @@ export function Roadmap() {
         </div>
       )}
       {data && <RoadmapFilter value={filter} onChange={setFilter} labels={FILTER_LABELS} />}
-      {data && items.length === 0 && <p className="text-mute">{t('roadmap.filter.empty')}</p>}
+      {data && items.length === 0 && <p className="text-mute">{t('Site.Roadmap.Filter.Empty')}</p>}
       {data && items.length > 0 && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] items-start gap-3.5">
           {(Object.keys(LABELS) as Array<keyof typeof LABELS>).map((s) => (
