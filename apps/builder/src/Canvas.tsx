@@ -298,7 +298,6 @@ export function Canvas({ onContextMenu }: Props) {
   const width = DEVICES[device];
 
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: pointer click on the empty stage clears the selection
     <div
       className="ab-stage"
       // biome-ignore lint/a11y/noNoninteractiveTabindex: the stage scrolls on small screens, so it must be keyboard reachable
@@ -377,7 +376,6 @@ function SelectionBar({ id, rect }: { id: string; rect: Rect }) {
     </button>
   );
   return (
-    // biome-ignore lint/a11y/useSemanticElements: a floating toolbar over the canvas, not a form group
     <div
       className="ab-selbar"
       role="toolbar"
