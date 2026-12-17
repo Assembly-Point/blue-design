@@ -12,7 +12,8 @@
   --ap-text: light-dark(#1b1f24, #e8edf2);
   --ap-text-muted: light-dark(#59616d, #98a3b0);
   --ap-accent: light-dark(#0b6b4c, #7cf2c4);
-  --ap-accent-text: light-dark(#ffffff, #06251b);
+  --ap-accent-solid: light-dark(#0b6b4c, #0e7a57);
+  --ap-accent-text: #ffffff;
   --ap-accent-soft: light-dark(#dcf3ea, #12342a);
   --ap-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
   --ap-focus: light-dark(#0969da, #79b8ff);
@@ -22,6 +23,27 @@
   --ap-info: light-dark(#0969da, #58a6ff);
   --ap-overlay: light-dark(rgb(15 20 28 / 0.4), rgb(0 0 0 / 0.6));
   --ap-filter-color: #ff9d4d; /* yellow light layer, same in both modes */
+
+  /* Chart palette: categorical slots in fixed order (never cycled), dark first, then light */
+  --ap-chart-1: light-dark(#257de0, #338ced);
+  --ap-chart-2: light-dark(#f47230, #e76624);
+  --ap-chart-3: light-dark(#00b894, #00a888);
+  --ap-chart-4: light-dark(#f2a600, #d28e05);
+  --ap-chart-5: light-dark(#ee7fac, #e24d8b);
+  --ap-chart-6: light-dark(#008a17, #0aac23);
+  --ap-chart-7: light-dark(#6a4ce2, #9887ef);
+  --ap-chart-8: light-dark(#ec4647, #eb6263);
+  --ap-chart-grid: light-dark(#e7e7e7, #303030);
+  --ap-chart-axis: light-dark(#c2c2c2, #474747);
+  --ap-chart-gap: var(--ap-surface);
+
+  /* Popup backdrop: the user changes these two (see BackdropControls); economy mode sets blur to 0 */
+  --ap-backdrop-blur: 4px;
+  --ap-backdrop-dim: 0.5;
+
+  /* Layout and performance */
+  --ap-topbar-h: 3.5rem;
+  --ap-animation-scale: 1;
 
   /* Radius scale */
   --ap-radius-sm: 6px;
