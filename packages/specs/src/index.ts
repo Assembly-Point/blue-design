@@ -1,0 +1,11 @@
+/**
+ * index.ts: public entry point of @apds/specs, the catalogue of component specs.
+ *
+ * Context: one ComponentSpec per component (contract in @apds/core). The builder palette, the
+ * wiki catalogue, the Vetos variants and /design/components.json are all generated from
+ * BUILTIN_SPECS, so there is no second hand-kept list.
+ */
+export * from './builtin';
+export * from './icons';
+export * from './manifest';
+export * from './react';

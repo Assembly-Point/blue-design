@@ -1,7 +1,7 @@
 /**
  * demos.tsx: live 3D demos for the design wiki, one per 3D building block.
  *
- * Where it lives: packages/three. The wiki and the Vetos page render these demos so a designer can
+ * Where it lives: packages/three. The wiki render these demos so a designer can
  * try the hero visuals, the viewer, the picker, the map, the materials and the scene itself.
  *
  * What it gives you: SceneDemo, HeroDemo (dot, fold or hex), ViewportDemo, PickerDemo, MapDemo and

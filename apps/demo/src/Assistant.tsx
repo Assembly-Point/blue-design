@@ -14,7 +14,7 @@ const SUGGESTIONS = ['Describe my latest photo', 'Tag the beach photos', 'What c
 const REPLIES = [
   'Done. I wrote a short description and three tags, ready for you to review.',
   'Found 12 photos. 9 are already described, 3 are waiting for you.',
-  'Two components were added and one variant was vetoed since Monday.',
+  'Two components were added and one variant was retired since Monday.',
 ];
 
 let nextId = 1;

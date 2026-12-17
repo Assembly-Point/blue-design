@@ -10,10 +10,11 @@
  * Gotcha: the site build runs first and owns dist/design, so the other app builds must not empty it.
  */
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { stableMode } from '@apds/ui/stable-mode';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { buildDefines } from '@apds/ui/build-info';
-import { stableMode } from '@apds/ui/stable-mode';
 import { firstPaint } from '@apds/tokens/first-paint';
 import { defineConfig, type Plugin } from 'vite';
 
@@ -28,10 +29,24 @@ const roadmap = (): Plugin => ({
   },
 });
 
+// components.json is generated from @apds/specs; dev serves the same manifest the build writes.
+const components = (): Plugin => ({
+  name: 'apds-components-dev',
+  configureServer(server) {
+    server.middlewares.use('/design/components.json', async (_req, res) => {
+      const { componentsManifest } = await server.ssrLoadModule(
+        fileURLToPath(new URL('../../packages/specs/src/manifest.ts', import.meta.url)),
+      );
+      res.setHeader('content-type', 'application/json');
+      res.end(JSON.stringify(componentsManifest, null, 2));
+    });
+  },
+});
+
 export default defineConfig({
   base: '/design/',
   define: buildDefines(new URL('./package.json', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
-  plugins: [firstPaint(), react(), tailwindcss(), stableMode(), roadmap()],
+  plugins: [firstPaint(), react(), tailwindcss(), stableMode(), roadmap(), components()],
   build: { outDir: '../../dist/design', emptyOutDir: true },
   server: { port: 5174, proxy: { '/design/api': 'http://localhost:8787' } },
 });
