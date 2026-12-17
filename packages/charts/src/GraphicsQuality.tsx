@@ -12,6 +12,7 @@
  */
 import { RotateCcw } from 'lucide-react';
 import { useId } from 'react';
+import { useChartsT } from './catalog';
 import {
   DEFAULT_PREFS,
   FPS_CAPS,
@@ -92,6 +93,7 @@ export function GraphicsQuality({
   probed: { tier: Tier; reason: string };
   variant?: 'full' | 'simple';
 }) {
+  const t = useChartsT();
   const r = resolveQuality(prefs, probed);
   const set = <K extends keyof GfxSettings>(k: K, v: 'auto' | GfxSettings[K]) =>
     onChange({ ...prefs, overrides: { ...prefs.overrides, [k]: v } });
@@ -102,11 +104,11 @@ export function GraphicsQuality({
   ];
   return (
     <section
-      aria-label="Graphics quality"
+      aria-label={t('Charts.Quality.Label')}
       className="flex flex-col gap-3 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
     >
       <Segmented<Preset>
-        label="Quality"
+        label={t('Charts.Quality.Level.Label')}
         value={prefs.preset}
         options={[
           { value: 'auto', label: `Auto (${probed.tier})` },
@@ -124,7 +126,7 @@ export function GraphicsQuality({
       {variant === 'full' && (
         <>
           <Segmented<'auto' | number>
-            label="Resolution"
+            label={t('Charts.Quality.Resolution.Label')}
             value={prefs.overrides.resolution}
             options={[
               autoOpt<number>('Auto'),
@@ -133,7 +135,7 @@ export function GraphicsQuality({
             onChange={(v) => set('resolution', v)}
           />
           <Segmented<'auto' | number>
-            label="Frame cap"
+            label={t('Charts.Quality.FrameCap.Label')}
             value={prefs.overrides.fpsCap}
             options={[
               autoOpt<number>('Auto'),
@@ -163,7 +165,7 @@ export function GraphicsQuality({
         className="apc-focus inline-flex items-center gap-1.5 self-start rounded px-2 py-1 text-xs text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40"
       >
         <RotateCcw size={12} aria-hidden="true" />
-        Reset
+        {t('Charts.Reset.Action')}
       </button>
     </section>
   );

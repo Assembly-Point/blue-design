@@ -43,7 +43,7 @@ export const adaptiveMessages = registerCatalog(
       'Adaptive.Panel.Fps.Measuring.Loading': 'Mesure en cours',
       'Adaptive.Panel.Signals.Title': 'Signaux de l’appareil',
       'Adaptive.Panel.Effects.Title': 'Effets réduits en économie',
-      'Adaptive.Panel.Why.Title': 'Pourquoi le mode économie ?',
+      'Adaptive.Panel.Why.Title': 'Pourquoi le mode économie?',
       'Adaptive.Panel.Why.Empty': 'Rien ne le justifie : l’appareil va bien.',
       'Adaptive.Panel.Why.ByYou.Description': 'Vous l’avez choisi.',
       'Adaptive.Panel.Reset.Action': 'Réinitialiser',

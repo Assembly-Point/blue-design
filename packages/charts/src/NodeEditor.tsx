@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useChartsT } from './catalog';
 import {
   commit,
   connect,
@@ -45,6 +46,7 @@ export function NodeEditor({
   height?: number;
   onChange?: (g: Graph) => void;
 }) {
+  const t = useChartsT();
   const [hist, setHist] = useState(() => history(initial));
   const g = hist.present;
   const [ref, size] = useResizeObserver<HTMLDivElement>();
@@ -124,7 +126,7 @@ export function NodeEditor({
         status={pending ? 'Pick an input pin to finish the wire (Esc cancels)' : msg}
       />
       <ZoomPan
-        label="Node graph"
+        label={t('Charts.NodeEditor.Label')}
         zoomed
         className="overflow-hidden rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-bg)]"
         onZoom={(f, ax, ay) => setView((v) => zoomAt(v, ax * size.width, ay * height, f))}

@@ -15,6 +15,7 @@ import { useState } from 'react';
 import { CreditsCarousel, CreditsRoll, Licenses } from '../About';
 import { type Bus, MixerList, MixerStrips, useMixer } from '../AudioMixer';
 import { CiPill } from '../CiPill';
+import { shellMsg } from '../catalog';
 import type { CiFetcher } from '../ci-progress';
 import { AppShell, Widget } from '../Layout';
 import { MobileNav, type NavItem, Tabs } from '../Nav';
@@ -44,12 +45,12 @@ export function DemoShell() {
       }}
     >
       <AppShell
-        title="APDS"
-        sidebar={<div style={{ padding: 12 }}>Sidebar</div>}
-        inspector={<div style={{ padding: 12 }}>Inspecteur</div>}
+        title={shellMsg('Shell.Demo.Brand.Title')}
+        sidebar={<div style={{ padding: 12 }}>{shellMsg('Shell.Demo.Sidebar.Label')}</div>}
+        inspector={<div style={{ padding: 12 }}>{shellMsg('Shell.Demo.Inspector.Label')}</div>}
         dock={
           <Tabs
-            label="Dock"
+            label={shellMsg('Shell.Dock.Label')}
             active={tab}
             onSelect={setTab}
             tabs={[
@@ -58,21 +59,21 @@ export function DemoShell() {
                 label: 'Journal',
                 icon: <FileText size={16} />,
                 priority: 0,
-                panel: <p style={{ padding: 8 }}>Journal</p>,
+                panel: <p style={{ padding: 8 }}>{shellMsg('Shell.Demo.Log.Label')}</p>,
               },
               {
                 id: 'b',
                 label: 'Sorties',
                 icon: <BarChart3 size={16} />,
                 priority: 1,
-                panel: <p style={{ padding: 8 }}>Sorties</p>,
+                panel: <p style={{ padding: 8 }}>{shellMsg('Shell.Demo.Output.Label')}</p>,
               },
               {
                 id: 'c',
                 label: 'Équipe',
                 icon: <Users size={16} />,
                 priority: 2,
-                panel: <p style={{ padding: 8 }}>Équipe</p>,
+                panel: <p style={{ padding: 8 }}>{shellMsg('Shell.Demo.Team.Label')}</p>,
               },
             ]}
           />
@@ -80,8 +81,11 @@ export function DemoShell() {
         mobileNav={<MobileNav items={NAV} active={nav} onSelect={setNav} />}
       >
         <div style={{ padding: 12, display: 'grid', gap: 12 }}>
-          <Widget title="Widget" compact={<p>Résumé</p>}>
-            <p>Détails visibles en mode étendu.</p>
+          <Widget
+            title={shellMsg('Shell.Demo.Widget.Title')}
+            compact={<p>{shellMsg('Shell.Demo.Summary.Label')}</p>}
+          >
+            <p>{shellMsg('Shell.Demo.Expanded.Hint')}</p>
           </Widget>
         </div>
       </AppShell>
@@ -171,7 +175,7 @@ export const DemoSplash = () => {
     <Splash
       ready={ready}
       delayMs={0}
-      title="APDS"
+      title={shellMsg('Shell.Demo.Brand.Title')}
       logo={
         <button type="button" onClick={() => setReady(true)}>
           ready

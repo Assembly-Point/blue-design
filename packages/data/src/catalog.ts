@@ -68,6 +68,7 @@ export const dataMessages = registerCatalog(
       'Data.Tree.Hierarchy.Label': 'Hiérarchie',
       'Data.Tree.CollapseAll.Action': 'Tout réduire',
       'Data.Tree.ExpandAll.Action': 'Tout développer',
+      'Data.Demo.Task.Title': 'Tâche',
     },
     {
       'Data.Calendar.Label': 'Calendar',
@@ -120,6 +121,7 @@ export const dataMessages = registerCatalog(
       'Data.Tree.Hierarchy.Label': 'Hierarchy',
       'Data.Tree.CollapseAll.Action': 'Collapse all',
       'Data.Tree.ExpandAll.Action': 'Expand all',
+      'Data.Demo.Task.Title': 'Task',
     },
   ),
 );

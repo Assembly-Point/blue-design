@@ -1,3 +1,4 @@
+import { useChartsT } from './catalog';
 import { bounds, type Graph, type Kind, NODE_W, nodeHeight } from './graphModel';
 import { seriesColor } from './palette';
 import type { View } from './zoom';
@@ -21,6 +22,7 @@ export function Minimap({
   size: { width: number; height: number };
   onGo: (wx: number, wy: number) => void;
 }) {
+  const t = useChartsT();
   const b = bounds(graph.nodes);
   const pad = 40;
   const W = 132;
@@ -35,7 +37,7 @@ export function Minimap({
       width={W}
       height={H}
       role="img"
-      aria-label="Minimap. Click to move the view."
+      aria-label={t('Charts.Minimap.Label')}
       className="absolute bottom-2 right-2 rounded border border-[var(--ap-border)] bg-[var(--ap-bg)]"
       style={{ opacity: 0.92 }}
       onPointerDown={(e) => {

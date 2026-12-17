@@ -19,25 +19,35 @@ import { filterRoadmapItems, RoadmapFilter, readRoadmapFilter } from './RoadmapF
 import { RoadmapVotes } from './RoadmapVotes';
 import { SystemsProgress } from './SystemsPage';
 
-const LABELS = { doing: 'In progress', next: 'Next', later: 'Later', done: 'Done' } as const;
-const FILTER_LABELS = {
-  all: 'All',
-  doing: 'In progress',
-  next: 'Next',
-  later: 'Later',
-  done: 'Done',
-} as const;
-
 export function Roadmap() {
   const { data, isPending, isError, refetch, isFetching } = useRoadmap();
   const [filter, setFilter] = useState(() => readRoadmapFilter(window.location.search));
   const t = useSiteT();
+  const LABELS = {
+    doing: t('Site.Roadmap.Status.Doing'),
+    next: t('Site.Roadmap.Status.Next'),
+    later: t('Site.Roadmap.Status.Later'),
+    done: t('Site.Roadmap.Status.Done'),
+  } as const;
+  const FILTER_LABELS = {
+    all: t('Site.Roadmap.Status.All'),
+    doing: LABELS.doing,
+    next: LABELS.next,
+    later: LABELS.later,
+    done: LABELS.done,
+  } as const;
   const items = data ? filterRoadmapItems(data.items, filter) : [];
   return (
     <>
-      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">Roadmap</h1>
+      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">
+        {t('Site.Page.Roadmap.Title')}
+      </h1>
       <p className="m-0 mb-7 text-[1.0625rem] text-mute">
-        {data ? `Updated ${data.updated}` : isError ? 'Could not load the roadmap.' : 'Loading'}
+        {data
+          ? t('Site.Roadmap.Updated', { date: data.updated })
+          : isError
+            ? t('Site.Roadmap.Error')
+            : t('Site.Roadmap.Loading')}
       </p>
       {isPending && <p className="text-mute">Loading</p>}
       {isError && !data && (

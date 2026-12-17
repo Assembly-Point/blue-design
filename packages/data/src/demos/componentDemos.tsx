@@ -13,6 +13,7 @@ import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import type { BoardItem } from '../board-model';
 import { Calendar } from '../Calendar';
+import { dataMsg } from '../catalog';
 import { DataTable } from '../DataTable';
 import { createWorld, defineEntity, flatten, useQuery } from '../entity';
 import { fieldsFromSchema, type SectionSpec } from '../fields';
@@ -141,7 +142,7 @@ export function InspectorDemo({ variant }: { variant: 'docked' | 'floating' }) {
   return (
     <div className="flex h-96 justify-end bg-bg/50">
       <Inspector
-        title="Task"
+        title={dataMsg('Data.Demo.Task.Title')}
         variant={variant}
         sections={sections}
         values={values}

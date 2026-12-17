@@ -12,102 +12,104 @@
 import { Button, Dialog, Slider, Switch } from '@apds/ui';
 import { AppWindow, ExternalLink, SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
+import { useSiteT } from './i18n';
 
 const PACKAGES = [
   {
     pkg: '@apds/ui',
-    what: 'Button, Dropdown, Input, Switch, Slider, Dialog, SidePanel, SplitPane, Spinner, Glass, file drop zone',
+    what: 'Site.Gallery.Ui.What',
     demo: '/design/demo/',
   },
   {
     pkg: '@apds/data',
-    what: 'Table with sort and search, tree, inspector, calendar, Gantt, mind map, kanban, documents, sheet',
+    what: 'Site.Gallery.Data.What',
     demo: '/design/demo/data',
   },
   {
     pkg: '@apds/charts',
-    what: 'Bar, line and area charts, donut, heatmap, stat tiles, 2D map, force graph, node editor, perf panel',
+    what: 'Site.Gallery.Charts.What',
     demo: '/design/demo/',
   },
   {
     pkg: '@apds/commands',
-    what: 'Ctrl+K palette with fuzzy search and AI mode, right-click menus, undo and redo, shortcuts',
+    what: 'Site.Gallery.Commands.What',
     demo: '/design/demo/',
   },
   {
     pkg: '@apds/feedback',
-    what: 'Toasts with undo, bell and inbox, async states, error reports, push permission',
+    what: 'Site.Gallery.Feedback.What',
     demo: '/design/demo/',
   },
   {
     pkg: '@apds/three',
-    what: '3D scene, map extrusion, spinners, quality tiers that follow economy mode',
+    what: 'Site.Gallery.Three.What',
     demo: '/design/demo/3d',
   },
   {
     pkg: '@apds/shell',
-    what: 'Header and navigation, settings window, splash, new version banner, CI pill, debug console',
+    what: 'Site.Gallery.Shell.What',
     demo: '/design/demo/settings',
   },
   {
     pkg: '@apds/systems',
-    what: 'Profile, saves (local, cloud, Drive), onboarding, automations, assistant, map',
+    what: 'Site.Gallery.Systems.What',
     demo: '/design/demo/sync',
   },
 ] as const;
 
 export function ComponentGallery() {
+  const t = useSiteT();
   const [on, setOn] = useState(true);
   const [volume, setVolume] = useState(60);
   const [open, setOpen] = useState(false);
   return (
     <>
-      <h2 className="mt-9 mb-2.5 text-xl font-semibold">More controls, live</h2>
+      <h2 className="mt-9 mb-2.5 text-xl font-semibold">{t('Site.Gallery.Controls.Heading')}</h2>
       <div className="flex flex-wrap items-center gap-6 rounded-apds border border-line bg-panel p-5">
         <div className="flex items-center gap-2.5 text-sm">
-          <Switch checked={on} onChange={setOn} label="Switch" />
-          Switch
+          <Switch checked={on} onChange={setOn} label={t('Site.Gallery.Switch.Label')} />
+          {t('Site.Gallery.Switch.Label')}
         </div>
         <Slider
-          label="Slider"
+          label={t('Site.Gallery.Slider.Label')}
           icon={<SlidersHorizontal className="size-4" />}
           value={volume}
           onChange={setVolume}
           format={(v) => `${v} %`}
         />
         <Button icon={<AppWindow className="size-4" />} onClick={() => setOpen(true)}>
-          Open a popup
+          {t('Site.Gallery.Popup.Action')}
         </Button>
       </div>
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        title="A popup"
+        title={t('Site.Gallery.Dialog.Title')}
         footer={
           <>
-            <Button onClick={() => setOpen(false)}>Cancel</Button>
+            <Button onClick={() => setOpen(false)}>{t('Site.Gallery.Dialog.Cancel.Action')}</Button>
             <Button variant="primary" onClick={() => setOpen(false)}>
-              Done
+              {t('Site.Gallery.Dialog.Done.Action')}
             </Button>
           </>
         }
       >
-        The primary action is last, on the right.
+        {t('Site.Gallery.Dialog.Body')}
       </Dialog>
-      <h2 className="mt-9 mb-2.5 text-xl font-semibold">Where each component lives</h2>
+      <h2 className="mt-9 mb-2.5 text-xl font-semibold">{t('Site.Gallery.Where.Heading')}</h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3.5">
         {PACKAGES.map((p) => (
           <article key={p.pkg} className="rounded-apds border border-line bg-panel p-4">
             <h3 className="m-0 mb-1.5 text-base font-semibold">
               <code>{p.pkg}</code>
             </h3>
-            <p className="m-0 mb-3 text-sm text-mute">{p.what}</p>
+            <p className="m-0 mb-3 text-sm text-mute">{t(p.what)}</p>
             <a
               className="inline-flex items-center gap-1.5 text-sm text-acc underline"
               href={p.demo}
             >
               <ExternalLink className="size-4" aria-hidden />
-              Run it in the demo
+              {t('Site.Gallery.Demo.Link')}
             </a>
           </article>
         ))}

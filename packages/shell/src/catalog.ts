@@ -4,7 +4,15 @@
  * Context: declared with defineMessages from @apds/i18n and registered, so the parity test checks
  * it. The language comes from the app's I18nProvider (useLocale), never from a shell-owned context.
  */
-import { createI18n, defineMessages, registerCatalog, setMissingKeyHandler } from '@apds/i18n/core';
+import {
+  createI18n,
+  currentLocale,
+  defineMessages,
+  registerCatalog,
+  setMissingKeyHandler,
+  translate,
+  type Values,
+} from '@apds/i18n/core';
 import { appLog } from './debug-log';
 
 export const shellMessages = registerCatalog(
@@ -75,7 +83,7 @@ export const shellMessages = registerCatalog(
         'Un fichier JSON avec toutes vos données sur cet appareil.',
       'Menu.Settings.Data.Export.Download.Action': 'Télécharger',
       'Menu.Settings.Data.Delete.Title': 'Supprimer mes données',
-      'Menu.Settings.Data.Delete.WillRemove': 'Seront effacés :',
+      'Menu.Settings.Data.Delete.WillRemove': 'Seront effacés :',
       'Menu.Settings.Data.Delete.Description':
         'Efface toutes vos données sur cet appareil. Cette action est définitive.',
       'Menu.Settings.Data.Delete.Confirm.Action': 'Tout supprimer',
@@ -112,6 +120,15 @@ export const shellMessages = registerCatalog(
       'Menu.Settings.Profile.Title': 'Profil',
       'Menu.Settings.Reset.Action': 'Réinitialiser cette section',
       'Shell.Undo.Action': 'Annuler',
+      'Shell.Demo.Brand.Title': 'APDS',
+      'Shell.Demo.Sidebar.Label': 'Barre latérale',
+      'Shell.Demo.Inspector.Label': 'Inspecteur',
+      'Shell.Demo.Log.Label': 'Journal',
+      'Shell.Demo.Output.Label': 'Sorties',
+      'Shell.Demo.Team.Label': 'Équipe',
+      'Shell.Demo.Widget.Title': 'Widget',
+      'Shell.Demo.Summary.Label': 'Résumé',
+      'Shell.Demo.Expanded.Hint': 'Détails visibles en mode étendu.',
     },
     {
       'Menu.Nav.Label': 'Menu',
@@ -212,6 +229,15 @@ export const shellMessages = registerCatalog(
       'Menu.Settings.Profile.Title': 'Profile',
       'Menu.Settings.Reset.Action': 'Reset this section',
       'Shell.Undo.Action': 'Undo',
+      'Shell.Demo.Brand.Title': 'APDS',
+      'Shell.Demo.Sidebar.Label': 'Sidebar',
+      'Shell.Demo.Inspector.Label': 'Inspector',
+      'Shell.Demo.Log.Label': 'Log',
+      'Shell.Demo.Output.Label': 'Output',
+      'Shell.Demo.Team.Label': 'Team',
+      'Shell.Demo.Widget.Title': 'Widget',
+      'Shell.Demo.Summary.Label': 'Summary',
+      'Shell.Demo.Expanded.Hint': 'Details shown in expanded mode.',
     },
   ),
 );
@@ -219,6 +245,10 @@ export const shellMessages = registerCatalog(
 export type MsgKey = keyof typeof shellMessages.fr;
 
 export const { useT } = createI18n(shellMessages);
+
+/** For plain functions and demo components that are not hooks. */
+export const shellMsg = (key: MsgKey, values?: Values): string =>
+  translate(shellMessages, currentLocale(), key, values);
 
 // A key missing in one language falls back to the other; say so once in the debug log.
 setMissingKeyHandler(({ key, locale, fallback }) =>

@@ -12,6 +12,7 @@
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { List, Network } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useChartsT } from './catalog';
 import { DataTable } from './DataTable';
 import {
   type Body,
@@ -43,6 +44,7 @@ export function ForceGraph({
   height?: number;
   defaultView?: 'graph' | 'list';
 }) {
+  const t = useChartsT();
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [view, setView] = useState<'graph' | 'list'>(defaultView);
   const [, tick] = useState(0);
@@ -103,7 +105,11 @@ export function ForceGraph({
     >
       <div className="flex items-center justify-between">
         <h3 className="m-0 text-sm font-medium text-[var(--ap-text)]">{title}</h3>
-        <div role="radiogroup" aria-label="View" className="inline-flex gap-1">
+        <div
+          role="radiogroup"
+          aria-label={t('Charts.Graph.View.Label')}
+          className="inline-flex gap-1"
+        >
           {(['graph', 'list'] as const).map((v) => (
             <button
               key={v}

@@ -57,6 +57,9 @@ export const commandsMessages = registerCatalog(
       'Commands.History.Filter.Label': 'Filtrer les étapes',
       'Commands.History.DateFrom.Label': 'Du',
       'Commands.History.DateTo.Label': 'Au',
+      'Commands.Demo.Notes.Label': 'Notes du projet.md',
+      'Commands.Demo.RightClick.Hint':
+        'Cliquez avec le bouton droit ici, ou maintenez un doigt sur un écran tactile',
     },
     {
       'Commands.History.Empty': 'No match',
@@ -95,6 +98,8 @@ export const commandsMessages = registerCatalog(
       'Commands.History.Filter.Label': 'Filter steps',
       'Commands.History.DateFrom.Label': 'From',
       'Commands.History.DateTo.Label': 'To',
+      'Commands.Demo.Notes.Label': 'Project notes.md',
+      'Commands.Demo.RightClick.Hint': 'Right-click here, or long-press on touch',
     },
   ),
 );

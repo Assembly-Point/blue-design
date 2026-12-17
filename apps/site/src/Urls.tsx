@@ -12,6 +12,7 @@
 import { cn, SplitPane } from '@apds/ui';
 import { ChevronRight, File, Folder, FolderOpen } from 'lucide-react';
 import { useState } from 'react';
+import { useSiteT } from './i18n';
 
 type Node = {
   path: string;
@@ -222,13 +223,12 @@ function Row({
 }
 
 export function Urls() {
+  const t = useSiteT();
   const [sel, setSel] = useState<Node>(TREE);
   return (
     <>
-      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">URL structure</h1>
-      <p className="m-0 mb-7 text-[1.0625rem] text-mute">
-        A good site is a tree people can guess. Click a path to see what lives there.
-      </p>
+      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">{t('Site.Page.Urls.Title')}</h1>
+      <p className="m-0 mb-7 text-[1.0625rem] text-mute">{t('Site.Urls.Lead')}</p>
       <SplitPane
         id="urls"
         defaultSize={52}

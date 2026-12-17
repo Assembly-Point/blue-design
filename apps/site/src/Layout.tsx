@@ -17,6 +17,14 @@ import { pageEntries } from './paletteEntries';
 import { matchesShortcut } from './shortcutStore';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
+/** Title keys for the pages that are not in NAV (the home page is Elements). */
+const TITLE_KEYS: Record<string, string> = {
+  '/': 'Site.Page.Elements.Title',
+  '/about/credits': 'Site.Palette.Credits.Title',
+  '/about/brand': 'Site.Palette.Brand.Title',
+  '/about/licenses': 'Site.Palette.Licenses.Title',
+  '/tests': 'Site.Palette.Tests.Title',
+};
 const menuButton = () => document.getElementById('site-menu');
 /** Module level so the palette's listener is set up once; it reads the saved binding on each press. */
 const matchesPalette = (e: KeyboardEvent) => matchesShortcut(e, 'palette');
@@ -33,8 +41,13 @@ export function Layout() {
     setOpen(false);
     const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
     const demo = DEMO_PAGES.find((p) => demoHref(p) === (path.replace(/\/+$/, '') || '/'));
-    const name = demo ? t(demo.key as never) : current && navLabel(t, current);
-    document.title = name ? `APDS · ${name}` : 'Assembly Point Design System';
+    const key = path.replace(/\/+$/, '') || '/';
+    const name = demo
+      ? t(demo.key as never)
+      : current
+        ? navLabel(t, current)
+        : TITLE_KEYS[key] && t(TITLE_KEYS[key] as never);
+    document.title = name ? `APDS · ${name}` : t('Site.Document.Default.Title');
   }, [path, t]);
 
   // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.

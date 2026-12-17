@@ -15,6 +15,7 @@
 import { Undo2, Zap } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { QualityAdvisor } from './advisor';
+import { useChartsT } from './catalog';
 import { DataTable } from './DataTable';
 import { useResizeObserver } from './hooks';
 import { seriesColor } from './palette';
@@ -33,6 +34,7 @@ function Timeline({
   selected: number;
   onSelect: (i: number) => void;
 }) {
+  const t = useChartsT();
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const h = 72;
   const maxMs = Math.max(BUDGET * 2, ...frames.map((f) => f.ms));
@@ -46,7 +48,7 @@ function Timeline({
           width={size.width}
           height={h}
           role="listbox"
-          aria-label="Frame timeline, newest on the right. Arrow keys select a frame."
+          aria-label={t('Charts.Perf.Timeline.Label')}
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === 'ArrowLeft') onSelect(Math.max(0, selected - 1));
@@ -85,6 +87,7 @@ function Timeline({
 }
 
 function Flame({ frame }: { frame: FrameRecord | undefined }) {
+  const t = useChartsT();
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [focus, setFocus] = useState<[number, number]>([0, 1]);
   const [hot, setHot] = useState<string | null>(null);
@@ -153,7 +156,7 @@ function Flame({ frame }: { frame: FrameRecord | undefined }) {
           className="apc-focus mt-1 rounded px-1 text-xs text-[var(--ap-accent)]"
           onClick={() => setFocus([0, 1])}
         >
-          Reset zoom
+          {t('Charts.Perf.ResetZoom.Action')}
         </button>
       )}
     </div>
@@ -176,6 +179,7 @@ export function PerfPanel({
   quality,
   onQualityChange,
 }: PerfPanelProps) {
+  const t = useChartsT();
   const s = useMemo(() => summarize(frames), [frames]);
   const worst = useMemo(
     () => frames.reduce((m, f, i) => (f.ms > (frames[m]?.ms ?? 0) ? i : m), 0),
@@ -206,13 +210,13 @@ export function PerfPanel({
   const kpis = (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       <StatTile
-        label="FPS"
+        label={t('Charts.Perf.FPS.Label')}
         value={s.fps.toFixed(0)}
         trend={frames.slice(-40).map((f) => 1000 / f.ms)}
       />
-      <StatTile label="Frame avg" value={s.avgMs.toFixed(1)} unit="ms" />
-      <StatTile label="Frame p95" value={s.p95Ms.toFixed(1)} unit="ms" />
-      <StatTile label="Worst" value={s.worstMs.toFixed(1)} unit="ms" />
+      <StatTile label={t('Charts.Perf.FrameAvg.Label')} value={s.avgMs.toFixed(1)} unit="ms" />
+      <StatTile label={t('Charts.Perf.FrameP95.Label')} value={s.p95Ms.toFixed(1)} unit="ms" />
+      <StatTile label={t('Charts.Perf.Worst.Label')} value={s.worstMs.toFixed(1)} unit="ms" />
     </div>
   );
   const banner = notice && (
@@ -236,7 +240,7 @@ export function PerfPanel({
         }}
       >
         <Undo2 size={12} aria-hidden="true" />
-        Undo
+        {t('Charts.Undo.Action')}
       </button>
     </div>
   );
@@ -244,20 +248,25 @@ export function PerfPanel({
   if (variant === 'compact') {
     return (
       <section
-        aria-label="Performance"
+        aria-label={t('Charts.Perf.Label')}
         className="flex flex-col gap-2 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
       >
         {banner}
-        <Meter label="FPS" value={s.fps} max={120} format={(v) => `${Math.round(v)} fps`} />
         <Meter
-          label="Frames over budget"
+          label={t('Charts.Perf.FPS.Label')}
+          value={s.fps}
+          max={120}
+          format={(v) => `${Math.round(v)} fps`}
+        />
+        <Meter
+          label={t('Charts.Perf.Budget.Label')}
           value={s.overBudget * 100}
           warn={10}
           bad={30}
           format={(v) => `${Math.round(v)}%`}
         />
         <Meter
-          label="Worst frame"
+          label={t('Charts.Perf.WorstFrame.Label')}
           value={s.worstMs}
           max={100}
           warn={33}
@@ -273,7 +282,7 @@ export function PerfPanel({
     : [];
   return (
     <section
-      aria-label="Performance"
+      aria-label={t('Charts.Perf.Label')}
       className="flex flex-col gap-3 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
     >
       {banner}
@@ -287,7 +296,7 @@ export function PerfPanel({
             className="apc-focus ml-2 rounded px-1 text-[var(--ap-accent)]"
             onClick={() => setPick(null)}
           >
-            Show slowest
+            {t('Charts.Perf.ShowSlowest.Action')}
           </button>
         )}
       </div>

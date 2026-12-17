@@ -35,6 +35,7 @@ import {
   UndoToolbar,
   useHistory,
 } from '../HistoryUI';
+import { msg } from '../i18n';
 import {
   itemsFromRegistry,
   type MenuItem,
@@ -147,11 +148,11 @@ export function DemoContextMenu({ kind }: { kind: 'floating' | 'sheet' | 'kebab'
             gap: 8,
           }}
         >
-          <span style={{ flex: 1 }}>Project notes.md</span>
+          <span style={{ flex: 1 }}>{msg('Commands.Demo.Notes.Label')}</span>
           <KebabMenu items={items} />
         </div>
       ) : (
-        <Target {...ctx.props}>Right-click here, or long-press on touch</Target>
+        <Target {...ctx.props}>{msg('Commands.Demo.RightClick.Hint')}</Target>
       )}
       {kind === 'floating' && (
         <FloatingMenu

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { AsyncButton } from '../AsyncButton';
 import { NotificationBell } from '../Bell';
 import { ConfirmSheet, InlineConfirm } from '../Confirm';
+import { msg } from '../catalog';
 import { ErrorBlock } from '../ErrorBlock';
 import { OfflineStrip } from '../Offline';
 import { PushPrompt } from '../PushPrompt';
@@ -45,13 +46,13 @@ export function ToastDemo({ variant }: { variant: ToastVariant }) {
           store.show({ level: 'success', title: 'Project saved', body: 'All changes are stored.' })
         }
       >
-        Notify
+        {msg('Feedback.Demo.Notify.Action')}
       </Btn>
       <Btn icon={<Copy className="size-4" aria-hidden />} onClick={() => void fire(true)}>
         Fire the same toast 5 times
       </Btn>
       <Btn icon={<Shuffle className="size-4" aria-hidden />} onClick={() => void fire(false)}>
-        Fire a different toast each time
+        {msg('Feedback.Demo.Toast.Hint')}
       </Btn>
       <Btn
         icon={<Trash2 className="size-4" aria-hidden />}
@@ -63,7 +64,7 @@ export function ToastDemo({ variant }: { variant: ToastVariant }) {
           })
         }
       >
-        Delete with undo
+        {msg('Feedback.Demo.DeleteUndo.Action')}
       </Btn>
       <span role="status" className="text-sm">
         {last}
@@ -87,7 +88,7 @@ export function BellDemo({ variant }: { variant: 'popover' | 'panel' }) {
         icon={<Bell className="size-4" aria-hidden />}
         onClick={() => store.notify({ title: `Update ${store.getState().length + 1}` })}
       >
-        Add one
+        {msg('Feedback.Demo.AddOne.Action')}
       </Btn>
       <NotificationBell variant={variant} store={store} />
     </div>
@@ -95,18 +96,18 @@ export function BellDemo({ variant }: { variant: 'popover' | 'panel' }) {
 }
 
 export function InlineConfirmDemo({ word }: { word?: string }) {
-  const [msg, setMsg] = useState('');
+  const [notice, setNotice] = useState('');
   return (
     <div className="space-y-2">
       <InlineConfirm
-        label="Delete account"
+        label={msg('Feedback.Demo.DeleteAccount.Label')}
         word={word}
         message="This removes your account and cannot be undone."
-        onConfirm={() => setMsg('Deleted')}
-        onCancel={() => setMsg('Kept')}
+        onConfirm={() => setNotice('Deleted')}
+        onCancel={() => setNotice('Kept')}
       />
       <p role="status" className="text-sm">
-        {msg}
+        {notice}
       </p>
     </div>
   );
@@ -121,14 +122,14 @@ export function ConfirmSheetDemo() {
         icon={<Trash2 className="size-4" aria-hidden />}
         onClick={() => setOpen(true)}
       >
-        Remove team
+        {msg('Feedback.Demo.RemoveTeam.Action')}
       </Btn>
       <ConfirmSheet
         open={open}
-        title="Remove this team?"
+        title={msg('Feedback.Demo.RemoveTeam.Title')}
         message="Every member loses access. This cannot be undone."
         word="remove"
-        confirmLabel="Remove team"
+        confirmLabel={msg('Feedback.Demo.RemoveTeam.Action')}
         onConfirm={() => setOpen(false)}
         onCancel={() => setOpen(false)}
       />
@@ -141,12 +142,15 @@ export function SheetDemo({ placement }: { placement: 'bottom' | 'centered' }) {
   return (
     <>
       <Btn icon={<Plus className="size-4" aria-hidden />} onClick={() => setOpen(true)}>
-        Open sheet
+        {msg('Feedback.Demo.OpenSheet.Action')}
       </Btn>
-      <Sheet open={open} onClose={() => setOpen(false)} title="Details" placement={placement}>
-        <p className="text-sm">
-          Press Back, Escape or the close button. Focus returns to the opener.
-        </p>
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title={msg('Feedback.Demo.Details.Title')}
+        placement={placement}
+      >
+        <p className="text-sm">{msg('Feedback.Demo.Sheet.Hint')}</p>
       </Sheet>
     </>
   );
@@ -171,7 +175,7 @@ export function AsyncDemo({ fail }: { fail?: boolean }) {
         return r;
       }}
     >
-      Save changes
+      {msg('Feedback.Demo.Save.Action')}
     </AsyncButton>
   );
 }
@@ -180,7 +184,7 @@ export function OfflineDemo({ variant }: { variant: 'strip' | 'pill' }) {
   const queue = useMemo(() => createPendingQueue(['rename', 'move']), []);
   return (
     <div className="space-y-2">
-      <p className="text-sm">Toggle offline in DevTools network panel to see it.</p>
+      <p className="text-sm">{msg('Feedback.Demo.Offline.Hint')}</p>
       <OfflineStrip queue={queue} variant={variant} />
     </div>
   );

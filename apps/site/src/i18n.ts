@@ -249,6 +249,91 @@ export const siteMessages = registerCatalog(
       'Site.Roadmap.Filter.Placeholder': 'Rechercher une fonctionnalité',
       'Site.Roadmap.Filter.Status.Label': 'État',
       'Site.Roadmap.Filter.Empty': 'Aucun élément ne correspond à cette recherche.',
+      'Site.Document.Default.Title': 'Assembly Point : système de design',
+      'Site.Elements.Lead':
+        'Le point est la seule chose qui existe vraiment. Tout le reste en est formé.',
+      'Site.Elements.Circle.Title': 'Cercle : le point',
+      'Site.Elements.Circle.Text':
+        'La première forme. Une personne, un objet, un état, un commencement.',
+      'Site.Elements.Square.Title': 'Carré : contenu',
+      'Site.Elements.Square.Text': 'Contient des choses : cartes, panneaux, fenêtres, cellules.',
+      'Site.Elements.Triangle.Title': 'Triangle : direction',
+      'Site.Elements.Triangle.Text': 'Flèches, avertissements, lecture, développer et réduire.',
+      'Site.Elements.Text.Title': 'Texte',
+      'Site.Elements.Text.Text': 'Étiquettes et sens, toujours lisibles, toujours traduisibles.',
+      'Site.Elements.Icon.Title': 'Icône',
+      'Site.Elements.Icon.Text': 'Une petite image qui parle d’abord. Tirée de vvd-icons.',
+      'Site.Elements.Spinners.Heading': 'Indicateurs de chargement',
+      'Site.Components.Lead':
+        'Boutons, listes déroulantes, champs et menus : des éléments réunis pour une seule tâche. En direct depuis @apds/ui.',
+      'Site.Components.Button.Primary.Label': 'Principal',
+      'Site.Components.Button.Secondary.Label': 'Secondaire',
+      'Site.Components.Button.Ghost.Label': 'Fantôme',
+      'Site.Components.Button.Danger.Label': 'Danger',
+      'Site.Components.Dropdown.Label': 'Liste déroulante',
+      'Site.Components.Dropdown.First.Label': 'Premier',
+      'Site.Components.Dropdown.Second.Label': 'Deuxième',
+      'Site.Components.Input.Label': 'Champ',
+      'Site.Components.Input.Placeholder': 'Tapez ici',
+      'Site.Components.Practices.Heading': 'Bonnes pratiques : fenêtres contextuelles',
+      'Site.Components.Practice.Action':
+        'L’action principale est à droite, en dernier. Annuler et les actions secondaires sont à sa gauche.',
+      'Site.Components.Practice.Close':
+        'Le bouton de fermeture est à la même distance du bord droit que le titre l’est du bord gauche.',
+      'Site.Components.Practice.Gap':
+        'Au moins 24 px d’espace entre le contenu et les boutons d’action.',
+      'Site.Components.Practice.Row':
+        'Titre à gauche, bouton de fermeture à droite, sur une seule rangée.',
+      'Site.Components.Practice.Dismiss':
+        'Échap, le fond et le bouton de fermeture la ferment tous. Le focus reste à l’intérieur et revient à l’élément qui l’a ouverte.',
+      'Site.Components.Practice.Popup':
+        'Préférez une fenêtre contextuelle à un changement de page : la personne garde sa place.',
+      'Site.Components.Practice.Destructive':
+        'Une action destructive nomme exactement ce qui sera retiré.',
+      'Site.Components.Practice.Backdrop':
+        'Le flou et l’obscurcissement du fond sont au choix de la personne, avec des curseurs et une réinitialisation.',
+      'Site.Components.Practice.Phone':
+        'Sur téléphone, elle devient une feuille du bas avec des actions pleine largeur, faciles à atteindre du pouce.',
+      'Site.Components.Demo.Link':
+        'Chaque composant et le moteur de synchronisation fonctionnent dans la démo.',
+      'Site.Roadmap.Updated': 'Mise à jour le {date}',
+      'Site.Roadmap.Error': 'Impossible de charger la feuille de route.',
+      'Site.Roadmap.Loading': 'Chargement',
+      'Site.Roadmap.Status.Doing': 'En cours',
+      'Site.Roadmap.Status.Next': 'Ensuite',
+      'Site.Roadmap.Status.Later': 'Plus tard',
+      'Site.Roadmap.Status.Done': 'Terminé',
+      'Site.Roadmap.Status.All': 'Tous',
+      'Site.Status.Lead': 'Ce qui fonctionne en ce moment.',
+      'Site.Urls.Lead':
+        'Un bon site est une arborescence qu’on devine. Cliquez sur un chemin pour voir ce qui s’y trouve.',
+      'Site.NotFound.Title': 'Cette page n’existe pas',
+      'Site.Gallery.Ui.What':
+        'Bouton, liste déroulante, champ, interrupteur, curseur, fenêtre, panneau latéral, panneaux divisibles, indicateur, verre, zone de dépôt de fichiers',
+      'Site.Gallery.Data.What':
+        'Tableau avec tri et recherche, arborescence, inspecteur, calendrier, diagramme de Gantt, carte mentale, kanban, documents, feuille de calcul',
+      'Site.Gallery.Charts.What':
+        'Graphiques à barres, en lignes et en aires, anneau, carte thermique, tuiles de statistiques, carte 2D, graphe de forces, éditeur de nœuds, panneau de performance',
+      'Site.Gallery.Commands.What':
+        'Palette Ctrl+K avec recherche approximative et mode IA, menus contextuels, annuler et rétablir, raccourcis',
+      'Site.Gallery.Feedback.What':
+        'Notifications avec annulation, cloche et boîte de réception, états asynchrones, rapports d’erreur, autorisation des notifications',
+      'Site.Gallery.Three.What':
+        'Scène 3D, extrusion de carte, indicateurs, niveaux de qualité qui suivent le mode économie',
+      'Site.Gallery.Shell.What':
+        'En-tête et navigation, fenêtre des réglages, écran d’accueil, bandeau de nouvelle version, pastille CI, console de débogage',
+      'Site.Gallery.Systems.What':
+        'Profil, sauvegardes (locales, infonuagiques, Drive), accueil, automatisations, assistant, carte',
+      'Site.Gallery.Controls.Heading': 'Plus de commandes, en direct',
+      'Site.Gallery.Switch.Label': 'Interrupteur',
+      'Site.Gallery.Slider.Label': 'Curseur',
+      'Site.Gallery.Popup.Action': 'Ouvrir une fenêtre',
+      'Site.Gallery.Dialog.Title': 'Une fenêtre',
+      'Site.Gallery.Dialog.Cancel.Action': 'Annuler',
+      'Site.Gallery.Dialog.Done.Action': 'Terminé',
+      'Site.Gallery.Dialog.Body': 'L’action principale est la dernière, à droite.',
+      'Site.Gallery.Where.Heading': 'Où vit chaque composant',
+      'Site.Gallery.Demo.Link': 'Essayer dans la démo',
     },
     {
       'Site.Menu.Open.Action': 'Menu',
@@ -490,6 +575,88 @@ export const siteMessages = registerCatalog(
       'Site.Roadmap.Filter.Placeholder': 'Search a feature',
       'Site.Roadmap.Filter.Status.Label': 'Status',
       'Site.Roadmap.Filter.Empty': 'No item matches this search.',
+      'Site.Document.Default.Title': 'Assembly Point Design System',
+      'Site.Elements.Lead':
+        'The point is the only thing there ever is. Everything else is shaped from it.',
+      'Site.Elements.Circle.Title': 'Circle: the point',
+      'Site.Elements.Circle.Text': 'The first shape. A person, an item, a status, a beginning.',
+      'Site.Elements.Square.Title': 'Square: content',
+      'Site.Elements.Square.Text': 'Holds things: cards, panels, windows, cells.',
+      'Site.Elements.Triangle.Title': 'Triangle: direction',
+      'Site.Elements.Triangle.Text': 'Arrows, warnings, play, expand and collapse.',
+      'Site.Elements.Text.Title': 'Text',
+      'Site.Elements.Text.Text': 'Labels and meaning, always legible, always translatable.',
+      'Site.Elements.Icon.Title': 'Icon',
+      'Site.Elements.Icon.Text': 'A tiny picture that speaks first. From vvd-icons.',
+      'Site.Elements.Spinners.Heading': 'Spinners',
+      'Site.Components.Lead':
+        'Buttons, dropdowns, inputs, menus: elements combined into one job. Live from @apds/ui.',
+      'Site.Components.Button.Primary.Label': 'Primary',
+      'Site.Components.Button.Secondary.Label': 'Secondary',
+      'Site.Components.Button.Ghost.Label': 'Ghost',
+      'Site.Components.Button.Danger.Label': 'Danger',
+      'Site.Components.Dropdown.Label': 'Dropdown',
+      'Site.Components.Dropdown.First.Label': 'First',
+      'Site.Components.Dropdown.Second.Label': 'Second',
+      'Site.Components.Input.Label': 'Input',
+      'Site.Components.Input.Placeholder': 'Type here',
+      'Site.Components.Practices.Heading': 'Good practices: popups',
+      'Site.Components.Practice.Action':
+        'The primary action sits on the right, last. Cancel and secondary actions go to its left.',
+      'Site.Components.Practice.Close':
+        'The close button is the same distance from the right edge as the title is from the left edge.',
+      'Site.Components.Practice.Gap':
+        'At least 24 px of space between the content and the action buttons.',
+      'Site.Components.Practice.Row': 'Title on the left, close button on the right, one row.',
+      'Site.Components.Practice.Dismiss':
+        'Escape, the backdrop and the close button all dismiss it. Focus is trapped inside and returns to what opened it.',
+      'Site.Components.Practice.Popup':
+        'Prefer a popup to a page change: the person keeps their place.',
+      'Site.Components.Practice.Destructive':
+        'A destructive action names exactly what will be removed.',
+      'Site.Components.Practice.Backdrop':
+        'Background blur and darkness are the person’s choice, with sliders and a reset.',
+      'Site.Components.Practice.Phone':
+        'On phones it becomes a bottom sheet with full-width, thumb-reachable actions.',
+      'Site.Components.Demo.Link': 'Every component and the sync engine run in the demo.',
+      'Site.Roadmap.Updated': 'Updated {date}',
+      'Site.Roadmap.Error': 'Could not load the roadmap.',
+      'Site.Roadmap.Loading': 'Loading',
+      'Site.Roadmap.Status.Doing': 'In progress',
+      'Site.Roadmap.Status.Next': 'Next',
+      'Site.Roadmap.Status.Later': 'Later',
+      'Site.Roadmap.Status.Done': 'Done',
+      'Site.Roadmap.Status.All': 'All',
+      'Site.Status.Lead': 'What is running right now.',
+      'Site.Urls.Lead':
+        'A good site is a tree people can guess. Click a path to see what lives there.',
+      'Site.NotFound.Title': 'This page does not exist',
+      'Site.Gallery.Ui.What':
+        'Button, Dropdown, Input, Switch, Slider, Dialog, SidePanel, SplitPane, Spinner, Glass, file drop zone',
+      'Site.Gallery.Data.What':
+        'Table with sort and search, tree, inspector, calendar, Gantt, mind map, kanban, documents, sheet',
+      'Site.Gallery.Charts.What':
+        'Bar, line and area charts, donut, heatmap, stat tiles, 2D map, force graph, node editor, perf panel',
+      'Site.Gallery.Commands.What':
+        'Ctrl+K palette with fuzzy search and AI mode, right-click menus, undo and redo, shortcuts',
+      'Site.Gallery.Feedback.What':
+        'Toasts with undo, bell and inbox, async states, error reports, push permission',
+      'Site.Gallery.Three.What':
+        '3D scene, map extrusion, spinners, quality tiers that follow economy mode',
+      'Site.Gallery.Shell.What':
+        'Header and navigation, settings window, splash, new version banner, CI pill, debug console',
+      'Site.Gallery.Systems.What':
+        'Profile, saves (local, cloud, Drive), onboarding, automations, assistant, map',
+      'Site.Gallery.Controls.Heading': 'More controls, live',
+      'Site.Gallery.Switch.Label': 'Switch',
+      'Site.Gallery.Slider.Label': 'Slider',
+      'Site.Gallery.Popup.Action': 'Open a popup',
+      'Site.Gallery.Dialog.Title': 'A popup',
+      'Site.Gallery.Dialog.Cancel.Action': 'Cancel',
+      'Site.Gallery.Dialog.Done.Action': 'Done',
+      'Site.Gallery.Dialog.Body': 'The primary action is last, on the right.',
+      'Site.Gallery.Where.Heading': 'Where each component lives',
+      'Site.Gallery.Demo.Link': 'Run it in the demo',
     },
   ),
 );

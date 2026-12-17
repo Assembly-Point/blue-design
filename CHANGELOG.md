@@ -1,5 +1,8 @@
 # Changelog
 
+- French now covers the Elements, Components, Roadmap, URL structure, Status and Not found pages, the popups list, the page titles, and every hard-coded label in the charts, 3D, feedback, shell, commands and data packages.
+  fr: Le français couvre maintenant les pages Éléments, Composants, Feuille de route, Structure des URL, État et Page introuvable, la liste des bonnes pratiques des fenêtres, les titres de page, et chaque texte fixe des paquets graphiques, 3D, rétroaction, coque, commandes et données.
+
 - New History page lists every change to your profile settings, with filters, a side-by-side compare and a restore with Undo. The Status page now lists past incidents.
   fr: Nouvelle page Historique : elle liste chaque changement de votre profil, avec filtres, comparaison côte à côte et restauration avec Annuler. La page État affiche maintenant les incidents passés.
 

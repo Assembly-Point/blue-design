@@ -12,6 +12,7 @@
  */
 import { useEffect, useState } from 'react';
 import { BarChart } from '../BarChart';
+import { chartsMsg } from '../catalog';
 import { Donut } from '../Donut';
 import { ForceGraph } from '../ForceGraph';
 import { GraphicsQuality } from '../GraphicsQuality';
@@ -79,13 +80,20 @@ const xyData = demoSeries();
 export function XYDemo({ kind }: { kind: XYKind }) {
   return <XYChart data={xyData} kind={kind} />;
 }
-export const BarsDemo = () => <BarChart title="Orders per weekday" data={demoBars} />;
+export const BarsDemo = () => (
+  <BarChart title={chartsMsg('Charts.Demo.Orders.Title')} data={demoBars} />
+);
 export const DonutDemo = ({ half }: { half?: boolean }) => (
-  <Donut title="Traffic sources" data={demoShare} half={half} />
+  <Donut title={chartsMsg('Charts.Demo.Traffic.Title')} data={demoShare} half={half} />
 );
 const heatGrid = demoGrid();
 export const HeatDemo = ({ variant }: { variant: 'cells' | 'dots' }) => (
-  <Heatmap title="Activity by day and hour" grid={heatGrid} variant={variant} unit=" events" />
+  <Heatmap
+    title={chartsMsg('Charts.Demo.Activity.Title')}
+    grid={heatGrid}
+    variant={variant}
+    unit={chartsMsg('Charts.Demo.Events.Unit')}
+  />
 );
 
 /** Sample outlines only (four plain boxes, not real borders). Real maps load outlines from a repo file. */
@@ -104,7 +112,7 @@ function box(w: number, s: number, e: number, n: number): [number, number][] {
   ];
 }
 export const MapDemo = () => (
-  <Map2D title="Sample regions by value" regions={demoRegions} unit="%" />
+  <Map2D title={chartsMsg('Charts.Demo.Regions.Title')} regions={demoRegions} unit="%" />
 );
 
 export function StatsDemo({ meters }: { meters?: boolean }) {
@@ -113,16 +121,45 @@ export function StatsDemo({ meters }: { meters?: boolean }) {
   if (meters)
     return (
       <div className="flex max-w-sm flex-col gap-3">
-        <Meter label="CPU" value={42} warn={70} bad={90} format={(v) => `${v}%`} />
-        <Meter label="Memory" value={78} warn={70} bad={90} format={(v) => `${v}%`} />
-        <Meter label="Disk" value={94} warn={70} bad={90} format={(v) => `${v}%`} />
+        <Meter
+          label={chartsMsg('Charts.Demo.Cpu.Label')}
+          value={42}
+          warn={70}
+          bad={90}
+          format={(v) => `${v}%`}
+        />
+        <Meter
+          label={chartsMsg('Charts.Demo.Memory.Label')}
+          value={78}
+          warn={70}
+          bad={90}
+          format={(v) => `${v}%`}
+        />
+        <Meter
+          label={chartsMsg('Charts.Demo.Disk.Label')}
+          value={94}
+          warn={70}
+          bad={90}
+          format={(v) => `${v}%`}
+        />
       </div>
     );
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <StatTile label="Active users" value="1,284" delta={6.4} trend={trend} />
-      <StatTile label="Error rate" value="0.8" unit="%" delta={12.1} deltaGoodWhen="down" />
-      <Sparkline values={trend} area label="Trend, rising" />
+      <StatTile
+        label={chartsMsg('Charts.Demo.ActiveUsers.Label')}
+        value="1,284"
+        delta={6.4}
+        trend={trend}
+      />
+      <StatTile
+        label={chartsMsg('Charts.Demo.ErrorRate.Label')}
+        value="0.8"
+        unit="%"
+        delta={12.1}
+        deltaGoodWhen="down"
+      />
+      <Sparkline values={trend} area label={chartsMsg('Charts.Demo.Trend.Label')} />
     </div>
   );
 }
@@ -272,7 +309,12 @@ const forceLinks = [
 ].map(([source, target]) => ({ source: source ?? '', target: target ?? '' }));
 
 export const ForceDemo = ({ view }: { view: 'graph' | 'list' }) => (
-  <ForceGraph title="App relations" nodes={forceNodes} links={forceLinks} defaultView={view} />
+  <ForceGraph
+    title={chartsMsg('Charts.Demo.AppRelations.Title')}
+    nodes={forceNodes}
+    links={forceLinks}
+    defaultView={view}
+  />
 );
 export const EditorDemo = ({ tone }: { tone: 'calm' | 'colored' }) => (
   <NodeEditor initial={demoGraph} tone={tone} />

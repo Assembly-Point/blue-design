@@ -12,6 +12,7 @@ import { Button, Dropdown, Input, SpinnerGallery } from '@apds/ui';
 import { Circle, Download, Plus, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ComponentGallery } from './ComponentGallery';
+import { useSiteT } from './i18n';
 import { SpecCatalog } from './SpecCatalog';
 
 const H1 = ({ children }: { children: ReactNode }) => (
@@ -54,34 +55,39 @@ const Grid = ({ children }: { children: ReactNode }) => (
 );
 
 export function Elements() {
+  const t = useSiteT();
   return (
     <>
-      <H1>Elements</H1>
-      <Lead>The point is the only thing there ever is. Everything else is shaped from it.</Lead>
+      <H1>{t('Site.Page.Elements.Title')}</H1>
+      <Lead>{t('Site.Elements.Lead')}</Lead>
       <Grid>
         <Card
           kind="circle"
-          title="Circle: the point"
-          text="The first shape. A person, an item, a status, a beginning."
+          title={t('Site.Elements.Circle.Title')}
+          text={t('Site.Elements.Circle.Text')}
         />
         <Card
           kind="square"
-          title="Square: content"
-          text="Holds things: cards, panels, windows, cells."
+          title={t('Site.Elements.Square.Title')}
+          text={t('Site.Elements.Square.Text')}
         />
         <Card
           kind="tri"
-          title="Triangle: direction"
-          text="Arrows, warnings, play, expand and collapse."
+          title={t('Site.Elements.Triangle.Title')}
+          text={t('Site.Elements.Triangle.Text')}
         />
         <Card
           kind="text"
-          title="Text"
-          text="Labels and meaning, always legible, always translatable."
+          title={t('Site.Elements.Text.Title')}
+          text={t('Site.Elements.Text.Text')}
         />
-        <Card kind="circle" title="Icon" text="A tiny picture that speaks first. From vvd-icons." />
+        <Card
+          kind="circle"
+          title={t('Site.Elements.Icon.Title')}
+          text={t('Site.Elements.Icon.Text')}
+        />
       </Grid>
-      <H2>Spinners</H2>
+      <H2>{t('Site.Elements.Spinners.Heading')}</H2>
       <SpinnerGallery />
       <SpecCatalog layer="element" />
     </>
@@ -96,56 +102,73 @@ export const STATUS_COLOR = {
 } as const;
 
 export function Components() {
+  const t = useSiteT();
   return (
     <>
-      <H1>Components</H1>
-      <Lead>
-        Buttons, dropdowns, inputs, menus: elements combined into one job. Live from @apds/ui.
-      </Lead>
+      <H1>{t('Site.Page.Components.Title')}</H1>
+      <Lead>{t('Site.Components.Lead')}</Lead>
       <div className="flex flex-wrap items-center gap-3 rounded-apds border border-line bg-panel p-5">
         <Button variant="primary" icon={<Plus className="size-4" />}>
-          Primary
+          {t('Site.Components.Button.Primary.Label')}
         </Button>
-        <Button icon={<Download className="size-4" />}>Secondary</Button>
+        <Button icon={<Download className="size-4" />}>
+          {t('Site.Components.Button.Secondary.Label')}
+        </Button>
         <Button variant="ghost" icon={<Search className="size-4" />}>
-          Ghost
+          {t('Site.Components.Button.Ghost.Label')}
         </Button>
         <Button variant="danger" icon={<Trash2 className="size-4" />}>
-          Danger
+          {t('Site.Components.Button.Danger.Label')}
         </Button>
         <Dropdown
-          label="Dropdown"
+          label={t('Site.Components.Dropdown.Label')}
           icon={<Circle className="size-4" />}
           items={[
-            { id: 'a', label: 'First', icon: <Circle className="size-4" />, onSelect: () => {} },
-            { id: 'b', label: 'Second', icon: <Circle className="size-4" />, onSelect: () => {} },
+            {
+              id: 'a',
+              label: t('Site.Components.Dropdown.First.Label'),
+              icon: <Circle className="size-4" />,
+              onSelect: () => {},
+            },
+            {
+              id: 'b',
+              label: t('Site.Components.Dropdown.Second.Label'),
+              icon: <Circle className="size-4" />,
+              onSelect: () => {},
+            },
           ]}
         />
-        <Input label="Input" icon={<Search className="size-4" />} placeholder="Type here" />
+        <Input
+          label={t('Site.Components.Input.Label')}
+          icon={<Search className="size-4" />}
+          placeholder={t('Site.Components.Input.Placeholder')}
+        />
       </div>
       <ComponentGallery />
       <SpecCatalog layer="component" />
-      <h2 className="mb-2 mt-9 text-xl font-semibold">Good practices: popups</h2>
+      <h2 className="mb-2 mt-9 text-xl font-semibold">{t('Site.Components.Practices.Heading')}</h2>
       <ul className="m-0 pl-5">
-        {[
-          'The primary action sits on the right, last. Cancel and secondary actions go to its left.',
-          'The close button is the same distance from the right edge as the title is from the left edge.',
-          'At least 24 px of space between the content and the action buttons.',
-          'Title on the left, close button on the right, one row.',
-          'Escape, the backdrop and the close button all dismiss it. Focus is trapped inside and returns to what opened it.',
-          'Prefer a popup to a page change: the person keeps their place.',
-          'A destructive action names exactly what will be removed.',
-          'Background blur and darkness are the person’s choice, with sliders and a reset.',
-          'On phones it becomes a bottom sheet with full-width, thumb-reachable actions.',
-        ].map((t) => (
-          <li key={t} className="mb-1.5">
-            {t}
+        {(
+          [
+            'Site.Components.Practice.Action',
+            'Site.Components.Practice.Close',
+            'Site.Components.Practice.Gap',
+            'Site.Components.Practice.Row',
+            'Site.Components.Practice.Dismiss',
+            'Site.Components.Practice.Popup',
+            'Site.Components.Practice.Destructive',
+            'Site.Components.Practice.Backdrop',
+            'Site.Components.Practice.Phone',
+          ] as const
+        ).map((k) => (
+          <li key={k} className="mb-1.5">
+            {t(k)}
           </li>
         ))}
       </ul>
       <p>
         <a className="text-acc" href="/design/demo/">
-          Every component and the sync engine run in the demo.
+          {t('Site.Components.Demo.Link')}
         </a>
       </p>
     </>

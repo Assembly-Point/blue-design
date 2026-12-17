@@ -12,6 +12,7 @@
 import { cn } from '@apds/ui';
 import { useHealth, useVersion } from './data';
 import { IncidentHistory } from './IncidentHistory';
+import { useSiteT } from './i18n';
 import { ServiceStatus } from './ServiceStatus';
 
 function Row({
@@ -46,14 +47,17 @@ function Row({
 }
 
 export function Status() {
+  const t = useSiteT();
   const health = useHealth();
   const version = useVersion();
   const h = health.data;
   const v = version.data;
   return (
     <>
-      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">Status</h1>
-      <p className="m-0 mb-7 text-[1.0625rem] text-mute">What is running right now.</p>
+      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">
+        {t('Site.Page.Status.Title')}
+      </h1>
+      <p className="m-0 mb-7 text-[1.0625rem] text-mute">{t('Site.Status.Lead')}</p>
       <Row
         ok={!!v}
         pending={version.isPending}

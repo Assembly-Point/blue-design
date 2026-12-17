@@ -25,7 +25,7 @@ export function NotFound() {
   return (
     <div className="flex flex-col items-start gap-4">
       <Compass className="size-10 text-acc" aria-hidden />
-      <h1 className="m-0 text-3xl font-bold tracking-tight">This page does not exist</h1>
+      <h1 className="m-0 text-3xl font-bold tracking-tight">{t('Site.NotFound.Title')}</h1>
       <p className="m-0 text-mute">
         Nothing at <code className="rounded bg-panel px-1.5 py-0.5">/{wanted}</code>.
         {guesses.length > 0 ? ' Did you mean:' : ' Try one of these:'}
