@@ -1,0 +1,58 @@
+// Renders the static share cards into apps/site/public/og (run: node packages/meta/scripts/generate.mjs).
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { initWasm, Resvg } from '@resvg/resvg-wasm';
+import { createServer } from 'vite';
+
+const root = fileURLToPath(new URL('../../..', import.meta.url));
+const require = createRequire(import.meta.url);
+await initWasm(readFileSync(require.resolve('@resvg/resvg-wasm/index_bg.wasm')));
+const fonts = [400, 700, 800].map(
+  (w) => new Uint8Array(readFileSync(new URL(`../fonts/Inter-${w}.ttf`, import.meta.url))),
+);
+
+// Load the TypeScript sources through vite so this script shares code with the Worker.
+const vite = await createServer({
+  root,
+  logLevel: 'silent',
+  server: { middlewareMode: true },
+  appType: 'custom',
+});
+const { variants } = await vite.ssrLoadModule('/packages/meta/src/variants.ts');
+const { darkSkin } = await vite.ssrLoadModule('/packages/meta/src/card.ts');
+
+const pages = {
+  home: {
+    title: 'Assembly Point Design System',
+    subtitle: 'One kit for every app: components, tokens, wiki and a drag and drop builder.',
+    app: 'APDS',
+  },
+  demo: {
+    title: 'APDS Demo',
+    subtitle: 'Every component and system in one live test bed.',
+    app: 'APDS',
+  },
+  wiki: {
+    title: 'APDS Wiki',
+    subtitle: 'Philosophy, elements, components and systems with variants to veto.',
+    app: 'APDS',
+  },
+};
+const out = new URL('../../../apps/site/public/og/', import.meta.url);
+mkdirSync(out, { recursive: true });
+for (const [slug, page] of Object.entries(pages)) {
+  for (const v of variants) {
+    const resvg = new Resvg(v.render({ ...page, colors: darkSkin }), {
+      font: { loadSystemFonts: false, defaultFontFamily: 'Inter', fontBuffers: fonts },
+      fitTo: { mode: 'width', value: 1200 },
+    });
+    const png = resvg.render();
+    if (png.width !== 1200 || png.height !== 630)
+      throw new Error(`${slug}-${v.id}: ${png.width}x${png.height}`);
+    writeFileSync(new URL(`${slug}-${v.id}.png`, out), png.asPng());
+    resvg.free();
+  }
+}
+await vite.close();
+console.log(`wrote ${Object.keys(pages).length * variants.length} cards to apps/site/public/og`);

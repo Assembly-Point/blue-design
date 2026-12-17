@@ -1,0 +1,20 @@
+{
+  "name": "@apds/meta",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./variants": "./src/variants.ts",
+    "./render": "./src/render.ts",
+    "./route": "./src/route.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
+    "hono": "^5.0.3",
+    "zod": "^4.6.6"
+  },
+  "peerDependencies": {
+    "react": "*"
+  }
+}

@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'vitest';
+import { buildMeta, formatTitle } from './build.js';
+import { wrapText } from './card.js';
+import { metaToHtml, rewriteHead } from './html.js';
+import { ogRoute } from './route.js';
+import { variants } from './variants.js';
+
+const input = {
+  app: 'APDS',
+  page: 'Brand',
+  description: 'The Assembly Point design system: components, tokens and a wiki.',
+  url: 'https://alderoberge.com/design/brand',
+  image: { url: 'https://alderoberge.com/design/og/brand.png', alt: 'APDS brand card' },
+  icons: { svg: '/design/favicon.svg', appleTouch: '/design/apple-touch-icon.png' },
+  manifest: '/design/site.webmanifest',
+};
+const get = (tags: ReturnType<typeof buildMeta>, name: string) =>
+  tags.find((t) => t.tag === 'meta' && (t.attrs.property === name || t.attrs.name === name));
+
+describe('buildMeta', () => {
+  it('uses the house title format', () => {
+    expect(formatTitle('APDS', 'Brand')).toBe('APDS · Brand');
+    expect(formatTitle('APDS')).toBe('APDS');
+    expect(buildMeta(input)[0]).toEqual({ tag: 'title', text: 'APDS · Brand' });
+  });
+
+  it('emits the full og and twitter set with a 1200x630 image', () => {
+    const tags = buildMeta(input);
+    const v = (n: string) => (get(tags, n) as { attrs: { content: string } }).attrs.content;
+    expect(v('og:image:width')).toBe('1200');
+    expect(v('og:image:height')).toBe('630');
+    expect(v('og:image:alt')).toBe('APDS brand card');
+    expect(v('og:locale')).toBe('fr_CA');
+    expect(v('og:locale:alternate')).toBe('en_CA');
+    expect(v('twitter:card')).toBe('summary_large_image');
+    expect(v('og:title')).toBe('APDS · Brand');
+    expect(tags).toContainEqual({
+      tag: 'link',
+      attrs: { rel: 'canonical', href: input.url },
+    });
+    expect(tags.some((t) => t.tag === 'link' && t.attrs.rel === 'manifest')).toBe(true);
+  });
+
+  it('rejects incomplete input', () => {
+    expect(() => buildMeta({ ...input, description: 'too short' })).toThrow();
+    expect(() => buildMeta({ ...input, url: '/relative' })).toThrow();
+    expect(() => buildMeta({ ...input, image: { url: input.image.url, alt: '' } })).toThrow();
+  });
+
+  it('escapes values in the html string', () => {
+    const html = metaToHtml({ ...input, page: 'A "quoted" <b>' });
+    expect(html).toContain('<title>APDS · A &quot;quoted&quot; &lt;b&gt;</title>');
+    expect(html).not.toContain('<b>');
+  });
+});
+
+describe('rewriteHead', () => {
+  it('drops existing tags and appends the route tags', () => {
+    const selectors: string[] = [];
+    let appended = '';
+    class Fake {
+      on(sel: string, h: { element: (el: unknown) => void }) {
+        selectors.push(sel);
+        if (sel === 'head') h.element({ append: (html: string) => (appended = html) });
+        return this;
+      }
+      transform(r: Response) {
+        return r;
+      }
+    }
+    const res = new Response('<html></html>');
+    expect(rewriteHead(res, input, Fake as never)).toBe(res);
+    expect(selectors).toContain('meta[property="og:image"]');
+    expect(selectors).toContain('link[rel="canonical"]');
+    expect(selectors).toContain('title');
+    expect(appended).toContain('og:image:width');
+  });
+});
+
+describe('cards', () => {
+  const tokens = {
+    title: 'A very long title that must wrap onto several lines without leaving the card at all',
+    subtitle: 'Sub',
+    app: 'APDS',
+    colors: { bg: '#000', panel: '#111', fg: '#fff', mute: '#999', acc: '#27f', accFg: '#fff' },
+  };
+  it('wraps and truncates with an ellipsis', () => {
+    const lines = wrapText(tokens.title, 84, 700, 3);
+    expect(lines.length).toBeLessThanOrEqual(3);
+    expect(lines.at(-1)).toMatch(/…$/);
+    expect(wrapText('Short', 84, 700, 3)).toEqual(['Short']);
+  });
+  it('ships three variants that render 1200x630 svg and escape text', () => {
+    expect(variants.map((v) => v.id)).toEqual(['poster', 'centered', 'panel']);
+    for (const v of variants) {
+      const svg = v.render({ ...tokens, title: 'Fish & <Chips>' });
+      expect(svg).toContain('width="1200" height="630"');
+      expect(svg).toContain('Fish &amp; &lt;Chips&gt;');
+      expect(svg).not.toContain('<Chips>');
+    }
+  });
+});
+
+describe('ogRoute', () => {
+  const app = ogRoute({
+    pages: { home: { title: 'Home', app: 'APDS' } },
+    toPng: async (svg) => new TextEncoder().encode(svg),
+  });
+  it('serves known pages as png and 404s the rest', async () => {
+    const ok = await app.request('/home.png?skin=light&v=panel');
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get('content-type')).toBe('image/png');
+    expect(await ok.text()).toContain('#ffffff');
+    expect((await app.request('/nope.png')).status).toBe(404);
+    expect((await app.request('/home.png?v=zzz')).status).toBe(400);
+    expect((await app.request('/home.png?skin=pink')).status).toBe(400);
+  });
+});
