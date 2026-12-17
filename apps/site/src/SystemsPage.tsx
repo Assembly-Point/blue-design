@@ -2,7 +2,14 @@ import { Button } from '@apds/ui';
 import { ChevronRight, ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { type RoadmapItem, type RoadmapStatus, useRoadmap } from './data';
-import { SUBTASKS, type Task } from './systemsTasks';
+
+/** A task. A leaf has a status; a parent is the sum of its children. Lives in site/roadmap.json as `c`. */
+interface Task {
+  t: string;
+  s?: RoadmapStatus;
+  c?: Task[];
+}
+type Item = RoadmapItem & { c?: Task[] };
 
 const GROUPS = ['Systems', 'App shell'];
 const COLOR = {
@@ -137,7 +144,7 @@ function Row({
   );
 }
 
-const asTask = (i: RoadmapItem): Task => ({ t: i.t, s: i.s, c: SUBTASKS[i.t] });
+const asTask = (i: Item): Task => ({ t: i.t, s: i.s, c: i.c });
 
 function initialOpen(): Set<string> {
   const v = new URLSearchParams(window.location.search).get('open');
@@ -164,7 +171,7 @@ export function SystemsProgress() {
   const groups = useMemo(
     () =>
       GROUPS.map((g) => {
-        const items = (data?.items ?? []).filter((i) => i.g === g);
+        const items = ((data?.items ?? []) as Item[]).filter((i) => i.g === g);
         const tops = items.map((i) => ({ i, task: asTask(i) }));
         const total = tops.reduce<Counts>(
           (a, { task, i }) => {

@@ -152,158 +152,1090 @@
   {
    "g": "Systems",
    "t": "Global search and AI palette (Ctrl+K)",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "Palette window",
+     "c": [
+      {
+       "t": "Open on Ctrl+K and from a button",
+       "s": "done"
+      },
+      {
+       "t": "Keyboard navigation and focus trap",
+       "s": "done"
+      },
+      {
+       "t": "Recent commands first",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Search",
+     "c": [
+      {
+       "t": "Fuzzy matching and ranking",
+       "s": "done"
+      },
+      {
+       "t": "Search pages, settings and data",
+       "s": "next"
+      },
+      {
+       "t": "Highlight the matched letters",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "AI mode",
+     "c": [
+      {
+       "t": "Ask in plain words",
+       "s": "next"
+      },
+      {
+       "t": "Run the command it suggests, with a preview",
+       "s": "next"
+      },
+      {
+       "t": "Voice input",
+       "s": "later"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Undo and redo",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "History engine",
+     "c": [
+      {
+       "t": "Command stack with grouping",
+       "s": "done"
+      },
+      {
+       "t": "Limit and memory use",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Interface",
+     "c": [
+      {
+       "t": "Ctrl+Z and Ctrl+Shift+Z",
+       "s": "done"
+      },
+      {
+       "t": "Undo and redo buttons with the action name",
+       "s": "done"
+      },
+      {
+       "t": "History list popup",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Everywhere",
+     "c": [
+      {
+       "t": "Every destructive action offers Undo",
+       "s": "next"
+      },
+      {
+       "t": "Survives a page reload",
+       "s": "later"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Rebindable shortcuts",
    "s": "next",
-   "src": "Card Studio"
+   "src": "Card Studio",
+   "c": [
+    {
+     "t": "Registry",
+     "c": [
+      {
+       "t": "Every command declares a default key",
+       "s": "done"
+      },
+      {
+       "t": "Conflict detection",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Settings panel",
+     "c": [
+      {
+       "t": "List with search",
+       "s": "done"
+      },
+      {
+       "t": "Record a new key",
+       "s": "next"
+      },
+      {
+       "t": "Reset one or all",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Storage",
+     "c": [
+      {
+       "t": "Remember per person",
+       "s": "next"
+      },
+      {
+       "t": "Sync across devices",
+       "s": "later"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Local, cloud and Google Drive saves",
    "s": "next",
-   "src": "Card Studio, Blue List"
+   "src": "Card Studio, Blue List",
+   "c": [
+    {
+     "t": "Local",
+     "c": [
+      {
+       "t": "IndexedDB save and reload",
+       "s": "next"
+      },
+      {
+       "t": "Autosave with a saved indicator",
+       "s": "next"
+      },
+      {
+       "t": "Export to a file",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Cloud",
+     "c": [
+      {
+       "t": "Worker + D1 save endpoint",
+       "s": "next"
+      },
+      {
+       "t": "Conflict handling",
+       "s": "done"
+      },
+      {
+       "t": "Version history of a save",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Google Drive",
+     "c": [
+      {
+       "t": "Sign-in scope and consent",
+       "s": "next"
+      },
+      {
+       "t": "Save and open a file",
+       "s": "next"
+      },
+      {
+       "t": "Refresh the token quietly",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Export and delete all stored data",
    "s": "next",
-   "src": "Card Studio"
+   "src": "Card Studio",
+   "c": [
+    {
+     "t": "Export",
+     "c": [
+      {
+       "t": "One archive with every store",
+       "s": "next"
+      },
+      {
+       "t": "Readable JSON and original files",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Delete",
+     "c": [
+      {
+       "t": "Name exactly what will go",
+       "s": "next"
+      },
+      {
+       "t": "Delete local data",
+       "s": "next"
+      },
+      {
+       "t": "Delete cloud data",
+       "s": "next"
+      },
+      {
+       "t": "Receipt of what was deleted",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Settings window",
    "s": "next",
-   "src": "Blue List"
+   "src": "Blue List",
+   "c": [
+    {
+     "t": "Shell",
+     "c": [
+      {
+       "t": "Popup, not a page change",
+       "s": "done"
+      },
+      {
+       "t": "Sections: appearance, language, audio, shortcuts, security, data, about",
+       "s": "next"
+      },
+      {
+       "t": "Each section has a URL",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Controls",
+     "c": [
+      {
+       "t": "Search inside settings",
+       "s": "next"
+      },
+      {
+       "t": "Reset a section",
+       "s": "next"
+      },
+      {
+       "t": "Changes apply live with Undo",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "User profile",
    "s": "next",
-   "src": "Blue List, Storage"
+   "src": "Blue List, Storage",
+   "c": [
+    {
+     "t": "Identity",
+     "c": [
+      {
+       "t": "Name and avatar",
+       "s": "next"
+      },
+      {
+       "t": "Language and units",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Preferences",
+     "c": [
+      {
+       "t": "Theme, skin and scale",
+       "s": "next"
+      },
+      {
+       "t": "Notification choices",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "First-class Google sign in",
    "s": "next",
-   "src": "Blue List"
+   "src": "Blue List",
+   "c": [
+    {
+     "t": "Flow",
+     "c": [
+      {
+       "t": "Sign in popup",
+       "s": "next"
+      },
+      {
+       "t": "Sign out everywhere",
+       "s": "next"
+      },
+      {
+       "t": "Account chooser",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Worker",
+     "c": [
+      {
+       "t": "OAuth callback route",
+       "s": "next"
+      },
+      {
+       "t": "Session cookie",
+       "s": "next"
+      },
+      {
+       "t": "Refresh and revoke",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Privacy",
+     "c": [
+      {
+       "t": "Say what is shared before consent",
+       "s": "next"
+      },
+      {
+       "t": "Delete the account",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Security page: account, sessions, sign-ins",
    "s": "next",
-   "src": "Blue List"
+   "src": "Blue List",
+   "c": [
+    {
+     "t": "Sessions",
+     "c": [
+      {
+       "t": "List devices and last seen",
+       "s": "next"
+      },
+      {
+       "t": "Sign out one or all",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Sign-ins",
+     "c": [
+      {
+       "t": "History of sign-ins",
+       "s": "next"
+      },
+      {
+       "t": "Alert on a new device",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Account",
+     "c": [
+      {
+       "t": "Connected services",
+       "s": "next"
+      },
+      {
+       "t": "Delete the account",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Experimental features switch",
    "s": "next",
-   "src": "Hexalt"
+   "src": "Hexalt",
+   "c": [
+    {
+     "t": "Registry",
+     "c": [
+      {
+       "t": "Flag list with a description",
+       "s": "next"
+      },
+      {
+       "t": "Default off, remembered",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Interface",
+     "c": [
+      {
+       "t": "Switch in Settings",
+       "s": "next"
+      },
+      {
+       "t": "Experimental badge on the feature",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Developer mode toggle",
    "s": "next",
-   "src": "Blue List"
+   "src": "Blue List",
+   "c": [
+    {
+     "t": "Toggle",
+     "c": [
+      {
+       "t": "Switch in Settings > About",
+       "s": "next"
+      },
+      {
+       "t": "Unlock by tapping the version",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Tools",
+     "c": [
+      {
+       "t": "Show ids and paths",
+       "s": "next"
+      },
+      {
+       "t": "Debug panel",
+       "s": "next"
+      },
+      {
+       "t": "Log viewer",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Audio mixer (music, sfx, sliders)",
-   "s": "later"
+   "s": "later",
+   "c": [
+    {
+     "t": "Engine",
+     "c": [
+      {
+       "t": "Web Audio graph",
+       "s": "later"
+      },
+      {
+       "t": "Music and sfx buses",
+       "s": "later"
+      }
+     ]
+    },
+    {
+     "t": "Sliders",
+     "c": [
+      {
+       "t": "Master, music, sfx",
+       "s": "later"
+      },
+      {
+       "t": "Mute and remembered levels",
+       "s": "later"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Performance window and quality presets",
    "s": "later",
-   "src": "Chess, Hexalt"
+   "src": "Chess, Hexalt",
+   "c": [
+    {
+     "t": "Panel",
+     "c": [
+      {
+       "t": "Live fps and frame time",
+       "s": "done"
+      },
+      {
+       "t": "Memory and long tasks",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Presets",
+     "c": [
+      {
+       "t": "Low, medium, high, ultra",
+       "s": "done"
+      },
+      {
+       "t": "Apply to charts and 3D",
+       "s": "done"
+      },
+      {
+       "t": "Auto pick by device",
+       "s": "later"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Entity component system for complex data",
    "s": "later",
-   "src": "Storage"
+   "src": "Storage",
+   "c": [
+    {
+     "t": "Core",
+     "c": [
+      {
+       "t": "Entities and typed components",
+       "s": "done"
+      },
+      {
+       "t": "Queries over components",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Integration",
+     "c": [
+      {
+       "t": "Bind to tables and inspector",
+       "s": "done"
+      },
+      {
+       "t": "Persist and sync",
+       "s": "later"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Automations",
    "s": "later",
-   "src": "Blue List"
+   "src": "Blue List",
+   "c": [
+    {
+     "t": "Triggers",
+     "c": [
+      {
+       "t": "On a schedule",
+       "s": "later"
+      },
+      {
+       "t": "On a data change",
+       "s": "later"
+      }
+     ]
+    },
+    {
+     "t": "Actions",
+     "c": [
+      {
+       "t": "Run a command",
+       "s": "later"
+      },
+      {
+       "t": "Notify",
+       "s": "later"
+      }
+     ]
+    },
+    {
+     "t": "Builder",
+     "c": [
+      {
+       "t": "Visual rule editor",
+       "s": "later"
+      },
+      {
+       "t": "Test run with a log",
+       "s": "later"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "AI assistants with voice chat and style options",
    "s": "later",
-   "src": "vvd-photo-metadata, Blue List"
+   "src": "vvd-photo-metadata, Blue List",
+   "c": [
+    {
+     "t": "Chat",
+     "c": [
+      {
+       "t": "Streaming replies",
+       "s": "later"
+      },
+      {
+       "t": "History and context",
+       "s": "later"
+      }
+     ]
+    },
+    {
+     "t": "Voice",
+     "c": [
+      {
+       "t": "Speech to text",
+       "s": "later"
+      },
+      {
+       "t": "Text to speech",
+       "s": "later"
+      }
+     ]
+    },
+    {
+     "t": "Style",
+     "c": [
+      {
+       "t": "Tone and length options",
+       "s": "later"
+      },
+      {
+       "t": "Per-app persona",
+       "s": "later"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "History page with comparison",
    "s": "next",
-   "src": "Storage, Blue List"
+   "src": "Storage, Blue List",
+   "c": [
+    {
+     "t": "List",
+     "c": [
+      {
+       "t": "Timeline of changes",
+       "s": "next"
+      },
+      {
+       "t": "Filter by person, type, date",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Compare",
+     "c": [
+      {
+       "t": "Side by side diff",
+       "s": "next"
+      },
+      {
+       "t": "Restore one version",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Onboarding flow",
    "s": "next",
-   "src": "Blue List"
+   "src": "Blue List",
+   "c": [
+    {
+     "t": "Steps",
+     "c": [
+      {
+       "t": "Welcome and language",
+       "s": "next"
+      },
+      {
+       "t": "Pick a theme",
+       "s": "next"
+      },
+      {
+       "t": "Short tour with skip",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Behaviour",
+     "c": [
+      {
+       "t": "Remember progress",
+       "s": "next"
+      },
+      {
+       "t": "Replay from Settings",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "App shell",
    "t": "Splash screens",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "Design",
+     "c": [
+      {
+       "t": "Logo and progress",
+       "s": "next"
+      },
+      {
+       "t": "Reduced motion version",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Behaviour",
+     "c": [
+      {
+       "t": "Show only on a cold start",
+       "s": "next"
+      },
+      {
+       "t": "Never block longer than needed",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "App shell",
    "t": "New version available banner",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "Detect",
+     "c": [
+      {
+       "t": "Poll version.json",
+       "s": "done"
+      },
+      {
+       "t": "Compare sha and build time",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Banner",
+     "c": [
+      {
+       "t": "Reload button",
+       "s": "next"
+      },
+      {
+       "t": "Keep unsaved work",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "App shell",
    "t": "CI live display (build coming, ETA, refresh)",
    "s": "next",
-   "src": "Storage"
+   "src": "Storage",
+   "c": [
+    {
+     "t": "Data",
+     "c": [
+      {
+       "t": "Read the workflow run",
+       "s": "next"
+      },
+      {
+       "t": "Estimate from past runs",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Interface",
+     "c": [
+      {
+       "t": "Build coming badge",
+       "s": "next"
+      },
+      {
+       "t": "Refresh when live",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "App shell",
    "t": "Roadmap page with votes",
    "s": "next",
-   "src": "Blue List"
+   "src": "Blue List",
+   "c": [
+    {
+     "t": "Page",
+     "c": [
+      {
+       "t": "Columns by status",
+       "s": "done"
+      },
+      {
+       "t": "Filter and search",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Votes",
+     "c": [
+      {
+       "t": "Vote button",
+       "s": "next"
+      },
+      {
+       "t": "Worker endpoint and D1 table",
+       "s": "next"
+      },
+      {
+       "t": "One vote per person",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "App shell",
    "t": "Status page for third-party services",
    "s": "next",
-   "src": "Blue List"
+   "src": "Blue List",
+   "c": [
+    {
+     "t": "Checks",
+     "c": [
+      {
+       "t": "Health endpoint",
+       "s": "done"
+      },
+      {
+       "t": "Third-party probes",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Page",
+     "c": [
+      {
+       "t": "Page with last fetched time",
+       "s": "done"
+      },
+      {
+       "t": "History of incidents",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "App shell",
    "t": "About, credits, licenses, brand pages",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "Pages",
+     "c": [
+      {
+       "t": "/about/credits",
+       "s": "next"
+      },
+      {
+       "t": "/about/brand",
+       "s": "doing"
+      },
+      {
+       "t": "/about/licenses",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Data",
+     "c": [
+      {
+       "t": "Generate licenses from dependencies",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "App shell",
    "t": "Wiki and developer docs pages",
    "s": "next",
-   "src": "Blue List"
+   "src": "Blue List",
+   "c": [
+    {
+     "t": "Wiki",
+     "c": [
+      {
+       "t": "Philosophy, Elements, Components, Systems",
+       "s": "done"
+      },
+      {
+       "t": "Search across pages",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Docs",
+     "c": [
+      {
+       "t": "API docs at /api/docs",
+       "s": "next"
+      },
+      {
+       "t": "Per-component props tables",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "App shell",
    "t": "Visible test results",
    "s": "next",
-   "src": "Blue List"
+   "src": "Blue List",
+   "c": [
+    {
+     "t": "Collect",
+     "c": [
+      {
+       "t": "Vitest JSON report",
+       "s": "next"
+      },
+      {
+       "t": "Playwright report",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Show",
+     "c": [
+      {
+       "t": "/tests page",
+       "s": "next"
+      },
+      {
+       "t": "Fail first, then slowest",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "App shell",
    "t": "Exposed debug logs and console",
    "s": "next",
-   "src": "Card Studio, Blue List"
+   "src": "Card Studio, Blue List",
+   "c": [
+    {
+     "t": "Capture",
+     "c": [
+      {
+       "t": "Browser console buffer",
+       "s": "next"
+      },
+      {
+       "t": "Server log tail",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Show",
+     "c": [
+      {
+       "t": "Panel with copy",
+       "s": "next"
+      },
+      {
+       "t": "Crash report with context",
+       "s": "done"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Dev tools",
@@ -359,27 +1291,242 @@
   {
    "g": "Systems",
    "t": "Async operations: pending, success, error, retry, cancel",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "States",
+     "c": [
+      {
+       "t": "Pending with a spinner",
+       "s": "done"
+      },
+      {
+       "t": "Success and error",
+       "s": "done"
+      },
+      {
+       "t": "Retry",
+       "s": "done"
+      },
+      {
+       "t": "Cancel",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Interface",
+     "c": [
+      {
+       "t": "AsyncButton",
+       "s": "done"
+      },
+      {
+       "t": "Error block with details",
+       "s": "done"
+      },
+      {
+       "t": "Progress for long jobs",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Client-side prediction with server reconciliation",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "Engine",
+     "c": [
+      {
+       "t": "Optimistic apply",
+       "s": "done"
+      },
+      {
+       "t": "Ordered op log",
+       "s": "done"
+      },
+      {
+       "t": "Reconcile on server reply",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Failure",
+     "c": [
+      {
+       "t": "Roll back with a message",
+       "s": "next"
+      },
+      {
+       "t": "Replay after reconnect",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Proof",
+     "c": [
+      {
+       "t": "Unit tests for conflicts",
+       "s": "done"
+      },
+      {
+       "t": "Demo with a slow server",
+       "s": "done"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Offline-first local storage: save and reload without a connection",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "Storage",
+     "c": [
+      {
+       "t": "IndexedDB wrapper",
+       "s": "next"
+      },
+      {
+       "t": "Schema migrations",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Sync",
+     "c": [
+      {
+       "t": "Queue while offline",
+       "s": "done"
+      },
+      {
+       "t": "Offline banner",
+       "s": "done"
+      },
+      {
+       "t": "Flush on reconnect",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Service worker",
+     "c": [
+      {
+       "t": "Cache the shell",
+       "s": "next"
+      },
+      {
+       "t": "Update prompt",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Notification system (toasts, inbox, push)",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "Toasts",
+     "c": [
+      {
+       "t": "Stack and timing",
+       "s": "done"
+      },
+      {
+       "t": "Undo action in a toast",
+       "s": "done"
+      },
+      {
+       "t": "Screen reader announce",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Inbox",
+     "c": [
+      {
+       "t": "Bell with unread count",
+       "s": "done"
+      },
+      {
+       "t": "Mark read and clear",
+       "s": "done"
+      },
+      {
+       "t": "Persist the inbox",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Push",
+     "c": [
+      {
+       "t": "Permission prompt",
+       "s": "done"
+      },
+      {
+       "t": "Subscribe on the Worker",
+       "s": "next"
+      },
+      {
+       "t": "Send and click-through",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Fuzzy search",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "Matcher",
+     "c": [
+      {
+       "t": "Subsequence scoring",
+       "s": "done"
+      },
+      {
+       "t": "Typo tolerance",
+       "s": "done"
+      },
+      {
+       "t": "Accent folding",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Interface",
+     "c": [
+      {
+       "t": "Highlight matches",
+       "s": "next"
+      },
+      {
+       "t": "Search box component",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Components",
@@ -396,7 +1543,48 @@
    "g": "App shell",
    "t": "Link previews: og and twitter metadata with a 1200x630 share image on every app and page",
    "s": "next",
-   "src": "Hexalt, Calendar, Assembly Point"
+   "src": "Hexalt, Calendar, Assembly Point",
+   "c": [
+    {
+     "t": "Meta helper",
+     "c": [
+      {
+       "t": "Meta component",
+       "s": "doing"
+      },
+      {
+       "t": "Locale and alt text",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Share card",
+     "c": [
+      {
+       "t": "1200x630 generator",
+       "s": "next"
+      },
+      {
+       "t": "Per page text",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Proof",
+     "c": [
+      {
+       "t": "Demo page",
+       "s": "next"
+      },
+      {
+       "t": "Facebook Sharing Debugger check",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Tooling",
@@ -417,12 +1605,68 @@
    "g": "App shell",
    "t": "Blog (/blog) with RSS for every app",
    "s": "next",
-   "src": "good practice"
+   "src": "good practice",
+   "c": [
+    {
+     "t": "Blog",
+     "c": [
+      {
+       "t": "Post list and post page",
+       "s": "next"
+      },
+      {
+       "t": "Markdown source",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Feed",
+     "c": [
+      {
+       "t": "RSS feed",
+       "s": "next"
+      },
+      {
+       "t": "Per app feed",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "App shell",
    "t": "sitemap.xml and robots.txt per app",
-   "s": "next"
+   "s": "next",
+   "c": [
+    {
+     "t": "Files",
+     "c": [
+      {
+       "t": "Generate sitemap.xml",
+       "s": "next"
+      },
+      {
+       "t": "robots.txt",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Build",
+     "c": [
+      {
+       "t": "Run in the build script",
+       "s": "next"
+      },
+      {
+       "t": "Test that every route is listed",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Components",
@@ -438,13 +1682,98 @@
    "g": "Systems",
    "t": "Audio settings page (/settings/audio): music and sfx",
    "s": "next",
-   "src": "Chess mixer"
+   "src": "Chess mixer",
+   "c": [
+    {
+     "t": "Page",
+     "c": [
+      {
+       "t": "Route and layout",
+       "s": "done"
+      },
+      {
+       "t": "Music and sfx sliders",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Behaviour",
+     "c": [
+      {
+       "t": "Preview sound",
+       "s": "next"
+      },
+      {
+       "t": "Remember levels",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   },
   {
    "g": "Systems",
    "t": "Adaptive performance: detect weak devices, economy mode (battery and leaf icon)",
    "s": "doing",
-   "src": "Chess perfAdvisor, Hexalt quality"
+   "src": "Chess perfAdvisor, Hexalt quality",
+   "c": [
+    {
+     "t": "Detection",
+     "c": [
+      {
+       "t": "Memory and cores",
+       "s": "doing"
+      },
+      {
+       "t": "Battery saver",
+       "s": "doing"
+      },
+      {
+       "t": "Slow connection",
+       "s": "doing"
+      },
+      {
+       "t": "Reduced motion",
+       "s": "doing"
+      },
+      {
+       "t": "Sustained low fps",
+       "s": "doing"
+      }
+     ]
+    },
+    {
+     "t": "Economy mode",
+     "c": [
+      {
+       "t": "Fewer animations",
+       "s": "doing"
+      },
+      {
+       "t": "Lighter 3D and pixel ratio",
+       "s": "doing"
+      },
+      {
+       "t": "No heavy effects",
+       "s": "next"
+      }
+     ]
+    },
+    {
+     "t": "Interface",
+     "c": [
+      {
+       "t": "Battery and leaf icon, always visible",
+       "s": "next"
+      },
+      {
+       "t": "Undo and user override",
+       "s": "next"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
