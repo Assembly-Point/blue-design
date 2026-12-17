@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "@apds/adaptive": "*",
+    "@apds/core": "*",
     "@apds/feedback": "*",
+    "@apds/specs": "*",
     "@apds/ui": "*",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",

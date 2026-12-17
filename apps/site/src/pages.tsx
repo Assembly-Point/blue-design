@@ -2,6 +2,7 @@ import { Button, Dropdown, Input, SpinnerGallery } from '@apds/ui';
 import { Circle, Download, Plus, Quote, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { type RoadmapItem, useRoadmap } from './data';
+import { SpecCatalog } from './SpecCatalog';
 
 const H1 = ({ children }: { children: ReactNode }) => (
   <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
@@ -120,6 +121,7 @@ export function Elements() {
       </Grid>
       <H2>Spinners</H2>
       <SpinnerGallery />
+      <SpecCatalog layer="element" />
     </>
   );
 }

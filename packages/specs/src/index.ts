@@ -7,4 +7,5 @@
  */
 export * from './builtin';
 export * from './icons';
+export * from './manifest';
 export * from './react';
