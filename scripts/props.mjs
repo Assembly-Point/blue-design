@@ -16,13 +16,12 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'packages/ui/src');
 
 /** Returns one row per prop of every <Name>Props interface in the given source text. */
-export function propsFromSource(fileName, text) {
+export function propsFromSource(_fileName, text) {
   const ast = parse(text, { sourceType: 'module', plugins: ['typescript', 'jsx'] });
   const rows = [];
   for (const stmt of ast.program.body) {
     const decl = stmt.type === 'ExportNamedDeclaration' ? stmt.declaration : stmt;
-    if (!decl || decl.type !== 'TSInterfaceDeclaration' || !decl.id.name.endsWith('Props'))
-      continue;
+    if (decl?.type !== 'TSInterfaceDeclaration' || !decl.id.name.endsWith('Props')) continue;
     const component = decl.id.name.slice(0, -'Props'.length);
     for (const member of decl.body.body) {
       if (member.type !== 'TSPropertySignature' || member.key.type !== 'Identifier') continue;
