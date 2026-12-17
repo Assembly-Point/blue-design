@@ -118,7 +118,7 @@
 }
 .apds-adp__btn:has(input:checked),
 .apds-adp__btn[aria-pressed="true"] {
-  background: var(--ap-accent);
+  background: var(--ap-accent-solid);
   color: var(--ap-accent-text);
 }
 /* biome-ignore lint/style/noDescendingSpecificity: component rules, grouped by part */

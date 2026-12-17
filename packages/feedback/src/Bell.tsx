@@ -92,7 +92,7 @@ function Chip({
         'inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium',
         'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ap-accent)]',
         on
-          ? 'border-transparent bg-[var(--ap-accent)] text-[var(--ap-accent-text)]'
+          ? 'border-transparent bg-[var(--ap-accent-solid)] text-[var(--ap-accent-text)]'
           : cx('border-[var(--ap-border)]', hoverBg),
       )}
     >

@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Dark themes: buttons and selected options now use a darker fill so white text is easy to read.
+  fr: Thèmes sombres : les boutons et options sélectionnées ont un fond plus foncé pour que le texte blanc se lise bien.
 - Vetos: variants to compare are lettered A, B, C and each component says in one line what to do (Keep, Veto or Maybe).
   fr: Vetos : les variantes à comparer sont lettrées A, B, C et chaque composant dit en une ligne quoi faire (Garder, Veto ou Peut-être).
 - A new Assistant demo page with a chat box whose shimmering magic outline lights up while you type, speak or wait.

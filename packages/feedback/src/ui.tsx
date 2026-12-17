@@ -42,7 +42,7 @@ const tones = {
   plain:
     'border-[var(--ap-border)] bg-transparent text-[var(--ap-text)] hover:bg-[color-mix(in_srgb,var(--ap-text)_8%,transparent)]',
   primary:
-    'border-transparent bg-[var(--ap-accent)] text-[var(--ap-accent-text)] hover:brightness-110',
+    'border-transparent bg-[var(--ap-accent-solid)] text-[var(--ap-accent-text)] hover:brightness-110',
   danger:
     'border-transparent bg-[var(--ap-danger)] text-[var(--ap-accent-text)] hover:brightness-110',
 } as const;
