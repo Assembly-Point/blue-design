@@ -17,7 +17,9 @@ export const T = {
   fast: v('fast', '120ms'),
 };
 
-export const font: CSSProperties = { fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif' };
+export const font: CSSProperties = {
+  fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif',
+};
 
 export const panelStyle: CSSProperties = {
   ...font,

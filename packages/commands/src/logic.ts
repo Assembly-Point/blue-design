@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { labelOf, type CommandContext, type CommandRegistry } from './registry';
 import type { Lang } from './i18n';
+import { type CommandContext, type CommandRegistry, labelOf } from './registry';
 
 /** Keeps a w x h box at (x, y) fully inside the viewport, flipping before sliding. */
 export function clampToViewport(
@@ -63,7 +63,9 @@ export function menuFromRegistry(
     if (typeof entry === 'string') item = leaf(entry);
     else {
       const children = entry.children.map(leaf).filter((x): x is MenuItem => !!x);
-      item = children.length ? { id: entry.id, label: entry.label, icon: entry.icon, children } : null;
+      item = children.length
+        ? { id: entry.id, label: entry.label, icon: entry.icon, children }
+        : null;
     }
     if (!item) continue;
     if (sep && out.length) item.separatorBefore = true;
@@ -82,7 +84,10 @@ export interface PaletteMode {
 }
 
 /** Splits "> save" into the mode with prefix ">" and the remaining query. */
-export function parseQuery(raw: string, modes: PaletteMode[]): { mode: PaletteMode | null; query: string } {
+export function parseQuery(
+  raw: string,
+  modes: PaletteMode[],
+): { mode: PaletteMode | null; query: string } {
   const m = modes.find((x) => raw.startsWith(x.prefix));
   if (!m) return { mode: null, query: raw.trim() };
   return { mode: m, query: raw.slice(m.prefix.length).trim() };

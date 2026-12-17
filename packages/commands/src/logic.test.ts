@@ -13,15 +13,39 @@ import {
 
 const mem = () => {
   const m = new Map<string, string>();
-  return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) };
+  return {
+    getItem: (k: string) => m.get(k) ?? null,
+    setItem: (k: string, v: string) => void m.set(k, v),
+  };
 };
 
 const reg = () => {
   const r = createRegistry();
   r.register(
-    { id: 'copy', label: { fr: 'Copier', en: 'Copy' }, icon: Copy, shortcut: 'Ctrl+C', scope: 'editor', run: vi.fn() },
-    { id: 'cut', label: { fr: 'Couper', en: 'Cut' }, icon: Scissors, shortcut: 'mod+x', scope: 'editor', run: vi.fn() },
-    { id: 'hidden', label: { fr: 'X', en: 'X' }, icon: Copy, scope: 'editor', when: () => false, run: vi.fn() },
+    {
+      id: 'copy',
+      label: { fr: 'Copier', en: 'Copy' },
+      icon: Copy,
+      shortcut: 'Ctrl+C',
+      scope: 'editor',
+      run: vi.fn(),
+    },
+    {
+      id: 'cut',
+      label: { fr: 'Couper', en: 'Cut' },
+      icon: Scissors,
+      shortcut: 'mod+x',
+      scope: 'editor',
+      run: vi.fn(),
+    },
+    {
+      id: 'hidden',
+      label: { fr: 'X', en: 'X' },
+      icon: Copy,
+      scope: 'editor',
+      when: () => false,
+      run: vi.fn(),
+    },
   );
   return r;
 };
@@ -35,7 +59,13 @@ describe('registry', () => {
   });
   it('unregisters', () => {
     const r = createRegistry();
-    const off = r.register({ id: 'a', label: { fr: 'a', en: 'a' }, icon: Copy, scope: 's', run: () => {} });
+    const off = r.register({
+      id: 'a',
+      label: { fr: 'a', en: 'a' },
+      icon: Copy,
+      scope: 's',
+      run: () => {},
+    });
     off();
     expect(r.get('a')).toBeUndefined();
   });
@@ -78,7 +108,8 @@ describe('shortcuts', () => {
     expect(comboParts('mod+k', true)).toEqual(['⌘', 'K']);
   });
   it('detects conflicts across overlapping scopes only', () => {
-    const scope = (id: string) => ({ a: 'global', b: 'editor', c: 'other', d: 'other2' })[id] ?? 'x';
+    const scope = (id: string) =>
+      ({ a: 'global', b: 'editor', c: 'other', d: 'other2' })[id] ?? 'x';
     expect(findConflicts({ a: 'mod+k', b: 'mod+k' }, scope)).toHaveLength(1);
     expect(findConflicts({ c: 'mod+k', d: 'mod+k' }, scope)).toHaveLength(0);
   });

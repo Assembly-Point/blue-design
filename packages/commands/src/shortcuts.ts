@@ -7,7 +7,8 @@ export function normalizeCombo(combo: string): string {
     .split('+')
     .map((p) => p.trim())
     .filter(Boolean);
-  const key = parts.filter((p) => !['mod', 'ctrl', 'cmd', 'meta', 'alt', 'shift'].includes(p))[0] ?? '+';
+  const key =
+    parts.filter((p) => !['mod', 'ctrl', 'cmd', 'meta', 'alt', 'shift'].includes(p))[0] ?? '+';
   const has = (...n: string[]) => parts.some((p) => n.includes(p));
   const out: string[] = [];
   if (has('mod', 'ctrl', 'cmd', 'meta')) out.push('mod');
@@ -66,7 +67,8 @@ export function comboParts(combo: string, mac = false): string[] {
     });
 }
 
-export const isMac = () => typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test(navigator.platform);
+export const isMac = () =>
+  typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test(navigator.platform);
 
 export interface Conflict {
   combo: string;
@@ -74,7 +76,10 @@ export interface Conflict {
 }
 
 /** Combos bound to more than one command inside overlapping scopes ("global" overlaps everything). */
-export function findConflicts(bindings: Record<string, string>, scopeOf: (id: string) => string): Conflict[] {
+export function findConflicts(
+  bindings: Record<string, string>,
+  scopeOf: (id: string) => string,
+): Conflict[] {
   const byCombo = new Map<string, string[]>();
   for (const [id, combo] of Object.entries(bindings)) {
     if (!combo) continue;
@@ -84,7 +89,11 @@ export function findConflicts(bindings: Record<string, string>, scopeOf: (id: st
   const out: Conflict[] = [];
   for (const [combo, ids] of byCombo) {
     const clash = ids.filter((a) =>
-      ids.some((b) => a !== b && (scopeOf(a) === scopeOf(b) || scopeOf(a) === 'global' || scopeOf(b) === 'global')),
+      ids.some(
+        (b) =>
+          a !== b &&
+          (scopeOf(a) === scopeOf(b) || scopeOf(a) === 'global' || scopeOf(b) === 'global'),
+      ),
     );
     if (clash.length > 1) out.push({ combo, ids: clash });
   }
@@ -188,11 +197,13 @@ export function installShortcuts(
 ): () => void {
   const onKey = (ev: Event) => {
     const e = ev as KeyboardEvent;
-    if (e.defaultPrevented || e.isComposing || (e as { __apdsRecording?: boolean }).__apdsRecording) return;
+    if (e.defaultPrevented || e.isComposing || (e as { __apdsRecording?: boolean }).__apdsRecording)
+      return;
     const combo = eventToCombo(e);
     if (!combo) return;
     const typing = isEditable(e.target);
-    if (typing && !combo.startsWith('mod+') && !combo.startsWith('alt+') && combo !== 'escape') return;
+    if (typing && !combo.startsWith('mod+') && !combo.startsWith('alt+') && combo !== 'escape')
+      return;
     const hit = Object.entries(map.bindings()).find(([, b]) => b === combo);
     if (!hit) return;
     if (registry.run(hit[0], getContext())) {

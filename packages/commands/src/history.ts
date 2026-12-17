@@ -15,7 +15,12 @@ export interface HistoryState<T> {
 export const DEFAULT_CAP = 100;
 
 export function createHistory<T>(initial: T, label = ''): HistoryState<T> {
-  return { past: [], present: { id: 0, label, state: initial, at: Date.now() }, future: [], nextId: 1 };
+  return {
+    past: [],
+    present: { id: 0, label, state: initial, at: Date.now() },
+    future: [],
+    nextId: 1,
+  };
 }
 
 /** Records a new whole state. Clears redo, caps past at `cap`. Identical states are ignored. */
@@ -66,7 +71,9 @@ export type DiffOp = { kind: 'same' | 'add' | 'del'; text: string };
 export function diffLines(before: string, after: string): DiffOp[] {
   const a = before.split('\n');
   const b = after.split('\n');
-  const dp: number[][] = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  const dp: number[][] = Array.from({ length: a.length + 1 }, () =>
+    new Array(b.length + 1).fill(0),
+  );
   for (let i = a.length - 1; i >= 0; i--) {
     for (let j = b.length - 1; j >= 0; j--) {
       (dp[i] as number[])[j] =
@@ -94,4 +101,5 @@ export function diffLines(before: string, after: string): DiffOp[] {
   return out;
 }
 
-export const stringify = (s: unknown) => (typeof s === 'string' ? s : JSON.stringify(s, null, 2) ?? '');
+export const stringify = (s: unknown) =>
+  typeof s === 'string' ? s : (JSON.stringify(s, null, 2) ?? '');

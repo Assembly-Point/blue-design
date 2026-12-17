@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { type Lang, type Text, pick } from './i18n';
+import { type Lang, pick, type Text } from './i18n';
 
 export interface CommandContext {
   /** What was right-clicked or focused, free-form for the host app. */
