@@ -186,7 +186,7 @@ const PAGE_COPY: Record<string, PageCopy> = {
     'Features in trial, turned on as needed.',
   ),
   'settings/onboarding': page(
-    'Accueil',
+    'Réglages d’accueil',
     'Onboarding settings',
     'Revoir la visite guidée de l’APDS.',
     'Replay the APDS tour.',
