@@ -1,5 +1,9 @@
 # Changelog
 ## 2026-12-17
+- One design kept per component; the extra options are gone.
+  fr: Un seul design gardé par composant; les options en trop sont retirées.
+
+## 2026-12-17
 - Removed the Vetos page: the agent now decides which variant stays.
   fr: Page Vetos retirée : l’agent décide maintenant quelle variante reste.
 

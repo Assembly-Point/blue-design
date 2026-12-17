@@ -91,8 +91,8 @@ describe('cards', () => {
     expect(lines.at(-1)).toMatch(/…$/);
     expect(wrapText('Short', 84, 700, 3)).toEqual(['Short']);
   });
-  it('ships three variants that render 1200x630 svg and escape text', () => {
-    expect(variants.map((v) => v.id)).toEqual(['poster', 'centered', 'panel']);
+  it('ships the poster variant, which renders 1200x630 svg and escape text', () => {
+    expect(variants.map((v) => v.id)).toEqual(['poster']);
     for (const v of variants) {
       const svg = v.render({ ...tokens, title: 'Fish & <Chips>' });
       expect(svg).toContain('width="1200" height="630"');
@@ -108,7 +108,7 @@ describe('ogRoute', () => {
     toPng: async (svg) => new TextEncoder().encode(svg),
   });
   it('serves known pages as png and 404s the rest', async () => {
-    const ok = await app.request('/home.png?skin=light&v=panel');
+    const ok = await app.request('/home.png?skin=light&v=poster');
     expect(ok.status).toBe(200);
     expect(ok.headers.get('content-type')).toBe('image/png');
     expect(await ok.text()).toContain('#ffffff');

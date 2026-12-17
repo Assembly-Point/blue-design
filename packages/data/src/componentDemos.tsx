@@ -5,7 +5,7 @@
  * need believable records, and they need the same ones every time so screenshots and tests agree.
  * What it implements: the Task entity (a title, a plan with status, estimate, due date and owner,
  * and look settings), seedTasks (a repeatable list of tasks), and one demo per view: LedgerDemo
- * (10,000 rows), SheetDemo, CardsDemo, TreeDemo, InspectorDemo, KanbanDemo and CalendarDemo.
+ * (10,000 rows), TreeDemo, InspectorDemo, KanbanDemo and CalendarDemo.
  * The point is the one-data-source idea: every demo reads the same entity model.
  * Gotcha: the demo data is seeded, so changing the seed or the sample names changes every screenshot.
  */
@@ -13,13 +13,11 @@ import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import type { BoardItem } from './board-model';
 import { Calendar } from './Calendar';
-import { CardGrid } from './CardGrid';
 import { DataTable } from './DataTable';
 import { createWorld, defineEntity, flatten, useQuery } from './entity';
 import { fieldsFromSchema, type SectionSpec } from './fields';
 import { Inspector } from './Inspector';
 import { Kanban } from './Kanban';
-import { SheetTable } from './SheetTable';
 import { Tree } from './Tree';
 import type { Column } from './table-model';
 import type { TreeNode } from './tree-model';
@@ -113,27 +111,6 @@ export function LedgerDemo({ n = 10000 }: { n?: number }) {
     />
   );
 }
-export function SheetDemo() {
-  const t = useTaskWorld(200);
-  return (
-    <SheetTable
-      id="demo-sheet"
-      rows={t.rows}
-      columns={columns}
-      rowId={(r) => r.id}
-      onEdit={t.onEdit}
-      urlSync={false}
-      height={320}
-    />
-  );
-}
-export function CardsDemo() {
-  const t = useTaskWorld(24);
-  return (
-    <CardGrid id="demo-cards" rows={t.rows} columns={columns} rowId={(r) => r.id} urlSync={false} />
-  );
-}
-
 const initialTree: TreeNode[] = [
   { id: 'scene', parentId: null, label: 'Scene' },
   { id: 'cam', parentId: 'scene', label: 'Camera' },
