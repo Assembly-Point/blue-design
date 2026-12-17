@@ -2,7 +2,7 @@ import { Bot, Compass, Leaf, Mic, Sparkles, VolumeX } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from 'zustand';
 import { Btn, card, type Lang, tk } from '../kit';
-import { assistantMessages } from './messages';
+import { type AssistantKey, useAssistantT } from './messages';
 import type { AssistantController } from './store';
 import { AVATARS, type Length, type Persona, type ReplyLanguage, type Tone } from './types';
 import type { Voice } from './voice';
@@ -49,52 +49,79 @@ function Chip<T extends string>({
   );
 }
 
+const TONE_KEY: Record<Tone, AssistantKey> = {
+  neutral: 'Assistant.Persona.Tone.Neutral.Label',
+  friendly: 'Assistant.Persona.Tone.Friendly.Label',
+  formal: 'Assistant.Persona.Tone.Formal.Label',
+  playful: 'Assistant.Persona.Tone.Playful.Label',
+};
+
+const LENGTH_KEY: Record<Length, AssistantKey> = {
+  short: 'Assistant.Persona.Length.Short.Label',
+  balanced: 'Assistant.Persona.Length.Balanced.Label',
+  detailed: 'Assistant.Persona.Length.Detailed.Label',
+};
+
+const LANGUAGE_KEY: Record<ReplyLanguage, AssistantKey> = {
+  auto: 'Assistant.Persona.Language.Auto.Label',
+  fr: 'Assistant.Persona.Language.Fr.Label',
+  en: 'Assistant.Persona.Language.En.Label',
+};
+
 /** Style chips: tone, length, language, name, avatar. */
 export function PersonaChips({ assistant, lang = 'fr' }: AssistantProps) {
-  const m = assistantMessages.at(lang);
+  const t = useAssistantT(lang);
   const p = useStore(assistant.store, (s) => s.persona);
   const set = (x: Partial<Persona>) => assistant.setPersona(x);
   const row = { display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' } as const;
   return (
     <div style={{ ...card, display: 'grid', gap: 10 }}>
-      <fieldset style={row} aria-label={m.tone}>
-        <strong style={{ fontSize: 12, color: tk('mute') }}>{m.tone}</strong>
-        {(Object.keys(m.tones) as Tone[]).map((t) => (
+      <fieldset style={row} aria-label={t('Assistant.Persona.Tone.Label')}>
+        <strong style={{ fontSize: 12, color: tk('mute') }}>
+          {t('Assistant.Persona.Tone.Label')}
+        </strong>
+        {(Object.keys(TONE_KEY) as Tone[]).map((v) => (
           <Chip
-            key={t}
-            value={t}
+            key={v}
+            value={v}
             current={p.tone}
-            label={m.tones[t]}
-            onPick={(v) => set({ tone: v })}
+            label={t(TONE_KEY[v])}
+            onPick={(x) => set({ tone: x })}
           />
         ))}
       </fieldset>
-      <fieldset style={row} aria-label={m.length}>
-        <strong style={{ fontSize: 12, color: tk('mute') }}>{m.length}</strong>
-        {(Object.keys(m.lengths) as Length[]).map((t) => (
+      <fieldset style={row} aria-label={t('Assistant.Persona.Length.Label')}>
+        <strong style={{ fontSize: 12, color: tk('mute') }}>
+          {t('Assistant.Persona.Length.Label')}
+        </strong>
+        {(Object.keys(LENGTH_KEY) as Length[]).map((v) => (
           <Chip
-            key={t}
-            value={t}
+            key={v}
+            value={v}
             current={p.length}
-            label={m.lengths[t]}
-            onPick={(v) => set({ length: v })}
+            label={t(LENGTH_KEY[v])}
+            onPick={(x) => set({ length: x })}
           />
         ))}
       </fieldset>
-      <fieldset style={row} aria-label={m.language}>
-        <strong style={{ fontSize: 12, color: tk('mute') }}>{m.language}</strong>
-        {(Object.keys(m.languages) as ReplyLanguage[]).map((t) => (
+      <fieldset style={row} aria-label={t('Assistant.Persona.Language.Label')}>
+        <strong style={{ fontSize: 12, color: tk('mute') }}>
+          {t('Assistant.Persona.Language.Label')}
+        </strong>
+        {(Object.keys(LANGUAGE_KEY) as ReplyLanguage[]).map((v) => (
           <Chip
-            key={t}
-            value={t}
+            key={v}
+            value={v}
             current={p.language}
-            label={m.languages[t]}
-            onPick={(v) => set({ language: v })}
+            label={t(LANGUAGE_KEY[v])}
+            onPick={(x) => set({ language: x })}
           />
         ))}
       </fieldset>
-      <fieldset style={row} aria-label={m.avatar}>
-        <strong style={{ fontSize: 12, color: tk('mute') }}>{m.avatar}</strong>
+      <fieldset style={row} aria-label={t('Assistant.Persona.Avatar.Label')}>
+        <strong style={{ fontSize: 12, color: tk('mute') }}>
+          {t('Assistant.Persona.Avatar.Label')}
+        </strong>
         {AVATARS.map((a) => (
           <Btn
             key={a}
@@ -105,7 +132,7 @@ export function PersonaChips({ assistant, lang = 'fr' }: AssistantProps) {
           />
         ))}
         <input
-          aria-label={m.name}
+          aria-label={t('Assistant.Persona.Name.Label')}
           value={p.name}
           onChange={(e) => set({ name: e.target.value })}
           style={{
@@ -135,21 +162,25 @@ export function VoiceConsent({
   lang?: Lang;
   onChange?: () => void;
 }) {
-  const m = assistantMessages.at(lang);
+  const t = useAssistantT(lang);
   const [pct, setPct] = useState<number | null>(null);
   const [, bump] = useState(0);
   if (voice.load === 'unsupported')
-    return <p style={{ color: tk('mute'), fontSize: 13 }}>{m.voiceUnsupported}</p>;
+    return (
+      <p style={{ color: tk('mute'), fontSize: 13 }}>{t('Assistant.Voice.Unsupported.Error')}</p>
+    );
   const loading = pct !== null && pct < 100;
   return (
     <div style={{ ...card, display: 'grid', gap: 8 }}>
-      <strong>{m.voiceTitle}</strong>
-      <p style={{ margin: 0, color: tk('mute'), fontSize: 13 }}>{m.voiceBody}</p>
+      <strong>{t('Assistant.Voice.Consent.Title')}</strong>
+      <p style={{ margin: 0, color: tk('mute'), fontSize: 13 }}>
+        {t('Assistant.Voice.Consent.Description')}
+      </p>
       {loading && (
         <progress
           value={pct ?? 0}
           max={100}
-          aria-label={m.voiceLoading}
+          aria-label={t('Assistant.Voice.Loading')}
           style={{ width: '100%' }}
         />
       )}
@@ -163,7 +194,7 @@ export function VoiceConsent({
             onChange?.();
           }}
         >
-          {m.voiceOff}
+          {t('Assistant.Voice.Disable.Action')}
         </Btn>
       ) : (
         <Btn
@@ -176,7 +207,7 @@ export function VoiceConsent({
             onChange?.();
           }}
         >
-          {m.voiceOn}
+          {t('Assistant.Voice.Enable.Action')}
         </Btn>
       )}
     </div>

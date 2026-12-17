@@ -13,6 +13,12 @@ import { BUILTIN_SPECS, specToReact } from '@apds/specs';
 import { useSiteT } from './i18n';
 
 const STATES: SpecState[] = ['empty', 'loading', 'error', 'disabled'];
+const STATE_NAME = {
+  empty: 'Empty',
+  loading: 'Loading',
+  error: 'Error',
+  disabled: 'Disabled',
+} as const;
 
 export function SpecCatalog({ layer }: { layer: 'element' | 'component' | 'system' }) {
   const t = useSiteT();
@@ -22,10 +28,10 @@ export function SpecCatalog({ layer }: { layer: 'element' | 'component' | 'syste
   return (
     <section aria-labelledby={`catalogue-${layer}`} className="mt-10">
       <h2 id={`catalogue-${layer}`} className="mb-1 text-xl font-semibold">
-        {t('catalogue.title')}
+        {t('Site.Catalogue.Title')}
       </h2>
       <a className="text-sm text-acc underline" href="/design/components.json">
-        {t('catalogue.json')}
+        {t('Site.Catalogue.Json.Label')}
       </a>
       <div className="mt-4 grid gap-4">
         {specs.map((spec) => (
@@ -34,7 +40,7 @@ export function SpecCatalog({ layer }: { layer: 'element' | 'component' | 'syste
               {spec.name} <code className="text-xs text-mute">{spec.id}</code>
             </h3>
             <p className="mb-3 text-mute">{spec.wiki[locale === 'fr' ? 'fr' : 'en']}</p>
-            <h4 className="mb-2 text-sm font-semibold">{t('catalogue.variants')}</h4>
+            <h4 className="mb-2 text-sm font-semibold">{t('Site.Catalogue.Variants.Title')}</h4>
             <div className="mb-4 flex flex-wrap items-center gap-3">
               {spec.variants.map((v) => (
                 <figure key={v.id} className="m-0 flex flex-col items-start gap-1" title={v.note}>
@@ -43,14 +49,14 @@ export function SpecCatalog({ layer }: { layer: 'element' | 'component' | 'syste
                 </figure>
               ))}
             </div>
-            <h4 className="mb-2 text-sm font-semibold">{t('catalogue.props')}</h4>
+            <h4 className="mb-2 text-sm font-semibold">{t('Site.Catalogue.Props.Title')}</h4>
             <div className="mb-4 overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="text-mute">
-                    <th scope="col">{t('catalogue.prop')}</th>
-                    <th scope="col">{t('catalogue.type')}</th>
-                    <th scope="col">{t('catalogue.default')}</th>
+                    <th scope="col">{t('Site.Catalogue.Name.Label')}</th>
+                    <th scope="col">{t('Site.Catalogue.Type.Label')}</th>
+                    <th scope="col">{t('Site.Catalogue.Default.Label')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -68,16 +74,18 @@ export function SpecCatalog({ layer }: { layer: 'element' | 'component' | 'syste
                 </tbody>
               </table>
             </div>
-            <h4 className="mb-2 text-sm font-semibold">{t('catalogue.states')}</h4>
+            <h4 className="mb-2 text-sm font-semibold">{t('Site.Catalogue.States.Title')}</h4>
             <dl className="mb-4 grid gap-x-3 text-sm sm:grid-cols-[8rem_1fr]">
               {STATES.map((s) => (
                 <div key={s} className="contents">
-                  <dt className="text-mute">{t(`state.${s}`)}</dt>
+                  <dt className="text-mute">{t(`Site.State.${STATE_NAME[s]}`)}</dt>
                   <dd className="m-0">{spec.states[s]}</dd>
                 </div>
               ))}
             </dl>
-            <h4 className="mb-2 text-sm font-semibold">{t('catalogue.a11y')}</h4>
+            <h4 className="mb-2 text-sm font-semibold">
+              {t('Site.Catalogue.Accessibility.Title')}
+            </h4>
             <ul className="m-0 list-disc pl-5 text-sm">
               {spec.a11y.map((n) => (
                 <li key={n}>{n}</li>

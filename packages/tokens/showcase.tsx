@@ -44,7 +44,7 @@ export function TokensShowcase({ locale }: { locale?: Locale }) {
   return (
     <main style={{ padding: 'var(--ap-space-5)', display: 'grid', gap: 'var(--ap-space-5)' }}>
       <BlueLightFilter />
-      <h1 style={{ fontSize: 'var(--ap-text-2xl)', margin: 0 }}>{t('showcase.title')}</h1>
+      <h1 style={{ fontSize: 'var(--ap-text-2xl)', margin: 0 }}>{t('Tokens.Showcase.Title')}</h1>
 
       <section style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ap-space-2)' }}>
         {colors.map((c) => (
@@ -95,7 +95,7 @@ export function TokensShowcase({ locale }: { locale?: Locale }) {
       </section>
 
       <section>
-        <h2 style={{ fontSize: 'var(--ap-text-lg)' }}>{t('showcase.scroll')}</h2>
+        <h2 style={{ fontSize: 'var(--ap-text-lg)' }}>{t('Tokens.Showcase.Scroll.Title')}</h2>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ap-space-3)' }}>
           {scrollModes.map((mode) => (
             <div

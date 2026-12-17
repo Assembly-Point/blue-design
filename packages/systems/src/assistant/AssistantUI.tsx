@@ -9,7 +9,7 @@
  * (see store.ts) through useStore, so they re-render as the reply streams. PersonaChips shows the
  * persona choices as chips. VoiceConsent asks once, in plain words, before the microphone or speaker
  * is used (see voice.ts). assistantMessages holds every visible string in French and English, and
- * the controls follow the app language through the catalog (defineNested).
+ * the controls follow the app language through the catalog (defineMessages).
  * Gotcha: every button has an icon, and the fold and unfold buttons carry their own labels, so the
  * panel can be collapsed without losing the draft.
  */
@@ -18,7 +18,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { Btn, card, frosted, tk } from '../kit';
 import { type AssistantProps, AVATAR_ICON, PersonaChips, VoiceConsent } from './AssistantSettings';
-import { assistantMessages } from './messages';
+import { useAssistantT } from './messages';
 import type { Voice } from './voice';
 
 export { type AssistantProps, PersonaChips, VoiceConsent } from './AssistantSettings';
@@ -29,13 +29,14 @@ function Transcript({
   voice,
   lang,
 }: Required<Pick<AssistantProps, 'assistant' | 'lang'>> & { voice?: Voice }) {
-  const m = assistantMessages.at(lang);
+  const t = useAssistantT(lang);
   const messages = useStore(assistant.store, (s) => s.messages);
   const avatar = useStore(assistant.store, (s) => s.persona.avatar);
   const end = useRef<HTMLDivElement>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: scroll on every message change
   useEffect(() => end.current?.scrollIntoView?.({ block: 'end' }), [messages]);
-  if (messages.length === 0) return <p style={{ color: tk('mute'), margin: 0 }}>{m.empty}</p>;
+  if (messages.length === 0)
+    return <p style={{ color: tk('mute'), margin: 0 }}>{t('Assistant.Transcript.Empty')}</p>;
   return (
     <div role="log" aria-live="polite" style={{ display: 'grid', gap: 8, overflow: 'auto' }}>
       {messages.map((x) => (
@@ -64,7 +65,7 @@ function Transcript({
               overflowWrap: 'anywhere',
             }}
           >
-            {x.text || (x.streaming ? m.thinking : '')}
+            {x.text || (x.streaming ? t('Assistant.Transcript.Thinking') : '')}
             {x.error && <span style={{ color: tk('bad') }}>{x.error}</span>}
             {x.role === 'assistant' &&
               !x.streaming &&
@@ -72,7 +73,7 @@ function Transcript({
               voice?.consented &&
               voice.canSpeak && (
                 <Btn
-                  aria-label={m.readAloud}
+                  aria-label={t('Assistant.Message.ReadAloud.Label')}
                   icon={<Volume2 size={14} />}
                   onClick={() => voice.speak(x.text, lang)}
                   style={{ marginLeft: 6, minHeight: 28, minWidth: 28, padding: 2 }}
@@ -91,7 +92,7 @@ function Composer({
   voice,
   lang,
 }: Required<Pick<AssistantProps, 'assistant' | 'lang'>> & { voice?: Voice }) {
-  const m = assistantMessages.at(lang);
+  const t = useAssistantT(lang);
   const draft = useStore(assistant.store, (s) => s.draft);
   const busy = useStore(assistant.store, (s) => s.busy);
   const [listening, setListening] = useState<(() => void) | null>(null);
@@ -106,8 +107,8 @@ function Composer({
       style={{ display: 'flex', gap: 6 }}
     >
       <input
-        aria-label={m.placeholder}
-        placeholder={m.placeholder}
+        aria-label={t('Assistant.Composer.Placeholder')}
+        placeholder={t('Assistant.Composer.Placeholder')}
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         style={{
@@ -124,7 +125,9 @@ function Composer({
       {voice?.consented && voice.canListen && (
         <Btn
           pressed={!!listening}
-          aria-label={listening ? m.micOff : m.mic}
+          aria-label={
+            listening ? t('Assistant.Composer.Mic.Stop.Label') : t('Assistant.Composer.Mic.Label')
+          }
           icon={<Mic size={16} />}
           onClick={() => {
             if (listening) {
@@ -134,7 +137,7 @@ function Composer({
             }
             const stop = voice.listen(
               lang,
-              (t) => setDraft(t),
+              (text) => setDraft(text),
               () => setListening(null),
             );
             setListening(() => stop);
@@ -142,9 +145,18 @@ function Composer({
         />
       )}
       {busy ? (
-        <Btn icon={<Square size={16} />} aria-label={m.stop} onClick={() => assistant.stop()} />
+        <Btn
+          icon={<Square size={16} />}
+          aria-label={t('Assistant.Composer.Stop.Label')}
+          onClick={() => assistant.stop()}
+        />
       ) : (
-        <Btn primary type="submit" icon={<Send size={16} />} aria-label={m.send} />
+        <Btn
+          primary
+          type="submit"
+          icon={<Send size={16} />}
+          aria-label={t('Assistant.Composer.Send.Label')}
+        />
       )}
     </form>
   );
@@ -152,7 +164,7 @@ function Composer({
 
 /** Variant "dock": bottom bar over the app, folds to one line, frosted. */
 export function AssistantDock({ assistant, voice, lang = 'fr' }: AssistantProps) {
-  const m = assistantMessages.at(lang);
+  const t = useAssistantT(lang);
   const open = useStore(assistant.store, (s) => s.open);
   const messages = useStore(assistant.store, (s) => s.messages);
   const [folded, setFolded] = useState(false);
@@ -160,7 +172,7 @@ export function AssistantDock({ assistant, voice, lang = 'fr' }: AssistantProps)
   const last = messages[messages.length - 1];
   return (
     <aside
-      aria-label={m.title}
+      aria-label={t('Assistant.Panel.Title')}
       style={{
         ...frosted,
         position: 'fixed',
@@ -181,15 +193,21 @@ export function AssistantDock({ assistant, voice, lang = 'fr' }: AssistantProps)
       >
         <strong style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
           <Sparkles size={16} aria-hidden />
-          {m.title}
+          {t('Assistant.Panel.Title')}
         </strong>
         <span style={{ display: 'inline-flex', gap: 4 }}>
           <Btn
-            aria-label={folded ? m.unfold : m.fold}
+            aria-label={
+              folded ? t('Assistant.Panel.Unfold.Label') : t('Assistant.Panel.Fold.Label')
+            }
             icon={folded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             onClick={() => setFolded((f) => !f)}
           />
-          <Btn aria-label={m.close} icon={<X size={16} />} onClick={() => assistant.close()} />
+          <Btn
+            aria-label={t('Assistant.Panel.Close.Label')}
+            icon={<X size={16} />}
+            onClick={() => assistant.close()}
+          />
         </span>
       </header>
       {folded ? (
@@ -214,12 +232,12 @@ export function AssistantDock({ assistant, voice, lang = 'fr' }: AssistantProps)
 
 /** Variant "rail": right side panel, persona chips inside; full height on desktop. */
 export function AssistantRail({ assistant, voice, lang = 'fr' }: AssistantProps) {
-  const m = assistantMessages.at(lang);
+  const t = useAssistantT(lang);
   const open = useStore(assistant.store, (s) => s.open);
   if (!open) return null;
   return (
     <aside
-      aria-label={m.title}
+      aria-label={t('Assistant.Panel.Title')}
       style={{
         ...card,
         display: 'grid',
@@ -233,13 +251,18 @@ export function AssistantRail({ assistant, voice, lang = 'fr' }: AssistantProps)
       <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <strong style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
           <Sparkles size={16} aria-hidden />
-          {m.title}
+          {t('Assistant.Panel.Title')}
         </strong>
-        <Btn aria-label={m.close} icon={<X size={16} />} onClick={() => assistant.close()} />
+        <Btn
+          aria-label={t('Assistant.Panel.Close.Label')}
+          icon={<X size={16} />}
+          onClick={() => assistant.close()}
+        />
       </header>
       <details>
         <summary style={{ cursor: 'pointer', fontSize: 13 }}>
-          {m.tone} / {m.length} / {m.language}
+          {t('Assistant.Persona.Tone.Label')} / {t('Assistant.Persona.Length.Label')} /{' '}
+          {t('Assistant.Persona.Language.Label')}
         </summary>
         <PersonaChips assistant={assistant} lang={lang} />
         {voice && <VoiceConsent voice={voice} lang={lang} />}

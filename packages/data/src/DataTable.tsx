@@ -60,7 +60,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
   const t = useDataT();
   const table = useDataTable(props);
   const { rowId, onEdit, height = 420 } = props;
-  const emptyText = props.emptyText ?? t('nothingMatches');
+  const emptyText = props.emptyText ?? t('Data.Table.Empty');
   const { win, onScroll } = useVirtual(table.display.length, height);
   const slice = table.display.slice(win.start, win.end);
   const span = table.visible.length;

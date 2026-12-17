@@ -93,7 +93,11 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
     const idx = columns.findIndex((c) => c.id === col?.id);
     return (
       <div className="text-fg">
-        <div role="tablist" aria-label={t('columns')} className="flex gap-1 overflow-x-auto pb-2">
+        <div
+          role="tablist"
+          aria-label={t('Data.Kanban.Columns.Label')}
+          className="flex gap-1 overflow-x-auto pb-2"
+        >
           {columns.map((c) => (
             <button
               key={c.id}
@@ -124,7 +128,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
             />
           ))}
           {!lists[col?.id ?? '']?.length && (
-            <li className="p-4 text-center text-sm text-mute">{t('nothingHere')}</li>
+            <li className="p-4 text-center text-sm text-mute">{t('Data.Kanban.Empty')}</li>
           )}
         </ul>
       </div>

@@ -16,7 +16,7 @@ export function TopicPage({ topic }: { topic: DocTopic }) {
   const t = useSiteT();
   const lang = useLang();
   const back = topic.group === 'wiki' ? '/wiki' : '/docs';
-  const indexLabel = topic.group === 'wiki' ? t('wiki.title') : t('docs.title');
+  const indexLabel = topic.group === 'wiki' ? t('Site.Wiki.Title') : t('Site.Docs.Title');
   const fix = (s: string) => (lang === 'fr' ? frTypography(s) : s);
   return (
     <article className="max-w-[48rem]">

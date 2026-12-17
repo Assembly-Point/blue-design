@@ -25,7 +25,7 @@ export function UndoToolbar({
   return (
     <div
       role="toolbar"
-      aria-label={msg('history', lang)}
+      aria-label={msg('Commands.History.Label', lang)}
       style={{ display: 'inline-flex', gap: 6 }}
     >
       <button
@@ -33,8 +33,8 @@ export function UndoToolbar({
         style={iconBtn(h.canUndo)}
         disabled={!h.canUndo}
         onClick={h.undo}
-        aria-label={`${msg('undo', lang)} (Ctrl+Z)`}
-        title={`${msg('undo', lang)} (Ctrl+Z)`}
+        aria-label={`${msg('Commands.Undo.Label', lang)} (Ctrl+Z)`}
+        title={`${msg('Commands.Undo.Tooltip', lang)} (Ctrl+Z)`}
       >
         <Undo2 size={18} aria-hidden />
       </button>
@@ -43,8 +43,8 @@ export function UndoToolbar({
         style={iconBtn(h.canRedo)}
         disabled={!h.canRedo}
         onClick={h.redo}
-        aria-label={`${msg('redo', lang)} (Ctrl+Shift+Z)`}
-        title={`${msg('redo', lang)} (Ctrl+Shift+Z)`}
+        aria-label={`${msg('Commands.Redo.Label', lang)} (Ctrl+Shift+Z)`}
+        title={`${msg('Commands.Redo.Tooltip', lang)} (Ctrl+Shift+Z)`}
       >
         <Redo2 size={18} aria-hidden />
       </button>

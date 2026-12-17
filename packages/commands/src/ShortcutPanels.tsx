@@ -78,15 +78,17 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
 
   return (
     <section
-      aria-label={msg('shortcuts', lang)}
+      aria-label={msg('Commands.Shortcuts.Label', lang)}
       style={{ ...panelStyle, width: 'min(560px, 100%)', padding: 12 }}
     >
       <header style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
         <Keyboard size={18} aria-hidden />
-        <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>{msg('shortcuts', lang)}</h2>
+        <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>
+          {msg('Commands.Shortcuts.Title', lang)}
+        </h2>
         <button type="button" style={btnStyle} onClick={() => map.reset()}>
           <RotateCcw size={16} aria-hidden />
-          {msg('reset', lang)}
+          {msg('Commands.Shortcuts.Reset.Action', lang)}
         </button>
       </header>
       {clash && (
@@ -104,7 +106,8 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
           }}
         >
           <span style={{ flex: 1, minWidth: 160 }}>
-            <Kbd combo={clash.combo} /> {msg('conflict', lang)} <strong>{name(clash.other)}</strong>
+            <Kbd combo={clash.combo} /> {msg('Commands.Shortcuts.Conflict.Label', lang)}{' '}
+            <strong>{name(clash.other)}</strong>
           </span>
           <button
             type="button"
@@ -114,11 +117,11 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
               setClash(null);
             }}
           >
-            {msg('swap', lang)}
+            {msg('Commands.Shortcuts.Swap.Action', lang)}
           </button>
           <button type="button" style={btnStyle} onClick={() => setClash(null)}>
             <X size={16} aria-hidden />
-            {msg('cancel', lang)}
+            {msg('Commands.Shortcuts.Cancel.Action', lang)}
           </button>
         </div>
       )}
@@ -163,11 +166,17 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
                     borderColor: recording ? T.acc : T.line,
                   }}
                 >
-                  {recording ? msg('record', lang) : b ? <Kbd combo={b} /> : '-'}
+                  {recording ? (
+                    msg('Commands.Shortcuts.Record.Placeholder', lang)
+                  ) : b ? (
+                    <Kbd combo={b} />
+                  ) : (
+                    '-'
+                  )}
                 </button>
                 <button
                   type="button"
-                  aria-label={msg('reset', lang)}
+                  aria-label={msg('Commands.Shortcuts.Reset.Label', lang)}
                   disabled={!map.isCustom(c.id)}
                   onClick={() => map.reset(c.id)}
                   style={{
@@ -215,7 +224,7 @@ export function CheatSheet({ registry, map, open, onClose, lang: forced }: Cheat
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={msg('shortcuts', lang)}
+        aria-label={msg('Commands.Shortcuts.Label', lang)}
         onKeyDown={(e) => e.key === 'Escape' && onClose()}
         style={{
           ...panelStyle,
@@ -227,12 +236,14 @@ export function CheatSheet({ registry, map, open, onClose, lang: forced }: Cheat
       >
         <header style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
           <Keyboard size={18} aria-hidden />
-          <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>{msg('shortcuts', lang)}</h2>
+          <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>
+            {msg('Commands.Shortcuts.Title', lang)}
+          </h2>
           <button
             type="button"
             // biome-ignore lint/a11y/noAutofocus: lands focus inside the dialog
             autoFocus
-            aria-label={msg('close', lang)}
+            aria-label={msg('Commands.Shortcuts.Close.Label', lang)}
             onClick={onClose}
             style={{ ...btnStyle, width: 36, padding: 0, justifyContent: 'center' }}
           >

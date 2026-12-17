@@ -76,7 +76,11 @@ export function Button({
       )}
       {...rest}
     >
-      {loading ? <Spinner kind="ring" tone="mono" size={16} label={t('loading')} /> : icon}
+      {loading ? (
+        <Spinner kind="ring" tone="mono" size={16} label={t('Ui.Button.Loading.Label')} />
+      ) : (
+        icon
+      )}
       {children}
     </button>
   );

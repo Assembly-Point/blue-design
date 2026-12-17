@@ -83,7 +83,7 @@ export function Spectrogram({ engine, lang }: { engine: AudioEngine; lang: Lang 
         width={W}
         height={H}
         role="img"
-        aria-label={t('spectrogram', lang)}
+        aria-label={t('Audio.Mixer.Spectrogram.Title', lang)}
         className="block h-44 w-full"
       />
       {LABELS.map((f) => (

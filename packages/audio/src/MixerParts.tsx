@@ -1,7 +1,7 @@
 import { Button, cn } from '@apds/ui';
 import { Activity, ArrowRightToLine, AudioLines, Mic, Music, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { type Lang, t } from './catalog';
+import { type Lang, type MsgKey, t } from './catalog';
 import { EqEditor } from './EqEditor';
 import type { AudioEngine } from './engine';
 import { useAudioSettings } from './hooks';
@@ -13,6 +13,18 @@ export const ICONS: Record<MixerChannel, ReactNode> = {
   sfx: <Activity className="size-4" />,
   music: <Music className="size-4" />,
   narrator: <Mic className="size-4" />,
+};
+
+const CHANNEL_KEY: Record<MixerChannel, MsgKey> = {
+  main: 'Audio.Mixer.Main.Label',
+  sfx: 'Audio.Mixer.Sfx.Label',
+  music: 'Audio.Mixer.Music.Label',
+  narrator: 'Audio.Mixer.Narrator.Label',
+};
+
+const EFFECT_KEY: Record<'reverb' | 'echo', MsgKey> = {
+  reverb: 'Audio.Mixer.Reverb.Label',
+  echo: 'Audio.Mixer.Echo.Label',
 };
 
 export const vertical = { writingMode: 'vertical-lr', direction: 'rtl' } as const;
@@ -28,7 +40,7 @@ export function Strip({
 }) {
   const s = useAudioSettings(engine);
   const c = s[channel];
-  const label = t(channel, lang);
+  const label = t(CHANNEL_KEY[channel], lang);
   return (
     <div className="flex w-24 flex-col items-center gap-2 rounded-apds-sm border border-line bg-bg p-2">
       <span className="flex items-center gap-1 text-xs font-medium">
@@ -44,10 +56,10 @@ export function Strip({
           value={c.volume}
           style={vertical}
           className="h-full w-5 cursor-pointer accent-acc"
-          aria-label={`${label}: ${t('volume', lang)}`}
+          aria-label={`${label}: ${t('Audio.Mixer.Volume.Label', lang)}`}
           onChange={(e) => engine.update({ [channel]: { volume: Number(e.target.value) } })}
         />
-        <Meter engine={engine} channel={channel} title={t('peakReset', lang)} />
+        <Meter engine={engine} channel={channel} title={t('Audio.Mixer.PeakReset.Tooltip', lang)} />
       </div>
       <span className="text-xs text-mute tabular-nums">{Math.round(c.volume * 100)}%</span>
       {channel !== 'main' && (
@@ -55,7 +67,7 @@ export function Strip({
           <button
             type="button"
             aria-pressed={c.toMain}
-            title={t('routeMain', lang)}
+            title={t('Audio.Mixer.RouteMain.Tooltip', lang)}
             onClick={() => engine.update({ [channel]: { toMain: !c.toMain } })}
             className={cn(
               'flex w-full cursor-pointer items-center justify-center gap-1 rounded-apds-sm border px-1 py-0.5 text-[11px] transition-colors',
@@ -65,13 +77,13 @@ export function Strip({
             )}
           >
             <ArrowRightToLine className="size-3" />
-            {t('main', lang)}
+            {t('Audio.Mixer.Main.Label', lang)}
           </button>
           {([0, 1] as const).map((i) => (
             <label key={i} className="flex w-full flex-col text-[10px] text-mute">
               <span className="flex justify-between">
                 <span>
-                  {t('send', lang)} {i ? 'B' : 'A'}
+                  {t('Audio.Mixer.Send.Label', lang)} {i ? 'B' : 'A'}
                 </span>
                 <span className="tabular-nums">{Math.round(c.send[i] * 100)}%</span>
               </span>
@@ -82,7 +94,7 @@ export function Strip({
                 step={0.01}
                 value={c.send[i]}
                 className="w-full cursor-pointer accent-acc"
-                aria-label={`${label}: ${t('send', lang)} ${i ? 'B' : 'A'}`}
+                aria-label={`${label}: ${t('Audio.Mixer.Send.Label', lang)} ${i ? 'B' : 'A'}`}
                 onChange={(e) => {
                   const send: [number, number] = [c.send[0], c.send[1]];
                   send[i] = Number(e.target.value);
@@ -96,7 +108,7 @@ export function Strip({
       <Button
         variant={c.muted ? 'danger' : 'ghost'}
         icon={c.muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
-        aria-label={`${label}: ${t(c.muted ? 'unmute' : 'mute', lang)}`}
+        aria-label={`${label}: ${t(c.muted ? 'Audio.Mixer.Unmute.Label' : 'Audio.Mixer.Mute.Label', lang)}`}
         aria-pressed={c.muted}
         data-sfx="toggleOn"
         onClick={() => engine.update({ [channel]: { muted: !c.muted } })}
@@ -195,18 +207,21 @@ export function SendPanel({
   };
   return (
     <Group
-      title={`${t('send', lang)} ${name}: ${t(send.effect, lang)}`}
+      title={`${t('Audio.Mixer.Send.Label', lang)} ${name}: ${t(EFFECT_KEY[send.effect], lang)}`}
       icon={<AudioLines className="size-4" />}
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <Seg
-          label={t('effect', lang)}
+          label={t('Audio.Mixer.Effect.Label', lang)}
           value={send.effect}
-          options={SEND_EFFECTS.map((id) => ({ id, label: t(id, lang) }))}
+          options={SEND_EFFECTS.map((id) => ({ id, label: t(EFFECT_KEY[id], lang) }))}
           onChange={(effect) => set({ effect })}
         />
         <Slider
-          label={t(send.effect === 'reverb' ? 'room' : 'time', lang)}
+          label={t(
+            send.effect === 'reverb' ? 'Audio.Mixer.Room.Label' : 'Audio.Mixer.Time.Label',
+            lang,
+          )}
           value={Math.round(send.size * 100)}
           min={0}
           max={100}
@@ -215,7 +230,7 @@ export function SendPanel({
           onChange={(v) => set({ size: v / 100 })}
         />
         <Slider
-          label={t('returnLevel', lang)}
+          label={t('Audio.Mixer.ReturnLevel.Label', lang)}
           value={Math.round(send.level * 100)}
           min={0}
           max={100}

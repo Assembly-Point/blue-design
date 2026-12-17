@@ -100,7 +100,7 @@ export function AppShell({
           <Btn
             className="aps-ghost"
             icon={<Menu size={18} />}
-            aria-label={t('menu')}
+            aria-label={t('Menu.Nav.Label')}
             aria-expanded={sideOpen}
             onClick={() => setSideOpen((v) => !v)}
           />
@@ -112,7 +112,7 @@ export function AppShell({
           <Btn
             className="aps-ghost"
             icon={<PanelRight size={18} />}
-            aria-label={t('inspector')}
+            aria-label={t('Shell.Inspector.Label')}
             aria-expanded={inspOpen}
             onClick={() => setInspOpen((v) => !v)}
           />
@@ -121,7 +121,7 @@ export function AppShell({
           <Btn
             className="aps-ghost"
             icon={<PanelBottom size={18} />}
-            aria-label={t('dock')}
+            aria-label={t('Shell.Dock.Label')}
             aria-expanded={dockOpen}
             onClick={() => setDockOpen((v) => !v)}
           />
@@ -136,7 +136,7 @@ export function AppShell({
               role="separator"
               className="aps-grip"
               data-edge="right"
-              aria-label={t('resize')}
+              aria-label={t('Shell.Resize.Label')}
               {...side.grip}
             />
           </aside>
@@ -152,7 +152,7 @@ export function AppShell({
               role="separator"
               className="aps-grip"
               data-edge="left"
-              aria-label={t('resize')}
+              aria-label={t('Shell.Resize.Label')}
               {...insp.grip}
             />
           </aside>
@@ -169,7 +169,7 @@ export function AppShell({
             role="separator"
             className="aps-grip"
             data-edge="top"
-            aria-label={t('resize')}
+            aria-label={t('Shell.Resize.Label')}
             {...dockSize.grip}
           />
           {dock}
@@ -215,7 +215,9 @@ export function Widget({
         <Btn
           className="aps-ghost"
           icon={size === 'compact' ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
-          aria-label={size === 'compact' ? t('expand') : t('collapse')}
+          aria-label={
+            size === 'compact' ? t('Shell.Panel.Expand.Label') : t('Shell.Panel.Collapse.Label')
+          }
           onClick={() => setForced(size === 'compact' ? 'expanded' : 'compact')}
         />
       </div>

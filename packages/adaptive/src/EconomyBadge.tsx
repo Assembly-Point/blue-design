@@ -10,7 +10,7 @@
 
 import { type ReactNode, useEffect, useState } from 'react';
 import { BatteryLeaf } from './BatteryLeaf';
-import { currentLang, modeName, msg } from './catalog';
+import { currentLang, msg } from './catalog';
 import { useAdaptive } from './hooks';
 import { AdaptivePerformancePanel } from './Panel';
 
@@ -26,11 +26,11 @@ export function EconomyBadge({ onOpen }: { onOpen?: () => void }) {
         type="button"
         className="apds-econ"
         aria-expanded={onOpen ? undefined : open}
-        aria-label={msg('badge', lang)}
+        aria-label={msg('Adaptive.Badge.Label', lang)}
         onClick={() => (onOpen ? onOpen() : setOpen((o) => !o))}
       >
         <BatteryLeaf size={18} />
-        <span>{modeName('economy', lang)}</span>
+        <span>{msg('Adaptive.Badge.Economy.Title', lang)}</span>
       </button>
       {open && !onOpen && <Pop onClose={() => setOpen(false)} />}
     </span>
@@ -50,8 +50,8 @@ export function EconomyButton({ onOpen }: { onOpen?: () => void }) {
         className="apds-econ apds-econ--icon"
         aria-pressed={on}
         aria-expanded={onOpen ? undefined : open}
-        aria-label={msg('open', lang)}
-        title={msg('open', lang)}
+        aria-label={msg('Adaptive.Button.Open.Label', lang)}
+        title={msg('Adaptive.Button.Open.Label', lang)}
         onClick={() => (onOpen ? onOpen() : setOpen((o) => !o))}
       >
         <BatteryLeaf size={20} />

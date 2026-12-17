@@ -31,7 +31,7 @@ export function SpotlightPalette(p: PaletteProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={msg('search', lang)}
+        aria-label={msg('Commands.Palette.Label', lang)}
         style={{ ...panelStyle, width: 'min(560px, 94vw)', overflow: 'hidden' }}
       >
         <SearchField pal={pal} p={p} lang={lang} />
@@ -51,7 +51,7 @@ export function TopBarPalette(p: PaletteProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={msg('search', lang)}
+        aria-label={msg('Commands.Palette.Label', lang)}
         style={{
           ...panelStyle,
           width: 'min(900px, 100vw)',
@@ -77,7 +77,7 @@ export function SheetPalette(p: PaletteProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={msg('search', lang)}
+        aria-label={msg('Commands.Palette.Label', lang)}
         style={{
           ...panelStyle,
           width: 'min(640px, 100vw)',

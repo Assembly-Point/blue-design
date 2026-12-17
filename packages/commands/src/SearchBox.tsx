@@ -40,7 +40,7 @@ export function SearchBox({
   lang,
 }: SearchBoxProps) {
   const current = useLang(lang);
-  const ph = placeholder ?? msg('search', current);
+  const ph = placeholder ?? msg('Commands.SearchBox.Search.Placeholder', current);
   return (
     <div
       style={{
@@ -81,8 +81,8 @@ export function SearchBox({
       {value && (
         <button
           type="button"
-          aria-label={msg('clearSearch', current)}
-          title={msg('clearSearch', current)}
+          aria-label={msg('Commands.SearchBox.Clear.Label', current)}
+          title={msg('Commands.SearchBox.Clear.Tooltip', current)}
           onClick={() => onChange('')}
           style={{
             display: 'inline-flex',

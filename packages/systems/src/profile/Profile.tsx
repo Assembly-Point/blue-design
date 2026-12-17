@@ -12,50 +12,55 @@
  * Gotcha: the form only saves the choices it is given through its callbacks, so the app decides where
  * the preferences are stored.
  */
-import { defineNested } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
 import { Bell, Check, Globe, LogOut, Moon, Pencil, Rows3, Sun, SunMoon, Zap } from 'lucide-react';
 import { useState } from 'react';
 import { Btn, card, type Lang, tk } from '../kit';
 import { initials, type Preferences, type Profile } from './model';
 
-export const profileMessages = defineNested('systems.profile', {
-  fr: {
-    edit: 'Modifier',
-    save: 'Enregistrer',
-    signOut: 'Se déconnecter',
-    language: 'Langue',
-    theme: 'Thème',
-    density: 'Densité',
-    motion: 'Réduire les animations',
-    notifications: 'Notifications',
-    name: 'Nom',
-    invalid: 'Le nom ne peut pas être vide',
-    system: 'Système',
-    light: 'Clair',
-    dark: 'Sombre',
-    comfortable: 'Confortable',
-    compact: 'Compacte',
-    saved: 'Enregistré',
-  },
-  en: {
-    edit: 'Edit',
-    save: 'Save',
-    signOut: 'Sign out',
-    language: 'Language',
-    theme: 'Theme',
-    density: 'Density',
-    motion: 'Reduce motion',
-    notifications: 'Notifications',
-    name: 'Name',
-    invalid: 'Name cannot be empty',
-    system: 'System',
-    light: 'Light',
-    dark: 'Dark',
-    comfortable: 'Comfortable',
-    compact: 'Compact',
-    saved: 'Saved',
-  },
-});
+export const profileMessages = registerCatalog(
+  'systems.profile',
+  defineMessages(
+    {
+      'Profile.Edit.Action': 'Modifier',
+      'Profile.Save.Action': 'Enregistrer',
+      'Profile.SignOut.Action': 'Se déconnecter',
+      'Profile.Name.Label': 'Nom',
+      'Profile.Name.Error': 'Le nom ne peut pas être vide',
+      'Profile.Language.Label': 'Langue',
+      'Profile.Theme.Label': 'Thème',
+      'Profile.Theme.System': 'Système',
+      'Profile.Theme.Light': 'Clair',
+      'Profile.Theme.Dark': 'Sombre',
+      'Profile.Density.Label': 'Densité',
+      'Profile.Density.Comfortable': 'Confortable',
+      'Profile.Density.Compact': 'Compacte',
+      'Profile.ReduceMotion.Label': 'Réduire les animations',
+      'Profile.Notifications.Label': 'Notifications',
+      'Profile.Saved.Status': 'Enregistré',
+    },
+    {
+      'Profile.Edit.Action': 'Edit',
+      'Profile.Save.Action': 'Save',
+      'Profile.SignOut.Action': 'Sign out',
+      'Profile.Name.Label': 'Name',
+      'Profile.Name.Error': 'Name cannot be empty',
+      'Profile.Language.Label': 'Language',
+      'Profile.Theme.Label': 'Theme',
+      'Profile.Theme.System': 'System',
+      'Profile.Theme.Light': 'Light',
+      'Profile.Theme.Dark': 'Dark',
+      'Profile.Density.Label': 'Density',
+      'Profile.Density.Comfortable': 'Comfortable',
+      'Profile.Density.Compact': 'Compact',
+      'Profile.ReduceMotion.Label': 'Reduce motion',
+      'Profile.Notifications.Label': 'Notifications',
+      'Profile.Saved.Status': 'Saved',
+    },
+  ),
+);
+
+const { useT } = createI18n(profileMessages);
 
 export function Avatar({ profile, size = 40 }: { profile: Profile; size?: number }) {
   return (
@@ -96,7 +101,7 @@ export function ProfileCard({
   lang = 'fr',
   layout = 'card',
 }: ProfileCardProps) {
-  const m = profileMessages.at(lang);
+  const t = useT(lang);
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(profile.name);
   const [error, setError] = useState(false);
@@ -114,7 +119,7 @@ export function ProfileCard({
         </span>
         {onSignOut && (
           <Btn
-            aria-label={m.signOut}
+            aria-label={t('Profile.SignOut.Action')}
             icon={<LogOut size={16} />}
             onClick={onSignOut}
             style={{ marginLeft: 'auto' }}
@@ -138,7 +143,7 @@ export function ProfileCard({
             style={{ display: 'flex', gap: 6 }}
           >
             <input
-              aria-label={m.name}
+              aria-label={t('Profile.Name.Label')}
               aria-invalid={error}
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -154,7 +159,7 @@ export function ProfileCard({
               }}
             />
             <Btn primary type="submit" icon={<Check size={16} />}>
-              {m.save}
+              {t('Profile.Save.Action')}
             </Btn>
           </form>
         ) : (
@@ -167,7 +172,7 @@ export function ProfileCard({
         )}
         {error && (
           <div role="alert" style={{ color: tk('bad'), fontSize: 13 }}>
-            {m.invalid}
+            {t('Profile.Name.Error')}
           </div>
         )}
       </div>
@@ -179,12 +184,12 @@ export function ProfileCard({
             setEditing(true);
           }}
         >
-          {m.edit}
+          {t('Profile.Edit.Action')}
         </Btn>
       )}
       {onSignOut && (
         <Btn icon={<LogOut size={16} />} onClick={onSignOut}>
-          {m.signOut}
+          {t('Profile.SignOut.Action')}
         </Btn>
       )}
     </section>
@@ -241,10 +246,10 @@ function Row({
 
 /** Applies each choice immediately; there is no save button to forget. */
 export function PreferencesForm({ value, onChange, lang = 'fr' }: PreferencesFormProps) {
-  const m = profileMessages.at(lang);
+  const t = useT(lang);
   return (
     <section style={{ ...card, display: 'grid', gap: 10 }}>
-      <Row icon={<Globe size={16} />} label={m.language}>
+      <Row icon={<Globe size={16} />} label={t('Profile.Language.Label')}>
         <Btn
           pressed={value.language === 'fr'}
           icon={<Check size={14} />}
@@ -260,61 +265,61 @@ export function PreferencesForm({ value, onChange, lang = 'fr' }: PreferencesFor
           English
         </Btn>
       </Row>
-      <Row icon={<SunMoon size={16} />} label={m.theme}>
+      <Row icon={<SunMoon size={16} />} label={t('Profile.Theme.Label')}>
         <Btn
           pressed={value.theme === 'system'}
           icon={<SunMoon size={14} />}
           onClick={() => onChange({ theme: 'system' })}
         >
-          {m.system}
+          {t('Profile.Theme.System')}
         </Btn>
         <Btn
           pressed={value.theme === 'light'}
           icon={<Sun size={14} />}
           onClick={() => onChange({ theme: 'light' })}
         >
-          {m.light}
+          {t('Profile.Theme.Light')}
         </Btn>
         <Btn
           pressed={value.theme === 'dark'}
           icon={<Moon size={14} />}
           onClick={() => onChange({ theme: 'dark' })}
         >
-          {m.dark}
+          {t('Profile.Theme.Dark')}
         </Btn>
       </Row>
-      <Row icon={<Rows3 size={16} />} label={m.density}>
+      <Row icon={<Rows3 size={16} />} label={t('Profile.Density.Label')}>
         <Btn
           pressed={value.density === 'comfortable'}
           icon={<Rows3 size={14} />}
           onClick={() => onChange({ density: 'comfortable' })}
         >
-          {m.comfortable}
+          {t('Profile.Density.Comfortable')}
         </Btn>
         <Btn
           pressed={value.density === 'compact'}
           icon={<Rows3 size={14} />}
           onClick={() => onChange({ density: 'compact' })}
         >
-          {m.compact}
+          {t('Profile.Density.Compact')}
         </Btn>
       </Row>
-      <Row icon={<Zap size={16} />} label={m.motion}>
+      <Row icon={<Zap size={16} />} label={t('Profile.ReduceMotion.Label')}>
         <Btn
           pressed={value.reduceMotion}
           icon={<Zap size={14} />}
           onClick={() => onChange({ reduceMotion: !value.reduceMotion })}
         >
-          {m.motion}
+          {t('Profile.ReduceMotion.Label')}
         </Btn>
       </Row>
-      <Row icon={<Bell size={16} />} label={m.notifications}>
+      <Row icon={<Bell size={16} />} label={t('Profile.Notifications.Label')}>
         <Btn
           pressed={value.notifications}
           icon={<Bell size={14} />}
           onClick={() => onChange({ notifications: !value.notifications })}
         >
-          {m.notifications}
+          {t('Profile.Notifications.Label')}
         </Btn>
       </Row>
     </section>

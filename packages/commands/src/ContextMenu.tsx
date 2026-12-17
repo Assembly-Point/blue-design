@@ -163,7 +163,7 @@ export function KebabMenu({ items, label, lang: forced }: KebabProps) {
   const btn = useRef<HTMLButtonElement>(null);
   const [at, setAt] = useState({ x: 0, y: 0 });
   const close = useCallback(() => setOpen(false), []);
-  const text = label ?? msg('more', lang);
+  const text = label ?? msg('Commands.ContextMenu.More.Label', lang);
   return (
     <>
       <button

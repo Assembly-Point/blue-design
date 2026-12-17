@@ -54,7 +54,10 @@ export function announce(
   const href = input.href;
   const open = input.onOpen ?? (href ? () => window.location.assign(href) : null);
   const count = input.count ?? 1;
-  const title = count > 1 ? `${input.title}, ${count} ${msg('times', currentLang())}` : input.title;
+  const title =
+    count > 1
+      ? `${input.title}, ${count} ${msg('Feedback.Toast.Times.Label', currentLang())}`
+      : input.title;
   toast.show({
     level,
     title,
