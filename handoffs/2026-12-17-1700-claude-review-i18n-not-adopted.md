@@ -13,6 +13,7 @@ Second monitor review (no code written by the reviewer). Alex: French and Englis
 - `scripts/check.mjs` only validates `site/roadmap.json`; it checks nothing about code quality, i18n, meta or scrollbars.
 - None of the first-review handoffs (`2026-12-17-1600-claude-review-*`) were started: new commits since were features (shell, meta, assistant, commands, feedback). Fix before the surface grows further.
 ## Plan
+
 - [x] (ad0c6c3) Make `@apds/i18n` the only catalog system: every package declares `defineMessages`/`defineNested` catalogs registered with `registerCatalog`; `tokens/messages.ts`, `shell/messages.ts` and the `pick` tables are gone. Packages import `@apds/i18n/core`; `LanguageSwitcher` moved to `@apds/ui` so i18n sits at layer -1 (under tokens)
 - [x] (ec28806, 6369b68) data, feedback, ui, shell, systems done; `charts` and `three` (31 literals) are in `scripts/check-i18n.baseline.json` and must be fixed next. Every user-facing string, placeholder, aria-label and title goes through `t()`; add a Biome/grep check that fails on JSX text literals and on `placeholder="..."`/`aria-label="..."` literals in packages
 - [x] (6369b68) `packages/i18n/src/catalogs.test.ts`: for every registered catalog, fr and en have identical keys and identical placeholders (`placeholders()` exists already)
@@ -25,5 +26,6 @@ Second monitor review (no code written by the reviewer). Alex: French and Englis
 No package imports its own message table; i18n parity test and the literal-string check pass in CI.
 
 ## Progress
+
 Done 2026-12-17 in worktree wt-i18n. Left: translate `charts` and `three` literals, then run `node scripts/check-i18n.mjs --update`; non-i18n gate checks above.
 Retro: Perfect? no; Follow-up: charts and three literals, remaining gate checks.
