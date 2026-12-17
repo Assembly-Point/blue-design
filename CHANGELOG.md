@@ -3,6 +3,10 @@
 - Each page now has its own link preview (title, description, address, 1200 x 630 card and an installable web manifest), so a pasted link shows the right card. Philosophy, Systems and Vetos references are removed.
   fr: Chaque page a maintenant son propre aperçu de lien (titre, description, adresse, carte 1200 x 630 et manifeste web installable), pour qu'un lien collé affiche la bonne carte. Les références à Philosophie, Systèmes et Vetos sont retirées.
 
+## 2026-12-17
+
+- The footer now floats over the bottom of every page with a details panel (version, build time, commit, connection and each health check) and clickable version and status. Pages no longer scroll into empty space sideways, and the component catalogue no longer stretches past the screen.
+  fr: Le pied de page flotte maintenant en bas de chaque page avec un panneau de détails (version, date de compilation, révision, connexion et chaque vérification) et des éléments cliquables. Les pages ne défilent plus vers un espace vide sur le côté, et le catalogue des composants ne dépasse plus l'écran.
 - French: the Shell and feedback labels Today, Just now and Delete confirmations use typographic apostrophes and Québec spacing; the page titles of the home page, Tests, Brand, Credits and Licenses are now in French.
   fr: Le français : les libellés Aujourd’hui, À l’instant et les confirmations de suppression ont les apostrophes typographiques et l’espacement québécois ; les titres de la page d’accueil, Tests, Marque, Crédits et Licences sont maintenant en français.
 - New Inputs page in the demo: a live keyboard, mouse and trackpad, touch and pinch, pen pressure, gamepad, clipboard and device sensors, with the camera and microphone linked.
