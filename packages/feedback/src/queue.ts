@@ -1,3 +1,17 @@
+/**
+ * queue.ts: the list of actions made while offline, waiting to be sent in order.
+ *
+ * Where it lives: packages/feedback. Offline-first apps save each change locally, put the
+ * action in this queue, and replay it when the connection returns. Offline.tsx shows the count.
+ *
+ * What it gives you: createPendingQueue<T>(initial) returns add(item), count() and
+ * flush(send), plus getState() and subscribe() so React can follow it. flush runs send for each
+ * item in order and returns how many succeeded.
+ *
+ * Worth knowing: flush stops at the first failure and keeps that item and everything after it,
+ * so nothing is lost and the order of changes is preserved. Make send idempotent (safe to run
+ * twice) because a retry can resend an action that half-succeeded.
+ */
 export interface PendingQueue<T> {
   getState(): readonly T[];
   subscribe(fn: () => void): () => void;
