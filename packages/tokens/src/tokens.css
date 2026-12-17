@@ -160,21 +160,28 @@ body {
 }
 
 /* Light/dark/skin switch: colours ease for a moment instead of snapping (class set by the theme store) */
-.ap-theme-fade,
-.ap-theme-fade *,
-.ap-theme-fade *::before,
-.ap-theme-fade *::after {
+/* Own duration (the store removes the class after 600 ms, so keep this below that). The extra
+   specificity beats the economy and balanced rules in adaptive.css: one short colour fade is cheap. */
+:root {
+  --ap-theme-fade-dur: 500ms;
+}
+html.ap-theme-fade[data-skin],
+html.ap-theme-fade[data-skin] *,
+html.ap-theme-fade[data-skin] *::before,
+html.ap-theme-fade[data-skin] *::after {
   transition:
-    background-color var(--ap-dur-slow) ease,
-    color var(--ap-dur-slow) ease,
-    border-color var(--ap-dur-slow) ease,
-    fill var(--ap-dur-slow) ease,
-    stroke var(--ap-dur-slow) ease,
-    box-shadow var(--ap-dur-slow) ease !important;
+    background-color var(--ap-theme-fade-dur) ease,
+    color var(--ap-theme-fade-dur) ease,
+    border-color var(--ap-theme-fade-dur) ease,
+    fill var(--ap-theme-fade-dur) ease,
+    stroke var(--ap-theme-fade-dur) ease,
+    box-shadow var(--ap-theme-fade-dur) ease !important;
+  transition-delay: 0s !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --ap-theme-fade-dur: 0ms;
     --ap-dur-fast: 0ms;
     --ap-dur: 0ms;
     --ap-dur-slow: 0ms;

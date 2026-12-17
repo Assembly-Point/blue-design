@@ -55,7 +55,7 @@ export interface ThemeTarget {
 }
 
 const FADE_CLASS = 'ap-theme-fade';
-const FADE_MS = 400;
+const FADE_MS = 600; // must exceed --ap-theme-fade-dur, or removing the class cuts the fade short
 
 /** Adds a short-lived class so every colour change eases (see tokens.css), then removes it. */
 function fadeTheme(target: ThemeTarget): void {
