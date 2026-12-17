@@ -26,7 +26,7 @@ import { Layout } from './Layout';
 import { Magic } from './Magic';
 import { Microphone } from './Microphone';
 import { NotFound } from './NotFound';
-import { OnboardingSettingsPage } from './Onboarding';
+import { OnboardingPage, OnboardingSettingsPage } from './Onboarding';
 import { Components, Elements } from './pages';
 import { Roadmap } from './Roadmap';
 import { SectionPage } from './SectionPage';
@@ -61,6 +61,9 @@ const routeTree = rootRoute.addChildren([
   page('/settings/audio', () => <AudioSettingsPage />),
   page('/settings/experimental', LabsSettingsPage),
   page('/about/developer', DeveloperToolsPage),
+  page('/onboarding', () => <OnboardingPage step={0} />),
+  page('/onboarding/theme', () => <OnboardingPage step={1} />),
+  page('/onboarding/tour', () => <OnboardingPage step={2} />),
   page('/settings/onboarding', () => <OnboardingSettingsPage />),
   page('/wiki', Wiki),
   page('/docs', Docs),
