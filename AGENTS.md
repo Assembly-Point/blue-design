@@ -119,7 +119,7 @@ I paste each command into a fresh PowerShell window, so every command:
 ## This project
 
 - **What it is:** Assembly Point Design System (APDS): one TypeScript web-component framework, wiki and drag-and-drop builder that every app (Folding, Hexalt, Storage, Blue List, Chess, Autobots, vvd-*) reuses. Live at https://alderoberge.com/design.
-- **Layers:** Philosophy, Elements (circle, square, triangle, text, icon), Components, Systems. Each component ships several variants; the agent picks the best one itself and removes the rest, there is no review page (Alex, 2026-12-17).
+- **Layers:** Elements (circle, square, triangle, text, icon), Components. Each component ships several variants; the agent picks the best one itself and removes the rest, there is no review page (Alex, 2026-12-17).
 - **Stack (decided 2026-12-17, Alex):** React + Vite + Tailwind CSS (TypeScript only); Hono on Cloudflare Workers for the API (Zod validation, OpenAPI with Scalar at /api/docs, OpenTelemetry); D1 + Drizzle, KV, R2; TanStack Query (server data) + Zustand (client state); TanStack Router; Three.js via React Three Fiber and drei for 3D; Vitest + Playwright; Biome for lint and format; GitHub Actions CI. Electron only if a desktop app is required. FastAPI only for Python-only work.
 - **Layout:** `packages/ui` (tokens, Tailwind preset, components), `apps/site` (wiki at /design), `apps/demo` (all-features demo at /design/demo, also the test bed), `worker/` (Hono API at /design/api).
 - **Principles baked in:** Workers first class; async everywhere; client-side prediction with server reconciliation; offline-first local storage; notifications; fuzzy search; icons on every button; popups over page changes.
