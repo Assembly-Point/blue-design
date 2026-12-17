@@ -1,5 +1,7 @@
 # Changelog
 
+- The Appearance settings now show the selected option clearly: each choice sits on a track, and the chosen one is a solid green pill, in every skin, light and dark.
+  fr: Les réglages d’apparence montrent maintenant clairement l’option choisie : chaque choix repose sur une piste, et celui qui est retenu est une pastille verte pleine, dans chaque style, en clair et en sombre.
 - New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
   fr: Nouvelles pièces communes de formulaire et de retour : une case à cocher, un champ de texte multiligne avec compteur de caractères, une alerte en quatre tons et un squelette de chargement.
 
