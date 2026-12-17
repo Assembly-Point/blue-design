@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Spinners are calmer: they no longer chase or run from the cursor. Rings spin faster as it nears, equalizer bars lean toward it, the bouncing ball jumps where it points, and a click kicks any spinner; the heart stays big and still on hover and pumps on click.
+  fr: Les indicateurs de chargement sont plus calmes : ils ne poursuivent ni ne fuient plus le curseur. Les anneaux accélèrent à son approche, les barres de l’égaliseur se penchent vers lui, la balle rebondit à l’endroit visé et un clic donne une impulsion; le cœur reste gros et immobile au survol et bat au clic.
 - Entity data can now sync: local edits are recorded as upserts and removes, and a batch of changes is applied with full validation (a bad change leaves the data untouched).
   fr: Les données d’entités peuvent maintenant se synchroniser : les modifications locales sont enregistrées (ajouts, mises à jour, suppressions) et un lot de changements s'applique avec validation complète (un changement invalide laisse les données intactes).
 - First-run onboarding: welcome, language, appearance and a closing step (fr and en), opened once per session until finished or skipped; the splash bar can show known progress and stays static under reduced motion.
