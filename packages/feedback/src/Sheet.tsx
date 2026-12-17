@@ -1,0 +1,78 @@
+import { X } from 'lucide-react';
+import { type ReactNode, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { useBackToClose, useFocusRestore, useFocusTrap } from './hooks';
+import { Btn, cx, surface } from './ui';
+
+export interface SheetProps {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+  /** `bottom` slides up on phones, `centered` is a classic dialog. */
+  placement?: 'bottom' | 'centered';
+  /** Close on the browser Back button. Default true. */
+  backToClose?: boolean;
+}
+
+/** Overlay with focus moved in, Tab trapped, Escape and Back closing, focus restored to the opener. */
+export function Sheet({
+  open,
+  onClose,
+  title,
+  children,
+  placement = 'bottom',
+  backToClose = true,
+}: SheetProps) {
+  const panel = useRef<HTMLDivElement>(null);
+  useBackToClose(open && backToClose, onClose);
+  useFocusRestore(open, panel);
+  useFocusTrap(open, panel);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+  if (!open) return null;
+  return createPortal(
+    <div
+      className={cx(
+        'fixed inset-0 z-50 flex justify-center bg-black/40',
+        placement === 'bottom' ? 'items-end sm:items-center' : 'items-center',
+      )}
+    >
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close"
+        className="absolute inset-0 cursor-default"
+        onClick={onClose}
+      />
+      <div
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className={cx(
+          surface,
+          'relative w-full max-w-md p-4 shadow-2xl',
+          placement === 'bottom' ? 'rounded-t-2xl sm:rounded-2xl' : 'mx-3 rounded-2xl',
+        )}
+      >
+        <div className="mb-3 flex items-center gap-2">
+          <h2 className="flex-1 text-base font-semibold">{title}</h2>
+          <Btn
+            iconOnly
+            aria-label="Close"
+            icon={<X className="size-4" aria-hidden />}
+            onClick={onClose}
+            className="border-transparent"
+          />
+        </div>
+        {children}
+      </div>
+    </div>,
+    document.body,
+  );
+}
