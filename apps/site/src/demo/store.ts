@@ -1,11 +1,18 @@
 import { createItemSync, watchOnline } from '@apds/core';
 import { announce } from '@apds/feedback';
+import { currentLocale, translate } from '@apds/i18n/core';
 import { useStore } from 'zustand';
+import { messages } from './catalog.demos';
 
 /** One offline-first list for the whole demo. Persisted on this device under apds:demo-items. */
 export const itemsStore = createItemSync({
   name: 'demo-items',
-  onRejected: (message) => announce({ level: 'error', title: 'Change rolled back', body: message }),
+  onRejected: (message) =>
+    announce({
+      level: 'error',
+      title: translate(messages, currentLocale(), 'Demo.Store.Rollback.Title'),
+      body: message,
+    }),
 });
 
 // Follow the browser's real online/offline events too.

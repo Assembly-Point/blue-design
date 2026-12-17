@@ -12,6 +12,7 @@
  * themselves, never this file.
  */
 import { OrbitControls } from '@react-three/drei';
+import { useT } from '../catalog';
 import { DotHero, FoldCardHero, HexTerrainHero } from '../heroes';
 import { MapExtrusion } from '../MapExtrusion';
 import { Pickable, PickerProvider } from '../Picker';
@@ -28,7 +29,7 @@ export function SceneDemo({ stats }: { stats?: boolean }) {
       <Scene
         displayLayers
         stats={stats}
-        label="Assembly Point dot"
+        label="Assembly Point dot" // i18n-ignore
         camera={{ position: [0, 3, 8], fov: 45 }}
       >
         <DotHero rings={2} />
@@ -98,9 +99,14 @@ const SHAPES: { id: string; pos: [number, number, number]; geo: 'box' | 'sphere'
 ];
 
 export function PickerDemo({ gizmo }: { gizmo: boolean }) {
+  const t = useT();
   return (
     <div style={frame(320)}>
-      <Scene displayLayers label="Picker" camera={{ position: [0, 3, 6], fov: 45 }}>
+      <Scene
+        displayLayers
+        label={t('Three.Demo.Picker.Label')}
+        camera={{ position: [0, 3, 6], fov: 45 }}
+      >
         <OrbitControls makeDefault enableDamping />
         <StudioFloor y={0} radius={9} kind="floor" />
         <PickerProvider>

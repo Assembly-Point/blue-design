@@ -16,6 +16,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { DisplayLayerApplier } from './applyLayers';
+import { useT } from './catalog';
 import { DisplayLayerBar } from './DisplayLayerBar';
 import {
   type DisplayLayers,
@@ -133,6 +134,7 @@ export function Scene({
   const inView = useInView(host);
   const [generation, setGeneration] = useState(0);
   const [lost, setLost] = useState(false);
+  const t = useT();
   const [perf, setPerf] = useStatsState();
 
   const onCreated = useCallback(({ gl }: { gl: { domElement: HTMLCanvasElement } }) => {
@@ -221,7 +223,7 @@ export function Scene({
             font: '13px system-ui, sans-serif',
           }}
         >
-          Restoring the 3D view
+          {t('Three.Scene.Restoring.Loading')}
         </div>
       )}
     </div>

@@ -12,6 +12,8 @@
 import { Button, Dialog, Slider, Switch } from '@apds/ui';
 import { AppWindow, ExternalLink, SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
+import { usePagesT } from './catalog.pages';
+import { useSiteT } from './i18n';
 
 const PACKAGES = [
   {
@@ -57,44 +59,46 @@ const PACKAGES = [
 ] as const;
 
 export function ComponentGallery() {
+  const t = usePagesT();
+  const site = useSiteT();
   const [on, setOn] = useState(true);
   const [volume, setVolume] = useState(60);
   const [open, setOpen] = useState(false);
   return (
     <>
-      <h2 className="mt-9 mb-2.5 text-xl font-semibold">More controls, live</h2>
+      <h2 className="mt-9 mb-2.5 text-xl font-semibold">{t('Site.Gallery.Controls.Title')}</h2>
       <div className="flex flex-wrap items-center gap-6 rounded-apds border border-line bg-panel p-5">
         <div className="flex items-center gap-2.5 text-sm">
-          <Switch checked={on} onChange={setOn} label="Switch" />
-          Switch
+          <Switch checked={on} onChange={setOn} label={t('Site.Gallery.Switch.Label')} />
+          {t('Site.Gallery.Switch.Label')}
         </div>
         <Slider
-          label="Slider"
+          label={t('Site.Gallery.Slider.Label')}
           icon={<SlidersHorizontal className="size-4" />}
           value={volume}
           onChange={setVolume}
           format={(v) => `${v} %`}
         />
         <Button icon={<AppWindow className="size-4" />} onClick={() => setOpen(true)}>
-          Open a popup
+          {t('Site.Gallery.Popup.Open.Action')}
         </Button>
       </div>
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        title="A popup"
+        title={t('Site.Gallery.Popup.Title')}
         footer={
           <>
-            <Button onClick={() => setOpen(false)}>Cancel</Button>
+            <Button onClick={() => setOpen(false)}>{t('Site.Gallery.Popup.Cancel.Action')}</Button>
             <Button variant="primary" onClick={() => setOpen(false)}>
-              Done
+              {site('Site.Panel.Done.Action')}
             </Button>
           </>
         }
       >
-        The primary action is last, on the right.
+        {t('Site.Gallery.Popup.Description')}
       </Dialog>
-      <h2 className="mt-9 mb-2.5 text-xl font-semibold">Where each component lives</h2>
+      <h2 className="mt-9 mb-2.5 text-xl font-semibold">{t('Site.Gallery.Packages.Title')}</h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3.5">
         {PACKAGES.map((p) => (
           <article key={p.pkg} className="rounded-apds border border-line bg-panel p-4">
@@ -107,7 +111,7 @@ export function ComponentGallery() {
               href={p.demo}
             >
               <ExternalLink className="size-4" aria-hidden />
-              Run it in the demo
+              {t('Site.Gallery.Demo.Action')}
             </a>
           </article>
         ))}
