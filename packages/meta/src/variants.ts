@@ -1,3 +1,16 @@
+/**
+ * variants.ts: the share-card designs (poster, panel, centred...) the wiki shows and the Vetos page reviews.
+ *
+ * Where it lives: packages/meta, next to card.ts. Each variant is one way of laying out the 1200 x 630 card.
+ * The wiki previews them as React components, and route.ts uses the default one when a page does not choose.
+ *
+ * What it gives you: `variants` lists each card design with an id, a name, a React preview component and the
+ * render function that makes the SVG. defaultVariantId is 'poster', the card used when nothing else is set.
+ * darkSkin is re-exported for the previews.
+ *
+ * Worth knowing: a new layout is a new entry here, so it shows up in the wiki and can be vetoed like any other
+ * variant. Keep the text short and inside the card's margins.
+ */
 import { createElement, type ReactElement } from 'react';
 import { type CardTokens, darkSkin, renderCentered, renderPanel, renderPoster } from './card.js';
 

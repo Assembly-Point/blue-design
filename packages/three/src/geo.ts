@@ -1,4 +1,17 @@
-/** Pure geometry helpers: hex grid, terrain height, fold angle, GeoJSON-like projection. */
+/**
+ * geo.ts: pure maths behind the 3D shapes (hex grids, terrain, folds, map projection).
+ *
+ * Where it lives: packages/three. The hero visuals (heroes.tsx) and the relief map (MapExtrusion.tsx)
+ * call these helpers. Nothing here touches WebGL or the DOM, so the file is unit tested in geo.test.ts.
+ *
+ * What it gives you: hexPatch(radius) and hexCount(radius) lay out a hexagonal grid of cells,
+ * terrainHeight(x, z, t) gives a smooth, animated ground height, foldAngle(t) returns the angle of a
+ * folding card over time, and the projection helpers turn GeoJSON-like rings (Ring) into flat
+ * coordinates. SAMPLE_REGIONS is a small built-in dataset for demos.
+ *
+ * Worth knowing: keep these functions pure. Animations pass a time value in, so the same inputs
+ * always give the same shape, which is what makes them testable.
+ */
 
 export interface HexCell {
   q: number;

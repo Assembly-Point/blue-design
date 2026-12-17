@@ -1,4 +1,17 @@
-/** Procedural PBR textures: a seeded height field becomes albedo, normal and roughness maps. No files, no network. */
+/**
+ * textures.ts: the surface textures of the 3D scenes, drawn in code so no image file is downloaded.
+ *
+ * Where it lives: packages/three. usePbr.ts calls it for each surface, StudioFloor and the showcases
+ * show the results. Everything runs in the browser from a seed.
+ *
+ * What it gives you: heightField(size, kind, seed) makes a bumpy height map for a surface kind (floor,
+ * brushed, paper, tiles). From it, heightToNormal, heightToRoughness and heightToAlbedo make the three
+ * PBR maps a material needs, and createPbrMaps packs them into textures. mulberry32(seed) is the small
+ * seeded random generator that keeps the same seed giving the same surface.
+ *
+ * Worth knowing: the same seed always gives the same texture, so a scene looks identical on every visit.
+ * Dispose the textures when a component unmounts (usePbr does this for you) or GPU memory will grow.
+ */
 import {
   CanvasTexture,
   LinearMipmapLinearFilter,

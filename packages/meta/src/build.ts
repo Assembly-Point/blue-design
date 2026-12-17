@@ -1,3 +1,18 @@
+/**
+ * build.ts: turns a page's metadata into the full list of head tags for a link preview.
+ *
+ * Where it lives: packages/meta, the core of the link-preview system. Every app and shareable page
+ * passes its title, description and image here, and gets back the og: and twitter: tags a social
+ * network reads.
+ *
+ * What it gives you: formatTitle(app, page) writes the house title "App name · Page" (or just the app
+ * name on the landing page). buildMeta(input) validates the input with metaSchema (schema.ts) and returns
+ * the tags: title, description, url, site_name, locale, the og:image with its size and alt text, and
+ * twitter:card set to summary_large_image.
+ *
+ * Worth knowing: buildMeta validates first, so a bad locale or a missing image fails loudly in the build
+ * instead of shipping an empty preview. Every app must provide the same fields, which is the APDS rule.
+ */
 import { type HeadTag, type MetaData, type MetaInput, metaSchema } from './schema.js';
 
 /** House title format: "App name · Page"; the landing page is the app name alone. */
