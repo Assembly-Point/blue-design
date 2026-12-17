@@ -80,7 +80,7 @@ export const autoMessages = {
       skipped: 'Skipped',
     } as Record<StepStatus, string>,
   },
-} as const;
+};
 
 const CAT: Record<NodeCategory, { color: string; icon: React.ReactNode }> = {
   trigger: { color: '#8270db', icon: <Zap size={16} /> },
@@ -239,9 +239,10 @@ export function WorkflowGraph(p: WorkflowEditorProps) {
   const w = useWiring(p);
   const lv = levels(p.workflow);
   const pos = new Map<string, { x: number; y: number }>();
-  lv.forEach((ids, i) =>
-    ids.forEach((id, j) => pos.set(id, { x: 16 + i * (W + 40), y: 16 + j * (H + 24) })),
-  );
+  for (const [i, ids] of lv.entries()) {
+    for (const [j, id] of ids.entries())
+      pos.set(id, { x: 16 + i * (W + 40), y: 16 + j * (H + 24) });
+  }
   const width = 32 + lv.length * (W + 40);
   const height = 32 + Math.max(1, ...lv.map((l) => l.length)) * (H + 24);
   return (
@@ -262,7 +263,7 @@ export function WorkflowGraph(p: WorkflowEditorProps) {
         )}
       </header>
       <ErrorLine error={w.error} lang={lang} />
-      <svg width={width} height={height} role="group" aria-label={p.workflow.name}>
+      <svg width={width} height={height} aria-label={p.workflow.name}>
         {p.workflow.edges.map((e) => {
           const a = pos.get(e.from);
           const b = pos.get(e.to);

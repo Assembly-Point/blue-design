@@ -77,7 +77,7 @@ export function Btn({ icon, primary, pressed, children, style, ...rest }: BtnPro
 export type Lang = 'fr' | 'en';
 
 /** Pick a message set: `pick(msgs, lang).key`. */
-export function pick<T extends Record<string, string>>(m: { fr: T; en: T }, lang: Lang): T {
+export function pick<T>(m: { fr: T; en: T }, lang: Lang): T {
   return m[lang] ?? m.en;
 }
 
