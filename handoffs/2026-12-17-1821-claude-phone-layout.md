@@ -1,9 +1,11 @@
 # Phone layout: bottom bar, 44 px targets, bottom sheets
 
 ## Asked
+
 Perfect phone layout of the site and demo (375x812, 812x375, 360x640): bottom nav with More sheet, 44 px touch targets, no horizontal overflow, popups as bottom sheets.
 
 ## Plan
+
 - [x] Mount MobileNav in apps/site Layout (pinned: Elements, Components, Roadmap, Wiki; rest in More)
 - [x] Bottom bar CSS: fixed, hidden from 768 px up
 - [x] Body padding for the bar and safe-area inset
@@ -14,15 +16,18 @@ Perfect phone layout of the site and demo (375x812, 812x375, 360x640): bottom na
 - [ ] npx vitest run and biome on touched packages (blocked, see Retro)
 
 ## Decisions
+
 - Landscape 812x375 is at md width, so the desktop side panel (already a collapsible rail) serves as the nav. No separate landscape bar.
 - Hamburger drawer kept; the bar complements it.
 
 ## Files touched
+
 - apps/site/src/Layout.tsx, apps/site/src/Onboarding.tsx
 - packages/shell/src/shell.css, packages/ui/src/responsive.css, packages/adaptive/src/adaptive.css
 - CHANGELOG.md
 
 ## Changelog line
+
 On a phone the site has a bottom bar (Elements, Components, Roadmap, Wiki and More), popups rise as bottom sheets, and buttons, links, switches and checkboxes are at least 44 px to tap.
 
 fr: Sur téléphone, le site a maintenant une barre du bas (Éléments, Composants, Feuille de route, Wiki et Plus), les fenêtres montent du bas de l’écran, et les boutons, liens, interrupteurs et cases font au moins 44 px pour le toucher.
