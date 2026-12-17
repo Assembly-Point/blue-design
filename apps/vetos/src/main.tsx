@@ -21,6 +21,7 @@ if (root) {
     <StrictMode>
       <App />
       <ToastHost />
+      <BlueLightFilter />
     </StrictMode>,
   );
 }

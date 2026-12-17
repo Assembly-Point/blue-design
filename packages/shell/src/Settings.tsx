@@ -21,10 +21,14 @@ import {
   Info,
   Keyboard,
   Languages,
+  Music,
   Palette,
+  RotateCcw,
   Search,
+  ShieldCheck,
   Terminal,
   Trash2,
+  UserRound,
 } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useMemo, useRef, useState } from 'react';
 import { About, type AboutProps } from './About';
@@ -35,6 +39,7 @@ import { useFlags } from './flags';
 import { type Lang, type MsgKey, useT } from './messages';
 import { Btn, Row, Switch } from './parts';
 import {
+  availableSections,
   nextIndex,
   SECTION_IDS,
   type SectionId,
@@ -53,6 +58,9 @@ const ICONS: Record<SectionId, ReactNode> = {
   experimental: <FlaskConical size={16} />,
   debug: <Bug size={16} />,
   about: <Info size={16} />,
+  profile: <UserRound size={16} />,
+  audio: <Music size={16} />,
+  security: <ShieldCheck size={16} />,
 };
 
 export interface SettingsProps {
@@ -65,6 +73,11 @@ export interface SettingsProps {
   shortcuts?: { action: string; keys: string }[];
   exportSources?: readonly DataSource[];
   wipe?: WipeTargets;
+  /** App-supplied content. Replaces a built-in section, or adds one (profile, audio, security). */
+  extra?: Partial<Record<SectionId, ReactNode>>;
+  /** Sections that get a "reset this section" button. */
+  resettable?: readonly SectionId[];
+  onReset?: (s: SectionId) => void;
 }
 
 /** Index that feeds the search box. Labels come from the same messages as the UI. */
@@ -79,6 +92,9 @@ export function settingsIndex(t: (k: MsgKey) => string): SettingEntry[] {
     },
     { id: 'language', section: 'language', label: t('language'), keywords: 'français english' },
     { id: 'shortcuts', section: 'shortcuts', label: t('shortcuts'), keywords: 'keyboard clavier' },
+    { id: 'profile', section: 'profile', label: t('profile'), keywords: 'name nom avatar' },
+    { id: 'audio', section: 'audio', label: t('audio'), keywords: 'sound son volume music musique' },
+    { id: 'security', section: 'security', label: t('security'), keywords: 'session sign out' },
     { id: 'export', section: 'data', label: t('exportAll'), keywords: 'backup json' },
     { id: 'delete', section: 'data', label: t('deleteAll'), keywords: 'erase effacer' },
     { id: 'experimental', section: 'experimental', label: t('experimentalSwitch') },
@@ -93,7 +109,13 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
   const [flags, setFlag] = useFlags();
   const [exp, setExp] = useState(false);
   const [del, setDel] = useState(false);
+  const custom = p.extra?.[id];
+  if (custom !== undefined) return custom;
   switch (id) {
+    case 'profile':
+    case 'audio':
+    case 'security':
+      return null;
     case 'appearance':
       return <ThemePicker variant="list" locale={p.lang} />;
     case 'performance':

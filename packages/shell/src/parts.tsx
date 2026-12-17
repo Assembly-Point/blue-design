@@ -6,6 +6,7 @@
  * What it implements: Btn (a button that always has an icon, with an optional label and the danger
  * or primary tone), Switch (an on/off control that is a real switch for assistive tech), and Row
  * (a labelled line with an icon and a control on the right, used in lists of settings).
+ * The Settings window, About and SecurityPanel all import these parts.
  * Gotcha: Btn is for icon-led actions. Icon-only buttons must set aria-label, as its prop note says.
  */
 import type { ButtonHTMLAttributes, ReactNode } from 'react';

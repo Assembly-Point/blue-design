@@ -6,10 +6,10 @@
  * apps supply only their content and the layout rules stay the same across the suite.
  * What it implements: AppShell lays out the regions from its props (title, topActions, sidebar,
  * inspector, dock, mobileNav, children). The sidebar, inspector and dock resize by dragging or by
- * arrow keys, and the size is remembered (the maths is in layout-math.ts). On a phone the rails
- * collapse and the mobileNav takes over. Widget is a small card for dashboard tiles that switches
- * between a compact and an expanded form based on its width.
- * Gotcha: a region passed as undefined is not drawn at all, so its space goes back to the content.
+ * arrow keys (useResize; the size maths is in layout-math.ts). Widget is a small card for
+ * dashboard tiles, with a compact or expanded size chosen from its width (sizeForWidth).
+ * Gotcha: the resize handles are keyboard accessible and report their value to assistive tech,
+ * so keep each rail's min and max sensible.
  */
 import { Maximize2, Menu, Minimize2, PanelBottom, PanelRight } from 'lucide-react';
 import {

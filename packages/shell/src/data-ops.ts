@@ -7,7 +7,7 @@
  * What it implements: DataSource (a named reader for one part of the app's data), buildExport (reads
  * every source into one JSON object, and records a failing source as an error message instead of
  * stopping), deleteIndexedDb (resolves once the browser reports the database is gone), and wipeAll
- * (clears each target the app lists: local storage keys, IndexedDB databases and so on).
+ * (clears the targets described by WipeTargets).
  * Gotcha: a failing source is written into the export rather than aborting it, so one broken
  * part never costs the user the rest of their data.
  */
