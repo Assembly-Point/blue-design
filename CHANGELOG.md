@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Accessibility pass on every page: the language and search buttons are announced with their visible text, a few low-contrast labels and links are darker or underlined, and code blocks and the builder canvas can be scrolled with the keyboard.
+  fr: Passe d’accessibilité sur toutes les pages : les boutons de langue et de recherche sont annoncés avec leur texte visible, quelques libellés et liens peu contrastés sont plus foncés ou soulignés, et les blocs de code et le canevas du générateur défilent au clavier.
 
 - Your saved settings, layouts and offline copies now go through one storage layer, so Export all my data and Delete all my data cover everything the app keeps on this device, including new features. A full or blocked browser storage no longer loses a setting for the session.
   fr: Vos réglages, mises en page et copies hors ligne passent maintenant par une seule couche de stockage : Exporter toutes mes données et Supprimer toutes mes données couvrent tout ce que l’application garde sur cet appareil, y compris les nouvelles fonctions. Un stockage plein ou bloqué ne fait plus perdre un réglage pendant la session.

@@ -90,7 +90,8 @@ export function LanguageSwitcher({ variant = 'toggle', className }: LanguageSwit
       icon={<Languages className="size-4" aria-hidden />}
       onClick={() => setLocale(other)}
       lang={other}
-      aria-label={t('switcher.switchTo', { language: name(other) })}
+      // The accessible name must contain the visible text (WCAG 2.5.3), so the short code leads the label.
+      aria-label={`${short(other)}: ${t('switcher.switchTo', { language: name(other) })}`}
     >
       {short(other)}
     </Button>

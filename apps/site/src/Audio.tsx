@@ -26,7 +26,11 @@ const H2 = ({ children }: { children: ReactNode }) => (
   <h2 className="mt-9 mb-2.5 text-xl font-semibold">{children}</h2>
 );
 const Code = ({ children }: { children: string }) => (
-  <pre className="m-0 overflow-auto rounded-apds-sm border border-line bg-panel p-3 font-mono text-xs leading-relaxed">
+  <pre
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable code block must be reachable by keyboard
+    tabIndex={0}
+    className="m-0 overflow-auto rounded-apds-sm border border-line bg-panel p-3 font-mono text-xs leading-relaxed"
+  >
     {children}
   </pre>
 );

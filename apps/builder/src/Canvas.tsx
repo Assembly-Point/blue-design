@@ -273,7 +273,15 @@ export function Canvas({ onContextMenu }: Props) {
   const width = DEVICES[device];
 
   return (
-    <div className="ab-stage" onPointerDown={(e) => e.target === e.currentTarget && select(null)}>
+    // biome-ignore lint/a11y/noStaticElementInteractions: pointer click on the empty stage clears the selection
+    <div
+      className="ab-stage"
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: the stage scrolls on small screens, so it must be keyboard reachable
+      tabIndex={0}
+      aria-label="Canvas area"
+      role="group"
+      onPointerDown={(e) => e.target === e.currentTarget && select(null)}
+    >
       <div className="ab-frame-wrap" style={{ width }} data-testid="frame-wrap">
         {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: pointer-driven design surface, keyboard handled globally */}
         <div
