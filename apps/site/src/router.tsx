@@ -25,9 +25,12 @@ import { Magic } from './Magic';
 import { NotFound } from './NotFound';
 import { Components, Elements } from './pages';
 import { Roadmap } from './Roadmap';
+import { SectionPage } from './SectionPage';
 import { Status } from './Status';
 import { Tests } from './TestsPage';
 import { Urls } from './Urls';
+
+const SECTION_IDS = ['design', 'layers', 'reference', 'project', 'help', 'settings'];
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });
 
@@ -55,6 +58,7 @@ const routeTree = rootRoute.addChildren([
   page('/docs', Docs),
   page('/blog', Blog),
   page('/blog/$slug', BlogPostPage),
+  ...SECTION_IDS.map((id) => page(`/section/${id}`, () => <SectionPage id={id} />)),
   ...demoRoutes(rootRoute),
   ...ALL_TOPICS.map((topic) => page(`/${topicPath(topic)}`, () => <TopicPage topic={topic} />)),
 ]);

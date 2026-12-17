@@ -1,4 +1,7 @@
 # Changelog
+- Every side panel folder is now a page: click it to see its contents as cards and unfold it.
+  fr: Chaque dossier du panneau latéral est maintenant une page : un clic affiche son contenu en cartes et le déplie.
+
 
 - The Philosophy and Systems pages are gone: the Components page shows the live components, and system progress (with its progress bars) now lives on the Roadmap. Old links still work.
   fr: Les pages Philosophie et Systèmes n’existent plus : la page Composants montre les composants en direct, et l’avancement des systèmes (avec ses barres) est maintenant dans la feuille de route. Les anciens liens fonctionnent toujours.
