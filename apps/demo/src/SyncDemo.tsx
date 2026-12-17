@@ -243,6 +243,8 @@ export function SyncDemo() {
         {lastError && <span className="text-bad">{lastError}</span>}
       </div>
 
+      <SaveBackup />
+
       <form onSubmit={submit} className="flex flex-wrap items-start gap-2 sm:flex-nowrap">
         <Input
           className="flex-1"

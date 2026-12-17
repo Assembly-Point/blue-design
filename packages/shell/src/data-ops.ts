@@ -1,3 +1,16 @@
+/**
+ * data-ops.ts: the logic behind "export all my data" and "delete all my data".
+ *
+ * Context: users own their data in an APDS app, and the Data section of Settings lets them take it
+ * out or wipe it. The dialogs in DataDialogs.tsx call the functions here, so the rules can be
+ * tested without the screen.
+ * What it implements: DataSource (a named reader for one part of the app's data), buildExport (reads
+ * every source into one JSON object, and records a failing source as an error message instead of
+ * stopping), deleteIndexedDb (resolves once the browser reports the database is gone), and wipeAll
+ * (clears each target the app lists: local storage keys, IndexedDB databases and so on).
+ * Gotcha: a failing source is written into the export rather than aborting it, so one broken
+ * part never costs the user the rest of their data.
+ */
 export interface DataSource {
   /** Shown in the export file and the delete confirmation. */
   name: string;

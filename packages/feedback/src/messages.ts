@@ -42,6 +42,30 @@ export const MSG = {
   dismissAll: { fr: 'Tout fermer', en: 'Dismiss all' },
   more: { fr: 'de plus', en: 'more' },
   times: { fr: 'fois', en: 'times' },
+  pushLabel: { fr: 'Notifications système', en: 'System notifications' },
+  pushHint: {
+    fr: 'Recevoir une alerte même quand l’application est fermée.',
+    en: 'Get an alert even when the app is closed.',
+  },
+  pushOn: { fr: 'Activées', en: 'On' },
+  pushOff: { fr: 'Désactivées', en: 'Off' },
+  pushBusy: { fr: 'Un instant…', en: 'One moment…' },
+  pushDenied: {
+    fr: 'Bloquées. Autorisez-les dans les réglages du site du navigateur.',
+    en: 'Blocked. Allow them in the browser site settings.',
+  },
+  pushUnsupported: {
+    fr: 'Ce navigateur ne peut pas afficher de notifications système.',
+    en: 'This browser cannot show system notifications.',
+  },
+  pushUnconfigured: {
+    fr: 'Les notifications système ne sont pas encore configurées.',
+    en: 'System notifications are not set up yet.',
+  },
+  pushError: {
+    fr: 'Le réglage n’a pas pu être enregistré. Réessayez.',
+    en: 'The setting could not be saved. Try again.',
+  },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type MsgKey = keyof typeof MSG;

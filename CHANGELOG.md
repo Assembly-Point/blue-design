@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-12-17
+- Link previews: the Builder and Vetos now show a rich card (title, description, 1200 by 630 image) when pasted in Messenger, Facebook or X.
+  fr: Aperçus de liens : le Builder et Vetos affichent maintenant une carte riche (titre, description, image de 1200 sur 630) quand on les colle dans Messenger, Facebook ou X.
+- Builder toolbar, layer buttons, palette items and menus now show press and keyboard focus feedback.
+  fr: Les boutons du Builder (barre d'outils, calques, palette, menus) réagissent au clic et au clavier.
 - Particles: five occasion presets on the Magic page: balloons, streamers, petals, leaves and spooky.
   fr: Particules : cinq effets de circonstance sur la page Magic : ballons, serpentins, pétales, feuilles et sinistre.
 - Dev servers have a Live / Stable toggle (top right, `?stable=1`): Stable freezes hot reload and hides broken builds until you click Refresh.

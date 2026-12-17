@@ -1,6 +1,7 @@
 import '@apds/adaptive/adaptive.css';
 import { connectAdaptiveToFeedback, startAdaptive } from '@apds/adaptive';
 import { ToastHost } from '@apds/feedback';
+import { BlueLightFilter } from '@apds/tokens';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
