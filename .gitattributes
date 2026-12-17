@@ -1,4 +1,4 @@
-* text=auto
+* text=auto eol=lf
 CHANGELOG.md merge=union
 handoffs/LOG.md merge=union
 handoffs/OPEN.md merge=union
