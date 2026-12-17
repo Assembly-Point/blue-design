@@ -1,0 +1,1 @@
+{"dependencies":{},"exports":{".":"./src/index.ts"},"name":"@apds/three","peerDependencies":{"@react-three/drei":"*","@react-three/fiber":"*","react":"*","react-dom":"*","three":"*"},"private":true,"type":"module","version":"0.2.0"}
