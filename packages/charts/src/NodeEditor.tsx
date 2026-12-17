@@ -3,6 +3,7 @@ import { type ChartsMsgKey, useT } from './catalog';
 import {
   commit,
   connect,
+  copySelection,
   detailAt,
   fitView,
   type GNode,
@@ -12,10 +13,13 @@ import {
   NODE_W,
   nodeHeight,
   type PinRef,
+  pasteGraph,
   pinPos,
+  rectFromCorners,
   redo,
   removeEdge,
   removeNodes,
+  selectInRect,
   undo,
   wirePath,
 } from './graphModel';
@@ -51,8 +55,18 @@ export function NodeEditor({
   const g = hist.present;
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 });
-  const [sel, setSel] = useState<string | null>(null);
+  const [sel, setSel] = useState<Set<string>>(() => new Set());
   const [selEdge, setSelEdge] = useState<string | null>(null);
+  /** Shift-drag rubber band on empty canvas; `base` is the selection it adds to. */
+  const [marquee, setMarquee] = useState<{
+    x0: number;
+    y0: number;
+    x1: number;
+    y1: number;
+    base: Set<string>;
+  } | null>(null);
+  const clip = useRef<Graph | null>(null);
+  const pasteCount = useRef(0);
   const [pending, setPending] = useState<PinRef | null>(null);
   /** Last action message, kept as a catalog key so it follows the language. */
   const [msg, setMsg] = useState<ChartsMsgKey | null>(null);
@@ -96,9 +110,35 @@ export function NodeEditor({
   const del = () => {
     if (readOnly) return;
     if (selEdge) change(removeEdge(g, selEdge));
-    else if (sel) change(removeNodes(g, new Set([sel])));
-    setSel(null);
+    else if (sel.size) change(removeNodes(g, sel));
+    setSel(new Set());
     setSelEdge(null);
+  };
+  /** Stores the selection in the editor's clipboard; returns false when nothing is selected. */
+  const copy = () => {
+    if (!sel.size) return false;
+    clip.current = copySelection(g, sel);
+    return true;
+  };
+  /** Pastes the clipboard offset from where it was copied and selects the new nodes. */
+  const paste = (fromClip: Graph | null, offset = 24) => {
+    if (readOnly || !fromClip || fromClip.nodes.length === 0) return;
+    pasteCount.current += 1;
+    const stamp = `${Date.now().toString(36)}${pasteCount.current}`;
+    const r = pasteGraph(g, fromClip, offset, offset, (kind, i) => `${kind[0]}${stamp}_${i}`);
+    change(r.graph);
+    setSel(new Set(r.ids));
+    setSelEdge(null);
+  };
+  const selectNode = (id: string, additive: boolean) => {
+    setSelEdge(null);
+    setSel((s) => {
+      if (!additive) return s.has(id) && s.size > 1 ? s : new Set([id]);
+      const next = new Set(s);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   };
   const doUndo = () => {
     setHist(undo);
@@ -125,6 +165,11 @@ export function NodeEditor({
         canRedo={hist.future.length > 0}
         status={pending ? t('Charts.NodeEditor.Status.Pending') : msg ? t(msg) : ''}
       />
+      {!readOnly && (
+        <p className="text-xs text-[var(--ap-text-muted)]">
+          {t('Charts.NodeEditor.Shortcuts.Hint')}
+        </p>
+      )}
       <ZoomPan
         label={t('Charts.NodeEditor.Graph.Label')}
         zoomed
@@ -144,6 +189,22 @@ export function NodeEditor({
           if (e.key === 'Escape') {
             setPending(null);
             setWireTo(null);
+            setSel(new Set());
+            return true;
+          }
+          if (mod && k === 'a') {
+            setSel(new Set(g.nodes.map((n) => n.id)));
+            setSelEdge(null);
+            return true;
+          }
+          if (mod && (k === 'c' || k === 'd') && !readOnly) {
+            // Ctrl+D duplicates the selection without touching the clipboard.
+            if (k === 'c') copy();
+            else if (sel.size) paste(copySelection(g, sel), 24);
+            return true;
+          }
+          if (mod && k === 'v' && !readOnly) {
+            paste(clip.current);
             return true;
           }
           if (mod && !readOnly && (k === 'z' || k === 'y')) {
@@ -165,12 +226,31 @@ export function NodeEditor({
                 nodes: g.nodes.length,
                 wires: g.edges.length,
               })}
-              onPointerDown={() => {
-                setSel(null);
+              onPointerDown={(e) => {
+                if (e.shiftKey && !readOnly) {
+                  // Shift-drag on empty canvas draws a rubber band; plain drag still pans.
+                  e.stopPropagation();
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  const p = toWorld(e.clientX, e.clientY);
+                  setSelEdge(null);
+                  setMarquee({ x0: p.x, y0: p.y, x1: p.x, y1: p.y, base: new Set(sel) });
+                  return;
+                }
+                setSel(new Set());
                 setSelEdge(null);
               }}
-              onPointerMove={(e) => pending && setWireTo(toWorld(e.clientX, e.clientY))}
+              onPointerMove={(e) => {
+                if (marquee) {
+                  const p = toWorld(e.clientX, e.clientY);
+                  const r = rectFromCorners(marquee.x0, marquee.y0, p.x, p.y);
+                  setMarquee({ ...marquee, x1: p.x, y1: p.y });
+                  setSel(new Set([...marquee.base, ...selectInRect(g.nodes, r)]));
+                  return;
+                }
+                if (pending) setWireTo(toWorld(e.clientX, e.clientY));
+              }}
               onPointerUp={() => {
+                setMarquee(null);
                 setPending(null);
                 setWireTo(null);
               }}
@@ -204,7 +284,7 @@ export function NodeEditor({
                         onPointerDown={(ev) => {
                           ev.stopPropagation();
                           setSelEdge(e.id);
-                          setSel(null);
+                          setSel(new Set());
                         }}
                       />
                     </g>
@@ -222,9 +302,21 @@ export function NodeEditor({
                     strokeWidth={2 / view.k}
                   />
                 )}
+                {marquee && (
+                  <rect
+                    x={Math.min(marquee.x0, marquee.x1)}
+                    y={Math.min(marquee.y0, marquee.y1)}
+                    width={Math.abs(marquee.x1 - marquee.x0)}
+                    height={Math.abs(marquee.y1 - marquee.y0)}
+                    fill="var(--ap-accent)"
+                    fillOpacity={0.12}
+                    stroke="var(--ap-accent)"
+                    strokeWidth={1 / view.k}
+                  />
+                )}
                 {nodes.map((n) => {
                   const h = nodeHeight(n);
-                  const on = sel === n.id;
+                  const on = sel.has(n.id);
                   if (detail === 'dot')
                     return (
                       <circle
@@ -240,7 +332,7 @@ export function NodeEditor({
                         className="apc-focus"
                         onPointerDown={(ev) => {
                           ev.stopPropagation();
-                          setSel(n.id);
+                          selectNode(n.id, ev.shiftKey);
                         }}
                       />
                     );
@@ -257,12 +349,11 @@ export function NodeEditor({
                         outputs: n.outputs.length,
                       })}
                       className="apc-focus"
-                      onFocus={() => setSel(n.id)}
+                      onFocus={() => setSel(new Set([n.id]))}
                       onPointerDown={(ev) => {
                         ev.stopPropagation();
-                        setSel(n.id);
-                        setSelEdge(null);
-                        if (readOnly) return;
+                        selectNode(n.id, ev.shiftKey);
+                        if (ev.shiftKey || readOnly) return;
                         ev.currentTarget.setPointerCapture(ev.pointerId);
                         const start = toWorld(ev.clientX, ev.clientY);
                         setDrag({ id: n.id, dx: n.x, dy: n.y, g0: g });

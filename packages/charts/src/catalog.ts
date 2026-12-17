@@ -85,6 +85,8 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Toolbar.ZoomIn.Label': 'Zoom avant',
       'Charts.NodeEditor.Toolbar.ZoomOut.Label': 'Zoom arrière',
       'Charts.NodeEditor.Toolbar.Fit.Label': 'Ajuster à la vue',
+      'Charts.NodeEditor.Shortcuts.Hint':
+        'Maj-clic ou Maj-glisser : sélectionner · Ctrl+A : tout · Ctrl+C, Ctrl+V, Ctrl+D : copier, coller, dupliquer · Suppr : effacer',
 
       'Charts.Zoom.Hint.Label':
         '{label}. Ctrl et molette pour zoomer, flèches pour déplacer, 0 pour réinitialiser.',
@@ -258,6 +260,8 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Toolbar.ZoomIn.Label': 'Zoom in',
       'Charts.NodeEditor.Toolbar.ZoomOut.Label': 'Zoom out',
       'Charts.NodeEditor.Toolbar.Fit.Label': 'Fit to view',
+      'Charts.NodeEditor.Shortcuts.Hint':
+        'Shift-click or Shift-drag: select · Ctrl+A: all · Ctrl+C, Ctrl+V, Ctrl+D: copy, paste, duplicate · Delete: remove',
 
       'Charts.Zoom.Hint.Label': '{label}. Ctrl and wheel to zoom, arrows to pan, 0 to reset.',
 
