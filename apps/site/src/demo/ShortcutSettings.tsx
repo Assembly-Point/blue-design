@@ -6,7 +6,7 @@
  * applies at once. Esc cancels a recording, so Esc itself cannot be bound.
  */
 import { Button } from '@apds/ui';
-import { Keyboard, RotateCcw } from 'lucide-react';
+import { Keyboard, RotateCcw, Undo2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useShortcutT } from '../shortcutI18n';
 import {
@@ -17,19 +17,23 @@ import {
   SHORTCUT_ACTIONS,
   type ShortcutAction,
   setShortcut,
+  undoShortcutReset,
+  useCanUndoShortcutReset,
   useShortcuts,
 } from '../shortcutStore';
 
 export function ShortcutSettings() {
   const t = useShortcutT();
   useShortcuts();
+  const canUndo = useCanUndoShortcutReset();
   const [recording, setRecording] = useState<ShortcutAction | null>(null);
 
   useEffect(() => {
     if (!recording) return;
+    // Window capture runs before the palette's document-capture listener, so Ctrl+K is recorded, not toggled.
     const onKey = (e: KeyboardEvent) => {
       e.preventDefault();
-      e.stopPropagation();
+      e.stopImmediatePropagation();
       if (e.key === 'Escape') {
         setRecording(null);
         return;
@@ -39,8 +43,8 @@ export function ShortcutSettings() {
       setShortcut(recording, binding);
       setRecording(null);
     };
-    document.addEventListener('keydown', onKey, true);
-    return () => document.removeEventListener('keydown', onKey, true);
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
   }, [recording]);
 
   return (
@@ -75,9 +79,16 @@ export function ShortcutSettings() {
         </div>
       ))}
       {SHORTCUT_ACTIONS.some(isShortcutCustom) && (
-        <div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <Button icon={<RotateCcw size={16} />} onClick={() => resetShortcut()}>
             {t('reset.all')}
+          </Button>
+        </div>
+      )}
+      {canUndo && (
+        <div>
+          <Button icon={<Undo2 size={16} />} onClick={undoShortcutReset}>
+            {t('reset.undo')}
           </Button>
         </div>
       )}

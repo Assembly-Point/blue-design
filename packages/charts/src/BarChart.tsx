@@ -13,17 +13,18 @@
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { useState } from 'react';
 import { ChartShell } from './ChartShell';
+import { useT } from './catalog';
 import { useResizeObserver } from './hooks';
 import { bandScale, formatCompact, linearScale, niceTicks } from './scale';
 import type { Datum } from './types';
 
 const M = { l: 40, r: 8, t: 8, b: 26 };
 
-function tableOf(title: string, data: Datum[]) {
+function tableOf(title: string, data: Datum[], valueLabel: string) {
   return {
     columns: [
       { key: 'label', label: title },
-      { key: 'value', label: 'Value', numeric: true },
+      { key: 'value', label: valueLabel, numeric: true },
     ],
     rows: data.map((d) => ({ label: d.label, value: d.value })),
   };
@@ -41,6 +42,7 @@ export function BarChart({
   height?: number;
   format?: (v: number) => string;
 }) {
+  const t = useT();
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [hot, setHot] = useState<number | null>(null);
   const w = size.width;
@@ -52,7 +54,7 @@ export function BarChart({
   const every = Math.ceil(data.length / Math.max(1, Math.floor((w - M.l) / 48)));
   const d = hot !== null ? data[hot] : undefined;
   return (
-    <ChartShell title={title} table={tableOf(title, data)}>
+    <ChartShell title={title} table={tableOf(title, data, t('Charts.Bar.Value.Label'))}>
       <div ref={ref} className="relative w-full" style={{ height }}>
         {w > 0 && (
           <svg className="apc-svg block" width={w} height={height} role="img" aria-label={title}>
@@ -85,7 +87,10 @@ export function BarChart({
                     tabIndex={0}
                     role="img"
                     className="apc-focus"
-                    aria-label={`${b.label}: ${format(b.value)}`}
+                    aria-label={t('Charts.Bar.Item.Label', {
+                      label: b.label,
+                      value: format(b.value),
+                    })}
                     onPointerEnter={() => setHot(i)}
                     onPointerLeave={() => setHot(null)}
                     onFocus={() => setHot(i)}
@@ -133,9 +138,10 @@ export function BarList({
   data: Datum[];
   format?: (v: number) => string;
 }) {
+  const t = useT();
   const max = Math.max(...data.map((d) => d.value), 1);
   return (
-    <ChartShell title={title} table={tableOf(title, data)}>
+    <ChartShell title={title} table={tableOf(title, data, t('Charts.Bar.Value.Label'))}>
       <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
         {data.map((d) => (
           <li key={d.id} className="flex flex-col gap-0.5 text-xs">
@@ -145,7 +151,7 @@ export function BarList({
             </div>
             <div
               role="img"
-              aria-label={`${d.label}: ${format(d.value)}`}
+              aria-label={t('Charts.Bar.Item.Label', { label: d.label, value: format(d.value) })}
               className="h-2 rounded-[4px]"
               style={{
                 width: `${(d.value / max) * 100}%`,

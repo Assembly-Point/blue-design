@@ -23,9 +23,11 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { installConsoleBuffer } from './debugLog';
 import { router } from './router';
+import { startShowIds } from './showIds';
 import './styles.css';
 
 installConsoleBuffer(console);
+startShowIds();
 startAdaptive();
 connectAdaptiveToFeedback();
 connectAdaptiveToParticles(setParticleQuality);

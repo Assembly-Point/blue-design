@@ -9,6 +9,7 @@
  */
 
 import type { SystemEnv } from './env';
+import { incidentsOf } from './incidents';
 import { type StatusServiceConfig, StatusServiceConfigSchema } from './schemas';
 
 export type ServiceStateValue = 'ok' | 'warn' | 'down' | 'unknown';
@@ -192,6 +193,7 @@ export async function buildReport(env: SystemEnv, probes: Probe[], now = Date.no
           ? null
           : Math.round((day.filter((s) => s.state === 'ok').length / day.length) * 1000) / 10,
       history: samples.slice(-48).map((s) => s.state),
+      incidents: incidentsOf(samples),
     };
   });
   return { ...verdict(services), checkedAt: now, services };

@@ -39,6 +39,24 @@ const DEFS: Def[] = [
     icon: Settings,
   },
   {
+    to: '/settings/experimental',
+    label: 'Site.Palette.Labs.Title',
+    keywords: 'Site.Palette.Labs.Keywords',
+    icon: Settings,
+  },
+  {
+    to: '/settings/onboarding',
+    label: 'Site.Palette.Onboarding.Title',
+    keywords: 'Site.Palette.Onboarding.Keywords',
+    icon: Settings,
+  },
+  {
+    to: '/about/developer',
+    label: 'Site.Palette.Developer.Title',
+    keywords: 'Site.Palette.Developer.Keywords',
+    icon: Info,
+  },
+  {
     to: '/about',
     label: 'Site.Palette.About.Title',
     keywords: 'Site.Palette.About.Keywords',

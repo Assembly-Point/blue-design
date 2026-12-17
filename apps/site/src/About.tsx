@@ -13,8 +13,10 @@ import { Button, cn, Switch } from '@apds/ui';
 import { Link } from '@tanstack/react-router';
 import { Award, Download, FileText, Info, Palette } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import { renderSvgToPng, saveBlob } from './brandPng';
 import { useVersion } from './data';
 import { useSiteT } from './i18n';
+import { LicensesList } from './LicensesList';
 import { DEV_TAPS, setDevMode, useLabs } from './labs';
 import { useLabsT } from './labs.i18n';
 
@@ -125,7 +127,7 @@ export function Credits() {
       <section className="mb-7">
         <h2 className="mb-2 text-xl font-semibold">{t('Site.About.Credits.Design.Title')}</h2>
         <ul className="m-0 pl-5">
-          <li className="mb-1.5">Alexandre D. Roberge</li>
+          <li className="mb-1.5">{/* i18n-ignore: personal name */}Alexandre D. Roberge</li>
         </ul>
       </section>
       <section className="mb-7">
@@ -147,6 +149,16 @@ export const BRAND_MARK_FILE = 'brand/apds-mark.svg';
 
 export function Brand() {
   const t = useSiteT();
+  const [pngFailed, setPngFailed] = useState(false);
+  const downloadPng = async () => {
+    try {
+      const blob = await renderSvgToPng(`${import.meta.env.BASE_URL}${BRAND_MARK_FILE}`);
+      saveBlob(blob, 'apds-mark.png');
+      setPngFailed(false);
+    } catch {
+      setPngFailed(true);
+    }
+  };
   const swatches = [
     { label: t('Site.About.Brand.Swatch.Accent.Label'), cls: 'bg-acc' },
     { label: t('Site.About.Brand.Swatch.Success.Label'), cls: 'bg-ok' },
@@ -172,6 +184,19 @@ export function Brand() {
           <Download className="size-4" aria-hidden />
           {t('Site.About.Brand.Download.Action')}
         </a>
+        <button
+          type="button"
+          onClick={downloadPng}
+          className="inline-flex min-h-11 items-center gap-2 rounded-apds border border-line px-3.5 text-sm font-semibold text-acc hover:border-acc"
+        >
+          <Download className="size-4" aria-hidden />
+          {t('Site.About.Brand.Download.Png')}
+        </button>
+        {pngFailed ? (
+          <p role="alert" className="m-0 w-full text-sm text-bad">
+            {t('Site.About.Brand.Download.PngError')}
+          </p>
+        ) : null}
       </section>
       <h2 className="mb-2 text-xl font-semibold">{t('Site.About.Brand.Colours.Title')}</h2>
       <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
@@ -197,7 +222,8 @@ export function Licenses() {
         <p className="m-0">{t('Site.About.Licenses.Empty')}</p>
       </div>
       <h2 className="mb-2 mt-9 text-xl font-semibold">{t('Site.About.Licenses.Third.Title')}</h2>
-      <p className="m-0 text-mute">{t('Site.About.Licenses.Third.Description')}</p>
+      <p className="m-0 mb-4 text-mute">{t('Site.About.Licenses.Third.Description')}</p>
+      <LicensesList />
       <div className="mt-6">
         <Button variant="ghost" onClick={() => window.history.back()}>
           {t('Site.Back.Action')}
