@@ -107,6 +107,7 @@ I paste each command into a fresh PowerShell window, so every command:
 - **Layout:** `packages/ui` (tokens, Tailwind preset, components), `apps/site` (wiki at /design), `apps/demo` (all-features demo at /design/demo, also the test bed), `worker/` (Hono API at /design/api).
 - **Principles baked in:** Workers first class; async everywhere; client-side prediction with server reconciliation; offline-first local storage; notifications; fuzzy search; icons on every button; popups over page changes.
 - **Non-negotiables:** perfect mobile, fr/en, light/dark, themes, popups over page changes, icons on every button, right-click menus. `site/roadmap.json` is the full coverage list.
+- **Link previews (Alex, 2026-12-17):** every app and every shareable page must ship amazing og: and twitter: metadata (title, description, url, site_name, locale, a 1200x630 og:image with alt text, twitter:card summary_large_image) so a link pasted in Messenger shows a rich card. Hexalt, Calendar and Assembly Point already do this: copy their approach. APDS provides a `<Meta>` helper and a share-card image generator, and the demo page proves it. Test with the Facebook Sharing Debugger.
 - **Run:** `cd "C:\Users\demersa\Documents\GitHub\apds"; node scripts/build.mjs; npx serve dist` (site at /design/)
 - **Check:** `npm run check`. Deploy: push to `main` (Deploy workflow, `wrangler deploy`, route `alderoberge.com/design*`).
 - **Changelog file:** `CHANGELOG.md`

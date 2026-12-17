@@ -391,6 +391,17 @@
    "g": "Demos",
    "t": "Demo app at alderoberge.com/design/demo with every feature, also the test bed",
    "s": "next"
+  },
+  {
+   "g": "App shell",
+   "t": "Link previews: og and twitter metadata with a 1200x630 share image on every app and page",
+   "s": "next",
+   "src": "Hexalt, Calendar, Assembly Point"
+  },
+  {
+   "g": "Tooling",
+   "t": "Share-card image generator and Meta helper",
+   "s": "next"
   }
  ]
 }
