@@ -13,12 +13,13 @@ import { Button } from '@apds/ui';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { usePagesT } from './catalog.pages';
-import { useRoadmap } from './data';
+import { roadmapTitle, useRoadmap } from './data';
 import { useSiteT } from './i18n';
 import { STATUS_COLOR } from './pages';
 import { filterRoadmapItems, RoadmapFilter, readRoadmapFilter } from './RoadmapFilter';
 import { RoadmapVotes } from './RoadmapVotes';
 import { SystemsProgress } from './SystemsPage';
+import { useLang } from './useLang';
 
 const LABELS = {
   doing: 'Site.Roadmap.Doing.Title',
@@ -28,6 +29,7 @@ const LABELS = {
 } as const;
 
 export function Roadmap() {
+  const lang = useLang();
   const t = usePagesT();
   const site = useSiteT();
   const { data, isPending, isError, refetch, isFetching } = useRoadmap();
@@ -87,7 +89,7 @@ export function Roadmap() {
                     key={i.t}
                     className="mb-2 rounded-lg border border-line bg-panel px-3 py-2.5 text-sm"
                   >
-                    {i.t}
+                    {roadmapTitle(i, lang)}
                     {i.src && <span className="mt-0.5 block text-xs text-mute">{i.src}</span>}
                   </div>
                 ))}

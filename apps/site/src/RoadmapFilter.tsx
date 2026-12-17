@@ -32,15 +32,15 @@ export function readRoadmapFilter(search: string): RoadmapFilterValue {
   return { q: params.get('q') ?? '', s };
 }
 
-/** Keeps the items whose status matches and whose title or source contains every query word. */
-export function filterRoadmapItems<T extends { s: string; t: string; src?: string }>(
+/** Keeps the items whose status matches and whose English or French title, or source, contains every query word. */
+export function filterRoadmapItems<T extends { s: string; t: string; fr?: string; src?: string }>(
   items: T[],
   filter: RoadmapFilterValue,
 ): T[] {
   const words = normalizeText(filter.q.trim()).split(/\s+/).filter(Boolean);
   return items.filter((i) => {
     if (filter.s !== 'all' && i.s !== filter.s) return false;
-    const haystack = normalizeText(`${i.t} ${i.src ?? ''}`);
+    const haystack = normalizeText(`${i.t} ${i.fr ?? ''} ${i.src ?? ''}`);
     return words.every((w) => haystack.includes(w));
   });
 }
