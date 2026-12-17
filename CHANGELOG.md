@@ -13,6 +13,8 @@
   fr: Chaque page a maintenant son propre aperçu de lien (titre, description, adresse, carte 1200 x 630 et manifeste web installable), pour qu'un lien collé affiche la bonne carte. Les références à Philosophie, Systèmes et Vetos sont retirées.
 
 ## 2026-12-17
+- New paged viewer (Pager) in @apds/ui: previous, next, first and last buttons, a page n of N counter, and arrow, PageUp/PageDown, Home and End keys. Shown on the new /demo/pager page.
+  fr: Nouveau visionneur paginé (Pager) dans @apds/ui : boutons page précédente, suivante, première et dernière, compteur page n sur N, et touches flèches, PageUp/PageDown, Début et Fin. Affiché sur la nouvelle page /demo/pager.
 
 - The roadmap, its progress tree and its filter show French titles on French pages, and the component catalogue reads its states, accessibility notes and variant notes in French.
   fr: La feuille de route, son arbre d’avancement et son filtre affichent les titres en français sur les pages françaises, et le catalogue des composants lit ses états, ses notes d’accessibilité et ses notes de variantes en français.

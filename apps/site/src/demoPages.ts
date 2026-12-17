@@ -8,6 +8,7 @@
  * Gotcha: add a demo route here when you add it to demo/routes.tsx and to scripts/routes.mjs.
  */
 import {
+  BookOpen,
   Boxes,
   Camera,
   Cloud,
@@ -39,6 +40,7 @@ export const DEMO_PAGES: DemoPage[] = [
   { slug: 'assistant', key: 'Site.Demo.Page.Assistant.Title', Icon: MessageSquare },
   { slug: 'audio', key: 'Site.Demo.Page.Audio.Title', Icon: Volume2 },
   { slug: 'camera', key: 'Site.Demo.Page.Camera.Title', Icon: Camera },
+  { slug: 'pager', key: 'Site.Demo.Page.Pager.Title', Icon: BookOpen },
   { slug: 'inputs', key: 'Site.Demo.Page.Inputs.Title', Icon: Keyboard },
   { slug: 'data', key: 'Site.Demo.Page.Data.Title', Icon: Database },
   { slug: 'settings', key: 'Site.Demo.Page.Settings.Title', Icon: Settings },
