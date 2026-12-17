@@ -64,18 +64,18 @@ export const SPINNER_CURSOR: Record<SpinnerKind, CursorMode> = {
   atom: 'tilt',
   ripple: 'attract',
   pulse: 'grow',
-  grid: 'tilt',
-  flip: 'tilt',
+  grid: 'shrink',
+  flip: 'axis',
   fold: 'avoid',
   morph: 'follow',
   heart: 'grow',
-  triangle: 'orbit',
-  square: 'tilt',
+  triangle: 'trace',
+  square: 'trace',
   dna: 'tilt',
   radar: 'follow',
   ball: 'avoid',
-  clock: 'orbit',
-  pacman: 'attract',
+  clock: 'hands',
+  pacman: 'aim',
   spiral: 'attract',
 };
 
@@ -146,8 +146,8 @@ export function Spinner({
   const live = react !== 'off';
   useEffect(() => {
     if (!live || !wrap.current) return;
-    return trackCursor(wrap.current, () => modeRef.current);
-  }, [live]);
+    return trackCursor(wrap.current, () => modeRef.current, kind);
+  }, [live, kind]);
 
   const pop = (e: React.PointerEvent | React.KeyboardEvent) => {
     setHue((h) => h + 70 + Math.random() * 80);
@@ -175,7 +175,13 @@ export function Spinner({
           <i
             // biome-ignore lint/suspicious/noArrayIndexKey: fixed list of identical decorations
             key={i}
-            style={{ '--i': i, '--d': (i % 3) + Math.floor(i / 3) } as CSSProperties}
+            style={
+              {
+                '--i': i,
+                '--d': (i % 3) + Math.floor(i / 3),
+                scale: meta.id === 'grid' ? `var(--s${i}, 1)` : undefined,
+              } as CSSProperties
+            }
           />
         ));
   return (

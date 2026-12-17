@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- The chomper turns to face your cursor with its dots coming from it, the triangle and square highlights slide to the cursor round their outline, the flip tile spins about the axis pointing at the cursor, cube wave cells shrink under it and clock hands point at it.
+  fr: Le croqueur se tourne vers le curseur et ses points en viennent, les traits du triangle et du carré glissent vers le curseur, la tuile se retourne autour de l’axe pointant le curseur, les cases du quadrillage rapetissent sous lui et les aiguilles de l’horloge le pointent.
 - Buttons now have a thin light rim highlight on their edge, brightest at the top left.
   fr: Les boutons ont maintenant un fin liseré lumineux sur leur bordure, plus brillant en haut à gauche.
 - Add the listening orb: a pearl orb that glows and swells with your voice, on the Magic page.

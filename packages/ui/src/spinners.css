@@ -322,7 +322,7 @@
 
 /* folding cube */
 .sp-fold {
-  transform: rotate(45deg) scale(0.4);
+  transform: rotate(45deg) scale(0.32);
 }
 .sp-fold i {
   width: 50%;
@@ -757,7 +757,7 @@
 /* pac-man */
 .sp-pacman i:nth-child(1) {
   top: 0.2em;
-  left: 0;
+  left: 0.2em;
   width: 0.6em;
   height: 0.6em;
   border-radius: 50%;
@@ -788,14 +788,14 @@
 }
 @keyframes apds-sp-eat {
   0% {
-    transform: translateX(0.1em);
+    transform: translateX(0.4em);
     opacity: 0;
   }
   15% {
     opacity: 1;
   }
   100% {
-    transform: translateX(-0.65em);
+    transform: translateX(-0.45em);
     opacity: 1;
   }
 }
@@ -853,4 +853,49 @@
   will-change: transform;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
+}
+
+/* cursor-driven states: the tracker sets data-live and --ang, --tp, --mx, --my (em from the centre) */
+.apds-sp-wrap[data-live] .sp-triangle path:not(.sp-ghost),
+.apds-sp-wrap[data-live] .sp-square rect:not(.sp-ghost) {
+  animation: apds-sp-stroke 3.2s linear infinite;
+  stroke-dasharray: 24 76;
+  stroke-dashoffset: calc(12 - var(--tp, 0));
+}
+@keyframes apds-sp-flipx {
+  0% {
+    transform: perspective(3em) rotateX(0);
+    background: var(--c1);
+  }
+  25% {
+    transform: perspective(3em) rotateX(90deg);
+    background: var(--c2);
+  }
+  50% {
+    transform: perspective(3em) rotateX(180deg);
+    background: var(--c3);
+  }
+  75% {
+    transform: perspective(3em) rotateX(270deg);
+    background: var(--c4);
+  }
+  100% {
+    transform: perspective(3em) rotateX(360deg);
+    background: var(--c1);
+  }
+}
+.apds-sp-wrap[data-live] .sp-flip i {
+  animation: apds-sp-flipx 1.4s linear infinite;
+}
+.sp-grid i {
+  transition: scale 0.18s ease-out;
+}
+.apds-sp-wrap[data-live] .sp-clock i:nth-child(n + 2) {
+  animation: none;
+}
+.apds-sp-wrap[data-live] .sp-clock i:nth-child(2) {
+  transform: rotate(calc(var(--ang, 0) * 1deg + 90deg));
+}
+.apds-sp-wrap[data-live] .sp-clock i:nth-child(3) {
+  transform: rotate(calc(var(--ang, 0) * 1deg + 270deg));
 }
