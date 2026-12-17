@@ -1,4 +1,5 @@
 import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
+import { Comparisons } from './Comparisons';
 import { Layout } from './Layout';
 import { Magic } from './Magic';
 import { NotFound } from './NotFound';
@@ -23,6 +24,7 @@ const routeTree = rootRoute.addChildren([
   page('/roadmap', Roadmap),
   page('/status', Status),
   page('/urls', Urls),
+  page('/comparisons', Comparisons),
 ]);
 
 // Real paths (no #): every page is a URL. The build writes one index.html per route and the Worker serves a real 404 for the rest.

@@ -9,6 +9,7 @@ export const ROUTES = {
     'roadmap',
     'status',
     'urls',
+    'comparisons',
   ],
   '/design/demo': ['sync', 'assistant'],
 };

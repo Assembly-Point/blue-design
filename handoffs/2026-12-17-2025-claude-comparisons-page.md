@@ -1,0 +1,23 @@
+# Comparisons page
+## Asked
+Add a /comparisons page to the design site comparing APDS with common design systems like shadcn.
+
+## Plan
+- [x] Page apps/site/src/Comparisons.tsx (cards, feature matrix, when to pick, where APDS is behind)
+- [x] Route, nav entry, build route list
+- [x] Build, look at it in the browser pane (dark, desktop)
+
+## Decisions
+- Compared with shadcn/ui, MUI, Chakra UI, Ant Design. Ratings come from public docs as known on 2026-12-17, not fetched live; the page says so.
+- Marks use an icon plus screen-reader text, never colour alone.
+- English only, like the other site pages.
+
+## Files touched
+- apps/site/src/Comparisons.tsx, router.tsx, nav.ts; scripts/routes.mjs; CHANGELOG.md
+
+## Changelog line
+A new Comparisons page puts APDS next to shadcn/ui, MUI, Chakra UI and Ant Design.
+  fr: Nouvelle page Comparaisons qui met APDS à côté de shadcn/ui, MUI, Chakra UI et Ant Design.
+
+## Retro
+Duration: 10 min; Verified how: build + browser pane dark desktop; Wasted time on: nothing; Faster next time: n/a; Perfect? no; Follow-up: check light mode and phone width; have someone verify the competitor ratings.

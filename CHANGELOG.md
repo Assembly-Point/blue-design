@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- A new Comparisons page puts APDS next to shadcn/ui, MUI, Chakra UI and Ant Design, with what each is best at and where APDS is behind.
+  fr: Nouvelle page Comparaisons qui met APDS à côté de shadcn/ui, MUI, Chakra UI et Ant Design, avec leurs forces et les retards d’APDS.
 - Dark themes: buttons and selected options now use a darker fill so white text is easy to read.
   fr: Thèmes sombres : les boutons et options sélectionnées ont un fond plus foncé pour que le texte blanc se lise bien.
 - Vetos: variants to compare are lettered A, B, C and each component says in one line what to do (Keep, Veto or Maybe).
