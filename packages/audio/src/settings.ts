@@ -3,10 +3,11 @@
  * All the audio state (channel volumes, mutes, equaliser, tempo, sync grid, music style) is described here as one object.
  * sanitize() takes whatever was stored or sent and clamps every value to a safe range, so a bad save can never break the audio.
  * sliderToGain turns a slider position into loudness on a squared curve, which feels even to the ear.
- * loadSettings and saveSettings read and write the object under SETTINGS_KEY in localStorage, and patchSettings merges a partial change.
+ * loadSettings and saveSettings read and write the object under SETTINGS_KEY in the browser storage, and patchSettings merges a partial change.
  * The file has no browser or React code, so the rules can be tested in plain Node.
  * Add a setting here first, then its default in DEFAULT_SETTINGS, then its clamp in sanitize.
  */
+import { registerKey } from '@apds/core/storage';
 
 export type BusName = 'sfx' | 'music' | 'narrator';
 export type MixerChannel = 'main' | BusName;
@@ -113,6 +114,14 @@ export function sanitize(raw: unknown): AudioSettings {
 }
 
 export const SETTINGS_KEY = 'apds-audio';
+
+registerKey({
+  key: SETTINGS_KEY,
+  version: 1,
+  label: 'Audio mixer and music settings',
+  fallback: null,
+  format: 'json',
+});
 
 export interface StorageLike {
   getItem(k: string): string | null;
