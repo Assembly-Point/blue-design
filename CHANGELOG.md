@@ -1,5 +1,7 @@
 # Changelog
 
+- Five new looks (Arctic, Sable, Violet, Rosé and Forêt), and every colour of the look can now be changed in Appearance, for light and dark mode separately.
+  fr: Cinq nouveaux styles (Arctique, Sable, Violet, Rosé et Forêt), et chaque couleur du style se règle maintenant dans Apparence, pour le mode clair et le mode sombre séparément.
 - On a phone the site has a bottom bar (Elements, Components, Roadmap, Wiki and More), popups rise as bottom sheets, and buttons, links, switches and checkboxes are at least 44 px to tap.
   fr: Sur téléphone, le site a maintenant une barre du bas (Éléments, Composants, Feuille de route, Wiki et Plus), les fenêtres montent du bas de l’écran, et les boutons, liens, interrupteurs et cases font au moins 44 px pour le toucher.
 - French: the URL structure page (/urls) now reads fully in French: every node description, the rules and the tree labels come from the catalog.
