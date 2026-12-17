@@ -4,7 +4,11 @@ import type { PerfPref, PerfProfile } from './types';
 export interface RootLike {
   setAttribute(name: string, value: string): void;
   removeAttribute(name: string): void;
-  style?: { setProperty(name: string, value: string): void; removeProperty(name: string): string };
+  style?: {
+    setProperty(name: string, value: string): void;
+    removeProperty(name: string): string;
+    getPropertyValue(name: string): string;
+  };
 }
 
 /**
@@ -22,8 +26,24 @@ export function applyToRoot(root: RootLike, profile: PerfProfile, pref: PerfPref
   if (profile.shadows) root.removeAttribute('data-perf-shadows');
   else root.setAttribute('data-perf-shadows', 'off');
   root.style?.setProperty('--apds-animation-scale', String(profile.animationScale));
-  if (profile.blur) root.style?.removeProperty('--apds-backdrop-blur');
-  else root.style?.setProperty('--apds-backdrop-blur', '0px');
+  setBlur(root, profile.blur);
+}
+
+/** The person's own blur value (BackdropControls), kept while economy overrides it. */
+const savedBlur = new WeakMap<object, string>();
+
+function setBlur(root: RootLike, on: boolean): void {
+  const st = root.style;
+  if (!st) return;
+  if (!on) {
+    if (!savedBlur.has(root)) savedBlur.set(root, st.getPropertyValue('--apds-backdrop-blur'));
+    st.setProperty('--apds-backdrop-blur', '0px');
+  } else if (savedBlur.has(root)) {
+    const v = savedBlur.get(root) ?? '';
+    savedBlur.delete(root);
+    if (v) st.setProperty('--apds-backdrop-blur', v);
+    else st.removeProperty('--apds-backdrop-blur');
+  }
 }
 
 /** Pause looping media (video[autoplay], [data-perf-pausable]) while motion is off; resume after. */
