@@ -322,7 +322,7 @@
 
 /* folding cube */
 .sp-fold {
-  transform: rotate(45deg) scale(0.7);
+  transform: rotate(45deg) scale(0.52);
 }
 .sp-fold i {
   width: 50%;
