@@ -1,10 +1,11 @@
 /**
- * profileStore.ts: the demo's profile and preferences, kept in localStorage and shared by React.
+ * profileStore.ts: the demo's profile and preferences, kept in the storage adapter and shared by React.
  *
  * Context: the profile section of the Settings window edits the name, colour and preferences.
  * Every change is saved at once, and the last change can be undone (one step, like the rest of APDS).
- * Gotcha: the module reads localStorage on import; the rules (update, reset) come from @apds/systems.
+ * Gotcha: the module reads the saved profile on import; the rules (update, reset) come from @apds/systems.
  */
+import { localAdapter } from '@apds/core/storage';
 import {
   type Preferences,
   type Profile,
@@ -20,15 +21,7 @@ import { useSyncExternalStore } from 'react';
 /** Shown before anyone edits the profile. A brand, so it reads the same in fr and en. */
 const FALLBACK: Profile = { name: 'APDS', color: '#2f81f7' };
 
-function memoryStore() {
-  const m = new Map<string, string>();
-  return {
-    getItem: (k: string) => m.get(k) ?? null,
-    setItem: (k: string, v: string) => void m.set(k, v),
-  };
-}
-
-const store = typeof localStorage === 'undefined' ? memoryStore() : localStorage;
+const store = localAdapter();
 let state: ProfileData = loadProfile(store, FALLBACK);
 let before: ProfileData | null = null;
 const subs = new Set<() => void>();
