@@ -69,7 +69,7 @@ switch (cmd) {
     break;
   }
   case 'claim': {
-    const t = q.claim(flags.kind ?? 'any', flags.agent ?? 'agent');
+    const t = q.claim(flags.kind ?? 'any', flags.agent ?? 'agent', new Date(), flags.app ?? '');
     if (!t) {
       out('NO_TASK');
       process.exit(3);

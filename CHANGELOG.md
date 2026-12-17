@@ -2,6 +2,8 @@
 
 - French: the URL structure page (/urls) now reads fully in French: every node description, the rules and the tree labels come from the catalog.
   fr: La page Structure des URL (/urls) se lit maintenant entièrement en français : chaque description de nœud, les règles et les libellés de l’arbre viennent du catalogue.
+- Each page now has its own link preview (title, description, address, 1200 x 630 card and an installable web manifest), so a pasted link shows the right card. Philosophy, Systems and Vetos references are removed.
+  fr: Chaque page a maintenant son propre aperçu de lien (titre, description, adresse, carte 1200 x 630 et manifeste web installable), pour qu'un lien collé affiche la bonne carte. Les références à Philosophie, Systèmes et Vetos sont retirées.
 
 ## 2026-12-17
 
@@ -16,6 +18,8 @@
 - New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
   fr: Nouvelles pièces communes de formulaire et de retour : une case à cocher, un champ de texte multiligne avec compteur de caractères, une alerte en quatre tons et un squelette de chargement.
 
+- Node editor model: pins can have types (a wire between different types is refused with a reason), nodes can be grouped, and the graph can report problems (loops, missing pins, unwired inputs) before you run it.
+  fr: Modèle de l’éditeur de nœuds : les broches peuvent avoir un type (un fil entre types différents est refusé avec une raison), les nœuds peuvent être regroupés, et le graphe peut signaler ses problèmes (boucles, broches absentes, entrées sans fil) avant l’exécution.
 - The glass style now blurs the panels behind it: the Appearance panel is frosted, not see-through, so its text is easy to read.
   fr: Le style verre floute maintenant ce qui se trouve derrière les panneaux : le panneau Apparence est givré, et non transparent, donc son texte se lit facilement.
 - Timeline bars can be dragged to move a task or dragged by their edges to resize it, snapping to whole days. With a bar focused, arrow keys move it one day and Shift plus arrows resize it.

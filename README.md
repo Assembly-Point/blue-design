@@ -3,7 +3,7 @@
 Un seul cadre d’interface réutilisable pour toutes les applications Assembly Point : des icônes aux interfaces complètes.
 En ligne, mis à jour à chaque push : https://alderoberge.com/design
 
-**Couches :** Philosophie, Éléments (cercle, carré, triangle, texte, icône), Composants, Systèmes.
+**Couches :** Éléments (cercle, carré, triangle, texte, icône), Composants.
 **Technologie :** React + Vite + Tailwind en TypeScript, avec Hono sur Cloudflare Workers. Icônes de `vvd-icons`.
 **Couverture :** [`site/roadmap.json`](site/roadmap.json) liste tout ce que le système doit offrir.
 
