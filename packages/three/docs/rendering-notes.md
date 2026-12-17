@@ -28,5 +28,5 @@ Read from the real code on 2026-12-17 (read only). Paths are relative to `Docume
 
 - Ambient occlusion and SMAA need a post-processing chain; we use the `three/examples/jsm/postprocessing` passes that ship with three (`GTAOPass`, `SMAAPass`, `UnrealBloomPass`, `OutputPass`), so no new dependency. Neither Cards nor Hexalt ships a library for it.
 - Tone mapping (ACES) and sRGB output are set explicitly per scene.
-- Environment lighting is generated at runtime (drei `Environment` with `Lightformer` panels, no file, no network), so it follows the `--apds-*` tokens.
+- Environment lighting is generated at runtime (drei `Environment` with `Lightformer` panels, no file, no network), so it follows the `--ap-*` tokens.
 - Four tiers (low, medium, high, ultra) in one table; auto = probe, then a Chess-style fps advisor steps down with Undo.

@@ -1,6 +1,16 @@
 # Changelog
 
 ## 2026-12-17
+- Dropdown menu rows now highlight on hover, keyboard focus and press (accent tint and bar), and show a check when selected.
+  fr: Les lignes des menus déroulants s'illuminent au survol, au clavier et au clic, et affichent une coche quand elles sont choisies.
+- Audio settings: a page at /settings/audio to set the music and sound-effects volume and mute each one, with a reset.
+  fr: Réglages audio : une page /settings/audio pour régler le volume de la musique et des effets sonores, les couper séparément, avec une réinitialisation.
+- Roadmap: vote for what comes next, one vote per visitor, with the count updated at once.
+  fr: Feuille de route : votez pour la suite, un vote par visiteur, avec le compte mis à jour tout de suite.
+- Status: third-party services (Google, Cloudflare, GitHub) with their state and 24 h uptime.
+  fr: État : les services tiers (Google, Cloudflare, GitHub) avec leur état et la disponibilité sur 24 h.
+- Search: a themed search box with a clear button, and matched letters highlighted in results.
+  fr: Recherche : une boîte de recherche au thème de l’application, avec un bouton pour l’effacer, et les lettres trouvées surlignées dans les résultats.
 - Language: the wiki header and menu now switch between French and English with a language button, and the wiki chrome is translated.
   fr: Langue : l’en-tête et le menu du wiki basculent entre le français et l’anglais avec un bouton de langue, et l’interface du wiki est traduite.
 - Offline: saves are kept on this device first and sent to the cloud when the connection returns, so a dropped connection never loses work.

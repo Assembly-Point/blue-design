@@ -1,3 +1,4 @@
+import { Button } from '@apds/ui';
 import {
   Cloud,
   CloudOff,
@@ -40,17 +41,16 @@ function Seg<T extends string | number>({
         {icon}
       </span>
       {options.map((o) => (
-        <button
+        <Button
           key={o.value}
-          type="button"
           className="v-chip"
+          icon={o.icon}
           aria-pressed={o.value === value}
           title={o.text}
           onClick={() => onChange(o.value)}
         >
-          {o.icon}
-          <span>{o.text}</span>
-        </button>
+          {o.text}
+        </Button>
       ))}
     </fieldset>
   );
@@ -150,15 +150,14 @@ export function Toolbar({
           ))}
         </select>
       </label>
-      <button
-        type="button"
+      <Button
         className="v-chip"
+        icon={<Filter size={px} aria-hidden="true" />}
         aria-pressed={ui.undecided}
         onClick={() => set({ undecided: !ui.undecided })}
       >
-        <Filter size={px} aria-hidden="true" />
-        <span>{say('undecided')}</span>
-      </button>
+        {say('undecided')}
+      </Button>
     </div>
   );
 }

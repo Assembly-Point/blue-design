@@ -1,5 +1,13 @@
 import { announce, type Level, toasts } from '@apds/feedback';
-import { BackdropControls, Button, Dialog, Dropdown, Input, SpinnerGallery } from '@apds/ui';
+import {
+  BackdropControls,
+  Button,
+  Dialog,
+  Dropdown,
+  Input,
+  SplitPane,
+  SpinnerGallery,
+} from '@apds/ui';
 import {
   Bell,
   Check,
@@ -224,6 +232,22 @@ export function Showcase() {
           <Suspense fallback={<p className="text-mute">Loading 3D</p>}>
             <Spinner3D />
           </Suspense>
+        </div>
+      </Section>
+
+      <Section title="Resizable sections" wide>
+        <p className="m-0 mb-3 text-sm text-mute">
+          Drag the divider, use the arrow keys, or double-click it to reset.
+        </p>
+        <div className="h-48">
+          <SplitPane
+            id="demo-showcase-split"
+            defaultSize={35}
+            min={15}
+            max={85}
+            start={<div className="h-full rounded-lg bg-surface p-3">Start panel</div>}
+            end={<div className="h-full rounded-lg bg-surface p-3">End panel</div>}
+          />
         </div>
       </Section>
 

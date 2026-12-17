@@ -15,6 +15,7 @@ export {
   useQuery,
   type World,
 } from './entity';
+export { type KeyValueStore, persistWorld, restoreWorld } from './entity-store';
 export {
   coerceField,
   type FieldSpec,
@@ -23,7 +24,11 @@ export {
   type SectionSpec,
 } from './fields';
 export { FieldControl, Inspector, type InspectorProps } from './Inspector';
+export { type GanttLabels, Gantt, type GanttProps } from './Gantt';
+export { type GanttBar, type GanttTask, ganttBars, ganttRange } from './gantt-model';
 export { Kanban, type KanbanColumn, type KanbanProps } from './Kanban';
+export { type MindMapLabels, MindMap, type MindMapProps } from './MindMap';
+export { layoutMindMap, type MindNode, type MindPlaced } from './mindmap-model';
 export { SheetTable } from './SheetTable';
 export { Tree, type TreeProps } from './Tree';
 export * from './table-model';

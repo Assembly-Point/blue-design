@@ -1,6 +1,15 @@
 import { Copy, Scissors } from 'lucide-react';
 import { describe, expect, it, vi } from 'vitest';
-import { createHistory, diffLines, jumpTo, pushState, redo, timeline, undo } from './history';
+import {
+  createHistory,
+  diffLines,
+  filterEntries,
+  jumpTo,
+  pushState,
+  redo,
+  timeline,
+  undo,
+} from './history';
 import { clampToViewport, menuFromRegistry, parseQuery } from './logic';
 import { createRegistry } from './registry';
 import {
@@ -156,6 +165,18 @@ describe('history', () => {
     expect(j.future).toHaveLength(2);
     expect(timeline(j).map((e) => e.state)).toEqual(['a', 'b', 'c']);
   });
+  it('filters history steps by label text and time range', () => {
+    const entries = [
+      { id: 0, label: 'Start', state: 0, at: 1000 },
+      { id: 1, label: 'Add roof', state: 1, at: 2000 },
+      { id: 2, label: 'Move ROOF door', state: 2, at: 3000 },
+    ];
+    expect(filterEntries(entries, { text: 'roof' }).map((e) => e.id)).toEqual([1, 2]);
+    expect(filterEntries(entries, { from: 1500, to: 2500 }).map((e) => e.id)).toEqual([1]);
+    expect(filterEntries(entries, { text: '  ', from: 2500 }).map((e) => e.id)).toEqual([2]);
+    expect(filterEntries(entries, {}).length).toBe(3);
+  });
+
   it('diffs lines', () => {
     const d = diffLines('a\nb\nc', 'a\nx\nc');
     expect(d.map((o) => o.kind)).toEqual(['same', 'del', 'add', 'same']);

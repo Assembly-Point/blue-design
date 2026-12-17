@@ -22,6 +22,9 @@
   --ap-danger: light-dark(#cf222e, #f85149);
   --ap-info: light-dark(#0969da, #58a6ff);
   --ap-overlay: light-dark(rgb(15 20 28 / 0.4), rgb(0 0 0 / 0.6));
+  --ap-inverse: light-dark(#27272a, #e8edf2); /* snackbars and strips that flip the scheme */
+  --ap-on-inverse: light-dark(#fafafa, #0e1116);
+  --ap-touch: 44px; /* smallest tap target */
   --ap-filter-color: #ff9d4d; /* yellow light layer, same in both modes */
 
   /* Chart palette: categorical slots in fixed order (never cycled), dark first, then light */
@@ -154,6 +157,20 @@ body {
   background: var(--ap-filter-color);
   mix-blend-mode: multiply;
   transition: opacity var(--ap-dur-slow) ease;
+}
+
+/* Light/dark/skin switch: colours ease for a moment instead of snapping (class set by the theme store) */
+.ap-theme-fade,
+.ap-theme-fade *,
+.ap-theme-fade *::before,
+.ap-theme-fade *::after {
+  transition:
+    background-color var(--ap-dur-slow) ease,
+    color var(--ap-dur-slow) ease,
+    border-color var(--ap-dur-slow) ease,
+    fill var(--ap-dur-slow) ease,
+    stroke var(--ap-dur-slow) ease,
+    box-shadow var(--ap-dur-slow) ease !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -65,6 +65,25 @@ export function jumpTo<T>(h: HistoryState<T>, id: number): HistoryState<T> {
 
 export const timeline = <T>(h: HistoryState<T>) => [...h.past, h.present, ...h.future];
 
+export interface HistoryFilter {
+  /** Case-insensitive text matched against the step label. */
+  text?: string;
+  /** Inclusive epoch ms bounds on `at`. */
+  from?: number;
+  to?: number;
+}
+
+/** Keeps the entries whose label matches the text and whose time is inside [from, to]. */
+export function filterEntries<T>(entries: HistoryEntry<T>[], f: HistoryFilter): HistoryEntry<T>[] {
+  const q = (f.text ?? '').trim().toLowerCase();
+  return entries.filter(
+    (e) =>
+      (!q || e.label.toLowerCase().includes(q)) &&
+      (f.from === undefined || e.at >= f.from) &&
+      (f.to === undefined || e.at <= f.to),
+  );
+}
+
 export type DiffOp = { kind: 'same' | 'add' | 'del'; text: string };
 
 /** Line diff by longest common subsequence, for the before/after view. */

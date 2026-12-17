@@ -1,0 +1,63 @@
+import { cn } from '@apds/ui';
+import { AlertTriangle, ThumbsUp } from 'lucide-react';
+import { useSiteT } from './i18n';
+import { useSetVote, useVoteList } from './systemApi';
+
+/** Live vote list from the worker. Each visitor gets one vote per item, server-side. */
+export function RoadmapVotes() {
+  const t = useSiteT();
+  const { data, isPending, isError } = useVoteList();
+  const setVote = useSetVote();
+
+  return (
+    <section aria-labelledby="votes-title" className="mt-10">
+      <h2 id="votes-title" className="mt-0 mb-1 text-xl font-semibold">
+        {t('votes.title')}
+      </h2>
+      <p className="mt-0 mb-4 text-sm text-mute">{t('votes.hint')}</p>
+      {isPending && <p className="text-mute">{t('votes.loading')}</p>}
+      {isError && (
+        <p role="alert" className="flex items-center gap-2 text-sm text-bad">
+          <AlertTriangle className="size-4" aria-hidden />
+          {t('votes.error.load')}
+        </p>
+      )}
+      {data && data.items.length === 0 && <p className="text-mute">{t('votes.empty')}</p>}
+      {setVote.isError && (
+        <p role="status" className="mt-0 mb-3 text-sm text-bad">
+          {t('votes.error.save')}
+        </p>
+      )}
+      {data && data.items.length > 0 && (
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {[...data.items]
+            .sort((a, b) => b.votes - a.votes || a.title.localeCompare(b.title))
+            .map((i) => (
+              <li
+                key={i.id}
+                className="flex items-center gap-3 rounded-lg border border-line bg-panel px-3 py-2.5 text-sm"
+              >
+                <div className="min-w-0 flex-1">
+                  <span className="block break-words">{i.title}</span>
+                  <span className="block text-xs text-mute">{i.group}</span>
+                </div>
+                <button
+                  type="button"
+                  aria-pressed={i.voted}
+                  aria-label={i.voted ? t('votes.remove') : t('votes.add')}
+                  onClick={() => setVote.mutate({ id: i.id, voted: !i.voted })}
+                  className={cn(
+                    'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md border border-line px-3 font-medium tabular-nums transition-colors hover:bg-panel',
+                    i.voted ? 'text-ok' : 'text-mute',
+                  )}
+                >
+                  <ThumbsUp className="size-4" aria-hidden />
+                  {i.votes}
+                </button>
+              </li>
+            ))}
+        </ul>
+      )}
+    </section>
+  );
+}

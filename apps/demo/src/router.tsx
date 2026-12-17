@@ -23,6 +23,13 @@ const routeTree = rootRoute.addChildren([
   }),
   createRoute({
     getParentRoute: () => rootRoute,
+    path: '/issues',
+    component: lazyRouteComponent(() =>
+      import('./IssuesDemo').then((m) => ({ default: m.IssuesDemo })),
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
     path: '/3d',
     component: lazyRouteComponent(() => import('./Scene3D')),
   }),

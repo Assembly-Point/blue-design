@@ -1,0 +1,6812 @@
+{
+  "close": {
+    "tags": ["x", "cancel", "dismiss", "remove"],
+    "aliases": ["x"],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"M18 6 6 18M6 6l12 12\"", ""]]
+  },
+  "check": {
+    "tags": ["ok", "done", "valid", "tick"],
+    "aliases": ["tick"],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"m5 12.5 4.5 4.5L19 7\"", ""]]
+  },
+  "plus": {
+    "tags": ["add", "new", "create"],
+    "aliases": ["add"],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"M12 5v14M5 12h14\"", ""]]
+  },
+  "minus": {
+    "tags": ["remove", "subtract"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"M5 12h14\"", ""]]
+  },
+  "search": {
+    "tags": ["find", "magnifier", "zoom"],
+    "aliases": [],
+    "solid": true,
+    "circled": true,
+    "els": [["circle", "cx=\"11\" cy=\"11\" r=\"6.5\"", "s"], ["path", "d=\"M16 16l5 5\"", ""]]
+  },
+  "edit": {
+    "tags": ["pencil", "write", "modify"],
+    "aliases": ["pencil"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["path", "d=\"m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z\"", "s"],
+      ["path", "d=\"m14.5 6.5 3 3\"", "k"]
+    ]
+  },
+  "trash": {
+    "tags": ["delete", "bin", "remove"],
+    "aliases": ["delete", "trash2"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["path", "d=\"M4 7h16M9 7V4h6v3\"", ""],
+      ["path", "d=\"m6 7 1 13h10l1-13z\"", "s"],
+      ["path", "d=\"M10 11v6M14 11v6\"", "k"]
+    ]
+  },
+  "copy": {
+    "tags": ["duplicate", "clipboard"],
+    "aliases": [],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["rect", "x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"", "s"],
+      ["path", "d=\"M5 15a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1\"", ""]
+    ]
+  },
+  "download": {
+    "tags": ["save", "arrow", "down", "get"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"M12 4v12M7 11l5 5 5-5M5 20h14\"", ""]]
+  },
+  "upload": {
+    "tags": ["arrow", "up", "send", "put"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"M12 16V4M7 9l5-5 5 5M5 20h14\"", ""]]
+  },
+  "refresh": {
+    "tags": ["reload", "sync", "rotate"],
+    "aliases": ["rotate", "sync"],
+    "solid": false,
+    "circled": true,
+    "els": [
+      ["path", "d=\"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"", ""],
+      ["head", "size=\"5\"", ""],
+      ["path", "d=\"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16\"", ""],
+      ["head", "size=\"5\"", ""]
+    ]
+  },
+  "reset": {
+    "tags": ["undo", "rotate", "counterclockwise", "restore"],
+    "aliases": ["rotate-ccw"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 11a8 8 0 1 1 2 6\"", ""], ["head", "at=\"start\" size=\"4\"", ""]]
+  },
+  "undo": {
+    "tags": ["back", "revert"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [
+      ["path", "d=\"M9 14 4 9l5-5\"", ""],
+      ["path", "d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"", ""]
+    ]
+  },
+  "filter": {
+    "tags": ["funnel", "narrow"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M3 5h18l-7 8v6l-4-2v-4z\"", "s"]]
+  },
+  "link": {
+    "tags": ["url", "chain"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [
+      [
+        "path",
+        "d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"",
+        ""
+      ]
+    ]
+  },
+  "send": {
+    "tags": ["paper", "plane", "submit"],
+    "aliases": [],
+    "solid": true,
+    "circled": true,
+    "els": [["path", "d=\"m3 11 18-8-8 18-2-8z\"", "s"]]
+  },
+  "more": {
+    "tags": ["dots", "ellipsis", "menu"],
+    "aliases": ["ellipsis"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["circle", "cx=\"5\" cy=\"12\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"19\" cy=\"12\" r=\"1.3\"", "s"]
+    ]
+  },
+  "menu": {
+    "tags": ["hamburger", "navigation"],
+    "aliases": ["hamburger"],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"M4 6h16M4 12h16M4 18h16\"", ""]]
+  },
+  "cancel": {
+    "tags": ["ban", "forbidden", "no", "block"],
+    "aliases": ["ban"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"m5.7 5.7 12.6 12.6\"", ""]
+    ]
+  },
+  "chevron-right": {
+    "tags": ["arrow", "next"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"m9 6 6 6-6 6\"", ""]]
+  },
+  "chevron-left": {
+    "tags": ["arrow", "previous"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"m15 6-6 6 6 6\"", ""]]
+  },
+  "chevron-down": {
+    "tags": ["arrow", "expand"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"m6 9 6 6 6-6\"", ""]]
+  },
+  "chevron-up": {
+    "tags": ["arrow", "collapse"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"m6 15 6-6 6 6\"", ""]]
+  },
+  "arrow-right": {
+    "tags": ["next", "forward"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"M5 12h14M13 6l6 6-6 6\"", ""]]
+  },
+  "arrow-left": {
+    "tags": ["back", "previous"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"M19 12H5M11 6l-6 6 6 6\"", ""]]
+  },
+  "range": {
+    "tags": ["span", "between"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 5v14M21 5v14M7 12h10m-7-3-3 3 3 3m4-6 3 3-3 3\"", ""]]
+  },
+  "density": {
+    "tags": ["compact", "spacing"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 3h16M4 21h16M12 7v10m-3-7 3-3 3 3m-6 4 3 3 3-3\"", ""]]
+  },
+  "play": {
+    "tags": ["start", "run", "video"],
+    "aliases": [],
+    "solid": true,
+    "circled": true,
+    "els": [["path", "d=\"M7 4.5v15l12-7.5z\"", "s"]]
+  },
+  "pause": {
+    "tags": ["hold"],
+    "aliases": [],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["rect", "x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"", "s"],
+      ["rect", "x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"", "s"]
+    ]
+  },
+  "stop": {
+    "tags": ["halt", "square"],
+    "aliases": [],
+    "solid": true,
+    "circled": true,
+    "els": [["rect", "x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"", "s"]]
+  },
+  "mic": {
+    "tags": ["microphone", "record", "audio"],
+    "aliases": ["microphone"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["rect", "x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"", "s"],
+      ["path", "d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"", ""]
+    ]
+  },
+  "volume": {
+    "tags": ["sound", "speaker", "audio"],
+    "aliases": ["sound"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["path", "d=\"M4 9h4l5-4v14l-5-4H4z\"", "s"],
+      ["path", "d=\"M16.5 9a4 4 0 0 1 0 6\"", ""]
+    ]
+  },
+  "camera": {
+    "tags": ["photo", "picture"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"",
+        "s"
+      ],
+      ["circle", "cx=\"12\" cy=\"13\" r=\"3.5\"", "k"]
+    ]
+  },
+  "image": {
+    "tags": ["picture", "photo", "gallery"],
+    "aliases": ["picture"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"", "s"],
+      ["circle", "cx=\"9\" cy=\"10\" r=\"1.5\"", "k"],
+      ["path", "d=\"m4 18 5-5 4 4 3-3 4 4\"", "k"]
+    ]
+  },
+  "folder": {
+    "tags": ["directory"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"",
+        "s"
+      ]
+    ]
+  },
+  "folder-open": {
+    "tags": ["directory", "open"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M4 20a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v1.5\"",
+        ""
+      ],
+      [
+        "path",
+        "d=\"M6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4z\"",
+        "s"
+      ]
+    ]
+  },
+  "file": {
+    "tags": ["document", "page"],
+    "aliases": ["document"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"", "s"],
+      ["path", "d=\"M14 3v5h5\"", "k"]
+    ]
+  },
+  "list": {
+    "tags": ["events", "bullets", "items"],
+    "aliases": ["events"],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"", ""]]
+  },
+  "table": {
+    "tags": ["sources", "grid", "sheet"],
+    "aliases": ["sources"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"5\" width=\"16\" height=\"14\"", "s"],
+      ["path", "d=\"M4 10h16M4 15h16M9 10v9M15 10v9\"", "k"]
+    ]
+  },
+  "monitor": {
+    "tags": ["display", "screen", "desktop"],
+    "aliases": ["display", "screen"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"", "s"],
+      ["path", "d=\"M12 17v4m-4 0h8\"", ""]
+    ]
+  },
+  "feed": {
+    "tags": ["posts", "timeline"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"3\" width=\"16\" height=\"11\" rx=\"2\"", "s"],
+      ["path", "d=\"M4 18h16M4 21h10\"", ""]
+    ]
+  },
+  "rows": {
+    "tags": ["layout", "comfortable"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"6\" rx=\"1\"", "s"],
+      ["rect", "x=\"3\" y=\"14\" width=\"18\" height=\"6\" rx=\"1\"", "s"]
+    ]
+  },
+  "rows-compact": {
+    "tags": ["layout", "dense", "tight"],
+    "aliases": ["rows-tight"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 5h18M3 9.5h18M3 14h18M3 18.5h18\"", ""]]
+  },
+  "gantt": {
+    "tags": ["timeline", "schedule", "planning"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 4v16h16M7 7h6m-3 4h8m-4 4h6\"", ""]]
+  },
+  "chart": {
+    "tags": ["bar", "statistics", "analytics"],
+    "aliases": ["bar-chart"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"13\" width=\"4\" height=\"7\" rx=\"1\"", "s"],
+      ["rect", "x=\"10\" y=\"8.5\" width=\"4\" height=\"11.5\" rx=\"1\"", "s"],
+      ["rect", "x=\"16\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"", "s"]
+    ]
+  },
+  "activity": {
+    "tags": ["pulse", "heartbeat"],
+    "aliases": ["pulse"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 12h4l3-7 4 14 3-7h4\"", ""]]
+  },
+  "code": {
+    "tags": ["dev", "source", "brackets"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18\"", ""]]
+  },
+  "terminal": {
+    "tags": ["console", "shell", "cli"],
+    "aliases": ["console"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"m7 9 3 3-3 3M13 15h4\"", "k"]
+    ]
+  },
+  "home": {
+    "tags": ["house", "start"],
+    "aliases": ["house"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["path", "d=\"m3 11 9-8 9 8\"", ""],
+      ["path", "d=\"M5 9.2V20h14V9.2L12 3z\"", "s"],
+      ["rect", "x=\"10\" y=\"14\" width=\"4\" height=\"6\"", "k"]
+    ]
+  },
+  "mail": {
+    "tags": ["email", "envelope", "message"],
+    "aliases": ["email"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["rect", "x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"", "s"],
+      ["path", "d=\"m3.5 7 8.5 6 8.5-6\"", "k"]
+    ]
+  },
+  "calendar": {
+    "tags": ["date", "schedule", "day"],
+    "aliases": ["date"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z\"",
+        "s"
+      ],
+      ["path", "d=\"M4 9h16\"", "k"],
+      ["path", "d=\"M9 2v4M15 2v4\"", ""]
+    ]
+  },
+  "clock": {
+    "tags": ["time", "history", "schedule"],
+    "aliases": ["time"],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"], ["path", "d=\"M12 7v5l3 2\"", "k"]]
+  },
+  "map": {
+    "tags": ["navigation", "location"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"", "s"],
+      ["path", "d=\"M9 4v14M15 6v14\"", "k"]
+    ]
+  },
+  "pin": {
+    "tags": ["location", "marker", "place"],
+    "aliases": ["marker", "location"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"", "s"],
+      ["circle", "cx=\"12\" cy=\"9.5\" r=\"2.5\"", "k"]
+    ]
+  },
+  "globe": {
+    "tags": ["web", "world", "internet", "language"],
+    "aliases": ["world"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"", "k"]
+    ]
+  },
+  "eye": {
+    "tags": ["view", "show", "visible"],
+    "aliases": ["view"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["path", "d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z\"", "s"],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"3\"", "k"]
+    ]
+  },
+  "eye-off": {
+    "tags": ["hide", "hidden", "invisible"],
+    "aliases": ["hide"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M10 5.2Q11 5 12 5c6 0 10 7 10 7a18 18 0 0 1-3 3.7M6.5 6.6C3.7 8.5 2 12 2 12s4 7 10 7q2.8 0 5-1.5M4 4l16 16\"",
+        ""
+      ]
+    ]
+  },
+  "lock": {
+    "tags": ["secure", "private", "password"],
+    "aliases": [],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["rect", "x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"", "s"],
+      ["path", "d=\"M8 11V8a4 4 0 0 1 8 0v3\"", ""],
+      ["path", "d=\"M12 15v2.5\"", "k"]
+    ]
+  },
+  "key": {
+    "tags": ["password", "access", "secret"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"7.5\" cy=\"16.5\" r=\"4.5\"", "s"],
+      ["path", "d=\"m10.8 13.2 9.7-9.7M15.5 8.5l3 3 2.5-2.5-3-3\"", ""]
+    ]
+  },
+  "user": {
+    "tags": ["person", "profile", "account"],
+    "aliases": ["person"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"8\" r=\"4\"", "s"],
+      ["path", "d=\"M4 21a8 8 0 0 1 16 0z\"", "s"]
+    ]
+  },
+  "people": {
+    "tags": ["users", "group", "team"],
+    "aliases": ["users", "team"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"9\" cy=\"8\" r=\"3.5\"", "s"],
+      ["path", "d=\"M3 20a6 6 0 0 1 12 0M16 5a3.5 3.5 0 0 1 0 6.5m1 3a6 6 0 0 1 4 5.5\"", ""],
+      ["circle", "cx=\"9\" cy=\"8\" r=\"4\"", "f"],
+      ["path", "d=\"M2 21v-1a7 7 0 0 1 14 0v1z\"", "f"],
+      ["path", "d=\"M16.5 4.2a3.9 3.9 0 0 1 0 7.6z\"", "f"],
+      ["path", "d=\"M17.5 13.6A7 7 0 0 1 22.5 20v1h-5z\"", "f"]
+    ]
+  },
+  "star": {
+    "tags": ["favorite", "rating", "bookmark"],
+    "aliases": ["favorite"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      [
+        "path",
+        "d=\"m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 3 1.1-6.2L3 9.7l6.2-.9z\"",
+        "s"
+      ]
+    ]
+  },
+  "bell": {
+    "tags": ["notification", "alert", "ring"],
+    "aliases": ["notification"],
+    "solid": true,
+    "circled": true,
+    "els": [["path", "d=\"M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z\"", "s"], ["path", "d=\"M10 21h4\"", ""]]
+  },
+  "info": {
+    "tags": ["information", "about", "help"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"10\"", "s"],
+      ["path", "d=\"M12 16v-4M12 8h.01\"", "k"]
+    ]
+  },
+  "alert": {
+    "tags": ["warning", "danger", "caution"],
+    "aliases": ["warning"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z\"",
+        "s"
+      ],
+      ["path", "d=\"M12 9v4M12 17h.01\"", "k"]
+    ]
+  },
+  "help-dashed": {
+    "tags": ["estimate", "question", "unknown"],
+    "aliases": ["estimate"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\" stroke-dasharray=\"3.5 3\"", ""],
+      ["path", "d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01\"", ""]
+    ]
+  },
+  "settings": {
+    "tags": ["gear", "cog", "preferences", "options"],
+    "aliases": ["gear", "cog"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 9a3 3 0 100 6 3 3 0 000-6zM19 12a7 7 0 00-.1-1.3l2-1.6-2-3.4-2.4 1a7 7 0 00-2.2-1.3L14 3h-4l-.3 2.4a7 7 0 00-2.2 1.3l-2.4-1-2 3.4 2 1.6A7 7 0 005 12c0 .4 0 .9.1 1.3l-2 1.6 2 3.4 2.4-1a7 7 0 002.2 1.3L10 21h4l.3-2.4a7 7 0 002.2-1.3l2.4 1 2-3.4-2-1.6c.1-.4.1-.9.1-1.3z\"",
+        "s"
+      ],
+      [
+        "path",
+        "d=\"M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z\"",
+        "f"
+      ]
+    ]
+  },
+  "sun": {
+    "tags": ["light", "day", "bright"],
+    "aliases": ["light"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"4\"", "s"],
+      [
+        "path",
+        "d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"",
+        ""
+      ]
+    ]
+  },
+  "moon": {
+    "tags": ["dark", "night"],
+    "aliases": ["dark"],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z\"", "s"]]
+  },
+  "bolt": {
+    "tags": ["flash", "lightning", "fast", "power"],
+    "aliases": ["zap", "flash"],
+    "solid": true,
+    "circled": true,
+    "els": [["path", "d=\"M13 2 4 14h7l-1 8 9-12h-7z\"", "s"]]
+  },
+  "sparkles": {
+    "tags": ["ai", "magic", "generate"],
+    "aliases": ["sparkle", "ai"],
+    "solid": true,
+    "circled": true,
+    "els": [
+      ["path", "d=\"m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"", "s"],
+      ["path", "d=\"M19 16v4M17 18h4\"", ""]
+    ]
+  },
+  "book-open": {
+    "tags": ["read", "manual", "docs"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"",
+        "s"
+      ],
+      ["path", "d=\"M12 7v14\"", "k"]
+    ]
+  },
+  "circle-alert": {
+    "tags": ["error", "problem", "exclamation"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"10\"", "s"],
+      ["path", "d=\"M12 8v4M12 16h.01\"", "k"]
+    ]
+  },
+  "scissors": {
+    "tags": ["cut", "trim"],
+    "aliases": ["cut"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"6\" cy=\"6\" r=\"3\"", ""],
+      ["circle", "cx=\"6\" cy=\"18\" r=\"3\"", ""],
+      ["path", "d=\"M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12\"", ""]
+    ]
+  },
+  "printer": {
+    "tags": ["print", "paper"],
+    "aliases": ["print"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M6 9V3h12v6\"", ""],
+      [
+        "path",
+        "d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"",
+        "s"
+      ],
+      ["rect", "x=\"6\" y=\"14\" width=\"12\" height=\"8\"", ""]
+    ]
+  },
+  "file-text": {
+    "tags": ["document", "page", "lines"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"", "s"],
+      ["path", "d=\"M14 3v5h5M9 13h6M9 17h6\"", "k"]
+    ]
+  },
+  "files": {
+    "tags": ["documents", "multiple", "pages"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M8 3h7l4 4v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"", "s"],
+      ["path", "d=\"M4 7v12a2 2 0 0 0 2 2h9\"", ""]
+    ]
+  },
+  "arrow-up": {
+    "tags": ["north", "rise"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M12 19V5M5 12l7-7 7 7\"", ""]]
+  },
+  "arrow-down": {
+    "tags": ["south", "fall"],
+    "aliases": [],
+    "solid": false,
+    "circled": true,
+    "els": [["path", "d=\"M12 5v14M19 12l-7 7-7-7\"", ""]]
+  },
+  "arrow-up-down": {
+    "tags": ["sort", "order", "swap"],
+    "aliases": ["sort"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16\"", ""]]
+  },
+  "wrench": {
+    "tags": ["tool", "fix", "repair"],
+    "aliases": ["tool"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"",
+        "s"
+      ]
+    ]
+  },
+  "timer": {
+    "tags": ["stopwatch", "countdown"],
+    "aliases": ["stopwatch"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M10 2h4\"", ""],
+      ["circle", "cx=\"12\" cy=\"14\" r=\"8\"", "s"],
+      ["path", "d=\"m12 14 3-3\"", "k"]
+    ]
+  },
+  "tag": {
+    "tags": ["label", "price"],
+    "aliases": ["label"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"",
+        "s"
+      ],
+      ["circle", "cx=\"7.5\" cy=\"7.5\" r=\"1\"", "k"]
+    ]
+  },
+  "skip-forward": {
+    "tags": ["next", "track", "media"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M5 4v16l10-8z\"", "s"], ["path", "d=\"M19 5v14\"", ""]]
+  },
+  "shield-check": {
+    "tags": ["secure", "verified", "safe"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"",
+        "s"
+      ],
+      ["path", "d=\"m9 12 2 2 4-4\"", "k"]
+    ]
+  },
+  "save": {
+    "tags": ["floppy", "disk", "store"],
+    "aliases": ["floppy"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"",
+        "s"
+      ],
+      ["path", "d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7\"", "k"]
+    ]
+  },
+  "mic-off": {
+    "tags": ["microphone", "mute"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m2 2 20 20M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V5a3 3 0 0 0-5.68-1.33M5 10v2a7 7 0 0 0 12 5M19 10v2a7 7 0 0 1-.11 1.23M12 19v3\"",
+        ""
+      ]
+    ]
+  },
+  "volume-off": {
+    "tags": ["mute", "speaker", "silent"],
+    "aliases": ["mute"],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M4 9h4l5-4v14l-5-4H4z\"", "s"], ["path", "d=\"m17 9 5 6m0-6-5 6\"", ""]]
+  },
+  "message-square": {
+    "tags": ["chat", "comment"],
+    "aliases": ["chat"],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"", "s"]]
+  },
+  "message-square-plus": {
+    "tags": ["new", "chat", "comment"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"", "s"],
+      ["path", "d=\"M12 7v6M9 10h6\"", "k"]
+    ]
+  },
+  "list-checks": {
+    "tags": ["tasks", "todo", "checklist"],
+    "aliases": ["checklist"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8\"", ""]]
+  },
+  "layers": {
+    "tags": ["stack", "levels"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"",
+        "s"
+      ],
+      [
+        "path",
+        "d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"",
+        ""
+      ]
+    ]
+  },
+  "keyboard": {
+    "tags": ["keys", "type", "input"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"", "s"],
+      [
+        "path",
+        "d=\"M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10\"",
+        "k"
+      ]
+    ]
+  },
+  "bold": {
+    "tags": ["text", "strong", "format"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8\"", ""]
+    ]
+  },
+  "italic": {
+    "tags": ["text", "emphasis", "format"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M19 4h-9M14 20H5M15 4 9 20\"", ""]]
+  },
+  "align-left": {
+    "tags": ["text", "left"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M21 6H3M15 12H3M17 18H3\"", ""]]
+  },
+  "align-center": {
+    "tags": ["text", "center"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M21 6H3M17 12H7M19 18H5\"", ""]]
+  },
+  "align-right": {
+    "tags": ["text", "right"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M21 6H3M21 12H9M21 18H7\"", ""]]
+  },
+  "history": {
+    "tags": ["past", "recent", "undo", "clock"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"", ""],
+      ["head", "size=\"5\"", ""],
+      ["path", "d=\"M12 7v5l4 2\"", ""]
+    ]
+  },
+  "flask": {
+    "tags": ["lab", "test", "experiment"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2M8.5 2h7M7 16h10\"",
+        ""
+      ]
+    ]
+  },
+  "flag": {
+    "tags": ["mark", "report"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M5 21V3\"", ""], ["path", "d=\"M5 4h13l-3 4.5 3 4.5H5z\"", "s"]]
+  },
+  "expand": {
+    "tags": ["fullscreen", "enlarge"],
+    "aliases": ["fullscreen"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m21 21-6-6m6 6v-4.8m0 4.8h-4.8M3 16.2V21m0 0h4.8M3 21l6-6M21 7.8V3m0 0h-4.8M21 3l-6 6M3 7.8V3m0 0h4.8M3 3l6 6\"",
+        ""
+      ]
+    ]
+  },
+  "crosshair": {
+    "tags": ["target", "aim", "locate"],
+    "aliases": ["target"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"10\"", ""],
+      ["path", "d=\"M22 12h-4M6 12H2M12 6V2M12 22v-4\"", ""]
+    ]
+  },
+  "chevrons-right": {
+    "tags": ["fast", "forward", "double"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"m6 17 5-5-5-5M13 17l5-5-5-5\"", ""]]
+  },
+  "external-link": {
+    "tags": ["open", "new", "tab", "out"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"",
+        ""
+      ]
+    ]
+  },
+  "heart": {
+    "tags": ["like", "love", "favorite"],
+    "aliases": ["like"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z\"",
+        "s"
+      ]
+    ]
+  },
+  "hash": {
+    "tags": ["number", "pound", "tag"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 9h16M4 15h16M10 3 8 21M16 3l-2 18\"", ""]]
+  },
+  "loader": {
+    "tags": ["spinner", "loading", "busy", "progress"],
+    "aliases": ["spinner"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M21 12a9 9 0 1 1-6.219-8.56\"", ""]]
+  },
+  "rotate-cw": {
+    "tags": ["clockwise", "rotate"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5\"", ""]]
+  },
+  "redo": {
+    "tags": ["forward", "repeat"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13\"", ""]]
+  },
+  "bookmark": {
+    "tags": ["save", "later", "ribbon"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"", "s"]]
+  },
+  "archive": {
+    "tags": ["box", "store", "old"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"3\" width=\"20\" height=\"5\" rx=\"1\"", "s"],
+      ["path", "d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"", ""],
+      ["path", "d=\"M10 12h4\"", "k"]
+    ]
+  },
+  "package": {
+    "tags": ["box", "parcel", "delivery", "cube"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"",
+        "s"
+      ],
+      ["path", "d=\"M12 22V12M3.3 7 12 12l8.7-5M7.5 4.27l9 5.15\"", "k"]
+    ]
+  },
+  "paperclip": {
+    "tags": ["attach", "attachment"],
+    "aliases": ["attach"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48\"",
+        ""
+      ]
+    ]
+  },
+  "plug": {
+    "tags": ["connect", "integration", "power"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z\"", ""]]
+  },
+  "ruler": {
+    "tags": ["measure", "size"],
+    "aliases": ["measure"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0z\"",
+        "s"
+      ],
+      ["path", "d=\"m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2\"", "k"]
+    ]
+  },
+  "crop": {
+    "tags": ["trim", "frame", "cut", "image"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2\"", ""]]
+  },
+  "zoom-in": {
+    "tags": ["magnify", "bigger"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"11\" cy=\"11\" r=\"8\"", "s"],
+      ["path", "d=\"m21 21-4.3-4.3\"", ""],
+      ["path", "d=\"M11 8v6M8 11h6\"", "k"]
+    ]
+  },
+  "zoom-out": {
+    "tags": ["magnify", "smaller"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"11\" cy=\"11\" r=\"8\"", "s"],
+      ["path", "d=\"m21 21-4.3-4.3\"", ""],
+      ["path", "d=\"M8 11h6\"", "k"]
+    ]
+  },
+  "maximize": {
+    "tags": ["fullscreen", "corners", "enlarge"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3\"",
+        ""
+      ]
+    ]
+  },
+  "minimize": {
+    "tags": ["shrink", "corners", "reduce"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3\"",
+        ""
+      ]
+    ]
+  },
+  "square": {
+    "tags": ["box", "shape", "rectangle"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", "s"]]
+  },
+  "circle": {
+    "tags": ["dot", "shape", "round"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"10\"", "s"]]
+  },
+  "grid": {
+    "tags": ["table", "cells", "layout"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", "s"],
+      ["path", "d=\"M3 9h18M3 15h18M9 3v18M15 3v18\"", "k"]
+    ]
+  },
+  "arrow-up-right": {
+    "tags": ["northeast", "diagonal"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M7 7h10v10M7 17 17 7\"", ""]]
+  },
+  "database": {
+    "tags": ["storage", "data"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["ellipse", "cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"", "s"],
+      ["path", "d=\"M3 5v14a9 3 0 0 0 18 0V5\"", ""],
+      ["path", "d=\"M3 12a9 3 0 0 0 18 0\"", "k"]
+    ]
+  },
+  "palette": {
+    "tags": ["color", "paint", "theme"],
+    "aliases": ["paint"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"",
+        "s"
+      ],
+      ["circle", "cx=\"13.5\" cy=\"6.5\" r=\".5\"", "k"],
+      ["circle", "cx=\"17.5\" cy=\"10.5\" r=\".5\"", "k"],
+      ["circle", "cx=\"6.5\" cy=\"12.5\" r=\".5\"", "k"],
+      ["circle", "cx=\"8.5\" cy=\"7.5\" r=\".5\"", "k"]
+    ]
+  },
+  "align-center-horizontal": {
+    "tags": ["align", "middle", "distribute", "layout"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M2 12h20\"", ""],
+      ["rect", "x=\"4\" y=\"5\" width=\"6\" height=\"14\" rx=\"1\"", ""],
+      ["rect", "x=\"14\" y=\"8\" width=\"6\" height=\"8\" rx=\"1\"", ""]
+    ]
+  },
+  "align-center-vertical": {
+    "tags": ["align", "center", "distribute", "layout"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 2v20\"", ""],
+      ["rect", "x=\"5\" y=\"4\" width=\"14\" height=\"6\" rx=\"1\"", ""],
+      ["rect", "x=\"8\" y=\"14\" width=\"8\" height=\"6\" rx=\"1\"", ""]
+    ]
+  },
+  "align-start-horizontal": {
+    "tags": ["align", "top", "layout"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M2 3h20\"", ""],
+      ["rect", "x=\"4\" y=\"6\" width=\"6\" height=\"14\" rx=\"1\"", ""],
+      ["rect", "x=\"14\" y=\"6\" width=\"6\" height=\"8\" rx=\"1\"", ""]
+    ]
+  },
+  "align-end-horizontal": {
+    "tags": ["align", "bottom", "layout"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M2 21h20\"", ""],
+      ["rect", "x=\"4\" y=\"5\" width=\"6\" height=\"14\" rx=\"1\"", ""],
+      ["rect", "x=\"14\" y=\"11\" width=\"6\" height=\"8\" rx=\"1\"", ""]
+    ]
+  },
+  "align-start-vertical": {
+    "tags": ["align", "left", "edge", "layout"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M3 2v20\"", ""],
+      ["rect", "x=\"6\" y=\"4\" width=\"14\" height=\"6\" rx=\"1\"", ""],
+      ["rect", "x=\"6\" y=\"14\" width=\"8\" height=\"6\" rx=\"1\"", ""]
+    ]
+  },
+  "align-end-vertical": {
+    "tags": ["align", "right", "edge", "layout"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 2v20\"", ""],
+      ["rect", "x=\"4\" y=\"4\" width=\"14\" height=\"6\" rx=\"1\"", ""],
+      ["rect", "x=\"10\" y=\"14\" width=\"8\" height=\"6\" rx=\"1\"", ""]
+    ]
+  },
+  "align-horizontal-distribute-center": {
+    "tags": ["distribute", "spread", "horizontal", "layout"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M2 2v20M22 2v20\"", ""],
+      ["rect", "x=\"8\" y=\"7\" width=\"8\" height=\"10\" rx=\"1\"", ""]
+    ]
+  },
+  "align-vertical-distribute-center": {
+    "tags": ["distribute", "spread", "vertical", "layout"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M2 2h20M2 22h20\"", ""],
+      ["rect", "x=\"7\" y=\"8\" width=\"10\" height=\"8\" rx=\"1\"", ""]
+    ]
+  },
+  "app-window": {
+    "tags": ["browser", "window", "program"],
+    "aliases": ["window"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"M2 8h20M6 4v4M10 4v4\"", "k"]
+    ]
+  },
+  "archive-restore": {
+    "tags": ["unarchive", "restore", "recover"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"3\" width=\"20\" height=\"5\" rx=\"1\"", ""],
+      ["path", "d=\"M4 8v11a2 2 0 0 0 2 2h2M20 8v11a2 2 0 0 1-2 2h-2M9 15l3-3 3 3M12 12v9\"", ""]
+    ]
+  },
+  "arrow-down-a-z": {
+    "tags": ["sort", "alphabetical", "ascending"],
+    "aliases": ["sort-az"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m3 16 4 4 4-4M7 20V4M20 8h-5M15 10V6.5a2.5 2.5 0 0 1 5 0V10M15 14h5l-5 6h5\"",
+        ""
+      ]
+    ]
+  },
+  "arrow-down-to-line": {
+    "tags": ["download", "bottom", "send", "back"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M12 17V3M6 11l6 6 6-6M19 21H5\"", ""]]
+  },
+  "arrow-up-to-line": {
+    "tags": ["top", "bring", "front"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M5 3h14M18 13l-6-6-6 6M12 7v14\"", ""]]
+  },
+  "bot": {
+    "tags": ["robot", "assistant", "ai"],
+    "aliases": ["robot"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 8V4H8\"", ""],
+      ["rect", "x=\"4\" y=\"8\" width=\"16\" height=\"12\" rx=\"2\"", "s"],
+      ["path", "d=\"M2 14h2M20 14h2M15 13v2M9 13v2\"", "k"]
+    ]
+  },
+  "box-select": {
+    "tags": ["selection", "marquee", "dashed"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M5 3a2 2 0 0 0-2 2M19 3a2 2 0 0 1 2 2M21 19a2 2 0 0 1-2 2M5 21a2 2 0 0 1-2-2M9 3h1M9 21h1M14 3h1M14 21h1M3 9v1M21 9v1M3 14v1M21 14v1\"",
+        ""
+      ]
+    ]
+  },
+  "car": {
+    "tags": ["vehicle", "drive", "auto"],
+    "aliases": ["vehicle"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"",
+        ""
+      ],
+      ["circle", "cx=\"7\" cy=\"17\" r=\"2\"", ""],
+      ["path", "d=\"M9 17h6\"", ""],
+      ["circle", "cx=\"17\" cy=\"17\" r=\"2\"", ""]
+    ]
+  },
+  "circle-dot": {
+    "tags": ["radio", "selected", "target", "point"],
+    "aliases": ["radio"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"10\"", ""],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"1\"", "s"]
+    ]
+  },
+  "circle-dashed": {
+    "tags": ["placeholder", "empty", "pending"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"10\" stroke-dasharray=\"3.5 3.4\"", ""]]
+  },
+  "clipboard-copy": {
+    "tags": ["copy", "paste", "board"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"", ""],
+      [
+        "path",
+        "d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M16 4h2a2 2 0 0 1 2 2v4M21 14H11M15 10l-4 4 4 4\"",
+        ""
+      ]
+    ]
+  },
+  "clipboard-list": {
+    "tags": ["tasks", "checklist", "board"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"", ""],
+      [
+        "path",
+        "d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01\"",
+        ""
+      ]
+    ]
+  },
+  "clipboard-paste": {
+    "tags": ["paste", "board", "insert"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"", ""],
+      [
+        "path",
+        "d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M16 4h2a2 2 0 0 1 2 2v2M11 14h10M17 10l4 4-4 4\"",
+        ""
+      ]
+    ]
+  },
+  "cloud-off": {
+    "tags": ["offline", "disconnected"],
+    "aliases": ["offline"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m2 2 20 20M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07\"",
+        ""
+      ]
+    ]
+  },
+  "copy-plus": {
+    "tags": ["duplicate", "add", "clone"],
+    "aliases": ["duplicate"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"8\" y=\"8\" width=\"14\" height=\"14\" rx=\"2\"", "s"],
+      ["path", "d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"", ""],
+      ["path", "d=\"M15 12v6M12 15h6\"", "k"]
+    ]
+  },
+  "factory": {
+    "tags": ["industry", "plant", "production"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422L15 11.5V8.5a.5.5 0 0 0-.769-.422L9 11.5V5a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2z\"",
+        "s"
+      ],
+      ["path", "d=\"M8 16h.01M12 16h.01M16 16h.01\"", "k"]
+    ]
+  },
+  "feather": {
+    "tags": ["light", "write", "quill"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z\"",
+        ""
+      ],
+      ["path", "d=\"M16 8 2 22M17.5 15H9\"", ""]
+    ]
+  },
+  "flame": {
+    "tags": ["fire", "hot", "burn"],
+    "aliases": ["fire"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"",
+        "s"
+      ]
+    ]
+  },
+  "frame": {
+    "tags": ["crop", "guides", "border"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M22 6H2M22 18H2M6 2v20M18 2v20\"", ""]]
+  },
+  "gift": {
+    "tags": ["present", "reward"],
+    "aliases": ["present"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M20 12v10H4V12\"", "s"],
+      ["rect", "x=\"2\" y=\"7\" width=\"20\" height=\"5\"", "s"],
+      [
+        "path",
+        "d=\"M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z\"",
+        ""
+      ]
+    ]
+  },
+  "git-branch": {
+    "tags": ["version", "control", "fork"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M6 3v12\"", ""],
+      ["circle", "cx=\"18\" cy=\"6\" r=\"3\"", ""],
+      ["circle", "cx=\"6\" cy=\"18\" r=\"3\"", ""],
+      ["path", "d=\"M18 9a9 9 0 0 1-9 9\"", ""]
+    ]
+  },
+  "git-commit-horizontal": {
+    "tags": ["version", "control", "commit"],
+    "aliases": ["git-commit"],
+    "solid": false,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"3\"", ""], ["path", "d=\"M3 12h6M15 12h6\"", ""]]
+  },
+  "git-merge": {
+    "tags": ["version", "control", "join"],
+    "aliases": ["merge"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"18\" cy=\"18\" r=\"3\"", ""],
+      ["circle", "cx=\"6\" cy=\"6\" r=\"3\"", ""],
+      ["path", "d=\"M6 21V9a9 9 0 0 0 9 9\"", ""]
+    ]
+  },
+  "group": {
+    "tags": ["combine", "objects", "selection"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2\"",
+        ""
+      ],
+      ["rect", "x=\"7\" y=\"7\" width=\"7\" height=\"5\" rx=\"1\"", ""],
+      ["rect", "x=\"10\" y=\"12\" width=\"7\" height=\"5\" rx=\"1\"", ""]
+    ]
+  },
+  "ungroup": {
+    "tags": ["split", "objects", "selection"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"8\" height=\"6\" rx=\"1\"", ""],
+      ["rect", "x=\"13\" y=\"15\" width=\"8\" height=\"6\" rx=\"1\"", ""],
+      ["path", "d=\"M7 15v3a1 1 0 0 0 1 1h3M17 9V6a1 1 0 0 0-1-1h-3\"", ""]
+    ]
+  },
+  "hammer": {
+    "tags": ["build", "tool", "construct"],
+    "aliases": ["build"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9M18 15l4-4M21.5 11.5l-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5\"",
+        ""
+      ]
+    ]
+  },
+  "hand": {
+    "tags": ["pan", "grab", "move"],
+    "aliases": ["pan"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"",
+        ""
+      ]
+    ]
+  },
+  "hard-drive": {
+    "tags": ["disk", "storage", "drive"],
+    "aliases": ["disk"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"",
+        "s"
+      ],
+      ["path", "d=\"M2 12h20M6 16h.01M10 16h.01\"", "k"]
+    ]
+  },
+  "heart-pulse": {
+    "tags": ["health", "vitals"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z\"",
+        "s"
+      ],
+      ["path", "d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"", "k"]
+    ]
+  },
+  "hourglass": {
+    "tags": ["wait", "time", "sand"],
+    "aliases": ["wait"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"",
+        ""
+      ]
+    ]
+  },
+  "image-plus": {
+    "tags": ["add", "picture", "photo"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M16 5h6M19 2v6M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"",
+        ""
+      ],
+      ["circle", "cx=\"9\" cy=\"9\" r=\"2\"", ""]
+    ]
+  },
+  "images": {
+    "tags": ["gallery", "photos", "pictures"],
+    "aliases": ["gallery"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M18 22H4a2 2 0 0 1-2-2V6M22 13l-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"",
+        ""
+      ],
+      ["circle", "cx=\"12\" cy=\"8\" r=\"2\"", ""],
+      ["rect", "x=\"6\" y=\"2\" width=\"16\" height=\"16\" rx=\"2\"", ""]
+    ]
+  },
+  "layout-grid": {
+    "tags": ["dashboard", "tiles", "cards"],
+    "aliases": ["dashboard"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"", "s"],
+      ["rect", "x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"", "s"],
+      ["rect", "x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"", "s"],
+      ["rect", "x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"", "s"]
+    ]
+  },
+  "leaf": {
+    "tags": ["nature", "plant", "eco"],
+    "aliases": ["plant"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z\"",
+        "s"
+      ],
+      ["path", "d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"", ""]
+    ]
+  },
+  "list-ordered": {
+    "tags": ["numbered", "steps"],
+    "aliases": ["numbered"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M10 12h11M10 18h11M10 6h11M4 10h2M4 6h1v4M6 18H4c0-1 2-2 2-3s-1-1.5-2-1\"", ""]
+    ]
+  },
+  "magnet": {
+    "tags": ["snap", "attract"],
+    "aliases": ["snap"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15M5 8l4 4M12 15l4 4\"",
+        ""
+      ]
+    ]
+  },
+  "mouse-pointer-click": {
+    "tags": ["click", "select", "cursor"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 4.1 12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2 8 5.1\"", ""],
+      [
+        "path",
+        "d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"",
+        "s"
+      ]
+    ]
+  },
+  "mouse-pointer-square-dashed": {
+    "tags": ["select", "area", "cursor", "marquee"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M5 3a2 2 0 0 0-2 2M19 3a2 2 0 0 1 2 2M21 19a2 2 0 0 1-2 2M5 21a2 2 0 0 1-2-2M9 3h1M9 21h2M14 3h1M3 9v1M21 9v2M3 14v1\"",
+        ""
+      ],
+      ["path", "d=\"m12 12 4 10 1.7-4.3L22 16z\"", "s"]
+    ]
+  },
+  "octagon-x": {
+    "tags": ["stop", "error", "halt"],
+    "aliases": ["stop-sign"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z\"",
+        "s"
+      ],
+      ["path", "d=\"m15 9-6 6M9 9l6 6\"", "k"]
+    ]
+  },
+  "pen-tool": {
+    "tags": ["vector", "draw", "bezier"],
+    "aliases": ["vector"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z\"",
+        "s"
+      ],
+      [
+        "path",
+        "d=\"M18 13l-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18M2.3 2.3l7.286 7.286\"",
+        ""
+      ],
+      ["circle", "cx=\"11\" cy=\"11\" r=\"2\"", ""]
+    ]
+  },
+  "rabbit": {
+    "tags": ["fast", "speed", "bunny"],
+    "aliases": ["fast"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["ellipse", "cx=\"9\" cy=\"5.5\" rx=\"1.8\" ry=\"4\"", ""],
+      ["ellipse", "cx=\"15\" cy=\"5.5\" rx=\"1.8\" ry=\"4\"", ""],
+      ["circle", "cx=\"12\" cy=\"14\" r=\"6\"", "s"],
+      ["path", "d=\"M10 13h.01M14 13h.01M11 16.5q1 .8 2 0\"", "k"]
+    ]
+  },
+  "turtle": {
+    "tags": ["slow", "speed", "tortoise"],
+    "aliases": ["slow"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 16a8 7 0 0 1 16 0z\"", "s"],
+      ["path", "d=\"M7 16v3M16 16v3M4 16l-2 1\"", ""],
+      ["path", "d=\"M20 14c1.4-.2 2.2-1 2.2-2.1a1.4 1.4 0 0 0-2.6-.7\"", ""],
+      ["path", "d=\"M12 9.2v6.8M8 12.5l1.5 3.5M16 12.5 14.5 16\"", "k"]
+    ]
+  },
+  "scan": {
+    "tags": ["frame", "capture", "scanner"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2\"",
+        ""
+      ]
+    ]
+  },
+  "scroll-text": {
+    "tags": ["log", "notes", "history"],
+    "aliases": ["log"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"",
+        ""
+      ]
+    ]
+  },
+  "server": {
+    "tags": ["hosting", "backend", "rack"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"2\" width=\"20\" height=\"8\" rx=\"2\"", "s"],
+      ["rect", "x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\"", "s"],
+      ["path", "d=\"M6 6h.01M6 18h.01\"", "k"]
+    ]
+  },
+  "shapes": {
+    "tags": ["objects", "elements", "design"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1z\"",
+        "s"
+      ],
+      ["rect", "x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"", ""],
+      ["circle", "cx=\"17.5\" cy=\"17.5\" r=\"3.5\"", "s"]
+    ]
+  },
+  "shield-alert": {
+    "tags": ["security", "warning", "risk"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"",
+        "s"
+      ],
+      ["path", "d=\"M12 8v4M12 16h.01\"", "k"]
+    ]
+  },
+  "slice": {
+    "tags": ["knife", "cut", "split"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m8 14-6 6h9v-3M18.37 3.63 8 14l3 3L21.37 6.63a2.12 2.12 0 1 0-3-3z\"", ""]
+    ]
+  },
+  "sliders-horizontal": {
+    "tags": ["settings", "adjust", "controls", "filters"],
+    "aliases": ["sliders"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3\"", ""]
+    ]
+  },
+  "snowflake": {
+    "tags": ["winter", "cold", "ice"],
+    "aliases": ["winter"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 2v20M4.2 7l15.6 10M4.2 17 19.8 7\"", ""],
+      [
+        "path",
+        "d=\"m9 4 3 2 3-2M9 20l3-2 3 2M3 10l3.4 1M21 14l-3.4-1M3 14l3.4-1M21 10l-3.4 1\"",
+        ""
+      ]
+    ]
+  },
+  "split": {
+    "tags": ["branch", "divide", "fork"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3M15 9l6-6\"", ""]]
+  },
+  "sticker": {
+    "tags": ["badge", "emoji", "label"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5z\"", "s"],
+      ["path", "d=\"M15 3v6h6M8 13h.01M16 13h.01M10 16s.8 1 2 1c1.3 0 2-1 2-1\"", "k"]
+    ]
+  },
+  "sticky-note": {
+    "tags": ["memo", "post-it", "note"],
+    "aliases": ["note"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z\"",
+        "s"
+      ],
+      ["path", "d=\"M15 3v5a1 1 0 0 0 1 1h5M8 13h8M8 17h5\"", "k"]
+    ]
+  },
+  "text-select": {
+    "tags": ["selection", "text", "marquee"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M5 3a2 2 0 0 0-2 2M19 3a2 2 0 0 1 2 2M21 19a2 2 0 0 1-2 2M5 21a2 2 0 0 1-2-2M9 3h1M9 21h1M14 3h1M14 21h1M3 9v1M21 9v1M3 14v1M21 14v1M7 8h10M7 12h10M7 16h6\"",
+        ""
+      ]
+    ]
+  },
+  "tree-pine": {
+    "tags": ["forest", "christmas", "nature"],
+    "aliases": ["tree"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17z\"",
+        "s"
+      ],
+      ["path", "d=\"M12 22v-3\"", ""]
+    ]
+  },
+  "type": {
+    "tags": ["text", "font", "typography"],
+    "aliases": ["font"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 7V4h16v3M9 20h6M12 4v16\"", ""]]
+  },
+  "link-off": {
+    "tags": ["unlink", "broken", "disconnect"],
+    "aliases": ["unlink"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2\"", ""],
+      ["path", "d=\"m2 2 20 20\"", ""]
+    ]
+  },
+  "unlock": {
+    "tags": ["open", "unlocked", "access"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"", "s"],
+      ["path", "d=\"M7 11V7a5 5 0 0 1 9.9-1\"", ""],
+      ["path", "d=\"M12 15v3\"", "k"]
+    ]
+  },
+  "usb": {
+    "tags": ["connect", "port", "device"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"10\" cy=\"7\" r=\"1\"", ""],
+      ["circle", "cx=\"4\" cy=\"20\" r=\"1\"", ""],
+      [
+        "path",
+        "d=\"M4.7 19.3 19 5M21 3l-3 1 2 2zM9.26 7.68 5 12l2 5M10 14l5 2 3.5-3.5M18 12l1-1 1 1-1 1z\"",
+        ""
+      ]
+    ]
+  },
+  "wand": {
+    "tags": ["magic", "effects", "generate"],
+    "aliases": ["magic-wand"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72zM14 7l3 3M5 6v4M19 14v4M10 2v2M7 8H3M21 16h-4M11 3H9\"",
+        ""
+      ]
+    ]
+  },
+  "weight": {
+    "tags": ["mass", "scale", "heavy"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"5\" r=\"3\"", ""],
+      [
+        "path",
+        "d=\"M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8z\"",
+        "s"
+      ]
+    ]
+  },
+  "wifi": {
+    "tags": ["wireless", "network", "signal"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0\"",
+        ""
+      ]
+    ]
+  },
+  "film": {
+    "tags": ["movie", "video", "reel", "cinema"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"2\"", "s"],
+      ["path", "d=\"M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5\"", "k"]
+    ]
+  },
+  "music": {
+    "tags": ["note", "audio", "song"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M9 18V5l12-2v13\"", ""],
+      ["circle", "cx=\"6\" cy=\"18\" r=\"3\"", "s"],
+      ["circle", "cx=\"18\" cy=\"16\" r=\"3\"", "s"]
+    ]
+  },
+  "headphones": {
+    "tags": ["audio", "listen", "sound"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"",
+        ""
+      ]
+    ]
+  },
+  "brain": {
+    "tags": ["mind", "think", "ai", "intelligence"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"",
+        ""
+      ],
+      [
+        "path",
+        "d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\"",
+        ""
+      ],
+      [
+        "path",
+        "d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4M17.599 6.5a3 3 0 0 0 .399-1.375M6.003 5.125A3 3 0 0 0 6.401 6.5M3.477 10.896a4 4 0 0 1 .585-.396M19.938 10.5a4 4 0 0 1 .585.396M6 18a4 4 0 0 1-1.967-.516M19.967 17.484A4 4 0 0 1 18 18\"",
+        ""
+      ]
+    ]
+  },
+  "thumbs-up": {
+    "tags": ["like", "approve", "good", "vote"],
+    "aliases": ["like-hand"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 10v12\"", ""],
+      [
+        "path",
+        "d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"",
+        "s"
+      ]
+    ]
+  },
+  "thumbs-down": {
+    "tags": ["dislike", "reject", "bad", "vote"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M17 14V2\"", ""],
+      [
+        "path",
+        "d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"",
+        "s"
+      ]
+    ]
+  },
+  "shield": {
+    "tags": ["security", "protect", "safe"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"",
+        "s"
+      ]
+    ]
+  },
+  "broom": {
+    "tags": ["clean", "sweep", "cleanup"],
+    "aliases": ["sweep"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M20 4l-7 7\"", ""],
+      ["path", "d=\"M10 8c-2 3-4 4.5-7 5l8 8c.5-3 2-5 5-7z\"", "s"],
+      ["path", "d=\"M6 16l2.5-2.5\"", ""],
+      ["path", "d=\"M8.5 18.5L11 16\"", ""]
+    ]
+  },
+  "reply": {
+    "tags": ["answer", "respond", "mail", "back"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M9 17 4 12l5-5M20 18v-2a4 4 0 0 0-4-4H4\"", ""]]
+  },
+  "mail-open": {
+    "tags": ["read", "opened", "email"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z\"",
+        "s"
+      ],
+      ["path", "d=\"m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10\"", "k"]
+    ]
+  },
+  "user-plus": {
+    "tags": ["add", "person", "invite"],
+    "aliases": ["person-add"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"", ""],
+      ["circle", "cx=\"9\" cy=\"7\" r=\"4\"", "s"],
+      ["path", "d=\"M19 8v6M22 11h-6\"", ""]
+    ]
+  },
+  "user-minus": {
+    "tags": ["remove", "person"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"", ""],
+      ["circle", "cx=\"9\" cy=\"7\" r=\"4\"", "s"],
+      ["path", "d=\"M22 11h-6\"", ""]
+    ]
+  },
+  "power": {
+    "tags": ["on", "off", "shutdown"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M12 2v10M18.4 6.6a9 9 0 1 1-12.77.04\"", ""]]
+  },
+  "gauge": {
+    "tags": ["speed", "meter", "dial", "performance"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0\"", ""]]
+  },
+  "network": {
+    "tags": ["tree", "hierarchy", "nodes"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"", "s"],
+      ["rect", "x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"", "s"],
+      ["rect", "x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"", "s"],
+      ["path", "d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8\"", ""]
+    ]
+  },
+  "cpu": {
+    "tags": ["processor", "chip", "hardware"],
+    "aliases": ["chip"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"", "s"],
+      ["rect", "x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"", ""],
+      ["path", "d=\"M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2\"", ""]
+    ]
+  },
+  "columns": {
+    "tags": ["layout", "panes", "split", "table"],
+    "aliases": ["columns-3"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"M9 4v16M15 4v16\"", "k"]
+    ]
+  },
+  "video": {
+    "tags": ["camera", "movie", "record", "clip"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"",
+        "s"
+      ],
+      ["rect", "x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"", "s"]
+    ]
+  },
+  "inbox": {
+    "tags": ["tray", "incoming", "messages"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M22 12h-6l-2 3h-4l-2-3H2\"", ""],
+      [
+        "path",
+        "d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"",
+        ""
+      ]
+    ]
+  },
+  "lightbulb": {
+    "tags": ["idea", "tip", "hint"],
+    "aliases": ["bulb", "idea"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4\"",
+        ""
+      ]
+    ]
+  },
+  "circle-plus": {
+    "tags": ["add", "new", "round"],
+    "aliases": ["plus-circle"],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"10\"", "s"], ["path", "d=\"M8 12h8M12 8v8\"", "k"]]
+  },
+  "circle-minus": {
+    "tags": ["remove", "round"],
+    "aliases": ["minus-circle"],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"10\"", "s"], ["path", "d=\"M8 12h8\"", "k"]]
+  },
+  "circle-help": {
+    "tags": ["question", "support"],
+    "aliases": ["help", "help-circle", "question"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"10\"", "s"],
+      ["path", "d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01\"", "k"]
+    ]
+  },
+  "move": {
+    "tags": ["drag", "pan", "four", "arrows"],
+    "aliases": ["arrows-move"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 2v20M2 12h20M15 19l-3 3-3-3M19 9l3 3-3 3M5 9l-3 3 3 3M9 5l3-3 3 3\"", ""]
+    ]
+  },
+  "eraser": {
+    "tags": ["delete", "rubber", "clear"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21z\"",
+        "s"
+      ],
+      ["path", "d=\"M22 21H7M5 11l9 9\"", ""]
+    ]
+  },
+  "aperture": {
+    "tags": ["camera", "lens", "shutter"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"10\"", ""],
+      [
+        "path",
+        "d=\"m14.31 8 5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16 3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94\"",
+        ""
+      ]
+    ]
+  },
+  "waveform": {
+    "tags": ["audio", "sound", "wave", "voice"],
+    "aliases": ["audio-lines"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3\"", ""]]
+  },
+  "calendar-off": {
+    "tags": ["no", "date", "cancelled"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M4.18 4.18A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18M21 15.5V6a2 2 0 0 0-2-2H9.5M16 2v4M3 10h7M21 10h-5.5M2 2l20 20\"",
+        ""
+      ]
+    ]
+  },
+  "calendar-days": {
+    "tags": ["date", "month", "year", "grid", "schedule"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"", "s"],
+      ["path", "d=\"M16 2v4M8 2v4\"", ""],
+      [
+        "path",
+        "d=\"M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01M16 17.5h.01\"",
+        "k"
+      ]
+    ]
+  },
+  "square-check": {
+    "tags": ["checkbox", "done", "task", "ticked"],
+    "aliases": ["checkbox"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", "s"],
+      ["path", "d=\"m9 12 2 2 4-4\"", "k"]
+    ]
+  },
+  "triangle": {
+    "tags": ["shape", "warning", "pyramid"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\"", "s"]
+    ]
+  },
+  "scale": {
+    "tags": ["balance", "justice", "weight", "law"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"",
+        ""
+      ]
+    ]
+  },
+  "wifi-off": {
+    "tags": ["offline", "no", "signal", "network"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 20h.01M8.5 16.429a5 5 0 0 1 7 0M5 12.859a10 10 0 0 1 5.17-2.69M19 12.859a10 10 0 0 0-2.007-1.523M2 8.82a15 15 0 0 1 4.177-2.643M22 8.82a15 15 0 0 0-11.288-3.764M2 2l20 20\"",
+        ""
+      ]
+    ]
+  },
+  "grip-vertical": {
+    "tags": ["drag", "handle", "reorder"],
+    "aliases": ["grip"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"9\" cy=\"12\" r=\"1\"", "s"],
+      ["circle", "cx=\"9\" cy=\"5\" r=\"1\"", "s"],
+      ["circle", "cx=\"9\" cy=\"19\" r=\"1\"", "s"],
+      ["circle", "cx=\"15\" cy=\"12\" r=\"1\"", "s"],
+      ["circle", "cx=\"15\" cy=\"5\" r=\"1\"", "s"],
+      ["circle", "cx=\"15\" cy=\"19\" r=\"1\"", "s"]
+    ]
+  },
+  "skip-back": {
+    "tags": ["previous", "track", "media"],
+    "aliases": ["prev"],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M19 4v16L9 12z\"", "s"], ["path", "d=\"M5 5v14\"", ""]]
+  },
+  "arrow-left-right": {
+    "tags": ["swap", "exchange", "switch"],
+    "aliases": ["swap"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4\"", ""]]
+  },
+  "log-out": {
+    "tags": ["sign", "out", "exit", "leave"],
+    "aliases": ["logout"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9\"", ""]]
+  },
+  "share": {
+    "tags": ["send", "social", "network"],
+    "aliases": ["share-2"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"18\" cy=\"5\" r=\"3\"", "s"],
+      ["circle", "cx=\"6\" cy=\"12\" r=\"3\"", "s"],
+      ["circle", "cx=\"18\" cy=\"19\" r=\"3\"", "s"],
+      ["path", "d=\"m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98\"", ""]
+    ]
+  },
+  "shuffle": {
+    "tags": ["random", "mix"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m18 14 4 4-4 4M18 2l4 4-4 4M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"",
+        ""
+      ]
+    ]
+  },
+  "trending-up": {
+    "tags": ["growth", "increase", "chart", "rise"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M16 7h6v6M22 7l-8.5 8.5-5-5L2 17\"", ""]]
+  },
+  "compass": {
+    "tags": ["navigate", "direction", "explore"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"10\"", ""],
+      [
+        "path",
+        "d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"",
+        "s"
+      ]
+    ]
+  },
+  "panel-left-close": {
+    "tags": ["sidebar", "collapse", "hide"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", ""],
+      ["path", "d=\"M9 3v18M16 15l-3-3 3-3\"", ""]
+    ]
+  },
+  "panel-right-close": {
+    "tags": ["sidebar", "collapse", "hide"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", ""],
+      ["path", "d=\"M15 3v18M8 9l3 3-3 3\"", ""]
+    ]
+  },
+  "panel-top-close": {
+    "tags": ["header", "collapse", "hide"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", ""],
+      ["path", "d=\"M3 9h18M9 16l3-3 3 3\"", ""]
+    ]
+  },
+  "pen-line": {
+    "tags": ["write", "edit", "sign"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 20h9M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z\"",
+        ""
+      ]
+    ]
+  },
+  "dot": {
+    "tags": ["point", "bullet", "small"],
+    "aliases": ["point"],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"2\"", "s"]]
+  },
+  "cube": {
+    "tags": ["3d", "box", "package", "block"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m12 3 8 4.5v9L12 21l-8-4.5v-9z\"", "s"],
+      ["path", "d=\"M4 7.5 12 12l8-4.5M12 12v9\"", "k"]
+    ]
+  },
+  "cube-scan": {
+    "tags": ["3d", "scan", "ar", "object", "detect"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2\"",
+        ""
+      ],
+      ["path", "d=\"m12 7.5 4 2.2v4.6l-4 2.2-4-2.2V9.7z\"", "s"],
+      ["path", "d=\"m8 9.7 4 2.3 4-2.3M12 12v4.5\"", "k"]
+    ]
+  },
+  "navigation": {
+    "tags": ["direction", "heading", "locate", "cursor"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M20 4 4 11l7 2 2 7z\"", "s"]]
+  },
+  "arrow-big-right": {
+    "tags": ["next", "forward", "solid"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M4 9h8V5l8 7-8 7v-4H4z\"", "s"]]
+  },
+  "arrow-big-left": {
+    "tags": ["back", "previous", "solid"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M20 9h-8V5l-8 7 8 7v-4h8z\"", "s"]]
+  },
+  "corner-up-right": {
+    "tags": ["forward", "reply", "turn"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"m15 14 5-5-5-5\"", ""], ["path", "d=\"M4 20v-7a4 4 0 0 1 4-4h12\"", ""]]
+  },
+  "arrow-down-right": {
+    "tags": ["diagonal", "southeast"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"m7 7 10 10M17 8v9H8\"", ""]]
+  },
+  "arrow-down-left": {
+    "tags": ["diagonal", "southwest"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M17 7 7 17M16 17H7V8\"", ""]]
+  },
+  "arrow-up-left": {
+    "tags": ["diagonal", "northwest"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M17 17 7 7M8 7h9M7 8v9\"", ""]]
+  },
+  "bullseye": {
+    "tags": ["goal", "aim", "target", "objective"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"5\"", ""],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"1.5\"", "s"]
+    ]
+  },
+  "battery": {
+    "tags": ["power", "charge", "empty"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"7\" width=\"18\" height=\"10\" rx=\"2.5\"", "s"],
+      ["path", "d=\"M22 11v2\"", ""]
+    ]
+  },
+  "battery-low": {
+    "tags": ["power", "charge", "almost", "empty"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"7\" width=\"18\" height=\"10\" rx=\"2.5\"", "s"],
+      ["path", "d=\"M22 11v2\"", ""],
+      ["path", "d=\"M6 12h2\"", "k"]
+    ]
+  },
+  "battery-half": {
+    "tags": ["power", "charge", "medium"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"7\" width=\"18\" height=\"10\" rx=\"2.5\"", "s"],
+      ["path", "d=\"M22 11v2\"", ""],
+      ["path", "d=\"M6 12h5\"", "k"]
+    ]
+  },
+  "battery-full": {
+    "tags": ["power", "charge", "full"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"7\" width=\"18\" height=\"10\" rx=\"2.5\"", "s"],
+      ["path", "d=\"M22 11v2\"", ""],
+      ["path", "d=\"M6 12h9\"", "k"]
+    ]
+  },
+  "languages": {
+    "tags": ["translate", "language", "i18n", "locale"],
+    "aliases": ["translate"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 6h9M8.5 4v2M6 6c0 4 3 7 6 8M12 6c0 4-3 7-7 8\"", ""],
+      ["path", "d=\"m12 20 4.5-10L21 20M13.7 16.5h5.6\"", ""]
+    ]
+  },
+  "text-cursor-input": {
+    "tags": ["rename", "field", "edit", "label"],
+    "aliases": ["rename"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M5 8H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1M19 8h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1M12 4v16M9 4h6M9 20h6\"",
+        ""
+      ]
+    ]
+  },
+  "phone": {
+    "tags": ["call", "telephone", "dial"],
+    "aliases": ["call"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z\"",
+        "s"
+      ]
+    ]
+  },
+  "smartphone": {
+    "tags": ["mobile", "device", "cellphone"],
+    "aliases": ["mobile"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"", "s"],
+      ["path", "d=\"M11 18h2\"", "k"]
+    ]
+  },
+  "square-play": {
+    "tags": ["video", "clip", "media", "player"],
+    "aliases": ["video-frame"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"", "s"],
+      ["path", "d=\"M10 9v6l5-3z\"", "k"]
+    ]
+  },
+  "story": {
+    "tags": ["stories", "social", "dashed", "ring"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\" stroke-dasharray=\"3.6 3.5\"", ""],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"3.5\"", "s"]
+    ]
+  },
+  "message-circle": {
+    "tags": ["chat", "comment", "bubble", "round"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.6A9 9 0 1 1 21 12z\"", "s"]]
+  },
+  "message-circle-more": {
+    "tags": ["chat", "typing", "ellipsis", "bubble"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.6A9 9 0 1 1 21 12z\"", "s"],
+      ["path", "d=\"M8 12h.01M12 12h.01M16 12h.01\"", "k"]
+    ]
+  },
+  "message-square-more": {
+    "tags": ["chat", "typing", "ellipsis", "comment"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"", "s"],
+      ["path", "d=\"M8 10h.01M12 10h.01M16 10h.01\"", "k"]
+    ]
+  },
+  "square-minus": {
+    "tags": ["checkbox", "indeterminate", "partial"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", "s"],
+      ["path", "d=\"M8 12h8\"", "k"]
+    ]
+  },
+  "square-plus": {
+    "tags": ["checkbox", "add", "expand"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", "s"],
+      ["path", "d=\"M8 12h8M12 8v8\"", "k"]
+    ]
+  },
+  "square-x": {
+    "tags": ["checkbox", "cross", "close"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", "s"],
+      ["path", "d=\"m9 9 6 6M15 9l-6 6\"", "k"]
+    ]
+  },
+  "progress-1": {
+    "tags": ["pie", "percent", "1/8", "loading", "partial"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 12V3A9 9 0 0 1 18.36 5.64z\"", "s"]
+    ]
+  },
+  "progress-2": {
+    "tags": ["pie", "percent", "2/8", "loading", "partial"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 12V3A9 9 0 0 1 21 12z\"", "s"]
+    ]
+  },
+  "progress-3": {
+    "tags": ["pie", "percent", "3/8", "loading", "partial"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 12V3A9 9 0 0 1 18.36 18.36z\"", "s"]
+    ]
+  },
+  "progress-4": {
+    "tags": ["pie", "percent", "4/8", "loading", "partial"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 12V3A9 9 0 0 1 12 21z\"", "s"]
+    ]
+  },
+  "progress-5": {
+    "tags": ["pie", "percent", "5/8", "loading", "partial"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 12V3A9 9 0 1 1 5.64 18.36z\"", "s"]
+    ]
+  },
+  "progress-6": {
+    "tags": ["pie", "percent", "6/8", "loading", "partial"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 12V3A9 9 0 1 1 3 12z\"", "s"]
+    ]
+  },
+  "progress-7": {
+    "tags": ["pie", "percent", "7/8", "loading", "partial"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 12V3A9 9 0 1 1 5.64 5.64z\"", "s"]
+    ]
+  },
+  "hexagon": {
+    "tags": ["shape", "polygon", "six"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"m12 2.5 8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z\"", "s"]]
+  },
+  "dice-1": {
+    "tags": ["die", "random", "game", "chance", "roll"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M12 12h.01\"", "k"]
+    ]
+  },
+  "dice-2": {
+    "tags": ["die", "random", "game", "chance", "roll"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M8 8h.01M16 16h.01\"", "k"]
+    ]
+  },
+  "dice-3": {
+    "tags": ["die", "random", "game", "chance", "roll"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M8 8h.01M12 12h.01M16 16h.01\"", "k"]
+    ]
+  },
+  "dice-4": {
+    "tags": ["die", "random", "game", "chance", "roll"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M8 8h.01M16 8h.01M8 16h.01M16 16h.01\"", "k"]
+    ]
+  },
+  "dice-5": {
+    "tags": ["die", "random", "game", "chance", "roll"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01\"", "k"]
+    ]
+  },
+  "dice-6": {
+    "tags": ["die", "random", "game", "chance", "roll"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M8 7.5h.01M16 7.5h.01M8 12h.01M16 12h.01M8 16.5h.01M16 16.5h.01\"", "k"]
+    ]
+  },
+  "more-vertical": {
+    "tags": ["dots", "ellipsis", "menu", "kebab"],
+    "aliases": ["kebab"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"5\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"12\" cy=\"19\" r=\"1.3\"", "s"]
+    ]
+  },
+  "dots-grid": {
+    "tags": ["apps", "launcher", "nine", "dots"],
+    "aliases": ["apps"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"5\" cy=\"5\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"12\" cy=\"5\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"19\" cy=\"5\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"5\" cy=\"12\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"19\" cy=\"12\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"5\" cy=\"19\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"12\" cy=\"19\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"19\" cy=\"19\" r=\"1.3\"", "s"]
+    ]
+  },
+  "diamond-alert": {
+    "tags": ["priority", "warning", "important"],
+    "aliases": ["priority"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 2.5 21.5 12 12 21.5 2.5 12z\"", "s"],
+      ["path", "d=\"M12 8v5M12 16h.01\"", "k"]
+    ]
+  },
+  "skull": {
+    "tags": ["danger", "death", "poison", "dead"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 3a8 8 0 0 0-8 8c0 2.6 1.2 4.4 3 5.6V20h10v-3.4c1.8-1.2 3-3 3-5.6a8 8 0 0 0-8-8z\"",
+        "s"
+      ],
+      ["path", "d=\"M9 11h.01M15 11h.01M12 14v1M10 20v-2.5M14 20v-2.5\"", "k"]
+    ]
+  },
+  "file-plus": {
+    "tags": ["document", "new", "add", "create"],
+    "aliases": ["file-add"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"", "s"],
+      ["path", "d=\"M14 3v5h5M12 12v6M9 15h6\"", "k"]
+    ]
+  },
+  "file-minus": {
+    "tags": ["document", "remove"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"", "s"],
+      ["path", "d=\"M14 3v5h5M9 15h6\"", "k"]
+    ]
+  },
+  "file-x": {
+    "tags": ["document", "delete", "cancel", "remove"],
+    "aliases": ["file-cancel"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"", "s"],
+      ["path", "d=\"M14 3v5h5M9.5 12.5l5 5M14.5 12.5l-5 5\"", "k"]
+    ]
+  },
+  "file-check": {
+    "tags": ["document", "done", "valid", "approved"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"", "s"],
+      ["path", "d=\"M14 3v5h5M9 15l2 2 4-4\"", "k"]
+    ]
+  },
+  "file-archive": {
+    "tags": ["zip", "compressed", "document"],
+    "aliases": ["zip"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"", "s"],
+      ["path", "d=\"M14 3v5h5M12 11v1M12 14v1M12 17v1\"", "k"]
+    ]
+  },
+  "file-audio": {
+    "tags": ["music", "sound", "document"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"", "s"],
+      ["path", "d=\"M14 3v5h5M10.5 17.5h.01M11.5 17.5V11l3 1\"", "k"]
+    ]
+  },
+  "org-chart": {
+    "tags": ["hierarchy", "tree", "structure", "workflow"],
+    "aliases": ["hierarchy"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"9\" y=\"3\" width=\"6\" height=\"5\" rx=\"1\"", "s"],
+      ["rect", "x=\"3\" y=\"16\" width=\"6\" height=\"5\" rx=\"1\"", "s"],
+      ["rect", "x=\"15\" y=\"16\" width=\"6\" height=\"5\" rx=\"1\"", "s"],
+      ["path", "d=\"M12 8v4M6 16v-4h12v4\"", ""]
+    ]
+  },
+  "pie-chart": {
+    "tags": ["chart", "statistics", "share", "donut"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 3a9 9 0 1 0 9 9h-9z\"", "s"],
+      ["path", "d=\"M15 3.5A9 9 0 0 1 20.5 9H15z\"", "k"]
+    ]
+  },
+  "chart-scatter": {
+    "tags": ["plot", "dots", "correlation"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M3 3v18h18\"", ""],
+      ["circle", "cx=\"8\" cy=\"15\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"11.5\" cy=\"10.5\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"15\" cy=\"14\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"18\" cy=\"7.5\" r=\"1.3\"", "s"]
+    ]
+  },
+  "chart-radar": {
+    "tags": ["spider", "web", "skills", "polygon"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m12 3 7.8 4.5v9L12 21l-7.8-4.5v-9z\"", "s"],
+      ["path", "d=\"m12 7 4 2.5-1 4.5-3.5 2-3.5-3z\"", "k"]
+    ]
+  },
+  "chart-area": {
+    "tags": ["graph", "filled", "trend"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M3 20v-8l5 3 5-8 4 4 4-3v12z\"", "s"]]
+  },
+  "stethoscope": {
+    "tags": ["medical", "health", "doctor"],
+    "aliases": ["health"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M6 3H5a1 1 0 0 0-1 1v5a5 5 0 0 0 10 0V4a1 1 0 0 0-1-1h-1M9.5 14v1.5a4.5 4.5 0 0 0 9 0V13\"",
+        ""
+      ],
+      ["circle", "cx=\"18.5\" cy=\"11\" r=\"2\"", "s"]
+    ]
+  },
+  "user-check": {
+    "tags": ["person", "approved", "reviewer", "verified"],
+    "aliases": ["reviewer"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"", ""],
+      ["circle", "cx=\"9\" cy=\"7\" r=\"4\"", "s"],
+      ["path", "d=\"m16 11 2 2 4-4\"", ""]
+    ]
+  },
+  "hard-hat": {
+    "tags": ["construction", "worker", "safety"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 17v-1a8 8 0 0 1 16 0v1z\"", "s"],
+      ["path", "d=\"M12 8v4M8.5 9.5 9 12M15.5 9.5 15 12\"", "k"],
+      ["path", "d=\"M2 17h20\"", ""]
+    ]
+  },
+  "equal": {
+    "tags": ["math", "equals", "sign"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M5 9h14M5 15h14\"", ""]]
+  },
+  "divide": {
+    "tags": ["math", "division"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M5 12h14\"", ""],
+      ["circle", "cx=\"12\" cy=\"6\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"12\" cy=\"18\" r=\"1.3\"", "s"]
+    ]
+  },
+  "plus-minus": {
+    "tags": ["math", "plus", "or", "minus", "tolerance"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M12 4v10M7 9h10M7 19h10\"", ""]]
+  },
+  "disc": {
+    "tags": ["music", "record", "vinyl", "cd"],
+    "aliases": ["vinyl"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"2.5\"", "k"]
+    ]
+  },
+  "clapperboard": {
+    "tags": ["movie", "film", "video", "cinema"],
+    "aliases": ["cinema"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"10\" width=\"18\" height=\"11\" rx=\"2\"", "s"],
+      ["path", "d=\"m3 10-.6-4 17-2.5.6 4M8 6.5l2 3M13 5.7l2 3\"", ""]
+    ]
+  },
+  "volume-high": {
+    "tags": ["sound", "loud", "speaker", "audio"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 9h4l5-4v14l-5-4H4z\"", "s"],
+      ["path", "d=\"M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11\"", ""]
+    ]
+  },
+  "landmark": {
+    "tags": ["bank", "museum", "building", "finance"],
+    "aliases": ["bank"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"m3 10 9-6 9 6zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18\"", ""]]
+  },
+  "dollar-sign": {
+    "tags": ["money", "currency", "price", "cost"],
+    "aliases": ["dollar"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 3v18M16.5 7.5C16 6 14.5 5 12 5S7.5 6.2 7.5 8.5 10 11.5 12 12s4.5 1.5 4.5 4S14.5 19 12 19s-4-1-4.5-2.5\"",
+        ""
+      ]
+    ]
+  },
+  "moon-waxing-crescent": {
+    "tags": ["lunar", "phase", "night"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 3a9 9 0 0 1 0 18 5 9 0 0 0 0-18z\"", "s"]
+    ]
+  },
+  "moon-first-quarter": {
+    "tags": ["lunar", "phase", "half"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 3a9 9 0 0 1 0 18z\"", "s"]
+    ]
+  },
+  "moon-waxing-gibbous": {
+    "tags": ["lunar", "phase", "night"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 3a9 9 0 0 1 0 18 5 9 0 0 1 0-18z\"", "s"]
+    ]
+  },
+  "moon-full": {
+    "tags": ["lunar", "phase", "night"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"]]
+  },
+  "moon-waning-gibbous": {
+    "tags": ["lunar", "phase", "night"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 3a9 9 0 0 0 0 18 5 9 0 0 0 0-18z\"", "s"]
+    ]
+  },
+  "moon-last-quarter": {
+    "tags": ["lunar", "phase", "half"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 3a9 9 0 0 0 0 18z\"", "s"]
+    ]
+  },
+  "moon-waning-crescent": {
+    "tags": ["lunar", "phase", "night"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 3a9 9 0 0 0 0 18 5 9 0 0 1 0-18z\"", "s"]
+    ]
+  },
+  "fish": {
+    "tags": ["animal", "sea", "food"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M2.5 12c2.5-4 6-5.5 10-4.5 2.5.6 4.5 2.5 5.5 4.5-1 2-3 3.9-5.5 4.5-4 1-7.5-.5-10-4.5z\"",
+        "s"
+      ],
+      ["path", "d=\"m18 12 4-3.5v7z\"", ""],
+      ["path", "d=\"M7.5 11.5h.01\"", "k"]
+    ]
+  },
+  "egg": {
+    "tags": ["food", "oval", "breakfast"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M12 3C8 3 5.5 9 5.5 14a6.5 6.5 0 0 0 13 0C18.5 9 16 3 12 3z\"", "s"]]
+  },
+  "sprout": {
+    "tags": ["plant", "grow", "seedling"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 21v-9\"", ""],
+      [
+        "path",
+        "d=\"M12 12C12 8 9.5 6 4.5 6c0 4.5 2.5 6 7.5 6zM12 14c0-3 2-5 7-5 0 3.5-2 5-7 5z\"",
+        "s"
+      ]
+    ]
+  },
+  "droplet": {
+    "tags": ["water", "liquid", "drop", "humidity"],
+    "aliases": ["drop"],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M12 3s6.5 6.5 6.5 11a6.5 6.5 0 0 1-13 0C5.5 9.5 12 3 12 3z\"", "s"]]
+  },
+  "droplets": {
+    "tags": ["water", "rain", "humidity"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M8 3s5 5 5 8.5a5 5 0 0 1-10 0C3 8 8 3 8 3z\"", "s"],
+      ["path", "d=\"M16 9c2.5 2.5 4.5 5 4.5 7.5a4.5 4.5 0 0 1-6.5 4\"", ""]
+    ]
+  },
+  "toggle-left": {
+    "tags": ["switch", "off", "disabled"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"7\" width=\"20\" height=\"10\" rx=\"5\"", "s"],
+      ["circle", "cx=\"8\" cy=\"12\" r=\"2.5\"", "k"]
+    ]
+  },
+  "toggle-right": {
+    "tags": ["switch", "on", "enabled"],
+    "aliases": ["toggle"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"7\" width=\"20\" height=\"10\" rx=\"5\"", "s"],
+      ["circle", "cx=\"16\" cy=\"12\" r=\"2.5\"", "k"]
+    ]
+  },
+  "router": {
+    "tags": ["network", "wifi", "modem", "hub"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"13\" width=\"18\" height=\"7\" rx=\"2\"", "s"],
+      ["path", "d=\"M7 16.5h.01M11 16.5h.01\"", "k"],
+      ["path", "d=\"M8.5 9.5a5 5 0 0 1 7 0M10.5 7a2.5 2.5 0 0 1 3 0\"", ""]
+    ]
+  },
+  "stairs": {
+    "tags": ["steps", "staircase", "level", "floor"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 20h4v-4h4v-4h4V8h6\"", ""], ["path", "d=\"M3 20h18\"", ""]]
+  },
+  "rocket": {
+    "tags": ["launch", "startup", "deploy", "ship"],
+    "aliases": ["launch"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 2.5c3 1.5 5 5 5 9.5l-2.5 4h-5L7 12c0-4.5 2-8 5-9.5z\"", "s"],
+      ["circle", "cx=\"12\" cy=\"10\" r=\"1.5\"", "k"],
+      ["path", "d=\"m9.5 16-2.5 3-1-3.5 2-2.5M14.5 16l2.5 3 1-3.5-2-2.5M12 17.5v4\"", ""]
+    ]
+  },
+  "locate": {
+    "tags": ["gps", "position", "crosshair", "my", "location"],
+    "aliases": ["gps"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"6.5\"", ""],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"1.8\"", "s"],
+      ["path", "d=\"M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22\"", ""]
+    ]
+  },
+  "shield-question": {
+    "tags": ["security", "unknown", "help", "protect"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"",
+        "s"
+      ],
+      ["path", "d=\"M9.8 9.5a2.3 2.3 0 0 1 4.4.8c0 1.6-2.2 2-2.2 3.2M12 16.5h.01\"", "k"]
+    ]
+  },
+  "shield-ban": {
+    "tags": ["security", "blocked", "restricted"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"",
+        "s"
+      ],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"4.5\"", "k"],
+      ["path", "d=\"m8.8 15.2 6.4-6.4\"", "k"]
+    ]
+  },
+  "radio-waves": {
+    "tags": ["signal", "broadcast", "antenna"],
+    "aliases": ["broadcast"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"1.5\"", "s"],
+      [
+        "path",
+        "d=\"M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13\"",
+        ""
+      ]
+    ]
+  },
+  "cloud": {
+    "tags": ["weather", "sky", "overcast", "storage"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M7 18a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 11a3.5 3.5 0 0 1 0 7z\"", "s"]]
+  },
+  "cloud-rain": {
+    "tags": ["weather", "rainy", "showers"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 15a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1 0 7z\"", "s"],
+      ["path", "d=\"M8 18.5v2M12 18v3M16 18.5v2\"", ""]
+    ]
+  },
+  "cloud-snow": {
+    "tags": ["weather", "snowy", "winter"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 15a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1 0 7z\"", "s"],
+      ["path", "d=\"M8 18h.01M12 20h.01M16 18h.01M10 21h.01M14 21h.01\"", ""]
+    ]
+  },
+  "cloud-lightning": {
+    "tags": ["weather", "storm", "thunder"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 15a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1 0 7z\"", "s"],
+      ["path", "d=\"m12 14-2.5 3.5H13L10.5 21\"", "k"]
+    ]
+  },
+  "cloud-sun": {
+    "tags": ["weather", "partly", "cloudy", "day"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"7.5\" cy=\"7.5\" r=\"2.5\"", ""],
+      ["path", "d=\"M7.5 2v1M2 7.5h1M3.6 3.6l.7.7M11.4 3.6l-.7.7\"", ""],
+      ["path", "d=\"M10 21a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.3 1.2A3.4 3.4 0 0 1 19 21z\"", "s"]
+    ]
+  },
+  "cloud-moon": {
+    "tags": ["weather", "partly", "cloudy", "night"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M9 3a4.5 4.5 0 1 0 5.5 6.5A4 4 0 0 1 9 3z\"", ""],
+      ["path", "d=\"M10 21a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.3 1.2A3.4 3.4 0 0 1 19 21z\"", "s"]
+    ]
+  },
+  "umbrella": {
+    "tags": ["rain", "weather", "protection"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M3 12a9 9 0 0 1 18 0z\"", "s"],
+      ["path", "d=\"M12 12v6a2 2 0 0 1-4 0M12 3V2\"", ""]
+    ]
+  },
+  "thermometer": {
+    "tags": ["temperature", "weather", "heat", "fever"],
+    "aliases": ["temperature"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M10 14.8V5a2 2 0 0 1 4 0v9.8a4 4 0 1 1-4 0z\"", "s"],
+      ["path", "d=\"M12 9v7\"", "k"]
+    ]
+  },
+  "sd-card": {
+    "tags": ["memory", "storage", "flash"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M8 2h9a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6z\"", "s"],
+      ["path", "d=\"M9 6v3M12 6v3M15 6v3\"", "k"]
+    ]
+  },
+  "gamepad": {
+    "tags": ["controller", "game", "play"],
+    "aliases": ["controller"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M6 8h12a4 4 0 0 1 4 4.2l-.8 4.8a2.2 2.2 0 0 1-3.8 1L15.5 16h-7L6.6 18a2.2 2.2 0 0 1-3.8-1L2 12.2A4 4 0 0 1 6 8z\"",
+        "s"
+      ],
+      ["path", "d=\"M7 10.5v3M5.5 12h3M16 11h.01M18 13h.01\"", "k"]
+    ]
+  },
+  "paint-bucket": {
+    "tags": ["fill", "color", "paint"],
+    "aliases": ["fill-color"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0z\"", "s"],
+      ["path", "d=\"m5 2 5 5M2 13h15M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4z\"", ""]
+    ]
+  },
+  "braces": {
+    "tags": ["code", "curly", "json", "object"],
+    "aliases": ["curly-braces"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M8 4c-2 0-3 1-3 3v2c0 1.5-.6 3-2 3 1.4 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5.6 3 2 3-1.4 0-2 1.5-2 3v2c0 2-1 3-3 3\"",
+        ""
+      ]
+    ]
+  },
+  "brackets": {
+    "tags": ["code", "array", "square"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M8 4H5v16h3M16 4h3v16h-3\"", ""]]
+  },
+  "git-compare": {
+    "tags": ["diff", "pull", "request", "compare"],
+    "aliases": ["compare"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"18\" cy=\"18\" r=\"3\"", ""],
+      ["circle", "cx=\"6\" cy=\"6\" r=\"3\"", ""],
+      ["path", "d=\"M13 6h3a2 2 0 0 1 2 2v7M11 18H8a2 2 0 0 1-2-2V9\"", ""]
+    ]
+  },
+  "message-square-alert": {
+    "tags": ["chat", "comment", "bubble", "warning", "error"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"", "s"],
+      ["path", "d=\"M12 7v4M12 14h.01\"", "k"]
+    ]
+  },
+  "message-square-check": {
+    "tags": ["chat", "comment", "bubble", "done", "approved"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"", "s"],
+      ["path", "d=\"m8.5 10 2.5 2.5 4.5-4.5\"", "k"]
+    ]
+  },
+  "message-square-pen": {
+    "tags": ["chat", "comment", "bubble", "edit", "write"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"", "s"],
+      ["path", "d=\"m9 13 .5-2.5 5-5 2 2-5 5z\"", "k"]
+    ]
+  },
+  "message-square-question": {
+    "tags": ["chat", "comment", "bubble", "help", "ask"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"", "s"],
+      ["path", "d=\"M9.8 7.5a2.3 2.3 0 0 1 4.4.8c0 1.6-2.2 2-2.2 3.2M12 13.5h.01\"", "k"]
+    ]
+  },
+  "message-square-quote": {
+    "tags": ["chat", "comment", "bubble", "quotation", "reply"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"", "s"],
+      ["path", "d=\"M8 8h3v3H8zM13 8h3v3h-3z\"", "k"]
+    ]
+  },
+  "message-square-x": {
+    "tags": ["chat", "comment", "bubble", "remove", "delete", "close"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"", "s"],
+      ["path", "d=\"m9.5 7.5 5 5M14.5 7.5l-5 5\"", "k"]
+    ]
+  },
+  "message-square-user": {
+    "tags": ["chat", "comment", "bubble", "person", "comment", "author"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"", "s"],
+      ["path", "d=\"M12 6.5h.01M8.5 12.5a3.5 3 0 0 1 7 0\"", "k"]
+    ]
+  },
+  "dpad": {
+    "tags": ["controller", "directional", "pad"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"], ["path", "d=\"M12 7v10M7 12h10\"", "k"]]
+  },
+  "dpad-up": {
+    "tags": ["controller", "directional", "pad", "up"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M12 16V8M9 11l3-3 3 3\"", "k"]
+    ]
+  },
+  "dpad-down": {
+    "tags": ["controller", "directional", "pad", "down"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M12 8v8M9 13l3 3 3-3\"", "k"]
+    ]
+  },
+  "dpad-left": {
+    "tags": ["controller", "directional", "pad", "left"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M16 12H8M11 9l-3 3 3 3\"", "k"]
+    ]
+  },
+  "dpad-right": {
+    "tags": ["controller", "directional", "pad", "right"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M8 12h8M13 9l3 3-3 3\"", "k"]
+    ]
+  },
+  "tap": {
+    "tags": ["touch", "click", "press", "finger"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"1.8\"", "s"],
+      ["path", "d=\"M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9\"", ""]
+    ]
+  },
+  "double-tap": {
+    "tags": ["touch", "ripple", "press", "twice"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"1.5\"", "s"],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"5\"", ""],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""]
+    ]
+  },
+  "pinch": {
+    "tags": ["zoom", "out", "gesture", "shrink"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M20 4l-6 6M14 5v5h5M4 20l6-6M10 19v-5H5\"", ""]]
+  },
+  "move-horizontal": {
+    "tags": ["swipe", "drag", "left", "right"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4\"", ""]]
+  },
+  "move-vertical": {
+    "tags": ["swipe", "drag", "up", "down"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4\"", ""]]
+  },
+  "swipe-up": {
+    "tags": ["gesture", "drag", "finger"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"19\" r=\"1.8\"", "s"],
+      ["path", "d=\"M12 15V4M7 9l5-5 5 5\"", ""]
+    ]
+  },
+  "swipe-down": {
+    "tags": ["gesture", "drag", "finger"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"5\" r=\"1.8\"", "s"],
+      ["path", "d=\"M12 9v11M7 15l5 5 5-5\"", ""]
+    ]
+  },
+  "swipe-left": {
+    "tags": ["gesture", "drag", "finger"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"19\" cy=\"12\" r=\"1.8\"", "s"],
+      ["path", "d=\"M15 12H4M9 7l-5 5 5 5\"", ""]
+    ]
+  },
+  "swipe-right": {
+    "tags": ["gesture", "drag", "finger"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"5\" cy=\"12\" r=\"1.8\"", "s"],
+      ["path", "d=\"M9 12h11M15 7l5 5-5 5\"", ""]
+    ]
+  },
+  "cursor": {
+    "tags": ["pointer", "arrow", "mouse", "select"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"m5 3 14 7-6 2-2 6z\"", "s"]]
+  },
+  "log-in": {
+    "tags": ["enter", "sign", "in", "access"],
+    "aliases": ["sign-in"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3\"", ""]]
+  },
+  "git-pull-request": {
+    "tags": ["merge", "request", "review"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"6\" cy=\"6\" r=\"3\"", ""],
+      ["circle", "cx=\"6\" cy=\"18\" r=\"3\"", ""],
+      ["circle", "cx=\"18\" cy=\"18\" r=\"3\"", ""],
+      ["path", "d=\"M6 9v6M18 15V9a2 2 0 0 0-2-2h-3M15 4l-2 3 2 3\"", ""]
+    ]
+  },
+  "git-fork": {
+    "tags": ["branch", "network", "split", "repo"],
+    "aliases": ["git-network"],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"6\" cy=\"5\" r=\"2.5\"", ""],
+      ["circle", "cx=\"18\" cy=\"5\" r=\"2.5\"", ""],
+      ["circle", "cx=\"12\" cy=\"19\" r=\"2.5\"", ""],
+      ["path", "d=\"M6 7.5v1a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-1M12 11.5v5\"", ""]
+    ]
+  },
+  "user-x": {
+    "tags": ["person", "remove", "delete"],
+    "aliases": ["person-remove"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"", ""],
+      ["circle", "cx=\"9\" cy=\"7\" r=\"4\"", "s"],
+      ["path", "d=\"m17 8 5 5M22 8l-5 5\"", ""]
+    ]
+  },
+  "baby": {
+    "tags": ["child", "infant", "newborn"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"13\" r=\"8\"", "s"],
+      ["path", "d=\"M9 13h.01M15 13h.01M10.5 16.5a3 2 0 0 0 3 0\"", "k"],
+      ["path", "d=\"M12 5c0-1.5 1.5-2 3-1.5\"", ""]
+    ]
+  },
+  "theater": {
+    "tags": ["drama", "masks", "comedy", "tragedy"],
+    "aliases": ["drama"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M3 6c4 1 7 1 10 0v6a5 5 0 0 1-10 0z\"", "s"],
+      ["path", "d=\"M6 9.5h.01M10 9.5h.01M6.5 13c1 1 2.5 1 3.5 0\"", "k"],
+      ["path", "d=\"M15 9c2 .6 4 .6 6 0v6a5 5 0 0 1-8 4\"", ""]
+    ]
+  },
+  "face-smile": {
+    "tags": ["emoji", "emotion", "happy"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M8.5 14.5a4.5 4 0 0 0 7 0\"", "k"]
+    ]
+  },
+  "face-grin": {
+    "tags": ["emoji", "emotion", "happy", "teeth"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M8 14h8a4 4 0 0 1-8 0z\"", "k"]
+    ]
+  },
+  "face-laugh": {
+    "tags": ["emoji", "emotion", "joy", "lol", "tears"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M7.5 10.5 9 9l1.5 1.5M13.5 10.5 15 9l1.5 1.5M8 14h8a4 4 0 0 1-8 0z\"", "k"]
+    ]
+  },
+  "face-frown": {
+    "tags": ["emoji", "emotion", "sad", "unhappy"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M8.5 16.5a4.5 4 0 0 1 7 0\"", "k"]
+    ]
+  },
+  "face-neutral": {
+    "tags": ["emoji", "emotion", "meh", "straight"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M9 15.5h6\"", "k"]
+    ]
+  },
+  "face-expressionless": {
+    "tags": ["emoji", "emotion", "blank", "flat"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M7.5 10h3M13.5 10h3M9 15.5h6\"", "k"]
+    ]
+  },
+  "face-blank": {
+    "tags": ["emoji", "emotion", "silent", "no", "mouth"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01\"", "k"]
+    ]
+  },
+  "face-angry": {
+    "tags": ["emoji", "emotion", "mad", "rage"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      [
+        "path",
+        "d=\"M9 10h.01M15 10h.01M7.5 7.5 10.5 9M16.5 7.5 13.5 9M8.5 16.5a4.5 4 0 0 1 7 0\"",
+        "k"
+      ]
+    ]
+  },
+  "face-surprised": {
+    "tags": ["emoji", "emotion", "shock", "wow"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M12 14a1.8 2.2 0 1 0 0 4.4 1.8 2.2 0 0 0 0-4.4z\"", "k"]
+    ]
+  },
+  "face-worried": {
+    "tags": ["emoji", "emotion", "anxious", "concerned"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M7.5 8l3-1M16.5 8l-3-1M8.5 16.5a4.5 4 0 0 1 7 0\"", "k"]
+    ]
+  },
+  "face-fearful": {
+    "tags": ["emoji", "emotion", "scared", "afraid"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      [
+        "path",
+        "d=\"M9 10h.01M15 10h.01M7.5 8l3-1M16.5 8l-3-1M12 14.5a1.8 2 0 1 0 0 4 1.8 2 0 0 0 0-4z\"",
+        "k"
+      ]
+    ]
+  },
+  "face-scream": {
+    "tags": ["emoji", "emotion", "horror", "panic", "fear"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 9v2M15 9v2M12 13a2.5 3 0 1 0 0 6 2.5 3 0 0 0 0-6z\"", "k"]
+    ]
+  },
+  "face-confused": {
+    "tags": ["emoji", "emotion", "puzzled", "unsure"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M8.5 15.5c1.5-1 2.5 1 4 0s2-.5 3-.5\"", "k"]
+    ]
+  },
+  "face-tired": {
+    "tags": ["emoji", "emotion", "exhausted", "weary"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M7.5 8.5l2 1.5-2 1.5M16.5 8.5l-2 1.5 2 1.5M8.5 16.5a4.5 4 0 0 1 7 0\"", "k"]
+    ]
+  },
+  "face-sleeping": {
+    "tags": ["emoji", "emotion", "sleepy", "rest", "zzz"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M7.5 10h3M13.5 10h3M10.5 15.5h3\"", "k"]
+    ]
+  },
+  "face-dizzy": {
+    "tags": ["emoji", "emotion", "knocked", "out", "unconscious"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"m8 8.5 2 2M10 8.5l-2 2M14 8.5l2 2M16 8.5l-2 2M9 15.5h6\"", "k"]
+    ]
+  },
+  "face-nerd": {
+    "tags": ["emoji", "emotion", "geek", "glasses", "smart"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M8.5 14.5a4.5 4 0 0 0 7 0\"", "k"]
+    ]
+  },
+  "face-monocle": {
+    "tags": ["emoji", "emotion", "fancy", "curious"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["circle", "cx=\"15\" cy=\"10\" r=\"2.2\"", "k"],
+      ["path", "d=\"M9 10h.01M8.5 15h7\"", "k"]
+    ]
+  },
+  "face-kiss": {
+    "tags": ["emoji", "emotion", "love", "affection"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M11 15.5h2\"", "k"]
+    ]
+  },
+  "face-yawn": {
+    "tags": ["emoji", "emotion", "bored", "sleepy"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M7.5 10h3M13.5 10h3M12 13a2 2.5 0 1 0 0 5 2 2.5 0 0 0 0-5z\"", "k"]
+    ]
+  },
+  "face-sick": {
+    "tags": ["emoji", "emotion", "nauseated", "ill", "unwell"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M8.5 16c1-1.5 2-1.5 3 0s2 1.5 3.5 0\"", "k"]
+    ]
+  },
+  "face-cold": {
+    "tags": ["emoji", "emotion", "freezing", "chilly"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M8.5 15.5l1.5-1 1.5 1 1.5-1 1.5 1\"", "k"]
+    ]
+  },
+  "face-flushed": {
+    "tags": ["emoji", "emotion", "embarrassed", "blush", "shy"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M9 16h6\"", "k"]
+    ]
+  },
+  "face-unamused": {
+    "tags": ["emoji", "emotion", "skeptical", "annoyed"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M7.5 9h3M13.5 9h3M9 10.5h.01M15 10.5h.01M9 16l6-1\"", "k"]
+    ]
+  },
+  "face-yum": {
+    "tags": ["emoji", "emotion", "delicious", "tasty", "tongue"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M8.5 14.5a4.5 4 0 0 0 7 0M13.5 16.5v2\"", "k"]
+    ]
+  },
+  "square-0": {
+    "tags": ["number", "digit", "0", "tile"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M10 7h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z\"", "k"]
+    ]
+  },
+  "square-1": {
+    "tags": ["number", "digit", "1", "tile"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"m10 9 2-2v10\"", "k"]
+    ]
+  },
+  "square-2": {
+    "tags": ["number", "digit", "2", "tile"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M9 8.5a3 2.5 0 0 1 6 0c0 2.5-6 5-6 8.5h6\"", "k"]
+    ]
+  },
+  "square-3": {
+    "tags": ["number", "digit", "3", "tile"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M9 7h6l-3.5 4a3 2.8 0 1 1-3 4.8\"", "k"]
+    ]
+  },
+  "square-4": {
+    "tags": ["number", "digit", "4", "tile"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M14 17V7l-5 7h7\"", "k"]
+    ]
+  },
+  "square-5": {
+    "tags": ["number", "digit", "5", "tile"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M15 7H9.5L9 11a3 3 0 1 1-.5 5.5\"", "k"]
+    ]
+  },
+  "square-6": {
+    "tags": ["number", "digit", "6", "tile"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M14.5 7.5C11 7 9 9 9 13a3 3 0 1 0 6 0 3 3 0 0 0-6 0\"", "k"]
+    ]
+  },
+  "square-7": {
+    "tags": ["number", "digit", "7", "tile"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M9 7h6l-4 10\"", "k"]
+    ]
+  },
+  "square-8": {
+    "tags": ["number", "digit", "8", "tile"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      [
+        "path",
+        "d=\"M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6z\"",
+        "k"
+      ]
+    ]
+  },
+  "square-9": {
+    "tags": ["number", "digit", "9", "tile"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M9.5 16.5C13 17 15 15 15 11a3 3 0 1 0-6 0 3 3 0 0 0 6 0\"", "k"]
+    ]
+  },
+  "instagram": {
+    "tags": ["brand", "social", "photo"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"", ""],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"4\"", ""],
+      ["path", "d=\"M17.5 6.5h.01\"", ""]
+    ]
+  },
+  "facebook": {
+    "tags": ["brand", "social"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"", "s"]
+    ]
+  },
+  "youtube": {
+    "tags": ["brand", "video", "play"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"", ""],
+      ["path", "d=\"m10 9 5 3-5 3z\"", "s"]
+    ]
+  },
+  "tiktok": {
+    "tags": ["brand", "video", "social", "music"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M14 4v11a4 4 0 1 1-4-4M14 4c.3 2.7 2.2 4.5 5 4.7\"", ""]]
+  },
+  "linkedin": {
+    "tags": ["brand", "social", "work"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z\"", "s"],
+      ["rect", "x=\"2\" y=\"9\" width=\"4\" height=\"12\"", "s"],
+      ["circle", "cx=\"4\" cy=\"4\" r=\"2\"", "s"]
+    ]
+  },
+  "windows": {
+    "tags": ["brand", "microsoft", "os"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"8\" height=\"8\"", "s"],
+      ["rect", "x=\"13\" y=\"3\" width=\"8\" height=\"8\"", "s"],
+      ["rect", "x=\"3\" y=\"13\" width=\"8\" height=\"8\"", "s"],
+      ["rect", "x=\"13\" y=\"13\" width=\"8\" height=\"8\"", "s"]
+    ]
+  },
+  "play-store": {
+    "tags": ["brand", "google", "android", "apps"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M5 3v18l14-9z\"", "s"], ["path", "d=\"m5 3 10 9M5 21l10-9\"", "k"]]
+  },
+  "virus": {
+    "tags": ["germ", "bacteria", "infection", "covid"],
+    "aliases": ["germ"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"5\"", "s"],
+      [
+        "path",
+        "d=\"M12 7L12 4M15.54 8.46L17.66 6.34M17 12L20 12M15.54 15.54L17.66 17.66M12 17L12 20M8.46 15.54L6.34 17.66M7 12L4 12M8.46 8.46L6.34 6.34\"",
+        ""
+      ],
+      ["path", "d=\"M12 2.5h.01M12 21.5h.01M2.5 12h.01M21.5 12h.01\"", ""]
+    ]
+  },
+  "radioactive": {
+    "tags": ["radiation", "nuclear", "hazard"],
+    "aliases": ["radiation"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M10.25 8.97L7.5 4.21A9 9 0 0 1 16.5 4.21L13.75 8.97A3.5 3.5 0 0 0 10.25 8.97z\"",
+        "s"
+      ],
+      ["path", "d=\"M15.5 12L21 12A9 9 0 0 1 16.5 19.79L13.75 15.03A3.5 3.5 0 0 0 15.5 12z\"", "s"],
+      [
+        "path",
+        "d=\"M10.25 15.03L7.5 19.79A9 9 0 0 1 3 12L8.5 12A3.5 3.5 0 0 0 10.25 15.03z\"",
+        "s"
+      ],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"1.2\"", ""]
+    ]
+  },
+  "square-bolt": {
+    "tags": ["electric", "danger", "voltage", "hazard"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M13 6l-4 6h6l-4 6\"", "k"]
+    ]
+  },
+  "mortar-pestle": {
+    "tags": ["pharmacy", "medicine", "grind"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M3 11h18a9 9 0 0 1-18 0z\"", "s"], ["path", "d=\"m10 8 7-6\"", ""]]
+  },
+  "shooting-star": {
+    "tags": ["wish", "comet", "meteor", "firework"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m16 3 1.2 2.4 2.6.4-1.9 1.8.5 2.6L16 9l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z\"", "s"],
+      ["path", "d=\"M13 10 3 21M10 12l-4.5 8M15 12l-3.5 7\"", ""]
+    ]
+  },
+  "club": {
+    "tags": ["cards", "suit", "game", "poker"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 3a3.5 3.5 0 0 0-3 5.2A3.5 3.5 0 1 0 11 14h-.5L9 21h6l-1.5-7H13a3.5 3.5 0 1 0 2-5.8A3.5 3.5 0 0 0 12 3z\"",
+        "s"
+      ]
+    ]
+  },
+  "joystick": {
+    "tags": ["controller", "arcade", "game"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"6\" r=\"3\"", "s"],
+      ["path", "d=\"M12 9v6M7 15h10v5H7z\"", ""]
+    ]
+  },
+  "map-pen": {
+    "tags": ["map", "edit", "draw", "route"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"", "s"],
+      ["path", "d=\"M9 4v14M15 6v14\"", "k"]
+    ]
+  },
+  "map-question": {
+    "tags": ["map", "quest", "unknown", "help"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"", "s"],
+      ["path", "d=\"M10.5 10a1.5 1.5 0 0 1 3 .2c0 1-1.5 1.3-1.5 2.3M12 15h.01\"", "k"]
+    ]
+  },
+  "money-bag": {
+    "tags": ["cash", "finance", "dollar", "sack"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M9 3h6l-1.5 3h-3zM10.5 6C6 8.5 4 12 4 15.5A5.5 5.5 0 0 0 9.5 21h5a5.5 5.5 0 0 0 5.5-5.5C20 12 18 8.5 13.5 6\"",
+        "s"
+      ],
+      [
+        "path",
+        "d=\"M14 12.5h-3a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3h-3M12 11v1.5M12 18.5V20\"",
+        "k"
+      ]
+    ]
+  },
+  "butterfly": {
+    "tags": ["insect", "nature", "wings"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 8c-1-4-5-5.5-7-4-2 1.5-1 5 .5 7C7 13 9 13 12 12zM12 8c1-4 5-5.5 7-4 2 1.5 1 5-.5 7-1.5 2-3.5 2-6.5 1z\"",
+        "s"
+      ],
+      ["path", "d=\"M12 12c-3 0-5 2-4.5 5s3 3.5 4.5 0zM12 12c3 0 5 2 4.5 5s-3 3.5-4.5 0z\"", "s"]
+    ]
+  },
+  "rotate-device": {
+    "tags": ["phone", "orientation", "turn"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"8\" y=\"9\" width=\"8\" height=\"12\" rx=\"1.5\"", "s"],
+      ["path", "d=\"M4 9a8 8 0 0 1 8-6M12 3H8.5M12 3v3.5\"", ""]
+    ]
+  },
+  "bounding-box": {
+    "tags": ["resize", "handles", "transform", "select"],
+    "aliases": ["resize"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"5\" y=\"5\" width=\"14\" height=\"14\"", ""],
+      ["circle", "cx=\"5\" cy=\"5\" r=\"1.8\"", "s"],
+      ["circle", "cx=\"19\" cy=\"5\" r=\"1.8\"", "s"],
+      ["circle", "cx=\"5\" cy=\"19\" r=\"1.8\"", "s"],
+      ["circle", "cx=\"19\" cy=\"19\" r=\"1.8\"", "s"]
+    ]
+  },
+  "fit-width": {
+    "tags": ["stretch", "horizontal", "full", "width"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4M3 5v14M21 5v14\"", ""]]
+  },
+  "stairs-up": {
+    "tags": ["steps", "ascend", "upstairs"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 21h4v-4h4v-4h4V9h6M15 5l3-3 3 3M18 2v6\"", ""]]
+  },
+  "stairs-down": {
+    "tags": ["steps", "descend", "downstairs"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 21h4v-4h4v-4h4V9h6M15 5l3 3 3-3M18 2v6\"", ""]]
+  },
+  "lighthouse": {
+    "tags": ["beacon", "coast", "navigation"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m9 21 1.5-13h3L15 21z\"", "s"],
+      ["path", "d=\"M8 8h8M10 4h4v4M2 5l6 1M22 5l-6 1M7 21h10\"", ""]
+    ]
+  },
+  "axis-3d": {
+    "tags": ["axes", "coordinate", "xyz"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 12V3M9.5 5.5 12 3l2.5 2.5M12 12l7.5 4.5M17 17l2.5-.5L18.5 14M12 12l-7.5 4.5M5.5 14l-1 2.5L7 17\"",
+        ""
+      ]
+    ]
+  },
+  "center-of-mass": {
+    "tags": ["gravity", "balance", "centroid"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 3a9 9 0 0 1 9 9h-9zM12 12H3a9 9 0 0 0 9 9z\"", "s"]
+    ]
+  },
+  "pyramid": {
+    "tags": ["triangle", "hierarchy", "levels", "egypt"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"m12 3 9 17H3z\"", "s"], ["path", "d=\"M7.5 12h9M5 16.5h14\"", "k"]]
+  },
+  "watch": {
+    "tags": ["smartwatch", "wearable", "time"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"5\"", ""],
+      ["path", "d=\"M9 7l.5-4h5l.5 4M9 17l.5 4h5l.5-4M12 10v2l1.5 1\"", ""]
+    ]
+  },
+  "cloud-hail": {
+    "tags": ["weather", "ice", "storm"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 15a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1 0 7z\"", "s"],
+      ["path", "d=\"M8 19h.01M12 21h.01M16 19h.01M10 18h.01M14 18h.01\"", ""]
+    ]
+  },
+  "cloud-drizzle": {
+    "tags": ["weather", "light", "rain"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 15a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1 0 7z\"", "s"],
+      ["path", "d=\"M8 19v1M12 21v1M16 19v1\"", ""]
+    ]
+  },
+  "cloud-sleet": {
+    "tags": ["weather", "mixed", "rain", "snow"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 15a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1 0 7z\"", "s"],
+      ["path", "d=\"M8 18.5v2M16 18.5v2M12 20h.01\"", ""]
+    ]
+  },
+  "wind": {
+    "tags": ["weather", "breeze", "air", "gust"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2\"",
+        ""
+      ]
+    ]
+  },
+  "tornado": {
+    "tags": ["weather", "twister", "storm"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 4h16M5 8h14M8 12h9M10 16h5M12 20h1\"", ""]]
+  },
+  "sunrise": {
+    "tags": ["dawn", "morning", "weather"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 2v6M4.9 10.9l1.4 1.4M2 18h2M20 18h2M17.7 12.3l1.4-1.4M22 22H2M16 18a4 4 0 0 0-8 0M8 6l4-4 4 4\"",
+        ""
+      ]
+    ]
+  },
+  "sunset": {
+    "tags": ["dusk", "evening", "weather"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 10V2M4.9 10.9l1.4 1.4M2 18h2M20 18h2M17.7 12.3l1.4-1.4M22 22H2M16 18a4 4 0 0 0-8 0M16 5l-4 4-4-4\"",
+        ""
+      ]
+    ]
+  },
+  "intersect": {
+    "tags": ["boolean", "shapes", "overlap"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"12\" height=\"12\" rx=\"2\"", ""],
+      ["rect", "x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"", ""],
+      ["rect", "x=\"9\" y=\"9\" width=\"6\" height=\"6\"", "s"]
+    ]
+  },
+  "unite": {
+    "tags": ["boolean", "shapes", "merge", "union"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"12\" height=\"12\" rx=\"2\"", "s"],
+      ["rect", "x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"", "s"]
+    ]
+  },
+  "subtract": {
+    "tags": ["boolean", "shapes", "cut", "difference"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"12\" height=\"12\" rx=\"2\"", "s"],
+      ["rect", "x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\" stroke-dasharray=\"2 2\"", ""]
+    ]
+  },
+  "border-none": {
+    "tags": ["table", "cell", "no", "borders"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\" stroke-dasharray=\"1 3\"", ""]
+    ]
+  },
+  "border-top": {
+    "tags": ["table", "cell", "border", "edge"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\" stroke-dasharray=\"1 3\"", ""],
+      ["path", "d=\"M3 3h18\"", ""]
+    ]
+  },
+  "border-bottom": {
+    "tags": ["table", "cell", "border", "edge"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\" stroke-dasharray=\"1 3\"", ""],
+      ["path", "d=\"M3 21h18\"", ""]
+    ]
+  },
+  "border-left": {
+    "tags": ["table", "cell", "border", "edge"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\" stroke-dasharray=\"1 3\"", ""],
+      ["path", "d=\"M3 3v18\"", ""]
+    ]
+  },
+  "border-right": {
+    "tags": ["table", "cell", "border", "edge"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1\" stroke-dasharray=\"1 3\"", ""],
+      ["path", "d=\"M21 3v18\"", ""]
+    ]
+  },
+  "database-plus": {
+    "tags": ["storage", "add", "data"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["ellipse", "cx=\"11\" cy=\"5\" rx=\"8\" ry=\"3\"", "s"],
+      [
+        "path",
+        "d=\"M3 5v12c0 1.7 3.6 3 8 3M19 5v5M3 11c0 1.7 3.6 3 8 3 1 0 2-.1 3-.3M18 14v6M15 17h6\"",
+        ""
+      ]
+    ]
+  },
+  "database-check": {
+    "tags": ["storage", "verified", "data"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["ellipse", "cx=\"11\" cy=\"5\" rx=\"8\" ry=\"3\"", "s"],
+      [
+        "path",
+        "d=\"M3 5v12c0 1.7 3.6 3 8 3M19 5v5M3 11c0 1.7 3.6 3 8 3 1 0 2-.1 3-.3M15 17l2 2 4-4\"",
+        ""
+      ]
+    ]
+  },
+  "database-x": {
+    "tags": ["storage", "delete", "data"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["ellipse", "cx=\"11\" cy=\"5\" rx=\"8\" ry=\"3\"", "s"],
+      [
+        "path",
+        "d=\"M3 5v12c0 1.7 3.6 3 8 3M19 5v5M3 11c0 1.7 3.6 3 8 3 1 0 2-.1 3-.3M15.5 15.5l5 5M20.5 15.5l-5 5\"",
+        ""
+      ]
+    ]
+  },
+  "file-code": {
+    "tags": ["document", "source", "script"],
+    "aliases": ["file-dll"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"", "s"],
+      ["path", "d=\"M14 3v5h5M10 13l-2 2 2 2M14 13l2 2-2 2\"", "k"]
+    ]
+  },
+  "workflow": {
+    "tags": ["flow", "chart", "process", "diagram"],
+    "aliases": ["flow-chart"],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"", "s"],
+      ["rect", "x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"", "s"],
+      ["path", "d=\"M10 6.5h4a2 2 0 0 1 2 2V14\"", ""]
+    ]
+  },
+  "chart-combo": {
+    "tags": ["bars", "and", "line", "mixed", "graph"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M6 21v-5M12 21v-8M18 21V11\"", ""],
+      ["path", "d=\"m3 11 5-4 4 3 7-6\"", ""]
+    ]
+  },
+  "chart-square": {
+    "tags": ["bar", "chart", "box", "analytics"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", "s"],
+      ["path", "d=\"M8 17v-4M12 17V8M16 17v-6\"", "k"]
+    ]
+  },
+  "play-reverse": {
+    "tags": ["back", "rewind", "close"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M17 5v14L6 12z\"", "s"]]
+  },
+  "width": {
+    "tags": ["horizontal", "size"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 5v14M20 5v14M8 12h8M10 10l-2 2 2 2M14 10l2 2-2 2\"", ""]]
+  },
+  "height": {
+    "tags": ["vertical", "size"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M5 4h14M5 20h14M12 8v8M10 10l2-2 2 2M10 14l2 2 2-2\"", ""]]
+  },
+  "depth": {
+    "tags": ["extrude", "three", "dimension"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M9 4h11v11H9z\"", ""],
+      ["path", "d=\"M4 9h11v11H4z\"", "s"],
+      ["path", "d=\"M4 9l5-5M15 9l5-5M15 20l5-5\"", ""]
+    ]
+  },
+  "thickness": {
+    "tags": ["stroke", "gauge"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"10\" width=\"18\" height=\"4\" rx=\"1\"", "s"],
+      ["path", "d=\"M12 3v4M10 5l2 2 2-2M12 21v-4M10 19l2-2 2 2\"", ""]
+    ]
+  },
+  "radius": {
+    "tags": ["corner", "round"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M5 20V11a6 6 0 0 1 6-6h9\"", ""],
+      ["circle", "cx=\"11\" cy=\"11\" r=\"1.2\"", "s"]
+    ]
+  },
+  "angle": {
+    "tags": ["degrees", "protractor"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 19h16M4 19 15 5M11 19a7 7 0 0 0-2.7-5.5\"", ""]]
+  },
+  "gap": {
+    "tags": ["spacing", "distance"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"", "s"],
+      ["rect", "x=\"17\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"", "s"],
+      ["path", "d=\"M10 12h4\"", ""]
+    ]
+  },
+  "margin": {
+    "tags": ["inset", "padding"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"", ""],
+      ["rect", "x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\"", "s"]
+    ]
+  },
+  "area": {
+    "tags": ["surface", "quarters"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"M4 10h16M10 4v16\"", "k"]
+    ]
+  },
+  "node-parent": {
+    "tags": ["hierarchy", "up"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"5\" r=\"2.5\"", "s"],
+      ["circle", "cx=\"6\" cy=\"19\" r=\"2\"", ""],
+      ["circle", "cx=\"18\" cy=\"19\" r=\"2\"", ""],
+      ["path", "d=\"M12 7.5V12M6 17v-5h12v5\"", ""]
+    ]
+  },
+  "node-child": {
+    "tags": ["hierarchy", "down"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"19\" r=\"2.5\"", "s"],
+      ["circle", "cx=\"6\" cy=\"5\" r=\"2\"", ""],
+      ["circle", "cx=\"18\" cy=\"5\" r=\"2\"", ""],
+      ["path", "d=\"M12 16.5V12M6 7v5h12V7\"", ""]
+    ]
+  },
+  "hinge": {
+    "tags": ["joint", "pivot"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"6\" width=\"7\" height=\"12\" rx=\"1\"", "s"],
+      ["rect", "x=\"14\" y=\"6\" width=\"7\" height=\"12\" rx=\"1\"", "s"],
+      ["path", "d=\"M10 12h4\"", ""]
+    ]
+  },
+  "fold": {
+    "tags": ["crease", "zigzag"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 17 9 7l6 10 6-10\"", ""]]
+  },
+  "valley": {
+    "tags": ["fold", "crease", "down"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 7l9 10 9-10\"", ""]]
+  },
+  "fold-over": {
+    "tags": ["fold", "card", "in", "half", "flap", "close"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"13\" width=\"18\" height=\"8\" rx=\"1.500\"", "s"],
+      ["path", "d=\"M12 13v8\"", "k"],
+      ["path", "d=\"M19 9a7 7 0 0 0-14 0\"", ""],
+      ["path", "d=\"m2.500 6.500 2.500 2.500 2.500-2.500\"", ""]
+    ]
+  },
+  "score-line": {
+    "tags": ["crease", "score", "dashed", "mark", "stylus"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M9 3h6l-1.200 8L12 15l-1.800-4z\"", "s"],
+      ["path", "d=\"M3 19h3M10.500 19h3M18 19h3\"", ""]
+    ]
+  },
+  "nodes": {
+    "tags": ["points", "vertices"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 16 11 8M14 7.5 18 13\"", ""],
+      ["circle", "cx=\"5.5\" cy=\"18\" r=\"2.5\"", "s"],
+      ["circle", "cx=\"12\" cy=\"6\" r=\"2.5\"", "s"],
+      ["circle", "cx=\"19\" cy=\"15\" r=\"2.5\"", "s"]
+    ]
+  },
+  "wave": {
+    "tags": ["wobble", "rough"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0\"", ""]]
+  },
+  "gloss": {
+    "tags": ["finish", "sheen", "matte"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"", "s"],
+      ["path", "d=\"M8 15l6-6M13 15l3-3\"", ""]
+    ]
+  },
+  "texture": {
+    "tags": ["weave", "pattern"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"", ""],
+      ["path", "d=\"M4 10h16M4 15h16M9 4v16M15 4v16\"", ""]
+    ]
+  },
+  "gradient": {
+    "tags": ["fade", "ramp"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"", ""],
+      ["path", "d=\"M4 15 15 4M5 19 19 5M9 20 20 9\"", ""]
+    ]
+  },
+  "pixels": {
+    "tags": ["detail", "resolution"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"", "s"],
+      ["rect", "x=\"14\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"", ""],
+      ["rect", "x=\"4\" y=\"14\" width=\"6\" height=\"6\" rx=\"1\"", ""],
+      ["rect", "x=\"14\" y=\"14\" width=\"6\" height=\"6\" rx=\"1\"", "s"]
+    ]
+  },
+  "waves": {
+    "tags": ["river", "water", "sea"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0\"",
+        ""
+      ]
+    ]
+  },
+  "dice": {
+    "tags": ["seed", "random"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"", "s"],
+      ["path", "d=\"M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01\"", "k"]
+    ]
+  },
+  "bars": {
+    "tags": ["fins", "levels", "columns"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 20h16M7 17v-7M11 17V5M15 17v-5M19 17V8\"", ""]]
+  },
+  "bug": {
+    "tags": ["debug", "trace"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"8\" y=\"8\" width=\"8\" height=\"12\" rx=\"4\"", "s"],
+      [
+        "path",
+        "d=\"M9 8V7a3 3 0 0 1 6 0v1M3 13h5M16 13h5M4 7l4 3M20 7l-4 3M4 20l4-3M20 20l-4-3\"",
+        ""
+      ]
+    ]
+  },
+  "burst": {
+    "tags": ["collision", "impact"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 3l2.2 5 5.3-1.5-2.3 5 4.3 3-5.2.6.2 5.4-4.5-3.4-4.5 3.4.2-5.4-5.2-.6 4.3-3-2.3-5L9.800 8z\"",
+        "s"
+      ]
+    ]
+  },
+  "boolean-union": {
+    "tags": ["combine", "merge", "shapes"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M4 4h11v5h5v11H9v-5H4z\"", "s"]]
+  },
+  "casement": {
+    "tags": ["window", "pane", "house"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"5\" y=\"4\" width=\"14\" height=\"16\" rx=\"1.5\"", "s"],
+      ["path", "d=\"M12 4v16M5 12h14\"", "k"]
+    ]
+  },
+  "door": {
+    "tags": ["entrance", "passthrough"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"6\" y=\"3\" width=\"12\" height=\"18\" rx=\"1.5\"", "s"],
+      ["path", "d=\"M15 12h.01\"", "k"],
+      ["path", "d=\"M3 21h18\"", ""]
+    ]
+  },
+  "arch": {
+    "tags": ["gate", "passthrough"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M5 21V11a7 7 0 0 1 14 0v10z\"", "s"]]
+  },
+  "roof": {
+    "tags": ["house", "top"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M3 12 12 4l9 8z\"", "s"], ["path", "d=\"M6 12v8h12v-8\"", ""]]
+  },
+  "building": {
+    "tags": ["city", "skyline", "office"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"10\" width=\"7\" height=\"11\" rx=\"1\"", "s"],
+      ["rect", "x=\"11\" y=\"3\" width=\"9\" height=\"18\" rx=\"1\"", "s"],
+      ["path", "d=\"M7.5 14h.01M7.5 17h.01M15.5 7h.01M15.5 11h.01M15.5 15h.01\"", "k"]
+    ]
+  },
+  "tower": {
+    "tags": ["keep", "turret", "castle"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 21V9h10v12z\"", "s"],
+      ["path", "d=\"M6 9 12 3l6 6\"", ""],
+      ["path", "d=\"M11 21v-4h2v4\"", "k"]
+    ]
+  },
+  "wall": {
+    "tags": ["brick", "curtain"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"1\"", "s"],
+      ["path", "d=\"M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4\"", "k"]
+    ]
+  },
+  "garage": {
+    "tags": ["carport", "wing"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M3 21V9l9-5 9 5v12\"", "s"], ["path", "d=\"M7 21v-8h10v8M7 17h10\"", "k"]]
+  },
+  "chimney": {
+    "tags": ["smoke", "stack"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M4 21V11l6-5 8 7v8z\"", "s"], ["path", "d=\"M14 8V4h3v7\"", ""]]
+  },
+  "fence": {
+    "tags": ["picket", "yard"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 20V8l2-3 2 3v12zM10 20V8l2-3 2 3v12zM16 20V8l2-3 2 3v12z\"", "s"],
+      ["path", "d=\"M8 12h2M14 12h2M8 17h2M14 17h2\"", ""]
+    ]
+  },
+  "mailbox": {
+    "tags": ["letterbox", "post"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 15V9a4 4 0 0 1 8 0v6z\"", "s"],
+      ["path", "d=\"M8 5h8a4 4 0 0 1 4 4v6h-8M11 15v6M15 9h3\"", ""]
+    ]
+  },
+  "road": {
+    "tags": ["street", "lane"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2\"", ""]]
+  },
+  "route": {
+    "tags": ["path", "trail", "river"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 19h8a3.5 3.500 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h8\"", ""],
+      ["circle", "cx=\"5\" cy=\"19\" r=\"2\"", "s"],
+      ["circle", "cx=\"19\" cy=\"5\" r=\"2\"", "s"]
+    ]
+  },
+  "hill": {
+    "tags": ["mountain", "ridge"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M2 19 9 7l4 6 2.5-3L22 19z\"", "s"]]
+  },
+  "bird": {
+    "tags": ["gull", "flying"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 10c4-3 7-2 9 3 2-5 5-6 9-3\"", ""]]
+  },
+  "deer": {
+    "tags": ["stag", "animal", "antlers"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 21v-8M12 13 8 7M8 7V3M8 9 4.500 7.500M12 13l4-6M16 7V3M16 9l3.500-1.500\"",
+        ""
+      ]
+    ]
+  },
+  "bush": {
+    "tags": ["shrub", "hedge"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M7 19a4.500 4.500 0 0 1-1-8.8 6 6 0 0 1 12 0 4.500 4.500 0 0 1-1 8.800z\"",
+        "s"
+      ],
+      ["path", "d=\"M12 19v-5\"", ""]
+    ]
+  },
+  "tree-round": {
+    "tags": ["oak", "foliage"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"9\" r=\"6.5\"", "s"], ["path", "d=\"M12 12v9M9 21h6\"", ""]]
+  },
+  "rock": {
+    "tags": ["stone", "boulder"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"m3 18 3-8 6-4 6 3 3 9z\"", "s"]]
+  },
+  "fog": {
+    "tags": ["mist", "haze"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 8h16M6 12h13M3 16h15M7 20h12\"", ""]]
+  },
+  "stars": {
+    "tags": ["night", "sky"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m8 5 1.500 3.500L13 10l-3.500 1.500L8 15l-1.500-3.500L3 10l3.500-1.500z\"",
+        "s"
+      ],
+      ["path", "d=\"m17 13 1 2.200 2.2 1-2.200 1-1 2.300-1-2.300-2.200-1 2.200-1z\"", "s"],
+      ["path", "d=\"M17 5h.01\"", ""]
+    ]
+  },
+  "ellipse": {
+    "tags": ["shape", "oval"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["ellipse", "cx=\"12\" cy=\"12\" rx=\"9.500\" ry=\"6\"", "s"]]
+  },
+  "ring": {
+    "tags": ["shape", "donut", "annulus"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"4\"", "k"]
+    ]
+  },
+  "spiral": {
+    "tags": ["swirl", "coil"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 12a1.5 1.5 0 0 1 3 0 3 3 0 0 1-6 0 4.5 4.5 0 0 1 9 0 6 6 0 0 1-12 0 7.5 7.5 0 0 1 15 0\"",
+        ""
+      ]
+    ]
+  },
+  "cube-wire": {
+    "tags": ["wireframe", "mesh"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m12 3 8 4.5v9L12 21l-8-4.5v-9z\"", ""],
+      ["path", "d=\"m4 7.5 8 4.5 8-4.5M12 12v9\"", ""],
+      ["path", "d=\"M12 3v9M12 12l-8 4.500M12 12l8 4.500\"", ""]
+    ]
+  },
+  "perspective": {
+    "tags": ["camera", "projection"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M8 5h8l4.500 14h-17z\"", "s"], ["path", "d=\"M7 12h10\"", ""]]
+  },
+  "card": {
+    "tags": ["folded", "greeting", "card", "spread"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"", "s"],
+      ["path", "d=\"M12 5v14\"", "k"]
+    ]
+  },
+  "cards": {
+    "tags": ["two", "cards", "pair"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2.5\" y=\"6\" width=\"8\" height=\"12\" rx=\"1.5\"", "s"],
+      ["rect", "x=\"13.5\" y=\"6\" width=\"8\" height=\"12\" rx=\"1.5\"", "s"]
+    ]
+  },
+  "card-closed": {
+    "tags": ["folded", "shut"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"8\" y=\"3\" width=\"9\" height=\"18\" rx=\"1.5\"", "s"],
+      ["path", "d=\"M11 3v18\"", "k"]
+    ]
+  },
+  "card-half": {
+    "tags": ["partly", "open", "angle"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M5 7l7 3v11l-7-3z\"", "s"], ["path", "d=\"M19 3l-7 7v11l7-7z\"", "s"]]
+  },
+  "card-open": {
+    "tags": ["open", "book", "stand"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M12 7 3 4v13l9 3 9-3V4z\"", "s"], ["path", "d=\"M12 7v13\"", "k"]]
+  },
+  "card-flat": {
+    "tags": ["flat", "sheet", "unfolded"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"", "s"],
+      ["path", "d=\"M12 6v2.500M12 11v2M12 15.500V18\"", ""]
+    ]
+  },
+  "portrait": {
+    "tags": ["orientation", "tall", "page"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["rect", "x=\"6\" y=\"3\" width=\"12\" height=\"18\" rx=\"2\"", "s"]]
+  },
+  "landscape": {
+    "tags": ["orientation", "wide", "page"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["rect", "x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"", "s"]]
+  },
+  "signal-off": {
+    "tags": ["strength", "none", "level", "zero"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"8\"", ""],
+      ["path", "d=\"m6.500 17.500 11-11\"", ""]
+    ]
+  },
+  "signal-low": {
+    "tags": ["strength", "level", "one"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"14\" width=\"4\" height=\"6\" rx=\"1\"", "s"],
+      ["path", "d=\"M12 20h.01M18 20h.01\"", ""]
+    ]
+  },
+  "signal-medium": {
+    "tags": ["strength", "level", "two"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"14\" width=\"4\" height=\"6\" rx=\"1\"", "s"],
+      ["rect", "x=\"10\" y=\"9\" width=\"4\" height=\"11\" rx=\"1\"", "s"],
+      ["path", "d=\"M18 20h.01\"", ""]
+    ]
+  },
+  "signal-high": {
+    "tags": ["strength", "level", "three"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"14\" width=\"4\" height=\"6\" rx=\"1\"", "s"],
+      ["rect", "x=\"10\" y=\"9\" width=\"4\" height=\"11\" rx=\"1\"", "s"],
+      ["rect", "x=\"16\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"", "s"]
+    ]
+  },
+  "scene": {
+    "tags": ["world", "stage", "box"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m12 3 8 4.5v9L12 21l-8-4.5v-9z\"", "s"],
+      ["path", "d=\"M4 7.500l8 4.500 8-4.500M12 12v9\"", "k"]
+    ]
+  },
+  "scene-left": {
+    "tags": ["left", "card", "half"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 12 4 7.500v9l8 4.500z\"", "s"],
+      ["path", "d=\"m12 3 8 4.5v9L12 21l-8-4.5v-9z\"", ""],
+      ["path", "d=\"m4 7.5 8 4.5 8-4.5M12 12v9\"", ""]
+    ]
+  },
+  "scene-right": {
+    "tags": ["right", "card", "half"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m12 12 8-4.500v9L12 21z\"", "s"],
+      ["path", "d=\"m12 3 8 4.5v9L12 21l-8-4.5v-9z\"", ""],
+      ["path", "d=\"m4 7.5 8 4.5 8-4.5M12 12v9\"", ""]
+    ]
+  },
+  "page-left": {
+    "tags": ["card", "left", "side"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M3 4l9 3v13l-9-3z\"", "s"], ["path", "d=\"M12 7h9v10l-9 3\"", ""]]
+  },
+  "page-right": {
+    "tags": ["card", "right", "side"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"m21 4-9 3v13l9-3z\"", "s"], ["path", "d=\"M12 7H3v10l9 3\"", ""]]
+  },
+  "file-pdf": {
+    "tags": ["document", "export"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M6 3h8l4 4v14H6z\"", "s"],
+      ["path", "d=\"M14 3v4h4\"", ""],
+      ["path", "d=\"M9 13h6v4H9z\"", "k"]
+    ]
+  },
+  "file-vector": {
+    "tags": ["svg", "document", "export"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M6 3h8l4 4v14H6z\"", "s"],
+      ["path", "d=\"M14 3v4h4\"", ""],
+      ["path", "d=\"m9 14 3-3 3 3M9 18l3-3 3 3\"", "k"]
+    ]
+  },
+  "file-drawing": {
+    "tags": ["dxf", "cad", "document"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M6 3h8l4 4v14H6z\"", "s"],
+      ["path", "d=\"M14 3v4h4\"", ""],
+      ["path", "d=\"M9 11h6M9 14h6M9 17h3\"", "k"]
+    ]
+  },
+  "crown": {
+    "tags": ["king", "queen", "royal", "party", "headband"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M3 7l5 4 4-6 4 6 5-4-2 11H5z\"", "s"], ["path", "d=\"M5 21h14\"", ""]]
+  },
+  "ticket": {
+    "tags": ["coupon", "pass", "admission", "voucher"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z\"", "s"],
+      ["path", "d=\"M15 9v1M15 14v1\"", "k"]
+    ]
+  },
+  "tarot": {
+    "tags": ["card", "arcana", "fortune", "divination", "star"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"", "s"],
+      ["path", "d=\"m12 7 1.2 3.8L17 12l-3.8 1.2L12 17l-1.2-3.8L7 12l3.8-1.2z\"", "k"]
+    ]
+  },
+  "circle-check": {
+    "tags": ["done", "success", "ok", "complete"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"m8 12.5 2.8 2.8L16 9.5\"", "k"]
+    ]
+  },
+  "circle-x": {
+    "tags": ["failed", "error", "cancel"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"m9 9 6 6M15 9l-6 6\"", "k"]
+    ]
+  },
+  "text-wrap": {
+    "tags": ["wrap", "lines", "return"],
+    "aliases": ["wrap"],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 6h18M3 12h15a3 3 0 0 1 0 6h-4M16 16l-2 2 2 2M3 18h7\"", ""]]
+  },
+  "contrast": {
+    "tags": ["theme", "half", "appearance"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", ""],
+      ["path", "d=\"M12 3a9 9 0 0 1 0 18z\"", "s"]
+    ]
+  },
+  "panel-right": {
+    "tags": ["drawer", "sidebar", "open"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"M15 4v16\"", "k"]
+    ]
+  },
+  "whale": {
+    "tags": ["animal", "ocean", "sea"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M3 12c0 4 3.5 7 8 7 5 0 8-3 8-8v-1l2-3-3 1-2-2v5c-2-2-4-3-7-3s-6 1.500-6 4z\"",
+        "s"
+      ],
+      ["path", "d=\"M7 13h.01\"", "k"]
+    ]
+  },
+  "llama": {
+    "tags": ["animal", "alpaca"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M8 21v-9l-1-4V3l3 3h2l2-3v5l2 3h2v3h-5v10z\"", "s"],
+      ["path", "d=\"M12 9h.01\"", "k"]
+    ]
+  },
+  "telescope": {
+    "tags": ["scope", "observe", "space"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m3 11 13-6 3 6-13 4z\"", "s"],
+      ["path", "d=\"m10 14-3 7M11 13.500 15 21\"", ""]
+    ]
+  },
+  "bee": {
+    "tags": ["insect", "pollen", "animal"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["ellipse", "cx=\"12\" cy=\"14\" rx=\"5\" ry=\"7\"", "s"],
+      ["path", "d=\"M7.500 12h9M7.500 16h9\"", "k"],
+      ["path", "d=\"M8 9C4 9 2 7 3 5s5-1 7 2M16 9c4 0 6-2 5-4s-5-1-7 2\"", ""]
+    ]
+  },
+  "octopus": {
+    "tags": ["animal", "tentacles"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M6 13v-3a6 6 0 0 1 12 0v3z\"", "s"],
+      ["path", "d=\"M6 13c0 4-1 5-3 5M10 13c0 4 0 6-2 8M14 13c0 4 0 6 2 8M18 13c0 4 1 5 3 5\"", ""],
+      ["path", "d=\"M9.500 9.500h.01M14.500 9.500h.01\"", "k"]
+    ]
+  },
+  "planet": {
+    "tags": ["saturn", "orbit", "space"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"6\"", "s"],
+      [
+        "path",
+        "d=\"M6.500 9.500C3 10 2 11.500 2.500 13c1 2.500 7 2.500 12.500.500s8-5 6.500-6.500c-.800-.800-2.200-.800-3.800-.300\"",
+        ""
+      ]
+    ]
+  },
+  "handshake": {
+    "tags": ["deal", "partner", "outside", "help"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m3 7 4-2 5 2 5-2 4 2v8l-3 1-6 4-6-4-3-1z\"", "s"],
+      ["path", "d=\"m12 7-4 4a1.500 1.500 0 0 0 2 2l2-2 5 5\"", "k"]
+    ]
+  },
+  "autobot": {
+    "tags": ["autobots", "robot", "logo", "mark"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"8\" width=\"16\" height=\"12\" rx=\"4\"", "s"],
+      ["path", "d=\"M12 3v5\"", ""],
+      ["path", "d=\"M9 14h.01M15 14h.01\"", "k"]
+    ]
+  },
+  "anchor": {
+    "tags": ["ship", "harbor", "marine"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"5\" r=\"2\"", ""],
+      ["path", "d=\"M12 7v14M8 11h8M4 14c0 4 4 7 8 7s8-3 8-7\"", ""]
+    ]
+  },
+  "antenna": {
+    "tags": ["signal", "broadcast", "tower"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 11v10M8 21h8\"", ""],
+      ["circle", "cx=\"12\" cy=\"9\" r=\"2\"", "s"],
+      ["path", "d=\"M7.5 13.5a6.4 6.4 0 0 1 0-9M16.5 4.5a6.4 6.4 0 0 1 0 9\"", ""]
+    ]
+  },
+  "apple": {
+    "tags": ["fruit", "food"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 8c-2-2-7-1.5-7 4 0 4 3 9 5 9 1 0 1-.5 2-.5s1 .5 2 .5c2 0 5-5 5-9 0-5.5-5-6-7-4z\"",
+        "s"
+      ],
+      ["path", "d=\"M12 8c0-3 1-4 3-5\"", ""]
+    ]
+  },
+  "archive-off": {
+    "tags": ["unarchive", "disabled"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"4\" rx=\"1\"", "s"],
+      ["path", "d=\"M5 8v11a1 1 0 0 0 1 1h11M19 8v7M10 12h4M3 3l18 18\"", ""]
+    ]
+  },
+  "arrow-bar-to-down": {
+    "tags": ["move", "to", "bottom", "end"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"", ""]]
+  },
+  "arrow-bar-to-up": {
+    "tags": ["move", "to", "top", "start"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M12 20V9M7 14l5-5 5 5M5 4h14\"", ""]]
+  },
+  "banknote": {
+    "tags": ["cash", "money", "bill"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"", "s"],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"2.5\"", "k"],
+      ["path", "d=\"M6.5 12h.01M17.5 12h.01\"", "k"]
+    ]
+  },
+  "football": {
+    "tags": ["soccer", "ball", "sport"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["path", "d=\"m12 8 4 3-1.5 4.5h-5L8 11z\"", "k"],
+      ["path", "d=\"M12 8V3M16 11l5-1.5M14.5 15.5l3 4M9.5 15.5l-3 4M8 11 3 9.5\"", "k"]
+    ]
+  },
+  "barrier": {
+    "tags": ["blocked", "roadwork", "block"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"7\" width=\"18\" height=\"7\" rx=\"1\"", "s"],
+      ["path", "d=\"m7 14 5-7M13 14l5-7\"", "k"],
+      ["path", "d=\"M6 14v6M18 14v6M6 7V4M18 7V4\"", ""]
+    ]
+  },
+  "bike": {
+    "tags": ["bicycle", "cycling"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"5.5\" cy=\"17\" r=\"3.5\"", ""],
+      ["circle", "cx=\"18.5\" cy=\"17\" r=\"3.5\"", ""],
+      ["path", "d=\"M12 19v-5l-3-3 5-4 2 4h3\"", ""],
+      ["circle", "cx=\"16\" cy=\"4.5\" r=\"1.3\"", "s"]
+    ]
+  },
+  "briefcase": {
+    "tags": ["work", "job", "business"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"", "s"],
+      ["path", "d=\"M9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3\"", ""],
+      ["path", "d=\"M3 13h18\"", "k"]
+    ]
+  },
+  "church": {
+    "tags": ["religion", "building", "chapel"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M12 2v5M10 4h4\"", ""],
+      ["path", "d=\"m12 7 5 4v10H7V11z\"", "s"],
+      ["path", "d=\"M7 14l-4 2v5h4M17 14l4 2v5h-4\"", ""],
+      ["path", "d=\"M10.5 21v-4a1.5 1.5 0 0 1 3 0v4\"", "k"]
+    ]
+  },
+  "store": {
+    "tags": ["shop", "market", "retail"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 4h16l1 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z\"", "s"],
+      ["path", "d=\"M5 12v9h14v-9\"", ""],
+      ["path", "d=\"M10 21v-5h4v5\"", ""]
+    ]
+  },
+  "skyscraper": {
+    "tags": ["tower", "office", "building", "city"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"6\" y=\"3\" width=\"9\" height=\"18\" rx=\"1\"", "s"],
+      ["path", "d=\"M15 9h4v12M3 21h18\"", ""],
+      ["path", "d=\"M9 7h3M9 11h3M9 15h3\"", "k"]
+    ]
+  },
+  "calendar-due": {
+    "tags": ["deadline", "date"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"M4 10h16\"", "k"],
+      ["path", "d=\"M8 3v4M16 3v4\"", ""],
+      ["path", "d=\"M9 16h6\"", "k"]
+    ]
+  },
+  "calendar-minus": {
+    "tags": ["remove", "date"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"M4 10h16\"", "k"],
+      ["path", "d=\"M8 3v4M16 3v4\"", ""],
+      ["path", "d=\"M9 16h6M9 13h.01\"", "k"]
+    ]
+  },
+  "calendar-plus": {
+    "tags": ["add", "date", "schedule"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"M4 10h16\"", "k"],
+      ["path", "d=\"M8 3v4M16 3v4\"", ""],
+      ["path", "d=\"M12 13v6M9 16h6\"", "k"]
+    ]
+  },
+  "calendar-time": {
+    "tags": ["date", "hour", "schedule"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"M4 10h16\"", "k"],
+      ["path", "d=\"M8 3v4M16 3v4\"", ""],
+      ["path", "d=\"M12 13v3l2 1.5\"", "k"]
+    ]
+  },
+  "category": {
+    "tags": ["shapes", "group", "type"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m12 3 4 7H8z\"", "s"],
+      ["circle", "cx=\"7\" cy=\"17\" r=\"3.5\"", "s"],
+      ["rect", "x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"", "s"]
+    ]
+  },
+  "chart-donut": {
+    "tags": ["donut", "ring", "graph"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      ["circle", "cx=\"12\" cy=\"12\" r=\"3.5\"", "k"],
+      ["path", "d=\"M12 3v5.5M15 14l5 4\"", "k"]
+    ]
+  },
+  "chart-line": {
+    "tags": ["line", "graph", "trend"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 4v16h16\"", ""], ["path", "d=\"m7 15 4-5 3 3 5-6\"", ""]]
+  },
+  "clear-formatting": {
+    "tags": ["remove", "style", "erase", "text"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M7 5h12M13 5l-3 14M6 19h7M16 15l5 5M21 15l-5 5\"", ""]]
+  },
+  "clock-off": {
+    "tags": ["no", "time", "disabled"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M7 4.5A9 9 0 0 1 19.5 17M17 19.5A9 9 0 0 1 4.5 7M12 7v1M3 3l18 18\"", ""]]
+  },
+  "cloud-check": {
+    "tags": ["synced", "saved", "online"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 19a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.8 3.8 0 0 1 17.5 19z\"", "s"],
+      ["path", "d=\"m9 14 2 2 4-4\"", "k"]
+    ]
+  },
+  "coffee": {
+    "tags": ["cup", "drink", "break"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"", "s"],
+      ["path", "d=\"M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3\"", ""]
+    ]
+  },
+  "coin": {
+    "tags": ["money", "currency", "reward"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"12\" r=\"9\"", "s"],
+      [
+        "path",
+        "d=\"M14.5 9c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5 1-2.5 2.2 0 2.8 5 1.8 5 4.6 0 1.2-1 2.2-2.5 2.2-1 0-2-.5-2.5-1.5M12 6v1.5M12 16.5V18\"",
+        "k"
+      ]
+    ]
+  },
+  "column-insert-left": {
+    "tags": ["add", "table", "column"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"13\" y=\"4\" width=\"7\" height=\"16\" rx=\"1\"", "s"],
+      ["path", "d=\"M3 12h6M6 9v6\"", ""]
+    ]
+  },
+  "column-insert-right": {
+    "tags": ["add", "table", "column"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"4\" width=\"7\" height=\"16\" rx=\"1\"", "s"],
+      ["path", "d=\"M15 12h6M18 9v6\"", ""]
+    ]
+  },
+  "column-remove": {
+    "tags": ["delete", "table", "column"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"4\" width=\"7\" height=\"16\" rx=\"1\"", "s"],
+      ["path", "d=\"m15 9 6 6M21 9l-6 6\"", ""]
+    ]
+  },
+  "corner-down-left": {
+    "tags": ["return", "enter", "arrow"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M19 5v6a3 3 0 0 1-3 3H5M9 10l-4 4 4 4\"", ""]]
+  },
+  "corner-down-right": {
+    "tags": ["indent", "arrow"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M5 5v6a3 3 0 0 0 3 3h11M15 10l4 4-4 4\"", ""]]
+  },
+  "corner-left-up": {
+    "tags": ["arrow", "turn", "up"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M19 18h-6a3 3 0 0 1-3-3V5M6 9l4-4 4 4\"", ""]]
+  },
+  "credit-card": {
+    "tags": ["payment", "bank", "card"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"", "s"],
+      ["path", "d=\"M3 10h18M7 15h.01M11 15h2\"", "k"]
+    ]
+  },
+  "cross": {
+    "tags": ["religion", "faith", "bible"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M10 3h4v5h5v4h-5v9h-4v-9H5V8h5z\"", "s"]]
+  },
+  "deselect": {
+    "tags": ["clear", "selection", "none"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9l6 6M15 9l-6 6\"",
+        ""
+      ]
+    ]
+  },
+  "diamond": {
+    "tags": ["gem", "jewel", "precious"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 4h10l4 5-9 11L3 9z\"", "s"],
+      ["path", "d=\"M3 9h18M10 9l2 11 2-11\"", "k"]
+    ]
+  },
+  "file-export": {
+    "tags": ["send", "out", "document"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M14 3l5 5v4M14 3v5h5M14 18h7M18 15l3 3-3 3\"",
+        ""
+      ]
+    ]
+  },
+  "file-import": {
+    "tags": ["bring", "in", "document"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M5 11V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2\"", ""],
+      ["path", "d=\"M14 3v5h5M3 15h8M8 12l3 3-3 3\"", ""]
+    ]
+  },
+  "first-aid-kit": {
+    "tags": ["medical", "health", "emergency"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"", "s"],
+      ["path", "d=\"M9 8V5h6v3\"", ""],
+      ["path", "d=\"M12 11v6M9 14h6\"", "k"]
+    ]
+  },
+  "flag-pennant": {
+    "tags": ["milestone", "goal", "flag"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"M5 4h14l-4 5 4 5H5z\"", "s"], ["path", "d=\"M5 14v7\"", ""]]
+  },
+  "flag-off": {
+    "tags": ["unflag", "disabled"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M5 5v16M8 4h11l-4 5 4 5h-2M13 14H5M3 3l18 18\"", ""]]
+  },
+  "flame-off": {
+    "tags": ["not", "urgent", "cool", "fire"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M9 6c2-1 3-2 3-4 3 3 6 6 6 10M17 18a7 7 0 0 1-12-5c0-2 1-4 2-5M3 3l18 18\"", ""]
+    ]
+  },
+  "folder-plus": {
+    "tags": ["new", "directory"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z\"",
+        "s"
+      ],
+      ["path", "d=\"M12 10v6M9 13h6\"", "k"]
+    ]
+  },
+  "folder-share": {
+    "tags": ["shared", "directory"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z\"",
+        "s"
+      ],
+      ["path", "d=\"M9 16c0-2.5 2-3.5 6-3.5M13 10l2.5 2.5L13 15\"", "k"]
+    ]
+  },
+  "forms": {
+    "tags": ["input", "field", "form"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"6\" rx=\"1\"", "s"],
+      ["rect", "x=\"3\" y=\"14\" width=\"18\" height=\"6\" rx=\"1\"", "s"],
+      ["path", "d=\"M7 7h.01M7 17h.01\"", "k"]
+    ]
+  },
+  "gavel": {
+    "tags": ["law", "court", "judge"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"m9 7 4-4 6 6-4 4z\"", "s"], ["path", "d=\"m12 10-8 8M13 21h8\"", ""]]
+  },
+  "glass": {
+    "tags": ["drink", "wine", "cup"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 3h10c.5 6-1 10-5 10S6.5 9 7 3z\"", "s"],
+      ["path", "d=\"M12 13v8M8 21h8\"", ""]
+    ]
+  },
+  "h-1": {
+    "tags": ["heading", "title", "h1", "level"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 6v12M12 6v12M4 12h8\"", ""], ["path", "d=\"m16 13 3-2v8\"", ""]]
+  },
+  "h-2": {
+    "tags": ["heading", "title", "h2", "level"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 6v12M12 6v12M4 12h8\"", ""],
+      ["path", "d=\"M16 13c0-2.5 4-2.5 4 0 0 2-4 4-4 6h4\"", ""]
+    ]
+  },
+  "h-3": {
+    "tags": ["heading", "title", "h3", "level"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 6v12M12 6v12M4 12h8\"", ""],
+      ["path", "d=\"M16 11h4l-2.5 3.5c4 0 3.5 5.5-1.5 4\"", ""]
+    ]
+  },
+  "heading": {
+    "tags": ["title", "header", "text"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M6 4v16M18 4v16M6 12h12\"", ""]]
+  },
+  "underline": {
+    "tags": ["text", "format"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M7 4v7a5 5 0 0 0 10 0V4M5 20h14\"", ""]]
+  },
+  "info-square": {
+    "tags": ["information", "note"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M12 11v5M12 8h.01\"", "k"]
+    ]
+  },
+  "list-search": {
+    "tags": ["find", "in", "list"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 6h16M4 12h6M4 18h6\"", ""],
+      ["circle", "cx=\"16.5\" cy=\"15.5\" r=\"3\"", "s"],
+      ["path", "d=\"m19 18 2 2\"", ""]
+    ]
+  },
+  "list-tree": {
+    "tags": ["outline", "hierarchy", "nested"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M8 6h12M13 12h7M13 18h7M4 4v13a1 1 0 0 0 1 1h4M4 12h5\"", ""]]
+  },
+  "map-search": {
+    "tags": ["find", "place", "map"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M11 19l-2-1-6 3V6l6-3 6 3 6-3v7M9 3v15M15 6v4\"", ""],
+      ["circle", "cx=\"16.5\" cy=\"16.5\" r=\"3\"", "s"],
+      ["path", "d=\"m19 19 2 2\"", ""]
+    ]
+  },
+  "medal": {
+    "tags": ["award", "prize", "winner"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"12\" cy=\"15\" r=\"6\"", "s"],
+      ["path", "d=\"M9 10 6 3h4l2 4 2-4h4l-3 7\"", ""],
+      ["path", "d=\"M12 13v4\"", "k"]
+    ]
+  },
+  "mountain": {
+    "tags": ["peak", "nature", "hike"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["path", "d=\"m3 20 6-12 3 5 3-4 6 11z\"", "s"], ["path", "d=\"m7 14 2 1 1-1\"", "k"]]
+  },
+  "paw": {
+    "tags": ["animal", "pet", "dog", "cat"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 12c3 0 6 4 6 6.5 0 2-2 2.5-3.5 2s-3.5-.5-5 0S6 20.5 6 18.5C6 16 9 12 12 12z\"",
+        "s"
+      ],
+      ["circle", "cx=\"5\" cy=\"10.5\" r=\"1.8\"", "s"],
+      ["circle", "cx=\"9\" cy=\"6\" r=\"1.8\"", "s"],
+      ["circle", "cx=\"15\" cy=\"6\" r=\"1.8\"", "s"],
+      ["circle", "cx=\"19\" cy=\"10.5\" r=\"1.8\"", "s"]
+    ]
+  },
+  "percentage": {
+    "tags": ["percent", "ratio"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m6 18 12-12\"", ""],
+      ["circle", "cx=\"7\" cy=\"7\" r=\"2.5\"", "s"],
+      ["circle", "cx=\"17\" cy=\"17\" r=\"2.5\"", "s"]
+    ]
+  },
+  "photo-off": {
+    "tags": ["no", "image", "picture"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M5 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12M10 5h9a2 2 0 0 1 2 2v9M3 16l5-5 6 6M3 3l18 18\"",
+        ""
+      ]
+    ]
+  },
+  "pizza": {
+    "tags": ["food", "slice", "meal"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M3 7c5-4 13-4 18 0l-9 14z\"", "s"],
+      ["path", "d=\"M9 10h.01M15 10h.01M12 15h.01\"", "k"]
+    ]
+  },
+  "plane": {
+    "tags": ["airplane", "flight", "travel"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 3c1 0 1.5 1 1.5 2.5V9l7.5 5v2l-7.5-2.5V18l2.5 2v1.5L12 20.5l-4 1V20l2.5-2v-4.5L3 16v-2l7.5-5V5.5C10.5 4 11 3 12 3z\"",
+        "s"
+      ]
+    ]
+  },
+  "progress": {
+    "tags": ["loading", "ring", "advancement"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 3a9 9 0 0 1 0 18M7 4.5h.01M4.5 7.5h.01M3 12h.01M4.5 16.5h.01M7 19.5h.01\"",
+        ""
+      ]
+    ]
+  },
+  "progress-check": {
+    "tags": ["almost", "done", "advancement"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M12 3a9 9 0 0 1 0 18M7 4.5h.01M4.5 7.5h.01M3 12h.01M4.5 16.5h.01M7 19.5h.01\"",
+        ""
+      ],
+      ["path", "d=\"m8.5 12 2.5 2.5 4.5-5\"", ""]
+    ]
+  },
+  "puzzle": {
+    "tags": ["piece", "plugin", "extension"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M4 8h4V6.5a2.5 2.5 0 0 1 5 0V8h4v4h1.5a2.5 2.5 0 0 1 0 5H17v4H4v-4h1.5a2.5 2.5 0 0 0 0-5H4z\"",
+        "s"
+      ]
+    ]
+  },
+  "quote": {
+    "tags": ["citation", "blockquote"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M4 7h6v6c0 2.5-1.5 4-4 4v-2c1.5 0 2-1 2-2H4zM14 7h6v6c0 2.5-1.5 4-4 4v-2c1.5 0 2-1 2-2h-4z\"",
+        "s"
+      ]
+    ]
+  },
+  "receipt": {
+    "tags": ["bill", "invoice"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M5 3l2.3 1.5L9.7 3 12 4.5 14.3 3l2.4 1.5L19 3v18l-2.3-1.5-2.4 1.5-2.3-1.5L9.7 21l-2.4-1.5L5 21z\"",
+        "s"
+      ],
+      ["path", "d=\"M9 9h6M9 13h6\"", "k"]
+    ]
+  },
+  "repeat": {
+    "tags": ["loop", "recurring", "again"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M4 12V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 12v3a3 3 0 0 1-3 3H4M7 21l-3-3 3-3\"",
+        ""
+      ]
+    ]
+  },
+  "replace": {
+    "tags": ["swap", "substitute"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"", "s"],
+      ["rect", "x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"", "s"],
+      [
+        "path",
+        "d=\"M14 5h3a2 2 0 0 1 2 2v3M16.5 7.5 19 10l2.5-2.5M10 19H7a2 2 0 0 1-2-2v-3M7.5 16.5 5 14l-2.5 2.5\"",
+        ""
+      ]
+    ]
+  },
+  "row-insert-top": {
+    "tags": ["add", "table", "row", "above"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1\"", "s"],
+      ["path", "d=\"M12 3v6M9 6h6\"", ""]
+    ]
+  },
+  "row-insert-bottom": {
+    "tags": ["add", "table", "row", "below"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"4\" width=\"16\" height=\"7\" rx=\"1\"", "s"],
+      ["path", "d=\"M12 15v6M9 18h6\"", ""]
+    ]
+  },
+  "row-remove": {
+    "tags": ["delete", "table", "row"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"4\" y=\"4\" width=\"16\" height=\"7\" rx=\"1\"", "s"],
+      ["path", "d=\"m9 15 6 6M15 15l-6 6\"", ""]
+    ]
+  },
+  "run": {
+    "tags": ["running", "sport", "person"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"15\" cy=\"4.5\" r=\"1.8\"", "s"],
+      ["path", "d=\"m5 21 4-4 2-4-3-2 2-3 4 1 2 4 4 1M11 13l4 3-1 5M8 11l-4 1\"", ""]
+    ]
+  },
+  "graduation-cap": {
+    "tags": ["school", "study", "education"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m2 9 10-5 10 5-10 5z\"", "s"],
+      ["path", "d=\"M6 11v5c3 3 9 3 12 0v-5M22 11.5v4.5\"", ""]
+    ]
+  },
+  "selector": {
+    "tags": ["choose", "up", "down"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"m8 9 4-4 4 4M8 15l4 4 4-4\"", ""]]
+  },
+  "separator-horizontal": {
+    "tags": ["divider", "rule", "split"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4\"", ""]]
+  },
+  "ship": {
+    "tags": ["boat", "sea"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 12l8-3 8 3-2 7H6z\"", "s"],
+      ["path", "d=\"M6 11V6h12v5M10 6V3h4v3M3 21c2-2 4 0 6 0s4-2 6 0 4 0 6 0\"", ""]
+    ]
+  },
+  "shopping-cart": {
+    "tags": ["buy", "basket", "store"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M3 4h2l2.5 11h10\"", ""],
+      ["path", "d=\"M6 7h15l-2 8H8z\"", "s"],
+      ["circle", "cx=\"9\" cy=\"20\" r=\"1.3\"", "s"],
+      ["circle", "cx=\"17\" cy=\"20\" r=\"1.3\"", "s"]
+    ]
+  },
+  "megaphone": {
+    "tags": ["announce", "speaker", "loudspeaker"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"m3 10 13-6v14L3 14z\"", "s"],
+      ["path", "d=\"M7 15v5h3v-4M19 8c2 1.5 2 4.5 0 6\"", ""]
+    ]
+  },
+  "sort-ascending": {
+    "tags": ["order", "increasing"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 6h7M4 12h7M4 18h9M18 19V6M15 9l3-3 3 3\"", ""]]
+  },
+  "sort-descending": {
+    "tags": ["order", "decreasing"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 6h9M4 12h7M4 18h7M18 5v13M15 15l3 3 3-3\"", ""]]
+  },
+  "square-arrow-up": {
+    "tags": ["promote", "raise"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["path", "d=\"M12 17V7M8 11l4-4 4 4\"", "k"]
+    ]
+  },
+  "strikethrough": {
+    "tags": ["text", "format", "crossed"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M4 12h16M16 7c-1-2-2.5-3-4.5-3C9 4 7 5.5 7 8c0 1.5 1 2.5 2.5 3M7 16.5c1 2 3 3.5 5.5 3.5 3 0 4.5-1.5 4.5-4 0-.5 0-1-.3-1.5\"",
+        ""
+      ]
+    ]
+  },
+  "subtask": {
+    "tags": ["child", "item", "nested"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M4 6h10M6 6v11a1 1 0 0 0 1 1h4\"", ""],
+      ["rect", "x=\"11\" y=\"14\" width=\"9\" height=\"7\" rx=\"1.5\"", "s"]
+    ]
+  },
+  "sum": {
+    "tags": ["total", "sigma", "add"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M18 6V4H6l7 8-7 8h12v-2\"", ""]]
+  },
+  "average": {
+    "tags": ["mean", "math"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"7\"", ""], ["path", "d=\"M5 19 19 5\"", ""]]
+  },
+  "function": {
+    "tags": ["formula", "math", "fx"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M14 4c-3 0-3 2-3.5 5L9 17c-.5 3-2 3-4 3M7 10h7M15 13l5 6M20 13l-5 6\"", ""]
+    ]
+  },
+  "temperature-snow": {
+    "tags": ["cold", "freeze", "weather"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M8 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0M17 4v10M13.5 6.5l7 5M20.5 6.5l-7 5\"",
+        ""
+      ]
+    ]
+  },
+  "temperature-sun": {
+    "tags": ["hot", "heat", "weather"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M6 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0\"", ""],
+      ["circle", "cx=\"17\" cy=\"8\" r=\"2.5\"", "s"],
+      ["path", "d=\"M17 2v1M17 13v1M22 8h-1M13 8h-1M20.5 4.5 20 5M20.5 11.5 20 11\"", ""]
+    ]
+  },
+  "text-size": {
+    "tags": ["font", "size", "typography"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M3 7V5h12v2M9 5v14M7 19h4M14 13v-1h7v1M17.5 12v7\"", ""]]
+  },
+  "tilde": {
+    "tags": ["approximately", "about"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M4 14c1-5 5-5 8-2s7 3 8-2\"", ""]]
+  },
+  "tools": {
+    "tags": ["repair", "maintenance", "hammer", "wrench"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"m4 20 9-9M13 11a4.5 4.5 0 0 0 6-6l-3 3-3-3 3-3a4.5 4.5 0 0 0-5 6M4 6l3-3 4 4-1 3-3 1zM13 14l6 6\"",
+        ""
+      ]
+    ]
+  },
+  "trophy": {
+    "tags": ["winner", "award", "cup"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M7 4h10v6a5 5 0 0 1-10 0z\"", "s"],
+      ["path", "d=\"M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8\"", ""]
+    ]
+  },
+  "truck": {
+    "tags": ["delivery", "transport"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"6\" width=\"12\" height=\"11\" rx=\"1\"", "s"],
+      ["path", "d=\"M14 10h4l3 4v3h-2\"", ""],
+      ["circle", "cx=\"7\" cy=\"18\" r=\"2\"", "s"],
+      ["circle", "cx=\"17\" cy=\"18\" r=\"2\"", "s"]
+    ]
+  },
+  "user-question": {
+    "tags": ["unknown", "person", "assignee"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"10\" cy=\"7\" r=\"4\"", "s"],
+      [
+        "path",
+        "d=\"M3 21v-1a6 6 0 0 1 6-6h3M16.5 15a2 2 0 1 1 2.5 2.5c-.5.3-.5.8-.5 1M18.5 22h.01\"",
+        ""
+      ]
+    ]
+  },
+  "user-share": {
+    "tags": ["delegate", "share", "person"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"10\" cy=\"7\" r=\"4\"", "s"],
+      ["path", "d=\"M3 21v-1a6 6 0 0 1 6-6h3M15 21l6-6M16 15h5v5\"", ""]
+    ]
+  },
+  "user-star": {
+    "tags": ["owner", "favorite", "person"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["circle", "cx=\"10\" cy=\"7\" r=\"4\"", "s"],
+      ["path", "d=\"M3 21v-1a6 6 0 0 1 6-6h2\"", ""],
+      ["path", "d=\"m17.5 13 1.4 2.8 3 .4-2.2 2.2.5 3.1-2.7-1.5-2.7 1.5.5-3.1-2.2-2.2 3-.4z\"", "s"]
+    ]
+  },
+  "kanban": {
+    "tags": ["board", "columns", "cards"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"M8 8v8M12 8v5M16 8v10\"", "k"]
+    ]
+  },
+  "panel-top": {
+    "tags": ["navbar", "header", "layout"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"", "s"],
+      ["path", "d=\"M3 9h18\"", "k"]
+    ]
+  },
+  "octagon-alert": {
+    "tags": ["stop", "warning", "urgent"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M8 3h8l5 5v8l-5 5H8l-5-5V8z\"", "s"],
+      ["path", "d=\"M12 8v5M12 16h.01\"", "k"]
+    ]
+  },
+  "trello": {
+    "tags": ["board", "brand", "logo"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"", "s"],
+      ["rect", "x=\"7\" y=\"7\" width=\"3.5\" height=\"10\" rx=\"0.5\"", "k"],
+      ["rect", "x=\"13.5\" y=\"7\" width=\"3.5\" height=\"6\" rx=\"0.5\"", "k"]
+    ]
+  },
+  "google-drive": {
+    "tags": ["drive", "brand", "logo", "cloud"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M9 3h6l7 12-3 6H5l-3-6z\"", "s"],
+      ["path", "d=\"m9 3 7 12M15 3 5 21M2 15h20\"", "k"]
+    ]
+  },
+  "battery-charging": {
+    "tags": ["power", "charge", "full", "energy"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"2\" y=\"7\" width=\"17\" height=\"10\" rx=\"2\"", "s"],
+      ["path", "d=\"M22 11v2\"", ""],
+      ["path", "d=\"m11 9-3 3h5l-3 3\"", "k"]
+    ]
+  },
+  "ring-sm": {
+    "tags": ["dot", "size", "small", "reach"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"4.5\"", "s"]]
+  },
+  "ring-md": {
+    "tags": ["circle", "size", "medium", "reach"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"6.5\"", "s"]]
+  },
+  "ring-lg": {
+    "tags": ["circle", "size", "large", "reach"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [["circle", "cx=\"12\" cy=\"12\" r=\"8.5\"", "s"]]
+  },
+  "double-exclaim": {
+    "tags": ["exclamation", "important", "urgent"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [["path", "d=\"M8 5v9M16 5v9M8 19h.01M16 19h.01\"", ""]]
+  },
+  "github": {
+    "tags": ["git", "brand", "logo"],
+    "aliases": [],
+    "solid": false,
+    "circled": false,
+    "els": [
+      [
+        "path",
+        "d=\"M15 21v-4c0-1-.3-2-1-2.5 3-.3 6-1.5 6-6.5a5 5 0 0 0-1.3-3.5 4.6 4.6 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12 12 0 0 0-6 0C6.500.700 5.400 1 5.400 1a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 4 8c0 5 3 6.200 6 6.5-.700.500-1 1.500-1 2.500v4M9 18c-4 1.500-4-2-6-2.500\"",
+        ""
+      ]
+    ]
+  },
+  "captions": {
+    "tags": ["subtitles", "cc", "closed", "caption"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["rect", "x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"", "s"],
+      ["path", "d=\"M10.5 10a2.500 2.500 0 1 0 0 4M17 10a2.500 2.500 0 1 0 0 4\"", "k"]
+    ]
+  }
+}

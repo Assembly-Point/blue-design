@@ -1,4 +1,4 @@
-/** Reads the --apds-* (and legacy --ap-*) CSS variables so 3D follows skins and light/dark. */
+/** Reads the canonical --ap-* CSS variables so 3D follows skins and light/dark. */
 
 export interface SceneTokens {
   bg: string;

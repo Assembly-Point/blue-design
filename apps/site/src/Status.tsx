@@ -1,5 +1,6 @@
 import { cn } from '@apds/ui';
 import { useHealth, useVersion } from './data';
+import { ServiceStatus } from './ServiceStatus';
 
 function Row({
   ok,
@@ -50,6 +51,7 @@ export function Status() {
       <Row ok={h?.ok} pending={health.isPending} name="API (Worker)" note="/design/api/health" />
       <Row ok={h?.db} pending={health.isPending} name="Database (D1)" />
       <Row ok={h?.kv} pending={health.isPending} name="Cache (KV)" />
+      <ServiceStatus />
     </>
   );
 }

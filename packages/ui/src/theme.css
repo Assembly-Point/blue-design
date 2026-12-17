@@ -96,3 +96,21 @@ body {
   outline: 2px solid var(--ap-accent);
   outline-offset: 4px;
 }
+
+/* Menu rows: hover, keyboard focus and press all change colour only, never size. */
+.apds-menu-item {
+  box-shadow: inset 3px 0 0 transparent;
+  transition: background-color 100ms, box-shadow 100ms;
+}
+.apds-menu-item[data-active] {
+  background: color-mix(in srgb, var(--ap-accent) 20%, transparent);
+  box-shadow: inset 3px 0 0 var(--ap-accent);
+}
+.apds-menu-item:active {
+  background: color-mix(in srgb, var(--ap-accent) 34%, transparent);
+}
+.apds-menu-item[aria-checked='true']::after {
+  content: '\2713';
+  margin-left: auto;
+  color: var(--ap-accent);
+}

@@ -88,12 +88,14 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
               key={item.id}
               type="button"
               role="menuitem"
+              aria-current={i === active ? 'true' : undefined}
+              data-active={i === active ? '' : undefined}
               onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
               onClick={() => choose(item)}
               className={cn(
-                'flex w-full cursor-pointer items-center gap-2 rounded-apds-sm border-0 bg-transparent px-2.5 py-1.5 text-left text-sm',
+                'apds-menu-item flex w-full cursor-pointer items-center gap-2 rounded-apds-sm border-0 px-2.5 py-1.5 text-left text-sm',
                 item.danger ? 'text-bad' : 'text-fg',
-                i === active && 'bg-fg/10',
               )}
             >
               {item.icon}

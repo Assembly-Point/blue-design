@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@apds/tokens/tokens.css";
 @import "@apds/tokens/skins.css";
+@import "@apds/ui/theme.css";
+@source "../../../packages/ui/src";
 
 /* Chrome reads the real --ap-* tokens (packages/tokens), with fallbacks. */
 :root {
@@ -441,4 +443,36 @@ body {
   .v-top {
     position: static;
   }
+}
+
+/* @apds/ui components (Button, SplitPane, CommandPalette) read --apds-* from the same tokens as the chrome. */
+:root {
+  color-scheme: light dark;
+  --ap-bg: var(--v-bg);
+  --ap-surface: var(--v-panel);
+  --ap-border: var(--v-line);
+  --ap-text: var(--v-fg);
+  --ap-text-muted: var(--v-mute);
+  --ap-accent: var(--v-acc);
+  --ap-ok: var(--v-ok);
+  --ap-warn: var(--v-warn);
+  --ap-danger: var(--v-bad);
+}
+.v-side {
+  width: auto;
+  border-right: 0;
+}
+.v-changelog {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+.v-changelog h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.v-changelog li {
+  margin: 0.4rem 0;
 }

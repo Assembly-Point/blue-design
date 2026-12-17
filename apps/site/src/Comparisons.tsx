@@ -1,5 +1,6 @@
 import { cn } from '@apds/ui';
 import { Check, Minus, X } from 'lucide-react';
+import { LiveDemos } from './LiveDemos';
 
 type Level = 'yes' | 'part' | 'no';
 type Row = { feature: string; cells: [Level, Level, Level, Level, Level]; note?: string };
@@ -132,6 +133,8 @@ export function Comparisons() {
         Partly means a separate package or something you build yourself. Compiled from each
         project's public docs on 2026-12-17: check them before quoting.
       </p>
+
+      <LiveDemos />
 
       <h2 className="mb-2 mt-9 text-xl font-semibold">When to pick which</h2>
       <ul className="m-0 list-none p-0">

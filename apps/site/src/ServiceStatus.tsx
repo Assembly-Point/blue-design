@@ -1,0 +1,68 @@
+import { cn } from '@apds/ui';
+import { AlertTriangle, ExternalLink } from 'lucide-react';
+import { useSiteT } from './i18n';
+import { type ServiceState, useServiceStatus } from './systemApi';
+
+const DOT: Record<ServiceState, string> = {
+  ok: 'bg-ok',
+  warn: 'bg-warn',
+  down: 'bg-bad',
+  unknown: 'bg-mute',
+};
+
+const STATE_KEY = {
+  ok: 'services.state.ok',
+  warn: 'services.state.warn',
+  down: 'services.state.down',
+  unknown: 'services.state.unknown',
+} as const;
+
+/** Third-party services (Google, Cloudflare, GitHub) as the worker reports them. */
+export function ServiceStatus() {
+  const t = useSiteT();
+  const { data, isPending, isError } = useServiceStatus();
+  const rows = data?.services.filter((s) => s.group === 'external') ?? [];
+
+  return (
+    <section aria-labelledby="services-title" className="mt-10">
+      <h2 id="services-title" className="mt-0 mb-2.5 text-xl font-semibold">
+        {t('services.title')}
+      </h2>
+      {isPending && <p className="text-mute">{t('services.loading')}</p>}
+      {isError && (
+        <p role="alert" className="flex items-center gap-2 text-sm text-bad">
+          <AlertTriangle className="size-4" aria-hidden />
+          {t('services.error')}
+        </p>
+      )}
+      {rows.map((s) => (
+        <div
+          key={s.id}
+          className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line py-3"
+        >
+          <span className={cn('size-2.5 shrink-0 rounded-full', DOT[s.state])} aria-hidden />
+          <span className="font-medium">{s.name}</span>
+          {s.page && (
+            <a
+              href={s.page}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t('services.open')}: ${s.name}`}
+              className="inline-flex items-center text-mute"
+            >
+              <ExternalLink className="size-3.5" aria-hidden />
+            </a>
+          )}
+          <span className="ml-auto flex flex-wrap items-center justify-end gap-x-3 text-sm text-mute">
+            {s.uptime24h !== null && (
+              <span>
+                {t('services.uptime')} {s.uptime24h.toFixed(1)} %
+              </span>
+            )}
+            <strong className="font-semibold">{t(STATE_KEY[s.state])}</strong>
+          </span>
+        </div>
+      ))}
+    </section>
+  );
+}

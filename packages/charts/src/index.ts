@@ -8,6 +8,8 @@ export * from './forceSim';
 export { GraphicsQuality } from './GraphicsQuality';
 export * from './graphModel';
 export { DAYS, Heatmap, normaliseGrid, peakCell } from './Heatmap';
+export { Map2D } from './Map2D';
+export { type MapRegion, type ProjectedRegion, projectRegions } from './map2d';
 export { type Size, useDprCanvas, useResizeObserver } from './hooks';
 export { type ChartMotion, useChartMotion } from './motion';
 export { type EditorTone, NodeEditor } from './NodeEditor';

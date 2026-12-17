@@ -4,6 +4,7 @@ import {
   createHistory,
   DEFAULT_CAP,
   diffLines,
+  filterEntries,
   type HistoryEntry,
   type HistoryState,
   jumpTo,
@@ -195,6 +196,18 @@ export function TimelineHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S
   const [cmp, setCmp] = useState<number | null>(null);
   const cur = h.history.present.id;
   const picked = h.entries.find((e) => e.id === cmp);
+  const [text, setText] = useState('');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const visible = useMemo(
+    () =>
+      filterEntries(h.entries, {
+        text,
+        from: from ? new Date(`${from}T00:00:00`).getTime() : undefined,
+        to: to ? new Date(`${to}T23:59:59.999`).getTime() : undefined,
+      }),
+    [h.entries, text, from, to],
+  );
   return (
     <section
       aria-label={pick(MSG.history, lang)}
@@ -203,36 +216,74 @@ export function TimelineHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S
       <Header lang={lang}>
         <UndoToolbar h={h} lang={lang} />
       </Header>
+      <div style={{ display: 'grid', gap: 6, gridTemplateColumns: '1fr', marginBottom: 8 }}>
+        <input
+          type="search"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder={pick(MSG.filterText, lang)}
+          aria-label={pick(MSG.filterText, lang)}
+          style={{ ...font, minHeight: 36, padding: '0 10px', borderRadius: 6, color: T.fg }}
+        />
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          <label style={{ ...font, display: 'flex', gap: 4, alignItems: 'center', flex: 1 }}>
+            <span style={{ color: T.mute, fontSize: 12 }}>{pick(MSG.dateFrom, lang)}</span>
+            <input
+              type="date"
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
+              aria-label={pick(MSG.dateFrom, lang)}
+              style={{ ...font, minHeight: 36, flex: 1, minWidth: 0, color: T.fg }}
+            />
+          </label>
+          <label style={{ ...font, display: 'flex', gap: 4, alignItems: 'center', flex: 1 }}>
+            <span style={{ color: T.mute, fontSize: 12 }}>{pick(MSG.dateTo, lang)}</span>
+            <input
+              type="date"
+              value={to}
+              onChange={(e) => setTo(e.target.value)}
+              aria-label={pick(MSG.dateTo, lang)}
+              style={{ ...font, minHeight: 36, flex: 1, minWidth: 0, color: T.fg }}
+            />
+          </label>
+        </div>
+      </div>
       <div style={{ maxHeight: 260, overflow: 'auto' }}>
-        {h.entries.map((e, i) => (
-          <div key={e.id} style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-            <div style={{ flex: 1 }}>
-              <Entry
-                e={e}
-                i={i}
-                h={h}
-                on={e.id === cur}
-                mark={i === 0 ? pick(MSG.start, lang) : undefined}
-              />
+        {visible.length === 0 && (
+          <p style={{ ...font, color: T.mute }}>{pick(MSG.noMatch, lang)}</p>
+        )}
+        {visible.map((e) => {
+          const i = h.entries.indexOf(e);
+          return (
+            <div key={e.id} style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+              <div style={{ flex: 1 }}>
+                <Entry
+                  e={e}
+                  i={i}
+                  h={h}
+                  on={e.id === cur}
+                  mark={i === 0 ? pick(MSG.start, lang) : undefined}
+                />
+              </div>
+              <button
+                type="button"
+                aria-pressed={cmp === e.id}
+                aria-label={`${pick(MSG.compare, lang)} ${e.label}`}
+                onClick={() => setCmp(cmp === e.id ? null : e.id)}
+                style={{
+                  ...btnStyle,
+                  width: 36,
+                  minHeight: 36,
+                  padding: 0,
+                  justifyContent: 'center',
+                  borderColor: cmp === e.id ? T.acc : T.line,
+                }}
+              >
+                <GitCompare size={16} aria-hidden />
+              </button>
             </div>
-            <button
-              type="button"
-              aria-pressed={cmp === e.id}
-              aria-label={`${pick(MSG.compare, lang)} ${e.label}`}
-              onClick={() => setCmp(cmp === e.id ? null : e.id)}
-              style={{
-                ...btnStyle,
-                width: 36,
-                minHeight: 36,
-                padding: 0,
-                justifyContent: 'center',
-                borderColor: cmp === e.id ? T.acc : T.line,
-              }}
-            >
-              <GitCompare size={16} aria-hidden />
-            </button>
-          </div>
-        ))}
+          );
+        })}
       </div>
       {picked && <DiffView before={picked.state} after={h.state} lang={lang} />}
     </section>

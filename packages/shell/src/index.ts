@@ -18,6 +18,7 @@ export {
   median,
 } from './ci-progress';
 export { type BannerInfo, bannerLines, printBanner } from './console-banner';
+export { type BlogPost, buildRss, type FeedOptions, sortPosts } from './blog';
 export { DeleteAllDialog, ExportAllDialog } from './DataDialogs';
 export { DebugLog } from './DebugLog';
 export {
@@ -29,12 +30,14 @@ export {
 } from './data-ops';
 export { appLog, copyForAi, createLog, filterByLevel, type LogLevel } from './debug-log';
 export { getFlags, setFlag, useFlags } from './flags';
+export { GoogleSignInButton } from './GoogleSignIn';
 export { AppShell, type AppShellProps, Widget } from './Layout';
 export { resizePanel, sizeForWidth, type TabDef, visibleTabs } from './layout-math';
 export { type Lang, LangContext, messages, useT } from './messages';
 export { effectiveGain, loadMixer, type MixerState, saveMixer } from './mixer';
 export { DockTabs, MobileNav, type NavItem, type TabItem, Tabs } from './Nav';
 export { Btn, Row, Switch } from './parts';
+export { SecurityPanel } from './SecurityPanel';
 export { type SettingsProps, SettingsWindow, settingsIndex } from './Settings';
 export { Splash } from './Splash';
 export {

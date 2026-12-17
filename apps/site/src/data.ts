@@ -35,6 +35,25 @@ export const useVersion = () =>
     refetchInterval: 30_000,
   });
 
+export interface TestResult {
+  name: string;
+  file: string;
+  status: 'pass' | 'fail' | 'skip';
+  error?: string;
+}
+export interface TestResults {
+  build: string;
+  ran: string;
+  tests: TestResult[];
+}
+
+export const useTestResults = () =>
+  useQuery({
+    queryKey: ['test-results'],
+    queryFn: () => getJson<TestResults>('/design/test-results.json'),
+    retry: false,
+  });
+
 export const useHealth = () =>
   useQuery({
     queryKey: ['health'],

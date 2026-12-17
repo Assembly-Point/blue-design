@@ -1,4 +1,4 @@
-import { CheckCircle2, CircleDashed, Loader2, XCircle } from 'lucide-react';
+import { CheckCircle2, CircleDashed, Loader2, RefreshCw, XCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
   type CiFetcher,
@@ -18,6 +18,7 @@ export function useCiRun(fetcher: CiFetcher, everyMs = 10_000) {
     past: [],
   });
   const [, setTick] = useState(0); // re-render each second so the bar and ETA move
+  const [nonce, setNonce] = useState(0); // bumped by refresh() to fetch right away
   const active = isActive(state.run);
   useEffect(() => {
     let stop = false;
@@ -39,13 +40,14 @@ export function useCiRun(fetcher: CiFetcher, everyMs = 10_000) {
       stop = true;
       clearInterval(id);
     };
-  }, [fetcher, everyMs, active]);
+  }, [fetcher, everyMs, active, nonce]);
   useEffect(() => {
     if (!active) return;
     const id = setInterval(() => setTick((n) => n + 1), 1000);
     return () => clearInterval(id);
   }, [active]);
-  return { ...state, now: Date.now() };
+  const refresh = () => setNonce((n) => n + 1);
+  return { ...state, now: Date.now(), refresh };
 }
 
 const LABEL: Record<CiRun['status'], MsgKey> = {
@@ -57,7 +59,7 @@ const LABEL: Record<CiRun['status'], MsgKey> = {
 
 export function CiPill({ fetcher, everyMs }: { fetcher: CiFetcher; everyMs?: number }) {
   const t = useT();
-  const { run, past, now } = useCiRun(fetcher, everyMs);
+  const { run, past, now, refresh } = useCiRun(fetcher, everyMs);
   if (!run) return null;
   const p = ciProgress(run, past, now);
   const eta = formatEta(ciEtaSeconds(run, past, now));
@@ -85,6 +87,15 @@ export function CiPill({ fetcher, everyMs }: { fetcher: CiFetcher; everyMs?: num
       {run.status !== 'done' && run.status !== 'failed' && (
         <i style={{ width: `${Math.round(p * 100)}%` }} />
       )}
+      <button
+        type="button"
+        className="aps-ghost"
+        onClick={refresh}
+        aria-label={t('ciRefresh')}
+        title={t('ciRefresh')}
+      >
+        <RefreshCw size={14} aria-hidden />
+      </button>
     </span>
   );
 }

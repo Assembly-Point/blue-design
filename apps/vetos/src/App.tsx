@@ -1,3 +1,5 @@
+import { type PaletteItem, SpotlightPalette } from '@apds/commands';
+import { Button, SplitPane } from '@apds/ui';
 import {
   collectVariants,
   componentsOf,
@@ -5,8 +7,21 @@ import {
   type RegisteredVariant,
   verdictForKey,
 } from '@apds/variants';
-import { Keyboard, LayoutGrid, ListChecks, Table2 } from 'lucide-react';
-import { useEffect, useMemo } from 'react';
+import {
+  Filter,
+  Globe,
+  History,
+  Keyboard,
+  Layers,
+  LayoutGrid,
+  ListChecks,
+  Moon,
+  Search,
+  Sun,
+  Table2,
+} from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Changelog } from './Changelog';
 import { CrossApp } from './CrossApp';
 import { CROSS_QUESTIONS } from './crossQuestions';
 import { type MessageKey, t } from './i18n';
@@ -24,10 +39,25 @@ const TABS: { view: View; label: MessageKey; icon: typeof LayoutGrid }[] = [
   { view: 'gallery', label: 'gallery', icon: LayoutGrid },
   { view: 'decisions', label: 'decisions', icon: ListChecks },
   { view: 'summary', label: 'summary', icon: Table2 },
+  { view: 'changelog', label: 'changelog', icon: History },
 ];
 
 export function App() {
   const [ui, set] = useUrlState();
+  const [palette, setPalette] = useState(false);
+  // Window capture runs before the Ctrl+K listeners of the palette variants shown in the gallery,
+  // so only this palette opens.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        e.stopPropagation();
+        setPalette((o) => !o);
+      }
+    };
+    addEventListener('keydown', onKey, true);
+    return () => removeEventListener('keydown', onKey, true);
+  }, []);
   const decisions = useVetos((s) => s.decisions);
   const sync = useVetos((s) => s.sync);
   const decide = useVetos((s) => s.decide);
@@ -109,6 +139,39 @@ export function App() {
     return () => removeEventListener('keydown', onKey);
   }, [navIds, ui.focus, ui.undecided, set, decide]);
 
+  const commands: PaletteItem[] = [
+    ...TABS.map(({ view, label, icon: Icon }) => ({
+      id: `view-${view}`,
+      label: say(label),
+      icon: Icon,
+      run: () => set({ view }),
+    })),
+    {
+      id: 'lang',
+      label: ui.lang === 'fr' ? 'English' : 'Français',
+      icon: Globe,
+      run: () => set({ lang: ui.lang === 'fr' ? 'en' : 'fr' }),
+    },
+    ...(['light', 'dark', 'auto'] as const).map((mode) => ({
+      id: `mode-${mode}`,
+      label: `${say('mode')}: ${say(mode)}`,
+      icon: mode === 'dark' ? Moon : Sun,
+      run: () => set({ mode }),
+    })),
+    {
+      id: 'undecided',
+      label: say('undecided'),
+      icon: Filter,
+      run: () => set({ undecided: !ui.undecided }),
+    },
+    ...componentsOf(all).map((c) => ({
+      id: `c-${c}`,
+      label: c,
+      icon: Layers,
+      run: () => set({ view: 'gallery', component: c }),
+    })),
+  ];
+
   const grouped = componentsOf(shown).map((c) => ({
     c,
     list: shown.filter((v) => v.component === c),
@@ -125,16 +188,16 @@ export function App() {
         <h1>{say('title')}</h1>
         <nav className="v-tabs" aria-label="Views">
           {TABS.map(({ view, label, icon: Icon }) => (
-            <button
+            <Button
               key={view}
-              type="button"
+              variant="ghost"
               className="v-tab"
+              icon={<Icon size={16} aria-hidden="true" />}
               aria-current={ui.view === view ? 'page' : undefined}
               onClick={() => set({ view })}
             >
-              <Icon size={16} aria-hidden="true" />
               {say(label)}
-            </button>
+            </Button>
           ))}
         </nav>
         <div
@@ -150,78 +213,108 @@ export function App() {
           </div>
           <span data-testid="progress-text">{`${bar.decided} / ${bar.total} ${say('decided')}`}</span>
         </div>
+        <Button
+          variant="ghost"
+          icon={<Search size={16} aria-hidden="true" />}
+          aria-label={say('commands')}
+          title={say('commands')}
+          onClick={() => setPalette(true)}
+        />
         <SyncBadge sync={sync} lang={ui.lang} />
       </header>
 
       {ui.view === 'gallery' && <Toolbar ui={ui} set={set} layers={layers} />}
       {ui.view === 'decisions' && (
         <div className="v-toolbar">
-          <button
-            type="button"
+          <Button
             className="v-chip"
+            icon={<Filter size={14} aria-hidden="true" />}
             aria-pressed={ui.undecided}
             onClick={() => set({ undecided: !ui.undecided })}
           >
-            <span>{say('undecided')}</span>
-          </button>
+            {say('undecided')}
+          </Button>
         </div>
       )}
 
       <div className="v-body">
-        {ui.view === 'gallery' && (
-          <aside className="v-side" aria-label={say('components')}>
-            <button
-              type="button"
-              className="v-side-item"
-              aria-current={ui.component === '' ? 'true' : undefined}
-              onClick={() => set({ component: '' })}
-            >
-              {say('allLayers')}
-            </button>
-            {componentsOf(all).map((c) => (
-              <button
-                key={c}
-                type="button"
-                className="v-side-item"
-                aria-current={ui.component === c ? 'true' : undefined}
-                onClick={() => set({ component: c })}
-              >
-                <span>{c}</span>
-                <small>{compCount(c)}</small>
-              </button>
-            ))}
-          </aside>
+        {ui.view === 'gallery' ? (
+          <SplitPane
+            id="vetos-side"
+            className="v-split"
+            defaultSize={18}
+            min={10}
+            max={40}
+            start={
+              <aside className="v-side" aria-label={say('components')}>
+                <Button
+                  variant="ghost"
+                  className="v-side-item"
+                  icon={<LayoutGrid size={14} aria-hidden="true" />}
+                  aria-current={ui.component === '' ? 'true' : undefined}
+                  onClick={() => set({ component: '' })}
+                >
+                  {say('allLayers')}
+                </Button>
+                {componentsOf(all).map((c) => (
+                  <Button
+                    key={c}
+                    variant="ghost"
+                    className="v-side-item"
+                    icon={<Layers size={14} aria-hidden="true" />}
+                    aria-current={ui.component === c ? 'true' : undefined}
+                    onClick={() => set({ component: c })}
+                  >
+                    <span>{c}</span>
+                    <small>{compCount(c)}</small>
+                  </Button>
+                ))}
+              </aside>
+            }
+            end={
+              <main className="v-main">
+                <>
+                  {all.length === 0 && <p className="v-empty">{say('emptyBody')}</p>}
+                  {all.length > 0 && shown.length === 0 && (
+                    <p className="v-empty">{say('noMatch')}</p>
+                  )}
+                  {grouped.map(({ c, list }) => (
+                    <section key={c} className="v-group" aria-label={c}>
+                      <h2>{c}</h2>
+                      <p className="v-how">{say(list.length > 1 ? 'howMany' : 'howOne')}</p>
+                      <div className="v-grid">
+                        {list.map((v, n) => (
+                          <VariantCard
+                            key={v.key}
+                            letter={list.length > 1 ? String.fromCharCode(65 + n) : undefined}
+                            variant={v}
+                            ui={ui as UrlState}
+                            focused={ui.focus === v.key}
+                            onFocus={() => ui.focus !== v.key && set({ focus: v.key })}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </>
+              </main>
+            }
+          />
+        ) : (
+          <main className="v-main">
+            {ui.view === 'decisions' && <CrossApp ui={ui} set={set} />}
+            {ui.view === 'summary' && <Summary variants={all} ui={ui} />}
+            {ui.view === 'changelog' && <Changelog lang={ui.lang} />}
+          </main>
         )}
-
-        <main className="v-main">
-          {ui.view === 'gallery' && (
-            <>
-              {all.length === 0 && <p className="v-empty">{say('emptyBody')}</p>}
-              {all.length > 0 && shown.length === 0 && <p className="v-empty">{say('noMatch')}</p>}
-              {grouped.map(({ c, list }) => (
-                <section key={c} className="v-group" aria-label={c}>
-                  <h2>{c}</h2>
-                  <p className="v-how">{say(list.length > 1 ? 'howMany' : 'howOne')}</p>
-                  <div className="v-grid">
-                    {list.map((v, n) => (
-                      <VariantCard
-                        key={v.key}
-                        letter={list.length > 1 ? String.fromCharCode(65 + n) : undefined}
-                        variant={v}
-                        ui={ui as UrlState}
-                        focused={ui.focus === v.key}
-                        onFocus={() => ui.focus !== v.key && set({ focus: v.key })}
-                      />
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </>
-          )}
-          {ui.view === 'decisions' && <CrossApp ui={ui} set={set} />}
-          {ui.view === 'summary' && <Summary variants={all} ui={ui} />}
-        </main>
       </div>
+      <SpotlightPalette
+        open={palette}
+        onClose={() => setPalette(false)}
+        items={commands}
+        lang={ui.lang}
+        placeholder={say('commandPlaceholder')}
+      />
       <footer className="v-foot">
         <Keyboard size={14} aria-hidden="true" />
         {say('keys')}

@@ -1,10 +1,12 @@
-import { SpanStatusCode, trace } from '@opentelemetry/api';
+import { SpanStatusCode, context, trace } from '@opentelemetry/api';
 import {
   BasicTracerProvider,
   ConsoleSpanExporter,
   SimpleSpanProcessor,
 } from '@opentelemetry/sdk-trace-base';
 import type { MiddlewareHandler } from 'hono';
+import { log } from './telemetry/log';
+import { httpDuration, httpRequests } from './telemetry/metrics';
 
 // Minimal tracing hook. Swap ConsoleSpanExporter for an OTLP exporter when a collector exists.
 const provider = new BasicTracerProvider({
@@ -12,17 +14,29 @@ const provider = new BasicTracerProvider({
 });
 const tracer = provider.getTracer('apds-worker');
 
+/** Traces, one structured log line and request metrics for every API request. */
 export const tracing = (): MiddlewareHandler => async (c, next) => {
-  const span = tracer.startSpan(`${c.req.method} ${new URL(c.req.url).pathname}`, {
+  const path = new URL(c.req.url).pathname;
+  const span = tracer.startSpan(`${c.req.method} ${path}`, {
     attributes: { 'http.method': c.req.method, 'http.url': c.req.url },
   });
+  const spanContext = trace.setSpan(context.active(), span);
+  const started = Date.now();
   try {
-    await next();
+    await context.with(spanContext, next);
     span.setAttribute('http.status_code', c.res.status);
   } catch (e) {
     span.setStatus({ code: SpanStatusCode.ERROR, message: String(e) });
     throw e;
   } finally {
+    const durationMs = Date.now() - started;
+    const status = c.res.status;
+    const attributes = { method: c.req.method, path, status };
+    httpRequests.add(1, attributes);
+    httpDuration.record(durationMs, attributes);
+    context.with(spanContext, () =>
+      log(status >= 500 ? 'error' : 'info', 'request', { ...attributes, durationMs }),
+    );
     span.end();
   }
 };

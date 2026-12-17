@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@apds/adaptive": "*",
+    "@apds/audio": "*",
     "@apds/commands": "*",
     "@apds/core": "*",
     "@apds/feedback": "*",

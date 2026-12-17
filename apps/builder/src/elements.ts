@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { type ComponentDef, defineElement, esc, registerComponent } from './registry';
+import { SHAPES } from './shapes';
 
 /** Lucide-style 24px paths, kept inline so exported pages need no icon font. */
 export const ICONS: Record<string, string> = {
@@ -236,7 +237,17 @@ const icon = defineElement({
   }),
 });
 
-export const ELEMENTS: ComponentDef[] = [box, text, button, input, image, stack, grid, icon];
+export const ELEMENTS: ComponentDef[] = [
+  box,
+  text,
+  button,
+  input,
+  image,
+  stack,
+  grid,
+  icon,
+  ...SHAPES,
+];
 
 export function registerElements(): void {
   for (const e of ELEMENTS) registerComponent(e);

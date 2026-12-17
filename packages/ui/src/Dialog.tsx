@@ -11,11 +11,28 @@ export interface DialogProps {
   /** Actions, always right-aligned with room above them. The primary action goes last (far right). */
   footer?: ReactNode;
   className?: string;
+  /** Accessible name of the close button. Defaults to French or English from the page's `lang`. */
+  closeLabel?: string;
+}
+
+/** The ui package cannot import @apds/i18n (it depends on ui), so the default follows `<html lang>`. */
+function defaultCloseLabel(): string {
+  if (typeof document === 'undefined') return 'Close';
+  return document.documentElement.lang.toLowerCase().startsWith('fr') ? 'Fermer' : 'Close';
 }
 
 /** Popup over the page (native <dialog>: focus trap, Escape and backdrop come for free). */
-export function Dialog({ open, onClose, title, children, footer, className }: DialogProps) {
+export function Dialog({
+  open,
+  onClose,
+  title,
+  children,
+  footer,
+  className,
+  closeLabel,
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const label = closeLabel ?? defaultCloseLabel();
 
   useEffect(() => {
     const d = ref.current;
@@ -46,8 +63,8 @@ export function Dialog({ open, onClose, title, children, footer, className }: Di
             <Button
               variant="ghost"
               icon={<X className="size-4" />}
-              aria-label="Close"
-              className="-mr-3"
+              aria-label={label}
+              title={label}
               onClick={onClose}
             />
           </div>

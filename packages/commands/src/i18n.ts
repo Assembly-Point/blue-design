@@ -27,6 +27,7 @@ export const MSG = {
   noMatch: { fr: 'Aucun résultat', en: 'No match' },
   search: { fr: 'Rechercher une commande', en: 'Search commands' },
   close: { fr: 'Fermer', en: 'Close' },
+  clearSearch: { fr: 'Effacer la recherche', en: 'Clear search' },
   undo: { fr: 'Annuler', en: 'Undo' },
   redo: { fr: 'Rétablir', en: 'Redo' },
   history: { fr: 'Historique', en: 'History' },
@@ -45,4 +46,7 @@ export const MSG = {
   compare: { fr: 'Comparer', en: 'Compare' },
   noChange: { fr: 'Aucune différence', en: 'No difference' },
   all: { fr: 'Tout', en: 'All' },
+  filterText: { fr: 'Filtrer les étapes', en: 'Filter steps' },
+  dateFrom: { fr: 'Du', en: 'From' },
+  dateTo: { fr: 'Au', en: 'To' },
 } satisfies Record<string, Text>;

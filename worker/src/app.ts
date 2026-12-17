@@ -5,6 +5,7 @@ import { cors, csrf, securityHeaders } from './lib/security';
 import { tracing } from './otel';
 import { health } from './routes/health';
 import { items } from './routes/items';
+import { push } from './routes/push';
 import { systemRoutes } from './routes/system';
 import { vetos } from './routes/vetos';
 
@@ -19,6 +20,7 @@ app.use('*', csrf);
 app.route('/', health);
 app.route('/items', items);
 app.route('/vetos', vetos);
+app.route('/push', push);
 app.route('/', systemRoutes);
 
 app.doc('/openapi.json', {

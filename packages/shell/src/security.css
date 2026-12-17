@@ -1,0 +1,43 @@
+/* Security panel: tokens only, wraps on phones, colour-only hover. */
+.aps-security {
+  display: grid;
+  gap: 16px;
+  color: var(--ap-text);
+}
+.aps-security-group {
+  display: grid;
+  gap: 8px;
+}
+.aps-security-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+}
+.aps-security-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--ap-border);
+  border-radius: 10px;
+  background: var(--ap-surface);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.aps-security-row p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.aps-security .aps-muted {
+  color: var(--ap-text-muted, var(--ap-text));
+  font-size: 0.875rem;
+}
+.aps-security-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
