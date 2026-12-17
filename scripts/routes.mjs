@@ -20,7 +20,6 @@ export const ROUTES = {
     'tests',
     'settings/appearance',
     'settings/audio',
-    'settings/onboarding',
     'onboarding',
     'onboarding/theme',
     'onboarding/tour',
