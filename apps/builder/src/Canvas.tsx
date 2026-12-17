@@ -23,6 +23,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { useT } from './catalog';
 import { type BNode, DEVICES, locate, type Pos } from './model';
 import { getComponent, resolveProps } from './registry';
 import { type Guide, insertionIndex, type Rect, snapRect } from './snap';
@@ -44,6 +45,11 @@ interface Drop {
 
 const DragCtx = createContext<{ id: string; pos: Pos } | null>(null);
 
+function BrokenNote({ type }: { type: string }) {
+  const t = useT();
+  return <div className="ab-missing">{t('Builder.Canvas.Broken.Error', { type })}</div>;
+}
+
 class Boundary extends Component<{ children: ReactNode; type: string }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -53,16 +59,13 @@ class Boundary extends Component<{ children: ReactNode; type: string }, { failed
     console.warn('[builder] component failed', e, info);
   }
   render() {
-    return this.state.failed ? (
-      <div className="ab-missing">Could not render {this.props.type}</div>
-    ) : (
-      this.props.children
-    );
+    return this.state.failed ? <BrokenNote type={this.props.type} /> : this.props.children;
   }
 }
 
 function NodeView({ node }: { node: BNode }) {
   const drag = useContext(DragCtx);
+  const t = useT();
   if (node.hidden) return null;
   const def = getComponent(node.type);
   const pos = drag?.id === node.id ? drag.pos : node.pos;
@@ -72,7 +75,7 @@ function NodeView({ node }: { node: BNode }) {
       {def.render(resolveProps(def, node.props), kids.length ? kids : undefined)}
     </Boundary>
   ) : (
-    <div className="ab-missing">Missing component: {node.type}</div>
+    <div className="ab-missing">{t('Builder.Canvas.Missing.Error', { type: node.type })}</div>
   );
   return (
     <div
@@ -106,6 +109,7 @@ interface Props {
 
 export function Canvas({ onContextMenu }: Props) {
   const { project, device, selected, select } = useBuilder();
+  const t = useT();
   const frameRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [selRect, setSelRect] = useState<Rect | null>(null);
@@ -299,7 +303,7 @@ export function Canvas({ onContextMenu }: Props) {
       className="ab-stage"
       // biome-ignore lint/a11y/noNoninteractiveTabindex: the stage scrolls on small screens, so it must be keyboard reachable
       tabIndex={0}
-      aria-label="Canvas area"
+      aria-label={t('Builder.Canvas.Area.Label')}
       role="group"
       onPointerDown={(e) => e.target === e.currentTarget && select(null)}
     >
@@ -335,7 +339,7 @@ export function Canvas({ onContextMenu }: Props) {
             ))}
           </DragCtx.Provider>
           {project.root.length === 0 && !drop && (
-            <div className="ab-empty">Drag a component here</div>
+            <div className="ab-empty">{t('Builder.Canvas.Page.Empty')}</div>
           )}
           {selRect && selected && <SelectionBar id={selected} rect={selRect} />}
           <div className="ab-overlay" aria-hidden>

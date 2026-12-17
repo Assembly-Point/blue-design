@@ -3,6 +3,7 @@ import { OrbitControls } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Mesh } from 'three';
+import { useShowcaseT } from './catalog.showcase';
 
 function Knot() {
   const ref = useRef<Mesh>(null);
@@ -22,8 +23,9 @@ function Knot() {
 
 /** The showcase 3D area: same lighting, shadows and quality rig as the /3d page. */
 export default function Spinner3D() {
+  const t = useShowcaseT();
   return (
-    <Scene label="Spinning knot" camera={{ position: [0, 1.6, 4.5], fov: 45 }}>
+    <Scene label={t('Demo.Showcase.Spinner3D.Label')} camera={{ position: [0, 1.6, 4.5], fov: 45 }}>
       <StudioFloor y={-1.2} radius={8} kind="floor" />
       <Knot />
       <OrbitControls enableZoom={false} />

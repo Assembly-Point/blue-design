@@ -20,6 +20,7 @@ import {
   useBounds,
 } from '@react-three/drei';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { useT } from './catalog';
 import { QualityPanel } from './QualityPanel';
 import { Scene, type SceneProps, useSceneEnv } from './Scene';
 import { StudioFloor, type StudioFloorProps } from './StudioFloor';
@@ -90,6 +91,7 @@ export function Viewport3D({
   height = 360,
   ...scene
 }: Viewport3DProps) {
+  const t = useT();
   const fit = useRef<FitFn | null>(null);
   const [grid, setGrid] = useState(gridProp);
   const register = useCallback((fn: FitFn) => {
@@ -100,7 +102,7 @@ export function Viewport3D({
   return (
     <div
       role="application"
-      aria-label="3D viewport. F fits to content, G toggles the grid."
+      aria-label={t('Three.Viewport.Label')}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: application role hosts keyboard shortcuts
       tabIndex={0}
       onKeyDown={(e) => {
@@ -133,11 +135,15 @@ export function Viewport3D({
       {qualityPanel && scene.quality === undefined && <QualityPanel />}
       {toolbar && (
         <div style={{ position: 'absolute', left: 8, bottom: 8, display: 'flex', gap: 6 }}>
-          <ToolButton label="Fit to content (F)" onClick={doFit}>
-            Fit
+          <ToolButton label={t('Three.Viewport.Fit.Label')} onClick={doFit}>
+            {t('Three.Viewport.Fit.Action')}
           </ToolButton>
-          <ToolButton label="Toggle grid (G)" pressed={grid} onClick={() => setGrid((g) => !g)}>
-            Grid
+          <ToolButton
+            label={t('Three.Viewport.Grid.Label')}
+            pressed={grid}
+            onClick={() => setGrid((g) => !g)}
+          >
+            {t('Three.Viewport.Grid.Action')}
           </ToolButton>
         </div>
       )}

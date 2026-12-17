@@ -4,12 +4,14 @@
  * Context: APDS documents each component in several variants (for example the line and area
  * forms of a chart, or a compact and a full perf panel). The wiki
  * lists them. This file is that list for @apds/charts.
- * What it implements: VariantMeta (id, component name, variant name, a one-line note and a render
- * function) and the variants array itself. Each render returns a demo from componentDemos.tsx.
+ * What it implements: VariantMeta (id, component name, catalog keys for the variant name and note,
+ * and a render function) and the variants array itself. Each render returns a demo from
+ * componentDemos.tsx.
  * Gotcha: a new chart variant needs an entry here, or it will be missing from the wiki and the
  * review pages. Keep the ids unique, since other pages link to them.
  */
 import { createElement as h, type ReactNode } from 'react';
+import type { ChartsMsgKey } from './catalog';
 import {
   BarsDemo,
   DonutDemo,
@@ -26,87 +28,89 @@ import {
 export interface VariantMeta {
   id: string;
   component: string;
-  name: string;
-  note: string;
+  /** Catalog key of the variant name; translate with useT() or translate(). */
+  nameKey: ChartsMsgKey;
+  /** Catalog key of the one-line note. */
+  noteKey: ChartsMsgKey;
   render: () => ReactNode;
 }
 
 export const variants: VariantMeta[] = [
   {
     id: 'xy-line',
-    component: 'XYChart',
-    name: 'Line',
-    note: 'Crosshair tooltip, legend toggles, Ctrl+wheel/pinch/drag zoom, arrow keys, table twin.',
+    component: 'XYChart', // i18n-ignore
+    nameKey: 'Charts.Variants.XyLine.Name',
+    noteKey: 'Charts.Variants.XyLine.Note',
     render: () => h(XYDemo, { kind: 'line' }),
   },
   {
     id: 'bars-vertical',
-    component: 'BarChart',
-    name: 'Vertical bars',
-    note: '4px rounded data ends on the baseline, focusable bars with a tooltip.',
+    component: 'BarChart', // i18n-ignore
+    nameKey: 'Charts.Variants.BarsVertical.Name',
+    noteKey: 'Charts.Variants.BarsVertical.Note',
     render: () => h(BarsDemo),
   },
   {
     id: 'donut-ring',
-    component: 'Donut',
-    name: 'Ring',
-    note: 'Full ring with the total in the centre; hover or focus a slice to read it.',
+    component: 'Donut', // i18n-ignore
+    nameKey: 'Charts.Variants.DonutRing.Name',
+    noteKey: 'Charts.Variants.DonutRing.Note',
     render: () => h(DonutDemo, {}),
   },
   {
     id: 'heatmap-cells',
-    component: 'Heatmap',
-    name: 'Cells 7x24',
-    note: 'Day by hour grid, arrow-key navigation between cells, table twin.',
+    component: 'Heatmap', // i18n-ignore
+    nameKey: 'Charts.Variants.HeatmapCells.Name',
+    noteKey: 'Charts.Variants.HeatmapCells.Note',
     render: () => h(HeatDemo, { variant: 'cells' }),
   },
   {
     id: 'map-2d',
-    component: 'Map2D',
-    name: 'Choropleth',
-    note: 'Flat regions shaded by value, keyboard focus per region, table twin.',
+    component: 'Map2D', // i18n-ignore
+    nameKey: 'Charts.Variants.Map2d.Name',
+    noteKey: 'Charts.Variants.Map2d.Note',
     render: () => h(MapDemo),
   },
   {
     id: 'stat-tiles',
-    component: 'StatTile',
-    name: 'Tiles and sparklines',
-    note: 'Headline number, delta with arrow and text, sparkline with an end dot.',
+    component: 'StatTile', // i18n-ignore
+    nameKey: 'Charts.Variants.StatTiles.Name',
+    noteKey: 'Charts.Variants.StatTiles.Note',
     render: () => h(StatsDemo, {}),
   },
   {
     id: 'stat-meters',
-    component: 'Meter',
-    name: 'Meters',
-    note: 'Threshold meters; status uses an icon and a label as well as colour.',
+    component: 'Meter', // i18n-ignore
+    nameKey: 'Charts.Variants.StatMeters.Name',
+    noteKey: 'Charts.Variants.StatMeters.Note',
     render: () => h(StatsDemo, { meters: true }),
   },
   {
     id: 'perf-full',
-    component: 'PerfPanel',
-    name: 'Full',
-    note: 'KPIs, frame timeline, flamegraph-lite, self-time table, auto quality advisor with Undo.',
+    component: 'PerfPanel', // i18n-ignore
+    nameKey: 'Charts.Variants.PerfFull.Name',
+    noteKey: 'Charts.Variants.PerfFull.Note',
     render: () => h(PerfDemo, { variant: 'full' }),
   },
   {
     id: 'quality-simple',
-    component: 'GraphicsQuality',
-    name: 'Preset only',
-    note: 'Just the preset and the status line of what auto resolved to.',
+    component: 'GraphicsQuality', // i18n-ignore
+    nameKey: 'Charts.Variants.QualitySimple.Name',
+    noteKey: 'Charts.Variants.QualitySimple.Note',
     render: () => h(QualityDemo, { variant: 'simple' }),
   },
   {
     id: 'nodes-calm',
-    component: 'NodeEditor',
-    name: 'Calm',
-    note: 'Neutral nodes and wires; pan, pins, minimap, loop check, semantic zoom, undo.',
+    component: 'NodeEditor', // i18n-ignore
+    nameKey: 'Charts.Variants.NodesCalm.Name',
+    noteKey: 'Charts.Variants.NodesCalm.Note',
     render: () => h(EditorDemo, { tone: 'calm' }),
   },
   {
     id: 'force-graph',
-    component: 'ForceGraph',
-    name: 'Graph',
-    note: 'Force layout with drag-to-pin and neighbour highlight; switch to the list any time.',
+    component: 'ForceGraph', // i18n-ignore
+    nameKey: 'Charts.Variants.ForceGraph.Name',
+    noteKey: 'Charts.Variants.ForceGraph.Note',
     render: () => h(ForceDemo, { view: 'graph' }),
   },
 ];
