@@ -21,3 +21,4 @@
   2026-12-17 claude: force LF checkout (.gitattributes eol=lf) so Biome passes on the self-hosted Windows runner, which checked out CRLF and failed every Deploy; .gitattributes
 2026-12-17 claude: align Copy button with input in CopyDemo (items-end). apps/demo/src/UiBasicsDemo.tsx
 2026-12-17 claude: import charts.css in the site so chart axis labels use theme text colour (readable in dark mode). apps/site/src/styles.css
+- 2026-12-17 claude: Chakra-style Switch, new Badge and Tabs in @apds/ui, demoed in Slider and Switch section (packages/ui/src/{Switch,Badge,Tabs}.tsx)
