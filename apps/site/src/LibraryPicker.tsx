@@ -17,6 +17,7 @@ import {
   parseLibraries,
   serializeLibraries,
 } from './comparisonLibraries';
+import { useSiteT } from './i18n';
 
 type Ctx = { on: ReadonlySet<LibraryId>; toggle: (id: LibraryId) => void };
 
@@ -63,11 +64,16 @@ export function LibraryGate({ names, children }: { names: string[]; children: Re
 
 export function LibraryPicker() {
   const ctx = useContext(LibrariesContext);
+  const t = useSiteT();
   if (!ctx) return null;
   const none = ctx.on.size === 0;
   return (
     <div className="mb-6">
-      <div role="group" aria-label="Libraries to compare" className="flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label={t('Site.Comparisons.Libraries.Label')}
+        className="flex flex-wrap gap-2"
+      >
         {LIBRARIES.map((lib) => {
           const active = ctx.on.has(lib.id);
           const Icon = active ? Check : Plus;
@@ -91,7 +97,7 @@ export function LibraryPicker() {
         })}
       </div>
       {none ? (
-        <p className="m-0 mt-3 text-sm text-mute">Turn on a library to see its comparisons.</p>
+        <p className="m-0 mt-3 text-sm text-mute">{t('Site.Comparisons.Libraries.None')}</p>
       ) : null}
     </div>
   );
