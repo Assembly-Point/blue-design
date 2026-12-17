@@ -11,6 +11,10 @@
  * Worth knowing: add new exports here. demos.tsx is deliberately left out, because production code
  * must not depend on demo data. variants is exported for the wiki only.
  */
+export * from './applyLayers';
+export type { DisplayLayerBarProps } from './DisplayLayerBar';
+export { DisplayLayerBar } from './DisplayLayerBar';
+export * from './displayLayers';
 export * from './Effects';
 export * from './geo';
 export * from './heroes';
@@ -31,6 +35,7 @@ export * from './showcase';
 export * from './stats';
 export * from './textures';
 export * from './tokens';
+export * from './useDisplayLayers';
 export * from './usePbr';
 export type { Viewport3DProps } from './Viewport3D';
 export { Viewport3D } from './Viewport3D';
