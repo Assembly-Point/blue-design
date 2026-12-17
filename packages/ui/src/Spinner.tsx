@@ -200,7 +200,6 @@ export function Spinner({
   return (
     <span ref={wrap} className="apds-sp-wrap" data-kind={meta.id} onPointerDown={press}>
       <span
-        // biome-ignore lint/a11y/useSemanticElements: a status indicator that is also a tap target
         role="status"
         aria-label={label}
         className={cn('apds-sp', `apds-sp--${tone}`, `sp-${meta.id}`, className)}

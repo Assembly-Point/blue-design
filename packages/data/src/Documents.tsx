@@ -166,7 +166,6 @@ export function Documents({
       <div
         ref={editor}
         tabIndex={0}
-        // biome-ignore lint/a11y/useSemanticElements: rich text needs a contentEditable div, a textarea cannot hold formatting
         role="textbox"
         aria-multiline="true"
         aria-label={labels.body}

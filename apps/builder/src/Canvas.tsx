@@ -452,7 +452,6 @@ export function Canvas({ onContextMenu }: Props) {
 
   return (
     <div className="ab-canvas-root">
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer click on the empty stage clears the selection */}
       <div
         ref={stageRef}
         className={`ab-stage${hand ? ' is-hand' : ''}${panning ? ' is-panning' : ''}`}
@@ -555,7 +554,6 @@ function SelectionBar({ id, rect }: { id: string; rect: Rect }) {
     </button>
   );
   return (
-    // biome-ignore lint/a11y/useSemanticElements: a floating toolbar over the canvas, not a form group
     <div
       className="ab-selbar"
       role="toolbar"
