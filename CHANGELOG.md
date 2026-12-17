@@ -1,5 +1,8 @@
 # Changelog
 
+- Mixer: new Routing view draws the channels, the two effect sends and the main bus as nodes joined by cables, like FL Studio. Drag a cable's knob to set its level, click it to connect or cut, or drag from a node's dot to another node to patch them.
+  fr: Mélangeur : une nouvelle vue Routage dessine les canaux, les deux départs d'effets et le bus principal comme des nœuds reliés par des câbles, comme dans FL Studio. Glissez le bouton d'un câble pour régler son niveau, cliquez pour le brancher ou le couper, ou glissez d'un point de sortie vers un autre nœud pour les relier.
+
 - The roadmap now shows what has really shipped (74 items done), and the Components page has live switch, slider and popup examples plus a card for each component package.
   fr: La feuille de route montre ce qui est vraiment livré (74 éléments terminés), et la page Composants a des exemples en direct (interrupteur, curseur, fenêtre) et une carte par paquet de composants.
 
@@ -8,6 +11,7 @@
 
 - Copy to clipboard demo: the Copy button now lines up with the text field.
 ## 2026-12-17
+
 - Every text in the app now has a clear key like Menu.Settings.Audio.Volume.Title, kept in a catalog next to its module, and a test checks the naming.
   fr: Chaque texte de l’app a maintenant une clé claire, comme Menu.Settings.Audio.Volume.Title, rangée dans un catalogue à côté de son module, et un test vérifie le nommage.
 

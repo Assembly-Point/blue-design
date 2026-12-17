@@ -15,14 +15,14 @@ export const ICONS: Record<MixerChannel, ReactNode> = {
   narrator: <Mic className="size-4" />,
 };
 
-const CHANNEL_KEY: Record<MixerChannel, MsgKey> = {
+export const CHANNEL_KEY: Record<MixerChannel, MsgKey> = {
   main: 'Audio.Mixer.Main.Label',
   sfx: 'Audio.Mixer.Sfx.Label',
   music: 'Audio.Mixer.Music.Label',
   narrator: 'Audio.Mixer.Narrator.Label',
 };
 
-const EFFECT_KEY: Record<'reverb' | 'echo', MsgKey> = {
+export const EFFECT_KEY: Record<'reverb' | 'echo', MsgKey> = {
   reverb: 'Audio.Mixer.Reverb.Label',
   echo: 'Audio.Mixer.Echo.Label',
 };
