@@ -1,4 +1,5 @@
 import { announce, type Level, toasts } from '@apds/feedback';
+import { TimescaleControl } from '@apds/tokens';
 import {
   BackdropControls,
   Button,
@@ -71,6 +72,7 @@ export function Showcase() {
       </h1>
 
       <Section title="Spinners" wide>
+        <TimescaleControl />
         <SpinnerGallery />
       </Section>
 
