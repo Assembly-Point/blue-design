@@ -136,7 +136,7 @@ function Flame({ frame }: { frame: FrameRecord | undefined }) {
                   <text
                     x={bx + 5}
                     y={b.depth * rowH + 14}
-                    style={{ fill: 'var(--ap-accent-text)', pointerEvents: 'none' }}
+                    style={{ fill: 'var(--ap-chart-ink)', pointerEvents: 'none' }}
                   >
                     {b.name} {b.dur.toFixed(1)}
                   </text>
