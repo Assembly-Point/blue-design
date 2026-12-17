@@ -9,6 +9,8 @@
 
 - The glass style now blurs the panels behind it: the Appearance panel is frosted, not see-through, so its text is easy to read.
   fr: Le style verre floute maintenant ce qui se trouve derrière les panneaux : le panneau Apparence est givré, et non transparent, donc son texte se lit facilement.
+- Timeline bars can be dragged to move a task or dragged by their edges to resize it, snapping to whole days. With a bar focused, arrow keys move it one day and Shift plus arrows resize it.
+  fr: Les barres de l’échéancier se glissent pour déplacer une tâche, ou par leurs bords pour la redimensionner, par journée entière. Avec une barre sélectionnée, les flèches la déplacent d’un jour et Maj + flèches la redimensionnent.
 - New Mini Unity demo page: a small editor with a 3D scene where the boxes fall and bounce on Play, a hierarchy to pick objects, and an inspector to edit them. Stop puts everything back.
   fr: Nouvelle page de démo Mini Unity : un petit éditeur avec une scène 3D où les caisses tombent et rebondissent à Jouer, une hiérarchie pour choisir les objets et un inspecteur pour les modifier. Arrêter remet tout en place.
 - Buttons keep their size when their label changes (Copy for AI becoming Copied): the text shrinks or is cut instead, so the buttons around it no longer jump.

@@ -36,6 +36,8 @@ export const dataMessages = registerCatalog(
       'Data.Gantt.Title': 'Échéancier',
       'Data.Gantt.Empty': 'Aucune tâche',
       'Data.Gantt.Today.Label': 'Aujourd’hui',
+      'Data.Gantt.Keys':
+        'Glissez pour déplacer, bords pour redimensionner. Flèches pour déplacer, Maj + flèches pour redimensionner',
       'Data.MindMap.Title': 'Carte mentale',
       'Data.MindMap.Empty': 'Aucun sujet',
       'Data.Inspector.Title': 'Inspecteur',
@@ -106,6 +108,8 @@ export const dataMessages = registerCatalog(
       'Data.Gantt.Title': 'Timeline',
       'Data.Gantt.Empty': 'No tasks',
       'Data.Gantt.Today.Label': 'Today',
+      'Data.Gantt.Keys':
+        'Drag to move, drag the edges to resize. Arrows move, Shift + arrows resize',
       'Data.MindMap.Title': 'Mind map',
       'Data.MindMap.Empty': 'No topics',
       'Data.Inspector.Title': 'Inspector',
