@@ -66,6 +66,32 @@ export function groupByDay(rows: readonly InboxRow[], now: number): InboxGroup[]
   ];
 }
 
+export type DayKey = 'today' | 'yesterday' | 'earlier';
+
+/** Today / yesterday / earlier by `at`, keys only, order kept, empty groups dropped. */
+export function groupItemsByDay<T extends { at: number }>(
+  items: readonly T[],
+  now: number,
+): { key: DayKey; items: T[] }[] {
+  const today = startOfDay(now);
+  const back = new Date(now);
+  back.setDate(back.getDate() - 1);
+  const yesterday = startOfDay(back.getTime());
+  const buckets: Record<DayKey, T[]> = { today: [], yesterday: [], earlier: [] };
+  for (const it of items) {
+    const key: DayKey = it.at >= today ? 'today' : it.at >= yesterday ? 'yesterday' : 'earlier';
+    buckets[key].push(it);
+  }
+  return (['today', 'yesterday', 'earlier'] as const)
+    .filter((key) => buckets[key].length > 0)
+    .map((key) => ({ key, items: buckets[key] }));
+}
+
+/** Unread entries first, then read ones; each side keeps its order. Returns a new array. */
+export function sortUnreadFirst<T extends { read: boolean }>(items: readonly T[]): T[] {
+  return [...items.filter((i) => !i.read), ...items.filter((i) => i.read)];
+}
+
 /** "5 minutes ago" / "il y a 5 minutes" through Intl. */
 export function relativeTime(at: number, now: number, lang: Lang): string {
   const s = Math.round((at - now) / 1000);

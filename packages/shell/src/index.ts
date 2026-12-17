@@ -8,6 +8,7 @@ export {
   type Notice,
 } from './About';
 export { type Bus, MixerList, type MixerProps, MixerStrips, useMixer } from './AudioMixer';
+export { type BlogPost, buildRss, type FeedOptions, sortPosts } from './blog';
 export { CiPill, useCiRun } from './CiPill';
 export {
   type CiFetcher,
@@ -18,7 +19,6 @@ export {
   median,
 } from './ci-progress';
 export { type BannerInfo, bannerLines, printBanner } from './console-banner';
-export { type BlogPost, buildRss, type FeedOptions, sortPosts } from './blog';
 export { DeleteAllDialog, ExportAllDialog } from './DataDialogs';
 export { DebugLog } from './DebugLog';
 export {

@@ -24,14 +24,14 @@ const ATTR = /([\w-]+)="([^"]*)"/g;
 function attrsOf(raw: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const m of raw.matchAll(ATTR)) {
-    out[m[1].replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = m[2];
+    out[(m[1] ?? '').replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = m[2] ?? '';
   }
   return out;
 }
 
 /** Renders a vvd-icons glyph inline so it inherits currentColor and the --ap-* theme. */
 export function VvdIcon({ name, size = 16, variant = 'outline', title, className }: VvdIconProps) {
-  const info = (icons as Record<string, { els: Element[] }>)[name];
+  const info = (icons as unknown as Record<string, { els: Element[] }>)[name];
   if (!info) return null;
   const label = title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true as const };
   return (

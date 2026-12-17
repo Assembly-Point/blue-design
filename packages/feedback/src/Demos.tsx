@@ -1,4 +1,4 @@
-import { Bell, Plus, Trash2 } from 'lucide-react';
+import { Bell, Copy, Plus, Shuffle, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { AsyncButton } from './AsyncButton';
 import { NotificationBell } from './Bell';
@@ -26,6 +26,16 @@ const wait = (ms: number, signal: AbortSignal) =>
 export function ToastDemo({ variant }: { variant: ToastVariant }) {
   const store = useMemo(() => createToastStore(), []);
   const [last, setLast] = useState('');
+  const fire = async (same: boolean) => {
+    for (let i = 1; i <= 5; i++) {
+      store.show({
+        level: 'info',
+        title: same ? 'Sync complete' : `Sync step ${i}`,
+        body: same ? undefined : 'Each toast has its own title.',
+      });
+      if (i < 5) await new Promise((r) => setTimeout(r, 250));
+    }
+  };
   return (
     <div className="relative flex min-h-48 flex-wrap items-start gap-2 [transform:translateZ(0)] overflow-hidden">
       <Btn
@@ -35,6 +45,12 @@ export function ToastDemo({ variant }: { variant: ToastVariant }) {
         }
       >
         Notify
+      </Btn>
+      <Btn icon={<Copy className="size-4" aria-hidden />} onClick={() => void fire(true)}>
+        Fire the same toast 5 times
+      </Btn>
+      <Btn icon={<Shuffle className="size-4" aria-hidden />} onClick={() => void fire(false)}>
+        Fire a different toast each time
       </Btn>
       <Btn
         icon={<Trash2 className="size-4" aria-hidden />}

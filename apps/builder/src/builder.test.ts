@@ -24,7 +24,7 @@ const page = (root = [] as Project['root']): Project => ({
 });
 
 describe('registry', () => {
-  it('registers the 8 starter elements', () => {
+  it('registers the 11 starter elements', () => {
     expect(ELEMENTS.map((e) => e.id)).toEqual([
       'box',
       'text',
@@ -34,6 +34,9 @@ describe('registry', () => {
       'stack',
       'grid',
       'icon',
+      'circle',
+      'square',
+      'triangle',
     ]);
     expect(listComponents().length).toBeGreaterThanOrEqual(8);
   });

@@ -39,6 +39,9 @@ export const MSG = {
   },
   resetFilters: { fr: 'Réinitialiser', en: 'Reset filters' },
   justNow: { fr: "À l'instant", en: 'Just now' },
+  dismissAll: { fr: 'Tout fermer', en: 'Dismiss all' },
+  more: { fr: 'de plus', en: 'more' },
+  times: { fr: 'fois', en: 'times' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type MsgKey = keyof typeof MSG;
@@ -48,6 +51,9 @@ const detect = (): Lang => {
   const l = document.documentElement.lang || navigator.language || 'en';
   return l.toLowerCase().startsWith('fr') ? 'fr' : 'en';
 };
+
+/** Language from <html lang>, for non-hook code. */
+export const currentLang = detect;
 
 /** UI language, following <html lang> unless forced. */
 export function useLang(forced?: Lang): Lang {

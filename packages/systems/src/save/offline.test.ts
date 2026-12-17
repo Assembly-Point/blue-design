@@ -17,20 +17,20 @@ describe('createOfflineTarget', () => {
   it('keeps the device copy when the remote is unreachable, then flushes it on reconnect', async () => {
     const kv = memoryKv();
     const remote = createFakeTarget('cloud', 2);
-    let reconnect: (() => void) | undefined;
+    const hook: { fn?: () => void } = {};
     const t = createOfflineTarget({
       remote,
       store: kv,
-      onOnline: (cb) => ((reconnect = cb), () => {}),
+      onOnline: (cb) => ((hook.fn = cb), () => {}),
     });
 
     remote.failNext = new Error('Failed to fetch');
     await expect(t.save(doc)).rejects.toThrow('Failed to fetch');
     expect(pendingDocs(kv)).toEqual([doc]);
 
-    expect(await t.load('p1')).toEqual(doc);
+    expect(await t.load?.('p1')).toEqual(doc);
 
-    reconnect?.();
+    hook.fn?.();
     await new Promise((r) => setTimeout(r, 0));
     expect(remote.saved).toEqual([doc]);
     expect(pendingDocs(kv)).toEqual([]);

@@ -69,7 +69,7 @@ export function InlineConfirm({ label, message, word, onConfirm, onCancel }: Inl
       {word && (
         <label className="flex items-center gap-2 text-sm">
           <span className={muted} id={hint}>
-            Type <b className="text-[var(--ap-text,#18181b)]">{word}</b>
+            Type <b className="text-[var(--ap-text)]">{word}</b>
           </span>
           <input
             ref={field}
@@ -78,7 +78,7 @@ export function InlineConfirm({ label, message, word, onConfirm, onCancel }: Inl
             aria-describedby={hint}
             autoComplete="off"
             spellCheck={false}
-            className="h-9 w-36 rounded-md border border-[var(--ap-border,#d4d4d8)] bg-transparent px-2"
+            className="h-9 w-36 rounded-md border border-[var(--ap-border)] bg-transparent px-2"
           />
         </label>
       )}
@@ -135,14 +135,14 @@ export function ConfirmSheet({
       {word && (
         <label className="mb-3 block text-sm">
           <span className={muted}>
-            Type <b className="text-[var(--ap-text,#18181b)]">{word}</b> to continue
+            Type <b className="text-[var(--ap-text)]">{word}</b> to continue
           </span>
           <input
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
             autoComplete="off"
             spellCheck={false}
-            className="mt-1 h-10 w-full rounded-md border border-[var(--ap-border,#d4d4d8)] bg-transparent px-2"
+            className="mt-1 h-10 w-full rounded-md border border-[var(--ap-border)] bg-transparent px-2"
           />
         </label>
       )}

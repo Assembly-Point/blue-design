@@ -1,9 +1,12 @@
+import { currentLang, MSG } from './messages';
 import { type Level, type NotificationStore, notifications } from './store';
 import { type ToastAction, type ToastStore, toasts } from './toasts';
 
 export interface AnnounceInput {
   level?: Level;
   title: string;
+  /** How many identical messages this one stands for; above 1 the title gets ", 3 times". */
+  count?: number;
   body?: string;
   source?: string;
   href?: string;
@@ -35,9 +38,11 @@ export function announce(
   if (input.silent) return;
   const href = input.href;
   const open = input.onOpen ?? (href ? () => window.location.assign(href) : null);
+  const count = input.count ?? 1;
+  const title = count > 1 ? `${input.title}, ${count} ${MSG.times[currentLang()]}` : input.title;
   toast.show({
     level,
-    title: input.title,
+    title,
     body: input.body,
     ms: input.persistent || level === 'error' ? 0 : 5000,
     action: input.action ?? (open ? { label: 'Open', icon: 'open', run: open } : undefined),

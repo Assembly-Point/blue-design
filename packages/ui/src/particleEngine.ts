@@ -29,7 +29,8 @@ export interface Particle {
   onDeath?: (p: Particle, e: ParticleEngine) => void;
 }
 
-export type ParticleInit = Partial<Particle> & Pick<Particle, 'x' | 'y' | 'life' | 'size' | 'color'>;
+export type ParticleInit = Partial<Particle> &
+  Pick<Particle, 'x' | 'y' | 'life' | 'size' | 'color'>;
 
 export interface Ambient {
   /** Particles per second at intensity 1. */
@@ -41,8 +42,7 @@ export interface Ambient {
 
 /** Shared quality factor (0.3 to 1). Lower it on weak devices; the engine also lowers it when frames run slow. */
 export const quality = {
-  scale:
-    typeof navigator !== 'undefined' && (navigator.hardwareConcurrency ?? 8) <= 2 ? 0.6 : 1,
+  scale: typeof navigator !== 'undefined' && (navigator.hardwareConcurrency ?? 8) <= 2 ? 0.6 : 1,
 };
 export function setParticleQuality(scale: number): void {
   quality.scale = Math.min(1, Math.max(0.3, scale));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { projectRegions } from './map2d';
+import { projectRegions } from './map2dModel';
 
 const square = (id: string, value: number, lon: number) => ({
   id,

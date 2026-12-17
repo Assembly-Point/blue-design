@@ -5,11 +5,26 @@ import {
   Glass,
   Input,
   ListeningOrb,
-  sparkleBurst,
+  PARTICLE_DEFS,
+  PARTICLE_PRESETS,
+  type ParticlePreset,
+  Particles,
+  type ParticlesHandle,
+  particles,
   useMicLevel,
 } from '@apds/ui';
-import { Check, Copy, Mic, MicOff, Save, Share2, Sparkles, Trash2, Wand2 } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import {
+  Check,
+  Copy,
+  Mic,
+  MicOff,
+  PartyPopper,
+  Share2,
+  Sparkles,
+  Trash2,
+  Wand2,
+} from 'lucide-react';
+import { type ReactNode, useRef, useState } from 'react';
 
 const H2 = ({ children }: { children: ReactNode }) => (
   <h2 className="mt-10 mb-1 text-xl font-semibold">{children}</h2>
@@ -39,7 +54,11 @@ const NEXT: { name: string; text: string; built: boolean }[] = [
     built: true,
   },
   { name: 'Shimmer', text: 'A glint that passes over text that is working or new.', built: true },
-  { name: 'Sparkle burst', text: 'A small burst of stars when something succeeds.', built: true },
+  {
+    name: 'Particles',
+    text: 'Sparkles, confetti, fireworks, snow, embers: local or full screen.',
+    built: true,
+  },
   {
     name: 'Glass dialogs and menus',
     text: 'Popups become liquid glass over a softly blurred page.',
@@ -58,6 +77,10 @@ export function Magic() {
   const [saved, setSaved] = useState(false);
   const [dialog, setDialog] = useState(false);
   const [orbOn, setOrbOn] = useState(false);
+  const [preset, setPreset] = useState<ParticlePreset>('confetti');
+  const [ambient, setAmbient] = useState(false);
+  const [intensity, setIntensity] = useState(1);
+  const local = useRef<ParticlesHandle>(null);
   const mic = useMicLevel(orbOn);
   const voiceMic = useMicLevel(listening);
 
@@ -162,21 +185,74 @@ export function Magic() {
         <span className="apds-pearl rounded-full px-3 py-1 text-sm font-medium">New</span>
       </Stage>
 
-      <H2>Sparkle burst</H2>
-      <Note>A small celebration when something works.</Note>
-      <Stage>
-        <Button
-          variant="primary"
-          icon={saved ? <Check className="size-4" /> : <Save className="size-4" />}
-          onClick={(e) => {
-            const r = e.currentTarget.getBoundingClientRect();
-            sparkleBurst(r.left + r.width / 2, r.top + r.height / 2);
-            setSaved(true);
-            window.setTimeout(() => setSaved(false), 1800);
-          }}
+      <H2>Particles</H2>
+      <Note>
+        One reusable system: local to a box or over the whole screen, a burst or a continuous mood.
+        Click the stage.
+      </Note>
+      <Stage className="flex flex-col gap-3">
+        <div className="flex flex-wrap gap-2">
+          {PARTICLE_PRESETS.map((id) => (
+            <Button
+              key={id}
+              variant={preset === id ? 'pearl' : 'secondary'}
+              aria-pressed={preset === id}
+              onClick={() => setPreset(id)}
+            >
+              {PARTICLE_DEFS[id].label}
+            </Button>
+          ))}
+        </div>
+        <div
+          className="relative h-72 cursor-crosshair overflow-hidden rounded-apds bg-[#14112e]"
+          onPointerDown={(e) => local.current?.burst(e.clientX, e.clientY)}
         >
-          {saved ? 'Saved' : 'Save'}
-        </Button>
+          <Particles
+            ref={local}
+            preset={preset}
+            active={ambient}
+            follow={preset === 'stardust'}
+            intensity={intensity}
+          />
+          <p className="pointer-events-none absolute bottom-3 left-4 m-0 text-sm text-white/70">
+            {PARTICLE_DEFS[preset].use}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            variant={ambient ? 'pearl' : 'secondary'}
+            aria-pressed={ambient}
+            disabled={!PARTICLE_DEFS[preset].ambient}
+            icon={<Wand2 className="size-4" />}
+            onClick={() => setAmbient((v) => !v)}
+          >
+            {ambient ? 'Stop the mood' : 'Keep it going'}
+          </Button>
+          <Button
+            variant="primary"
+            icon={saved ? <Check className="size-4" /> : <PartyPopper className="size-4" />}
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              particles.burst(preset, r.left + r.width / 2, r.top + r.height / 2, intensity);
+              setSaved(true);
+              window.setTimeout(() => setSaved(false), 1800);
+            }}
+          >
+            {saved ? 'Done' : 'Over the whole screen'}
+          </Button>
+          <label className="flex min-w-48 flex-1 items-center gap-2 text-sm text-mute">
+            Amount
+            <input
+              type="range"
+              min={0.4}
+              max={2}
+              step={0.1}
+              value={intensity}
+              onChange={(e) => setIntensity(Number(e.target.value))}
+              className="flex-1"
+            />
+          </label>
+        </div>
       </Stage>
 
       <H2>Glass popups and pearl focus</H2>

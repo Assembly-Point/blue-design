@@ -14,8 +14,7 @@ function escapeXml(value: string): string {
  */
 export function buildSitemap(origin: string, base: string, paths: readonly string[]): string {
   const root = origin.replace(/\/+$/, '') + base.replace(/\/+$/, '');
-  const urls = [...new Set(paths)]
-    .map((p) => (p === '/' ? '' : p.startsWith('/') ? p : `/${p}`))
+  const urls = [...new Set(paths.map((p) => (p === '/' ? '' : p.startsWith('/') ? p : `/${p}`)))]
     .map((p) => `  <url><loc>${escapeXml(root + p)}</loc></url>`);
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

@@ -4,8 +4,29 @@
     {
       "name": "demo",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--workspace", "apps/demo", "--", "--port", "5199", "--strictPort", "--bypass-lock"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--workspace",
+        "apps/demo",
+        "--",
+        "--port",
+        "5199",
+        "--strictPort",
+        "--bypass-lock"
+      ],
       "port": 5199
+    },
+    {
+      "name": "dist",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "serve",
+        "dist",
+        "-l",
+        "5188"
+      ],
+      "port": 5188
     }
   ]
 }

@@ -25,7 +25,10 @@ export function sortPosts(posts: readonly BlogPost[]): BlogPost[] {
 }
 
 const escapeXml = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c] ?? c);
+  s.replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c] ?? c,
+  );
 
 /** RSS 2.0 feed for a list of posts. Pure: the caller decides where to write it. */
 export function buildRss(posts: readonly BlogPost[], opts: FeedOptions): string {
@@ -33,7 +36,9 @@ export function buildRss(posts: readonly BlogPost[], opts: FeedOptions): string 
   const items = sortPosts(posts).map((p) => {
     const link = `${base}/${p.slug}`;
     const pubDate = new Date(`${p.date}T12:00:00Z`).toUTCString();
-    const categories = (p.tags ?? []).map((t) => `      <category>${escapeXml(t)}</category>`).join('\n');
+    const categories = (p.tags ?? [])
+      .map((t) => `      <category>${escapeXml(t)}</category>`)
+      .join('\n');
     return [
       '    <item>',
       `      <title>${escapeXml(p.title)}</title>`,

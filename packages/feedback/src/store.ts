@@ -54,7 +54,9 @@ export interface NotificationStore {
   remove(id: string): void;
   markUnread(id: string): void;
   clear(): void;
-  /** Puts back entries removed by `remove` or `clear` (Undo). Existing ids are left alone. */
+  /** Removes every read entry and returns them, so Undo can `restore` them. */
+  clearRead(): Notification[];
+  /** Puts back entries removed by `remove`, `clear` or `clearRead` (Undo). Existing ids are left alone. */
   restore(items: readonly Notification[]): void;
   unreadCount(): number;
 }
@@ -152,7 +154,15 @@ export function createNotificationStore(opts: StoreOptions = {}): NotificationSt
         (n) => (n.key ?? `${n.level}:${n.title}`) === key && at - n.at <= dedupeMs,
       );
       if (dup) {
-        const merged: Notification = { ...dup, count: dup.count + 1, at, read: false };
+        // The newest body and href win; the count stops at 999 so the badge stays short.
+        const merged: Notification = {
+          ...dup,
+          body: input.body,
+          href: input.href,
+          count: Math.min(dup.count + 1, 999),
+          at,
+          read: false,
+        };
         commit([merged, ...items.filter((n) => n.id !== dup.id)]);
         return merged;
       }
@@ -177,6 +187,11 @@ export function createNotificationStore(opts: StoreOptions = {}): NotificationSt
     markAllRead: () => commit(items.map((n) => (n.read ? n : { ...n, read: true }))),
     remove: (id) => commit(items.filter((n) => n.id !== id)),
     clear: () => commit([]),
+    clearRead() {
+      const gone = items.filter((n) => n.read);
+      if (gone.length) commit(items.filter((n) => !n.read));
+      return gone;
+    },
     restore(back) {
       const have = new Set(items.map((n) => n.id));
       const add = back.filter((n) => !have.has(n.id));

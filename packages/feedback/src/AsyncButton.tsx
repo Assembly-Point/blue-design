@@ -53,7 +53,7 @@ export function AsyncButton<T>({
       <span role="status" aria-live="polite" className={`text-sm ${muted}`}>
         {a.status === 'cancelled' && 'Cancelled'}
         {a.status === 'error' && (
-          <span className="inline-flex items-center gap-2 text-[var(--ap-danger,#b91c1c)]">
+          <span className="inline-flex items-center gap-2 text-[var(--ap-danger)]">
             {describe(a)}
             <Btn icon={<RotateCcw className="size-4" aria-hidden />} onClick={() => void a.retry()}>
               Retry

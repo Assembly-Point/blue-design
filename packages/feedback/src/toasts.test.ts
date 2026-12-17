@@ -80,4 +80,48 @@ describe('toast store', () => {
     vi.advanceTimersByTime(10000);
     expect(onCommit).not.toHaveBeenCalled();
   });
+
+  it('dismissAll empties the stack and stops every clock without onExpire', () => {
+    const s = createToastStore();
+    const onExpire = vi.fn();
+    s.show({ title: 'a', ms: 1000, onExpire });
+    s.show({ title: 'b', ms: 0 });
+    s.dismissAll();
+    expect(s.getState()).toHaveLength(0);
+    vi.advanceTimersByTime(5000);
+    expect(onExpire).not.toHaveBeenCalled();
+  });
+
+  it('errors default to 8000 ms, other levels to 4000 ms', () => {
+    const s = createToastStore();
+    s.show({ title: 'info' });
+    s.show({ title: 'boom', level: 'error' });
+    vi.advanceTimersByTime(4001);
+    expect(s.getState().map((t) => t.title)).toEqual(['boom']);
+    vi.advanceTimersByTime(3998);
+    expect(s.getState()).toHaveLength(1);
+    vi.advanceTimersByTime(2);
+    expect(s.getState()).toHaveLength(0);
+  });
+
+  it('an explicit ms overrides the error default', () => {
+    const s = createToastStore();
+    s.show({ title: 'boom', level: 'error', ms: 1000 });
+    vi.advanceTimersByTime(1000);
+    expect(s.getState()).toHaveLength(0);
+  });
+
+  it('keeps at most 20 toasts and drops the oldest without running its onExpire', () => {
+    const s = createToastStore();
+    const onExpire = vi.fn();
+    s.show({ title: 'oldest', ms: 1000, onExpire });
+    for (let i = 1; i <= 20; i++) s.show({ title: `t${i}`, ms: 0 });
+    const titles = s.getState().map((t) => t.title);
+    expect(s.getState()).toHaveLength(20);
+    expect(titles[0]).toBe('t1');
+    expect(titles).not.toContain('oldest');
+    vi.advanceTimersByTime(5000);
+    expect(onExpire).not.toHaveBeenCalled();
+    expect(s.getState()).toHaveLength(20);
+  });
 });

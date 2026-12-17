@@ -61,6 +61,49 @@ describe('notification store', () => {
     expect(calls).toBe(3);
   });
 
+  it('clearRead removes only read entries and returns them for Undo', () => {
+    const s = createNotificationStore({ dedupeMs: 0 });
+    const a = s.notify({ title: 'a', key: 'a' });
+    s.notify({ title: 'b', key: 'b' });
+    s.markRead(a.id);
+    const gone = s.clearRead();
+    expect(gone.map((n) => n.id)).toEqual([a.id]);
+    expect(s.getState().map((n) => n.title)).toEqual(['b']);
+    s.restore(gone);
+    expect(s.getState().map((n) => n.title)).toEqual(['b', 'a']);
+    expect(s.unreadCount()).toBe(1);
+  });
+
+  it('clearRead with nothing read changes nothing and returns none', () => {
+    const s = createNotificationStore();
+    s.notify({ title: 'a' });
+    let calls = 0;
+    s.subscribe(() => calls++);
+    expect(s.clearRead()).toEqual([]);
+    expect(calls).toBe(0);
+    expect(s.getState()).toHaveLength(1);
+  });
+
+  it('a folded duplicate takes the newest body and href', () => {
+    let t = 1000;
+    const s = createNotificationStore({ now: () => t });
+    s.notify({ title: 'Saved', body: 'old', href: '/old' });
+    t += 100;
+    const merged = s.notify({ title: 'Saved', body: 'new', href: '/new' });
+    expect(merged).toMatchObject({ count: 2, body: 'new', href: '/new' });
+    expect(s.getState()[0]).toMatchObject({ body: 'new', href: '/new' });
+    t += 100;
+    s.notify({ title: 'Saved' });
+    expect(s.getState()[0]).toMatchObject({ count: 3, body: undefined, href: undefined });
+  });
+
+  it('caps the folded count at 999', () => {
+    const s = createNotificationStore({ now: () => 0, dedupeMs: 1e9 });
+    for (let i = 0; i < 1005; i++) s.notify({ title: 'Ping' });
+    expect(s.getState()).toHaveLength(1);
+    expect(s.getState()[0]?.count).toBe(999);
+  });
+
   it('never shouts', () => {
     expect(calm('UPLOAD FAILED')).toBe('Upload failed');
     expect(calm('OK')).toBe('OK');

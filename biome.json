@@ -9,6 +9,7 @@
       "!.wrangler",
       "!site",
       "!docs",
+      "!apps/*/index.html",
       "!worker/migrations/meta",
       "!playwright-report",
       "!test-results",

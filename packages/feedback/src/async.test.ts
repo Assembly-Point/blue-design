@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createAsyncRunner } from './async';
+import { createToastStore } from './toasts';
 
 const sleep = (ms: number, signal: AbortSignal) =>
   new Promise<void>((res, rej) => {
@@ -56,5 +57,24 @@ describe('async runner', () => {
     expect(await b).toBe(1);
     expect(await a).toBeUndefined();
     expect(r.getState()).toMatchObject({ status: 'success', data: 1 });
+  });
+
+  it('two identical failures fold into one error toast with count 2', async () => {
+    const toasts = createToastStore(() => 0);
+    const r = createAsyncRunner(async () => {
+      throw new Error('Network down');
+    });
+    r.subscribe(() => {
+      const s = r.getState();
+      if (s.status === 'error') {
+        toasts.show({ level: 'error', title: 'Save failed', body: s.error?.message, ms: 0 });
+      }
+    });
+    await r.run();
+    await r.retry();
+    const list = toasts.getState();
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ level: 'error', title: 'Save failed', body: 'Network down', count: 2 });
+    toasts.dismissAll();
   });
 });

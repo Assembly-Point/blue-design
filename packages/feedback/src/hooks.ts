@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { type AsyncRunner, type AsyncState, createAsyncRunner } from './async';
 import type { PendingQueue } from './queue';
+import { toasts } from './toasts';
 
 interface Subscribable<S> {
   getState(): S;
@@ -11,23 +12,28 @@ export function useStore<S>(store: Subscribable<S>): S {
   return useSyncExternalStore(store.subscribe, store.getState, store.getState);
 }
 
+const subscribeOnline = (fn: () => void) => {
+  window.addEventListener('online', fn);
+  window.addEventListener('offline', fn);
+  return () => {
+    window.removeEventListener('online', fn);
+    window.removeEventListener('offline', fn);
+  };
+};
+const getOnline = () => navigator.onLine;
+const serverOnline = () => true;
+
 export function useOnline(): boolean {
-  return useSyncExternalStore(
-    (fn) => {
-      window.addEventListener('online', fn);
-      window.addEventListener('offline', fn);
-      return () => {
-        window.removeEventListener('online', fn);
-        window.removeEventListener('offline', fn);
-      };
-    },
-    () => navigator.onLine,
-    () => true,
-  );
+  return useSyncExternalStore(subscribeOnline, getOnline, serverOnline);
 }
 
 export function usePendingCount<T>(queue: PendingQueue<T>): number {
   return useStore(queue).length;
+}
+
+/** Number of toasts currently visible in `store` (defaults to the shared toast store). */
+export function useToastCount(store: Subscribable<readonly unknown[]> = toasts): number {
+  return useStore(store).length;
 }
 
 /**
@@ -62,13 +68,16 @@ export function useAsync<T, A extends unknown[]>(
   const [runner] = useState(() => createAsyncRunner<T, A>((s, ...a) => taskRef.current(s, ...a)));
   const state = useStore(runner);
   useEffect(() => () => runner.cancel(), [runner]);
-  return {
-    ...state,
-    run: runner.run,
-    retry: runner.retry,
-    cancel: runner.cancel,
-    reset: runner.reset,
-  };
+  return useMemo(
+    () => ({
+      ...state,
+      run: runner.run,
+      retry: runner.retry,
+      cancel: runner.cancel,
+      reset: runner.reset,
+    }),
+    [state, runner],
+  );
 }
 
 /** Moves focus into `ref` on open and gives it back to the opener on close. */

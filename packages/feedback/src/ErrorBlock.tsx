@@ -29,7 +29,7 @@ export function ErrorBlock({
   return (
     <div
       role="alert"
-      className="rounded-lg border bg-[var(--ap-surface,#ffffff)] p-4 text-[var(--ap-text,#18181b)]"
+      className="rounded-lg border bg-[var(--ap-surface)] p-4 text-[var(--ap-text)]"
       style={{ borderColor: levelColor.error }}
     >
       <div className="flex items-start gap-3">

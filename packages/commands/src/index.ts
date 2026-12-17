@@ -2,7 +2,6 @@ export type { ContextMenuProps, ContextTrigger } from './ContextMenu';
 export { FloatingMenu, Kbd, KebabMenu, MenuList, SheetMenu, useContextMenu } from './ContextMenu';
 export { editDistance, fold, fuzzyMatch, highlightRuns, rank } from './fuzzy';
 export { HighlightText } from './HighlightText';
-export { SearchBox, type SearchBoxProps } from './SearchBox';
 export type { UseHistory } from './HistoryUI';
 export {
   DiffView,
@@ -50,6 +49,7 @@ export {
   labelOf,
   registry,
 } from './registry';
+export { SearchBox, type SearchBoxProps } from './SearchBox';
 export { CheatSheet, RebindPanel, useCheatSheetKey } from './ShortcutPanels';
 export {
   comboParts,

@@ -1,8 +1,8 @@
 // biome-ignore-all lint/a11y: SVG regions carry explicit roles, labels and keyboard handlers
 import { useMemo, useState } from 'react';
 import { ChartShell } from './ChartShell';
+import { type MapRegion, projectRegions } from './map2dModel';
 import { heatColor } from './palette';
-import { type MapRegion, projectRegions } from './map2d';
 
 /**
  * Flat choropleth: each region is filled by its value (theme colour scale), with a table fallback.

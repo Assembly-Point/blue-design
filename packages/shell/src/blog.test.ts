@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildRss, sortPosts, type BlogPost } from './blog';
+import { type BlogPost, buildRss, sortPosts } from './blog';
 
 const posts: BlogPost[] = [
   { slug: 'old', title: 'Old & <new>', summary: 'a "quote"', date: '2026-01-02' },

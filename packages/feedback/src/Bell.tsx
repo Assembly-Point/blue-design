@@ -70,6 +70,14 @@ function Marked({ text, hits }: { text: string; hits: number[] }) {
   );
 }
 
+/** Full local date and time, shown as the tooltip of a relative time ("2 min ago"). */
+function fullDate(at: number, lang: Lang) {
+  return new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', {
+    dateStyle: 'full',
+    timeStyle: 'medium',
+  }).format(new Date(at));
+}
+
 function ChipIcon({ level, on }: { level: Level; on: boolean }) {
   const I = levelIcon[level];
   return (
@@ -372,7 +380,11 @@ export function NotificationBell({
                           className={cx('block text-sm break-words', !n.read && 'font-semibold')}
                         >
                           <Marked text={n.title} hits={titleHits} />
-                          {n.count > 1 && <span className={muted}> ({n.count})</span>}
+                          {n.count > 1 && (
+                            <span className="ml-1.5 font-normal tabular-nums opacity-70">
+                              ({n.count})
+                            </span>
+                          )}
                         </span>
                         {n.body && (
                           <span className={cx('block text-sm break-words', muted)}>{n.body}</span>
@@ -388,7 +400,10 @@ export function NotificationBell({
                               {n.source}
                             </span>
                           )}
-                          <time dateTime={new Date(n.at).toISOString()}>
+                          <time
+                            dateTime={new Date(n.at).toISOString()}
+                            title={fullDate(n.at, lang)}
+                          >
                             {relativeTime(n.at, now, lang)}
                           </time>
                         </span>

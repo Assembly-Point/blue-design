@@ -2,12 +2,12 @@ import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { ToastHost } from '@apds/feedback';
 import { LanguageSwitcher } from '@apds/i18n';
-import { Button, cn, ThemeToggle } from '@apds/ui';
+import { Button, cn, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { ExternalLink, Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useSiteT } from './i18n';
-import { NAV } from './nav';
+import { NAV, navTree } from './nav';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 const menuButton = () => document.getElementById('site-menu');
@@ -67,6 +67,8 @@ export function Layout() {
     };
   }, [open]);
 
+  const tree = navTree(t);
+
   const commands: PaletteItem[] = [
     ...NAV.map(({ to, label, Icon }) => ({
       id: to,
@@ -122,52 +124,78 @@ export function Layout() {
           }}
         />
       )}
-      <nav
-        id="site-nav"
-        ref={drawer}
-        aria-label={t('menu.label')}
+      <SidePanel
+        id="site"
+        navId="site-nav"
+        navRef={drawer}
+        ariaLabel={t('menu.label')}
+        nodes={tree}
+        labels={{
+          collapse: t('panel.collapse'),
+          expand: t('panel.expand'),
+          resize: t('panel.resize'),
+          customize: t('panel.customize'),
+          done: t('panel.done'),
+          reset: t('panel.reset'),
+          hide: t('panel.hide'),
+          show: t('panel.show'),
+          up: t('panel.up'),
+          down: t('panel.down'),
+        }}
         className={cn(
-          'fixed bottom-0 left-0 z-20 flex w-64 flex-col gap-0.5 overflow-auto border-r border-line bg-panel p-3 transition-transform',
+          'fixed bottom-0 left-0 z-20 transition-transform',
           'top-(--ap-bar) md:static md:top-auto md:translate-x-0',
           open ? 'translate-x-0' : 'max-md:invisible -translate-x-full',
         )}
-      >
-        <div className="hidden items-center gap-2.5 px-2.5 pt-1 pb-4 font-semibold md:flex">
-          <i className="block size-4.5 rounded-full bg-acc" />
-          APDS
-        </div>
-        {NAV.map(({ to, label, Icon }) => (
-          <Link
-            key={to}
-            to={to}
-            className="flex items-center gap-2.5 rounded-apds-sm px-2.5 py-2 text-fg no-underline transition-colors hover:bg-fg/10 data-[status=active]:bg-acc/20 data-[status=active]:text-acc"
+        renderLink={(n, { className, children }) =>
+          n.href?.startsWith('/design/') ? (
+            <a href={n.href} className={className} title={n.label}>
+              {children}
+            </a>
+          ) : (
+            <Link to={n.href ?? '/'} className={className} title={n.label}>
+              {children}
+            </Link>
+          )
+        }
+        header={(rail) => (
+          <div
+            className={cn(
+              'hidden items-center gap-2.5 px-2.5 pt-1 pb-4 font-semibold md:flex',
+              rail && 'justify-center px-0',
+            )}
           >
-            <Icon className="size-4" aria-hidden />
-            {label}
-          </Link>
-        ))}
-        <a
-          href="/design/demo/"
-          className="flex items-center gap-2.5 rounded-apds-sm px-2.5 py-2 text-fg no-underline transition-colors hover:bg-fg/10"
-        >
-          <ExternalLink className="size-4" aria-hidden />
-          {t('demo.label')}
-        </a>
-        <div className="mt-auto hidden items-center gap-1.5 px-1.5 pt-3 md:flex">
-          <ThemeToggle />
-          <EconomyButton />
-          <LanguageSwitcher variant="toggle" />
-          <button
-            type="button"
-            onClick={openCommandPalette}
-            className="flex cursor-pointer items-center gap-1.5 rounded-apds-sm border-0 bg-transparent px-2 py-1.5 text-xs text-mute hover:bg-fg/10"
+            <i className="block size-4.5 shrink-0 rounded-full bg-acc" />
+            {!rail && 'APDS'}
+          </div>
+        )}
+        footer={(rail) => (
+          <div
+            className={cn(
+              'hidden items-center gap-1.5 px-1.5 pb-2 md:flex',
+              rail && 'flex-col px-0',
+            )}
           >
-            <Search className="size-3.5" aria-hidden />
-            {t('search.label')}
-            <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
-          </button>
-        </div>
-      </nav>
+            <ThemeToggle />
+            <EconomyButton />
+            <LanguageSwitcher variant="toggle" />
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label={t('search.label')}
+              className="flex cursor-pointer items-center gap-1.5 rounded-apds-sm border-0 bg-transparent px-2 py-1.5 text-xs text-mute hover:bg-fg/10"
+            >
+              <Search className="size-3.5" aria-hidden />
+              {!rail && (
+                <>
+                  {t('search.label')}
+                  <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
+                </>
+              )}
+            </button>
+          </div>
+        )}
+      />
       <main
         inert={open || undefined}
         className="min-w-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-10 md:pt-10"

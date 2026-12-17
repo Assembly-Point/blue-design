@@ -5,8 +5,8 @@ import {
   Dialog,
   Dropdown,
   Input,
-  SplitPane,
   SpinnerGallery,
+  SplitPane,
 } from '@apds/ui';
 import {
   Bell,

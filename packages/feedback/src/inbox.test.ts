@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { filterInbox, groupByDay, noFilter, relativeTime } from './inbox';
+import {
+  filterInbox,
+  groupByDay,
+  groupItemsByDay,
+  noFilter,
+  relativeTime,
+  sortUnreadFirst,
+} from './inbox';
 import { createNotificationStore, mergeRemote, type StorageLike, watchStorageKey } from './store';
 import { createToastStore } from './toasts';
 
@@ -58,6 +65,43 @@ describe('groupByDay', () => {
       ['earlier', 2],
     ]);
     expect(groupByDay([], now)).toEqual([]);
+  });
+});
+
+describe('groupItemsByDay', () => {
+  it('labels today, yesterday and earlier, keeps order, drops empty groups', () => {
+    const now = new Date(2026, 11, 17, 15, 0).getTime();
+    const at = (d: number, h: number, m = 0) => new Date(2026, 11, d, h, m).getTime();
+    const items = [
+      { id: 'a', at: at(17, 0, 30) },
+      { id: 'b', at: at(16, 23, 59) },
+      { id: 'c', at: at(15, 9) },
+      { id: 'd', at: at(17, 14) },
+      { id: 'e', at: at(16, 0) },
+    ];
+    const g = groupItemsByDay(items, now);
+    expect(g.map((x) => [x.key, x.items.map((i) => i.id)])).toEqual([
+      ['today', ['a', 'd']],
+      ['yesterday', ['b', 'e']],
+      ['earlier', ['c']],
+    ]);
+    expect(groupItemsByDay([{ at: at(16, 10) }], now).map((x) => x.key)).toEqual(['yesterday']);
+    expect(groupItemsByDay([], now)).toEqual([]);
+  });
+});
+
+describe('sortUnreadFirst', () => {
+  it('puts unread first, keeps order inside each side, does not mutate input', () => {
+    const input = [
+      { id: 1, read: true },
+      { id: 2, read: false },
+      { id: 3, read: true },
+      { id: 4, read: false },
+    ];
+    const snapshot = [...input];
+    expect(sortUnreadFirst(input).map((i) => i.id)).toEqual([2, 4, 1, 3]);
+    expect(input).toEqual(snapshot);
+    expect(sortUnreadFirst([])).toEqual([]);
   });
 });
 

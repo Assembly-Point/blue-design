@@ -393,7 +393,10 @@ export function NodeEditor({
                         x={10}
                         y={17}
                         className="apc-ink"
-                        style={{ fontWeight: 600, fill: tone === 'colored' ? '#fff' : undefined }}
+                        style={{
+                          fontWeight: 600,
+                          fill: tone === 'colored' ? 'var(--ap-accent-text)' : undefined,
+                        }}
                       >
                         {n.label}
                       </text>

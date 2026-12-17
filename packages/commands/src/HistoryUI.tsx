@@ -364,8 +364,8 @@ export function ScrubHistoryPanel<S>({ h, lang: forced }: HistoryPanelProps<S>) 
 
 const lineColor = {
   same: 'transparent',
-  add: 'color-mix(in srgb, #3fb950 22%, transparent)',
-  del: 'color-mix(in srgb, #f85149 22%, transparent)',
+  add: 'color-mix(in srgb, var(--ap-ok) 22%, transparent)',
+  del: 'color-mix(in srgb, var(--ap-danger) 22%, transparent)',
 };
 
 /** Line diff of two whole states: unified, or split into Before and After columns. */

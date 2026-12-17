@@ -1,8 +1,8 @@
 import { Button } from '@apds/ui';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useRoadmap } from './data';
-import { RoadmapVotes } from './RoadmapVotes';
 import { STATUS_COLOR } from './pages';
+import { RoadmapVotes } from './RoadmapVotes';
 
 const LABELS = { doing: 'In progress', next: 'Next', later: 'Later', done: 'Done' } as const;
 

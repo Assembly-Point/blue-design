@@ -1,6 +1,12 @@
 import { buildMeta } from './build.js';
 import type { HeadTag, MetaInput } from './schema.js';
 
+/** Minimal HTMLRewriter surface used here (the Workers global; its types are not in this tsconfig). */
+interface HTMLRewriter {
+  on(selector: string, handlers: { element(el: never): void } | { element(el: any): void }): HTMLRewriter;
+  transform(response: Response): Response;
+}
+
 export function escapeHtml(v: string): string {
   return v
     .replace(/&/g, '&amp;')
@@ -46,7 +52,7 @@ function selectorFor(t: HeadTag): string | null {
 export function rewriteHead(
   response: Response,
   input: MetaInput,
-  Rewriter: new () => HTMLRewriter = HTMLRewriter,
+  Rewriter: new () => HTMLRewriter = (globalThis as unknown as { HTMLRewriter: new () => HTMLRewriter }).HTMLRewriter,
 ): Response {
   const tags = buildMeta(input);
   const drop = { element: (el: { remove(): void }) => el.remove() };
@@ -62,6 +68,6 @@ export function rewriteHead(
   rw.on('meta[property="og:locale:alternate"]', drop);
   rw.on('meta[name="robots"]', drop);
   const html = tags.map(tagToHtml).join('\n');
-  rw.on('head', { element: (el) => el.append(html, { html: true }) });
+  rw.on('head', { element: (el: { append(s: string, o: { html: boolean }): void }) => el.append(html, { html: true }) });
   return rw.transform(response);
 }

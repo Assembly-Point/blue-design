@@ -1,6 +1,8 @@
+import type { SidePanelNode } from '@apds/ui';
 import {
   Activity,
   Circle,
+  ExternalLink,
   FolderTree,
   Heart,
   ListChecks,
@@ -21,3 +23,48 @@ export const NAV = [
   { to: '/roadmap', label: 'Roadmap', Icon: ListChecks },
   { to: '/status', label: 'Status', Icon: Activity },
 ] as const;
+
+const leaf = (to: (typeof NAV)[number]['to']): SidePanelNode => {
+  const n = NAV.find((x) => x.to === to) as (typeof NAV)[number];
+  return {
+    id: n.to,
+    label: n.label,
+    href: n.to,
+    icon: <n.Icon className="size-4 shrink-0" aria-hidden />,
+  };
+};
+
+/** The side panel: sections and sub sections over the same pages as NAV. */
+export function navTree(t: (key: never) => string): SidePanelNode[] {
+  const tr = t as unknown as (key: string) => string;
+  const folder = (
+    id: string,
+    label: string,
+    Icon: typeof Circle,
+    children: SidePanelNode[],
+  ): SidePanelNode => ({
+    id,
+    label,
+    children,
+    icon: <Icon className="size-4 shrink-0" aria-hidden />,
+  });
+  return [
+    folder('design', tr('nav.design'), Sparkles, [
+      folder('layers', tr('nav.layers'), Heart, [
+        leaf('/philosophy'),
+        leaf('/elements'),
+        leaf('/components'),
+        leaf('/systems'),
+      ]),
+      leaf('/magic'),
+    ]),
+    folder('reference', tr('nav.reference'), FolderTree, [leaf('/urls'), leaf('/comparisons')]),
+    folder('project', tr('nav.project'), ListChecks, [leaf('/roadmap'), leaf('/status')]),
+    {
+      id: 'demo',
+      label: tr('demo.label'),
+      href: '/design/demo/',
+      icon: <ExternalLink className="size-4 shrink-0" aria-hidden />,
+    },
+  ];
+}

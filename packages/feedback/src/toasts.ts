@@ -46,6 +46,8 @@ export interface ToastStore {
     label?: string;
   }): string;
   dismiss(id: string): void;
+  /** Removes every toast at once, without running their onExpire. */
+  dismissAll(): void;
   /** Freezes every auto-dismiss clock (pointer over the stack, focus inside). */
   pause(): void;
   /** Restarts the clocks with the time each toast had left. */
@@ -53,6 +55,9 @@ export interface ToastStore {
   /** True while paused, so the progress bar can freeze too. */
   isPaused(): boolean;
 }
+
+/** Most toasts kept at once; the oldest is dropped beyond this. */
+export const MAX_TOASTS = 20;
 
 export function createToastStore(now: () => number = Date.now): ToastStore {
   let items: Toast[] = [];
@@ -80,21 +85,34 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
     items = n;
     for (const fn of subs) fn();
   };
+  /** Stops every clock and forgets everything kept for one toast (no onExpire). */
+  const forget = (id: string) => {
+    const t = timers.get(id);
+    if (t) clearTimeout(t);
+    timers.delete(id);
+    expire.delete(id);
+    left.delete(id);
+    started.delete(id);
+  };
   const store: ToastStore = {
     getState: () => items,
     subscribe(fn) {
       subs.add(fn);
       return () => subs.delete(fn);
     },
-    show({ level = 'info', title, body, ms = 4000, action, onExpire }) {
+    show({ level = 'info', title, body, ms = level === 'error' ? 8000 : 4000, action, onExpire }) {
       // Identical plain toasts fold into one with a count; ones with an action or expiry stay apart.
       if (!action && !onExpire) {
-        const dup = items.find((x) => !x.action && x.level === level && x.title === title && x.body === body);
+        const dup = items.find(
+          (x) => !x.action && x.level === level && x.title === title && x.body === body,
+        );
         if (dup) {
           const t = timers.get(dup.id);
           if (t) clearTimeout(t);
           timers.delete(dup.id);
-          set(items.map((x) => (x.id === dup.id ? { ...x, count: x.count + 1, ms, at: now() } : x)));
+          set(
+            items.map((x) => (x.id === dup.id ? { ...x, count: x.count + 1, ms, at: now() } : x)),
+          );
           if (ms > 0 && !paused) arm(dup.id, ms);
           else if (ms > 0) left.set(dup.id, ms);
           else left.delete(dup.id);
@@ -112,7 +130,9 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
           store.dismiss(id);
         },
       };
-      set([...items, { id, level, title, body, ms, at: now(), count: 1, action: wrapped }]);
+      const next = [...items, { id, level, title, body, ms, at: now(), count: 1, action: wrapped }];
+      for (const old of next.splice(0, Math.max(0, next.length - MAX_TOASTS))) forget(old.id);
+      set(next);
       if (ms > 0 && !paused) arm(id, ms);
       else if (ms > 0) left.set(id, ms);
       return id;
@@ -126,13 +146,12 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
       });
     },
     dismiss(id) {
-      const t = timers.get(id);
-      if (t) clearTimeout(t);
-      timers.delete(id);
-      expire.delete(id);
-      left.delete(id);
-      started.delete(id);
+      forget(id);
       if (items.some((x) => x.id === id)) set(items.filter((x) => x.id !== id));
+    },
+    dismissAll() {
+      for (const x of items) forget(x.id);
+      set([]);
     },
     pause() {
       if (paused) return;

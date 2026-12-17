@@ -1,6 +1,6 @@
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { particles } from './particleApi';
 
-const PEARL = ['#ff9ad5', '#ffd29a', '#fff59a', '#9affc8', '#9ad5ff', '#c59aff'];
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
  * A ring that grows from the pointer and bounces off the edges of `host`.
@@ -55,42 +55,5 @@ export function ripple(host: HTMLElement, clientX?: number, clientY?: number): v
 
 /** A burst of pearl stars from a screen point (for a success or a delight moment). */
 export function sparkleBurst(clientX: number, clientY: number, count = 14): void {
-  if (reduced()) return;
-  for (let i = 0; i < count; i++) {
-    const star = document.createElement('span');
-    star.className = 'apds-spark';
-    const size = 7 + Math.random() * 9;
-    Object.assign(star.style, {
-      position: 'fixed',
-      zIndex: '9999',
-      width: `${size}px`,
-      height: `${size}px`,
-      left: `${clientX - size / 2}px`,
-      top: `${clientY - size / 2}px`,
-      background: `linear-gradient(135deg, #fff, ${PEARL[i % PEARL.length]})`,
-    });
-    document.body.append(star);
-    const angle = (i / count) * Math.PI * 2 + Math.random() * 0.5;
-    const dist = 36 + Math.random() * 44;
-    star
-      .animate(
-        [
-          { transform: 'translate(0,0) scale(0.2) rotate(0deg)', opacity: 1 },
-          {
-            transform: `translate(${Math.cos(angle) * dist}px,${Math.sin(angle) * dist}px) scale(1) rotate(120deg)`,
-            opacity: 1,
-            offset: 0.45,
-          },
-          {
-            transform: `translate(${Math.cos(angle) * dist * 1.25}px,${Math.sin(angle) * dist * 1.25 + 14}px) scale(0) rotate(240deg)`,
-            opacity: 0,
-          },
-        ],
-        { duration: 800 + Math.random() * 300, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' },
-      )
-      .finished.then(
-        () => star.remove(),
-        () => star.remove(),
-      );
-  }
+  particles.burst('sparkle', clientX, clientY, count / 14);
 }

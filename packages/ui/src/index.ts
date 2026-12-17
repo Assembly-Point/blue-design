@@ -8,15 +8,20 @@ export {
   backdropVars,
   useBackdrop,
 } from './backdrop';
-export { cn } from './cn';
 export { type CopyState, copyText, useCopy } from './clipboard';
+export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
 export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
 export { Glass } from './Glass';
 export { Input, type InputProps } from './Input';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
 export { MagicOutline, type MagicOutlineProps } from './MagicOutline';
+export { Particles, type ParticlesHandle, type ParticlesProps } from './Particles';
+export { particles } from './particleApi';
+export { setParticleQuality } from './particleEngine';
+export { PARTICLE_PRESETS, type ParticlePreset, PRESETS as PARTICLE_DEFS } from './particlePresets';
 export { ripple, sparkleBurst } from './ripple';
+export { SidePanel, type SidePanelNode, type SidePanelProps } from './SidePanel';
 export { Slider, type SliderProps } from './Slider';
 export {
   SPINNER_CURSOR,

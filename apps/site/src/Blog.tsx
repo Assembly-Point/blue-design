@@ -4,7 +4,9 @@ import { SITE_POSTS } from './blog-posts';
 import { useSiteT } from './i18n';
 
 const H1 = ({ children }: { children: ReactNode }) => (
-  <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">{children}</h1>
+  <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
+    {children}
+  </h1>
 );
 
 export function Blog() {
@@ -26,7 +28,10 @@ export function Blog() {
       ) : (
         <ul className="m-0 grid list-none gap-3.5 p-0">
           {posts.map((p) => (
-            <li key={p.slug} className="flex flex-col gap-1.5 rounded-apds border border-line bg-panel p-[18px]">
+            <li
+              key={p.slug}
+              className="flex flex-col gap-1.5 rounded-apds border border-line bg-panel p-[18px]"
+            >
               <a className="font-semibold text-acc" href={`/design/blog/${p.slug}`}>
                 {p.title}
               </a>

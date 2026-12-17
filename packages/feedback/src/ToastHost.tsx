@@ -1,4 +1,4 @@
-import { ExternalLink, Undo2, X } from 'lucide-react';
+import { ExternalLink, Trash2, Undo2, X } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from './hooks';
 import { type Lang, MSG, useLang } from './messages';
@@ -61,8 +61,25 @@ function Countdown({ t, paused }: { t: Toast; paused?: boolean }) {
   );
 }
 
+/** Flash on the toast whose count just went up. Remounted by key, colour and opacity only. */
+function Pulse({ t }: { t: Toast }) {
+  if (t.count < 2) return null;
+  return (
+    <span
+      aria-hidden
+      className="apds-pulse pointer-events-none absolute inset-0 rounded-lg"
+      style={{ background: levelColor[t.level] }}
+    />
+  );
+}
+
+const dismissAllLabel = { fr: 'Tout fermer', en: 'Dismiss all' } as const;
+
 const css = `
 @keyframes apds-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes apds-pulse{from{opacity:.35}to{opacity:0}}
+.apds-pulse{animation:apds-pulse 700ms ease-out both}
+@media (prefers-reduced-motion:reduce){.apds-pulse{display:none}}
 @keyframes apds-toast-in{from{opacity:0;transform:translateX(1.5rem)}to{opacity:1;transform:none}}
 @keyframes apds-toast-in-top{from{opacity:0;transform:translateY(-1rem)}to{opacity:1;transform:none}}
 .apds-toast{animation:apds-toast-in 220ms cubic-bezier(.2,.8,.2,1) both}
@@ -90,6 +107,7 @@ export function ToastHost({
     else store.resume();
   };
   const list = variant === 'toast' ? [...all].reverse().slice(0, max) : all;
+  const hidden = variant === 'toast' ? all.length - list.length : 0;
   const place = {
     toast:
       'inset-x-3 items-stretch sm:inset-x-auto sm:right-4 sm:items-end top-[calc(env(safe-area-inset-top,0px)+var(--ap-topbar-h)+0.5rem)]',
@@ -134,7 +152,7 @@ export function ToastHost({
           <div
             key={t.id}
             role="status"
-            className="pointer-events-auto relative flex w-full max-w-md items-center gap-3 overflow-hidden rounded-lg bg-[var(--ap-inverse,#27272a)] py-2 pr-2 pl-4 text-[var(--ap-on-inverse,#fafafa)] shadow-lg"
+            className="pointer-events-auto relative flex w-full max-w-md items-center gap-3 overflow-hidden rounded-lg bg-[var(--ap-inverse)] py-2 pr-2 pl-4 text-[var(--ap-on-inverse)] shadow-lg"
           >
             <p className="min-w-0 flex-1 text-sm">
               {t.title}
@@ -152,6 +170,7 @@ export function ToastHost({
               'apds-toast pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg p-3 shadow-lg sm:w-80 sm:max-w-[92vw]',
             )}
           >
+            <Pulse key={t.count} t={t} />
             <LevelIcon level={t.level} className="mt-0.5 size-5" />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold">
@@ -169,6 +188,29 @@ export function ToastHost({
             <Countdown key={t.count} t={t} paused={paused} />
           </div>
         ),
+      )}
+      {variant === 'toast' && (hidden > 0 || list.length >= 2) && (
+        <div className="pointer-events-auto flex items-center justify-end gap-2">
+          {hidden > 0 && (
+            <span
+              className={cx(surface, 'rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums')}
+            >
+              +{hidden}
+            </span>
+          )}
+          {list.length >= 2 && (
+            <Btn
+              iconOnly
+              aria-label={dismissAllLabel[lang]}
+              title={dismissAllLabel[lang]}
+              icon={<Trash2 className="size-4" aria-hidden />}
+              className="border-transparent"
+              onClick={() => {
+                for (const t of all) store.dismiss(t.id);
+              }}
+            />
+          )}
+        </div>
       )}
     </div>
   );

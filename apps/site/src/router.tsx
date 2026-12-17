@@ -1,5 +1,5 @@
-import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { AudioSettingsPage } from '@apds/audio';
+import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { AboutIndex, Brand, Credits, Licenses } from './About';
 import { Blog } from './Blog';
 import { Comparisons } from './Comparisons';

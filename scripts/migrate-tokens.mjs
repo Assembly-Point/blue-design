@@ -31,7 +31,8 @@ const OLD_RE = /--ap-(acc-fg|panel|line|fg|mute|acc|bad|radius|fast|normal)(?![a
 
 /** Replaces every var(--apds-x[, fallback]) and bare --apds-x in `text`. */
 export function migrate(text) {
-  return legacy(apds(text));
+  // A literal colour as fallback of a token duplicates the palette: drop it.
+  return legacy(apds(text)).replace(/var\((--ap-[a-z0-9-]+),\s*#[0-9a-fA-F]{3,8}\)/g, 'var($1)');
 }
 
 /** var(--ap-panel, var(--ap-surface)) and similar -> var(--ap-surface). */

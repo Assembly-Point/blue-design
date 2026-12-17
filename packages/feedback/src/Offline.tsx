@@ -29,8 +29,8 @@ export function OfflineStrip<T>({
       className={cx(
         'flex items-center gap-2 text-sm',
         variant === 'strip'
-          ? 'w-full justify-center bg-[var(--ap-warning,#b45309)] px-3 py-1.5 text-white'
-          : 'fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full bg-[var(--ap-inverse,#27272a)] px-4 py-2 text-[var(--ap-on-inverse,#fafafa)] shadow-lg',
+          ? 'w-full justify-center bg-[var(--ap-warn)] px-3 py-1.5 text-white'
+          : 'fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full bg-[var(--ap-inverse)] px-4 py-2 text-[var(--ap-on-inverse)] shadow-lg',
       )}
     >
       <Icon className="size-4 shrink-0" aria-hidden />
