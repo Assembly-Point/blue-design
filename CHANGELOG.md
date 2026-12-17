@@ -3,6 +3,8 @@
 - 3D demos have display layer buttons: textures, X-ray, wireframe, scene, lights, shadows and ambient occlusion.
   fr: Les démos 3D ont des boutons de couches d’affichage : textures, rayons X, fil de fer, scène, lumières, ombres et occlusion ambiante.
 
+- On a phone the site has a bottom bar (Elements, Components, Roadmap, Wiki and More), popups rise as bottom sheets, and buttons, links, switches and checkboxes are at least 44 px to tap.
+  fr: Sur téléphone, le site a maintenant une barre du bas (Éléments, Composants, Feuille de route, Wiki et Plus), les fenêtres montent du bas de l’écran, et les boutons, liens, interrupteurs et cases font au moins 44 px pour le toucher.
 - French: the URL structure page (/urls) now reads fully in French: every node description, the rules and the tree labels come from the catalog.
   fr: La page Structure des URL (/urls) se lit maintenant entièrement en français : chaque description de nœud, les règles et les libellés de l’arbre viennent du catalogue.
 - Each page now has its own link preview (title, description, address, 1200 x 630 card and an installable web manifest), so a pasted link shows the right card. Philosophy, Systems and Vetos references are removed.
