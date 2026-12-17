@@ -33,29 +33,32 @@ import './security.css';
 export function SecurityPanel() {
   const t = useT();
   const me = useMe();
-  if (me.isPending) return <p className="aps-muted">{t('loading')}</p>;
-  if (me.isError) return <p role="alert">{t('securityFailed')}</p>;
+  if (me.isPending) return <p className="aps-muted">{t('Shell.Loading.Label')}</p>;
+  if (me.isError) return <p role="alert">{t('Menu.Settings.Security.Failed.Error')}</p>;
   const data = me.data;
   if (!data) return null;
   if (!data.signedIn || !data.account) {
     return (
-      <section className="aps-security" aria-label={t('security')}>
-        <p>{t('signedOut')}</p>
+      <section className="aps-security" aria-label={t('Menu.Settings.Security.Title')}>
+        <p>{t('Menu.Settings.Security.SignedOut.Empty')}</p>
         {data.configured ? (
           <GoogleSignInButton />
         ) : (
-          <p role="status">{t('securityNotConfigured')}</p>
+          <p role="status">{t('Menu.Settings.Security.NotConfigured.Error')}</p>
         )}
       </section>
     );
   }
   return (
-    <section className="aps-security" aria-label={t('security')}>
-      <Group icon={<ShieldCheck size={16} />} title={t('securityAccount')}>
+    <section className="aps-security" aria-label={t('Menu.Settings.Security.Title')}>
+      <Group icon={<ShieldCheck size={16} />} title={t('Menu.Settings.Security.Account.Title')}>
         <AccountRow account={data.account} t={t} />
       </Group>
       {data.accounts.length > 1 && (
-        <Group icon={<ArrowRightLeft size={16} />} title={t('securityAccounts')}>
+        <Group
+          icon={<ArrowRightLeft size={16} />}
+          title={t('Menu.Settings.Security.Accounts.Title')}
+        >
           {data.accounts.map((a) => (
             <AccountRow key={a.sid} account={a} t={t} />
           ))}
@@ -92,16 +95,16 @@ function AccountRow({ account, t }: { account: Account; t: T }) {
         <div className="aps-muted">{account.email}</div>
       </div>
       {account.active ? (
-        <span className="aps-muted">{t('securityActive')}</span>
+        <span className="aps-muted">{t('Menu.Settings.Security.Accounts.Active')}</span>
       ) : (
         <Btn
           icon={<ArrowRightLeft size={14} />}
-          label={t('securitySwitch')}
+          label={t('Menu.Settings.Security.Switch.Action')}
           onClick={() => sw.mutate(account.sid)}
           disabled={sw.isPending}
         />
       )}
-      {sw.isError && <p role="alert">{t('securityFailed')}</p>}
+      {sw.isError && <p role="alert">{t('Menu.Settings.Security.Failed.Error')}</p>}
     </div>
   );
 }
@@ -112,17 +115,19 @@ function SessionsGroup({ t }: { t: T }) {
   const revokeAll = useRevokeAllSessions();
   const fmt = (ms: number) => new Date(ms).toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA');
   return (
-    <Group icon={<Monitor size={16} />} title={t('securitySessions')}>
-      {sessions.isPending && <p className="aps-muted">{t('loading')}</p>}
-      {sessions.isError && <p role="alert">{t('securityFailed')}</p>}
-      {sessions.data?.length === 0 && <p className="aps-muted">{t('securityNoSessions')}</p>}
+    <Group icon={<Monitor size={16} />} title={t('Menu.Settings.Security.Sessions.Title')}>
+      {sessions.isPending && <p className="aps-muted">{t('Shell.Loading.Label')}</p>}
+      {sessions.isError && <p role="alert">{t('Menu.Settings.Security.Failed.Error')}</p>}
+      {sessions.data?.length === 0 && (
+        <p className="aps-muted">{t('Menu.Settings.Security.Sessions.Empty')}</p>
+      )}
       {sessions.data?.map((s) => (
         <SessionRow key={s.id} session={s} t={t} fmt={fmt} />
       ))}
       {sessions.data && sessions.data.length > 1 && (
         <Btn
           icon={<LogOut size={14} />}
-          label={t('securityRevokeAll')}
+          label={t('Menu.Settings.Security.RevokeAll.Action')}
           tone="danger"
           onClick={() => revokeAll.mutate()}
           disabled={revokeAll.isPending}
@@ -145,20 +150,22 @@ function SessionRow({
   return (
     <div className="aps-security-row">
       <div>
-        <strong>{session.current ? t('securityCurrent') : session.device}</strong>
+        <strong>
+          {session.current ? t('Menu.Settings.Security.Sessions.Current.Label') : session.device}
+        </strong>
         <div className="aps-muted">
-          {t('securityLastSeen')} {fmt(session.lastSeenAt)} · {t('securityExpires')}{' '}
-          {fmt(session.expiresAt)}
+          {t('Menu.Settings.Security.Sessions.LastSeen.Label')} {fmt(session.lastSeenAt)} ·{' '}
+          {t('Menu.Settings.Security.Sessions.Expires.Label')} {fmt(session.expiresAt)}
         </div>
       </div>
       <Btn
         icon={<Trash2 size={14} />}
-        label={t('securityRevoke')}
+        label={t('Menu.Settings.Security.Revoke.Action')}
         tone="danger"
         onClick={() => revoke.mutate(session.id)}
         disabled={revoke.isPending}
       />
-      {revoke.isError && <p role="alert">{t('securityFailed')}</p>}
+      {revoke.isError && <p role="alert">{t('Menu.Settings.Security.Failed.Error')}</p>}
     </div>
   );
 }
@@ -168,7 +175,7 @@ function SignOutButton({ t }: { t: T }) {
   return (
     <Btn
       icon={<LogOut size={16} />}
-      label={t('signOut')}
+      label={t('Menu.Settings.Security.SignOut.Action')}
       onClick={() => logout.mutate()}
       disabled={logout.isPending}
     />

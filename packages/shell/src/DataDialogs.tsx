@@ -9,7 +9,6 @@
  * data-ops.ts). Both use the shared Dialog from @apds/ui, with the primary action last.
  * Gotcha: wiping is permanent, so every store the app owns must be listed in its wipe targets.
  */
-import { listDatabases } from '@apds/core/storage';
 import { Dialog } from '@apds/ui';
 import { Download, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
@@ -43,15 +42,15 @@ export function ExportAllDialog({
   const t = useT();
   const [busy, setBusy] = useState(false);
   return (
-    <Dialog open={open} onClose={onClose} title={t('exportAll')}>
+    <Dialog open={open} onClose={onClose} title={t('Menu.Settings.Data.Export.Title')}>
       <div className="aps" style={{ display: 'grid', gap: 12 }}>
         <p className="aps-mute" style={{ margin: 0 }}>
-          {t('exportBody')}
+          {t('Menu.Settings.Data.Export.Description')}
         </p>
         <Btn
           tone="primary"
           icon={<Download size={16} />}
-          label={t('download')}
+          label={t('Menu.Settings.Data.Export.Download.Action')}
           disabled={busy}
           onClick={async () => {
             setBusy(true);
@@ -64,13 +63,6 @@ export function ExportAllDialog({
       </div>
     </Dialog>
   );
-}
-
-/** The exact names DeleteAllDialog will erase: databases (targets plus registered ones) and key prefixes. */
-export function willRemove(t: WipeTargets): string[] {
-  const dbs = [...t.databases, ...listDatabases().map((d) => d.name)];
-  const keys = t.localKeyPrefixes.map((p) => `localStorage: ${p}*`);
-  return [...new Set([...dbs.map((d) => `IndexedDB: ${d}`), ...keys])];
 }
 
 export function DeleteAllDialog({
@@ -88,30 +80,29 @@ export function DeleteAllDialog({
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string[]>([]);
   return (
-    <Dialog open={open} onClose={onClose} title={t('deleteAll')}>
+    <Dialog open={open} onClose={onClose} title={t('Menu.Settings.Data.Delete.Title')}>
       <div className="aps" style={{ display: 'grid', gap: 12 }}>
-        <p style={{ margin: 0 }}>{t('deleteBody')}</p>
-        <div style={{ margin: 0 }}>
-          <p style={{ margin: '0 0 4px' }}>{t('deleteWillRemove')}</p>
-          <ul className="aps-mute" style={{ margin: 0, paddingInlineStart: 20 }}>
-            {willRemove(targets).map((name) => (
-              <li key={name} style={{ fontFamily: 'var(--ap-font-mono, monospace)' }}>
-                {name}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p style={{ margin: 0 }}>{t('Menu.Settings.Data.Delete.Description')}</p>
         {failed.length > 0 && (
           <p role="alert" style={{ margin: 0, color: 'var(--ap-danger)' }}>
-            {t('deleteFailed')}: {failed.join(', ')}
+            {t('Menu.Settings.Data.Delete.Error')}: {failed.join(', ')}
           </p>
         )}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <Btn icon={<X size={16} />} label={t('cancel')} disabled={busy} onClick={onClose} />
+          <Btn
+            icon={<X size={16} />}
+            label={t('Shell.Dialog.Cancel.Action')}
+            disabled={busy}
+            onClick={onClose}
+          />
           <Btn
             tone="danger"
             icon={<Trash2 size={16} />}
-            label={busy ? t('deleting') : t('deleteConfirm')}
+            label={
+              busy
+                ? t('Menu.Settings.Data.Delete.Loading')
+                : t('Menu.Settings.Data.Delete.Confirm.Action')
+            }
             disabled={busy}
             onClick={async () => {
               setBusy(true);

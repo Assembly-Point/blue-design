@@ -21,8 +21,8 @@ function Dismiss({ store, t, lang }: { store: ToastStore; t: Toast; lang: Lang }
   return (
     <Btn
       iconOnly
-      aria-label={msg('close', lang)}
-      title={msg('close', lang)}
+      aria-label={msg('Feedback.Toast.Close.Label', lang)}
+      title={msg('Feedback.Toast.Close.Label', lang)}
       icon={<X className="size-4" aria-hidden />}
       className="border-transparent"
       onClick={() => store.dismiss(t.id)}
@@ -193,14 +193,14 @@ export function ToastHost({
             <span
               className={cx(surface, 'rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums')}
             >
-              +{hidden} {msg('more', lang)}
+              +{hidden} {msg('Feedback.Toast.Hidden.Label', lang)}
             </span>
           )}
           {list.length >= 2 && (
             <Btn
               iconOnly
-              aria-label={msg('dismissAll', lang)}
-              title={msg('dismissAll', lang)}
+              aria-label={msg('Feedback.Toast.DismissAll.Action', lang)}
+              title={msg('Feedback.Toast.DismissAll.Action', lang)}
               icon={<Trash2 className="size-4" aria-hidden />}
               className="border-transparent"
               onClick={() => {

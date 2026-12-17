@@ -54,11 +54,13 @@ export function Calendar({
   const title = cursor.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
   const dayName = (d: Date) => d.toLocaleDateString(locale, { weekday: 'short' });
   return (
-    <section aria-label={t('calendar')} className="text-fg">
+    <section aria-label={t('Data.Calendar.Label')} className="text-fg">
       <div className="flex items-center gap-2 pb-2">
         <IconButton
           icon={<ChevronLeft className="size-4" />}
-          label={t(mode === 'month' ? 'prevMonth' : 'prevWeek')}
+          label={t(
+            mode === 'month' ? 'Data.Calendar.PrevMonth.Label' : 'Data.Calendar.PrevWeek.Label',
+          )}
           onClick={() => step(-1)}
         />
         <h2 className="m-0 flex-1 text-center text-sm font-semibold capitalize" aria-live="polite">
@@ -66,12 +68,14 @@ export function Calendar({
         </h2>
         <IconButton
           icon={<ChevronRight className="size-4" />}
-          label={t(mode === 'month' ? 'nextMonth' : 'nextWeek')}
+          label={t(
+            mode === 'month' ? 'Data.Calendar.NextMonth.Label' : 'Data.Calendar.NextWeek.Label',
+          )}
           onClick={() => step(1)}
         />
         <IconButton
           icon={<CircleDot className="size-4" />}
-          label={t('today')}
+          label={t('Data.Calendar.Today.Action')}
           onClick={() => setCursor(new Date())}
         />
         <IconButton
@@ -82,7 +86,9 @@ export function Calendar({
               <CalendarDays className="size-4" />
             )
           }
-          label={t(mode === 'month' ? 'showWeek' : 'showMonth')}
+          label={t(
+            mode === 'month' ? 'Data.Calendar.ShowWeek.Action' : 'Data.Calendar.ShowMonth.Action',
+          )}
           onClick={() => setMode(mode === 'month' ? 'week' : 'month')}
         />
       </div>

@@ -61,7 +61,7 @@ export function Sheet({
       <button
         type="button"
         tabIndex={-1}
-        aria-label={t('close')}
+        aria-label={t('Feedback.Sheet.Close.Label')}
         className="absolute inset-0 cursor-default"
         onClick={onClose}
       />
@@ -80,7 +80,7 @@ export function Sheet({
           <h2 className="flex-1 text-base font-semibold">{title}</h2>
           <Btn
             iconOnly
-            aria-label={t('close')}
+            aria-label={t('Feedback.Sheet.Close.Label')}
             icon={<X className="size-4" aria-hidden />}
             onClick={onClose}
             className="border-transparent"

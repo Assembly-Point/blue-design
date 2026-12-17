@@ -68,10 +68,11 @@ export function ModeSwitch({ compact = false }: { compact?: boolean }) {
   const s = useAdaptive();
   const lang = currentLang();
   const c = getAdaptive();
-  const label = (p: PerfPref) => (p === 'auto' ? msg('auto', lang) : modeName(p, lang));
+  const label = (p: PerfPref) =>
+    p === 'auto' ? msg('Adaptive.Panel.Mode.Auto.Title', lang) : modeName(p, lang);
   return (
     <fieldset className="apds-adp__seg">
-      <legend className="apds-adp__sr">{msg('mode', lang)}</legend>
+      <legend className="apds-adp__sr">{msg('Adaptive.Panel.Mode.Label', lang)}</legend>
       {PREFS.map((p) => (
         <label key={p} className="apds-adp__btn" title={compact ? label(p) : undefined}>
           <input
@@ -96,7 +97,7 @@ export function DeviceSimulator() {
   const c = getAdaptive();
   return (
     <fieldset className="apds-adp__actions apds-adp__bare">
-      <legend className="apds-adp__sr">{msg('simulate', lang)}</legend>
+      <legend className="apds-adp__sr">{msg('Adaptive.Panel.Simulate.Label', lang)}</legend>
       <button
         type="button"
         className="apds-adp__btn apds-adp__btn--line"
@@ -104,7 +105,7 @@ export function DeviceSimulator() {
         onClick={() => c.simulate(WEAK_DEVICE)}
       >
         <Smartphone size={16} aria-hidden />
-        <span>{msg('weak', lang)}</span>
+        <span>{msg('Adaptive.Panel.Simulate.Weak.Action', lang)}</span>
       </button>
       <button
         type="button"
@@ -113,7 +114,7 @@ export function DeviceSimulator() {
         onClick={() => c.simulate(null)}
       >
         <Activity size={16} aria-hidden />
-        <span>{msg('normal', lang)}</span>
+        <span>{msg('Adaptive.Panel.Simulate.Normal.Action', lang)}</span>
       </button>
     </fieldset>
   );
@@ -127,7 +128,7 @@ export function UndoStrip() {
     <div className="apds-adp__undo" role="status">
       <ModeIcon mode={s.undo.to} size={16} />
       <span>
-        {msg('switched', lang)} {modeName(s.undo.to, lang).toLowerCase()}
+        {msg('Adaptive.Panel.Undo.Switched.Title', lang)} {modeName(s.undo.to, lang).toLowerCase()}
       </span>
       <button
         type="button"
@@ -135,7 +136,7 @@ export function UndoStrip() {
         onClick={() => getAdaptive().undoAuto()}
       >
         <Undo2 size={16} aria-hidden />
-        <span>{msg('undo', lang)}</span>
+        <span>{msg('Adaptive.Panel.Undo.Action', lang)}</span>
       </button>
     </div>
   );
@@ -145,7 +146,7 @@ export function SignalList() {
   const s = useAdaptive();
   const lang = currentLang();
   return (
-    <ul className="apds-adp__list" aria-label={msg('signals', lang)}>
+    <ul className="apds-adp__list" aria-label={msg('Adaptive.Panel.Signals.Title', lang)}>
       {s.recommendation.signals.map((g) => (
         <li key={g.id} className="apds-adp__row">
           <span className="apds-adp__dot" data-level={level(g)} aria-hidden />
@@ -163,7 +164,7 @@ export function EffectToggles() {
   const c = getAdaptive();
   return (
     <fieldset className="apds-adp__bare">
-      <legend className="apds-adp__sr">{msg('effects', lang)}</legend>
+      <legend className="apds-adp__sr">{msg('Adaptive.Panel.Effects.Title', lang)}</legend>
       {EFFECT_KEYS.map((k) => {
         const Icon = EFFECT_ICON[k];
         return (
@@ -190,11 +191,13 @@ export function WhyList() {
     <details className="apds-adp__why">
       <summary>
         <Activity size={16} aria-hidden />
-        {msg('why', lang)}
+        {msg('Adaptive.Panel.Why.Title', lang)}
       </summary>
-      {s.pref !== 'auto' && <p className="apds-adp__mute">{msg('whyYou', lang)}</p>}
+      {s.pref !== 'auto' && (
+        <p className="apds-adp__mute">{msg('Adaptive.Panel.Why.ByYou.Description', lang)}</p>
+      )}
       {reasons.length === 0 ? (
-        <p className="apds-adp__mute">{msg('whyNone', lang)}</p>
+        <p className="apds-adp__mute">{msg('Adaptive.Panel.Why.Empty', lang)}</p>
       ) : (
         <ul className="apds-adp__list">
           {reasons.map((r) => (
@@ -214,7 +217,8 @@ export function Fps() {
   const lang = currentLang();
   return (
     <span className="apds-adp__mute" aria-live="off">
-      {msg('fps', lang)}: {s.frames ? Math.round(s.frames.fps) : msg('measuring', lang)}
+      {msg('Adaptive.Panel.Fps.Label', lang)}:{' '}
+      {s.frames ? Math.round(s.frames.fps) : msg('Adaptive.Panel.Fps.Measuring.Loading', lang)}
     </span>
   );
 }
@@ -230,7 +234,9 @@ export function Heading() {
       <div>
         <h3>{modeName(s.mode, lang)}</h3>
         <div className="apds-adp__sub">
-          {s.pref === 'auto' ? msg('chosenAuto', lang) : msg('chosenByYou', lang)}
+          {s.pref === 'auto'
+            ? msg('Adaptive.Panel.Heading.ChosenAuto.Description', lang)
+            : msg('Adaptive.Panel.Heading.ChosenByYou.Description', lang)}
         </div>
       </div>
       <Fps />
@@ -243,14 +249,14 @@ export function AdaptivePerformancePanel({ simulator = false }: { simulator?: bo
   const s = useAdaptive();
   const lang = currentLang();
   return (
-    <section className="apds-adp" data-mode={s.mode} aria-label={msg('title', lang)}>
+    <section className="apds-adp" data-mode={s.mode} aria-label={msg('Adaptive.Panel.Title', lang)}>
       <Heading />
       <UndoStrip />
       <ModeSwitch />
       {simulator && <DeviceSimulator />}
-      <h4>{msg('signals', lang)}</h4>
+      <h4>{msg('Adaptive.Panel.Signals.Title', lang)}</h4>
       <SignalList />
-      <h4>{msg('effects', lang)}</h4>
+      <h4>{msg('Adaptive.Panel.Effects.Title', lang)}</h4>
       <EffectToggles />
       <WhyList />
       <div className="apds-adp__actions">
@@ -260,7 +266,7 @@ export function AdaptivePerformancePanel({ simulator = false }: { simulator?: bo
           onClick={() => getAdaptive().reset()}
         >
           <RotateCcw size={16} aria-hidden />
-          <span>{msg('reset', lang)}</span>
+          <span>{msg('Adaptive.Panel.Reset.Action', lang)}</span>
         </button>
       </div>
     </section>

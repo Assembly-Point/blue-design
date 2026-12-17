@@ -44,7 +44,7 @@ export function ProfileSettings() {
       {canUndo && (
         <div role="status" style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <Button variant="secondary" onClick={undoProfile} icon={<Undo2 size={16} aria-hidden />}>
-            {t('undo')}
+            {t('Shell.Undo.Action')}
           </Button>
         </div>
       )}

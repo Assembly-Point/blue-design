@@ -10,6 +10,7 @@ import { type ComponentType, type PointerEvent, type SVGProps, useRef, useState 
 import { type Lang, t } from './catalog';
 import type { AudioEngine } from './engine';
 import { useAudioSettings } from './hooks';
+import { CHANNEL_KEY, EFFECT_KEY } from './MixerParts';
 import type { MixerChannel } from './settings';
 
 type Src = Exclude<MixerChannel, 'main'>;
@@ -244,7 +245,7 @@ export function Patch({ engine, lang }: { engine: AudioEngine; lang: Lang }) {
         viewBox="0 0 660 280"
         className="block h-auto w-full min-w-[560px] select-none"
         role="group"
-        aria-label={t('routing', lang)}
+        aria-label={t('Audio.Mixer.Routing.Title', lang)}
         onPointerDown={startWire}
         onPointerMove={(e) => wire && setWire({ ...wire, ...pt(e) })}
         onPointerUp={endWire}
@@ -260,7 +261,7 @@ export function Patch({ engine, lang }: { engine: AudioEngine; lang: Lang }) {
                 b={port(MAIN.x, MAIN.y + 50 + k * 28)}
                 value={c.volume}
                 on={c.toMain && !c.muted}
-                label={`${t(ch, lang)}: ${t('routeMain', lang)}`}
+                label={`${t(CHANNEL_KEY[ch], lang)}: ${t('Audio.Mixer.RouteMain.Tooltip', lang)}`}
                 text={c.toMain ? pct(c.volume) : '+'}
                 at={0.85}
                 onSet={(v) => engine.update({ [ch]: { volume: v } })}
@@ -273,7 +274,7 @@ export function Patch({ engine, lang }: { engine: AudioEngine; lang: Lang }) {
                   b={port(SEND_X, (SEND_Y[i] as number) + NH / 2)}
                   value={c.send[i]}
                   on={c.send[i] > 0 && !c.muted}
-                  label={`${t(ch, lang)}: ${t('send', lang)} ${i ? 'B' : 'A'}`}
+                  label={`${t(CHANNEL_KEY[ch], lang)}: ${t('Audio.Mixer.Send.Label', lang)} ${i ? 'B' : 'A'}`}
                   text={c.send[i] > 0 ? pct(c.send[i]) : '+'}
                   at={i ? 0.4 : 0.6}
                   onSet={(v) => setSend(ch, i, v)}
@@ -290,7 +291,7 @@ export function Patch({ engine, lang }: { engine: AudioEngine; lang: Lang }) {
             b={port(MAIN.x, i ? MAIN.y + MAIN.h - 20 : MAIN.y + 20)}
             value={send.level}
             on={send.level > 0}
-            label={`${t('send', lang)} ${i ? 'B' : 'A'}: ${t('returnLevel', lang)}`}
+            label={`${t('Audio.Mixer.Send.Label', lang)} ${i ? 'B' : 'A'}: ${t('Audio.Mixer.ReturnLevel.Label', lang)}`}
             text={send.level > 0 ? pct(send.level) : '+'}
             onSet={(v) => setReturn(i, v)}
             onToggle={() => setReturn(i, send.level > 0 ? 0 : 0.5)}
@@ -312,7 +313,7 @@ export function Patch({ engine, lang }: { engine: AudioEngine; lang: Lang }) {
             x={10}
             y={SRC_Y[k] as number}
             icon={ICON[ch]}
-            title={t(ch, lang)}
+            title={t(CHANNEL_KEY[ch], lang)}
             sub={`${Math.round(s[ch].volume * 100)}%`}
             dim={s[ch].muted}
             outPort={ch}
@@ -324,8 +325,8 @@ export function Patch({ engine, lang }: { engine: AudioEngine; lang: Lang }) {
             x={SEND_X}
             y={SEND_Y[i] as number}
             icon={AudioLines}
-            title={`${t('send', lang)} ${i ? 'B' : 'A'}`}
-            sub={t(send.effect, lang)}
+            title={`${t('Audio.Mixer.Send.Label', lang)} ${i ? 'B' : 'A'}`}
+            sub={t(EFFECT_KEY[send.effect], lang)}
             inPort={i ? 'b' : 'a'}
           />
         ))}
@@ -335,7 +336,7 @@ export function Patch({ engine, lang }: { engine: AudioEngine; lang: Lang }) {
           w={130}
           h={MAIN.h}
           icon={ICON.main}
-          title={t('main', lang)}
+          title={t('Audio.Mixer.Main.Label', lang)}
           sub={`${Math.round(s.main.volume * 100)}%`}
           dim={s.main.muted}
           active

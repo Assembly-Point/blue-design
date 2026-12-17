@@ -1,4 +1,15 @@
 # Changelog
+- Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
+  fr: La documentation et les démos en direct forment maintenant une seule application : les démos s’ouvrent depuis le panneau latéral, avec le même menu, la même recherche et le même thème.
+
+- Every demo page (including 3D), Tests, Credits, Brand, Licences and the settings pages are now in the side panel and the search palette.
+  fr: Toutes les pages de la démo (dont la 3D), Tests, Crédits, Marque, Licences et les réglages sont maintenant dans le panneau latéral et la recherche.
+
+- Charts: axis labels and values are now readable in dark mode.
+  fr: Graphiques : les étiquettes des axes et les valeurs sont maintenant lisibles en mode sombre.
+
+- Mixer: new Routing view draws the channels, the two effect sends and the main bus as nodes joined by cables, like FL Studio. Drag a cable's knob to set its level, click it to connect or cut, or drag from a node's dot to another node to patch them.
+  fr: Mélangeur : une nouvelle vue Routage dessine les canaux, les deux départs d'effets et le bus principal comme des nœuds reliés par des câbles, comme dans FL Studio. Glissez le bouton d'un câble pour régler son niveau, cliquez pour le brancher ou le couper, ou glissez d'un point de sortie vers un autre nœud pour les relier.
 
 - Systems: new onboarding (language, theme, short tour, replay at /settings/onboarding), experimental features and developer mode (tap the version 7 times), rebindable palette shortcut, wiki search, roadmap filter, and a clearer delete-all-data dialog.
   fr: Systèmes : nouvel accueil (langue, thème, courte visite, reprise à /settings/onboarding), fonctions expérimentales et mode développeur (touchez la version 7 fois), raccourci de la palette modifiable, recherche dans le wiki, filtre de la feuille de route et boîte de suppression des données plus claire.
@@ -23,6 +34,9 @@
 
 - Copy to clipboard demo: the Copy button now lines up with the text field.
 ## 2026-12-17
+
+- Every text in the app now has a clear key like Menu.Settings.Audio.Volume.Title, kept in a catalog next to its module, and a test checks the naming.
+  fr: Chaque texte de l’app a maintenant une clé claire, comme Menu.Settings.Audio.Volume.Title, rangée dans un catalogue à côté de son module, et un test vérifie le nommage.
 
 - Icon-only buttons are now square, and the danger button is solid red, closer to the shadcn look.
   fr: Les boutons à icône seule sont maintenant carrés, et le bouton de danger est rouge uni, plus proche du style shadcn.

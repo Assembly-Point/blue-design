@@ -70,7 +70,7 @@ function Fader({
       />
       <Btn
         icon={muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-        aria-label={`${muted ? t('unmute') : t('mute')}: ${label}`}
+        aria-label={`${muted ? t('Menu.Settings.Audio.Unmute.Label') : t('Menu.Settings.Audio.Mute.Label')}: ${label}`}
         aria-pressed={muted}
         onClick={onMute}
       />
@@ -91,7 +91,7 @@ export function MixerStrips({ buses, state, onState }: MixerProps) {
   return (
     <fieldset
       className="aps aps-fs"
-      aria-label={t('audio')}
+      aria-label={t('Menu.Settings.Audio.Title')}
       style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'center' }}
     >
       {buses.map((b) => (
@@ -107,7 +107,7 @@ export function MixerStrips({ buses, state, onState }: MixerProps) {
       ))}
       <Fader
         vertical
-        label={t('master')}
+        label={t('Menu.Settings.Audio.Master.Label')}
         value={state.master}
         muted={state.muted}
         onGain={(v) => onState(setMaster(state, v))}
@@ -129,11 +129,19 @@ const rowGrid = {
 export function MixerList({ buses, state, onState }: MixerProps) {
   const t = useT();
   return (
-    <fieldset className="aps aps-fs" aria-label={t('audio')} style={{ display: 'grid', gap: 8 }}>
+    <fieldset
+      className="aps aps-fs"
+      aria-label={t('Menu.Settings.Audio.Title')}
+      style={{ display: 'grid', gap: 8 }}
+    >
       <div style={rowGrid}>
         <Btn
           icon={state.muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-          aria-label={state.muted ? t('unmute') : t('mute')}
+          aria-label={
+            state.muted
+              ? t('Menu.Settings.Audio.Unmute.Label')
+              : t('Menu.Settings.Audio.Mute.Label')
+          }
           aria-pressed={state.muted}
           onClick={() => onState(toggleMute(state))}
         />
@@ -142,7 +150,7 @@ export function MixerList({ buses, state, onState }: MixerProps) {
           min={0}
           max={100}
           value={Math.round(state.master * 100)}
-          aria-label={t('master')}
+          aria-label={t('Menu.Settings.Audio.Master.Label')}
           onChange={(e) => onState(setMaster(state, Number(e.target.value) / 100))}
           style={range}
         />
@@ -151,7 +159,7 @@ export function MixerList({ buses, state, onState }: MixerProps) {
         <div key={b.id} style={rowGrid}>
           <Btn
             icon={state.mutedBuses[b.id] ? <VolumeX size={16} /> : <Music size={16} />}
-            aria-label={`${state.mutedBuses[b.id] ? t('unmute') : t('mute')}: ${b.label}`}
+            aria-label={`${state.mutedBuses[b.id] ? t('Menu.Settings.Audio.Unmute.Label') : t('Menu.Settings.Audio.Mute.Label')}: ${b.label}`}
             aria-pressed={!!state.mutedBuses[b.id]}
             onClick={() => onState(toggleBusMute(state, b.id))}
           />

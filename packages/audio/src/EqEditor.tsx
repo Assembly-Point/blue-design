@@ -141,7 +141,7 @@ export function EqEditor({
         viewBox={`0 0 ${W} ${H}`}
         style={{ height: H }}
         className="block w-full touch-none select-none rounded-apds-sm border border-line bg-bg"
-        aria-label={t('eq', lang)}
+        aria-label={t('Audio.Mixer.Eq.Title', lang)}
         onPointerMove={move}
         onPointerUp={() => {
           drag.current = null;
@@ -183,7 +183,7 @@ export function EqEditor({
             key={i}
             role="slider"
             tabIndex={0}
-            aria-label={`${t('band', lang)} ${i + 1}`}
+            aria-label={`${t('Audio.Mixer.Band.Label', lang)} ${i + 1}`}
             aria-valuemin={-EQ_RANGE}
             aria-valuemax={EQ_RANGE}
             aria-valuenow={band.g}
@@ -225,10 +225,10 @@ export function EqEditor({
       </svg>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
         <span className="text-mute">
-          {t('band', lang)} {sel + 1} · {bandType(sel)}
+          {t('Audio.Mixer.Band.Label', lang)} {sel + 1} · {bandType(sel)}
         </span>
         <label className="flex items-center gap-1">
-          {t('freq', lang)}
+          {t('Audio.Mixer.Freq.Label', lang)}
           <input
             id={`${idPrefix}-f`}
             type="number"
@@ -242,7 +242,7 @@ export function EqEditor({
           />
         </label>
         <label className="flex items-center gap-1">
-          {t('gain', lang)}
+          {t('Audio.Mixer.Gain.Label', lang)}
           <input
             id={`${idPrefix}-g`}
             type="number"
@@ -257,7 +257,7 @@ export function EqEditor({
           />
         </label>
         <label className="flex items-center gap-1">
-          {t('quality', lang)}
+          {t('Audio.Mixer.Quality.Label', lang)}
           <input
             id={`${idPrefix}-q`}
             type="number"

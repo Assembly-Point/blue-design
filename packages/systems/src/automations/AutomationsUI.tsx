@@ -9,10 +9,10 @@
  * remove nodes, with WireError messages when a link is not allowed. WorkflowSteps lists each step of
  * a run with its status icon (pending, running, done, failed, skipped), its attempts and its timing.
  * RunHistoryList shows past runs, newest first. autoMessages holds every visible string in French and
- * English, and the controls follow the app language through the catalog (defineNested).
+ * English, and the controls follow the app language through the catalog (defineMessages).
  * Gotcha: each status has its own icon as well as its colour, so a status is never shown by colour alone.
  */
-import { defineNested } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
 import {
   AlertTriangle,
   Bot,
@@ -40,62 +40,77 @@ import {
   type Workflow,
 } from './model';
 
-export const autoMessages = defineNested('systems.automations', {
-  fr: {
-    run: 'Exécuter',
-    remove: 'Retirer',
-    connect: 'Relier à…',
-    from: 'Choisir la source',
-    to: 'Choisir la cible',
-    noRuns: 'Aucune exécution',
-    attempts: 'essais',
-    runs: 'Exécutions',
-    steps: 'Étapes',
-    errors: {
-      'missing-node': 'Nœud introuvable',
-      self: 'Un nœud ne peut pas se relier à lui-même',
-      duplicate: 'Déjà relié',
-      'trigger-input': 'Un déclencheur n’a pas d’entrée',
-      'no-output': 'Ce nœud n’a pas de sortie',
-      'type-mismatch': 'Types incompatibles',
-      cycle: 'Cela créerait une boucle',
-    } as Record<WireError, string>,
-    status: {
-      pending: 'En attente',
-      running: 'En cours',
-      done: 'Terminé',
-      failed: 'Échec',
-      skipped: 'Ignoré',
-    } as Record<StepStatus, string>,
+export const autoMessages = defineMessages(
+  {
+    'Automations.Steps.Label': 'Étapes',
+    'Automations.Steps.Run.Action': 'Exécuter',
+    'Automations.Steps.Remove.Label': 'Retirer',
+    'Automations.Steps.Connect.Action': 'Relier à…',
+    'Automations.Steps.Source.Label': 'Choisir la source',
+    'Automations.Steps.Target.Label': 'Choisir la cible',
+    'Automations.Runs.Label': 'Exécutions',
+    'Automations.Runs.Empty': 'Aucune exécution',
+    'Automations.Runs.Attempts': 'essais',
+    'Automations.Wire.MissingNode.Error': 'Nœud introuvable',
+    'Automations.Wire.Self.Error': 'Un nœud ne peut pas se relier à lui-même',
+    'Automations.Wire.Duplicate.Error': 'Déjà relié',
+    'Automations.Wire.TriggerInput.Error': 'Un déclencheur n’a pas d’entrée',
+    'Automations.Wire.NoOutput.Error': 'Ce nœud n’a pas de sortie',
+    'Automations.Wire.TypeMismatch.Error': 'Types incompatibles',
+    'Automations.Wire.Cycle.Error': 'Cela créerait une boucle',
+    'Automations.Status.Pending': 'En attente',
+    'Automations.Status.Running': 'En cours',
+    'Automations.Status.Done': 'Terminé',
+    'Automations.Status.Failed': 'Échec',
+    'Automations.Status.Skipped': 'Ignoré',
   },
-  en: {
-    run: 'Run',
-    remove: 'Remove',
-    connect: 'Connect to…',
-    from: 'Pick the source',
-    to: 'Pick the target',
-    noRuns: 'No runs yet',
-    attempts: 'tries',
-    runs: 'Runs',
-    steps: 'Steps',
-    errors: {
-      'missing-node': 'Node not found',
-      self: 'A node cannot connect to itself',
-      duplicate: 'Already connected',
-      'trigger-input': 'A trigger has no input',
-      'no-output': 'This node has no output',
-      'type-mismatch': 'Incompatible types',
-      cycle: 'That would create a loop',
-    } as Record<WireError, string>,
-    status: {
-      pending: 'Pending',
-      running: 'Running',
-      done: 'Done',
-      failed: 'Failed',
-      skipped: 'Skipped',
-    } as Record<StepStatus, string>,
+  {
+    'Automations.Steps.Label': 'Steps',
+    'Automations.Steps.Run.Action': 'Run',
+    'Automations.Steps.Remove.Label': 'Remove',
+    'Automations.Steps.Connect.Action': 'Connect to…',
+    'Automations.Steps.Source.Label': 'Pick the source',
+    'Automations.Steps.Target.Label': 'Pick the target',
+    'Automations.Runs.Label': 'Runs',
+    'Automations.Runs.Empty': 'No runs yet',
+    'Automations.Runs.Attempts': 'tries',
+    'Automations.Wire.MissingNode.Error': 'Node not found',
+    'Automations.Wire.Self.Error': 'A node cannot connect to itself',
+    'Automations.Wire.Duplicate.Error': 'Already connected',
+    'Automations.Wire.TriggerInput.Error': 'A trigger has no input',
+    'Automations.Wire.NoOutput.Error': 'This node has no output',
+    'Automations.Wire.TypeMismatch.Error': 'Incompatible types',
+    'Automations.Wire.Cycle.Error': 'That would create a loop',
+    'Automations.Status.Pending': 'Pending',
+    'Automations.Status.Running': 'Running',
+    'Automations.Status.Done': 'Done',
+    'Automations.Status.Failed': 'Failed',
+    'Automations.Status.Skipped': 'Skipped',
   },
-});
+);
+
+export const { useT: useAutomationsT } = createI18n(autoMessages);
+registerCatalog('systems.automations', autoMessages); // catalogs.test.ts reads this registry
+
+export type AutomationsKey = keyof typeof autoMessages.fr;
+
+const WIRE_ERROR_KEY: Record<WireError, AutomationsKey> = {
+  'missing-node': 'Automations.Wire.MissingNode.Error',
+  self: 'Automations.Wire.Self.Error',
+  duplicate: 'Automations.Wire.Duplicate.Error',
+  'trigger-input': 'Automations.Wire.TriggerInput.Error',
+  'no-output': 'Automations.Wire.NoOutput.Error',
+  'type-mismatch': 'Automations.Wire.TypeMismatch.Error',
+  cycle: 'Automations.Wire.Cycle.Error',
+};
+
+const STATUS_KEY: Record<StepStatus, AutomationsKey> = {
+  pending: 'Automations.Status.Pending',
+  running: 'Automations.Status.Running',
+  done: 'Automations.Status.Done',
+  failed: 'Automations.Status.Failed',
+  skipped: 'Automations.Status.Skipped',
+};
 
 const CAT: Record<NodeCategory, { color: string; icon: React.ReactNode }> = {
   trigger: { color: '#8270db', icon: <Zap size={16} /> },
@@ -145,6 +160,7 @@ function useWiring(p: WorkflowEditorProps) {
 }
 
 function ErrorLine({ error, lang }: { error: WireError | null; lang: Lang }) {
+  const t = useAutomationsT(lang);
   if (!error) return null;
   return (
     <p
@@ -159,7 +175,7 @@ function ErrorLine({ error, lang }: { error: WireError | null; lang: Lang }) {
       }}
     >
       <AlertTriangle size={14} aria-hidden />
-      {autoMessages.at(lang).errors[error]}
+      {t(WIRE_ERROR_KEY[error])}
     </p>
   );
 }
@@ -167,17 +183,17 @@ function ErrorLine({ error, lang }: { error: WireError | null; lang: Lang }) {
 /** Variant "steps": linear list by level, easiest on phones. */
 export function WorkflowSteps(p: WorkflowEditorProps) {
   const lang = p.lang ?? 'fr';
-  const m = autoMessages.at(lang);
+  const t = useAutomationsT(lang);
   const w = useWiring(p);
   const byId = new Map(p.workflow.nodes.map((n) => [n.id, n]));
   const lv = levels(p.workflow);
   return (
-    <section aria-label={m.steps} style={{ ...card, display: 'grid', gap: 8 }}>
+    <section aria-label={t('Automations.Steps.Label')} style={{ ...card, display: 'grid', gap: 8 }}>
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <strong>{p.workflow.name}</strong>
         {p.onRun && (
           <Btn primary icon={<Play size={16} />} onClick={p.onRun}>
-            {m.run}
+            {t('Automations.Steps.Run.Action')}
           </Btn>
         )}
       </header>
@@ -218,7 +234,7 @@ export function WorkflowSteps(p: WorkflowEditorProps) {
                       title={st.error}
                     >
                       {STATUS_ICON[st.status]}
-                      {m.status[st.status]}
+                      {t(STATUS_KEY[st.status])}
                     </span>
                   )}
                 </span>
@@ -226,12 +242,16 @@ export function WorkflowSteps(p: WorkflowEditorProps) {
                   <Btn
                     icon={<Link2 size={14} />}
                     pressed={w.source === id}
-                    aria-label={w.source ? m.to : m.from}
+                    aria-label={
+                      w.source
+                        ? t('Automations.Steps.Target.Label')
+                        : t('Automations.Steps.Source.Label')
+                    }
                     onClick={() => w.pickNode(id)}
                   />
                   <Btn
                     icon={<Trash2 size={14} />}
-                    aria-label={m.remove}
+                    aria-label={t('Automations.Steps.Remove.Label')}
                     onClick={() => p.onChange(removeNode(p.workflow, id))}
                   />
                 </span>
@@ -250,7 +270,7 @@ const H = 44;
 /** Variant "graph": SVG canvas with wires; nodes are keyboard-focusable buttons. */
 export function WorkflowGraph(p: WorkflowEditorProps) {
   const lang = p.lang ?? 'fr';
-  const m = autoMessages.at(lang);
+  const t = useAutomationsT(lang);
   const w = useWiring(p);
   const lv = levels(p.workflow);
   const pos = new Map<string, { x: number; y: number }>();
@@ -261,7 +281,7 @@ export function WorkflowGraph(p: WorkflowEditorProps) {
   const width = 32 + lv.length * (W + 40);
   const height = 32 + Math.max(1, ...lv.map((l) => l.length)) * (H + 24);
   return (
-    <section aria-label={m.steps} style={{ ...card, overflow: 'auto' }}>
+    <section aria-label={t('Automations.Steps.Label')} style={{ ...card, overflow: 'auto' }}>
       <header
         style={{
           display: 'flex',
@@ -273,7 +293,7 @@ export function WorkflowGraph(p: WorkflowEditorProps) {
         <strong>{p.workflow.name}</strong>
         {p.onRun && (
           <Btn primary icon={<Play size={16} />} onClick={p.onRun}>
-            {m.run}
+            {t('Automations.Steps.Run.Action')}
           </Btn>
         )}
       </header>
@@ -347,10 +367,10 @@ export interface RunHistoryProps {
 
 /** Run history: newest first, per-step status and attempts. */
 export function RunHistoryList({ runs, lang = 'fr' }: RunHistoryProps) {
-  const m = autoMessages.at(lang);
-  if (runs.length === 0) return <p style={{ color: tk('mute') }}>{m.noRuns}</p>;
+  const t = useAutomationsT(lang);
+  if (runs.length === 0) return <p style={{ color: tk('mute') }}>{t('Automations.Runs.Empty')}</p>;
   return (
-    <section aria-label={m.runs} style={{ ...card, display: 'grid', gap: 8 }}>
+    <section aria-label={t('Automations.Runs.Label')} style={{ ...card, display: 'grid', gap: 8 }}>
       {runs.map((r) => {
         const s: StepStatus =
           r.status === 'done' ? 'done' : r.status === 'failed' ? 'failed' : 'running';
@@ -366,13 +386,13 @@ export function RunHistoryList({ runs, lang = 'fr' }: RunHistoryProps) {
               }}
             >
               {STATUS_ICON[s]}
-              {new Date(r.startedAt).toLocaleString(lang)} · {m.status[s]}
+              {new Date(r.startedAt).toLocaleString(lang)} · {t(STATUS_KEY[s])}
             </summary>
             <ul style={{ margin: '6px 0 0', paddingLeft: 24, fontSize: 13 }}>
               {Object.values(r.steps).map((st) => (
                 <li key={st.nodeId} style={{ color: tk(STATUS_TONE[st.status]) }}>
-                  {st.nodeId}: {m.status[st.status]} ({st.attempts} {m.attempts})
-                  {st.error ? ` ${st.error}` : ''}
+                  {st.nodeId}: {t(STATUS_KEY[st.status])} ({st.attempts}{' '}
+                  {t('Automations.Runs.Attempts')}){st.error ? ` ${st.error}` : ''}
                 </li>
               ))}
             </ul>

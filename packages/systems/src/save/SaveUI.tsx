@@ -25,15 +25,16 @@ import {
 import { useStore } from 'zustand';
 import { Btn, card, type Lang, tk } from '../kit';
 import type { SaveManager } from './manager';
-import { saveLabel, saveMessages } from './status';
+import { SAVE_LABEL_KEY, type SaveMsgKey, saveLabel, useT } from './status';
 import type { TargetKind } from './types';
 
 const TONE = { ok: 'ok', warn: 'warn', bad: 'bad', busy: 'mute' } as const;
 
 function useLabel(m: SaveManager, lang: Lang) {
+  const t = useT(lang);
   const s = useStore(m.store);
   const l = saveLabel(s.browser, s.targets);
-  const text = saveMessages.at(lang)[l.key];
+  const text = t(SAVE_LABEL_KEY[l.key]);
   const icon =
     l.tone === 'busy' ? (
       <Loader2 size={16} className="animate-spin" />
@@ -104,15 +105,22 @@ const KIND_ICON: Record<TargetKind, React.ReactNode> = {
   drive: <Save size={16} />,
 };
 
+const KIND_LABEL: Record<TargetKind, SaveMsgKey> = {
+  local: 'Save.Target.Local.Label',
+  cloud: 'Save.Target.Cloud.Label',
+  drive: 'Save.Target.Drive.Label',
+};
+
 export interface HistoryListProps extends SaveStatusProps {
   onRestore?: (docData: string) => void;
 }
 
 /** Version history, newest first. A restore never loads silently: the app decides in `onRestore`. */
 export function HistoryList({ manager, lang = 'fr', onRestore }: HistoryListProps) {
-  const m = saveMessages.at(lang);
+  const t = useT(lang);
   const history = useStore(manager.store, (s) => s.history);
-  if (history.length === 0) return <p style={{ color: tk('mute'), fontSize: 13 }}>{m.empty}</p>;
+  if (history.length === 0)
+    return <p style={{ color: tk('mute'), fontSize: 13 }}>{t('Save.History.Empty')}</p>;
   return (
     <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 }}>
       {history.map((h) => (
@@ -126,7 +134,7 @@ export function HistoryList({ manager, lang = 'fr', onRestore }: HistoryListProp
           </span>
           <Btn
             icon={<RotateCcw size={14} />}
-            aria-label={m.restore}
+            aria-label={t('Save.History.Restore.Label')}
             onClick={() => onRestore?.(h.doc.data)}
           />
         </li>
@@ -157,12 +165,12 @@ export function BackupPanel({
   onRestore,
   layout = 'stacked',
 }: BackupPanelProps) {
-  const m = saveMessages.at(lang);
+  const t = useT(lang);
   const targets = useStore(manager.store, (s) => s.targets);
   const kinds = (['local', 'cloud', 'drive'] as TargetKind[]).filter((k) => targets[k]);
   const history = <HistoryList manager={manager} lang={lang} onRestore={onRestore} />;
   return (
-    <section aria-label={m.backup} style={{ ...card, display: 'grid', gap: 12 }}>
+    <section aria-label={t('Save.Backup.Title')} style={{ ...card, display: 'grid', gap: 12 }}>
       <header
         style={{
           display: 'flex',
@@ -172,7 +180,7 @@ export function BackupPanel({
           gap: 8,
         }}
       >
-        <strong>{m.backup}</strong>
+        <strong>{t('Save.Backup.Title')}</strong>
         <SaveStatusLine manager={manager} lang={lang} />
       </header>
       <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 }}>
@@ -191,19 +199,21 @@ export function BackupPanel({
             >
               <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>
                 {KIND_ICON[k]}
-                {m[k]}
+                {t(KIND_LABEL[k])}
                 <span
                   style={{
                     color: tk(st?.state === 'error' ? 'bad' : needs ? 'warn' : 'mute'),
                     fontSize: 12,
                   }}
                 >
-                  {st?.savedAt ? new Date(st.savedAt).toLocaleTimeString(lang) : m.never}
+                  {st?.savedAt
+                    ? new Date(st.savedAt).toLocaleTimeString(lang)
+                    : t('Save.Target.Never.State')}
                 </span>
               </span>
               {needs && (
                 <Btn icon={<Lock size={14} />} onClick={() => onConnect?.(k)}>
-                  {m.connect}
+                  {t('Save.Connect.Action')}
                 </Btn>
               )}
             </li>
@@ -212,22 +222,22 @@ export function BackupPanel({
       </ul>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Btn primary icon={<Save size={16} />} onClick={onBackup}>
-          {m.backupNow}
+          {t('Save.Backup.Now.Action')}
         </Btn>
         {onExport && (
           <Btn icon={<Download size={16} />} onClick={onExport}>
-            {m.exportJson}
+            {t('Save.Export.Action')}
           </Btn>
         )}
       </div>
       {layout === 'compact' ? (
         <details>
-          <summary style={{ cursor: 'pointer' }}>{m.history}</summary>
+          <summary style={{ cursor: 'pointer' }}>{t('Save.History.Title')}</summary>
           {history}
         </details>
       ) : (
         <div>
-          <strong style={{ fontSize: 13 }}>{m.history}</strong>
+          <strong style={{ fontSize: 13 }}>{t('Save.History.Title')}</strong>
           {history}
         </div>
       )}

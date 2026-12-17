@@ -28,7 +28,7 @@ export function DebugLog({ context = {} }: { context?: Record<string, string> })
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         <fieldset
           className="aps-fs"
-          aria-label={t('logLevel')}
+          aria-label={t('Shell.DebugLog.Level.Label')}
           style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}
         >
           {LEVELS.map((l) => (
@@ -47,14 +47,18 @@ export function DebugLog({ context = {} }: { context?: Record<string, string> })
         </fieldset>
         <Btn
           icon={copied ? <Check size={16} /> : <ClipboardCopy size={16} />}
-          label={copied ? t('copied') : t('copyForAi')}
+          label={copied ? t('Shell.DebugLog.Copied.Status') : t('Shell.DebugLog.CopyForAi.Action')}
           onClick={() => copy(copyForAi(shown, context))}
         />
-        <Btn icon={<Trash2 size={16} />} label={t('clear')} onClick={() => appLog.clear()} />
+        <Btn
+          icon={<Trash2 size={16} />}
+          label={t('Shell.DebugLog.Clear.Action')}
+          onClick={() => appLog.clear()}
+        />
       </div>
       <pre className="aps-log" aria-live="polite">
         {shown.length === 0 ? (
-          <span className="aps-mute">{t('emptyLog')}</span>
+          <span className="aps-mute">{t('Shell.DebugLog.Empty')}</span>
         ) : (
           shown.map((e, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: append-only list

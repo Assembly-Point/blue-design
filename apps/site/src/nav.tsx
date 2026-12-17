@@ -12,61 +12,40 @@ import type { SidePanelNode } from '@apds/ui';
 import {
   Activity,
   BookOpen,
-  Box,
-  CalendarRange,
   Circle,
   Code2,
-  FileText,
   FlaskConical,
   FolderTree,
-  GitBranch,
   Heart,
   Info,
   ListChecks,
-  ListTodo,
-  Mail,
   Newspaper,
+  Palette,
   Scale,
   Settings,
-  Shapes,
-  Sheet,
   Sparkles,
   Square,
   Triangle,
+  Users,
   Volume2,
 } from 'lucide-react';
+import { DEMO_PAGES, demoHref } from './demoPages';
 
 export const NAV = [
-  { to: '/philosophy', key: 'page.philosophy', Icon: Heart },
-  { to: '/elements', key: 'page.elements', Icon: Circle },
-  { to: '/components', key: 'page.components', Icon: Square },
-  { to: '/systems', key: 'page.systems', Icon: Triangle },
-  { to: '/magic', key: 'page.magic', Icon: Sparkles },
-  { to: '/audio', key: 'page.audio', Icon: Volume2 },
-  { to: '/urls', key: 'page.urls', Icon: FolderTree },
-  { to: '/comparisons', key: 'page.comparisons', Icon: Scale },
-  { to: '/roadmap', key: 'page.roadmap', Icon: ListChecks },
-  { to: '/status', key: 'page.status', Icon: Activity },
-  { to: '/wiki', key: 'page.wiki', Icon: BookOpen },
-  { to: '/docs', key: 'page.docs', Icon: Code2 },
-  { to: '/blog', key: 'page.blog', Icon: Newspaper },
-  { to: '/about', key: 'page.about', Icon: Info },
-] as const;
-
-/** The live demos, one per page under /demo: they share the layout, search and theme with the docs. */
-export const DEMOS = [
-  { to: '/demo', key: 'demo.showcase', Icon: Shapes },
-  { to: '/demo/sync', key: 'demo.sync', Icon: ListChecks },
-  { to: '/demo/assistant', key: 'demo.assistant', Icon: Sparkles },
-  { to: '/demo/audio', key: 'demo.audio', Icon: Volume2 },
-  { to: '/demo/data', key: 'demo.data', Icon: CalendarRange },
-  { to: '/demo/issues', key: 'demo.issues', Icon: ListTodo },
-  { to: '/demo/github', key: 'demo.github', Icon: GitBranch },
-  { to: '/demo/gmail', key: 'demo.gmail', Icon: Mail },
-  { to: '/demo/sheets', key: 'demo.sheets', Icon: Sheet },
-  { to: '/demo/docs', key: 'demo.docs', Icon: FileText },
-  { to: '/demo/3d', key: 'demo.3d', Icon: Box },
-  { to: '/demo/settings', key: 'demo.settings', Icon: Settings },
+  { to: '/philosophy', key: 'Site.Page.Philosophy.Title', Icon: Heart },
+  { to: '/elements', key: 'Site.Page.Elements.Title', Icon: Circle },
+  { to: '/components', key: 'Site.Page.Components.Title', Icon: Square },
+  { to: '/systems', key: 'Site.Page.Systems.Title', Icon: Triangle },
+  { to: '/magic', key: 'Site.Page.Magic.Title', Icon: Sparkles },
+  { to: '/audio', key: 'Site.Page.Audio.Title', Icon: Volume2 },
+  { to: '/urls', key: 'Site.Page.Urls.Title', Icon: FolderTree },
+  { to: '/comparisons', key: 'Site.Page.Comparisons.Title', Icon: Scale },
+  { to: '/roadmap', key: 'Site.Page.Roadmap.Title', Icon: ListChecks },
+  { to: '/status', key: 'Site.Page.Status.Title', Icon: Activity },
+  { to: '/wiki', key: 'Site.Page.Wiki.Title', Icon: BookOpen },
+  { to: '/docs', key: 'Site.Page.Docs.Title', Icon: Code2 },
+  { to: '/blog', key: 'Site.Page.Blog.Title', Icon: Newspaper },
+  { to: '/about', key: 'Site.Page.About.Title', Icon: Info },
 ] as const;
 
 /** The translated label of a page. Keys live in the site catalog (apps/site/src/i18n.ts). */
@@ -87,6 +66,13 @@ const leaf = (t: (key: string) => string, to: (typeof NAV)[number]['to']): SideP
 export function navTree(t: (key: never) => string): SidePanelNode[] {
   const tr = t as unknown as (key: string) => string;
   const leafT = (to: (typeof NAV)[number]['to']) => leaf(tr, to);
+  /** A page that is not in NAV (settings, credits, tests): same shape as a NAV leaf. */
+  const page = (to: string, label: string, Icon: typeof Circle): SidePanelNode => ({
+    id: to,
+    label,
+    href: to,
+    icon: <Icon className="size-4 shrink-0" aria-hidden />,
+  });
   const folder = (
     id: string,
     label: string,
@@ -99,8 +85,8 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
     icon: <Icon className="size-4 shrink-0" aria-hidden />,
   });
   return [
-    folder('design', tr('nav.design'), Sparkles, [
-      folder('layers', tr('nav.layers'), Heart, [
+    folder('design', tr('Site.Nav.Design.Label'), Sparkles, [
+      folder('layers', tr('Site.Nav.Layers.Label'), Heart, [
         leafT('/philosophy'),
         leafT('/elements'),
         leafT('/components'),
@@ -109,23 +95,39 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
       leafT('/magic'),
       leafT('/audio'),
     ]),
-    folder('reference', tr('nav.reference'), FolderTree, [leafT('/urls'), leafT('/comparisons')]),
-    folder('project', tr('nav.project'), ListChecks, [leafT('/roadmap'), leafT('/status')]),
-    folder('help', tr('nav.help'), BookOpen, [
+    folder('reference', tr('Site.Nav.Reference.Label'), FolderTree, [
+      leafT('/urls'),
+      leafT('/comparisons'),
+    ]),
+    folder('project', tr('Site.Nav.Project.Label'), ListChecks, [
+      leafT('/roadmap'),
+      leafT('/status'),
+      page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
+    ]),
+    folder('help', tr('Site.Nav.Help.Label'), BookOpen, [
       leafT('/wiki'),
       leafT('/docs'),
       leafT('/blog'),
-      leafT('/about'),
+      folder('about', tr('Site.Page.About.Title'), Info, [
+        leafT('/about'),
+        page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
+        page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
+        page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
+      ]),
+      folder('settings', tr('Site.Nav.Settings.Label'), Settings, [
+        page('/settings/appearance', tr('Site.Palette.Appearance.Title'), Palette),
+        page('/settings/audio', tr('Site.Palette.Audio.Title'), Volume2),
+      ]),
     ]),
     folder(
       'demo',
-      tr('demo.label'),
+      tr('Site.Demo.Label'),
       FlaskConical,
-      DEMOS.map((d) => ({
-        id: d.to,
-        label: tr(d.key),
-        href: d.to,
-        icon: <d.Icon className="size-4 shrink-0" aria-hidden />,
+      DEMO_PAGES.map((p) => ({
+        id: `demo:${p.slug || 'components'}`,
+        label: tr(p.key),
+        href: demoHref(p),
+        icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
       })),
     ),
   ];

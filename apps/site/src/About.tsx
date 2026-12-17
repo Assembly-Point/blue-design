@@ -43,19 +43,29 @@ export function AboutIndex() {
     }
   };
   const sections = [
-    { to: '/about/credits', label: t('about.credits'), text: t('about.credits.text'), Icon: Award },
-    { to: '/about/brand', label: t('about.brand'), text: t('about.brand.text'), Icon: Palette },
+    {
+      to: '/about/credits',
+      label: t('Site.About.Card.Credits.Title'),
+      text: t('Site.About.Card.Credits.Description'),
+      Icon: Award,
+    },
+    {
+      to: '/about/brand',
+      label: t('Site.About.Card.Brand.Title'),
+      text: t('Site.About.Card.Brand.Description'),
+      Icon: Palette,
+    },
     {
       to: '/about/licenses',
-      label: t('about.licenses'),
-      text: t('about.licenses.text'),
+      label: t('Site.About.Card.Licenses.Title'),
+      text: t('Site.About.Card.Licenses.Description'),
       Icon: FileText,
     },
   ];
   return (
     <>
-      <H1>{t('about.title')}</H1>
-      <Lead>{t('about.lead')}</Lead>
+      <H1>{t('Site.About.Title')}</H1>
+      <Lead>{t('Site.About.Description')}</Lead>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3.5">
         {sections.map(({ to, label, text, Icon }) => (
           <Link
@@ -110,16 +120,16 @@ export function Credits() {
   const t = useSiteT();
   return (
     <>
-      <H1>{t('credits.title')}</H1>
-      <Lead>{t('credits.lead')}</Lead>
+      <H1>{t('Site.About.Credits.Title')}</H1>
+      <Lead>{t('Site.About.Credits.Description')}</Lead>
       <section className="mb-7">
-        <h2 className="mb-2 text-xl font-semibold">{t('credits.design')}</h2>
+        <h2 className="mb-2 text-xl font-semibold">{t('Site.About.Credits.Design.Title')}</h2>
         <ul className="m-0 pl-5">
           <li className="mb-1.5">Alexandre D. Roberge</li>
         </ul>
       </section>
       <section className="mb-7">
-        <h2 className="mb-2 text-xl font-semibold">{t('credits.built')}</h2>
+        <h2 className="mb-2 text-xl font-semibold">{t('Site.About.Credits.Built.Title')}</h2>
         <ul className="m-0 pl-5">
           {BUILT_WITH.map((item) => (
             <li key={item} className="mb-1.5">
@@ -138,21 +148,21 @@ export const BRAND_MARK_FILE = 'brand/apds-mark.svg';
 export function Brand() {
   const t = useSiteT();
   const swatches = [
-    { label: t('brand.swatch.accent'), cls: 'bg-acc' },
-    { label: t('brand.swatch.success'), cls: 'bg-ok' },
-    { label: t('brand.swatch.warning'), cls: 'bg-warn' },
-    { label: t('brand.swatch.danger'), cls: 'bg-bad' },
-    { label: t('brand.swatch.panel'), cls: 'bg-panel border border-line' },
+    { label: t('Site.About.Brand.Swatch.Accent.Label'), cls: 'bg-acc' },
+    { label: t('Site.About.Brand.Swatch.Success.Label'), cls: 'bg-ok' },
+    { label: t('Site.About.Brand.Swatch.Warning.Label'), cls: 'bg-warn' },
+    { label: t('Site.About.Brand.Swatch.Danger.Label'), cls: 'bg-bad' },
+    { label: t('Site.About.Brand.Swatch.Panel.Label'), cls: 'bg-panel border border-line' },
   ];
   return (
     <>
-      <H1>{t('brand.title')}</H1>
-      <Lead>{t('brand.lead')}</Lead>
+      <H1>{t('Site.About.Brand.Title')}</H1>
+      <Lead>{t('Site.About.Brand.Description')}</Lead>
       <section className="mb-7 flex flex-wrap items-center gap-4 rounded-apds border border-line bg-panel p-5">
         <span className="block size-16 rounded-full bg-acc" aria-hidden />
         <div className="mr-auto">
-          <p className="m-0 text-lg font-semibold">{t('brand.name')}</p>
-          <p className="m-0 text-sm text-mute">{t('brand.sub')}</p>
+          <p className="m-0 text-lg font-semibold">{t('Site.About.Brand.Name')}</p>
+          <p className="m-0 text-sm text-mute">{t('Site.About.Brand.Subtitle')}</p>
         </div>
         <a
           href={`${import.meta.env.BASE_URL}${BRAND_MARK_FILE}`}
@@ -160,10 +170,10 @@ export function Brand() {
           className="inline-flex min-h-11 items-center gap-2 rounded-apds border border-line px-3.5 text-sm font-semibold text-acc hover:border-acc"
         >
           <Download className="size-4" aria-hidden />
-          {t('brand.download')}
+          {t('Site.About.Brand.Download.Action')}
         </a>
       </section>
-      <h2 className="mb-2 text-xl font-semibold">{t('brand.colours')}</h2>
+      <h2 className="mb-2 text-xl font-semibold">{t('Site.About.Brand.Colours.Title')}</h2>
       <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
         {swatches.map((s) => (
           <li key={s.label} className="flex items-center gap-2 text-sm">
@@ -180,17 +190,17 @@ export function Licenses() {
   const t = useSiteT();
   return (
     <>
-      <H1>{t('licenses.title')}</H1>
-      <Lead>{t('licenses.lead')}</Lead>
+      <H1>{t('Site.About.Licenses.Title')}</H1>
+      <Lead>{t('Site.About.Licenses.Description')}</Lead>
       <div className="flex items-start gap-3 rounded-apds border border-line bg-panel p-4">
         <Info className="mt-0.5 size-5 shrink-0 text-warn" aria-hidden />
-        <p className="m-0">{t('licenses.none')}</p>
+        <p className="m-0">{t('Site.About.Licenses.Empty')}</p>
       </div>
-      <h2 className="mb-2 mt-9 text-xl font-semibold">{t('licenses.third.title')}</h2>
-      <p className="m-0 text-mute">{t('licenses.third.text')}</p>
+      <h2 className="mb-2 mt-9 text-xl font-semibold">{t('Site.About.Licenses.Third.Title')}</h2>
+      <p className="m-0 text-mute">{t('Site.About.Licenses.Third.Description')}</p>
       <div className="mt-6">
         <Button variant="ghost" onClick={() => window.history.back()}>
-          {t('back')}
+          {t('Site.Back.Action')}
         </Button>
       </div>
     </>

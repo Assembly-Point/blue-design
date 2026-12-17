@@ -1,20 +1,32 @@
-import { defineNested } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
 import { ArrowLeft, ArrowRight, Check, Circle, CircleDot, SkipForward } from 'lucide-react';
 import { type ReactNode, useCallback, useState } from 'react';
 import { Btn, card, type Lang, tk } from '../kit';
 import { clampStep, dotState, readStep, type StepDef, withStep } from './model';
 
-export const onboardingMessages = defineNested('systems.onboarding', {
-  fr: {
-    back: 'Précédent',
-    next: 'Suivant',
-    finish: 'Terminer',
-    skip: 'Passer',
-    step: 'Étape',
-    of: 'sur',
-  },
-  en: { back: 'Back', next: 'Next', finish: 'Finish', skip: 'Skip', step: 'Step', of: 'of' },
-});
+export const onboardingMessages = registerCatalog(
+  'systems.onboarding',
+  defineMessages(
+    {
+      'Onboarding.Back.Action': 'Précédent',
+      'Onboarding.Next.Action': 'Suivant',
+      'Onboarding.Finish.Action': 'Terminer',
+      'Onboarding.Skip.Action': 'Passer',
+      'Onboarding.Dot.Label': 'Étape',
+      'Onboarding.Dot.Of.Label': 'sur',
+    },
+    {
+      'Onboarding.Back.Action': 'Back',
+      'Onboarding.Next.Action': 'Next',
+      'Onboarding.Finish.Action': 'Finish',
+      'Onboarding.Skip.Action': 'Skip',
+      'Onboarding.Dot.Label': 'Step',
+      'Onboarding.Dot.Of.Label': 'of',
+    },
+  ),
+);
+
+const { useT } = createI18n(onboardingMessages);
 
 /** Current step index synced with `?step=` (replaceState: Back leaves the flow, not the step). */
 export function useStepParam(
@@ -72,16 +84,19 @@ function Dots({
   go: (i: number) => void;
   lang: Lang;
 }) {
-  const m = onboardingMessages.at(lang);
+  const t = useT(lang);
   return (
-    <nav aria-label={m.step} style={{ display: 'flex', gap: 4, justifyContent: 'center' }}>
+    <nav
+      aria-label={t('Onboarding.Dot.Label')}
+      style={{ display: 'flex', gap: 4, justifyContent: 'center' }}
+    >
       {steps.map((s, i) => {
         const st = dotState(i, current);
         return (
           <button
             key={s.id}
             type="button"
-            aria-label={`${m.step} ${i + 1} ${m.of} ${steps.length}: ${s.title}`}
+            aria-label={`${t('Onboarding.Dot.Label')} ${i + 1} ${t('Onboarding.Dot.Of.Label')} ${steps.length}: ${s.title}`}
             aria-current={st === 'current' ? 'step' : undefined}
             onClick={() => go(i)}
             style={{
@@ -119,7 +134,7 @@ export function Onboarding({
   initialStep = 0,
   onStepChange,
 }: OnboardingProps) {
-  const m = onboardingMessages.at(lang);
+  const t = useT(lang);
   const ids = steps.map((s) => s.id);
   const [i, go] = useStepParam(ids, initialStep, onStepChange);
   const step = steps[i];
@@ -135,21 +150,21 @@ export function Onboarding({
   const nav = (
     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
       <Btn icon={<ArrowLeft size={16} />} disabled={i === 0} onClick={() => go(i - 1)}>
-        {m.back}
+        {t('Onboarding.Back.Action')}
       </Btn>
       <span style={{ display: 'inline-flex', gap: 8 }}>
         {onSkip && !last && (
           <Btn icon={<SkipForward size={16} />} onClick={onSkip}>
-            {m.skip}
+            {t('Onboarding.Skip.Action')}
           </Btn>
         )}
         {last ? (
           <Btn primary icon={<Check size={16} />} onClick={onFinish}>
-            {m.finish}
+            {t('Onboarding.Finish.Action')}
           </Btn>
         ) : (
           <Btn primary icon={<ArrowRight size={16} />} onClick={() => go(i + 1)}>
-            {m.next}
+            {t('Onboarding.Next.Action')}
           </Btn>
         )}
       </span>

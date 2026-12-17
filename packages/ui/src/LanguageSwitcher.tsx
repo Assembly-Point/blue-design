@@ -29,8 +29,10 @@ export interface LanguageSwitcherProps {
 export function LanguageSwitcher({ variant = 'toggle', className }: LanguageSwitcherProps) {
   const { locale, setLocale } = useLocale();
   const t = useUiT();
-  const name = (l: Locale) => t(l === 'fr' ? 'switcher.fr' : 'switcher.en');
-  const short = (l: Locale) => t(l === 'fr' ? 'switcher.short.fr' : 'switcher.short.en');
+  const name = (l: Locale) =>
+    t(l === 'fr' ? 'Ui.LanguageSwitcher.French.Label' : 'Ui.LanguageSwitcher.English.Label');
+  const short = (l: Locale) =>
+    t(l === 'fr' ? 'Ui.LanguageSwitcher.French.Short' : 'Ui.LanguageSwitcher.English.Short');
 
   if (variant === 'dropdown') {
     return (
@@ -54,7 +56,7 @@ export function LanguageSwitcher({ variant = 'toggle', className }: LanguageSwit
   if (variant === 'segmented') {
     return (
       <fieldset
-        aria-label={t('switcher.label')}
+        aria-label={t('Ui.LanguageSwitcher.Label')}
         className={cn(
           'm-0 inline-flex rounded-apds-sm border border-line bg-panel p-0.5 min-w-0',
           className,
@@ -93,7 +95,7 @@ export function LanguageSwitcher({ variant = 'toggle', className }: LanguageSwit
       onClick={() => setLocale(other)}
       lang={other}
       // The accessible name must contain the visible text (WCAG 2.5.3), so the short code leads the label.
-      aria-label={`${short(other)}: ${t('switcher.switchTo', { language: name(other) })}`}
+      aria-label={`${short(other)}: ${t('Ui.LanguageSwitcher.SwitchTo.Label', { language: name(other) })}`}
     >
       {short(other)}
     </Button>

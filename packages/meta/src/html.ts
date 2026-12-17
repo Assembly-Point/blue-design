@@ -19,6 +19,7 @@ import type { HeadTag, MetaInput } from './schema.js';
 interface HTMLRewriter {
   on(
     selector: string,
+    // biome-ignore lint/suspicious/noExplicitAny: Workers HTMLRewriter handler element type
     handlers: { element(el: never): void } | { element(el: any): void },
   ): HTMLRewriter;
   transform(response: Response): Response;
