@@ -32,6 +32,7 @@ export function Dialog({
   closeLabel,
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const pressedOnBackdrop = useRef(false);
   const label = closeLabel ?? defaultCloseLabel();
 
   useEffect(() => {
@@ -47,8 +48,15 @@ export function Dialog({
       ref={ref}
       aria-label={title}
       onClose={onClose}
+      onPointerDown={(e) => {
+        pressedOnBackdrop.current = e.target === ref.current;
+      }}
       onClick={(e) => {
-        if (e.target === ref.current) onClose();
+        // A drag that starts in the panel (text selection, slider) and ends on the backdrop
+        // also fires a click on the dialog: only a press that began on the backdrop closes it.
+        const startedOutside = pressedOnBackdrop.current;
+        pressedOnBackdrop.current = false;
+        if (startedOutside && e.target === ref.current) onClose();
       }}
       className={cn(
         'm-auto w-[min(32rem,92vw)] rounded-apds p-0 text-fg',
