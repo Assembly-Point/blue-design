@@ -13,6 +13,9 @@
   fr: Nouvelle page Entrées dans la démo : clavier, souris et pavé tactile, tactile et pincement, pression du stylet, manette, presse-papiers et capteurs de l’appareil, avec la caméra et le micro reliés.
 - The Appearance settings now show the selected option clearly: each choice sits on a track, and the chosen one is a solid green pill, in every skin, light and dark.
   fr: Les réglages d’apparence montrent maintenant clairement l’option choisie : chaque choix repose sur une piste, et celui qui est retenu est une pastille verte pleine, dans chaque style, en clair et en sombre.
+- Guided wizard: the step logic (next, back, skip, jump to a finished step, reset, progress) is in place and tested; the screens come next.
+  fr: Assistant guidé : la logique des étapes (suivant, précédent, passer, aller à une étape terminée, réinitialiser, progression) est en place et testée; les écrans suivront.
+
 - New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
   fr: Nouvelles pièces communes de formulaire et de retour : une case à cocher, un champ de texte multiligne avec compteur de caractères, une alerte en quatre tons et un squelette de chargement.
 
