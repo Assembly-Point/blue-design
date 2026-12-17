@@ -26,7 +26,10 @@ function unflatten(flat: Record<string, string>): MessageTree {
   for (const [key, text] of Object.entries(flat)) {
     const parts = key.split('.');
     let node = root;
-    for (const p of parts.slice(0, -1)) node = (node[p] ??= {}) as MessageTree;
+    for (const p of parts.slice(0, -1)) {
+      node[p] ??= {};
+      node = node[p] as MessageTree;
+    }
     node[parts[parts.length - 1] as string] = text;
   }
   return root;
