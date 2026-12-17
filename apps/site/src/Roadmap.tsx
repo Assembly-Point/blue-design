@@ -1,17 +1,35 @@
+import { Button } from '@apds/ui';
+import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useRoadmap } from './data';
 import { STATUS_COLOR } from './pages';
 
 const LABELS = { doing: 'In progress', next: 'Next', later: 'Later', done: 'Done' } as const;
 
 export function Roadmap() {
-  const { data, isPending, isError } = useRoadmap();
+  const { data, isPending, isError, refetch, isFetching } = useRoadmap();
   return (
     <>
       <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">Roadmap</h1>
-      <p className="m-0 mb-7 text-[17px] text-mute">
+      <p className="m-0 mb-7 text-[1.0625rem] text-mute">
         {data ? `Updated ${data.updated}` : isError ? 'Could not load the roadmap.' : 'Loading'}
       </p>
       {isPending && <p className="text-mute">Loading</p>}
+      {isError && !data && (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-3 rounded-lg border border-bad/40 bg-bad/10 px-3 py-3 text-sm"
+        >
+          <AlertTriangle className="size-4 text-bad" aria-hidden />
+          The roadmap did not load.
+          <Button
+            icon={<RefreshCw className="size-4" />}
+            loading={isFetching}
+            onClick={() => void refetch()}
+          >
+            Try again
+          </Button>
+        </div>
+      )}
       {data && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] items-start gap-3.5">
           {(Object.keys(LABELS) as Array<keyof typeof LABELS>).map((s) => (

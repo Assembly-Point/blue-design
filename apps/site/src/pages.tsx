@@ -1,13 +1,15 @@
 import { Button, Dropdown, Input, SpinnerGallery } from '@apds/ui';
-import { Circle, Download, Plus, Search, Trash2 } from 'lucide-react';
+import { Circle, Download, Plus, Quote, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { type RoadmapItem, useRoadmap } from './data';
 
 const H1 = ({ children }: { children: ReactNode }) => (
-  <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">{children}</h1>
+  <h1 className="m-0 mb-1.5 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
+    {children}
+  </h1>
 );
 const Lead = ({ children }: { children: ReactNode }) => (
-  <p className="m-0 mb-7 text-[17px] text-mute">{children}</p>
+  <p className="m-0 mb-7 max-w-[48rem] text-[1.0625rem] text-mute">{children}</p>
 );
 const H2 = ({ children }: { children: ReactNode }) => (
   <h2 className="mt-9 mb-2.5 text-xl font-semibold">{children}</h2>
@@ -47,9 +49,13 @@ export function Philosophy() {
       <Lead>
         One design system for every app we make: simple first, detail on demand, never in your way.
       </Lead>
-      <blockquote className="my-6 border-l-[3px] border-acc py-1.5 pl-4 text-mute italic">
-        A quote from Ninajirachi goes here (waiting for the exact words).
-      </blockquote>
+      <figure
+        className="my-6 flex max-w-[48rem] items-center gap-3 rounded-apds border border-dashed border-line px-4 py-3 text-mute"
+        aria-label="Quote slot, empty for now"
+      >
+        <Quote className="size-5 shrink-0" aria-hidden />
+        <figcaption className="text-sm italic">Quote coming</figcaption>
+      </figure>
       <H2>Principles</H2>
       <Grid>
         <Card kind="circle" title="Friendly" text="Warm, forgiving, never cold or hostile." />

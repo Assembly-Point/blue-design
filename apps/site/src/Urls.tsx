@@ -215,7 +215,7 @@ export function Urls() {
   return (
     <>
       <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">URL structure</h1>
-      <p className="m-0 mb-7 text-[17px] text-mute">
+      <p className="m-0 mb-7 text-[1.0625rem] text-mute">
         A good site is a tree people can guess. Click a path to see what lives there.
       </p>
       <SplitPane
@@ -227,13 +227,13 @@ export function Urls() {
           <ul
             role="tree"
             aria-label="Recommended URL tree"
-            className="m-0 max-h-[70vh] list-none overflow-auto rounded-lg border border-line bg-bg p-2"
+            className="m-0 list-none rounded-lg border border-line bg-bg p-2"
           >
             <Row node={TREE} depth={0} selected={sel.path} onSelect={setSel} />
           </ul>
         }
         end={
-          <div className="rounded-lg border border-line bg-panel p-4">
+          <div className="self-start rounded-lg border border-line bg-panel p-4 md:sticky md:top-0">
             <code className="text-acc">{sel.path}</code>
             <p className="mb-2 mt-2">{sel.why}</p>
             {sel.rules?.length ? (

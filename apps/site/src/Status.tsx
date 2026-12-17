@@ -12,15 +12,22 @@ function Row({
   name: string;
   note?: string;
 }) {
+  const word = pending ? 'Checking' : ok ? 'Working' : 'Down';
   return (
     <div className="flex items-center gap-2.5 border-b border-line py-3">
       <span
         className={cn('size-2.5 rounded-full', pending ? 'bg-mute' : ok ? 'bg-ok' : 'bg-bad')}
-        role="img"
-        aria-label={pending ? 'checking' : ok ? 'working' : 'down'}
+        aria-hidden
       />
       {name}
-      <span className="ml-auto text-sm text-mute">{note}</span>
+      <span className="ml-auto flex flex-wrap items-center justify-end gap-x-3 text-sm text-mute">
+        {note}
+        <strong
+          className={cn('font-semibold', pending ? 'text-mute' : ok ? 'text-ok' : 'text-bad')}
+        >
+          {word}
+        </strong>
+      </span>
     </div>
   );
 }
@@ -33,7 +40,7 @@ export function Status() {
   return (
     <>
       <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">Status</h1>
-      <p className="m-0 mb-7 text-[17px] text-mute">What is running right now.</p>
+      <p className="m-0 mb-7 text-[1.0625rem] text-mute">What is running right now.</p>
       <Row
         ok={!!v}
         pending={version.isPending}

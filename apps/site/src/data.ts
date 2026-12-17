@@ -14,13 +14,19 @@ export interface Roadmap {
 }
 
 async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { cache: 'no-store' });
+  const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return (await res.json()) as T;
 }
 
 export const useRoadmap = () =>
-  useQuery({ queryKey: ['roadmap'], queryFn: () => getJson<Roadmap>('/design/roadmap.json') });
+  useQuery({
+    queryKey: ['roadmap'],
+    queryFn: () => getJson<Roadmap>('/design/roadmap.json'),
+    // A first load can hang once on a cold edge: retry quickly, then show an error with a retry button.
+    retry: 2,
+    retryDelay: (n) => 400 * 2 ** n,
+  });
 
 export const useVersion = () =>
   useQuery({
