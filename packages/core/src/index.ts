@@ -11,5 +11,6 @@
 export * from './api';
 export { createItemSync } from './items';
 export * from './schemas';
+export * from './spec';
 export * from './sync';
 export * from './validate';

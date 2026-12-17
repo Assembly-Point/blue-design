@@ -12,6 +12,9 @@
  * Gotcha: a package that throws while registering is logged and skipped, so one broken package does
  * not hide the rest. Check the console if a component is missing from the palette.
  */
+
+import { type ComponentSpec, type El, elToHtml, esc, styleString } from '@apds/core';
+import { elToReact } from '@apds/specs';
 import type { ReactNode } from 'react';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -20,17 +23,6 @@ import { z } from 'zod';
 
 export type Layer = 'element' | 'component' | 'system';
 export const LAYERS: Layer[] = ['element', 'component', 'system'];
-
-/** A tiny element description: both the canvas (React) and the export (HTML string) derive from it. */
-export interface El {
-  tag: string;
-  attrs?: Record<string, string | number | boolean | undefined>;
-  style?: Record<string, string | number | undefined>;
-  /** Plain text content, escaped on output. */
-  text?: string;
-  /** Raw inner markup (trusted, built by the element itself). */
-  html?: string;
-}
 
 export interface ComponentDef {
   id: string;
@@ -57,81 +49,27 @@ export interface VariantMeta {
   render: () => ReactNode;
 }
 
-const VOID = new Set(['img', 'input', 'br', 'hr']);
-
-export const esc = (s: unknown): string =>
-  String(s ?? '').replace(
-    /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string,
-  );
-
-const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
-
-export function styleString(style: El['style']): string {
-  return Object.entries(style ?? {})
-    .filter(([, v]) => v !== undefined && v !== '')
-    .map(([k, v]) => `${kebab(k)}:${typeof v === 'number' && k !== 'fontWeight' ? `${v}px` : v}`)
-    .join(';');
-}
-
-function attrString(attrs: El['attrs']): string {
-  return Object.entries(attrs ?? {})
-    .filter(([, v]) => v !== undefined && v !== false)
-    .map(([k, v]) => (v === true ? k : `${k}="${esc(v)}"`))
-    .join(' ');
-}
-
-export function elToHtml(el: El, children = ''): string {
-  const attrs = attrString({ ...el.attrs, style: styleString(el.style) || undefined });
-  const open = `<${el.tag}${attrs ? ` ${attrs}` : ''}>`;
-  if (VOID.has(el.tag)) return open;
-  return `${open}${el.html ?? (el.text !== undefined ? esc(el.text) : '')}${children}</${el.tag}>`;
-}
-
-const reactAttr: Record<string, string> = { class: 'className', for: 'htmlFor' };
-
-export function elToReact(el: El, children?: ReactNode): ReactNode {
-  const props: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(el.attrs ?? {})) {
-    if (v !== undefined && v !== false) props[reactAttr[k] ?? k] = v;
-  }
-  props.style = Object.fromEntries(Object.entries(el.style ?? {}).filter(([, v]) => v !== ''));
-  if (VOID.has(el.tag)) return createElement(el.tag, props);
-  if (el.html !== undefined) props.dangerouslySetInnerHTML = { __html: el.html };
-  return createElement(
-    el.tag,
-    props,
-    ...(el.html !== undefined ? [] : [el.text, children].filter((c) => c !== undefined)),
-  );
-}
-
-type ElementSpec<S extends ZodObject<ZodRawShape>> = Omit<
-  ComponentDef,
-  'schema' | 'defaults' | 'render' | 'toHtml' | 'layer'
-> & {
-  layer?: Layer;
-  schema: S;
-  defaults: z.infer<S>;
-  el: (props: z.infer<S>) => El;
-};
-
-/** Defines a component from a single El description, so canvas and export cannot drift. */
-export function defineElement<S extends ZodObject<ZodRawShape>>(
-  spec: ElementSpec<S>,
-): ComponentDef {
-  const { el, layer, ...rest } = spec;
-  return {
-    ...rest,
-    layer: layer ?? 'element',
-    defaults: spec.defaults as Record<string, unknown>,
-    render: (p, children) => elToReact(el(p as z.infer<S>), children),
-    toHtml: (p, children) => elToHtml(el(p as z.infer<S>), children),
-  };
-}
+export { type El, elToHtml, esc, styleString };
 
 const defs = new Map<string, ComponentDef>();
 const listeners = new Set<() => void>();
 let version = 0;
+
+/** A palette entry generated from a ComponentSpec: canvas and export share spec.el. */
+export function specToDef(spec: ComponentSpec): ComponentDef {
+  return {
+    id: spec.id,
+    name: spec.name,
+    category: spec.category,
+    layer: spec.layer,
+    icon: spec.icon,
+    container: spec.container,
+    schema: spec.schema,
+    defaults: spec.defaults as Record<string, unknown>,
+    render: (p, children) => elToReact(spec.el(p as never), children),
+    toHtml: (p, children) => elToHtml(spec.el(p as never), children),
+  };
+}
 
 export function registerComponent(def: ComponentDef): void {
   defs.set(def.id, def);
