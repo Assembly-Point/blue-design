@@ -10,6 +10,19 @@
 
 import { BeatClock } from './clock';
 import { type DomOptions, installDom } from './dom';
+import {
+  analyserRms,
+  BUS_NAMES,
+  DEFAULT_MAP,
+  type EngineOptions,
+  type EventMapping,
+  type Graph,
+  makeImpulse,
+  type PlayOptions,
+  roomSeconds,
+  type SoundDef,
+  speechLevel,
+} from './engineParts';
 import { Emitter, type Handler } from './events';
 import { MusicPlayer } from './music';
 import { Narrator } from './narrator';
@@ -22,92 +35,11 @@ import {
   type MixerChannel,
   patchSettings,
   type StorageLike,
-  type SyncGrid,
   saveSettings,
 } from './settings';
-import { SYNTH_SOUNDS, type SynthFn } from './synth';
+import { SYNTH_SOUNDS } from './synth';
 
-/** One named sound. Give it a `synth` function, `samples` (urls), or both: the mixer chooses which to play. */
-export interface SoundDef {
-  synth?: SynthFn;
-  samples?: string[];
-  bus?: BusName;
-  /** Loudness trim for this sound, 1 = as made. */
-  gain?: number;
-}
-
-export interface PlayOptions {
-  bus?: BusName;
-  /** 0..1 loudness of this hit. */
-  volume?: number;
-  /** Semitones. */
-  pitch?: number;
-  /** -1 left .. 1 right. */
-  pan?: number;
-  /** Override the mixer's rhythm sync for this hit. */
-  sync?: SyncGrid | 'inherit';
-}
-
-export type PlayArgs = PlayOptions & { sound: string };
-export type EventMapping =
-  | string
-  | PlayArgs // biome-ignore lint/suspicious/noExplicitAny: mappings read app-defined event details
-  | ((detail: any) => string | PlayArgs | null | undefined);
-
-interface BusNodes {
-  input: GainNode;
-  duck: GainNode;
-  level: GainNode;
-  analyser: AnalyserNode;
-}
-
-interface Graph {
-  buses: Record<BusName, BusNodes>;
-  mix: GainNode;
-  low: BiquadFilterNode;
-  mid: BiquadFilterNode;
-  high: BiquadFilterNode;
-  dry: GainNode;
-  reverb: ConvolverNode;
-  wet: GainNode;
-  main: GainNode;
-  analyser: AnalyserNode;
-  irSize: number;
-}
-
-export interface EngineOptions {
-  /** Where the mixer is remembered. Defaults to localStorage when there is one. */
-  storage?: StorageLike | null;
-  /** Wait for the first user gesture before the context starts (browsers require it). Default true. */
-  autoUnlock?: boolean;
-}
-
-/** Default event to sound mapping: apps override with `engine.map()`. */
-const DEFAULT_MAP: Record<string, EventMapping> = {
-  'ui:click': (d) => d?.sound ?? 'click',
-  'ui:toggle': (d) => d?.sound ?? (d?.on ? 'toggleOn' : 'toggleOff'),
-  'ui:hover': (d) => d?.sound ?? 'hover',
-  'ui:scroll': (d) => ({ sound: 'tick', volume: clamp(0.4 + (d?.speed ?? 0) * 0.6, 0, 1) }),
-  'ui:type': 'type',
-  'ui:open': 'open',
-  'ui:close': 'close',
-  'notify:success': 'success',
-  'notify:error': 'error',
-  'notify:info': 'notify',
-};
-
-function makeImpulse(c: BaseAudioContext, seconds: number): AudioBuffer {
-  const len = Math.max(1, Math.floor(c.sampleRate * seconds));
-  const buf = c.createBuffer(2, len, c.sampleRate);
-  for (let ch = 0; ch < 2; ch++) {
-    const d = buf.getChannelData(ch);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2.6;
-  }
-  return buf;
-}
-
-const roomSeconds = (size: number) => 0.3 + size * 3.2;
-const BUS_NAMES: BusName[] = ['sfx', 'music', 'narrator'];
+export type { EngineOptions, EventMapping, PlayArgs, PlayOptions, SoundDef } from './engineParts';
 
 /**
  * Event-driven audio: apps emit events ("ui:click", "ball:bounce"), the engine maps them to sounds that are
@@ -413,8 +345,6 @@ export class AudioEngine {
     return t;
   }
 
-  // ---- events ----
-
   /** Make an event play a sound. Pass null to silence an event. */
   map(type: string, mapping: EventMapping | null) {
     if (mapping === null) this.mappings.delete(type);
@@ -439,8 +369,6 @@ export class AudioEngine {
     return installDom(this, root, o);
   }
 
-  // ---- meters ----
-
   /** Current loudness 0..1 of a mixer channel, for level meters. */
   level(ch: MixerChannel): number {
     const gr = this.graph;
@@ -451,14 +379,10 @@ export class AudioEngine {
       buf = new Float32Array(new ArrayBuffer(a.fftSize * 4));
       this.meters.set(ch, buf);
     }
-    a.getFloatTimeDomainData(buf);
-    let sum = 0;
-    for (let i = 0; i < buf.length; i++) sum += (buf[i] as number) ** 2;
-    let v = Math.sqrt(sum / buf.length) * 3;
+    let v = analyserRms(a, buf);
     if (ch === 'narrator' && this.speaking) {
-      const age = performance.now() - this.speechPulse;
       const g = channelGain(this.settings.narrator) * channelGain(this.settings.main);
-      v = Math.max(v, Math.exp(-age / 160) * 0.7 * Math.sqrt(g));
+      v = Math.max(v, speechLevel(performance.now() - this.speechPulse, g));
     }
     return clamp(v, 0, 1);
   }
