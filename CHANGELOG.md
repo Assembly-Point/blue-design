@@ -2,6 +2,12 @@
 
 - French: the Shell and feedback labels Today, Just now and Delete confirmations use typographic apostrophes and Québec spacing; the page titles of the home page, Tests, Brand, Credits and Licenses are now in French.
   fr: Le français : les libellés Aujourd’hui, À l’instant et les confirmations de suppression ont les apostrophes typographiques et l’espacement québécois ; les titres de la page d’accueil, Tests, Marque, Crédits et Licences sont maintenant en français.
+- New Inputs page in the demo: a live keyboard, mouse and trackpad, touch and pinch, pen pressure, gamepad, clipboard and device sensors, with the camera and microphone linked.
+  fr: Nouvelle page Entrées dans la démo : clavier, souris et pavé tactile, tactile et pincement, pression du stylet, manette, presse-papiers et capteurs de l’appareil, avec la caméra et le micro reliés.
+- The Appearance settings now show the selected option clearly: each choice sits on a track, and the chosen one is a solid green pill, in every skin, light and dark.
+  fr: Les réglages d’apparence montrent maintenant clairement l’option choisie : chaque choix repose sur une piste, et celui qui est retenu est une pastille verte pleine, dans chaque style, en clair et en sombre.
+- New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
+  fr: Nouvelles pièces communes de formulaire et de retour : une case à cocher, un champ de texte multiligne avec compteur de caractères, une alerte en quatre tons et un squelette de chargement.
 
 - The glass style now blurs the panels behind it: the Appearance panel is frosted, not see-through, so its text is easy to read.
   fr: Le style verre floute maintenant ce qui se trouve derrière les panneaux : le panneau Apparence est givré, et non transparent, donc son texte se lit facilement.
@@ -9,6 +15,9 @@
   fr: Nouvelle page de démo Mini Unity : un petit éditeur avec une scène 3D où les caisses tombent et rebondissent à Jouer, une hiérarchie pour choisir les objets et un inspecteur pour les modifier. Arrêter remet tout en place.
 - Buttons keep their size when their label changes (Copy for AI becoming Copied): the text shrinks or is cut instead, so the buttons around it no longer jump.
   fr: Les boutons gardent leur taille quand leur texte change (Copier pour l’IA devenant Copié) : le texte rétrécit ou est coupé au lieu de faire bouger les boutons autour.
+- The Gantt chart shows a date ruler above the bars (a date every 7 days) and a red line for today when today is in the range.
+  fr: Le diagramme de Gantt affiche une règle de dates au-dessus des barres (une date toutes les 7 jours) et une ligne rouge pour aujourd’hui lorsque la date est dans la plage.
+
 - Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
   fr: L’accueil est maintenant sa propre page (/onboarding, une page par étape) au lieu d’une carte par-dessus chaque page, et chaque étape a un bouton Précédent à côté de Suivant.
 
@@ -32,6 +41,8 @@
 
 - Saves now go to IndexedDB with autosave, the delete-all dialog shows a receipt of what was erased, the splash only shows on a cold start, each page has its own share card text, and the blog can be written in markdown.
   fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des données affiche un reçu de ce qui a été effacé, l'écran de démarrage n'apparaît qu'à froid, chaque page a son propre texte de carte de partage, et le blogue peut s'écrire en markdown.
+- The Comparisons page now lets you turn each design system on or off (shadcn/ui, MUI, Chakra UI, Ant Design), so you can see all of them at once or only the ones you pick.
+  fr: La page Comparaisons permet maintenant d’activer ou de désactiver chaque système de design (shadcn/ui, MUI, Chakra UI, Ant Design), pour tous les voir ou seulement ceux que vous choisissez.
 - The footer now shows the progress of the build that is running (queued, running with a time left, done or failed), and a notice appears when a newer version of the site is live.
   fr: Le pied du panneau affiche maintenant l’avancement de la compilation en cours (en file, en cours avec le temps restant, terminé ou échec), et un avis apparaît quand une version plus récente du site est en ligne.
 - The side panel's Wiki entry now unfolds into the list of wiki pages, and on a selected folder the arrow sits inside the highlighted row.
