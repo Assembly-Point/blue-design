@@ -1,0 +1,8 @@
+{
+  // Serves alderoberge.com/design* from static files in dist/design.
+  "name": "apds",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "alderoberge.com/design*", "zone_name": "alderoberge.com" }],
+  "observability": { "enabled": true }
+}

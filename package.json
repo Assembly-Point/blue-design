@@ -1,0 +1,13 @@
+{
+  "name": "apds",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Assembly Point Design System: one reusable UI framework (web components, TypeScript) for every app.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "deploy": "node scripts/build.mjs && npx --yes wrangler@4 deploy",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs"
+  }
+}

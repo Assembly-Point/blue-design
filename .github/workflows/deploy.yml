@@ -1,0 +1,19 @@
+# Deploys on every push to main. Runs on the self-hosted Windows runner, where wrangler is already signed in.
+name: Deploy
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['handoffs/**']
+  workflow_dispatch:
+concurrency: { group: deploy, cancel-in-progress: false }
+defaults: { run: { shell: bash } }
+jobs:
+  deploy:
+    runs-on: [self-hosted, windows]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - run: node scripts/check.mjs
+      - run: node scripts/build.mjs
+      - run: npx --yes wrangler@4 deploy
