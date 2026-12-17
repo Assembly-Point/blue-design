@@ -524,6 +524,13 @@ export function SheetPalette(p: PaletteProps) {
 
 export type PaletteVariantId = 'spotlight' | 'topbar' | 'sheet';
 
+const OPEN_EVENT = 'apds:open-palette';
+
+/** Opens the palette from a button (phones have no Ctrl+K). Any mounted PaletteHost answers. */
+export function openCommandPalette(): void {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
 /** Palette with the global Ctrl/Cmd+K toggle (capture phase). Pass a variant id. */
 export function PaletteHost({
   variant = 'spotlight',
@@ -538,8 +545,13 @@ export function PaletteHost({
         setOpen((o) => !o);
       }
     };
+    const onOpen = () => setOpen(true);
     document.addEventListener('keydown', on, true);
-    return () => document.removeEventListener('keydown', on, true);
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => {
+      document.removeEventListener('keydown', on, true);
+      window.removeEventListener(OPEN_EVENT, onOpen);
+    };
   }, []);
   const props = { ...p, open, onClose: () => setOpen(false) };
   return variant === 'topbar' ? (

@@ -9,8 +9,11 @@
   },
   "dependencies": {
     "@apds/adaptive": "*",
+    "@apds/commands": "*",
     "@apds/core": "*",
     "@apds/feedback": "*",
+    "@apds/i18n": "*",
+    "@apds/tokens": "*",
     "@apds/ui": "*",
     "@tanstack/react-query": "^5.108.8",
     "@tanstack/react-router": "^1.171.0",

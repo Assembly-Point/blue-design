@@ -29,14 +29,14 @@ export const TOKEN_DEFAULTS: SceneTokens = {
 
 const NAMES: Record<Exclude<keyof SceneTokens, 'dark'>, string> = {
   bg: 'bg',
-  panel: 'panel',
-  line: 'line',
-  fg: 'fg',
-  mute: 'mute',
-  acc: 'acc',
+  panel: 'surface',
+  line: 'border',
+  fg: 'text',
+  mute: 'text-muted',
+  acc: 'accent',
   ok: 'ok',
   warn: 'warn',
-  bad: 'bad',
+  bad: 'danger',
 };
 
 /** Parses #rgb, #rrggbb, rgb()/rgba() to 0..255 channels, or null. */
@@ -93,7 +93,7 @@ export function readTokens(read: StyleReader): SceneTokens {
   const out = { ...TOKEN_DEFAULTS };
   for (const key of Object.keys(NAMES) as (keyof typeof NAMES)[]) {
     const n = NAMES[key];
-    const raw = read(`--apds-${n}`).trim() || read(`--ap-${n}`).trim();
+    const raw = read(`--ap-${n}`).trim();
     const rgb = raw ? parseColor(raw) : null;
     if (rgb) out[key] = toHex(rgb);
   }
@@ -106,6 +106,18 @@ export function readTokens(read: StyleReader): SceneTokens {
 export function readDomTokens(el?: Element): SceneTokens {
   if (typeof document === 'undefined') return TOKEN_DEFAULTS;
   const target = el ?? document.documentElement;
-  const cs = getComputedStyle(target);
-  return readTokens((name) => cs.getPropertyValue(name));
+  // Tokens use light-dark(), which a custom property keeps unresolved. A probe element's `color`
+  // is resolved by the browser to rgb(), so read every token through it.
+  const probe = document.createElement('span');
+  probe.style.display = 'none';
+  target.appendChild(probe);
+  try {
+    return readTokens((name) => {
+      probe.style.color = '';
+      probe.style.color = `var(${name})`;
+      return getComputedStyle(probe).color;
+    });
+  } finally {
+    probe.remove();
+  }
 }

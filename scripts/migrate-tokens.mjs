@@ -120,9 +120,11 @@ if (process.argv[1]?.endsWith('migrate-tokens.mjs')) {
   let changed = 0;
   for (const root of roots.length ? roots : ['packages', 'apps', 'site', 'e2e']) {
     for (const f of walk(root)) {
-      if (SKIP_FILES.has(relative('.', f).replaceAll('\\', '/'))) continue;
+      const rel = relative('.', f).replaceAll('\\', '/');
+      if ([...SKIP_FILES].some((k) => rel === k || (k.endsWith('/') && rel.startsWith(k))))
+        continue;
       const src = readFileSync(f, 'utf8');
-      
+
       const next = migrate(src);
       if (next === src) continue;
       changed++;

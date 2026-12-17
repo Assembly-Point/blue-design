@@ -1,6 +1,8 @@
 export type { ContextMenuProps, ContextTrigger } from './ContextMenu';
 export { FloatingMenu, Kbd, KebabMenu, MenuList, SheetMenu, useContextMenu } from './ContextMenu';
 export { editDistance, fold, fuzzyMatch, highlightRuns, rank } from './fuzzy';
+export { HighlightText } from './HighlightText';
+export { SearchBox, type SearchBoxProps } from './SearchBox';
 export type { UseHistory } from './HistoryUI';
 export {
   DiffView,
@@ -13,6 +15,8 @@ export {
 export {
   createHistory,
   diffLines,
+  filterEntries,
+  type HistoryFilter,
   jumpTo,
   pushState,
   redo,
@@ -31,6 +35,7 @@ export {
   parseQuery,
 } from './logic';
 export {
+  openCommandPalette,
   PaletteHost,
   type PaletteProps,
   SheetPalette,

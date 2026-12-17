@@ -15,6 +15,7 @@ import {
   createThemeStore,
   DEFAULT_THEME,
   type KeyValueStorage,
+  LEGACY_THEME_KEY,
   loadTheme,
   normalizeTheme,
   resolveMode,
@@ -107,6 +108,12 @@ describe('theme store', () => {
   it('survives corrupt storage', () => {
     expect(loadTheme(memory({ [THEME_KEY]: '{oops' }))).toEqual(DEFAULT_THEME);
   });
+
+  it('migrates the mode saved by the former ui store', () => {
+    const old = JSON.stringify({ state: { theme: 'light' }, version: 0 });
+    expect(loadTheme(memory({ [LEGACY_THEME_KEY]: old })).mode).toBe('light');
+    expect(loadTheme(memory({ [LEGACY_THEME_KEY]: '{oops' }))).toEqual(DEFAULT_THEME);
+  });
 });
 
 describe('first paint script', () => {
@@ -133,6 +140,20 @@ describe('first paint script', () => {
   it('falls back to defaults on missing or corrupt data', () => {
     expect(run(null)).toEqual({ 'data-skin': 'default', 'data-scale': '100' });
     expect(run('{bad')['data-skin']).toBe('default');
+  });
+
+  it('is the same text inlined in the apps index.html files', () => {
+    const root = join(dirname(fileURLToPath(import.meta.url)), '../../../apps');
+    for (const app of ['demo', 'site', 'vetos'])
+      expect(readFileSync(join(root, app, 'index.html'), 'utf8')).toContain(FIRST_PAINT_SCRIPT);
+  });
+
+  it('keeps the mode saved by the former ui store', () => {
+    const old = JSON.stringify({ state: { theme: 'light' } });
+    const el = fakeEl();
+    const ls = { getItem: (k: string) => (k === LEGACY_THEME_KEY ? old : null) };
+    new Function('document', 'localStorage', FIRST_PAINT_SCRIPT)({ documentElement: el }, ls);
+    expect(el.attrs['data-mode']).toBe('light');
   });
 });
 

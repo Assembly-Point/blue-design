@@ -18,6 +18,9 @@ export interface ThemeState {
 
 export const THEME_KEY = 'ap.theme';
 
+/** Older storage key of the former @apds/ui store: zustand persist, `{ state: { theme: 'light' | 'dark' } }`. */
+export const LEGACY_THEME_KEY = 'apds:theme';
+
 export const DEFAULT_THEME: ThemeState = {
   skin: 'default',
   mode: 'auto',
@@ -47,6 +50,18 @@ export function resolveMode(mode: Mode, systemDark: boolean): 'light' | 'dark' {
 export interface ThemeTarget {
   setAttribute(name: string, value: string): void;
   removeAttribute(name: string): void;
+  /** Present on a real element: lets a later switch fade instead of snap. */
+  classList?: { add(c: string): void; remove(c: string): void };
+}
+
+const FADE_CLASS = 'ap-theme-fade';
+const FADE_MS = 400;
+
+/** Adds a short-lived class so every colour change eases (see tokens.css), then removes it. */
+function fadeTheme(target: ThemeTarget): void {
+  if (!target.classList) return;
+  target.classList.add(FADE_CLASS);
+  setTimeout(() => target.classList?.remove(FADE_CLASS), FADE_MS);
 }
 
 /** Writes data-skin, data-mode (absent for auto, so the OS decides) and data-scale. */
@@ -62,10 +77,25 @@ export interface KeyValueStorage {
   setItem(key: string, value: string): void;
 }
 
+/** Reads the mode saved under the old key, so people keep their choice after the stores merged. */
+function legacyMode(storage: KeyValueStorage | undefined): Mode | null {
+  try {
+    const old = storage?.getItem(LEGACY_THEME_KEY);
+    const mode = old ? JSON.parse(old)?.state?.theme : null;
+    return mode === 'light' || mode === 'dark' ? mode : null;
+  } catch {
+    return null;
+  }
+}
+
 export function loadTheme(storage: KeyValueStorage | undefined): ThemeState {
   try {
     const text = storage?.getItem(THEME_KEY);
-    return normalizeTheme(text ? JSON.parse(text) : null);
+    if (!text) {
+      const mode = legacyMode(storage);
+      return normalizeTheme(mode ? { mode } : null);
+    }
+    return normalizeTheme(JSON.parse(text));
   } catch {
     return DEFAULT_THEME;
   }
@@ -116,6 +146,9 @@ export function createThemeStore(
   if (target) applyTheme(target, initial);
   return createStore(initial, normalizeTheme, (s) => {
     saveTheme(storage, s);
-    if (target) applyTheme(target, s);
+    if (target) {
+      fadeTheme(target);
+      applyTheme(target, s);
+    }
   });
 }

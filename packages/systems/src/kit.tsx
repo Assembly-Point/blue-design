@@ -1,21 +1,18 @@
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 
-const FALLBACK: Record<string, string> = {
-  bg: '#0d1117',
-  panel: '#151b23',
-  line: '#262e38',
-  fg: '#e6edf3',
-  mute: '#8b949e',
-  acc: '#2f81f7',
-  'acc-fg': '#ffffff',
-  ok: '#3fb950',
-  warn: '#d29922',
-  bad: '#f85149',
+const ROLE: Record<string, string> = {
+  panel: 'surface',
+  line: 'border',
+  fg: 'text',
+  mute: 'text-muted',
+  acc: 'accent',
+  'acc-fg': 'accent-text',
+  bad: 'danger',
 };
 
-/** Token reference: --ap-* first, then the shipped --apds-* theme, then a literal. */
-export function tk(name: keyof typeof FALLBACK | string): string {
-  return `var(--ap-${name}, var(--apds-${name}))`;
+/** Token reference by short role name (panel, line, fg, mute, acc ...), resolved to the canonical --ap-* token. */
+export function tk(name: string): string {
+  return `var(--ap-${ROLE[name] ?? name})`;
 }
 
 export const frosted: CSSProperties = {
@@ -55,7 +52,7 @@ export function Btn({ icon, primary, pressed, children, style, ...rest }: BtnPro
         minHeight: 36,
         minWidth: 36,
         justifyContent: 'center',
-        borderRadius: 'var(--ap-radius-sm, var(--ap-radius-sm))',
+        borderRadius: 'var(--ap-radius-sm)',
         border: `1px solid ${on ? 'transparent' : tk('line')}`,
         background: on ? tk('acc') : 'transparent',
         color: on ? tk('acc-fg') : tk('fg'),

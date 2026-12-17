@@ -1,5 +1,5 @@
 import { BatteryLeaf, PerformanceSettings } from '@apds/adaptive';
-import { useTheme } from '@apds/ui';
+import { useTheme } from '@apds/tokens';
 import {
   Bug,
   Database,
@@ -96,14 +96,14 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
               <Btn
                 icon={<Sun size={16} />}
                 label={t('themeLight')}
-                aria-pressed={theme.theme === 'light'}
-                onClick={() => theme.set('light')}
+                aria-pressed={theme.resolvedMode === 'light'}
+                onClick={() => theme.setMode('light')}
               />
               <Btn
                 icon={<Moon size={16} />}
                 label={t('themeDark')}
-                aria-pressed={theme.theme === 'dark'}
-                onClick={() => theme.set('dark')}
+                aria-pressed={theme.resolvedMode === 'dark'}
+                onClick={() => theme.setMode('dark')}
               />
             </fieldset>
           </Row>

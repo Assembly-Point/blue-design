@@ -1,9 +1,12 @@
 import { EconomyButton } from '@apds/adaptive';
+import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { ToastHost } from '@apds/feedback';
-import { Button, CommandPalette, cn, openCommandPalette, ThemeToggle } from '@apds/ui';
+import { LanguageSwitcher } from '@apds/i18n';
+import { Button, cn, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { ExternalLink, Menu, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { useSiteT } from './i18n';
 import { NAV } from './nav';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
@@ -14,6 +17,7 @@ export function Layout() {
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const drawer = useRef<HTMLElement>(null);
+  const t = useSiteT();
 
   useEffect(() => {
     setOpen(false);
@@ -63,17 +67,17 @@ export function Layout() {
     };
   }, [open]);
 
-  const commands = [
+  const commands: PaletteItem[] = [
     ...NAV.map(({ to, label, Icon }) => ({
       id: to,
       label,
-      icon: <Icon className="size-4" />,
+      icon: Icon,
       run: () => void navigate({ to }),
     })),
     {
       id: 'demo',
-      label: 'Open the demo app',
-      icon: <ExternalLink className="size-4" />,
+      label: t('demo.open'),
+      icon: ExternalLink,
       run: () => window.location.assign('/design/demo/'),
     },
   ];
@@ -85,7 +89,7 @@ export function Layout() {
           id="site-menu"
           variant="ghost"
           icon={open ? <X className="size-4" /> : <Menu className="size-4" />}
-          aria-label={open ? 'Close the menu' : 'Menu'}
+          aria-label={open ? t('menu.close') : t('menu.open')}
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen((o) => !o)}
@@ -98,10 +102,11 @@ export function Layout() {
           <Button
             variant="ghost"
             icon={<Search className="size-4" />}
-            aria-label="Search pages"
+            aria-label={t('search.open')}
             onClick={openCommandPalette}
           />
           <EconomyButton />
+          <LanguageSwitcher variant="toggle" />
           <ThemeToggle />
         </span>
       </header>
@@ -109,7 +114,7 @@ export function Layout() {
         <button
           type="button"
           tabIndex={-1}
-          aria-label="Close the menu"
+          aria-label={t('menu.close')}
           className="fixed inset-0 z-10 cursor-default border-0 bg-black/50 backdrop-blur-[2px] md:hidden"
           onClick={() => {
             setOpen(false);
@@ -120,7 +125,7 @@ export function Layout() {
       <nav
         id="site-nav"
         ref={drawer}
-        aria-label="Wiki pages"
+        aria-label={t('menu.label')}
         className={cn(
           'fixed bottom-0 left-0 z-20 flex w-64 flex-col gap-0.5 overflow-auto border-r border-line bg-panel p-3 transition-transform',
           'top-(--ap-bar) md:static md:top-auto md:translate-x-0',
@@ -146,18 +151,19 @@ export function Layout() {
           className="flex items-center gap-2.5 rounded-apds-sm px-2.5 py-2 text-fg no-underline transition-colors hover:bg-fg/10"
         >
           <ExternalLink className="size-4" aria-hidden />
-          Demo
+          {t('demo.label')}
         </a>
         <div className="mt-auto hidden items-center gap-1.5 px-1.5 pt-3 md:flex">
           <ThemeToggle />
           <EconomyButton />
+          <LanguageSwitcher variant="toggle" />
           <button
             type="button"
             onClick={openCommandPalette}
             className="flex cursor-pointer items-center gap-1.5 rounded-apds-sm border-0 bg-transparent px-2 py-1.5 text-xs text-mute hover:bg-fg/10"
           >
             <Search className="size-3.5" aria-hidden />
-            Search
+            {t('search.label')}
             <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
           </button>
         </div>
@@ -170,7 +176,7 @@ export function Layout() {
           <Outlet />
         </div>
       </main>
-      <CommandPalette commands={commands} placeholder="Go to a page" />
+      <PaletteHost items={commands} placeholder={t('search.placeholder')} />
       <ToastHost />
     </div>
   );

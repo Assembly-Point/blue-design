@@ -1,4 +1,4 @@
-import { fuzzySearch } from '@apds/ui';
+import { rank } from '@apds/commands';
 
 export const SECTION_IDS = [
   'appearance',
@@ -50,5 +50,5 @@ export interface SettingEntry {
 /** Fuzzy search over setting labels and keywords. Empty query returns everything in order. */
 export function searchSettings(index: readonly SettingEntry[], query: string): SettingEntry[] {
   if (!query.trim()) return [...index];
-  return fuzzySearch(index, query, (e) => `${e.label} ${e.keywords ?? ''}`).map((r) => r.item);
+  return rank(index, query, (e) => `${e.label} ${e.keywords ?? ''}`).map((r) => r.item);
 }

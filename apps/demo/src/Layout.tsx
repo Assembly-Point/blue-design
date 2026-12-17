@@ -1,13 +1,8 @@
 import { EconomyButton } from '@apds/adaptive';
+import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { announce, NotificationBell, ToastHost } from '@apds/feedback';
-import {
-  Button,
-  type Command,
-  CommandPalette,
-  openCommandPalette,
-  ThemeToggle,
-  useTheme,
-} from '@apds/ui';
+import { BlueLightFilter, useTheme } from '@apds/tokens';
+import { Button, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate } from '@tanstack/react-router';
 import {
   Bell,
@@ -24,38 +19,43 @@ import { itemsStore } from './store';
 
 export function Layout() {
   const navigate = useNavigate();
-  const toggleTheme = useTheme((s) => s.toggle);
+  const { resolvedMode, setMode } = useTheme();
 
-  const commands: Command[] = [
+  const commands: PaletteItem[] = [
     {
       id: 'components',
       label: 'Go to components',
-      icon: <Shapes className="size-4" />,
+      icon: Shapes,
       run: () => void navigate({ to: '/' }),
     },
     {
       id: 'sync',
       label: 'Go to offline list',
-      icon: <ListChecks className="size-4" />,
+      icon: ListChecks,
       run: () => void navigate({ to: '/sync' }),
     },
     {
       id: 'assistant',
       label: 'Go to assistant',
-      icon: <Sparkles className="size-4" />,
+      icon: Sparkles,
       run: () => void navigate({ to: '/assistant' }),
     },
     {
       id: 'audio',
       label: 'Go to audio',
-      icon: <Volume2 className="size-4" />,
+      icon: Volume2,
       run: () => void navigate({ to: '/audio' }),
     },
-    { id: 'theme', label: 'Toggle theme', icon: <Moon className="size-4" />, run: toggleTheme },
+    {
+      id: 'theme',
+      label: 'Toggle theme',
+      icon: Moon,
+      run: () => setMode(resolvedMode === 'dark' ? 'light' : 'dark'),
+    },
     {
       id: 'offline',
       label: 'Toggle offline mode',
-      icon: <WifiOff className="size-4" />,
+      icon: WifiOff,
       run: () => {
         const s = itemsStore.getState();
         s.setOnline(!s.online);
@@ -64,13 +64,13 @@ export function Layout() {
     {
       id: 'toast',
       label: 'Show a notification',
-      icon: <Bell className="size-4" />,
+      icon: Bell,
       run: () => announce({ level: 'success', title: 'Hello from the palette', source: 'Palette' }),
     },
     {
       id: 'wiki',
       label: 'Open the wiki',
-      icon: <BookOpen className="size-4" />,
+      icon: BookOpen,
       run: () => window.location.assign('/design/'),
     },
   ];
@@ -124,8 +124,9 @@ export function Layout() {
       <main className="flex-1">
         <Outlet />
       </main>
-      <CommandPalette commands={commands} />
+      <PaletteHost items={commands} />
       <ToastHost />
+      <BlueLightFilter />
     </div>
   );
 }

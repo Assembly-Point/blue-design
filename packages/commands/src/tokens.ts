@@ -1,20 +1,20 @@
 import type { CSSProperties } from 'react';
 
-const v = (name: string, fallback: string) => `var(--ap-${name}, var(--apds-${name}, ${fallback}))`;
+const v = (name: string, fallback: string) => `var(--ap-${name}, ${fallback})`;
 
-/** Design tokens with fallbacks: --ap-* first, then the APDS theme, then a literal. */
+/** Canonical --ap-* tokens; the literal only keeps the palette usable when tokens.css is not loaded. */
 export const T = {
   bg: v('bg', '#0d1117'),
-  panel: v('panel', '#151b23'),
-  line: v('line', '#262e38'),
-  fg: v('fg', '#e6edf3'),
-  mute: v('mute', '#8b949e'),
-  acc: v('acc', '#2f81f7'),
-  accFg: v('acc-fg', '#ffffff'),
-  bad: v('bad', '#f85149'),
-  radius: v('radius', '10px'),
+  panel: v('surface', '#151b23'),
+  line: v('border', '#262e38'),
+  fg: v('text', '#e6edf3'),
+  mute: v('text-muted', '#8b949e'),
+  acc: v('accent', '#2f81f7'),
+  accFg: v('accent-text', '#ffffff'),
+  bad: v('danger', '#f85149'),
+  radius: v('radius-md', '10px'),
   radiusSm: v('radius-sm', '8px'),
-  fast: v('fast', '120ms'),
+  fast: v('dur-fast', '120ms'),
 };
 
 export const font: CSSProperties = {

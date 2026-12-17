@@ -8,21 +8,15 @@ export {
   backdropVars,
   useBackdrop,
 } from './backdrop';
-export {
-  type Command,
-  CommandPalette,
-  type CommandPaletteProps,
-  openCommandPalette,
-} from './CommandPalette';
 export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
 export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
-export { type FuzzyMatch, type FuzzyResult, fuzzyMatch, fuzzySearch } from './fuzzy';
 export { Glass } from './Glass';
 export { Input, type InputProps } from './Input';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
 export { MagicOutline, type MagicOutlineProps } from './MagicOutline';
 export { ripple, sparkleBurst } from './ripple';
+export { Slider, type SliderProps } from './Slider';
 export {
   SPINNER_CURSOR,
   SPINNER_KINDS,
@@ -34,5 +28,4 @@ export {
 export { SpinnerGallery } from './SpinnerGallery';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { ThemeToggle } from './ThemeToggle';
-export { type Notice, notify, Toaster, type ToastKind, useNotifications } from './Toast';
-export { initTheme, type Theme, useTheme } from './theme';
+export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';

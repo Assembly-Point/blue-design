@@ -1,4 +1,5 @@
-import { Button, fuzzySearch } from '@apds/ui';
+import { rank } from '@apds/commands';
+import { Button } from '@apds/ui';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { Compass } from 'lucide-react';
 import { NAV } from './nav';
@@ -7,7 +8,7 @@ import { NAV } from './nav';
 export function NotFound() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const wanted = path.replace(/^\/+/, '');
-  const guesses = wanted ? fuzzySearch(NAV, wanted, (n) => n.label).slice(0, 3) : [];
+  const guesses = wanted ? rank(NAV, wanted, (n) => n.label).slice(0, 3) : [];
   const list = guesses.length ? guesses.map((g) => g.item) : NAV;
 
   return (

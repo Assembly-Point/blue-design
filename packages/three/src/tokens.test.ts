@@ -18,7 +18,7 @@ describe('parseColor', () => {
 });
 
 describe('readTokens', () => {
-  it('reads --apds-* and normalises to hex', () => {
+  it('reads --ap-* and normalises to hex', () => {
     const vars: Record<string, string> = {
       '--ap-accent': ' rgb(255, 0, 0) ',
       '--ap-bg': '#ffffff',
@@ -27,10 +27,6 @@ describe('readTokens', () => {
     expect(t.acc).toBe('#ff0000');
     expect(t.dark).toBe(false);
     expect(t.fg).toBe(TOKEN_DEFAULTS.fg);
-  });
-  it('falls back to the legacy --ap-* names', () => {
-    const t = readTokens((n) => (n === '--ap-accent' ? '#00ff00' : ''));
-    expect(t.acc).toBe('#00ff00');
   });
   it('ignores unparsable values and detects dark backgrounds', () => {
     const t = readTokens((n) => (n === '--ap-bg' ? '#101010' : n === '--ap-accent' ? 'nope' : ''));

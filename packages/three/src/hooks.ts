@@ -34,7 +34,7 @@ export function useSceneTokens(): SceneTokens {
     const mo = new MutationObserver(read);
     mo.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme', 'data-skin', 'class', 'style'],
+      attributeFilter: ['data-mode', 'data-skin', 'class', 'style'],
     });
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     mq.addEventListener('change', read);

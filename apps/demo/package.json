@@ -9,9 +9,12 @@
   },
   "dependencies": {
     "@apds/adaptive": "*",
+    "@apds/commands": "*",
     "@apds/audio": "*",
     "@apds/core": "*",
     "@apds/feedback": "*",
+    "@apds/i18n": "*",
+    "@apds/tokens": "*",
     "@apds/three": "*",
     "@apds/ui": "*",
     "@react-three/drei": "^10.7.9",

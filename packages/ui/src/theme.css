@@ -1,57 +1,52 @@
-/* APDS design tokens. Import after tailwindcss: @import "@apds/ui/theme.css"; */
+/* APDS theme for Tailwind apps. Import after tailwindcss: @import "@apds/ui/theme.css";
+   The colours, radii, motion and fonts live in @apds/tokens (--ap-*); this file only maps them to
+   Tailwind classes (bg-panel, text-mute, border-line, text-acc ...) and keeps the deprecated aliases. */
+@import "@apds/tokens/tokens.css";
+@import "@apds/tokens/skins.css";
 @import "./spinners.css";
-:root {
-  --apds-bg: #0d1117;
-  --apds-panel: #151b23;
-  --apds-line: #262e38;
-  --apds-fg: #e6edf3;
-  --apds-mute: #8b949e;
-  --apds-acc: #2f81f7;
-  --apds-acc-fg: #ffffff;
-  --apds-ok: #3fb950;
-  --apds-warn: #d29922;
-  --apds-bad: #f85149;
-  --apds-radius: 10px;
-  --apds-radius-sm: 8px;
-  --apds-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --apds-fast: 120ms;
-  --apds-normal: 220ms;
-  color-scheme: dark;
-}
 
-:root[data-theme="light"] {
-  --apds-bg: #ffffff;
-  --apds-panel: #f6f8fa;
-  --apds-line: #d8dee4;
-  --apds-fg: #1f2328;
-  --apds-mute: #656d76;
-  --apds-acc: #0969da;
-  --apds-ok: #1a7f37;
-  --apds-warn: #9a6700;
-  --apds-bad: #cf222e;
-  color-scheme: light;
+/* apds-alias:start
+   DEPRECATED: the --apds-* names are aliases of --ap-* and will be removed on 2027-03-01.
+   Do not use them in new code; scripts/check-tokens.mjs fails on any use outside this block. */
+:root {
+  --apds-bg: var(--ap-bg);
+  --apds-panel: var(--ap-surface);
+  --apds-line: var(--ap-border);
+  --apds-fg: var(--ap-text);
+  --apds-mute: var(--ap-text-muted);
+  --apds-acc: var(--ap-accent);
+  --apds-acc-fg: var(--ap-accent-text);
+  --apds-ok: var(--ap-ok);
+  --apds-warn: var(--ap-warn);
+  --apds-bad: var(--ap-danger);
+  --apds-radius: var(--ap-radius-md);
+  --apds-radius-sm: var(--ap-radius-sm);
+  --apds-ease: var(--ap-ease);
+  --apds-fast: var(--ap-dur-fast);
+  --apds-normal: var(--ap-dur);
 }
+/* apds-alias:end */
 
 @theme inline {
-  --color-bg: var(--apds-bg);
-  --color-panel: var(--apds-panel);
-  --color-line: var(--apds-line);
-  --color-fg: var(--apds-fg);
-  --color-mute: var(--apds-mute);
-  --color-acc: var(--apds-acc);
-  --color-acc-fg: var(--apds-acc-fg);
-  --color-ok: var(--apds-ok);
-  --color-warn: var(--apds-warn);
-  --color-bad: var(--apds-bad);
-  --radius-apds: var(--apds-radius);
-  --radius-apds-sm: var(--apds-radius-sm);
-  --font-sans: "Lexend Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-bg: var(--ap-bg);
+  --color-panel: var(--ap-surface);
+  --color-line: var(--ap-border);
+  --color-fg: var(--ap-text);
+  --color-mute: var(--ap-text-muted);
+  --color-acc: var(--ap-accent);
+  --color-acc-fg: var(--ap-accent-text);
+  --color-ok: var(--ap-ok);
+  --color-warn: var(--ap-warn);
+  --color-bad: var(--ap-danger);
+  --radius-apds: var(--ap-radius-md);
+  --radius-apds-sm: var(--ap-radius-sm);
+  --font-sans: var(--ap-font);
 }
 
 html,
 body {
   background: var(--apds-bg);
-  color: var(--apds-fg);
+  color: var(--ap-text);
   font-family: var(--font-sans);
 }
 
@@ -64,9 +59,9 @@ body {
 
 /* Popup backdrop: blur and darkness come from two variables the user can change (see backdrop.tsx). */
 .apds-dialog::backdrop {
-  background: rgb(0 0 0 / var(--apds-backdrop-dim, 0.5));
-  backdrop-filter: blur(var(--apds-backdrop-blur, 4px));
-  -webkit-backdrop-filter: blur(var(--apds-backdrop-blur, 4px));
+  background: rgb(0 0 0 / var(--ap-backdrop-dim));
+  backdrop-filter: blur(var(--ap-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--ap-backdrop-blur));
 }
 
 /* Themed range slider: filled part in the accent colour, track and thumb from tokens. */
@@ -77,8 +72,8 @@ body {
   border-radius: 999px;
   background: linear-gradient(
     to right,
-    var(--apds-acc) var(--p, 50%),
-    var(--apds-line) var(--p, 50%)
+    var(--ap-accent) var(--p, 50%),
+    var(--ap-border) var(--p, 50%)
   );
   cursor: pointer;
 }
@@ -87,17 +82,17 @@ body {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--apds-fg);
-  border: 2px solid var(--apds-acc);
+  background: var(--ap-text);
+  border: 2px solid var(--ap-accent);
 }
 .apds-range::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--apds-fg);
-  border: 2px solid var(--apds-acc);
+  background: var(--ap-text);
+  border: 2px solid var(--ap-accent);
 }
 .apds-range:focus-visible {
-  outline: 2px solid var(--apds-acc);
+  outline: 2px solid var(--ap-accent);
   outline-offset: 4px;
 }
