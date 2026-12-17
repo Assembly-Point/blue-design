@@ -164,3 +164,17 @@ describe('find-hardcoded scan', () => {
     expect(hits).toEqual(['1:title', '1:text', '2:placeholder']);
   });
 });
+
+describe('missing keys', () => {
+  it('falls back to the other language and reports once per key and language', async () => {
+    const { setMissingKeyHandler } = await import('./messages');
+    const seen: string[] = [];
+    setMissingKeyHandler(({ key, locale, fallback }) => seen.push(`${locale}:${key}:${fallback}`));
+    const m = { fr: { a: 'Un' }, en: {} } as unknown as Parameters<typeof translate>[0];
+    expect(translate(m, 'en', 'a')).toBe('Un');
+    expect(translate(m, 'en', 'a')).toBe('Un');
+    expect(translate(m, 'en', 'zzz')).toBe('zzz');
+    expect(seen).toEqual(['en:a:other', 'en:zzz:key']);
+    setMissingKeyHandler(undefined);
+  });
+});

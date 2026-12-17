@@ -9,7 +9,7 @@ import {
   PushDemo,
   SheetDemo,
   ToastDemo,
-} from './Demos';
+} from './demos';
 
 export type VariantMeta = {
   id: string;

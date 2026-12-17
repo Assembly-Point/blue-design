@@ -27,4 +27,4 @@ export {
   setMissingKeyHandler,
   translate,
 } from './messages';
-export { defineNested, type NestedMessages, type Tree } from './nested';
+export { defineNested, type MessageTree, type NestedMessages } from './nested';

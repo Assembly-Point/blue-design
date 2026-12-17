@@ -1,3 +1,4 @@
+import { defineNested } from '@apds/i18n/core';
 import type { StepDef } from './model';
 
 export type OnboardingLang = 'fr' | 'en';
@@ -6,7 +7,7 @@ export type OnboardingLang = 'fr' | 'en';
 export const ONBOARDING_STEP_IDS = ['welcome', 'language', 'theme', 'tour'] as const;
 export type OnboardingStepId = (typeof ONBOARDING_STEP_IDS)[number];
 
-const copy: Record<OnboardingLang, Record<OnboardingStepId, { title: string; body: string }>> = {
+const copy = defineNested('systems.onboardingSteps', {
   fr: {
     welcome: {
       title: 'Bienvenue',
@@ -43,10 +44,10 @@ const copy: Record<OnboardingLang, Record<OnboardingStepId, { title: string; bod
       body: 'Menu, search and settings are always reachable from the top of the screen.',
     },
   },
-};
+});
 
 /** Step definitions in display order, with the copy for one language. */
 export function onboardingSteps(lang: OnboardingLang): StepDef[] {
-  const c = copy[lang] ?? copy.en;
+  const c = copy.at(lang);
   return ONBOARDING_STEP_IDS.map((id) => ({ id, title: c[id].title, body: c[id].body }));
 }

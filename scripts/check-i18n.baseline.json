@@ -1,0 +1,7 @@
+{
+  "packages/charts/src/ForceGraph.tsx": 1,
+  "packages/charts/src/GraphicsQuality.tsx": 5,
+  "packages/charts/src/NodeEditor.tsx": 8,
+  "packages/charts/src/PerfPanel.tsx": 13,
+  "packages/three/src/Viewport3D.tsx": 4
+}

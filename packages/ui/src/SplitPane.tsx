@@ -14,6 +14,7 @@
  * under a stable id, so give each split a fixed, unique id. The panes stack on phones.
  */
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { useUiT } from './catalog';
 import { cn } from './cn';
 
 export interface SplitPaneProps {
@@ -48,6 +49,7 @@ export function SplitPane({
   max = 80,
   className,
 }: SplitPaneProps) {
+  const t = useUiT();
   const [size, setSize] = useState(() => {
     try {
       const saved = Number(localStorage.getItem(KEY(id)));
@@ -90,7 +92,7 @@ export function SplitPane({
       <div
         role="separator"
         aria-orientation="vertical"
-        aria-label="Resize panels"
+        aria-label={t('resizePanels')}
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={Math.round(size)}

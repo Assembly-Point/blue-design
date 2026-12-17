@@ -9,9 +9,9 @@
 import type { Locale } from './locale';
 import { type Messages, registerCatalog } from './messages';
 
-export type Tree = { [key: string]: string | Tree };
+export type MessageTree = { [key: string]: string | MessageTree };
 
-function flatten(tree: Tree, prefix = ''): Record<string, string> {
+function flatten(tree: MessageTree, prefix = ''): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(tree)) {
     const key = prefix ? `${prefix}.${k}` : k;
@@ -21,25 +21,25 @@ function flatten(tree: Tree, prefix = ''): Record<string, string> {
   return out;
 }
 
-function unflatten(flat: Record<string, string>): Tree {
-  const root: Tree = {};
+function unflatten(flat: Record<string, string>): MessageTree {
+  const root: MessageTree = {};
   for (const [key, text] of Object.entries(flat)) {
     const parts = key.split('.');
     let node = root;
-    for (const p of parts.slice(0, -1)) node = (node[p] ??= {}) as Tree;
+    for (const p of parts.slice(0, -1)) node = (node[p] ??= {}) as MessageTree;
     node[parts[parts.length - 1] as string] = text;
   }
   return root;
 }
 
-export interface NestedMessages<T extends Tree> {
+export interface NestedMessages<T extends MessageTree> {
   messages: Messages;
   /** The strings of one language as the original tree. */
   at: (locale: Locale) => T;
 }
 
 /** Register a tree of strings in both languages; French is the source and English has its shape. */
-export function defineNested<T extends Tree>(
+export function defineNested<T extends MessageTree>(
   name: string,
   tables: { fr: T; en: T },
 ): NestedMessages<T> {

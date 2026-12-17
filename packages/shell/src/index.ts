@@ -10,7 +10,7 @@ export {
 export { type Bus, MixerList, type MixerProps, MixerStrips, useMixer } from './AudioMixer';
 export { type BlogPost, buildRss, type FeedOptions, sortPosts } from './blog';
 export { CiPill, useCiRun } from './CiPill';
-export { type MsgKey, shellMessages, useT } from './catalog';
+export { shellMessages, useT } from './catalog';
 export {
   type CiFetcher,
   type CiRun,
