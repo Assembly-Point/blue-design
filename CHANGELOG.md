@@ -55,6 +55,13 @@
 - Copy to clipboard demo: the Copy button now lines up with the text field.
 ## 2026-12-17
 
+- The home page is now a shelf of live components (button pearl toggle, outline, shimmer, glass, popup, menu, particles), like shadcn/ui.
+  fr: La page d’accueil est maintenant une vitrine de composants vivants (bouton perlé, contour, scintillement, verre, fenêtre, menu, particules), comme shadcn/ui.
+- Particles have their own page (/particles). Fireflies are tiny and blink, bubbles look like bubbles, embers are small glows, balloons and streamers are smaller.
+  fr: Les particules ont leur propre page (/particules). Les lucioles sont minuscules et clignotent, les bulles ressemblent à des bulles, les braises sont de petites lueurs, ballons et serpentins sont plus petits.
+- The magic page is gone. Its parts are now general: pearl is a prop on any button, the outline wraps any field, shimmer is an element, and liquid glass is the glass theme.
+  fr: La page magie a disparu. Ses éléments sont maintenant généraux : le perlé est une option de tout bouton, le contour entoure tout champ, le scintillement est un élément, et le verre liquide est un thème.
+
 - Every text in the app now has a clear key like Menu.Settings.Audio.Volume.Title, kept in a catalog next to its module, and a test checks the naming.
   fr: Chaque texte de l’app a maintenant une clé claire, comme Menu.Settings.Audio.Volume.Title, rangée dans un catalogue à côté de son module, et un test vérifie le nommage.
 

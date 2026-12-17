@@ -23,11 +23,12 @@ import { demoRoutes } from './demo/routes';
 import { ALL_TOPICS, topicPath } from './docTopics';
 import { History } from './History';
 import { LabsSettingsPage } from './LabsSettings';
+import { Landing } from './Landing';
 import { Layout } from './Layout';
-import { Magic } from './Magic';
 import { Microphone } from './Microphone';
 import { NotFound } from './NotFound';
 import { OnboardingSettingsPage } from './Onboarding';
+import { ParticlesPage } from './Particles';
 import { Components, Elements } from './pages';
 import { Roadmap } from './Roadmap';
 import { SectionPage } from './SectionPage';
@@ -43,10 +44,10 @@ const page = (path: string, component: () => React.JSX.Element) =>
   createRoute({ getParentRoute: () => rootRoute, path, component });
 
 const routeTree = rootRoute.addChildren([
-  page('/', Elements),
+  page('/', Landing),
   page('/elements', Elements),
   page('/components', Components),
-  page('/magic', Magic),
+  page('/particles', ParticlesPage),
   page('/audio', Audio),
   page('/audio/microphone', Microphone),
   page('/roadmap', Roadmap),

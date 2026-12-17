@@ -16,7 +16,7 @@ const ALIAS_FILE = 'packages/ui/src/theme.css';
 // Hex colours are fine where the colour IS the content: 3D scenes, the rainbow canvas outline, demo data.
 const HEX_ALLOW = [
   /^packages\/three\/src\//,
-  /^packages\/ui\/src\/MagicOutline\.tsx$/,
+  /^packages\/ui\/src\/Outline\.tsx$/,
   /^packages\/data\/src\/(demos|Inspector)\.tsx$/,
 ];
 const files = [];

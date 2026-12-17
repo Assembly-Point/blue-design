@@ -2003,7 +2003,7 @@
    "t": "Particles: weather and occasion effects",
    "s": "done",
    "package": "packages/adaptive",
-   "demoRoute": "/magic",
+   "demoRoute": "/particles",
    "testFile": "packages/adaptive/src/particleQuality.test.ts"
   },
   {
