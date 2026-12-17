@@ -1,5 +1,8 @@
 import { cn } from '@apds/ui';
 import { Check, Minus, X } from 'lucide-react';
+import { Antd } from './demos/Antd';
+import { MoreComponents } from './demos/MoreComponents';
+import { Mui } from './demos/Mui';
 import { LiveDemos } from './LiveDemos';
 
 type Level = 'yes' | 'part' | 'no';
@@ -135,6 +138,9 @@ export function Comparisons() {
       </p>
 
       <LiveDemos />
+      <MoreComponents />
+      <Mui />
+      <Antd />
 
       <h2 className="mb-2 mt-9 text-xl font-semibold">When to pick which</h2>
       <ul className="m-0 list-none p-0">

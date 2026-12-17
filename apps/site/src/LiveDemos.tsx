@@ -1,32 +1,11 @@
 import { Button, Dialog, Dropdown, Input, Slider } from '@apds/ui';
 import { Copy, Pencil, Plus, Save, Trash2 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { Pair as BasePair } from './demos/Pair';
 import './shadcn-look.css';
 
 function Pair({ title, apds, shadcn }: { title: string; apds: ReactNode; shadcn: ReactNode }) {
-  return (
-    <section className="mb-6">
-      <h3 className="m-0 mb-2 text-base font-semibold">{title}</h3>
-      <div className="grid gap-3 md:grid-cols-2">
-        <div className="rounded-lg border border-line bg-bg p-4">
-          <div className="mb-3 text-xs font-medium uppercase tracking-wide text-mute">APDS</div>
-          {apds}
-        </div>
-        <div
-          className="sh rounded-lg border border-line p-4"
-          style={{ background: 'var(--sh-bg)' }}
-        >
-          <div
-            className="mb-3 text-xs font-medium uppercase tracking-wide"
-            style={{ color: 'var(--sh-mute)' }}
-          >
-            shadcn/ui
-          </div>
-          {shadcn}
-        </div>
-      </div>
-    </section>
-  );
+  return <BasePair title={title} apds={apds} other={shadcn} name="shadcn/ui" themeClass="sh" />;
 }
 
 function ShMenu() {
