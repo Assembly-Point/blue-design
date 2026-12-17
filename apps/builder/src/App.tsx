@@ -11,6 +11,7 @@
  */
 
 import { BuildBanner } from '@apds/shell';
+import { Footer } from '@apds/ui';
 import { Info, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Canvas } from './Canvas';
@@ -145,6 +146,11 @@ export function App() {
       <aside className="ab-right">
         <Inspector />
       </aside>
+      <Footer
+        className="ab-footer"
+        healthUrl="/design/api/health"
+        commitUrl="https://github.com/AldeRoberge/apds/commit/"
+      />
       {menu && <ContextMenu menu={menu} onClose={closeMenu} />}
       {notice && (
         <div className="ab-notice" role="status">
