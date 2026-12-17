@@ -41,6 +41,8 @@ interface State {
   device: Device;
   clipboard: BNode | null;
   saved: 'idle' | 'saving' | 'saved' | 'error';
+  /** A short message for the toast under the canvas (what just happened). */
+  notice: string | null;
   lastCoalesce: { key: string; at: number } | null;
 
   commit: (next: Project, coalesceKey?: string) => void;
@@ -55,6 +57,8 @@ interface State {
   remove: (id: string) => void;
   duplicate: (id: string) => void;
   copy: (id: string) => void;
+  cut: (id: string) => void;
+  say: (msg: string | null) => void;
   paste: () => void;
   move: (id: string, parentId: string | null, index: number, pos?: Pos) => void;
   shift: (id: string, delta: number) => void;
@@ -80,6 +84,7 @@ export const useBuilder = create<State>()((set, get) => {
     device: 'desktop',
     clipboard: null,
     saved: 'idle',
+    notice: null,
     lastCoalesce: null,
 
     commit: (next, coalesceKey) => {
@@ -132,11 +137,29 @@ export const useBuilder = create<State>()((set, get) => {
         into = loc?.parent?.id ?? null;
         at = (loc?.index ?? 0) + 1;
       }
-      const node = { ...makeNode(type, { ...def.defaults }), pos: into === null ? pos : undefined };
+      // A click with no spot gets a cascading free position, so nothing lands stacked on the page top.
+      const top = get().project.root.length;
+      const spot = pos ?? { x: 48 + (top % 8) * 24, y: 48 + (top % 8) * 24 };
+      const node = {
+        ...makeNode(type, { ...def.defaults }),
+        pos: into === null ? spot : undefined,
+      };
       if (!node.pos) delete node.pos;
       edit((root) => insertNode(root, into, at, node));
       set({ selected: node.id });
+      const parent = into ? findNode(get().project.root, into) : null;
+      get().say(
+        `Added ${def.name} ${parent ? `inside ${parent.name || getComponent(parent.type)?.name}` : 'to the page'}`,
+      );
       return node.id;
+    },
+    say: (notice) => set({ notice }),
+    cut: (id) => {
+      const node = findNode(get().project.root, id);
+      if (!node) return;
+      set({ clipboard: cloneNode(node) });
+      get().remove(id);
+      get().say(`Cut ${node.name || getComponent(node.type)?.name || node.type}`);
     },
     remove: (id) => {
       edit((root) => removeNode(root, id));
@@ -152,7 +175,10 @@ export const useBuilder = create<State>()((set, get) => {
     },
     copy: (id) => {
       const n = findNode(get().project.root, id);
-      if (n) set({ clipboard: n });
+      if (n) {
+        set({ clipboard: n });
+        get().say(`Copied ${n.name || getComponent(n.type)?.name || n.type}`);
+      }
     },
     paste: () => {
       const { clipboard, selected, project } = get();
@@ -165,6 +191,7 @@ export const useBuilder = create<State>()((set, get) => {
       if (parentId !== null) delete copy.pos;
       edit((root) => insertNode(root, parentId, Number.MAX_SAFE_INTEGER, copy));
       set({ selected: copy.id });
+      get().say('Pasted');
     },
     move: (id, parentId, index, pos) => edit((root) => moveNode(root, id, parentId, index, pos)),
     shift: (id, delta) => edit((root) => shiftNode(root, id, delta)),

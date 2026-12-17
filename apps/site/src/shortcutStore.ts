@@ -6,6 +6,7 @@
  * Gotcha: matchesShortcut reads the store at call time, so a global listener never re-subscribes.
  * Ctrl and Cmd are the same key here (Cmd+K on a Mac), so one binding works on every system.
  */
+import { localAdapter } from '@apds/core/storage';
 import { useSyncExternalStore } from 'react';
 
 export type ShortcutAction = 'palette';
@@ -20,7 +21,7 @@ type Saved = Partial<Record<ShortcutAction, string>>;
 
 function readSaved(): Saved {
   try {
-    const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
+    const raw = localAdapter().getItem(STORAGE_KEY);
     const value: unknown = raw ? JSON.parse(raw) : {};
     return value && typeof value === 'object' ? (value as Saved) : {};
   } catch {
@@ -34,7 +35,7 @@ const subs = new Set<() => void>();
 function write(next: Saved): void {
   state = next;
   try {
-    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(next));
+    localAdapter().setItem(STORAGE_KEY, JSON.stringify(next));
   } catch {
     // Storage full or blocked: the binding still works for this visit.
   }

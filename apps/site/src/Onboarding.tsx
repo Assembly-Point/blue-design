@@ -10,6 +10,7 @@
  * Gotcha: language and theme are written by the shared LanguageSwitcher and ThemePicker, not here.
  * The progress is per browser, not per account.
  */
+import { localAdapter } from '@apds/core/storage';
 import { useLocale } from '@apds/i18n';
 import { ThemePicker } from '@apds/tokens';
 import { Button, LanguageSwitcher } from '@apds/ui';
@@ -28,7 +29,7 @@ interface Progress {
 
 function readProgress(): Progress {
   try {
-    const raw = window.localStorage.getItem(KEY);
+    const raw = localAdapter().getItem(KEY);
     if (raw) {
       const p = JSON.parse(raw) as Partial<Progress>;
       if (typeof p.step === 'number' && typeof p.done === 'boolean') {
@@ -43,7 +44,7 @@ function readProgress(): Progress {
 
 function writeProgress(p: Progress) {
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(p));
+    localAdapter().setItem(KEY, JSON.stringify(p));
   } catch {
     // Private mode: the flow still works for this visit.
   }
@@ -73,11 +74,12 @@ function OnboardingCard() {
   const lang = locale === 'en' ? 'en' : 'fr';
   const { p, next, skip } = useOnboarding();
   const last = p.step >= LAST_STEP;
-  const title = [
+  const titles = [
     'Site.Onboarding.Welcome.Title',
     'Site.Onboarding.Theme.Title',
     'Site.Onboarding.Tour.Title',
-  ][p.step];
+  ] as const;
+  const title = titles[p.step] ?? titles[0];
   return (
     <section
       aria-labelledby="onboarding-title"

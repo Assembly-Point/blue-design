@@ -69,7 +69,7 @@ export function ExportAllDialog({
 /** The exact names DeleteAllDialog will erase: databases (targets plus registered ones) and key prefixes. */
 export function willRemove(t: WipeTargets): string[] {
   const dbs = [...t.databases, ...listDatabases().map((d) => d.name)];
-  const keys = t.localKeyPrefixes.map((p) => `localStorage: ${p}*`);
+  const keys = t.localKeyPrefixes.map((p) => `Local: ${p}*`);
   return [...new Set([...dbs.map((d) => `IndexedDB: ${d}`), ...keys])];
 }
 

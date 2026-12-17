@@ -1,162 +1,95 @@
 /**
- * Layers.tsx: the layer tree on the left, a list of every node on the page in stacking order.
+ * Layers.tsx: the page hierarchy, shown with the shared Tree (layers variant) from @apds/data.
  *
- * Where it lives: apps/builder/src, the left column of App.tsx, above the Palette.
- * Problem: on a busy page the Canvas hides nodes, overlaps them or puts them out of reach. The
- * layer tree gives a second, text-based way to find, select, reorder and reparent them.
- * What it does: draws the project as nested rows with an expand arrow for containers, a hide and
- * a lock toggle, and a rename. Rows are drag sources and drop targets (NODE_MIME), and a right
- * click opens the same ContextMenu as the Canvas.
- * Gotcha: a locked node can still be selected and renamed, but the Canvas will not move it.
+ * Where it lives: apps/builder/src, the top of the right column, above the Inspector.
+ * Problem: the designer must see what is on the page, what is inside what, and reorder it without
+ * leaving the panel. A home-made list drifted from the rest of APDS, so this reuses the shared Tree.
+ * What it does: turns the page tree (BNode) into the flat list Tree wants, and turns every change
+ * (drag to reorder or nest, eye, lock) back into a new page tree committed through the store, so
+ * undo and redo cover it. Selection is shared with the canvas. Right click opens the context menu.
+ * Gotcha: a node dropped inside something that is not a container is refused, and a node moved
+ * under a parent loses its free position (only top-level nodes are positioned freely).
  */
-import {
-  ChevronDown,
-  ChevronRight,
-  Eye,
-  EyeOff,
-  Layers as LayersIcon,
-  Lock,
-  LockOpen,
-} from 'lucide-react';
-import { useState } from 'react';
-import { NODE_MIME } from './Canvas';
-import { type BNode, contains, findNode, locate } from './model';
+import { Tree, type TreeNode } from '@apds/data';
+import { Layers as LayersIcon } from 'lucide-react';
+import { useMemo } from 'react';
+import type { BNode } from './model';
 import { getComponent } from './registry';
 import { useBuilder } from './store';
 
-type Zone = 'before' | 'inside' | 'after';
+const label = (n: BNode) => n.name || getComponent(n.type)?.name || n.type;
 
-interface RowProps {
-  node: BNode;
-  depth: number;
-  onMenu: (id: string, x: number, y: number) => void;
+function flatten(nodes: BNode[], parentId: string | null, out: TreeNode[] = []): TreeNode[] {
+  for (const n of nodes) {
+    out.push({ id: n.id, parentId, label: label(n), hidden: n.hidden, locked: n.locked });
+    flatten(n.children, n.id, out);
+  }
+  return out;
 }
 
-function Row({ node, depth, onMenu }: RowProps) {
-  const { selected, select, patchNode } = useBuilder();
-  const [open, setOpen] = useState(true);
-  const [zone, setZone] = useState<Zone | null>(null);
-  const def = getComponent(node.type);
-  const label = node.name || def?.name || node.type;
-  const hasKids = node.children.length > 0;
-
-  const zoneOf = (e: React.DragEvent): Zone => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const t = (e.clientY - r.top) / r.height;
-    if (def?.container && t > 0.3 && t < 0.7) return 'inside';
-    return t < 0.5 ? 'before' : 'after';
+/** Rebuilds the page tree from the flat list, keeping every node's own data. Null when a drop is invalid. */
+function rebuild(flat: TreeNode[], root: BNode[]): BNode[] | null {
+  const byId = new Map<string, BNode>();
+  const index = (ns: BNode[]) => {
+    for (const n of ns) {
+      byId.set(n.id, n);
+      index(n.children);
+    }
   };
-
-  const onDrop = (e: React.DragEvent) => {
-    const id = e.dataTransfer.getData(NODE_MIME);
-    const z = zone;
-    setZone(null);
-    if (!id || !z || id === node.id) return;
-    e.preventDefault();
-    const st = useBuilder.getState();
-    const dragged = findNode(st.project.root, id);
-    if (!dragged || contains(dragged, node.id)) return;
-    if (z === 'inside') return st.move(id, node.id, Number.MAX_SAFE_INTEGER);
-    const loc = locate(st.project.root, node.id);
-    if (!loc) return;
-    const from = locate(st.project.root, id);
-    const sameParent = from?.parent?.id === loc.parent?.id;
-    let index = loc.index + (z === 'after' ? 1 : 0);
-    if (sameParent && from && from.index < index) index -= 1;
-    st.move(id, loc.parent?.id ?? null, index);
-  };
-
-  return (
-    <li>
-      <div
-        role="treeitem"
-        tabIndex={0}
-        aria-selected={selected === node.id}
-        onKeyDown={(e) => e.key === 'Enter' && select(node.id)}
-        className={`ab-row${selected === node.id ? ' is-selected' : ''}${zone ? ` drop-${zone}` : ''}`}
-        style={{ paddingLeft: 6 + depth * 14 }}
-        draggable
-        data-testid={`layer-${node.id}`}
-        onDragStart={(e) => e.dataTransfer.setData(NODE_MIME, node.id)}
-        onDragOver={(e) => {
-          if (!e.dataTransfer.types.includes(NODE_MIME)) return;
-          e.preventDefault();
-          setZone(zoneOf(e));
-        }}
-        onDragLeave={() => setZone(null)}
-        onDrop={onDrop}
-        onClick={() => select(node.id)}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          select(node.id);
-          onMenu(node.id, e.clientX, e.clientY);
-        }}
-      >
-        <button
-          type="button"
-          className="ab-icon-btn"
-          aria-label={open ? 'Collapse' : 'Expand'}
-          style={{ visibility: hasKids ? 'visible' : 'hidden' }}
-          onClick={(e) => {
-            e.stopPropagation();
-            setOpen(!open);
-          }}
-        >
-          {open ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
-        </button>
-        <span className="ab-row-label">{label}</span>
-        <button
-          type="button"
-          className="ab-icon-btn"
-          aria-label={node.hidden ? 'Show' : 'Hide'}
-          aria-pressed={!!node.hidden}
-          onClick={(e) => {
-            e.stopPropagation();
-            patchNode(node.id, { hidden: !node.hidden });
-          }}
-        >
-          {node.hidden ? <EyeOff size={14} aria-hidden /> : <Eye size={14} aria-hidden />}
-        </button>
-        <button
-          type="button"
-          className="ab-icon-btn"
-          aria-label={node.locked ? 'Unlock' : 'Lock'}
-          aria-pressed={!!node.locked}
-          onClick={(e) => {
-            e.stopPropagation();
-            patchNode(node.id, { locked: !node.locked });
-          }}
-        >
-          {node.locked ? <Lock size={14} aria-hidden /> : <LockOpen size={14} aria-hidden />}
-        </button>
-      </div>
-      {hasKids && open && (
-        <ul>
-          {node.children.map((c) => (
-            <Row key={c.id} node={c} depth={depth + 1} onMenu={onMenu} />
-          ))}
-        </ul>
-      )}
-    </li>
-  );
+  index(root);
+  const kids = new Map<string | null, BNode[]>();
+  for (const f of flat) {
+    const base = byId.get(f.id);
+    if (!base) return null;
+    if (f.parentId && !getComponent(byId.get(f.parentId)?.type ?? '')?.container) return null;
+    const next: BNode = { ...base, hidden: f.hidden, locked: f.locked };
+    if (!next.hidden) delete next.hidden;
+    if (!next.locked) delete next.locked;
+    if (f.parentId !== null) delete next.pos;
+    const list = kids.get(f.parentId) ?? [];
+    list.push(next);
+    kids.set(f.parentId, list);
+  }
+  const build = (n: BNode): BNode => ({ ...n, children: (kids.get(n.id) ?? []).map(build) });
+  return (kids.get(null) ?? []).map(build);
 }
 
-export function Layers({ onMenu }: { onMenu: RowProps['onMenu'] }) {
-  const root = useBuilder((s) => s.project.root);
+export function Layers({ onMenu }: { onMenu: (id: string, x: number, y: number) => void }) {
+  const project = useBuilder((s) => s.project);
+  const selected = useBuilder((s) => s.selected);
+  const nodes = useMemo(() => flatten(project.root, null), [project.root]);
   return (
     <section className="ab-panel" aria-label="Layers">
       <header className="ab-panel-head">
         <LayersIcon size={14} aria-hidden /> Layers
+        <span className="ab-count">{nodes.length}</span>
       </header>
-      <div className="ab-scroll">
-        {root.length === 0 ? (
-          <p className="ab-muted">Nothing yet.</p>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: delegates the right click to the tree row under the pointer */}
+      <div
+        className="ab-scroll ab-layers"
+        data-testid="layers"
+        onContextMenu={(e) => {
+          const id = (e.target as HTMLElement).closest<HTMLElement>('[data-tree-id]')?.dataset
+            .treeId;
+          if (!id) return;
+          e.preventDefault();
+          useBuilder.getState().select(id);
+          onMenu(id, e.clientX, e.clientY);
+        }}
+      >
+        {nodes.length === 0 ? (
+          <p className="ab-muted">Nothing yet. Drag a component onto the page.</p>
         ) : (
-          <ul className="ab-tree" data-testid="layers">
-            {root.map((n) => (
-              <Row key={n.id} node={n} depth={0} onMenu={onMenu} />
-            ))}
-          </ul>
+          <Tree
+            variant="layers"
+            nodes={nodes}
+            selectedId={selected}
+            onSelect={(id) => useBuilder.getState().select(id)}
+            onChange={(next) => {
+              const root = rebuild(next, project.root);
+              if (root) useBuilder.getState().commit({ ...project, root }, undefined);
+            }}
+          />
         )}
       </div>
     </section>

@@ -9,6 +9,7 @@
  * localStorage under one key, and exposes them to React through useLabs.
  * Gotcha: a flag only gates a feature that really exists. Add a flag here and check it in the code.
  */
+import { localAdapter } from '@apds/core/storage';
 import { useSyncExternalStore } from 'react';
 
 /** Experimental features a visitor can switch on. Each one must gate a working feature. */
@@ -44,7 +45,7 @@ export function parseLabs(raw: string | null): LabsState {
 
 function load(): LabsState {
   try {
-    return parseLabs(globalThis.localStorage?.getItem(STORAGE_KEY) ?? null);
+    return parseLabs(localAdapter().getItem(STORAGE_KEY));
   } catch {
     return DEFAULT_STATE;
   }
@@ -56,7 +57,7 @@ const listeners = new Set<() => void>();
 function update(patch: Partial<LabsState>): void {
   state = { ...state, ...patch };
   try {
-    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(state));
+    localAdapter().setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
     // Storage can be full or blocked: the switch still works for this visit.
   }

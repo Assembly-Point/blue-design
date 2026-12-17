@@ -62,7 +62,7 @@ export function Wiki() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={t('Site.Wiki.Search.Placeholder')}
-        aria-label={t('Site.Wiki.Search.Label')}
+        label={t('Site.Wiki.Search.Label')}
         className="mb-4 max-w-[28rem]"
       />
       {results.length > 0 ? (

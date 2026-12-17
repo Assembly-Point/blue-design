@@ -201,6 +201,7 @@ export function Tree({
             <div
               key={id}
               role="treeitem"
+              data-tree-id={id}
               aria-level={r.depth + 1}
               aria-selected={selected}
               aria-expanded={r.hasChildren ? r.open : undefined}
