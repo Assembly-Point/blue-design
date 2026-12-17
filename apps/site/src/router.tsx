@@ -1,9 +1,20 @@
+/**
+ * router.tsx: the address map of the wiki, which URL shows which page, under the /design base.
+ *
+ * Where it lives: apps/site/src. main.tsx hands the router to RouterProvider.
+ * Problem: every wiki page needs a real, shareable URL (no hash routes), and the build must know the
+ * full list to write one index.html per page.
+ * What it does: builds the TanStack Router tree from the page components, with Layout as the root,
+ * NotFound for unknown paths, and a basepath of /design. Heavy pages are loaded lazily.
+ * Gotcha: real paths only, no #. A new page needs a route here and an entry in NAV (nav.tsx).
+ */
 import { AudioSettingsPage } from '@apds/audio';
 import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { AboutIndex, Brand, Credits, Licenses } from './About';
 import { AppearanceSettingsPage } from './AppearanceSettings';
 import { Audio } from './Audio';
 import { Blog } from './Blog';
+import { BlogPostPage } from './BlogPost';
 import { Comparisons } from './Comparisons';
 import { Docs, Wiki } from './Docs';
 import { TopicPage } from './DocTopicPage';
@@ -45,6 +56,7 @@ const routeTree = rootRoute.addChildren([
   page('/wiki', Wiki),
   page('/docs', Docs),
   page('/blog', Blog),
+  page('/blog/$slug', BlogPostPage),
   ...ALL_TOPICS.map((topic) =>
     page(`/${topicPath(topic)}`, () => <TopicPage topic={topic} />),
   ),

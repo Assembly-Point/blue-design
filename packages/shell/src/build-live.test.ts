@@ -8,7 +8,7 @@ const base: BuildPayload = {
   run: null,
   runUnavailable: null,
 };
-const run = (state: 'queued' | 'running' | 'success' | 'failed' | 'cancelled') => ({
+const run = (state: 'queued' | 'running' | 'success' | 'failed' | 'cancelled') : BuildPayload => ({
   ...base,
   run: { id: 7, state, startedAt: '2026-12-17T10:00:00Z', averageSeconds: 60 },
 });

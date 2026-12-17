@@ -1,3 +1,14 @@
+/**
+ * systemApi.ts: the live calls to the Worker API for the wiki, votes on roadmap items and service status.
+ *
+ * Where it lives: apps/site/src, used by RoadmapVotes.tsx and ServiceStatus.tsx. The API is served
+ * by the Worker under /design/api.
+ * Problem: the wiki is mostly static, but a few things must be live (how many people want an item,
+ * whether a third-party service is down). Those calls should be cached, retried and easy to use from components.
+ * What it does: defines the shapes of the vote list and the service states, then exposes TanStack
+ * Query hooks: useVoteList and useServiceStatus for reading, useSetVote for voting (which refreshes the list).
+ * Gotcha: the static roadmap.json stays the fallback. If the API is down, the roadmap still shows.
+ */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 /** Live API from the worker (/design/api). The static roadmap.json stays the fallback for the wiki. */

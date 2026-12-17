@@ -106,12 +106,8 @@ function ShBars() {
         {bars.map((b, i) => {
           const bh = (b.value / 800) * h;
           return (
-            <g
-              key={b.id}
-              role="presentation"
-              onMouseEnter={() => setHover(b.id)}
-              onMouseLeave={() => setHover(null)}
-            >
+            // biome-ignore lint/a11y/noStaticElementInteractions: pointer-only extra, values are in the text
+            <g key={b.id} onMouseEnter={() => setHover(b.id)} onMouseLeave={() => setHover(null)}>
               <rect
                 className="sh-d-bar"
                 x={i * bw + 6}

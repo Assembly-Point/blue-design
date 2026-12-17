@@ -1,3 +1,13 @@
+/**
+ * nav.tsx: the single list of wiki pages that drives the top navigation, the side panel and the 404 guesses.
+ *
+ * Where it lives: apps/site/src. Read by Layout (menus), NotFound (guesses) and the command palette.
+ * Problem: the same pages appear in several menus. If each menu kept its own list, they would drift
+ * apart and some pages would go missing from one of them.
+ * What it does: NAV is the flat list of pages with their labels and paths. navTree builds the nested
+ * sections and sub-sections for the side panel from that same list, translating each label.
+ * Gotcha: add a page to NAV, not to a menu. Every menu then picks it up, including the 404 page.
+ */
 import type { SidePanelNode } from '@apds/ui';
 import {
   Activity,
@@ -33,7 +43,8 @@ export const NAV = [
 ] as const;
 
 /** The translated label of a page. Keys live in the site catalog (apps/site/src/i18n.ts). */
-export const navLabel = (t: (key: string) => string, n: (typeof NAV)[number]) => t(n.key);
+export const navLabel = (t: (key: never) => string, n: (typeof NAV)[number]): string =>
+  (t as unknown as (key: string) => string)(n.key);
 
 const leaf = (t: (key: string) => string, to: (typeof NAV)[number]['to']): SidePanelNode => {
   const n = NAV.find((x) => x.to === to) as (typeof NAV)[number];

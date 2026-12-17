@@ -1,3 +1,14 @@
+/**
+ * main.tsx: the entry point of the APDS wiki (the site at /design), the first file the browser runs.
+ *
+ * Where it lives: apps/site/src, loaded by index.html. The site is the front door of APDS: the
+ * wiki, the roadmap, the status page and the design system's documentation all start here.
+ * Problem: the wiki must start every shared service in a fixed order (adaptive performance,
+ * feedback, particles, translations, data fetching, routing) so the first page is right.
+ * What it does: starts the adaptive module, connects it to feedback and particles, provides the
+ * translations (I18nProvider) and the query client, then mounts the router.
+ * Gotcha: keep the adaptive services before the first render, so the first frame already uses the right quality.
+ */
 import '@apds/adaptive/adaptive.css';
 import {
   connectAdaptiveToFeedback,

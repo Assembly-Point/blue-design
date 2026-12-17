@@ -1,3 +1,14 @@
+/**
+ * About.tsx: the "About" section of the wiki, with the index, the credits and the brand mark download.
+ *
+ * Where it lives: apps/site/src, the /about routes (about index, credits, brand) in router.tsx.
+ * Problem: people want to know who made APDS, which open-source libraries it stands on, and how to
+ * use the logo correctly, all in one place that they can find from the footer.
+ * What it does: AboutIndex lists the sub-pages, Credits lists the libraries as proper nouns (kept
+ * as written in every language), and BRAND_MARK_PATH points at the logo shipped in public/brand so
+ * the download works without the app running.
+ * Gotcha: the library names are not translated, on purpose. Translate the words around them only.
+ */
 import { Button, cn } from '@apds/ui';
 import { Link } from '@tanstack/react-router';
 import { Award, Download, FileText, Info, Palette } from 'lucide-react';

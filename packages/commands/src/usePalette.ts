@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { rank } from './fuzzy';
 import type { Lang } from './i18n';
 import { type PaletteItem, type PaletteMode, type PaletteSource, parseQuery } from './logic';
+import { orderByRecent } from './recents';
 
 export interface PaletteProps {
   open: boolean;
