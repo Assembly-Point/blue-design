@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Vetos: the left panel is resizable, Ctrl+K opens a command palette, the Changelog tab lists what changed, and the buttons now come from the design system.
+  fr: Vetos : le panneau de gauche est redimensionnable, Ctrl+K ouvre la palette de commandes, l’onglet Nouveautés liste les changements et les boutons viennent du système de design.
 - Buttons, inputs and colour pills now react to hover, press and keyboard focus (colour only, no movement).
   fr: Les boutons, champs et pastilles de couleur réagissent au survol, au clic et au clavier (couleur seulement, sans mouvement).
 - Dropdown menu rows now highlight on hover, keyboard focus and press (accent tint and bar), and show a check when selected.
