@@ -22,6 +22,7 @@ export type ParticleShape =
   | 'rect'
   | 'heart'
   | 'ring'
+  | 'bubble'
   | 'streak'
   | 'glow'
   | 'ribbon'
@@ -54,6 +55,8 @@ export interface Particle {
   phase: number;
   /** Rect flutter: the particle flips as it falls. */
   flip: boolean;
+  /** Blink rate (radians per second). 0 = steady. A blinking glow is off most of the time, like a firefly. */
+  blink: number;
   onDeath?: (p: Particle, e: ParticleEngine) => void;
 }
 
@@ -124,6 +127,7 @@ export class ParticleEngine {
       swayF: 2,
       phase: Math.random() * 6.28,
       flip: false,
+      blink: 0,
       ...init,
     };
     this.list.push(p);
@@ -214,7 +218,9 @@ export class ParticleEngine {
       const alpha = Math.min(1, p.age / 0.12, (1 - t) / 0.35);
       if (alpha <= 0) continue;
       const s = p.size * (1 + (p.endSize - 1) * t);
-      c.globalAlpha = alpha;
+      // A blink is a short flash, then dark: the firefly reads as a light, not a dot.
+      const flash = p.blink && Math.sin(p.phase + p.age * p.blink) < 0.8 ? 0.05 : 1;
+      c.globalAlpha = alpha * flash;
       c.fillStyle = p.color;
       c.strokeStyle = p.color;
       drawShape(c, p, s);
@@ -262,13 +268,36 @@ function drawShape(c: CanvasRenderingContext2D, p: Particle, s: number): void {
       c.arc(-r * 0.35, -r * 0.35, r * 0.18, 0, 6.2832);
       c.fill();
       break;
+    case 'bubble': {
+      // A soap bubble: a clear body that is brighter at the rim, a thin tinted edge and two glints.
+      const g = c.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+      g.addColorStop(0, 'rgba(255,255,255,0.04)');
+      g.addColorStop(0.7, 'rgba(255,255,255,0.14)');
+      g.addColorStop(1, 'rgba(255,255,255,0.5)');
+      c.fillStyle = g;
+      c.arc(0, 0, r, 0, 6.2832);
+      c.fill();
+      c.globalAlpha *= 0.8;
+      c.strokeStyle = p.color;
+      c.lineWidth = Math.max(0.8, r * 0.07);
+      c.stroke();
+      c.globalAlpha /= 0.8;
+      c.fillStyle = '#ffffff';
+      c.beginPath();
+      c.ellipse(-r * 0.45, -r * 0.5, r * 0.2, r * 0.1, -0.7, 0, 6.2832);
+      c.fill();
+      c.beginPath();
+      c.arc(r * 0.4, r * 0.38, r * 0.07, 0, 6.2832);
+      c.fill();
+      break;
+    }
     case 'rect':
       c.scale(1, p.flip ? Math.cos(p.phase + p.age * 7) : 1);
       c.fillRect(-r, -r * 0.55, s, s * 0.55);
       break;
     case 'ribbon': {
       // Wavy strip that curls as it flies.
-      c.lineWidth = Math.max(2, s * 0.22);
+      c.lineWidth = Math.max(1.5, s * 0.16);
       c.lineCap = 'round';
       const w = Math.sin(p.phase + p.age * 9) * r * 0.5;
       c.moveTo(-r, 0);

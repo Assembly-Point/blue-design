@@ -6,7 +6,7 @@ import {
   speechLocale,
   useSpeechRecognition,
 } from '@apds/audio';
-import { Button, MagicOutline, sparkleBurst } from '@apds/ui';
+import { Button, Outline, sparkleBurst } from '@apds/ui';
 import { Send, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useAppT } from './catalog.app';
@@ -97,12 +97,7 @@ export function Assistant() {
         {messages.length === 0 && !thinking && (
           <div className="flex flex-wrap gap-2">
             {SUGGESTIONS.map((s) => (
-              <Button
-                key={s}
-                variant="pearl"
-                icon={<Sparkles className="size-4" />}
-                onClick={() => send(s)}
-              >
+              <Button key={s} pearl icon={<Sparkles className="size-4" />} onClick={() => send(s)}>
                 {s}
               </Button>
             ))}
@@ -129,7 +124,7 @@ export function Assistant() {
       </div>
 
       <form onSubmit={onSubmit} className="sticky bottom-4">
-        <MagicOutline active={magic}>
+        <Outline active={magic}>
           <div className="apds-field flex items-end gap-2 rounded-apds border border-line bg-bg p-2">
             <Sparkles className="mt-2 ml-1 size-4 shrink-0 text-mute" aria-hidden />
             <textarea
@@ -156,7 +151,8 @@ export function Assistant() {
             <SpeechButton speech={{ ...speech, toggle: dictate }} lang={lang} />
             <Button
               type="button"
-              variant={voiceReplies ? 'pearl' : 'ghost'}
+              variant="ghost"
+              pearl={voiceReplies}
               aria-pressed={voiceReplies}
               aria-label={labels.reply}
               title={labels.reply}
@@ -177,7 +173,7 @@ export function Assistant() {
               }}
             />
           </div>
-        </MagicOutline>
+        </Outline>
       </form>
     </div>
   );
