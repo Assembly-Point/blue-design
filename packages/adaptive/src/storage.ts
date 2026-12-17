@@ -1,3 +1,12 @@
+/**
+ * storage.ts: remembers the person's performance choice between visits
+ * The choice of auto, full, balanced or economy, and the effect toggles, must survive a reload.
+ * Everything is stored under one localStorage key (STORAGE_KEY) with a version number (STORAGE_VERSION).
+ * parseStored accepts anything and falls back to the defaults, so a corrupted or old value never breaks the page.
+ * readStored and writeStored accept a null storage, which is how private mode and tests run without a browser store.
+ * Bump the version when the shape changes, and keep old fields readable, so a returning visitor does not lose their setting.
+ */
+
 import { DEFAULT_EFFECTS, EFFECT_KEYS, type EffectToggles, MODES, type PerfPref } from './types';
 
 export const STORAGE_KEY = 'apds.adaptive';

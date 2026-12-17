@@ -1,4 +1,12 @@
-/** Mixer state: pure data, parsing and curves, so it is testable without a browser audio stack. */
+/**
+ * settings.ts: the mixer settings as plain data, with parsing and volume curves
+ * All the audio state (channel volumes, mutes, equaliser, tempo, sync grid, music style) is described here as one object.
+ * sanitize() takes whatever was stored or sent and clamps every value to a safe range, so a bad save can never break the audio.
+ * sliderToGain turns a slider position into loudness on a squared curve, which feels even to the ear.
+ * loadSettings and saveSettings read and write the object under SETTINGS_KEY in localStorage, and patchSettings merges a partial change.
+ * The file has no browser or React code, so the rules can be tested in plain Node.
+ * Add a setting here first, then its default in DEFAULT_SETTINGS, then its clamp in sanitize.
+ */
 
 export type BusName = 'sfx' | 'music' | 'narrator';
 export type MixerChannel = 'main' | BusName;

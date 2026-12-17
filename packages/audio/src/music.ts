@@ -1,3 +1,12 @@
+/**
+ * music.ts: plays generated background music on the shared beat clock
+ * MusicPlayer makes the background music: it schedules the notes of a pattern a little ahead of time so the rhythm stays steady.
+ * It runs a small timer that wakes up every few milliseconds, looks ahead by LOOKAHEAD seconds, and books the next notes on the audio clock.
+ * Patterns come from patterns.ts and the instrument sounds from synth.ts, so this file only decides when and in what order.
+ * Music starts on the next bar, so it lines up with the metronome and with sound effects set to sync.
+ * Every beat is announced as a "beat" event, which lets the UI pulse or the 3D scene move with the music.
+ */
+
 import type { AudioEngine } from './engine';
 import { SWING, stepEvents } from './patterns';
 import { MUSIC_VOICES } from './synth';

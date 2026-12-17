@@ -1,4 +1,13 @@
-// WebCrypto only: HS256 tokens, PKCE helpers and random ids.
+/**
+ * crypto.ts: the small cryptography toolkit for sessions and cookies
+ * Sessions and sign-in state use signed tokens, and this file provides the primitives: random tokens, hashes and signatures.
+ * randomToken makes a URL-safe random string from the Web Crypto API, and b64urlEncode and b64urlDecode convert bytes to and from it.
+ * sha256b64url hashes text, which lets the server store a fingerprint instead of the secret itself.
+ * signToken and verifyToken use HMAC with the session secret, so a cookie cannot be forged or changed.
+ * Everything runs on Web Crypto, so it works in the Worker, in Node tests and in the browser alike.
+ * The secret comes from the environment (SESSION_SECRET), never from the repository.
+ */
+
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 

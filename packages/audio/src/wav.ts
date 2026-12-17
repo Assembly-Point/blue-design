@@ -1,4 +1,12 @@
-/** Encode mono float samples (-1..1) as a 16-bit PCM WAV file. Lets apps and tests make real samples without assets. */
+/**
+ * wav.ts: encodes raw samples as a WAV file
+ * Sometimes the package has numbers (samples generated in code) and needs a real audio file the browser can play.
+ * encodeWav writes a standard 16-bit mono PCM WAV header and the samples after it, from values between -1 and 1.
+ * wavDataUrl wraps the bytes in a data URL, so the result can be used directly as an audio source.
+ * Apps and tests use this to make real samples without shipping any asset file.
+ * It is a pure function over bytes, so it runs in Node and in the browser alike.
+ */
+
 export function encodeWav(samples: ArrayLike<number>, sampleRate: number): Uint8Array {
   const n = samples.length;
   const buf = new ArrayBuffer(44 + n * 2);

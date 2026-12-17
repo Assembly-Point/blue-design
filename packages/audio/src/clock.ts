@@ -1,3 +1,11 @@
+/**
+ * clock.ts: the shared beat clock that keeps music and sound effects in time
+ * Music and sound effects must line up, so both read time from one clock that counts beats, bars and grid positions.
+ * BeatClock turns a tempo (beats per minute) into positions on the audio timeline, using the WebAudio clock so timing does not drift.
+ * GRID_BEATS says how many beats each sync grid lasts, from a sixteenth note up to a full bar.
+ * The engine uses these grid lengths to hold a sound that is set to sync until the next grid line.
+ */
+
 import type { SyncGrid } from './settings';
 
 /** Beats per grid unit (a beat is a quarter note). */

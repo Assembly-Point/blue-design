@@ -1,3 +1,13 @@
+/**
+ * Panel.tsx: the adaptive performance settings panel and its building blocks
+ * This is the screen where a person sees and controls adaptive performance: which mode is active, why, and what to change.
+ * AdaptivePerformancePanel is the full panel, and PerformanceSettings is an alias kept for older imports.
+ * The smaller pieces (ModeSwitch, SignalList, WhyList, EffectToggles, UndoStrip, Fps, DeviceSimulator) can also be used alone in demos and tests.
+ * DeviceSimulator lets someone pretend to be a weak phone, which is how the e2e tests exercise economy mode.
+ * Every change goes through getAdaptive(), so the panel never keeps its own copy of the state.
+ * Labels come from messages.ts in French and English, and icons come from lucide-react.
+ */
+
 import {
   Activity,
   Box,

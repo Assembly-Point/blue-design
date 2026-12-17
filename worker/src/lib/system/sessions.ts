@@ -1,5 +1,13 @@
-// Server-side sessions in D1. The cookie is a signed list of session ids (multi-account); the rows
-// carry device, last seen and revocation, so a copied cookie dies the moment its row is revoked.
+/**
+ * sessions.ts: server-side login sessions, stored in D1 with device and revocation
+ * A session is a row in the database, and the browser holds only a signed list of session ids in the cookie.
+ * This means a copied cookie dies the moment its row is revoked, because the server checks the row on every request.
+ * resolveSession turns the cookie into the signed-in account, and createSession starts one after a successful sign-in.
+ * Each row records the device label, when it was last seen and whether it was revoked, so the account page can list and end sessions.
+ * MAX_ACCOUNTS limits how many accounts one browser can switch between, and SESSION_DAYS sets how long a session lasts.
+ * revokeSessions and revokeAllForUser end sessions on sign-out or when an account is compromised.
+ */
+
 import { randomToken, signToken, verifyToken } from './crypto';
 import type { SystemEnv } from './env';
 import { type GoogleIdentity, isConfigured, isEmailAllowed } from './google';

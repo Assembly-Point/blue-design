@@ -1,6 +1,12 @@
-// One-off, idempotent: rewrites deprecated --apds-* variables to the canonical --ap-* tokens.
-// var(--apds-x, fallback) becomes var(--ap-y): the tokens always define a value, so fallbacks go.
-// Usage: node scripts/migrate-tokens.mjs [--dry] [path ...]   (default: packages apps site e2e)
+/**
+ * migrate-tokens.mjs: a one-off script that renames old --apds-* tokens to the new --ap-* names
+ * When the token names changed, many files still used the old ones, and this script rewrites them in place.
+ * It maps each old name to its new canonical token, and turns var(--apds-x, fallback) into a plain var(--ap-y), since the new tokens always have a value.
+ * The script is idempotent: running it twice changes nothing the second time, so it is safe to repeat.
+ * Pass --dry to see what would change without writing, or give paths to limit the scope; by default it covers packages, apps, site and e2e.
+ * Keep it for the record of the rename, and delete it once no old token is left in the repository.
+ */
+
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 

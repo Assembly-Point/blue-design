@@ -1,3 +1,12 @@
+/**
+ * vetos.spec.ts: end-to-end test of the design veto gallery
+ * This Playwright test drives the veto gallery with the keyboard and checks that every decision is saved.
+ * It mocks the GET and POST calls for the veto API on the first run, so the test starts from an empty list each time.
+ * It checks that the progress bar moves as decisions are made and that a card decided in another app is saved too.
+ * The shared D1 database keeps earlier runs, which is why the test does not trust what the server had before.
+ * If the gallery layout changes, update the selectors here rather than weakening the assertions.
+ */
+
 import { expect, test } from '@playwright/test';
 
 test('vetos gallery: keyboard decisions persist, progress moves, cross-app cards save', async ({

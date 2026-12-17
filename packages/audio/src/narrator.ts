@@ -1,3 +1,12 @@
+/**
+ * narrator.ts: reads text aloud with the browser speech voices
+ * The narrator speaks the page text for people who want it, and it follows the same mixer and volume as the other sounds.
+ * Narrator queues each request as a job, so two sentences never talk over each other.
+ * SpeakOptions lets a caller pick the language, speed, pitch and a voice name (or part of one, such as "Google").
+ * The narrator runs through the speech API of the browser, so it needs no audio file and no server.
+ * Its volume is read from the narrator bus, so muting the narrator in the mixer silences it at once.
+ */
+
 import type { AudioEngine } from './engine';
 import { channelGain } from './settings';
 

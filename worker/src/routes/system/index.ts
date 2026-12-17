@@ -1,3 +1,12 @@
+/**
+ * index.ts: mounts the system routes (sign-in, account, roadmap, status) on the API
+ * This file is where the system area is assembled: it creates the router and attaches each group under the API base.
+ * The auth, account, roadmap and status routers are added in turn, so their paths appear under /design/api.
+ * systemScheduled passes the Worker's cron trigger to the status checks, so the status page stays fresh.
+ * The base path comes from app.ts, and this file only adds the groups, so it is safe to read as a table of contents.
+ * A new system feature gets its own router file and one line here.
+ */
+
 import { OpenAPIHono } from '@hono/zod-openapi';
 import type { SystemEnv } from '../../lib/system/env';
 import { scheduledStatus } from '../../lib/system/status';

@@ -1,4 +1,13 @@
-// Cross-cutting API protections: security headers, CORS allowlist, Origin/CSRF check, KV rate limit.
+/**
+ * security.ts: the API protections that apply to every request
+ * This file holds the cross-cutting safety rules: security headers, the CORS allowlist, the Origin check against CSRF, and a rate limit.
+ * API_CSP, DOCS_CSP and APP_CSP are the content security policies for JSON, the Scalar docs page and the site, each as strict as it can be.
+ * cors only answers origins that appear in ALLOWED_ORIGINS or the request host, so a random website cannot call the API with cookies.
+ * csrf refuses state-changing requests whose Origin does not match, which stops a hostile page from acting for a signed-in user.
+ * rateLimit counts hits in KV per key and window, and it answers 429 when a client goes over the limit.
+ * Routes add these as middleware, so a new route is protected by mounting it, not by remembering to check.
+ */
+
 import type { Context, MiddlewareHandler } from 'hono';
 import type { Env } from '../env';
 

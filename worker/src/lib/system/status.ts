@@ -1,5 +1,13 @@
-// Third-party and own-service status. Probes run with a timeout, results are cached in KV for 60 s,
-// and a cron handler appends samples to D1 for the uptime history.
+/**
+ * status.ts: runs the health checks of the services the site depends on
+ * The public status page reports whether each service is up, and this file is where those checks happen.
+ * DEFAULT_SERVICES lists the services to probe, and configuredServices adds any extra ones from the environment.
+ * probeService and probeOwn send a request to each service with a timeout (PROBE_TIMEOUT_MS), so one slow service cannot hang the page.
+ * verdict turns the individual results into one overall state: ok, warn, down or unknown.
+ * Results are cached in KV for CACHE_TTL_SECONDS and kept for a week in history (HISTORY_KEEP_MS) to draw the trend.
+ * scheduledStatus runs the same checks from the Worker's cron trigger, so the cache stays warm even with no visitors.
+ */
+
 import type { SystemEnv } from './env';
 import { type StatusServiceConfig, StatusServiceConfigSchema } from './schemas';
 

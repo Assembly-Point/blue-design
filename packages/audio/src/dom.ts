@@ -1,3 +1,11 @@
+/**
+ * dom.ts: turns real user input into sound events
+ * Sounds should respond to what the person does (clicks, toggles, hover, scroll, typing) without each component wiring its own sound.
+ * installDom listens to the page once and emits "ui:*" events on the audio engine, which then decides which sound to play.
+ * The interactive selector lists buttons, links, switches, tabs and anything tagged data-sfx, so custom controls get sounds for free.
+ * Options let an app turn off hover sounds, scroll ticks or keyboard sounds, and scrollPx sets how far a scroll tick travels.
+ */
+
 import type { AudioEngine } from './engine';
 
 export interface DomOptions {

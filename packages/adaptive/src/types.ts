@@ -1,4 +1,11 @@
-/** Shared types for adaptive performance. No DOM, no React: everything here is testable in node. */
+/**
+ * types.ts: the shared vocabulary of adaptive performance, with no DOM and no React
+ * This file defines the words the whole package uses: the modes, the preferences, the environment snapshot, the signals and the profile.
+ * It also holds the default effect toggles, so every file starts from the same defaults.
+ * Nothing here may import the DOM or React, so the rules run in plain Node tests.
+ * Other files import these types to stay consistent, and changing a name here is a breaking change for every consumer.
+ * Read this file first when you need to understand what a "signal" or a "profile" is.
+ */
 
 export type PerfMode = 'full' | 'balanced' | 'economy';
 export const MODES: readonly PerfMode[] = ['full', 'balanced', 'economy'];

@@ -1,3 +1,12 @@
+/**
+ * messages.ts: French and English text for everything adaptive performance says to the user
+ * Every label, reason and value shown by the performance panel and the Undo toast lives here, in two languages.
+ * currentLang() reads the lang attribute of the html element, so the text follows the site language without a setting of its own.
+ * MSG holds the names of the three modes, EFFECT_LABEL names each effect toggle and SIGNAL_NAME names each signal.
+ * reasonText, valueText and switchedText turn a signal or a change into a readable sentence for the panel and the toast.
+ * Keep the French natural (Quebec style) and check any new string with a native speaker.
+ */
+
 import type { AutoChange, EffectKey, PerfMode, Signal, SignalId } from './types';
 
 export type Lang = 'fr' | 'en';

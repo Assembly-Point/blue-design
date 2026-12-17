@@ -1,5 +1,12 @@
-// Roadmap with votes. A voter is the signed-in user, or a server-issued anonymous id cookie.
-// Never a client-sent header: that is the Blue List flaw (anyone could pick any id).
+/**
+ * roadmap.ts: the data and rules behind the public roadmap and its votes
+ * The roadmap lets visitors vote for features, and this file holds the rules that keep those votes honest.
+ * Each voter is either a signed-in account or an anonymous browser identified by a random cookie, and chooseVoter picks which one applies.
+ * MAX_VOTES_PER_VOTER caps how many items one voter can support, so no one can flood the list.
+ * ensureSeeded fills the table with the starting items the first time, and listRoadmap returns them with the vote counts for the caller.
+ * setVote and setStatus make the two changes: a person toggles a vote, and an admin moves an item between todo, doing and done.
+ */
+
 import seed from '../../../../site/roadmap.json';
 import { randomToken } from './crypto';
 import type { SystemEnv } from './env';

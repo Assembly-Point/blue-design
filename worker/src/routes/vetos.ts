@@ -1,3 +1,12 @@
+/**
+ * vetos.ts: the API that stores each design veto decision made in the gallery
+ * A veto is a yes or no decision a designer makes on a design variant, and this route keeps those decisions on the server.
+ * The GET route returns every saved decision, so the gallery can restore where the reviewer stopped.
+ * The POST route validates the body against the vetos schemas from packages/variants, so only known decisions are stored.
+ * The session cookie and the isAdmin check from the system library guard the writes.
+ * The shared schemas live outside the worker, so the app and the API agree on one definition.
+ */
+
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
 import { getCookie } from 'hono/cookie';
 import {

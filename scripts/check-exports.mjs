@@ -1,5 +1,12 @@
-// Fails when two packages export the same public name from their index.ts.
-// Same concern implemented twice (theme, fuzzy, toast ...) is how every app picks one at random.
+/**
+ * check-exports.mjs: fails when two packages export the same public name
+ * Many packages (theme, fuzzy search, toasts and so on) can each implement the same idea, and then an app quietly picks one at random.
+ * This script reads every package index.ts, follows the re-exports, and lists any public name exported by more than one package.
+ * A baseline file lists the duplicates that existed when the check was added, and the list may only shrink.
+ * A new duplicate fails the check, so the fix is to reuse the existing package rather than write a second one.
+ * Run node scripts/check-exports.mjs --update only after a duplicate has been removed, to shrink the baseline.
+ */
+
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 

@@ -1,3 +1,12 @@
+/**
+ * status.ts: the public route that serves the service status report
+ * The status page calls this route to show which services are up, how the last build went and the recent history.
+ * It reads the report through getStatusReport, which uses the cache so visitors do not trigger fresh checks each time.
+ * The build state comes from the same cache, so the page shows one consistent picture.
+ * The route is read-only and does not change any state.
+ * Changing what a service means happens in lib/system/status.ts, not here.
+ */
+
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { getBuild } from '../../lib/system/build';
 import { BuildSchema, StatusReportSchema } from '../../lib/system/schemas';

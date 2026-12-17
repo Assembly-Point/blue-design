@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { stableMode } from '@apds/ui/stable-mode';
 import { defineConfig, type Plugin } from 'vite';
 
 // The roadmap lives in site/roadmap.json (single source). Build copies it; dev serves it from there.
@@ -16,7 +17,7 @@ const roadmap = (): Plugin => ({
 
 export default defineConfig({
   base: '/design/',
-  plugins: [react(), tailwindcss(), roadmap()],
+  plugins: [react(), tailwindcss(), stableMode(), roadmap()],
   build: { outDir: '../../dist/design', emptyOutDir: true },
   server: { port: 5174, proxy: { '/design/api': 'http://localhost:8787' } },
 });

@@ -1,3 +1,12 @@
+/**
+ * dom.ts: writes the chosen performance profile onto the page
+ * Once the controller picks a mode, the page has to actually change: fewer animations, lower pixel ratio, no heavy effects.
+ * applyToRoot writes the profile onto the root element (the html tag) as data attributes and CSS custom properties, so CSS and components read one source.
+ * syncAutoplay pauses or resumes autoplaying media when the person asks for reduced motion or the page enters economy mode.
+ * RootLike is a small interface, not the real DOM type, so tests can pass a fake object and check the output.
+ * The file never reads state itself: it only writes what it is given, which keeps the rules in controller.ts and profile.ts.
+ */
+
 import type { PerfPref, PerfProfile } from './types';
 
 /** The part of an element the adapter touches, so tests can pass a fake. */

@@ -1,3 +1,12 @@
+/**
+ * signals.ts: scores what the device and page show, and picks a performance mode
+ * Each reading of the device (memory, cores, battery, data saver, network, GPU, frame rate) becomes a weighted Signal.
+ * collectSignals gathers them, recommend adds the weights into one score, and modeForScore turns the score into a mode.
+ * Scores from 0 to 24 mean full, 25 to 49 mean balanced, and 50 or more mean economy (BALANCED_AT and ECONOMY_AT).
+ * Each signal also carries its raw value, so the panel can explain "why we switched" in plain words.
+ * The frame-rate signals take their input from FrameStats, so a page with no samples yet gives no frame score.
+ */
+
 import type { EnvSnapshot, FrameStats, PerfMode, Recommendation, Signal, SignalId } from './types';
 
 /** Score thresholds: 0..24 full, 25..49 balanced, 50+ economy. */

@@ -1,3 +1,13 @@
+/**
+ * EconomyBadge.tsx: the always-visible badge that tells the user economy mode is on
+ * Adaptive performance quietly lowers effects (blur, shadows, 3D, polling) when a device struggles.
+ * The user must always be able to see that it happened and get to the controls, so this file provides the badge.
+ * EconomyBadge is a small status chip shown while the page runs in economy mode, and it calls onOpen when clicked.
+ * EconomyButton is the same idea as a button, for toolbars where a chip would be too loud.
+ * Both read the live mode through the useAdaptive hook, so they update the moment the controller changes mode.
+ * Keep the badge text and icon consistent with BatteryLeaf, which is the single source of the economy icon.
+ */
+
 import { type ReactNode, useEffect, useState } from 'react';
 import { BatteryLeaf } from './BatteryLeaf';
 import { useAdaptive } from './hooks';

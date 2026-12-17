@@ -1,4 +1,12 @@
-// Builds the wiki to dist/design and the demo to dist/design/demo, then stamps version.json.
+/**
+ * build.mjs: builds the wiki and the demo into dist, then stamps the version
+ * This script produces the folder the Worker serves: the wiki goes to dist/design and the demo to dist/design/demo.
+ * The order matters: the site build empties dist/design, so the demo is built afterwards and added on top.
+ * It reads the routes from routes.mjs so the static pages match the app's URLs.
+ * At the end it writes dist/design/version.json, the file the version display reads.
+ * Run it through npm run build, which the deploy and the Playwright tests both rely on.
+ */
+
 import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build } from 'vite';

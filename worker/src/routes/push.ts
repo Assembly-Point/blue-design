@@ -1,3 +1,12 @@
+/**
+ * push.ts: stores and removes Web Push subscriptions from browsers
+ * When a person allows notifications, the browser gives the site a subscription, and this file saves it on the server.
+ * SubscriptionSchema validates the endpoint and keys exactly as the browser's PushManager returns them.
+ * subscriptionKey hashes the endpoint, so the stored key is short and stable and the raw endpoint is never used as an id.
+ * The route stores the subscription and answers with a small OK body.
+ * This file only keeps the list of subscriptions, it does not send any push message.
+ */
+
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
 import type { Env } from '../env';
 import { json } from './common';

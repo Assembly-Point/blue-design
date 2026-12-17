@@ -1,3 +1,11 @@
+/**
+ * account.ts: the routes for the signed-in person's profile, sessions and accounts
+ * This router answers the account page: who am I, change my display name, list my sessions and end them.
+ * Each route reads the session through the helpers, so an anonymous visitor gets a clear refusal instead of someone else's data.
+ * Ending a session revokes its database row, so a copied cookie stops working once the row is gone.
+ * The switch-account route changes which of the signed-in accounts this browser is using (SwitchBodySchema names the session).
+ */
+
 import { OpenAPIHono, z } from '@hono/zod-openapi';
 import {
   ErrorBody,

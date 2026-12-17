@@ -1,8 +1,19 @@
+/**
+ * app.ts: builds the Hono API app that serves everything under /design/api
+ * This file assembles the whole API: it creates the OpenAPI app, sets the base path, and mounts each route group.
+ * BASE is the path prefix shared with the worker entry and the front end, so every URL is written once.
+ * The shared middleware (tracing, security headers, CORS and the CSRF origin check) is attached here.
+ * The health, items, push, vetos and system routes are mounted here, and the OpenAPI document and the Scalar docs UI are served from this app.
+ * index.ts imports this file and sends only /design/api requests here, so static pages never pass through Hono.
+ * Add a new route group here, and add its security decisions in lib/security.ts if it changes state.
+ */
+
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { Scalar } from '@scalar/hono-api-reference';
 import type { Env } from './env';
 import { cors, csrf, securityHeaders } from './lib/security';
 import { tracing } from './otel';
+import { files } from './routes/files';
 import { health } from './routes/health';
 import { items } from './routes/items';
 import { push } from './routes/push';
@@ -20,6 +31,7 @@ app.use('*', csrf);
 app.route('/', health);
 app.route('/items', items);
 app.route('/vetos', vetos);
+app.route('/files', files);
 app.route('/push', push);
 app.route('/', systemRoutes);
 

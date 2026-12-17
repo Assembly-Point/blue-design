@@ -1,3 +1,12 @@
+/**
+ * adaptive.spec.ts: end-to-end test of the economy switch on a weak device
+ * This Playwright test checks the whole adaptive performance story in a real browser, not just in unit tests.
+ * It hides the GPU name so the page starts in full mode, then the device simulator makes the page look weak.
+ * The test expects the page to switch to economy with a top-right toast, and then expects Undo to bring the previous mode back.
+ * It runs against the built site served by the Worker, so the same path real visitors use is covered.
+ * If it fails, check the controller timing constants first, because the test waits for them to elapse.
+ */
+
 import { expect, test } from '@playwright/test';
 
 test('a weak device switches to economy with a top-right toast, and Undo restores', async ({

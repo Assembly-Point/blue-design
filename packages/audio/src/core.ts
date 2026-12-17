@@ -1,4 +1,12 @@
-// Everything that needs no React (and no DOM beyond WebAudio).
+/**
+ * core.ts: the React-free entry point of the audio package
+ * This file gathers everything that needs no React and no DOM beyond WebAudio: the engine, clock, music, narrator, synth and settings.
+ * Tests, workers and other packages import from here, so they can run the sound system without a browser UI.
+ * index.ts re-exports this file and adds the React hooks and components, so apps normally import from the package root.
+ * Keep the exports stable, because each one is a promise to the apps that already use the package.
+ * Add a new module here only when it is free of React, so the core stays testable in plain Node.
+ */
+
 export { BeatClock, type ClockPosition } from './clock';
 export type { DomOptions } from './dom';
 export {

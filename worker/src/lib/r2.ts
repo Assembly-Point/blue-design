@@ -1,4 +1,12 @@
-// Thin wrapper over the optional FILES R2 binding. Keys are validated so callers cannot escape the prefix.
+/**
+ * r2.ts: safe access to the optional R2 file bucket
+ * R2 is where user uploads live, and this file is the only place that touches it, so the rules are applied in one spot.
+ * assertKey checks every object key against a strict pattern, so a caller cannot write outside its folder with a crafted path such as "../".
+ * putObject, getObject and deleteObject forward to the bucket, and each one fails fast when the FILES binding is missing.
+ * R2NotBoundError is thrown in that case, so the route can answer with a clear message instead of a crash.
+ * r2Ok is the probe that says whether the bucket answers.
+ */
+
 import type { Env } from '../env';
 
 const KEY_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9/_.-]{0,199}$/;
@@ -20,7 +28,12 @@ function bucket(env: Env): R2Bucket {
   return env.FILES;
 }
 
-export function putObject(env: Env, key: string, body: ReadableStream | ArrayBuffer | string, contentType: string) {
+export function putObject(
+  env: Env,
+  key: string,
+  body: ReadableStream | ArrayBuffer | string,
+  contentType: string,
+) {
   return bucket(env).put(assertKey(key), body, { httpMetadata: { contentType } });
 }
 
@@ -35,8 +48,7 @@ export function deleteObject(env: Env, key: string) {
 /** True when the FILES binding exists and answers. A missing key is still a healthy answer (null). Never throws. */
 export async function r2Ok(env: Env): Promise<boolean> {
   if (!env.FILES) return false;
-  return env.FILES
-    .head('health')
+  return env.FILES.head('health')
     .then(() => true)
     .catch(() => false);
 }

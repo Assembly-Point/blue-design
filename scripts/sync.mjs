@@ -1,5 +1,12 @@
-// Fetch, merge origin/main, check, push. Usage: node scripts/sync.mjs [--mine path ...] [--no-check]
-// Refuses to merge when incoming changes touch a dirty file that is not yours (--mine).
+/**
+ * sync.mjs: fetches, merges origin/main, checks and pushes in one command
+ * Many agents and people push to main at the same time, so this script does the safe sequence in one step.
+ * It fetches origin, merges the incoming changes, runs the checks, and pushes.
+ * With --mine followed by paths, it refuses to merge when an incoming change touches a file that has local edits and is not one of yours.
+ * --no-check skips the checks for a quick push of a docs-only change, and it should be used sparingly.
+ * If a merge conflicts, the script stops and leaves the conflict for a person to resolve file by file.
+ */
+
 import { execFileSync, spawnSync } from 'node:child_process';
 
 const args = process.argv.slice(2);

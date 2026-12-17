@@ -1,3 +1,13 @@
+/**
+ * patterns.ts: the notes of the generated background music
+ * This file writes the music itself as data: which drum, bass, chord or arpeggio plays on which sixteenth-note step.
+ * MusicStyle chooses the feel (chill swings a little, ambient is loose, pulse is steady), and SWING sets the shuffle for each.
+ * stepEvents(style, step) returns the list of notes for one step, so the player only asks "what plays now?".
+ * A seeded hash makes the pattern repeat the same way every time, which keeps a loop recognisable and testable.
+ * midiToHz converts a MIDI note number into a frequency, the bridge between music theory and the synth.
+ * Pure data and maths: nothing here touches the audio context, so it is easy to test.
+ */
+
 import type { MusicStyle } from './settings';
 
 export type Voice = 'kick' | 'snare' | 'hat' | 'bass' | 'chord' | 'pad' | 'arp';

@@ -1,3 +1,13 @@
+/**
+ * env.ts: the bindings the Worker receives from Cloudflare
+ * Cloudflare gives the Worker an object of bindings (database, cache, static assets, file storage and settings), and this file describes its shape.
+ * DB is the D1 database and CACHE is the KV namespace, both required, while ASSETS serves the built site.
+ * FILES is an optional R2 bucket for user uploads, so an app works without it until the binding is added in wrangler.jsonc.
+ * ALLOWED_ORIGINS lists extra origins that may call the API with cookies, and when it is unset only same-origin calls pass.
+ * The binding names must match wrangler.jsonc exactly, or the Worker reads undefined at runtime.
+ * Every route receives this type, so a new binding is added here first.
+ */
+
 export interface Env {
   DB: D1Database;
   CACHE: KVNamespace;

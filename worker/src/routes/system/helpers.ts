@@ -1,3 +1,13 @@
+/**
+ * helpers.ts: shared helpers for the system routes, such as cookies and the current session
+ * The system routes all need the same few things: read the session, set or clear the cookie and describe a JSON answer.
+ * sessionOf resolves the signed-in account for the request, and setSessionCookie and clearSessionCookie manage the cookie.
+ * secureCookie turns on the Secure flag whenever the request came over https, so local http work still functions.
+ * COOKIE_PATH limits the cookie to the API base, so the browser sends it only where it is needed.
+ * route is an alias for createRoute, and the same-origin check is re-exported under the name sameOrigin.
+ * Keep one copy of these rules here, so cookies are set the same way on every route.
+ */
+
 import { createRoute, type z } from '@hono/zod-openapi';
 import type { Context } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';

@@ -1,3 +1,12 @@
+/**
+ * hooks.ts: React hooks that let components follow the adaptive performance state
+ * Components should not poll for the mode, so this file gives them React hooks that re-render exactly when something changes.
+ * useAdaptive returns the whole AdaptiveState, usePerfMode returns only the current mode, and usePerfProfile returns the full profile.
+ * They all read the shared controller from adaptive.ts through useSyncExternalStore, which is the safe React 18 way to read outside state.
+ * The first hook to mount starts the controller, so an app that never uses these hooks never starts the sampling loop.
+ * Use the narrowest hook you need, because a component that reads the whole state re-renders on every change.
+ */
+
 import { useEffect, useSyncExternalStore } from 'react';
 import { getAdaptive, startAdaptive } from './adaptive';
 import { perfProfile } from './profile';

@@ -1,3 +1,13 @@
+/**
+ * schemas.ts: the Zod schemas that describe every system API request and answer
+ * These schemas are the contract of the account, roadmap, status and build endpoints, written once in Zod.
+ * Each schema is also registered with OpenAPI, so the Scalar docs page shows the exact shapes and the routes validate against the same objects.
+ * Request bodies (ProfilePatchSchema, VoteBodySchema, StatusPatchSchema) reject anything outside the agreed fields.
+ * Response schemas (MeSchema, RoadmapListSchema, StatusReportSchema, BuildSchema) describe what the front end can rely on.
+ * ErrorBody gives every failure the same JSON shape, so the front end handles errors in one place.
+ * Change a shape here and the type in the front end follows, which keeps the two sides from drifting apart.
+ */
+
 import { z } from '@hono/zod-openapi';
 
 export const ErrorBody = z.object({ error: z.string() }).openapi('SystemError');

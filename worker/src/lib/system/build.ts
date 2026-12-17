@@ -1,4 +1,12 @@
-// Build and CI info: version, build time and the latest GitHub Actions run with an ETA.
+/**
+ * build.ts: reads the GitHub Actions history to report the build and deploy state
+ * The status page shows whether the latest build passed, when it ran and how long a build usually takes.
+ * getBuild asks the GitHub API for recent workflow runs and caches the answer in KV for BUILD_CACHE_TTL_SECONDS, so the page does not hit GitHub on every visit.
+ * runState turns GitHub's status and conclusion pair into one of queued, running, success, failed or cancelled.
+ * summarizeRun and averageSeconds compute the numbers the page displays from the raw run list.
+ * The fetcher is passed in as an argument, so tests can supply a fixed response instead of calling GitHub.
+ */
+
 import type { SystemEnv } from './env';
 
 export const BUILD_CACHE_KEY = 'system:build:v1';

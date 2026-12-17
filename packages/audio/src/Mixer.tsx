@@ -1,3 +1,13 @@
+/**
+ * Mixer.tsx: the full audio mixer console, with channels, equaliser, music and beat sync
+ * This is the detailed sound desk for people who want control: a main channel, the effects, the music and the narrator.
+ * Each channel has a volume slider, a mute button and an equaliser with low, mid and high bands, plus presets.
+ * The music controls start and stop the generated music, pick its style and tempo, and choose the grid that effects snap to.
+ * A live meter is drawn from the engine, and the whole panel can be reset to the defaults in one click.
+ * AudioMixer is the exported component, and it takes an engine so tests and demos can pass their own.
+ * Keep the visual style on the design tokens from @apds/ui, so the mixer follows the skin and the light or dark theme.
+ */
+
 import { Button, cn } from '@apds/ui';
 import {
   Activity,

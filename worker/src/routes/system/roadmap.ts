@@ -1,3 +1,12 @@
+/**
+ * roadmap.ts: the public roadmap routes for listing items, voting and changing status
+ * Visitors see the roadmap and can vote, and admins can move items between todo, doing and done.
+ * The listing route returns the items with vote counts and whether this voter has supported each one, filtered by status when asked.
+ * The vote route sets or clears the vote for the current voter and returns the new count.
+ * The status route is admin only, and it checks the signed-in account against the admin list before any change.
+ * Anonymous voters are identified by a cookie, so the same browser keeps its votes without an account.
+ */
+
 import { OpenAPIHono, z } from '@hono/zod-openapi';
 import { getCookie, setCookie } from 'hono/cookie';
 import { rateLimit } from '../../lib/security';

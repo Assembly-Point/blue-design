@@ -1,3 +1,12 @@
+/**
+ * variants.ts: the demo variants of the adaptive performance pieces, for the design wiki
+ * The design system documents each component in several variants, and this file lists those variants for the adaptive performance package.
+ * Each entry has an id, a component name, a short name, a note and a render function that returns the live element.
+ * The wiki uses the list to show every variant side by side, so a new look is added here once and appears on the page.
+ * Layout helpers (stack and row) keep the demo spacing consistent without any CSS file.
+ * Nothing in this file changes app behaviour: it only exists to show the pieces on the components page.
+ */
+
 import { createElement as h, type ReactNode } from 'react';
 import { EconomyBadge, EconomyButton } from './EconomyBadge';
 import { AdaptivePerformancePanel, DeviceSimulator, Fps, ModeSwitch, UndoStrip } from './Panel';

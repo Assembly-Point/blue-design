@@ -1,3 +1,12 @@
+/**
+ * smoke.spec.ts: the first browser check that the site, the demo and the API are alive
+ * This is the quickest end-to-end test: if it fails, nothing else is worth running.
+ * It calls the health endpoint and expects ok, then opens the wiki home page and looks for its main heading.
+ * It then opens the demo page, so the all-features demo is also proven to load.
+ * It runs against the Worker started by the Playwright config, so it covers the real routing and the built assets.
+ * Keep it short and fast, because it runs first in CI and blocks the rest when it fails.
+ */
+
 import { expect, test } from '@playwright/test';
 
 test('wiki, demo and API are served by the Worker', async ({ page, request }) => {

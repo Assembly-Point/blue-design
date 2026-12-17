@@ -1,3 +1,12 @@
+/**
+ * auth.ts: the Google sign-in and sign-out routes
+ * This router starts sign-in by sending the person to Google, and handles the callback that Google returns to.
+ * It sets the state cookie before leaving and checks it on return, so a forged callback is refused.
+ * On success it creates a session, sets the session cookie and sends the person back to a safe path on this site.
+ * The rate limit from lib/security.ts protects these routes from being hammered.
+ * When sign-in is not configured, each route answers "not configured" instead of failing with a server error.
+ */
+
 import { OpenAPIHono, z } from '@hono/zod-openapi';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { rateLimit } from '../../lib/security';

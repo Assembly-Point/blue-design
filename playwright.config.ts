@@ -1,3 +1,12 @@
+/**
+ * playwright.config.ts: how the end-to-end browser tests build and start the app
+ * Playwright drives a real browser against the built site, so this file tells it where the tests are and how to start the server.
+ * testDir points at the e2e folder, and the base URL is the local Worker on port 8790.
+ * Before the tests run, the webServer command builds the site, applies the local D1 migrations and starts wrangler dev.
+ * The health URL is polled until it answers, so the tests never start against a server that is still booting.
+ * Run the suite with npx playwright test, and expect the first run to be slow because it builds everything.
+ */
+
 import { defineConfig } from '@playwright/test';
 
 // Runs against the built site served by the real Worker (wrangler dev).

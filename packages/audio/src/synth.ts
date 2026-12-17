@@ -1,3 +1,13 @@
+/**
+ * synth.ts: the sounds the package makes itself, with no audio files
+ * Every effect and music voice is a small function that schedules WebAudio oscillators and noise at a given time.
+ * tone() and noise() are the two building blocks, and SYNTH_SOUNDS maps each effect name (click, hover and so on) to its recipe.
+ * MUSIC_VOICES maps each instrument (kick, snare, hat, bass, chord, pad, arp) to the function that plays it in the music player.
+ * A shared noise buffer is cached per audio context, so repeated hits do not allocate memory again and again.
+ * Each function takes a velocity and a pitch offset, so the same recipe can play soft or loud and higher or lower.
+ * Because the sounds are generated, they cost no download, which matters on slow connections.
+ */
+
 import { midiToHz, type Voice } from './patterns';
 
 /** Generated-on-the-fly sounds: every effect is a function that schedules WebAudio nodes at time t. */

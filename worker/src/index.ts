@@ -1,3 +1,13 @@
+/**
+ * index.ts: the entry point of the Cloudflare Worker that serves the whole site
+ * Cloudflare calls this file for every request that reaches the Worker, and it decides who answers.
+ * Requests under /design/api go to the Hono app in app.ts, which knows the API.
+ * Everything else goes to the static assets, with the app security headers added on the way out.
+ * The comment in the file explains the fallback: the routing rule in wrangler sends only API paths here, but this path still serves the site when that rule is missing.
+ * It also exposes the scheduled handler, which runs the status checks on a timer.
+ * Keep this file thin: business logic belongs in the routes and lib folders.
+ */
+
 import { app, BASE } from './app';
 import type { Env } from './env';
 import { APP_CSP, applySecurityHeaders } from './lib/security';

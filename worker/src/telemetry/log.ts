@@ -1,3 +1,12 @@
+/**
+ * log.ts: writes structured log lines that carry the current trace id
+ * Logs in production are only useful if they can be matched to a request, so this function adds the trace id to every line.
+ * log(level, message, fields) writes one JSON object per line, which the Worker console keeps and any collector can parse.
+ * When an OpenTelemetry span is active, the trace id and span id are added automatically, so one request's logs line up.
+ * LogLevel limits the choices to debug, info, warn and error, so typos are caught at compile time.
+ * Use this helper rather than console.log in the worker, so every log line has the same shape.
+ */
+
 import { trace } from '@opentelemetry/api';
 
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error';

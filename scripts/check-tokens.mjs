@@ -1,5 +1,13 @@
-// Fails on (1) any --apds-* use outside the deprecated alias block of packages/ui/src/theme.css,
-// (2) hard-coded hex colours in packages/*/src/*.tsx outside the allow-list.
+/**
+ * check-tokens.mjs: fails when a file uses an old token name or a hard-coded colour
+ * The design tokens are the single source of colour and spacing, so this script keeps the rest of the code from drifting away from them.
+ * It flags any use of the deprecated --apds-* variables outside the alias block of packages/ui/src/theme.css.
+ * It also flags hard-coded hex colours in package components, except the few places where the colour is the content (3D scenes, demo data).
+ * SKIP lists the folders that are never scanned, such as node_modules, dist and tmp.
+ * Run it through npm run check, so a colour slip is caught before the push.
+ * When a new legitimate colour is needed, add its path to the allow list rather than disabling the check.
+ */
+
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 

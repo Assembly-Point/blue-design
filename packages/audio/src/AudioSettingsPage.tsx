@@ -1,3 +1,12 @@
+/**
+ * AudioSettingsPage.tsx: the sound settings page, with one volume control per sound bus
+ * This is the screen a person opens to tune sound: music, effects and the narrator, each with its own volume and mute.
+ * It reads the live settings through the useAudioSettings hook and writes every change back through the engine, so the audio plays at once.
+ * The rows are declared in ROWS, so adding a bus means adding one entry here and one in settings.ts.
+ * Labels come from messages.ts in French and English, and the icons come from lucide-react.
+ * The full mixer with equaliser and beat sync lives in Mixer.tsx: this page is the simple version for most people.
+ */
+
 import { Button, cn, Slider } from '@apds/ui';
 import { Music, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -25,7 +34,10 @@ export function AudioSettingsPage({ engine = getAudio(), lang = detectLang(), cl
     engine.update(bus === 'music' ? { music: patch } : { sfx: patch });
 
   return (
-    <section className={cn('flex flex-col gap-4', className)} aria-labelledby="audio-settings-title">
+    <section
+      className={cn('flex flex-col gap-4', className)}
+      aria-labelledby="audio-settings-title"
+    >
       <h1 id="audio-settings-title" className="m-0 text-xl font-semibold">
         {t('mixer', lang)}
       </h1>

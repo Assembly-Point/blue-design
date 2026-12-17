@@ -1,3 +1,12 @@
+/**
+ * env.ts: reads the real device and browser signals the controller needs
+ * This file answers "what kind of device is this?" using only browser APIs, with no guessing.
+ * browserEnv() collects memory, CPU cores, battery level, data saver, connection speed, reduced motion and visibility into one snapshot.
+ * probeGpuRenderer() asks WebGL for the GPU name, which is a strong hint of how heavy the 3D scenes will be.
+ * Every read is guarded, so a browser without a given API simply reports null for that signal and the scoring carries on.
+ * Nothing here schedules work or stores data, which keeps the controller easy to test with a fake environment.
+ */
+
 import { NEUTRAL_ENV } from './controller';
 import type { BatteryState, Env, EnvSnapshot } from './types';
 

@@ -1,4 +1,12 @@
-// Known client-side routes per app base path. Add a route here when an app gets a page.
+/**
+ * routes.mjs: the list of client-side pages each app serves
+ * The single-page apps need to know their own page paths so the static build can create one file per page.
+ * ROUTES lists the pages of each app under its base path, such as /design for the wiki, and REDIRECTS holds the old URLs that must still work.
+ * build.mjs reads this file to create the pages, so a new page is added here and nowhere else.
+ * The URLs follow the agreed tree, so add a page here in the same change that adds the route in the app.
+ * This file only holds data: it has no side effects, so any script can import it safely.
+ */
+
 export const ROUTES = {
   '/design': [
     'philosophy',

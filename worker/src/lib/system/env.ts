@@ -1,3 +1,13 @@
+/**
+ * env.ts: the extra settings the account, sign-in and status routes need
+ * SystemEnv extends the base Env with the optional values for Google sign-in, sessions and the status page.
+ * GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET enable sign-in, and SESSION_SECRET signs cookies.
+ * MIN_SESSION_SECRET sets the shortest secret accepted (32 characters), so a weak value is refused.
+ * ALLOWED_EMAILS limits who may sign in, and when it is empty any verified Google account can.
+ * Every optional value fails closed: if it is missing, the feature answers "not configured" rather than opening a hole.
+ * Set these in the Worker secrets or in .dev.vars for local work, never in the repository.
+ */
+
 import type { Env } from '../../env';
 
 /** Bindings and settings the system routes read. All optional extras fail closed when missing. */

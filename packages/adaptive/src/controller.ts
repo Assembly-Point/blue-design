@@ -1,3 +1,14 @@
+/**
+ * controller.ts: the state machine that decides when to switch performance mode
+ * This is the brain of adaptive performance. It samples the device, scores the signals and decides whether to step up or down a mode.
+ * The timing rules are deliberate: a slowdown must last SUSTAIN_DOWN_MS before anything changes, and going back up is slower (SUSTAIN_UP_MS), so a device that just struggled gets time to prove it recovered.
+ * RATE_LIMIT_MS keeps the page from flip-flopping, and UNDO_QUIET_MS means that after a person clicks Undo, Auto stays out of the way for ten minutes.
+ * Every automatic change is announced through a Notifier with an Undo action, so the user can always revert it.
+ * The controller also writes the result to the page through dom.ts and remembers the person's choice through storage.ts.
+ * AdaptiveController is a class with subscribers, so React hooks can follow it with useSyncExternalStore.
+ * NEUTRAL_ENV and WEAK_DEVICE are the baseline and the simulated weak phone used by tests and the simulator.
+ */
+
 import { applyToRoot, type RootLike, syncAutoplay } from './dom';
 import { FrameSampler } from './frames';
 import { perfProfile } from './profile';

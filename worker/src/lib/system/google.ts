@@ -1,5 +1,13 @@
-// Google OIDC authorization-code flow with PKCE. Modeled on management's auth.ts.
-// Closed by default: without client id, secret and a long SESSION_SECRET nobody can sign in.
+/**
+ * google.ts: the Google sign-in flow and the rules about who may get in
+ * This file runs the OpenID sign-in with Google: it builds the redirect, checks the callback, and reads the verified identity.
+ * startGoogleSignIn sends the person to Google with a fresh state value, and finishGoogleSignIn checks that value and exchanges the code for an identity.
+ * isConfigured says whether sign-in is set up at all, and isEmailAllowed and isAdmin apply the allowlists from the environment.
+ * safeReturnPath accepts only paths on this site after sign-in, so the login cannot be used to redirect people to another website.
+ * NotAllowedError and SignInError are the two failures the routes turn into clear answers for the user.
+ * The Fetch type is injected, so tests can fake Google without any network call.
+ */
+
 import { b64urlDecode, randomToken, sha256b64url, signToken, verifyToken } from './crypto';
 import { MIN_SESSION_SECRET, type SystemEnv } from './env';
 

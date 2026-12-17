@@ -1,3 +1,11 @@
+/**
+ * frames.ts: measures how smooth the page really feels
+ * Scores based only on the device spec can miss a slow page, so the controller also watches real frame timing.
+ * FrameSampler counts frames with requestAnimationFrame over a short window and keeps the average frame rate.
+ * It also counts long frames (anything over LONG_FRAME_MS) because a few big stalls hurt more than a steady low rate.
+ * The result is a FrameStats value, which signals.ts turns into the fps and long-frame signals.
+ */
+
 import type { FrameStats } from './types';
 
 const LONG_FRAME_MS = 50;

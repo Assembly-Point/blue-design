@@ -1,3 +1,13 @@
+/**
+ * adaptive.ts: the page-wide adaptive performance controller, created once and shared
+ * Most of the app needs one answer to "how heavy should we be right now?", so this file keeps one controller per page.
+ * getAdaptive() creates it on first use, wired to the real device, localStorage and the html element.
+ * startAdaptive() starts the sampling loop and returns a function that stops it, which is what the app shell calls on mount.
+ * getPerfMode() and subscribePerfMode() give non-React code a way to read and follow the mode.
+ * Tests and demos can pass overrides to getAdaptive() on the first call to inject a fake environment.
+ * resetAdaptive() throws the instance away, which tests need between cases.
+ */
+
 import { AdaptiveController, type ControllerOptions } from './controller';
 import { browserEnv } from './env';
 import { switchedText } from './messages';

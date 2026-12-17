@@ -1,4 +1,13 @@
-import { SpanStatusCode, context, trace } from '@opentelemetry/api';
+/**
+ * otel.ts: the tracing middleware that wraps every API request in a span
+ * OpenTelemetry tracing records how long each request takes and where time goes, which is the first thing to check when the API feels slow.
+ * The tracing middleware starts a span per request, records the method, route and status, and closes it when the response is ready.
+ * It also feeds the request count and duration metrics from telemetry/metrics.ts, and writes one structured log line per request.
+ * The tracer uses a console exporter for now, so the spans show up in the Worker logs without a collector.
+ * When a real collector exists, swap the exporter here and no route has to change.
+ */
+
+import { context, SpanStatusCode, trace } from '@opentelemetry/api';
 import {
   BasicTracerProvider,
   ConsoleSpanExporter,

@@ -11,11 +11,12 @@
  */
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { stableMode } from '@apds/ui/stable-mode';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   base: '/design/builder/',
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), stableMode()],
   // The site build runs first and owns dist/design, so this build must not empty it.
   build: { outDir: '../../dist/design/builder', emptyOutDir: false },
   server: { port: 5176 },

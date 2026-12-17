@@ -1,5 +1,14 @@
 /// <reference types="node" />
-// Test doubles: a D1 and KV backed by node:sqlite and a Map. Only used by *.test.ts files.
+
+/**
+ * testing.ts: test doubles for the system routes, a database and a cache that run in Node
+ * Tests should not need Cloudflare, so this file builds a fake D1 on node:sqlite and a fake KV on a plain Map.
+ * fakeEnv returns a SystemEnv that behaves like the real one, with the schema loaded from the migration file.
+ * The fake keeps the same method names as the real bindings, so the code under test does not know it is being tested.
+ * Only *.test.ts files import this module: production code must never depend on it.
+ * Extra settings can be passed in to exercise one feature, such as sign-in or the status page.
+ */
+
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { SystemEnv } from './env';

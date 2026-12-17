@@ -1,3 +1,12 @@
+/**
+ * profile.ts: the concrete settings each performance mode turns on or off
+ * This is the table that says what "economy" actually means: pixel ratio cap, shadows, anti-aliasing, 3D frame loop, chart animation and polling rate.
+ * PROFILES holds one fixed profile per mode, and balanced and economy are written as small changes on top of full.
+ * perfProfile() returns the profile for a mode but lets the person's effect toggles switch individual effects off.
+ * Each field is a plain value, so dom.ts can write it to the page and adapters.ts can translate it for three.js and charts.
+ * Change a number here and every app's behaviour changes with it, so review the effect on mobile before merging.
+ */
+
 import {
   DEFAULT_EFFECTS,
   type EffectKey,

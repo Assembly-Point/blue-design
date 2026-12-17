@@ -1,3 +1,12 @@
+/**
+ * adapters.ts: turns a performance mode into the settings other libraries understand
+ * Other packages (the 3D scenes, the charts, the polling code) speak their own vocabulary, not "full, balanced, economy".
+ * This file is the translator: toThreeQuality maps a mode to a three.js quality tier, toChartMotion maps it to chart animation, and toPollInterval stretches polling delays.
+ * Each adapter takes the mode or the PerfProfile and returns a plain value, so nothing here touches the DOM or React.
+ * toThreeQuality returns null for a mode that does not set a three.js tier, so the scene keeps its own default.
+ * Add a new consumer here instead of reading the mode directly in that library, so the mapping lives in one place.
+ */
+
 import type { PerfMode, PerfProfile } from './types';
 
 export type ThreeTier = 'low' | 'medium' | 'high' | 'ultra';

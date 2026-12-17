@@ -1,4 +1,11 @@
-// Starts the Worker (API on :8787) and both Vite dev servers (site :5174, demo :5175, proxying the API).
+/**
+ * dev.mjs: starts the whole local environment with one command
+ * Running the API, the wiki and the demo by hand means four terminals, so this script starts them all together.
+ * It launches the Worker on port 8787 and the site, demo and vetos dev servers on their own ports, the Vite servers proxying the API.
+ * On exit it kills every child process it started, so no dev server is left running.
+ * It is the command behind the local development workflow described in the README.
+ */
+
 import { spawn } from 'node:child_process';
 
 const jobs = [

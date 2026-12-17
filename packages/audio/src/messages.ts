@@ -1,3 +1,12 @@
+/**
+ * messages.ts: French and English text for the audio mixer and settings
+ * Every label in the mixer and the sound settings page lives here, in French and English.
+ * MSG maps a short key (mute, equaliser, music and so on) to both languages, so no component hardcodes a word.
+ * detectLang() reads the lang attribute of the html element and answers "fr" or "en", so the text follows the site.
+ * The t() helper returns the text for a key in the chosen language, and MsgKey gives the type checker the list of keys.
+ * Add a key in both languages at once, or one of the two interfaces will show a blank label.
+ */
+
 export type Lang = 'fr' | 'en';
 
 export const MSG = {
