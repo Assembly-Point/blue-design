@@ -1,4 +1,6 @@
 # Changelog
+- French: the Shell and feedback labels Today, Just now and Delete confirmations use typographic apostrophes and Québec spacing; the page titles of the home page, Tests, Brand, Credits and Licenses are now in French.
+  fr: Le français : les libellés Aujourd’hui, À l’instant et les confirmations de suppression ont les apostrophes typographiques et l’espacement québécois ; les titres de la page d’accueil, Tests, Marque, Crédits et Licences sont maintenant en français.
 
 - The glass style now blurs the panels behind it: the Appearance panel is frosted, not see-through, so its text is easy to read.
   fr: Le style verre floute maintenant ce qui se trouve derrière les panneaux : le panneau Apparence est givré, et non transparent, donc son texte se lit facilement.
