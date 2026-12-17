@@ -28,7 +28,7 @@ Alex (voice): a component page called Inputs, the root of a sub-page for each in
 ## Changelog line
 
 New Inputs page in the demo: a live keyboard, mouse and trackpad, touch and pinch, pen pressure, gamepad, clipboard and device sensors, with the camera and microphone linked.
-  fr: Nouvelle page Entrées dans la démo : clavier, souris et pavé tactile, tactile et pincement, pression du stylet, manette, presse-papiers et capteurs de l’appareil, avec la caméra et le micro reliés.
+fr: Nouvelle page Entrées dans la démo : clavier, souris et pavé tactile, tactile et pincement, pression du stylet, manette, presse-papiers et capteurs de l’appareil, avec la caméra et le micro reliés.
 
 ## Retro
 

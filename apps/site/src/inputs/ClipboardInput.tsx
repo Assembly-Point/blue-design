@@ -13,8 +13,6 @@ import { type ClipboardEvent, useEffect, useState } from 'react';
 import { useInputsT } from './i18n';
 import { InputsPage, Stage } from './shared';
 
-const SAMPLE = 'APDS: the clipboard test. Paste this text anywhere.';
-
 export function ClipboardInput() {
   const t = useInputsT();
   const [types, setTypes] = useState<string[]>([]);
@@ -31,7 +29,7 @@ export function ClipboardInput() {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(SAMPLE);
+      await navigator.clipboard.writeText(t('Inputs.Clipboard.Sample'));
       setCopied(true);
       setDenied(false);
       window.setTimeout(() => setCopied(false), 1500);

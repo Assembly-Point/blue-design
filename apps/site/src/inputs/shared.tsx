@@ -40,6 +40,16 @@ export function InputsPage({
   );
 }
 
+/** The message key of each pointer kind, from PointerEvent.pointerType. */
+export const POINTER_KEYS: Record<
+  string,
+  'Inputs.Pointer.Mouse' | 'Inputs.Pointer.Pen' | 'Inputs.Pointer.Touch'
+> = {
+  mouse: 'Inputs.Pointer.Mouse',
+  pen: 'Inputs.Pointer.Pen',
+  touch: 'Inputs.Pointer.Touch',
+};
+
 export function Readout({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5 rounded-apds-sm border border-line bg-panel px-3 py-2">

@@ -11,7 +11,7 @@ import { Button } from '@apds/ui';
 import { Eraser } from 'lucide-react';
 import { type PointerEvent, useEffect, useRef, useState } from 'react';
 import { useInputsT } from './i18n';
-import { InputsPage, Readout, Stage } from './shared';
+import { InputsPage, POINTER_KEYS, Readout, Stage } from './shared';
 
 interface Live {
   pressure: number;
@@ -28,6 +28,7 @@ export function PenInput() {
   const last = useRef<{ x: number; y: number } | null>(null);
   const drawing = useRef(false);
   const [live, setLive] = useState<Live>(NONE);
+  const pointerKey = POINTER_KEYS[live.type];
 
   // Size the drawing buffer to the screen so lines stay sharp on high-density displays.
   useEffect(() => {
@@ -95,11 +96,7 @@ export function PenInput() {
         />
         <Readout
           label={t('Inputs.Pointer.Type')}
-          value={
-            live.type
-              ? t(`Inputs.Pointer.${live.type}` as 'Inputs.Pointer.mouse')
-              : t('Inputs.Pointer.None')
-          }
+          value={pointerKey ? t(pointerKey) : t('Inputs.Pointer.None')}
         />
       </div>
       <Stage className="p-0">

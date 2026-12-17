@@ -12,7 +12,7 @@ import { Button } from '@apds/ui';
 import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { useInputsT } from './i18n';
-import { InputsPage, Readout, Stage } from './shared';
+import { InputsPage, POINTER_KEYS, Readout, Stage } from './shared';
 
 interface Pos {
   x: number;
@@ -33,9 +33,7 @@ export function MouseInput() {
   const [wheel, setWheel] = useState({ x: 0, y: 0 });
 
   const reset = () => setWheel({ x: 0, y: 0 });
-  const pointerName = type
-    ? t(`Inputs.Pointer.${type}` as 'Inputs.Pointer.mouse')
-    : t('Inputs.Pointer.None');
+  const pointerName = type && POINTER_KEYS[type] ? t(POINTER_KEYS[type]) : t('Inputs.Pointer.None');
   const held = BUTTONS.filter(([bit]) => buttons & bit).map(([, key]) =>
     t(key as 'Inputs.Mouse.Left'),
   );
