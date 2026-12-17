@@ -57,15 +57,13 @@ function ShMenu() {
         Actions
       </button>
       {open ? (
-        <ul className="sh-menu-list" role="menu">
+        <div className="sh-menu-list" role="menu">
           {['Edit', 'Duplicate', 'Delete'].map((l) => (
-            <li key={l} role="none">
-              <button type="button" role="menuitem" onClick={() => setOpen(false)}>
-                {l}
-              </button>
-            </li>
+            <button key={l} type="button" role="menuitem" onClick={() => setOpen(false)}>
+              {l}
+            </button>
           ))}
-        </ul>
+        </div>
       ) : null}
     </div>
   );

@@ -26,17 +26,46 @@
   font: inherit;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
-.sh-btn:hover { background: color-mix(in srgb, var(--sh-primary) 90%, transparent); }
-.sh-btn:focus-visible, .sh-input:focus-visible { outline: 2px solid var(--sh-ring); outline-offset: 2px; }
-.sh-btn[data-v='secondary'] { background: var(--sh-secondary); color: var(--sh-fg); }
-.sh-btn[data-v='secondary']:hover { background: color-mix(in srgb, var(--sh-secondary) 80%, transparent); }
-.sh-btn[data-v='outline'] { background: var(--sh-bg); color: var(--sh-fg); border-color: var(--sh-border); }
-.sh-btn[data-v='outline']:hover, .sh-btn[data-v='ghost']:hover { background: var(--sh-secondary); }
-.sh-btn[data-v='ghost'] { background: transparent; color: var(--sh-fg); }
-.sh-btn[data-v='destructive'] { background: var(--sh-bad); color: #fafafa; }
-.sh-label { font-weight: 500; line-height: 1; }
+.sh-btn:hover {
+  background: color-mix(in srgb, var(--sh-primary) 90%, transparent);
+}
+.sh-btn:focus-visible,
+.sh-input:focus-visible {
+  outline: 2px solid var(--sh-ring);
+  outline-offset: 2px;
+}
+.sh-btn[data-v="secondary"] {
+  background: var(--sh-secondary);
+  color: var(--sh-fg);
+}
+.sh-btn[data-v="secondary"]:hover {
+  background: color-mix(in srgb, var(--sh-secondary) 80%, transparent);
+}
+.sh-btn[data-v="outline"] {
+  background: var(--sh-bg);
+  color: var(--sh-fg);
+  border-color: var(--sh-border);
+}
+.sh-btn[data-v="outline"]:hover,
+.sh-btn[data-v="ghost"]:hover {
+  background: var(--sh-secondary);
+}
+.sh-btn[data-v="ghost"] {
+  background: transparent;
+  color: var(--sh-fg);
+}
+.sh-btn[data-v="destructive"] {
+  background: var(--sh-bad);
+  color: #fafafa;
+}
+.sh-label {
+  font-weight: 500;
+  line-height: 1;
+}
 .sh-input {
   width: 100%;
   height: 2.25rem;
@@ -48,7 +77,9 @@
   color: var(--sh-fg);
   font: inherit;
 }
-.sh-input::placeholder { color: var(--sh-mute); }
+.sh-input::placeholder {
+  color: var(--sh-mute);
+}
 .sh-menu {
   position: relative;
   display: inline-block;
@@ -79,7 +110,11 @@
   text-align: left;
   cursor: pointer;
 }
-.sh-menu-list button:hover, .sh-menu-list button:focus-visible { background: var(--sh-secondary); outline: 0; }
+.sh-menu-list button:hover,
+.sh-menu-list button:focus-visible {
+  background: var(--sh-secondary);
+  outline: 0;
+}
 .sh-dialog {
   width: min(24rem, calc(100vw - 2rem));
   padding: 1.5rem;
@@ -89,8 +124,26 @@
   color: var(--sh-fg);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
 }
-.sh-dialog::backdrop { background: rgb(0 0 0 / 0.8); }
-.sh-dialog h3 { margin: 0; font-size: 1.125rem; font-weight: 600; }
-.sh-dialog p { margin: 0.375rem 0 0; color: var(--sh-mute); }
-.sh-dialog-foot { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem; }
-.sh-slider { width: 100%; margin-top: 0.75rem; accent-color: var(--sh-primary); }
+.sh-dialog::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+.sh-dialog h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.sh-dialog p {
+  margin: 0.375rem 0 0;
+  color: var(--sh-mute);
+}
+.sh-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.sh-slider {
+  width: 100%;
+  margin-top: 0.75rem;
+  accent-color: var(--sh-primary);
+}

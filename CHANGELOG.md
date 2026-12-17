@@ -33,6 +33,8 @@
   fr: Graphiques : nouvelle carte 2D qui colore les régions selon leur valeur, avec un tableau de secours et la navigation au clavier.
 - A new Comparisons page puts APDS next to shadcn/ui, MUI, Chakra UI and Ant Design, with what each is best at and where APDS is behind.
   fr: Nouvelle page Comparaisons qui met APDS à côté de shadcn/ui, MUI, Chakra UI et Ant Design, avec leurs forces et les retards d’APDS.
+- The Comparisons page now shows live side-by-side demos (button, text field, menu, popup, slider) of APDS next to shadcn/ui's default look.
+  fr: La page Comparaisons montre maintenant des démos côte à côte (bouton, champ de texte, menu, fenêtre, curseur) d’APDS et du style par défaut de shadcn/ui.
 - Dark themes: buttons and selected options now use a darker fill so white text is easy to read.
   fr: Thèmes sombres : les boutons et options sélectionnées ont un fond plus foncé pour que le texte blanc se lise bien.
 - Vetos: variants to compare are lettered A, B, C and each component says in one line what to do (Keep, Veto or Maybe).

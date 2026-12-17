@@ -21,3 +21,6 @@ A new Comparisons page puts APDS next to shadcn/ui, MUI, Chakra UI and Ant Desig
 
 ## Retro
 Duration: 10 min; Verified how: build + browser pane dark desktop; Wasted time on: nothing; Faster next time: n/a; Perfect? no; Follow-up: check light mode and phone width; have someone verify the competitor ratings.
+
+## Update 20:35
+Added live side-by-side demos (LiveDemos.tsx, shadcn-look.css): shadcn look recreated in CSS, not the real package. Checked dark, light, phone. Not done: MUI/Chakra/Ant demos.

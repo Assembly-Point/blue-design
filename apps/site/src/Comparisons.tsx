@@ -120,7 +120,7 @@ export function Comparisons() {
                   {r.feature}
                 </th>
                 {r.cells.map((c, i) => (
-                  <td key={SYSTEMS[i].name} className="p-3 text-center">
+                  <td key={SYSTEMS[i]?.name ?? i} className="p-3 text-center">
                     <Mark level={c} />
                   </td>
                 ))}
