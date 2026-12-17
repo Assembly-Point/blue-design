@@ -1,63 +1,396 @@
 {
-  "updated": "2026-12-17",
-  "items": [
-    {"g":"Foundation","t":"Live site at alderoberge.com/design","s":"done"},
-    {"g":"Foundation","t":"Wiki shell: Philosophy, Elements, Components, Systems","s":"done"},
-    {"g":"Foundation","t":"Guiding 404 page","s":"done","src":"Blue List"},
-    {"g":"Foundation","t":"Framework decision: native Web Components + TypeScript","s":"doing"},
-    {"g":"Foundation","t":"Design tokens (color, type, space, radius, motion)","s":"next"},
-    {"g":"Foundation","t":"Icons from vvd-icons","s":"next"},
-    {"g":"Foundation","t":"Perfect mobile layout and mobile navigation","s":"next","src":"Storage, Folding, Blue List"},
-    {"g":"Foundation","t":"French and English, easy to author (message catalogs)","s":"next"},
-    {"g":"Foundation","t":"Light and dark mode","s":"next"},
-    {"g":"Foundation","t":"Yellow light filter","s":"next","src":"Storage"},
-    {"g":"Foundation","t":"Themes and skins","s":"next","src":"vvd-photo-metadata, Folding"},
-    {"g":"Foundation","t":"UI scaling 90 to 130 percent","s":"next","src":"Card Studio"},
-    {"g":"Foundation","t":"Toggleable units (mm, in, both)","s":"next"},
-    {"g":"Elements","t":"Circle, square, triangle, text, icon","s":"doing"},
-    {"g":"Components","t":"Buttons with icons","s":"next"},
-    {"g":"Components","t":"Dropdowns, inputs, toggles, sliders","s":"next"},
-    {"g":"Components","t":"Popups and dialogs (popups before page changes)","s":"next"},
-    {"g":"Components","t":"Right-click context menus","s":"next","src":"Card Studio"},
-    {"g":"Components","t":"Toasts and notification system","s":"next"},
-    {"g":"Components","t":"Tables: sort, edit, search, collapse","s":"next","src":"Blue List"},
-    {"g":"Components","t":"Charts and graphs","s":"next","src":"assembly-point, vvd-website-analytics"},
-    {"g":"Components","t":"Hierarchy tree view","s":"next","src":"Card Studio"},
-    {"g":"Components","t":"Inspector panel (right side)","s":"next","src":"Card Studio, Blue List"},
-    {"g":"Components","t":"Resizable widgets (compact to expanded)","s":"next"},
-    {"g":"Components","t":"Calendar, Gantt, mind map, kanban, documents","s":"next","src":"Blue List"},
-    {"g":"Components","t":"Node graph and node workflow editor","s":"next","src":"Blue List, vvd-lexique, autosubs"},
-    {"g":"Components","t":"2D and 3D maps","s":"later","src":"vvd-carte, vvd-photo-metadata"},
-    {"g":"Systems","t":"Global search and AI palette (Ctrl+K)","s":"next"},
-    {"g":"Systems","t":"Undo and redo","s":"next"},
-    {"g":"Systems","t":"Rebindable shortcuts","s":"next","src":"Card Studio"},
-    {"g":"Systems","t":"Local, cloud and Google Drive saves","s":"next","src":"Card Studio, Blue List"},
-    {"g":"Systems","t":"Export and delete all stored data","s":"next","src":"Card Studio"},
-    {"g":"Systems","t":"Settings window","s":"next","src":"Blue List"},
-    {"g":"Systems","t":"User profile","s":"next","src":"Blue List, Storage"},
-    {"g":"Systems","t":"First-class Google sign in","s":"next","src":"Blue List"},
-    {"g":"Systems","t":"Security page: account, sessions, sign-ins","s":"next","src":"Blue List"},
-    {"g":"Systems","t":"Experimental features switch","s":"next","src":"Hexalt"},
-    {"g":"Systems","t":"Developer mode toggle","s":"next","src":"Blue List"},
-    {"g":"Systems","t":"Audio mixer (music, sfx, sliders)","s":"later"},
-    {"g":"Systems","t":"Performance window and quality presets","s":"later","src":"Chess, Hexalt"},
-    {"g":"Systems","t":"Entity component system for complex data","s":"later","src":"Storage"},
-    {"g":"Systems","t":"Automations","s":"later","src":"Blue List"},
-    {"g":"Systems","t":"AI assistants with voice chat and style options","s":"later","src":"vvd-photo-metadata, Blue List"},
-    {"g":"Systems","t":"History page with comparison","s":"next","src":"Storage, Blue List"},
-    {"g":"Systems","t":"Onboarding flow","s":"next","src":"Blue List"},
-    {"g":"App shell","t":"Splash screens","s":"next"},
-    {"g":"App shell","t":"New version available banner","s":"next"},
-    {"g":"App shell","t":"CI live display (build coming, ETA, refresh)","s":"next","src":"Storage"},
-    {"g":"App shell","t":"Roadmap page with votes","s":"next","src":"Blue List"},
-    {"g":"App shell","t":"Status page for third-party services","s":"next","src":"Blue List"},
-    {"g":"App shell","t":"About, credits, licenses, brand pages","s":"next"},
-    {"g":"App shell","t":"Wiki and developer docs pages","s":"next","src":"Blue List"},
-    {"g":"App shell","t":"Visible test results","s":"next","src":"Blue List"},
-    {"g":"App shell","t":"Exposed debug logs and console","s":"next","src":"Card Studio, Blue List"},
-    {"g":"Dev tools","t":"Console output and ASCII art banner","s":"next","src":"vvd-photo-metadata"},
-    {"g":"Tooling","t":"Drag-and-drop builder that exports HTML","s":"next"},
-    {"g":"Tooling","t":"Multiple variants per component, with a veto page","s":"next"},
-    {"g":"Demos","t":"Linear-like, GitHub-like and Gmail-like demo apps (plus Sheets, Docs)","s":"later"}
-  ]
+ "updated": "2026-12-17",
+ "items": [
+  {
+   "g": "Foundation",
+   "t": "Stack decision: React + Vite + Tailwind, Hono on Workers, TypeScript",
+   "s": "done"
+  },
+  {
+   "g": "Foundation",
+   "t": "Live site at alderoberge.com/design",
+   "s": "done"
+  },
+  {
+   "g": "Foundation",
+   "t": "Wiki shell: Philosophy, Elements, Components, Systems",
+   "s": "done"
+  },
+  {
+   "g": "Foundation",
+   "t": "Guiding 404 page",
+   "s": "done",
+   "src": "Blue List"
+  },
+  {
+   "g": "Foundation",
+   "t": "Design tokens (color, type, space, radius, motion)",
+   "s": "next"
+  },
+  {
+   "g": "Foundation",
+   "t": "Icons from vvd-icons",
+   "s": "next"
+  },
+  {
+   "g": "Foundation",
+   "t": "Perfect mobile layout and mobile navigation",
+   "s": "next",
+   "src": "Storage, Folding, Blue List"
+  },
+  {
+   "g": "Foundation",
+   "t": "French and English, easy to author (message catalogs)",
+   "s": "next"
+  },
+  {
+   "g": "Foundation",
+   "t": "Light and dark mode",
+   "s": "next"
+  },
+  {
+   "g": "Foundation",
+   "t": "Yellow light filter",
+   "s": "next",
+   "src": "Storage"
+  },
+  {
+   "g": "Foundation",
+   "t": "Themes and skins",
+   "s": "next",
+   "src": "vvd-photo-metadata, Folding"
+  },
+  {
+   "g": "Foundation",
+   "t": "UI scaling 90 to 130 percent",
+   "s": "next",
+   "src": "Card Studio"
+  },
+  {
+   "g": "Foundation",
+   "t": "Toggleable units (mm, in, both)",
+   "s": "next"
+  },
+  {
+   "g": "Elements",
+   "t": "Circle, square, triangle, text, icon",
+   "s": "doing"
+  },
+  {
+   "g": "Components",
+   "t": "Buttons with icons",
+   "s": "next"
+  },
+  {
+   "g": "Components",
+   "t": "Dropdowns, inputs, toggles, sliders",
+   "s": "next"
+  },
+  {
+   "g": "Components",
+   "t": "Popups and dialogs (popups before page changes)",
+   "s": "next"
+  },
+  {
+   "g": "Components",
+   "t": "Right-click context menus",
+   "s": "next",
+   "src": "Card Studio"
+  },
+  {
+   "g": "Components",
+   "t": "Toasts and notification system",
+   "s": "next"
+  },
+  {
+   "g": "Components",
+   "t": "Tables: sort, edit, search, collapse",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "Components",
+   "t": "Charts and graphs",
+   "s": "next",
+   "src": "assembly-point, vvd-website-analytics"
+  },
+  {
+   "g": "Components",
+   "t": "Hierarchy tree view",
+   "s": "next",
+   "src": "Card Studio"
+  },
+  {
+   "g": "Components",
+   "t": "Inspector panel (right side)",
+   "s": "next",
+   "src": "Card Studio, Blue List"
+  },
+  {
+   "g": "Components",
+   "t": "Resizable widgets (compact to expanded)",
+   "s": "next"
+  },
+  {
+   "g": "Components",
+   "t": "Calendar, Gantt, mind map, kanban, documents",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "Components",
+   "t": "Node graph and node workflow editor",
+   "s": "next",
+   "src": "Blue List, vvd-lexique, autosubs"
+  },
+  {
+   "g": "Components",
+   "t": "2D and 3D maps",
+   "s": "later",
+   "src": "vvd-carte, vvd-photo-metadata"
+  },
+  {
+   "g": "Systems",
+   "t": "Global search and AI palette (Ctrl+K)",
+   "s": "next"
+  },
+  {
+   "g": "Systems",
+   "t": "Undo and redo",
+   "s": "next"
+  },
+  {
+   "g": "Systems",
+   "t": "Rebindable shortcuts",
+   "s": "next",
+   "src": "Card Studio"
+  },
+  {
+   "g": "Systems",
+   "t": "Local, cloud and Google Drive saves",
+   "s": "next",
+   "src": "Card Studio, Blue List"
+  },
+  {
+   "g": "Systems",
+   "t": "Export and delete all stored data",
+   "s": "next",
+   "src": "Card Studio"
+  },
+  {
+   "g": "Systems",
+   "t": "Settings window",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "Systems",
+   "t": "User profile",
+   "s": "next",
+   "src": "Blue List, Storage"
+  },
+  {
+   "g": "Systems",
+   "t": "First-class Google sign in",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "Systems",
+   "t": "Security page: account, sessions, sign-ins",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "Systems",
+   "t": "Experimental features switch",
+   "s": "next",
+   "src": "Hexalt"
+  },
+  {
+   "g": "Systems",
+   "t": "Developer mode toggle",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "Systems",
+   "t": "Audio mixer (music, sfx, sliders)",
+   "s": "later"
+  },
+  {
+   "g": "Systems",
+   "t": "Performance window and quality presets",
+   "s": "later",
+   "src": "Chess, Hexalt"
+  },
+  {
+   "g": "Systems",
+   "t": "Entity component system for complex data",
+   "s": "later",
+   "src": "Storage"
+  },
+  {
+   "g": "Systems",
+   "t": "Automations",
+   "s": "later",
+   "src": "Blue List"
+  },
+  {
+   "g": "Systems",
+   "t": "AI assistants with voice chat and style options",
+   "s": "later",
+   "src": "vvd-photo-metadata, Blue List"
+  },
+  {
+   "g": "Systems",
+   "t": "History page with comparison",
+   "s": "next",
+   "src": "Storage, Blue List"
+  },
+  {
+   "g": "Systems",
+   "t": "Onboarding flow",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "App shell",
+   "t": "Splash screens",
+   "s": "next"
+  },
+  {
+   "g": "App shell",
+   "t": "New version available banner",
+   "s": "next"
+  },
+  {
+   "g": "App shell",
+   "t": "CI live display (build coming, ETA, refresh)",
+   "s": "next",
+   "src": "Storage"
+  },
+  {
+   "g": "App shell",
+   "t": "Roadmap page with votes",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "App shell",
+   "t": "Status page for third-party services",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "App shell",
+   "t": "About, credits, licenses, brand pages",
+   "s": "next"
+  },
+  {
+   "g": "App shell",
+   "t": "Wiki and developer docs pages",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "App shell",
+   "t": "Visible test results",
+   "s": "next",
+   "src": "Blue List"
+  },
+  {
+   "g": "App shell",
+   "t": "Exposed debug logs and console",
+   "s": "next",
+   "src": "Card Studio, Blue List"
+  },
+  {
+   "g": "Dev tools",
+   "t": "Console output and ASCII art banner",
+   "s": "next",
+   "src": "vvd-photo-metadata"
+  },
+  {
+   "g": "Tooling",
+   "t": "Drag-and-drop builder that exports HTML",
+   "s": "next"
+  },
+  {
+   "g": "Tooling",
+   "t": "Multiple variants per component, with a veto page",
+   "s": "next"
+  },
+  {
+   "g": "Demos",
+   "t": "Linear-like, GitHub-like and Gmail-like demo apps (plus Sheets, Docs)",
+   "s": "later"
+  },
+  {
+   "g": "Foundation",
+   "t": "Monorepo: packages/ui, apps/site, apps/demo, worker",
+   "s": "doing"
+  },
+  {
+   "g": "Foundation",
+   "t": "Biome, Vitest, Playwright, GitHub Actions CI",
+   "s": "next"
+  },
+  {
+   "g": "Foundation",
+   "t": "Cloudflare Workers first class (Hono, D1 + Drizzle, KV, R2)",
+   "s": "next"
+  },
+  {
+   "g": "Foundation",
+   "t": "Zod validation shared by client and server",
+   "s": "next"
+  },
+  {
+   "g": "Foundation",
+   "t": "OpenAPI with Scalar at /api/docs",
+   "s": "next"
+  },
+  {
+   "g": "Foundation",
+   "t": "OpenTelemetry traces, logs and metrics",
+   "s": "later"
+  },
+  {
+   "g": "Systems",
+   "t": "Async operations: pending, success, error, retry, cancel",
+   "s": "next"
+  },
+  {
+   "g": "Systems",
+   "t": "Client-side prediction with server reconciliation",
+   "s": "next"
+  },
+  {
+   "g": "Systems",
+   "t": "Offline-first local storage: save and reload without a connection",
+   "s": "next"
+  },
+  {
+   "g": "Systems",
+   "t": "Notification system (toasts, inbox, push)",
+   "s": "next"
+  },
+  {
+   "g": "Systems",
+   "t": "Fuzzy search",
+   "s": "next"
+  },
+  {
+   "g": "Components",
+   "t": "3D visuals with Three.js and React Three Fiber",
+   "s": "next",
+   "src": "Hexalt, Card Studio"
+  },
+  {
+   "g": "Demos",
+   "t": "Demo app at alderoberge.com/design/demo with every feature, also the test bed",
+   "s": "next"
+  }
+ ]
 }

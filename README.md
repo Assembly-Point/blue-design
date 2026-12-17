@@ -4,7 +4,7 @@ Un seul cadre d’interface réutilisable pour toutes les applications Assembly 
 En ligne, mis à jour à chaque push : https://alderoberge.com/design
 
 **Couches :** Philosophie, Éléments (cercle, carré, triangle, texte, icône), Composants, Systèmes.
-**Technologie :** Web Components natifs en TypeScript, utilisables par n’importe quelle application. Icônes de `vvd-icons`.
+**Technologie :** React + Vite + Tailwind en TypeScript, avec Hono sur Cloudflare Workers. Icônes de `vvd-icons`.
 **Couverture :** [`site/roadmap.json`](site/roadmap.json) liste tout ce que le système doit offrir.
 
 ```powershell
