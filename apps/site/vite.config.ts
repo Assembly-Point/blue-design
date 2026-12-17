@@ -15,7 +15,6 @@ import { stableMode } from '@apds/ui/stable-mode';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { buildDefines } from '@apds/ui/build-info';
-import { stableMode } from '@apds/ui/stable-mode';
 import { firstPaint } from '@apds/tokens/first-paint';
 import { defineConfig, type Plugin } from 'vite';
 
