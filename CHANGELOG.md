@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Magic: a new Particles system (sparkles, confetti, fireworks, snow, embers, bubbles, hearts, stardust, fireflies) that works inside any box or over the whole screen.
+  fr: Magie : un nouveau système de particules (étincelles, confettis, feux d’artifice, neige, braises, bulles, cœurs, poussière d’étoiles, lucioles) qui fonctionne dans n’importe quelle boîte ou sur tout l’écran.
 - Notifications: repeated toasts now flash, extra ones show a +N chip, a Dismiss all button clears the stack, errors stay longer, screen readers hear the repeat count, the bell shows (n) on repeated entries and caps at 99+, and the inbox can clear read items.
   fr: Notifications : les messages répétés clignotent, les surplus affichent une pastille +N, un bouton Tout fermer vide la pile, les erreurs restent plus longtemps, les lecteurs d’écran entendent le nombre de répétitions, la cloche affiche (n) sur les entrées répétées avec un plafond à 99+, et la boîte de réception peut effacer les éléments lus.
 - Vetos: the left panel is resizable, Ctrl+K opens a command palette, the Changelog tab lists what changed, and the buttons now come from the design system.

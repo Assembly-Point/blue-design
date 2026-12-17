@@ -171,7 +171,7 @@ export const PRESETS: Record<ParticlePreset, PresetDef> = {
       }
     },
     ambient: {
-      rate: (w, h) => (w * h) / 100000,
+      rate: (w, h) => (w * h) / 32000,
       warm: 14,
       spawn: (e, w) => {
         const vy = rand(30, 80);

@@ -6,3 +6,4 @@
 2026-12-17 claude: Dropdown rows react to hover/focus/press, check when selected (packages/ui Dropdown.tsx, theme.css)
 2026-12-17 claude: press/hover states on Button, Input, SpinnerGallery pills (packages/ui)
 2026-12-17 claude: notification QoL via 10 haiku agents (pulse, +N, dismiss all, error duration, announce count, inbox helpers, clearRead); packages/feedback/src, e2e/toast-stacking.spec.ts
+2026-12-17 claude: Particles system (packages/ui particleEngine/Presets/Api, Particles.tsx; Magic page demo)
