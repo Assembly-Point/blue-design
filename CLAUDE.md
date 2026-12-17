@@ -18,4 +18,5 @@ This section replaces every "push to `main`" rule in AGENTS.md (section 3, "Work
 6. After merge: remove the worktree (`git worktree remove ..pds-<slug>`), then watch the Deploy run (`gh run watch`) and report "Live: <subject>".
 7. Small PRs, one task each: a PR per working piece, not one big PR at the end.
 8. Append-only files (CHANGELOG.md, handoffs/LOG.md, OPEN.md, MEMORY.md) keep merge=union, so rebases do not conflict on them.
+
 - `npm run sync` is for syncing a branch with `main` only; never use it to push `main`.
