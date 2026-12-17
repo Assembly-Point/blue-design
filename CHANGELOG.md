@@ -1,8 +1,10 @@
 # Changelog
 
 ## 2026-12-17
-- Footer component with build version, time since build, commit and live app status.
-  fr: Composant de pied de page avec version, temps écoulé depuis la compilation, commit et état de l’application.
+- Resizable sections: the split helper's keyboard steps and saved sizes are now tested, and the Demo's resizable section uses them.
+  fr: Sections redimensionnables : les pas au clavier et les tailles mémorisées du séparateur sont maintenant testés, et la section redimensionnable de la Démo les utilise.
+- Right-click menus: the Demo page has a menu that opens at the pointer (or on long press), with submenus, keyboard navigation and Escape to return focus.
+  fr: Menus contextuels : la page Démo présente un menu qui s’ouvre au pointeur (ou à l’appui prolongé), avec sous-menus, navigation au clavier et Échap pour rendre le focus.
 - The to-do list now checks every answer from the server against the shared schema, so a malformed reply is reported clearly instead of breaking the list.
   fr: La liste de tâches vérifie maintenant chaque réponse du serveur avec le schéma partagé : une réponse mal formée est signalée clairement au lieu de briser la liste.
 - Audio settings: the volume sliders use the shared slider and show the percent, and the switch component is now in the design system.
