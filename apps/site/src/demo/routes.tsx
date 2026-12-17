@@ -28,6 +28,10 @@ export function demoRoutes(root: AnyRoute) {
       }),
     }),
     lazy(
+      '/demo/camera',
+      lazyRouteComponent(() => import('./CameraDemo').then((m) => ({ default: m.CameraDemo }))),
+    ),
+    lazy(
       '/demo/audio',
       lazyRouteComponent(() => import('./AudioDemo')),
     ),

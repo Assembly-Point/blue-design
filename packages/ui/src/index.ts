@@ -67,3 +67,4 @@ export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } fro
 export { ThemeToggle } from './ThemeToggle';
 export { useFlip } from './useFlip';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';
+export { Webcam, type WebcamProps } from './Webcam';

@@ -25,6 +25,7 @@ import { History } from './History';
 import { LabsSettingsPage } from './LabsSettings';
 import { Layout } from './Layout';
 import { Magic } from './Magic';
+import { Microphone } from './Microphone';
 import { NotFound } from './NotFound';
 import { OnboardingSettingsPage } from './Onboarding';
 import { Components, Elements } from './pages';
@@ -47,6 +48,7 @@ const routeTree = rootRoute.addChildren([
   page('/components', Components),
   page('/magic', Magic),
   page('/audio', Audio),
+  page('/audio/microphone', Microphone),
   page('/roadmap', Roadmap),
   page('/status', Status),
   page('/tests', Tests),

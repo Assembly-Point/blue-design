@@ -18,6 +18,7 @@ export {
   type SoundDef,
 } from './engine';
 export { Emitter, type Handler } from './events';
+export { getMic, MicInput, type MicSnapshot, type MicState } from './mic';
 export { MusicPlayer } from './music';
 export { Narrator, type SpeakOptions } from './narrator';
 export { type MusicEvent, midiToHz, stepEvents, type Voice } from './patterns';

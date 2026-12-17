@@ -90,6 +90,17 @@ export const siteMessages = registerCatalog(
       'Site.Page.Systems.Title': 'Systèmes',
       'Site.Page.Magic.Title': 'Magie',
       'Site.Page.Audio.Title': 'Audio',
+      'Site.Page.Microphone.Title': 'Microphone',
+      'Site.Microphone.Lead':
+        'Le microphone comme source d’entrée : voyez son niveau, entendez-vous en boucle de retour, puis envoyez-le au principal avec de la réverbération.',
+      'Site.Microphone.Master.Title': 'Vers le principal',
+      'Site.Microphone.Master.Text':
+        'La boucle de retour passe par l’égaliseur, le curseur principal et le compresseur : le niveau du principal et le spectrogramme bougent avec votre voix.',
+      'Site.Audio.Microphone.Text':
+        'Branchez votre microphone, voyez son niveau et envoyez-le au principal avec de la réverbération.',
+      'Site.Audio.Microphone.Link': 'Page du microphone',
+      'Site.Demo.Page.Camera.Title': 'Caméra',
+      'Site.Demo.Camera.Photos.Title': 'Photos prises',
       'Site.Page.Urls.Title': 'Structure des URL',
       'Site.Page.Comparisons.Title': 'Comparaisons',
       'Site.Page.Roadmap.Title': 'Feuille de route',
@@ -325,6 +336,17 @@ export const siteMessages = registerCatalog(
       'Site.Page.Systems.Title': 'Systems',
       'Site.Page.Magic.Title': 'Magic',
       'Site.Page.Audio.Title': 'Audio',
+      'Site.Page.Microphone.Title': 'Microphone',
+      'Site.Microphone.Lead':
+        'The microphone as an input source: see its level, hear yourself through the loopback, then send it to the master with reverb.',
+      'Site.Microphone.Master.Title': 'To the master',
+      'Site.Microphone.Master.Text':
+        'The loopback goes through the master EQ, main fader and compressor, so the main meter and the spectrogram move with your voice.',
+      'Site.Audio.Microphone.Text':
+        'Plug in your microphone, watch its level and send it to the master with reverb.',
+      'Site.Audio.Microphone.Link': 'Microphone page',
+      'Site.Demo.Page.Camera.Title': 'Camera',
+      'Site.Demo.Camera.Photos.Title': 'Photos taken',
       'Site.Page.Urls.Title': 'URL structure',
       'Site.Page.Comparisons.Title': 'Comparisons',
       'Site.Page.Roadmap.Title': 'Roadmap',

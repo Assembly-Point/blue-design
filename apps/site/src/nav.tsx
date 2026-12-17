@@ -20,6 +20,7 @@ import {
   History as HistoryIcon,
   Info,
   ListChecks,
+  Mic,
   Newspaper,
   Palette,
   Scale,
@@ -36,6 +37,7 @@ export const NAV = [
   { to: '/components', key: 'Site.Page.Components.Title', Icon: Square },
   { to: '/magic', key: 'Site.Page.Magic.Title', Icon: Sparkles },
   { to: '/audio', key: 'Site.Page.Audio.Title', Icon: Volume2 },
+  { to: '/audio/microphone', key: 'Site.Page.Microphone.Title', Icon: Mic },
   { to: '/urls', key: 'Site.Page.Urls.Title', Icon: FolderTree },
   { to: '/comparisons', key: 'Site.Page.Comparisons.Title', Icon: Scale },
   { to: '/roadmap', key: 'Site.Page.Roadmap.Title', Icon: ListChecks },
@@ -91,7 +93,10 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
         leafT('/components'),
       ]),
       leafT('/magic'),
-      leafT('/audio'),
+      folder('audio', tr('Site.Page.Audio.Title'), Volume2, [
+        leafT('/audio'),
+        leafT('/audio/microphone'),
+      ]),
     ]),
     folder('reference', tr('Site.Nav.Reference.Label'), FolderTree, [
       leafT('/urls'),
