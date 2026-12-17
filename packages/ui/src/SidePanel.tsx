@@ -81,6 +81,11 @@ const useWide = () => {
 
 const row =
   'flex min-w-0 items-center gap-2.5 rounded-apds-sm px-2.5 py-2 text-fg no-underline transition-colors hover:bg-fg/10 data-[status=active]:bg-acc/20 data-[status=active]:text-acc';
+/** The link inside a shared row: the row carries hover and the current page highlight, so the chevron sits inside it. */
+const rowBare =
+  'flex min-w-0 items-center gap-2.5 rounded-apds-sm px-2.5 py-2 text-fg no-underline data-[status=active]:text-acc';
+const sharedRow =
+  'flex min-w-0 items-center gap-0.5 rounded-apds-sm pr-1 transition-colors hover:bg-fg/10 has-[[data-status=active]]:bg-acc/20 has-[[data-status=active]]:text-acc';
 const tool =
   'inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-apds-sm border-0 bg-transparent p-0 text-mute transition-colors hover:bg-fg/10 hover:text-fg disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
 
@@ -116,8 +121,8 @@ export function SidePanel({
       [list]: s[list].includes(nid) ? s[list].filter((x) => x !== nid) : [...s[list], nid],
     }));
 
-  const leaf = (n: SidePanelNode, extra = '') => {
-    const cls = cn(row, extra);
+  const leaf = (n: SidePanelNode, extra = '', bare = false) => {
+    const cls = cn(bare ? rowBare : row, extra);
     const inner = (
       <>
         {n.icon}
@@ -185,7 +190,9 @@ export function SidePanel({
         isHidden && 'opacity-50',
         dragId === n.id && 'opacity-40',
       );
-      const dnd = editing
+      // Drag handles and the eye toggle sit in the sidebar on desktop, not only in customize mode.
+      const reorderable = editing || (wide && !rail);
+      const dnd = reorderable
         ? {
             draggable: true,
             onDragStart: (e: React.DragEvent) => {
@@ -217,12 +224,12 @@ export function SidePanel({
       return (
         <div key={n.id} role="presentation" {...dnd}>
           <div className={wrap}>
-            {editing && (
+            {reorderable && (
               <GripVertical className="size-3.5 shrink-0 cursor-grab text-mute" aria-hidden />
             )}
             <div className="min-w-0 flex-1">
               {section && n.href ? (
-                <div className="flex min-w-0 items-center gap-0.5">
+                <div className={rail ? 'flex min-w-0 items-center gap-0.5' : sharedRow}>
                   <div
                     className="min-w-0 flex-1"
                     role="presentation"
@@ -230,7 +237,7 @@ export function SidePanel({
                       if (!open) toggle('closed', n.id);
                     }}
                   >
-                    {leaf(n, depth === 0 && !rail ? 'font-semibold' : '')}
+                    {leaf(n, depth === 0 && !rail ? 'font-semibold' : '', !rail)}
                   </div>
                   {!rail && (
                     <button
@@ -284,6 +291,17 @@ export function SidePanel({
               )}
             </div>
             {editing && !rail && controls(n, siblings, parent)}
+            {!editing && wide && !rail && (
+              <button
+                type="button"
+                className={tool}
+                aria-label={`${L.hide}: ${n.label}`}
+                title={L.hide}
+                onClick={() => toggle('hidden', n.id)}
+              >
+                <Eye className="size-3" aria-hidden />
+              </button>
+            )}
           </div>
           {section && open && !rail && (
             <div className="ml-2.5 border-l border-line pl-1">
