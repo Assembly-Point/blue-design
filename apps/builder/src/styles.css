@@ -338,7 +338,8 @@ select {
 .ab-stage {
   flex: 1;
   overflow: auto;
-  padding: 32px;
+  padding: 0;
+  overscroll-behavior: contain;
   background-color: var(--ap-bg, #0d1117);
   background-image: radial-gradient(
     color-mix(in srgb, var(--ap-mute, #8b949e) 35%, transparent) 1px,
@@ -346,9 +347,115 @@ select {
   );
   background-size: 16px 16px;
 }
-.ab-frame-wrap {
+.ab-canvas-root {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.ab-stage.is-hand,
+.ab-stage.is-hand * {
+  cursor: grab !important;
+}
+.ab-stage.is-panning,
+.ab-stage.is-panning * {
+  cursor: grabbing !important;
+}
+.ab-zoomwrap {
+  position: relative;
   margin: 0 auto;
   flex: none;
+}
+.ab-frame-wrap {
+  position: absolute;
+  transform-origin: 0 0;
+}
+.ab-zoombar {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ap-line, #262e38);
+  border-radius: 8px;
+  background: var(--ap-panel, #151b23);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.3);
+}
+.ab-zoombar button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ap-fg, #e6edf3);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.ab-zoombar button:hover {
+  background: var(--ap-bg, #0d1117);
+}
+.ab-zoomval {
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.ab-handles {
+  position: absolute;
+  pointer-events: none;
+}
+.ab-handle {
+  position: absolute;
+  width: calc(9px / var(--ab-z, 1));
+  height: calc(9px / var(--ab-z, 1));
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: calc(1.5px / var(--ab-z, 1)) solid var(--ap-acc, #2f81f7);
+  border-radius: calc(2px / var(--ab-z, 1));
+  pointer-events: auto;
+  touch-action: none;
+}
+.ab-handle[data-dir^="n"] {
+  top: 0;
+}
+.ab-handle[data-dir^="s"] {
+  top: 100%;
+}
+.ab-handle[data-dir="e"],
+.ab-handle[data-dir="w"] {
+  top: 50%;
+}
+.ab-handle[data-dir$="w"],
+.ab-handle[data-dir="w"] {
+  left: 0;
+}
+.ab-handle[data-dir$="e"],
+.ab-handle[data-dir="e"] {
+  left: 100%;
+}
+.ab-handle[data-dir="n"],
+.ab-handle[data-dir="s"] {
+  left: 50%;
+}
+.ab-handle[data-dir="n"],
+.ab-handle[data-dir="s"] {
+  cursor: ns-resize;
+}
+.ab-handle[data-dir="e"],
+.ab-handle[data-dir="w"] {
+  cursor: ew-resize;
+}
+.ab-handle[data-dir="nw"],
+.ab-handle[data-dir="se"] {
+  cursor: nwse-resize;
+}
+.ab-handle[data-dir="ne"],
+.ab-handle[data-dir="sw"] {
+  cursor: nesw-resize;
 }
 .ab-frame {
   position: relative;
@@ -386,11 +493,11 @@ select {
   position: absolute;
 }
 .ab-selected {
-  outline: 2px solid var(--ap-acc, #2f81f7);
+  outline: calc(2px / var(--ab-z, 1)) solid var(--ap-acc, #2f81f7);
   outline-offset: 0;
 }
 .ab-hover {
-  outline: 1px solid var(--ap-acc, #2f81f7);
+  outline: calc(1px / var(--ab-z, 1)) solid var(--ap-acc, #2f81f7);
   opacity: 0.6;
 }
 .ab-ghost {
@@ -548,6 +655,7 @@ kbd {
   font-size: 12px;
 }
 .ab-selbar {
+  transform-origin: left bottom;
   position: absolute;
   z-index: 5;
   display: flex;
