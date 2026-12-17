@@ -17,6 +17,7 @@ import { useSiteT } from './i18n';
 import { STATUS_COLOR } from './pages';
 import { filterRoadmapItems, RoadmapFilter, readRoadmapFilter } from './RoadmapFilter';
 import { RoadmapVotes } from './RoadmapVotes';
+import { SystemsProgress } from './SystemsPage';
 
 const LABELS = { doing: 'In progress', next: 'Next', later: 'Later', done: 'Done' } as const;
 const FILTER_LABELS = {
@@ -79,6 +80,8 @@ export function Roadmap() {
           ))}
         </div>
       )}
+      <h2 className="mt-10 mb-3 text-2xl font-semibold">Progress</h2>
+      <SystemsProgress />
       <RoadmapVotes />
     </>
   );

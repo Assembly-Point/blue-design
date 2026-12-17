@@ -1,19 +1,17 @@
 /**
- * pages.tsx: the four main "layer" pages of the wiki (Philosophy, Elements, Components, Systems) in one file.
+ * pages.tsx: the two "layer" pages of the wiki (Elements, Components) in one file.
  *
  * Where it lives: apps/site/src, the routes for those four layers in router.tsx.
- * Problem: APDS is taught in four layers, from principles down to whole systems. Each page must
+ * Problem: APDS is taught in layers, from basic shapes up to components. Each page must
  * teach its layer with live examples, not only text, and keep the same look.
- * What it does: Philosophy states the principles, Elements shows the basic shapes and icons,
- * Components shows the variants, and Systems shows how the pieces combine. Each page reads the
- * roadmap for its status badges (STATUS_COLOR gives the colour of each status).
+ * What it does: Elements shows the basic shapes and icons, Components shows the live components.
+ * STATUS_COLOR gives the colour of each roadmap status; system progress lives on the Roadmap page.
  * Gotcha: the status colours are shared with the Roadmap, so change STATUS_COLOR in one place only.
  */
 import { Button, Dropdown, Input, SpinnerGallery } from '@apds/ui';
-import { Circle, Download, Plus, Quote, Search, Trash2 } from 'lucide-react';
+import { Circle, Download, Plus, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ComponentGallery } from './ComponentGallery';
-import { type RoadmapItem, useRoadmap } from './data';
 import { SpecCatalog } from './SpecCatalog';
 
 const H1 = ({ children }: { children: ReactNode }) => (
@@ -55,54 +53,6 @@ const Grid = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3.5">{children}</div>
 );
 
-export function Philosophy() {
-  return (
-    <>
-      <H1>Computers should be our friends</H1>
-      <Lead>
-        One design system for every app we make: simple first, detail on demand, never in your way.
-      </Lead>
-      <figure
-        className="my-6 flex max-w-[48rem] items-center gap-3 rounded-apds border border-dashed border-line px-4 py-3 text-mute"
-        aria-label="Quote slot, empty for now"
-      >
-        <Quote className="size-5 shrink-0" aria-hidden />
-        <figcaption className="text-sm italic">Quote coming</figcaption>
-      </figure>
-      <H2>Principles</H2>
-      <Grid>
-        <Card kind="circle" title="Friendly" text="Warm, forgiving, never cold or hostile." />
-        <Card
-          kind="square"
-          title="Popups over page changes"
-          text="Stay where you are; open things on top."
-        />
-        <Card kind="tri" title="Icons everywhere" text="Every button and dropdown carries one." />
-        <Card
-          kind="circle"
-          title="Yours to shape"
-          text="Themes, scale, language, shortcuts, units."
-        />
-        <Card
-          kind="square"
-          title="Resizable everywhere"
-          text="Every section on a page can be resized: drag the divider, or use the arrow keys."
-        />
-        <Card
-          kind="text"
-          title="Lexend by default"
-          text="Lexend is the default font: friendly, easy to read, made for reading speed."
-        />
-        <Card
-          kind="tri"
-          title="Adaptive performance"
-          text="The app notices a struggling device and switches to economy mode (battery and leaf icon): fewer animations, lighter 3D. You can always override it."
-        />
-      </Grid>
-    </>
-  );
-}
-
 export function Elements() {
   return (
     <>
@@ -134,33 +84,6 @@ export function Elements() {
       <H2>Spinners</H2>
       <SpinnerGallery />
       <SpecCatalog layer="element" />
-    </>
-  );
-}
-
-function RoadmapRows({ groups }: { groups: string[] }) {
-  const { data, isPending, isError } = useRoadmap();
-  if (isPending) return <p className="text-mute">Loading</p>;
-  if (isError) return <p className="text-bad">Could not load the roadmap.</p>;
-  return (
-    <>
-      {groups.map((g) => (
-        <section key={g}>
-          <H2>{g}</H2>
-          {data.items
-            .filter((i: RoadmapItem) => i.g === g)
-            .map((i) => (
-              <div key={i.t} className="flex items-center gap-2.5 border-b border-line py-3">
-                <span
-                  className={`rounded-full border border-line px-2.5 text-xs ${STATUS_COLOR[i.s]}`}
-                >
-                  {i.s}
-                </span>
-                {i.t}
-              </div>
-            ))}
-        </section>
-      ))}
     </>
   );
 }
@@ -225,20 +148,6 @@ export function Components() {
           Every component and the sync engine run in the demo.
         </a>
       </p>
-      <RoadmapRows groups={['Components']} />
-    </>
-  );
-}
-
-export function Systems() {
-  return (
-    <>
-      <H1>Systems</H1>
-      <Lead>
-        Groups of components, or groups of systems: settings, search, saves, history, the full app
-        shell.
-      </Lead>
-      <RoadmapRows groups={['Systems', 'App shell']} />
     </>
   );
 }

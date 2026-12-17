@@ -12,7 +12,12 @@ import { postText, SITE_POSTS } from './blog-posts';
 import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
 import { NAV, navLabel, navTree } from './nav';
+<<<<<<< HEAD
 import { OnboardingGate } from './Onboarding';
+||||||| merged common ancestors
+import { DEMOS, NAV, navLabel, navTree } from './nav';
+=======
+>>>>>>> origin/main
 import { pageEntries } from './paletteEntries';
 import { matchesShortcut } from './shortcutStore';
 

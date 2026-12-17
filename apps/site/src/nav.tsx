@@ -25,17 +25,14 @@ import {
   Settings,
   Sparkles,
   Square,
-  Triangle,
   Users,
   Volume2,
 } from 'lucide-react';
 import { DEMO_PAGES, demoHref } from './demoPages';
 
 export const NAV = [
-  { to: '/philosophy', key: 'Site.Page.Philosophy.Title', Icon: Heart },
   { to: '/elements', key: 'Site.Page.Elements.Title', Icon: Circle },
   { to: '/components', key: 'Site.Page.Components.Title', Icon: Square },
-  { to: '/systems', key: 'Site.Page.Systems.Title', Icon: Triangle },
   { to: '/magic', key: 'Site.Page.Magic.Title', Icon: Sparkles },
   { to: '/audio', key: 'Site.Page.Audio.Title', Icon: Volume2 },
   { to: '/urls', key: 'Site.Page.Urls.Title', Icon: FolderTree },
@@ -87,10 +84,8 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
   return [
     folder('design', tr('Site.Nav.Design.Label'), Sparkles, [
       folder('layers', tr('Site.Nav.Layers.Label'), Heart, [
-        leafT('/philosophy'),
         leafT('/elements'),
         leafT('/components'),
-        leafT('/systems'),
       ]),
       leafT('/magic'),
       leafT('/audio'),
@@ -108,12 +103,14 @@ export function navTree(t: (key: never) => string): SidePanelNode[] {
       leafT('/wiki'),
       leafT('/docs'),
       leafT('/blog'),
-      folder('about', tr('Site.Page.About.Title'), Info, [
-        leafT('/about'),
-        page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
-        page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
-        page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
-      ]),
+      {
+        ...folder('about', tr('Site.Page.About.Title'), Info, [
+          page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
+          page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
+          page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
+        ]),
+        href: '/about',
+      },
       folder('settings', tr('Site.Nav.Settings.Label'), Settings, [
         page('/settings/appearance', tr('Site.Palette.Appearance.Title'), Palette),
         page('/settings/audio', tr('Site.Palette.Audio.Title'), Volume2),
