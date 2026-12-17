@@ -1,4 +1,5 @@
 # Changelog
+
 - French: the URL structure page (/urls) now reads fully in French: every node description, the rules and the tree labels come from the catalog.
   fr: La page Structure des URL (/urls) se lit maintenant entièrement en français : chaque description de nœud, les règles et les libellés de l’arbre viennent du catalogue.
 
