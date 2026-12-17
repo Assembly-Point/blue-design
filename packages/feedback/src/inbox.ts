@@ -109,7 +109,7 @@ export function sortUnreadFirst<T extends { read: boolean }>(items: readonly T[]
 /** "5 minutes ago" / "il y a 5 minutes" through Intl. */
 export function relativeTime(at: number, now: number, lang: Lang): string {
   const s = Math.round((at - now) / 1000);
-  if (Math.abs(s) < 45) return msg('justNow', lang);
+  if (Math.abs(s) < 45) return msg('Feedback.Bell.Time.JustNow', lang);
   const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
   const units: [Intl.RelativeTimeFormatUnit, number][] = [
     ['day', 86400],

@@ -16,8 +16,12 @@ import { getAudio, useAudioSettings } from './hooks';
 import { type BusName, type ChannelState, DEFAULT_SETTINGS } from './settings';
 
 const ROWS: { bus: BusName; key: MsgKey; icon: ReactNode }[] = [
-  { bus: 'music', key: 'music', icon: <Music className="size-4" aria-hidden /> },
-  { bus: 'sfx', key: 'sfx', icon: <Volume2 className="size-4" aria-hidden /> },
+  {
+    bus: 'music',
+    key: 'Audio.Settings.Music.Label',
+    icon: <Music className="size-4" aria-hidden />,
+  },
+  { bus: 'sfx', key: 'Audio.Settings.Sfx.Label', icon: <Volume2 className="size-4" aria-hidden /> },
 ];
 
 interface Props {
@@ -39,12 +43,14 @@ export function AudioSettingsPage({ engine = getAudio(), lang = detectLang(), cl
       aria-labelledby="audio-settings-title"
     >
       <h1 id="audio-settings-title" className="m-0 text-xl font-semibold">
-        {t('mixer', lang)}
+        {t('Audio.Settings.Title', lang)}
       </h1>
       {ROWS.map(({ bus, key, icon }) => {
         const ch = s[bus];
         const label = t(key, lang);
-        const muteLabel = ch.muted ? t('unmute', lang) : t('mute', lang);
+        const muteLabel = ch.muted
+          ? t('Audio.Settings.Unmute.Label', lang)
+          : t('Audio.Settings.Mute.Label', lang);
         return (
           <div
             key={bus}
@@ -72,16 +78,16 @@ export function AudioSettingsPage({ engine = getAudio(), lang = detectLang(), cl
                 </Button>
                 <Button
                   type="button"
-                  aria-label={`${t('reset', lang)}: ${label}`}
-                  title={t('reset', lang)}
+                  aria-label={`${t('Audio.Settings.Reset.Action', lang)}: ${label}`}
+                  title={t('Audio.Settings.Reset.Action', lang)}
                   onClick={() => setChannel(bus, DEFAULT_SETTINGS[bus])}
                 >
-                  {t('reset', lang)}
+                  {t('Audio.Settings.Reset.Action', lang)}
                 </Button>
               </div>
             </div>
             <Slider
-              label={t('volume', lang)}
+              label={t('Audio.Settings.Volume.Label', lang)}
               value={ch.volume}
               min={0}
               max={1}

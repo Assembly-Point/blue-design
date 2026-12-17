@@ -21,20 +21,20 @@ export function RoadmapVotes() {
   return (
     <section aria-labelledby="votes-title" className="mt-10">
       <h2 id="votes-title" className="mt-0 mb-1 text-xl font-semibold">
-        {t('votes.title')}
+        {t('Site.Votes.Title')}
       </h2>
-      <p className="mt-0 mb-4 text-sm text-mute">{t('votes.hint')}</p>
-      {isPending && <p className="text-mute">{t('votes.loading')}</p>}
+      <p className="mt-0 mb-4 text-sm text-mute">{t('Site.Votes.Description')}</p>
+      {isPending && <p className="text-mute">{t('Site.Votes.Loading')}</p>}
       {isError && (
         <p role="alert" className="flex items-center gap-2 text-sm text-bad">
           <AlertTriangle className="size-4" aria-hidden />
-          {t('votes.error.load')}
+          {t('Site.Votes.Load.Error')}
         </p>
       )}
-      {data && data.items.length === 0 && <p className="text-mute">{t('votes.empty')}</p>}
+      {data && data.items.length === 0 && <p className="text-mute">{t('Site.Votes.Empty')}</p>}
       {setVote.isError && (
         <p role="status" className="mt-0 mb-3 text-sm text-bad">
-          {t('votes.error.save')}
+          {t('Site.Votes.Save.Error')}
         </p>
       )}
       {data && data.items.length > 0 && (
@@ -53,7 +53,7 @@ export function RoadmapVotes() {
                 <button
                   type="button"
                   aria-pressed={i.voted}
-                  aria-label={i.voted ? t('votes.remove') : t('votes.add')}
+                  aria-label={i.voted ? t('Site.Votes.Remove.Action') : t('Site.Votes.Add.Action')}
                   onClick={() => setVote.mutate({ id: i.id, voted: !i.voted })}
                   className={cn(
                     'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md border border-line px-3 font-medium tabular-nums transition-colors hover:bg-panel',

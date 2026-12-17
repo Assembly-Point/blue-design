@@ -128,7 +128,7 @@ export function BellRow({
         {!n.read && (
           <span
             role="img"
-            aria-label={t('unreadOnly')}
+            aria-label={t('Feedback.Bell.Row.Unread.Label')}
             className="mt-1.5 size-2 shrink-0 rounded-full bg-[var(--ap-accent)]"
           />
         )}
@@ -137,8 +137,8 @@ export function BellRow({
         {(n.href || n.onOpen) && (
           <Btn
             iconOnly
-            aria-label={t('open')}
-            title={t('open')}
+            aria-label={t('Feedback.Bell.Open.Action')}
+            title={t('Feedback.Bell.Open.Action')}
             className="min-h-8 min-w-8 border-transparent"
             icon={<ExternalLink className="size-4" aria-hidden />}
             onClick={() => openItem(n)}
@@ -146,8 +146,10 @@ export function BellRow({
         )}
         <Btn
           iconOnly
-          aria-label={n.read ? t('markUnread') : t('markRead')}
-          title={n.read ? t('markUnread') : t('markRead')}
+          aria-label={
+            n.read ? t('Feedback.Bell.MarkUnread.Action') : t('Feedback.Bell.MarkRead.Action')
+          }
+          title={n.read ? t('Feedback.Bell.MarkUnread.Action') : t('Feedback.Bell.MarkRead.Action')}
           className="min-h-8 min-w-8 border-transparent"
           icon={
             n.read ? (
@@ -160,8 +162,8 @@ export function BellRow({
         />
         <Btn
           iconOnly
-          aria-label={t('dismiss')}
-          title={t('dismiss')}
+          aria-label={t('Feedback.Bell.Dismiss.Action')}
+          title={t('Feedback.Bell.Dismiss.Action')}
           className="min-h-8 min-w-8 border-transparent"
           icon={<X className="size-4" aria-hidden />}
           onClick={() => dismiss(n)}

@@ -59,12 +59,22 @@ export function UpdateStrip({ info, onReload = reloadPage, onDismiss }: UpdatePr
     <div className="aps aps-strip" role="status">
       <Sparkles size={16} aria-hidden />
       <span>
-        {t('updateReady')}: <strong>{info.version}</strong>
+        {t('Shell.Update.Ready.Title')}: <strong>{info.version}</strong>
         {info.notes?.length ? ` (${info.notes.join(', ')})` : ''}
       </span>
-      <Btn tone="primary" icon={<RefreshCw size={16} />} label={t('reload')} onClick={onReload} />
+      <Btn
+        tone="primary"
+        icon={<RefreshCw size={16} />}
+        label={t('Shell.Update.Reload.Action')}
+        onClick={onReload}
+      />
       {onDismiss && (
-        <Btn className="aps-ghost" icon={<X size={16} />} label={t('later')} onClick={onDismiss} />
+        <Btn
+          className="aps-ghost"
+          icon={<X size={16} />}
+          label={t('Shell.Update.Later.Action')}
+          onClick={onDismiss}
+        />
       )}
     </div>
   );
@@ -78,7 +88,7 @@ export function UpdatePill({ info, onReload = reloadPage }: UpdateProps) {
       type="button"
       className="aps aps-pill"
       onClick={onReload}
-      aria-label={`${t('updateReady')} ${info.version}`}
+      aria-label={`${t('Shell.Update.Ready.Title')} ${info.version}`}
       style={{ cursor: 'pointer' }}
     >
       <span className="aps-live" aria-hidden />
@@ -94,7 +104,7 @@ export function UpdateChangelog({ info, onReload = reloadPage, onDismiss }: Upda
   return (
     <div className="aps aps-strip" role="status">
       <Sparkles size={16} aria-hidden />
-      <span>{t('whatsNew')}</span>
+      <span>{t('Shell.Update.WhatsNew.Title')}</span>
       {info.changelogUrl && (
         <a
           href={info.changelogUrl}
@@ -102,15 +112,24 @@ export function UpdateChangelog({ info, onReload = reloadPage, onDismiss }: Upda
           rel="noreferrer"
           style={{ textDecoration: 'none' }}
         >
-          <Btn tabIndex={-1} icon={<ExternalLink size={16} />} label={t('changelog')} />
+          <Btn
+            tabIndex={-1}
+            icon={<ExternalLink size={16} />}
+            label={t('Shell.Update.Changelog.Action')}
+          />
         </a>
       )}
-      <Btn tone="primary" icon={<RefreshCw size={16} />} label={t('reload')} onClick={onReload} />
+      <Btn
+        tone="primary"
+        icon={<RefreshCw size={16} />}
+        label={t('Shell.Update.Reload.Action')}
+        onClick={onReload}
+      />
       {onDismiss && (
         <Btn
           className="aps-ghost"
           icon={<X size={16} />}
-          aria-label={t('later')}
+          aria-label={t('Shell.Update.Later.Action')}
           onClick={onDismiss}
         />
       )}

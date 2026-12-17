@@ -118,7 +118,9 @@ export function Tree({
             <Eye className="size-4" />
           )
         }
-        label={t(r.node.hidden ? 'showName' : 'hideName', { name: r.node.label })}
+        label={t(r.node.hidden ? 'Data.Tree.Show.Label' : 'Data.Tree.Hide.Label', {
+          name: r.node.label,
+        })}
         pressed={!!r.node.hidden}
         disabled={r.inheritedHidden}
         onClick={() => onChange(toggleFlag(nodes, r.node.id, 'hidden'))}
@@ -131,7 +133,9 @@ export function Tree({
             <LockOpen className="size-4" />
           )
         }
-        label={t(r.node.locked ? 'unlockName' : 'lockName', { name: r.node.label })}
+        label={t(r.node.locked ? 'Data.Tree.Unlock.Label' : 'Data.Tree.Lock.Label', {
+          name: r.node.label,
+        })}
         pressed={!!r.node.locked}
         disabled={r.inheritedLocked}
         onClick={() => onChange(toggleFlag(nodes, r.node.id, 'locked'))}
@@ -148,8 +152,8 @@ export function Tree({
             type="search"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            placeholder={t('filter')}
-            aria-label={t('filterTree')}
+            placeholder={t('Data.Tree.Filter.Placeholder')}
+            aria-label={t('Data.Tree.Filter.Label')}
             className="w-full bg-transparent py-1.5 text-sm outline-none"
           />
         </label>
@@ -157,12 +161,12 @@ export function Tree({
           icon={
             allOpen ? <ChevronsDownUp className="size-4" /> : <ChevronsUpDown className="size-4" />
           }
-          label={t(allOpen ? 'collapseAll' : 'expandAll')}
+          label={t(allOpen ? 'Data.Tree.CollapseAll.Action' : 'Data.Tree.ExpandAll.Action')}
           onClick={() => setExpanded(toggleAll(nodes, expanded))}
         />
       </div>
       <nav
-        aria-label={t('breadcrumb')}
+        aria-label={t('Data.Tree.Breadcrumb.Label')}
         className="flex min-h-6 flex-wrap items-center gap-1 pb-2 text-xs text-mute"
       >
         {selectedId ? (
@@ -186,7 +190,7 @@ export function Tree({
       </nav>
       <div
         role="tree"
-        aria-label={t('hierarchy')}
+        aria-label={t('Data.Tree.Hierarchy.Label')}
         className="rounded-apds border border-line bg-bg p-1"
       >
         {rows.map((r, i) => {
@@ -267,7 +271,7 @@ export function Tree({
           );
         })}
         {rows.length === 0 && (
-          <p className="p-4 text-center text-sm text-mute">{t('nothingMatches')}</p>
+          <p className="p-4 text-center text-sm text-mute">{t('Data.Tree.Empty')}</p>
         )}
       </div>
     </div>

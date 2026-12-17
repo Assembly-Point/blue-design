@@ -108,7 +108,7 @@ export function InlineConfirm({ label, message, word, onConfirm, onCancel }: Inl
           onConfirm();
         }}
       >
-        {t('confirm')}
+        {t('Feedback.Confirm.Ok.Action')}
       </Btn>
       <Btn
         icon={<Undo className="size-4" aria-hidden />}
@@ -117,7 +117,7 @@ export function InlineConfirm({ label, message, word, onConfirm, onCancel }: Inl
           onCancel?.();
         }}
       >
-        {t('cancel')}
+        {t('Feedback.Confirm.Cancel.Action')}
       </Btn>
     </fieldset>
   );
@@ -165,7 +165,7 @@ export function ConfirmSheet({
       )}
       <div className="flex justify-end gap-2">
         <Btn icon={<Undo className="size-4" aria-hidden />} onClick={onCancel}>
-          {t('cancel')}
+          {t('Feedback.Confirm.Cancel.Action')}
         </Btn>
         <Btn
           tone="danger"
@@ -173,7 +173,7 @@ export function ConfirmSheet({
           disabled={!wordMatches(typed, word)}
           onClick={onConfirm}
         >
-          {confirmLabel ?? t('confirm')}
+          {confirmLabel ?? t('Feedback.Confirm.Ok.Action')}
         </Btn>
       </div>
     </Sheet>

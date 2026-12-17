@@ -19,3 +19,4 @@
   2026-12-17 claude: global and local timescale (setTimescale, data-timescale, TimescaleControl); packages/tokens/src/{timescale.ts,TimescaleControl.tsx}, particleEngine.ts, three heroes/showcase
   2026-12-17 claude: useFlip hook for smooth list reorder, used in Sync demo (packages/ui/src/useFlip.ts, apps/demo/src/SyncDemo.tsx)
   2026-12-17 claude: force LF checkout (.gitattributes eol=lf) so Biome passes on the self-hosted Windows runner, which checked out CRLF and failed every Deploy; .gitattributes
+2026-12-17 claude: renamed every catalog key to PascalCase dotted paths (shell, adaptive, audio, tokens, feedback, data, ui, commands, systems, site); ratchet test in packages/i18n/src/catalogs.test.ts

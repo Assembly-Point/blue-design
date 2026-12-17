@@ -70,7 +70,9 @@ export function FieldControl({
     case 'select':
       input = (
         <select id={id} value={str} onChange={(e) => set(e.target.value)} className={control}>
-          {!spec.options?.includes(str) && <option value={str}>{str || t('choose')}</option>}
+          {!spec.options?.includes(str) && (
+            <option value={str}>{str || t('Data.Inspector.Choose.Placeholder')}</option>
+          )}
           {spec.options?.map((o) => (
             <option key={o} value={o}>
               {o}
@@ -202,8 +204,8 @@ export function Inspector({
   emptyText: emptyProp,
 }: InspectorProps) {
   const t = useDataT();
-  const title = titleProp ?? t('inspector');
-  const emptyText = emptyProp ?? t('selectToInspect');
+  const title = titleProp ?? t('Data.Inspector.Title');
+  const emptyText = emptyProp ?? t('Data.Inspector.Empty');
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const floating = variant === 'floating';
   const startDrag = (e: React.PointerEvent) => {
@@ -245,7 +247,7 @@ export function Inspector({
         {onClose && (
           <IconButton
             icon={<PanelRightClose className="size-4" />}
-            label={t('closeInspector')}
+            label={t('Data.Inspector.Close.Label')}
             onClick={onClose}
           />
         )}

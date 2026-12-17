@@ -56,7 +56,7 @@ export function SheetTable<T>(props: DataTableProps<T>) {
       onEdit?.(row, col.id, out);
       setDraft(out);
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('invalidFormula'));
+      setError(e instanceof Error ? e.message : t('Data.Sheet.Formula.Error'));
     }
   };
   const move = (e: React.KeyboardEvent) => {
@@ -82,7 +82,7 @@ export function SheetTable<T>(props: DataTableProps<T>) {
         </span>
         <Sigma className="size-4 text-mute" aria-hidden />
         <input
-          aria-label={t('formulaBar')}
+          aria-label={t('Data.Sheet.FormulaBar.Label')}
           value={draft}
           disabled={!selCol?.editable}
           onChange={(e) => setDraft(e.target.value)}
@@ -90,18 +90,18 @@ export function SheetTable<T>(props: DataTableProps<T>) {
             if (e.key === 'Enter') commit();
             if (e.key === 'Escape' && sel) select(sel.row, sel.col);
           }}
-          placeholder={t('formulaHint')}
+          placeholder={t('Data.Sheet.FormulaBar.Placeholder')}
           className="min-w-0 flex-1 bg-transparent font-mono text-sm outline-none disabled:opacity-60"
         />
         <IconButton
           icon={<Check className="size-4" />}
-          label={t('apply')}
+          label={t('Data.Sheet.Apply.Action')}
           onClick={commit}
           disabled={!selCol?.editable}
         />
         <IconButton
           icon={<X className="size-4" />}
-          label={t('cancel')}
+          label={t('Data.Sheet.Cancel.Action')}
           onClick={() => sel && select(sel.row, sel.col)}
           disabled={!sel}
         />
@@ -122,7 +122,10 @@ export function SheetTable<T>(props: DataTableProps<T>) {
         <table className="border-collapse text-sm" style={{ tableLayout: 'fixed' }}>
           <thead className="sticky top-0 z-10">
             <tr>
-              <th className="w-10 border border-line bg-panel" aria-label={t('row')} />
+              <th
+                className="w-10 border border-line bg-panel"
+                aria-label={t('Data.Sheet.Row.Label')}
+              />
               {table.visible.map((c) => (
                 <SortHeader
                   key={c.id}

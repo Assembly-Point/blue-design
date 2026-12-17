@@ -149,7 +149,7 @@ export function BackdropControls() {
     <fieldset className="m-0 mb-4 grid gap-3 border-0 p-0">
       <Slider
         icon={<Droplets className="size-4" aria-hidden />}
-        label={t('backgroundBlur')}
+        label={t('Ui.Backdrop.Blur.Label')}
         value={blur}
         min={BACKDROP_LIMITS.blur.min}
         max={BACKDROP_LIMITS.blur.max}
@@ -158,7 +158,7 @@ export function BackdropControls() {
       />
       <Slider
         icon={<Moon className="size-4" aria-hidden />}
-        label={t('backgroundDarkness')}
+        label={t('Ui.Backdrop.Darkness.Label')}
         value={dim}
         min={BACKDROP_LIMITS.dim.min}
         max={BACKDROP_LIMITS.dim.max}
@@ -167,7 +167,7 @@ export function BackdropControls() {
       />
       <div>
         <Button icon={<RotateCcw className="size-4" />} onClick={reset}>
-          {t('reset')}
+          {t('Ui.Backdrop.Reset.Action')}
         </Button>
       </div>
     </fieldset>

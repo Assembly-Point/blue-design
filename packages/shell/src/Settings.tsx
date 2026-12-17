@@ -63,6 +63,21 @@ const ICONS: Record<SectionId, ReactNode> = {
   security: <ShieldCheck size={16} />,
 };
 
+/** The message key of each section's title and tab label. */
+const SECTION_KEY: Record<SectionId, MsgKey> = {
+  appearance: 'Menu.Settings.Appearance.Title',
+  performance: 'Menu.Settings.Performance.Title',
+  language: 'Menu.Settings.Language.Title',
+  shortcuts: 'Menu.Settings.Shortcuts.Title',
+  data: 'Menu.Settings.Data.Title',
+  experimental: 'Menu.Settings.Experimental.Title',
+  debug: 'Menu.Settings.Debug.Title',
+  about: 'Menu.Settings.About.Title',
+  profile: 'Menu.Settings.Profile.Title',
+  audio: 'Menu.Settings.Audio.Title',
+  security: 'Menu.Settings.Security.Title',
+};
+
 export interface SettingsProps {
   variant: 'sidebar' | 'tabs' | 'scroll';
   section: SectionId;
@@ -83,29 +98,83 @@ export interface SettingsProps {
 /** Index that feeds the search box. Labels come from the same messages as the UI. */
 export function settingsIndex(t: (k: MsgKey) => string): SettingEntry[] {
   return [
-    { id: 'theme', section: 'appearance', label: t('theme'), keywords: 'dark light sombre clair' },
+    {
+      id: 'theme',
+      section: 'appearance',
+      label: t('Menu.Settings.Appearance.Theme.Title'),
+      keywords: 'dark light sombre clair',
+    },
     {
       id: 'performance',
       section: 'performance',
-      label: t('performance'),
+      label: t('Menu.Settings.Performance.Title'),
       keywords: 'economy économie battery batterie leaf feuille speed vitesse animations',
     },
-    { id: 'language', section: 'language', label: t('language'), keywords: 'français english' },
-    { id: 'shortcuts', section: 'shortcuts', label: t('shortcuts'), keywords: 'keyboard clavier' },
-    { id: 'profile', section: 'profile', label: t('profile'), keywords: 'name nom avatar' },
+    {
+      id: 'language',
+      section: 'language',
+      label: t('Menu.Settings.Language.Title'),
+      keywords: 'français english',
+    },
+    {
+      id: 'shortcuts',
+      section: 'shortcuts',
+      label: t('Menu.Settings.Shortcuts.Title'),
+      keywords: 'keyboard clavier',
+    },
+    {
+      id: 'profile',
+      section: 'profile',
+      label: t('Menu.Settings.Profile.Title'),
+      keywords: 'name nom avatar',
+    },
     {
       id: 'audio',
       section: 'audio',
-      label: t('audio'),
+      label: t('Menu.Settings.Audio.Title'),
       keywords: 'sound son volume music musique',
     },
-    { id: 'security', section: 'security', label: t('security'), keywords: 'session sign out' },
-    { id: 'export', section: 'data', label: t('exportAll'), keywords: 'backup json' },
-    { id: 'delete', section: 'data', label: t('deleteAll'), keywords: 'erase effacer' },
-    { id: 'experimental', section: 'experimental', label: t('experimentalSwitch') },
-    { id: 'developer', section: 'debug', label: t('developerMode'), keywords: 'dev' },
-    { id: 'log', section: 'debug', label: t('copyForAi'), keywords: 'log journal' },
-    { id: 'version', section: 'about', label: t('version'), keywords: 'build' },
+    {
+      id: 'security',
+      section: 'security',
+      label: t('Menu.Settings.Security.Title'),
+      keywords: 'session sign out',
+    },
+    {
+      id: 'export',
+      section: 'data',
+      label: t('Menu.Settings.Data.Export.Title'),
+      keywords: 'backup json',
+    },
+    {
+      id: 'delete',
+      section: 'data',
+      label: t('Menu.Settings.Data.Delete.Title'),
+      keywords: 'erase effacer',
+    },
+    {
+      id: 'experimental',
+      section: 'experimental',
+      label: t('Menu.Settings.Experimental.Switch.Label'),
+    },
+    {
+      id: 'developer',
+      section: 'debug',
+      label: t('Menu.Settings.Debug.Developer.Label'),
+      keywords: 'dev',
+    },
+    {
+      id: 'log',
+      section: 'debug',
+      label: t('Shell.DebugLog.CopyForAi.Action'),
+      keywords: 'log journal',
+    },
+    {
+      id: 'version',
+      section: 'about',
+      label: t('Menu.Settings.About.Version.Label'),
+      keywords: 'build',
+    },
   ];
 }
 
@@ -127,10 +196,10 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
       return <PerformanceSettings />;
     case 'language':
       return (
-        <Row icon={<Languages size={16} />} label={t('language')}>
+        <Row icon={<Languages size={16} />} label={t('Menu.Settings.Language.Title')}>
           <fieldset
             className="aps-fs"
-            aria-label={t('language')}
+            aria-label={t('Menu.Settings.Language.Title')}
             style={{ display: 'flex', gap: 4 }}
           >
             {(['fr', 'en'] as const).map((l) => (
@@ -158,11 +227,15 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
     case 'data':
       return (
         <div style={{ display: 'grid', gap: 8 }}>
-          <Btn icon={<Download size={16} />} label={t('exportAll')} onClick={() => setExp(true)} />
+          <Btn
+            icon={<Download size={16} />}
+            label={t('Menu.Settings.Data.Export.Title')}
+            onClick={() => setExp(true)}
+          />
           <Btn
             tone="danger"
             icon={<Trash2 size={16} />}
-            label={t('deleteAll')}
+            label={t('Menu.Settings.Data.Delete.Title')}
             onClick={() => setDel(true)}
           />
           <ExportAllDialog
@@ -176,22 +249,22 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
       );
     case 'experimental':
       return (
-        <Row icon={<FlaskConical size={16} />} label={t('experimentalSwitch')}>
+        <Row icon={<FlaskConical size={16} />} label={t('Menu.Settings.Experimental.Switch.Label')}>
           <Switch
             checked={flags.experimental}
             onChange={(v) => setFlag('experimental', v)}
-            label={t('experimentalSwitch')}
+            label={t('Menu.Settings.Experimental.Switch.Label')}
           />
         </Row>
       );
     case 'debug':
       return (
         <div style={{ display: 'grid', gap: 8 }}>
-          <Row icon={<Terminal size={16} />} label={t('developerMode')}>
+          <Row icon={<Terminal size={16} />} label={t('Menu.Settings.Debug.Developer.Label')}>
             <Switch
               checked={flags.developer}
               onChange={(v) => setFlag('developer', v)}
-              label={t('developerMode')}
+              label={t('Menu.Settings.Debug.Developer.Label')}
             />
           </Row>
           {flags.developer && (
@@ -239,15 +312,15 @@ export function SettingsWindow(p: SettingsProps) {
         style={{ paddingLeft: 36 }}
         type="search"
         value={q}
-        placeholder={t('settingsSearch')}
-        aria-label={t('settingsSearch')}
+        placeholder={t('Menu.Settings.Search.Placeholder')}
+        aria-label={t('Menu.Settings.Search.Placeholder')}
         onChange={(e) => setQ(e.target.value)}
       />
     </div>
   );
   const results = q.trim() && (
-    <div role="listbox" aria-label={t('search')}>
-      {hits.length === 0 && <p className="aps-mute">{t('noResults')}</p>}
+    <div role="listbox" aria-label={t('Menu.Settings.Search.Label')}>
+      {hits.length === 0 && <p className="aps-mute">{t('Menu.Settings.Results.Empty')}</p>}
       {hits.map((h) => (
         <Btn
           key={h.id}
@@ -256,7 +329,7 @@ export function SettingsWindow(p: SettingsProps) {
           className="aps-ghost"
           style={{ width: '100%', justifyContent: 'flex-start' }}
           icon={ICONS[h.section]}
-          label={`${h.label}  ·  ${t(h.section as MsgKey)}`}
+          label={`${h.label}  ·  ${t(SECTION_KEY[h.section])}`}
           onClick={() => {
             setQ('');
             p.onSection(h.section);
@@ -274,7 +347,7 @@ export function SettingsWindow(p: SettingsProps) {
         {ids.map((id) => (
           <section key={id} id={`set-${id}`} aria-labelledby={`h-${id}`}>
             <h3 className="aps-h" id={`h-${id}`}>
-              {t(id as MsgKey)}
+              {t(SECTION_KEY[id])}
             </h3>
             <Section id={id} p={p} />
           </section>
@@ -300,7 +373,7 @@ export function SettingsWindow(p: SettingsProps) {
               role="tab"
               data-s={id}
               icon={ICONS[id]}
-              label={t(id as MsgKey)}
+              label={t(SECTION_KEY[id])}
               aria-selected={p.section === id}
               tabIndex={p.section === id ? 0 : -1}
               className={p.variant === 'tabs' ? 'aps-ghost' : ''}
@@ -310,14 +383,14 @@ export function SettingsWindow(p: SettingsProps) {
           ))}
         </div>
       </div>
-      <div className="aps-set-body" role="tabpanel" aria-label={t(p.section as MsgKey)}>
+      <div className="aps-set-body" role="tabpanel" aria-label={t(SECTION_KEY[p.section])}>
         {results || (
           <>
-            <h3 className="aps-h">{t(p.section as MsgKey)}</h3>
+            <h3 className="aps-h">{t(SECTION_KEY[p.section])}</h3>
             {p.onReset && p.resettable?.includes(p.section) && (
               <Btn
                 icon={<RotateCcw size={16} />}
-                label={t('resetSection')}
+                label={t('Menu.Settings.Reset.Action')}
                 onClick={() => p.onReset?.(p.section)}
               />
             )}

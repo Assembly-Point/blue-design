@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Every text in the app now has a clear key like Menu.Settings.Audio.Volume.Title, kept in a catalog next to its module, and a test checks the naming.
+  fr: Chaque texte de l’app a maintenant une clé claire, comme Menu.Settings.Audio.Volume.Title, rangée dans un catalogue à côté de son module, et un test vérifie le nommage.
 - The Builder now shows the build version, time since build, commit and app status at the bottom.
   fr: Le Builder affiche maintenant en bas la version, le temps écoulé depuis la compilation, le commit et l’état de l’application.
 

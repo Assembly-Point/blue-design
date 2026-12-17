@@ -49,7 +49,7 @@ export function Splash({
   }, [late]);
   if (ready || skipped || !late) return null;
   return (
-    <div className="aps aps-splash" role="status" aria-label={t('loading')}>
+    <div className="aps aps-splash" role="status" aria-label={t('Shell.Loading.Label')}>
       {logo}
       {title && <strong style={{ fontSize: '1.25rem' }}>{title}</strong>}
       <div className="aps-bar" aria-hidden>
@@ -57,12 +57,12 @@ export function Splash({
       </div>
       <span className="aps-mute" style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
         <Loader2 size={14} className="animate-spin" aria-hidden />
-        {t('loading')}
+        {t('Shell.Loading.Label')}
       </span>
       <Btn
         className="aps-ghost"
         icon={<SkipForward size={16} />}
-        label={t('skip')}
+        label={t('Shell.Splash.Skip.Action')}
         onClick={() => setSkipped(true)}
       />
     </div>

@@ -33,10 +33,10 @@ export function OfflineStrip<T>({
   const pending = usePendingCount(queue ?? empty);
   if (online && pending === 0) return null;
   const text = online
-    ? t('syncing', { n: pending })
+    ? t('Feedback.Offline.Syncing.Title', { n: pending })
     : pending
-      ? t('offlinePending', { n: pending })
-      : t('offlineSaved');
+      ? t('Feedback.Offline.Pending.Description', { n: pending })
+      : t('Feedback.Offline.Saved.Description');
   const Icon = online ? CloudUpload : WifiOff;
   return (
     <div

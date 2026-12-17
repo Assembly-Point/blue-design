@@ -93,7 +93,7 @@ export function SplitPane({
       <div
         role="separator"
         aria-orientation="vertical"
-        aria-label={t('resizePanels')}
+        aria-label={t('Ui.SplitPane.Resize.Label')}
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={Math.round(size)}

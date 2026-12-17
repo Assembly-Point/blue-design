@@ -1,4 +1,4 @@
-import { defineNested } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
 /**
  * status.ts: chooses the one sentence the save status line shows, from the state of every place
  *
@@ -58,51 +58,71 @@ export function saveLabel(browser: BrowserState, targets: SaveTargets = NO_TARGE
   return { key: browser === 'dirty' ? 'dirty' : 'savedBrowser', tone: 'ok' };
 }
 
-export const saveMessages = defineNested('systems.save', {
-  fr: {
-    failed: 'Échec de la sauvegarde',
-    needsAccess: 'Accès requis',
-    error: 'Erreur de sauvegarde',
-    saving: 'Sauvegarde en cours…',
-    savedDrive: 'Sauvegardé dans Drive',
-    savedCloud: 'Sauvegardé dans le nuage',
-    savedLocal: 'Sauvegardé sur cet appareil',
-    savedBrowser: 'Sauvegardé dans le navigateur',
-    dirty: 'Sauvegardé dans le navigateur',
-    backup: 'Sauvegardes',
-    history: 'Historique',
-    restore: 'Restaurer',
-    backupNow: 'Sauvegarder maintenant',
-    exportJson: 'Exporter en JSON',
-    connect: 'Connecter',
-    never: 'Jamais',
-    empty: 'Aucune version pour le moment',
-    local: 'Cet appareil',
-    cloud: 'Nuage',
-    drive: 'Google Drive',
-    off: 'Désactivé',
-  },
-  en: {
-    failed: 'Save failed',
-    needsAccess: 'Access needed',
-    error: 'Save error',
-    saving: 'Saving…',
-    savedDrive: 'Saved to Drive',
-    savedCloud: 'Saved to the cloud',
-    savedLocal: 'Saved on this device',
-    savedBrowser: 'Saved in browser',
-    dirty: 'Saved in browser',
-    backup: 'Backups',
-    history: 'History',
-    restore: 'Restore',
-    backupNow: 'Back up now',
-    exportJson: 'Export as JSON',
-    connect: 'Connect',
-    never: 'Never',
-    empty: 'No versions yet',
-    local: 'This device',
-    cloud: 'Cloud',
-    drive: 'Google Drive',
-    off: 'Off',
-  },
-});
+export const saveMessages = registerCatalog(
+  'systems.save',
+  defineMessages(
+    {
+      'Save.Status.Failed': 'Échec de la sauvegarde',
+      'Save.Status.NeedsAccess': 'Accès requis',
+      'Save.Status.Error': 'Erreur de sauvegarde',
+      'Save.Status.Saving': 'Sauvegarde en cours…',
+      'Save.Status.SavedDrive': 'Sauvegardé dans Drive',
+      'Save.Status.SavedCloud': 'Sauvegardé dans le nuage',
+      'Save.Status.SavedLocal': 'Sauvegardé sur cet appareil',
+      'Save.Status.SavedBrowser': 'Sauvegardé dans le navigateur',
+      'Save.Status.Dirty': 'Sauvegardé dans le navigateur',
+      'Save.Backup.Title': 'Sauvegardes',
+      'Save.Backup.Now.Action': 'Sauvegarder maintenant',
+      'Save.Export.Action': 'Exporter en JSON',
+      'Save.Connect.Action': 'Connecter',
+      'Save.History.Title': 'Historique',
+      'Save.History.Empty': 'Aucune version pour le moment',
+      'Save.History.Restore.Label': 'Restaurer',
+      'Save.Target.Local.Label': 'Cet appareil',
+      'Save.Target.Cloud.Label': 'Nuage',
+      'Save.Target.Drive.Label': 'Google Drive',
+      'Save.Target.Never.State': 'Jamais',
+      'Save.Target.Off.State': 'Désactivé',
+    },
+    {
+      'Save.Status.Failed': 'Save failed',
+      'Save.Status.NeedsAccess': 'Access needed',
+      'Save.Status.Error': 'Save error',
+      'Save.Status.Saving': 'Saving…',
+      'Save.Status.SavedDrive': 'Saved to Drive',
+      'Save.Status.SavedCloud': 'Saved to the cloud',
+      'Save.Status.SavedLocal': 'Saved on this device',
+      'Save.Status.SavedBrowser': 'Saved in browser',
+      'Save.Status.Dirty': 'Saved in browser',
+      'Save.Backup.Title': 'Backups',
+      'Save.Backup.Now.Action': 'Back up now',
+      'Save.Export.Action': 'Export as JSON',
+      'Save.Connect.Action': 'Connect',
+      'Save.History.Title': 'History',
+      'Save.History.Empty': 'No versions yet',
+      'Save.History.Restore.Label': 'Restore',
+      'Save.Target.Local.Label': 'This device',
+      'Save.Target.Cloud.Label': 'Cloud',
+      'Save.Target.Drive.Label': 'Google Drive',
+      'Save.Target.Never.State': 'Never',
+      'Save.Target.Off.State': 'Off',
+    },
+  ),
+);
+
+export type SaveMsgKey = keyof typeof saveMessages.fr;
+
+export const { useT } = createI18n(saveMessages);
+
+/** The catalog key of the sentence for each label state. */
+export const SAVE_LABEL_KEY: Record<SaveLabelKey, SaveMsgKey> = {
+  failed: 'Save.Status.Failed',
+  needsAccess: 'Save.Status.NeedsAccess',
+  error: 'Save.Status.Error',
+  saving: 'Save.Status.Saving',
+  savedDrive: 'Save.Status.SavedDrive',
+  savedCloud: 'Save.Status.SavedCloud',
+  savedLocal: 'Save.Status.SavedLocal',
+  savedBrowser: 'Save.Status.SavedBrowser',
+  dirty: 'Save.Status.Dirty',
+};

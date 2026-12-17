@@ -28,9 +28,26 @@ import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState }
 import { type Lang, type MsgKey, msg, useLang } from './catalog';
 import { useStore } from './hooks';
 import { filterInbox, groupByDay, type InboxFilter, isFiltered, noFilter } from './inbox';
-import { type Notification, type NotificationStore, notifications as shared } from './store';
+import {
+  type Level,
+  type Notification,
+  type NotificationStore,
+  notifications as shared,
+} from './store';
 import { toasts as sharedToasts, type ToastStore } from './toasts';
 import { Btn, cx, hoverBg, muted, surface } from './ui';
+
+/** Catalog keys for the level chips and the day group headings (the data keeps short names). */
+const LEVEL_LABEL: Record<Level, MsgKey> = {
+  info: 'Feedback.Bell.Filter.Info',
+  success: 'Feedback.Bell.Filter.Success',
+  warning: 'Feedback.Bell.Filter.Warning',
+  error: 'Feedback.Bell.Filter.Error',
+};
+const GROUP_TITLE: Record<'today' | 'earlier', MsgKey> = {
+  today: 'Feedback.Bell.Group.Today.Title',
+  earlier: 'Feedback.Bell.Group.Earlier.Title',
+};
 
 export type BellVariant = 'popover' | 'panel';
 
@@ -114,8 +131,8 @@ export function NotificationBell({
   const dismiss = (n: Notification) => {
     store.remove(n.id);
     toasts.undoable({
-      title: t('removed'),
-      label: t('undo'),
+      title: t('Feedback.Bell.Removed.Title'),
+      label: t('Feedback.Bell.Undo.Action'),
       onUndo: () => store.restore([n]),
     });
   };
@@ -124,8 +141,8 @@ export function NotificationBell({
     const before = [...store.getState()];
     store.clear();
     toasts.undoable({
-      title: t('cleared'),
-      label: t('undo'),
+      title: t('Feedback.Bell.Cleared.Title'),
+      label: t('Feedback.Bell.Undo.Action'),
       onUndo: () => store.restore(before),
     });
   };
@@ -154,7 +171,7 @@ export function NotificationBell({
     <section
       ref={panel}
       tabIndex={-1}
-      aria-label={t('notifications')}
+      aria-label={t('Feedback.Bell.Title')}
       className={cx(
         surface,
         'flex flex-col shadow-xl outline-none',
@@ -165,10 +182,10 @@ export function NotificationBell({
     >
       <header className="flex items-center gap-2 border-b border-[var(--ap-border)] p-2">
         <h2 className="flex-1 px-1 text-sm font-semibold">
-          {t('notifications')}
+          {t('Feedback.Bell.Title')}
           {unread > 0 && (
             <span className={cx('ml-2 text-xs font-normal', muted)}>
-              {unread} {t('unread')}
+              {unread} {t('Feedback.Bell.Unread.Label')}
             </span>
           )}
         </h2>
@@ -177,20 +194,20 @@ export function NotificationBell({
           disabled={!unread}
           onClick={() => store.markAllRead()}
         >
-          <span className="max-sm:sr-only">{t('markAllRead')}</span>
+          <span className="max-sm:sr-only">{t('Feedback.Bell.MarkAllRead.Action')}</span>
         </Btn>
         <Btn
           iconOnly
-          aria-label={t('clearAll')}
-          title={t('clearAll')}
+          aria-label={t('Feedback.Bell.ClearAll.Action')}
+          title={t('Feedback.Bell.ClearAll.Action')}
           icon={<Trash2 className="size-4" aria-hidden />}
           disabled={!list.length}
           onClick={clearAll}
         />
         <Btn
           iconOnly
-          aria-label={t('close')}
-          title={t('close')}
+          aria-label={t('Feedback.Bell.Close.Label')}
+          title={t('Feedback.Bell.Close.Label')}
           icon={<X className="size-4" aria-hidden />}
           className={variant === 'popover' ? 'sm:hidden' : undefined}
           onClick={close}
@@ -200,7 +217,7 @@ export function NotificationBell({
       {list.length > 0 && (
         <div className="flex flex-col gap-2 border-b border-[var(--ap-border)] p-2">
           <label className="relative block">
-            <span className="sr-only">{t('search')}</span>
+            <span className="sr-only">{t('Feedback.Bell.Search.Placeholder')}</span>
             <Search
               className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 opacity-60"
               aria-hidden
@@ -208,7 +225,7 @@ export function NotificationBell({
             <input
               type="search"
               value={filter.query}
-              placeholder={t('search')}
+              placeholder={t('Feedback.Bell.Search.Placeholder')}
               onChange={(e) => set({ query: e.target.value })}
               onKeyDown={(e) => {
                 if (e.key === 'ArrowDown') {
@@ -221,8 +238,8 @@ export function NotificationBell({
             {filter.query && (
               <button
                 type="button"
-                aria-label={t('clearSearch')}
-                title={t('clearSearch')}
+                aria-label={t('Feedback.Bell.ClearSearch.Label')}
+                title={t('Feedback.Bell.ClearSearch.Label')}
                 onClick={() => set({ query: '' })}
                 className={cx(
                   'absolute top-1/2 right-1 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded',
@@ -239,14 +256,14 @@ export function NotificationBell({
               icon={<ListFilter className="size-3.5" aria-hidden />}
               onClick={() => set({ level: 'all', unreadOnly: false })}
             >
-              {t('all')}
+              {t('Feedback.Bell.Filter.All')}
             </Chip>
             <Chip
               on={filter.unreadOnly}
               icon={<Mail className="size-3.5" aria-hidden />}
               onClick={() => set({ unreadOnly: !filter.unreadOnly })}
             >
-              {t('unreadOnly')}
+              {t('Feedback.Bell.Filter.UnreadOnly')}
             </Chip>
             {levels.map((l) => (
               <Chip
@@ -255,7 +272,7 @@ export function NotificationBell({
                 icon={<ChipIcon level={l} on={filter.level === l} />}
                 onClick={() => set({ level: filter.level === l ? 'all' : l })}
               >
-                {t(l)}
+                {t(LEVEL_LABEL[l])}
               </Chip>
             ))}
           </div>
@@ -266,32 +283,32 @@ export function NotificationBell({
         {list.length === 0 ? (
           <div className="flex flex-col items-center gap-2 p-8 text-center">
             <Inbox className="size-8 opacity-50" aria-hidden />
-            <p className={cx('text-sm', muted)}>{t('empty')}</p>
+            <p className={cx('text-sm', muted)}>{t('Feedback.Bell.Empty')}</p>
           </div>
         ) : rows.length === 0 ? (
           <div className="flex flex-col items-center gap-2 p-8 text-center">
             <SearchX className="size-8 opacity-50" aria-hidden />
-            <p className="text-sm font-semibold">{t('noResults')}</p>
-            <p className={cx('text-sm', muted)}>{t('noResultsHint')}</p>
+            <p className="text-sm font-semibold">{t('Feedback.Bell.NoResults.Title')}</p>
+            <p className={cx('text-sm', muted)}>{t('Feedback.Bell.NoResults.Description')}</p>
             {filtered && (
               <Btn
                 icon={<RotateCcw className="size-4" aria-hidden />}
                 onClick={() => setFilter(noFilter)}
               >
-                {t('resetFilters')}
+                {t('Feedback.Bell.ResetFilters.Action')}
               </Btn>
             )}
           </div>
         ) : (
           groups.map((g) => (
-            <section key={g.key} aria-label={t(g.key)}>
+            <section key={g.key} aria-label={t(GROUP_TITLE[g.key])}>
               <h3
                 className={cx(
                   'px-3 pt-3 pb-1 text-xs font-semibold tracking-wide uppercase',
                   muted,
                 )}
               >
-                {t(g.key)}
+                {t(GROUP_TITLE[g.key])}
               </h3>
               <ul>
                 {g.rows.map(({ item: n, titleHits }) => (
@@ -313,7 +330,11 @@ export function NotificationBell({
       <button
         ref={btn}
         type="button"
-        aria-label={unread ? `${t('notifications')}, ${unread} ${t('unread')}` : t('notifications')}
+        aria-label={
+          unread
+            ? `${t('Feedback.Bell.Title')}, ${unread} ${t('Feedback.Bell.Unread.Label')}`
+            : t('Feedback.Bell.Title')
+        }
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen((o) => !o)}

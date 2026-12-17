@@ -21,10 +21,10 @@ const DOT: Record<ServiceState, string> = {
 };
 
 const STATE_KEY = {
-  ok: 'services.state.ok',
-  warn: 'services.state.warn',
-  down: 'services.state.down',
-  unknown: 'services.state.unknown',
+  ok: 'Site.Services.State.Ok',
+  warn: 'Site.Services.State.Warn',
+  down: 'Site.Services.State.Down',
+  unknown: 'Site.Services.State.Unknown',
 } as const;
 
 /** Third-party services (Google, Cloudflare, GitHub) as the worker reports them. */
@@ -36,13 +36,13 @@ export function ServiceStatus() {
   return (
     <section aria-labelledby="services-title" className="mt-10">
       <h2 id="services-title" className="mt-0 mb-2.5 text-xl font-semibold">
-        {t('services.title')}
+        {t('Site.Services.Title')}
       </h2>
-      {isPending && <p className="text-mute">{t('services.loading')}</p>}
+      {isPending && <p className="text-mute">{t('Site.Services.Loading')}</p>}
       {isError && (
         <p role="alert" className="flex items-center gap-2 text-sm text-bad">
           <AlertTriangle className="size-4" aria-hidden />
-          {t('services.error')}
+          {t('Site.Services.Error')}
         </p>
       )}
       {rows.map((s) => (
@@ -57,7 +57,7 @@ export function ServiceStatus() {
               href={s.page}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${t('services.open')}: ${s.name}`}
+              aria-label={`${t('Site.Services.Open.Label')}: ${s.name}`}
               className="inline-flex items-center text-mute"
             >
               <ExternalLink className="size-3.5" aria-hidden />
@@ -66,7 +66,7 @@ export function ServiceStatus() {
           <span className="ml-auto flex flex-wrap items-center justify-end gap-x-3 text-sm text-mute">
             {s.uptime24h !== null && (
               <span>
-                {t('services.uptime')} {s.uptime24h.toFixed(1)} %
+                {t('Site.Services.Uptime.Label')} {s.uptime24h.toFixed(1)} %
               </span>
             )}
             <strong className="font-semibold">{t(STATE_KEY[s.state])}</strong>

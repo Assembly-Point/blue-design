@@ -20,7 +20,7 @@ export function CardGrid<T>(props: DataTableProps<T>) {
   const t = useDataT();
   const table = useDataTable(props);
   const { rowId } = props;
-  const emptyText = props.emptyText ?? t('nothingMatches');
+  const emptyText = props.emptyText ?? t('Data.Cards.Empty');
   const [first, ...rest] = table.visible;
   const sortable = table.ordered.filter((c) => c.sortable !== false);
   const Dir = !table.sort ? ArrowUpDown : table.sort.dir === 'asc' ? ArrowUp : ArrowDown;
@@ -29,13 +29,13 @@ export function CardGrid<T>(props: DataTableProps<T>) {
       <div className="flex flex-wrap items-center gap-2 pb-3">
         <SearchBox value={table.query} onChange={table.setQuery} />
         <label className="flex items-center gap-1 text-xs text-mute">
-          {t('sort')}
+          {t('Data.Cards.Sort.Label')}
           <select
             value={table.sort?.col ?? ''}
             onChange={(e) => e.target.value && table.toggleSort(e.target.value)}
             className="rounded-apds-sm border border-line bg-bg px-2 py-1.5 text-sm text-fg"
           >
-            <option value="">{t('none')}</option>
+            <option value="">{t('Data.Cards.Sort.None')}</option>
             {sortable.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.header}
@@ -45,7 +45,11 @@ export function CardGrid<T>(props: DataTableProps<T>) {
         </label>
         <IconButton
           icon={<Dir className="size-4" />}
-          label={table.sort ? t('reverseSort', { dir: table.sort.dir }) : t('sort')}
+          label={
+            table.sort
+              ? t('Data.Cards.Sort.Reverse.Label', { dir: table.sort.dir })
+              : t('Data.Cards.Sort.Label')
+          }
           disabled={!table.sort}
           onClick={() => table.sort && table.toggleSort(table.sort.col)}
         />

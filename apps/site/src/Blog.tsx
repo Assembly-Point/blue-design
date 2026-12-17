@@ -27,17 +27,19 @@ export function Blog() {
   const posts = [...SITE_POSTS].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   return (
     <>
-      <H1>{t('blog.title')}</H1>
-      <p className="m-0 mb-4 max-w-[48rem] text-[1.0625rem] text-mute">{t('blog.lead')}</p>
+      <H1>{t('Site.Blog.Title')}</H1>
+      <p className="m-0 mb-4 max-w-[48rem] text-[1.0625rem] text-mute">
+        {t('Site.Blog.Description')}
+      </p>
       <a
         href="/design/blog/rss.xml"
         className="mb-7 inline-flex min-h-11 items-center gap-2 rounded-apds border border-line bg-panel px-3.5 text-sm font-semibold text-acc hover:border-acc"
       >
         <Rss className="size-4" aria-hidden />
-        {t('blog.rss')}
+        {t('Site.Blog.Rss.Label')}
       </a>
       {posts.length === 0 ? (
-        <p className="text-mute">{t('blog.empty')}</p>
+        <p className="text-mute">{t('Site.Blog.Empty')}</p>
       ) : (
         <ul className="m-0 grid list-none gap-3.5 p-0">
           {posts.map((p) => {

@@ -31,7 +31,7 @@ const PAD = 12;
 /** Left-to-right mind map: a node per topic, joined to its parent by a curve. */
 export function MindMap({ nodes, selectedId, onSelect, labels: labelsProp }: MindMapProps) {
   const t = useDataT();
-  const labels = labelsProp ?? { title: t('mindMap'), empty: t('noTopics') };
+  const labels = labelsProp ?? { title: t('Data.MindMap.Title'), empty: t('Data.MindMap.Empty') };
   const placed = useMemo(() => layoutMindMap(nodes), [nodes]);
   if (placed.length === 0) {
     return <p className="text-sm text-muted">{labels.empty}</p>;

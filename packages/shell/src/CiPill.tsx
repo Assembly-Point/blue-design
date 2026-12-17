@@ -62,10 +62,10 @@ export function useCiRun(fetcher: CiFetcher, everyMs = 10_000) {
 }
 
 const LABEL: Record<CiRun['status'], MsgKey> = {
-  queued: 'ciQueued',
-  running: 'ciRunning',
-  done: 'ciDone',
-  failed: 'ciFailed',
+  queued: 'Shell.Ci.Status.Queued',
+  running: 'Shell.Ci.Status.Running',
+  done: 'Shell.Ci.Status.Done',
+  failed: 'Shell.Ci.Status.Failed',
 };
 
 export function CiPill({ fetcher, everyMs }: { fetcher: CiFetcher; everyMs?: number }) {
@@ -102,8 +102,8 @@ export function CiPill({ fetcher, everyMs }: { fetcher: CiFetcher; everyMs?: num
         type="button"
         className="aps-ghost"
         onClick={refresh}
-        aria-label={t('ciRefresh')}
-        title={t('ciRefresh')}
+        aria-label={t('Shell.Ci.Refresh.Label')}
+        title={t('Shell.Ci.Refresh.Label')}
       >
         <RefreshCw size={14} aria-hidden />
       </button>
