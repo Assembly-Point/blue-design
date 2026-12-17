@@ -14,6 +14,7 @@ import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useRoadmap } from './data';
 import { STATUS_COLOR } from './pages';
 import { RoadmapVotes } from './RoadmapVotes';
+import { SystemsProgress } from './SystemsPage';
 
 const LABELS = { doing: 'In progress', next: 'Next', later: 'Later', done: 'Done' } as const;
 
@@ -64,6 +65,8 @@ export function Roadmap() {
           ))}
         </div>
       )}
+      <h2 className="mt-10 mb-3 text-2xl font-semibold">Progress</h2>
+      <SystemsProgress />
       <RoadmapVotes />
     </>
   );
