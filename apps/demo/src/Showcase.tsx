@@ -13,6 +13,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { lazy, type ReactNode, Suspense, useState } from 'react';
+import { AdaptiveSection } from './AdaptiveSection';
 
 const Spinner3D = lazy(() => import('./Spinner3D'));
 
@@ -225,6 +226,10 @@ export function Showcase() {
             <Spinner3D />
           </Suspense>
         </div>
+      </Section>
+
+      <Section title="Adaptive performance" wide>
+        <AdaptiveSection />
       </Section>
     </div>
   );
