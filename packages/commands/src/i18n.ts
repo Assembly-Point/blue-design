@@ -1,0 +1,48 @@
+import { useEffect, useState } from 'react';
+
+export type Lang = 'fr' | 'en';
+export type Text = { fr: string; en: string };
+
+export const detectLang = (): Lang => {
+  if (typeof document === 'undefined') return 'en';
+  const l = document.documentElement.lang || navigator.language || 'en';
+  return l.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+};
+
+export const pick = (t: Text | string, lang: Lang) => (typeof t === 'string' ? t : t[lang]);
+
+/** Current UI language, following <html lang>. */
+export function useLang(forced?: Lang): Lang {
+  const [lang, setLang] = useState<Lang>(forced ?? detectLang());
+  useEffect(() => {
+    if (forced) return setLang(forced);
+    const mo = new MutationObserver(() => setLang(detectLang()));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    return () => mo.disconnect();
+  }, [forced]);
+  return lang;
+}
+
+export const MSG = {
+  noMatch: { fr: 'Aucun résultat', en: 'No match' },
+  search: { fr: 'Rechercher une commande', en: 'Search commands' },
+  close: { fr: 'Fermer', en: 'Close' },
+  undo: { fr: 'Annuler', en: 'Undo' },
+  redo: { fr: 'Rétablir', en: 'Redo' },
+  history: { fr: 'Historique', en: 'History' },
+  before: { fr: 'Avant', en: 'Before' },
+  after: { fr: 'Après', en: 'After' },
+  shortcuts: { fr: 'Raccourcis clavier', en: 'Keyboard shortcuts' },
+  record: { fr: 'Appuyez sur une combinaison', en: 'Press a combination' },
+  reset: { fr: 'Réinitialiser', en: 'Reset' },
+  conflict: { fr: 'Déjà utilisé par', en: 'Already used by' },
+  swap: { fr: 'Remplacer', en: 'Replace' },
+  cancel: { fr: 'Annuler', en: 'Cancel' },
+  more: { fr: 'Plus d’actions', en: 'More actions' },
+  askAi: { fr: 'Demander à l’IA', en: 'Ask AI' },
+  searching: { fr: 'Recherche…', en: 'Searching…' },
+  start: { fr: 'État initial', en: 'Initial state' },
+  compare: { fr: 'Comparer', en: 'Compare' },
+  noChange: { fr: 'Aucune différence', en: 'No difference' },
+  all: { fr: 'Tout', en: 'All' },
+} satisfies Record<string, Text>;
