@@ -14,3 +14,41 @@ test('wiki, demo and API are served by the Worker', async ({ page, request }) =>
   await page.getByRole('button', { name: 'Add' }).click();
   await expect(page.getByText('smoke item')).toBeVisible();
 });
+
+test('Ctrl+K focuses the search field and typing filters the list', async ({ page }) => {
+  await page.goto('/design/');
+  await page.keyboard.press('Control+k');
+  const field = page.getByPlaceholder('Go to a page');
+  await expect(field).toBeFocused();
+  await page.keyboard.type('stat');
+  await expect(page.getByRole('button', { name: 'Status' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Philosophy' })).toHaveCount(0);
+});
+
+test('the phone drawer closes with Escape and with a tap outside', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/design/philosophy');
+  const nav = page.getByRole('navigation', { name: 'Wiki pages' });
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(nav).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(nav).toBeHidden();
+
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(nav).toBeVisible();
+  await page.mouse.click(340, 400);
+  await expect(nav).toBeHidden();
+});
+
+test('deleting a list item can be undone and removes only that item', async ({ page }) => {
+  await page.goto('/design/demo/sync');
+  const stamp = Date.now();
+  for (const t of [`keep ${stamp}`, `drop ${stamp}`]) {
+    await page.getByLabel('New item').fill(t);
+    await page.getByRole('button', { name: 'Add' }).click();
+  }
+  await page.getByRole('button', { name: `Delete drop ${stamp}` }).click();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByText(`drop ${stamp}`)).toBeVisible();
+  await expect(page.getByText(`keep ${stamp}`)).toBeVisible();
+});

@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react';
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from './cn';
 import { Dialog } from './Dialog';
 import { fuzzySearch } from './fuzzy';
@@ -26,6 +26,13 @@ function Highlight({ text, indices }: { text: string; indices: number[] }) {
   );
 }
 
+const OPEN_EVENT = 'apds:open-palette';
+
+/** Opens the palette from a button (phones have no Ctrl+K). */
+export function openCommandPalette() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
 export interface CommandPaletteProps {
   commands: Command[];
   placeholder?: string;
@@ -36,6 +43,21 @@ export function CommandPalette({ commands, placeholder = 'Type a command' }: Com
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
+
+  // The native dialog focuses its first control (the close button); the search field must win.
+  useEffect(() => {
+    if (!open) return;
+    input.current?.focus();
+    const t = requestAnimationFrame(() => input.current?.focus());
+    return () => cancelAnimationFrame(t);
+  }, [open]);
+
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_EVENT, onOpen);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -68,7 +90,7 @@ export function CommandPalette({ commands, placeholder = 'Type a command' }: Com
       <div className="flex items-center gap-2 rounded-apds-sm border border-line bg-bg px-2.5 focus-within:border-acc">
         <Search className="size-4 text-mute" aria-hidden />
         <input
-          autoFocus
+          ref={input}
           value={query}
           placeholder={placeholder}
           aria-label={placeholder}
@@ -97,6 +119,7 @@ export function CommandPalette({ commands, placeholder = 'Type a command' }: Com
           <li key={r.item.id}>
             <button
               type="button"
+              aria-label={r.item.label}
               aria-current={i === active || undefined}
               onMouseEnter={() => setActive(i)}
               onClick={() => run(r.item)}
