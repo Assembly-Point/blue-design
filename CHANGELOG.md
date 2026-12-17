@@ -1,5 +1,8 @@
 # Changelog
 
+- New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
+  fr: Nouvelles pièces communes de formulaire et de retour : une case à cocher, un champ de texte multiligne avec compteur de caractères, une alerte en quatre tons et un squelette de chargement.
+
 - The glass style now blurs the panels behind it: the Appearance panel is frosted, not see-through, so its text is easy to read.
   fr: Le style verre floute maintenant ce qui se trouve derrière les panneaux : le panneau Apparence est givré, et non transparent, donc son texte se lit facilement.
 - New Mini Unity demo page: a small editor with a 3D scene where the boxes fall and bounce on Play, a hierarchy to pick objects, and an inspector to edit them. Stop puts everything back.
