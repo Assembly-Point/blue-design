@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { lazy, type ReactNode, Suspense, useState } from 'react';
 import { AdaptiveSection } from './AdaptiveSection';
+import { useShowcaseT } from './catalog.showcase';
 import { FuzzyDemo, ScrollbarDemo, ShareCardDemo, UndoDemo } from './FeatureDemos';
 import { FilesDemo } from './FilesDemo';
 import { DataDialogsDemo, DebugLogDemo, KbdHighlightDemo, LegendDemo } from './PackageDemos';
@@ -51,6 +52,7 @@ function Section({
 }
 
 export function Showcase() {
+  const t = useShowcaseT();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [name, setName] = useState('');
@@ -61,8 +63,8 @@ export function Showcase() {
     setBusy(false);
     announce({
       level: 'success',
-      title: 'Saved',
-      body: 'The async action finished.',
+      title: t('Demo.Showcase.Button.Saved.Title'),
+      body: t('Demo.Showcase.Button.Saved.Body'),
       source: 'Showcase',
     });
   };
@@ -70,27 +72,29 @@ export function Showcase() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 min-[1500px]:grid-cols-2">
       <h1 className="m-0 text-3xl font-bold tracking-tight min-[1500px]:col-span-full">
-        Components
+        {t('Demo.Showcase.Title')}
       </h1>
 
-      <Section title="Spinners" wide>
+      <Section title={t('Demo.Showcase.Spinners.Title')} wide>
         <TimescaleControl />
         <SpinnerGallery />
       </Section>
 
-      <Section title="Button">
+      <Section title={t('Demo.Showcase.Button.Title')}>
         <Button variant="primary" icon={<Plus className="size-4" />}>
-          Primary
+          {t('Demo.Showcase.Button.Primary.Action')}
         </Button>
-        <Button icon={<Download className="size-4" />}>Secondary</Button>
+        <Button icon={<Download className="size-4" />}>
+          {t('Demo.Showcase.Button.Secondary.Action')}
+        </Button>
         <Button variant="ghost" icon={<Copy className="size-4" />}>
-          Ghost
+          {t('Demo.Showcase.Button.Ghost.Action')}
         </Button>
         <Button variant="danger" icon={<Trash2 className="size-4" />}>
-          Danger
+          {t('Demo.Showcase.Button.Danger.Action')}
         </Button>
         <Button icon={<Check className="size-4" />} disabled>
-          Disabled
+          {t('Demo.Showcase.Button.Disabled.Action')}
         </Button>
         <Button
           variant="primary"
@@ -98,77 +102,78 @@ export function Showcase() {
           loading={busy}
           onClick={fakeSave}
         >
-          Async save
+          {t('Demo.Showcase.Button.AsyncSave.Action')}
         </Button>
-        <Button icon={<Mail className="size-4" />} aria-label="Mail (icon only)" />
+        <Button
+          icon={<Mail className="size-4" />}
+          aria-label={t('Demo.Showcase.Button.Mail.Label')}
+        />
       </Section>
 
-      <Section title="Dialog (popup)">
+      <Section title={t('Demo.Showcase.Dialog.Title')}>
         <Button icon={<Plus className="size-4" />} onClick={() => setOpen(true)}>
-          Open a popup
+          {t('Demo.Showcase.Dialog.Open.Action')}
         </Button>
         <Dialog
           open={open}
           onClose={() => setOpen(false)}
-          title="A popup over the page"
+          title={t('Demo.Showcase.Dialog.Popup.Title')}
           footer={
             <Button
               variant="primary"
               icon={<Check className="size-4" />}
               onClick={() => setOpen(false)}
             >
-              Got it
+              {t('Demo.Showcase.Dialog.Confirm.Action')}
             </Button>
           }
         >
-          <p className="mb-4 mt-0 text-mute">
-            Escape, the backdrop and the close button all dismiss it.
-          </p>
+          <p className="mb-4 mt-0 text-mute">{t('Demo.Showcase.Dialog.Popup.Description')}</p>
           <BackdropControls />
         </Dialog>
       </Section>
 
-      <Section title="Prompt (ask a question)">
+      <Section title={t('Demo.Showcase.Prompt.Title')}>
         <PromptDemo />
       </Section>
 
-      <Section title="Files (drag and drop, import, link, convert)">
+      <Section title={t('Demo.Showcase.Files.Title')}>
         <FilesDemo />
       </Section>
 
-      <Section title="Slider and Switch">
+      <Section title={t('Demo.Showcase.SliderSwitch.Title')}>
         <SliderSwitchDemo />
       </Section>
 
-      <Section title="Listening orb">
+      <Section title={t('Demo.Showcase.ListeningOrb.Title')}>
         <ListeningOrbDemo />
       </Section>
 
-      <Section title="VVD icons" wide>
+      <Section title={t('Demo.Showcase.VvdIcons.Title')} wide>
         <VvdIconDemo />
       </Section>
 
-      <Section title="Copy to clipboard">
+      <Section title={t('Demo.Showcase.Copy.Title')}>
         <CopyDemo />
       </Section>
 
-      <Section title="Shortcut keys and highlighted matches">
+      <Section title={t('Demo.Showcase.Shortcuts.Title')}>
         <KbdHighlightDemo />
       </Section>
 
-      <Section title="Chart legend and markers">
+      <Section title={t('Demo.Showcase.Legend.Title')}>
         <LegendDemo />
       </Section>
 
-      <Section title="Debug log" wide>
+      <Section title={t('Demo.Showcase.DebugLog.Title')} wide>
         <DebugLogDemo />
       </Section>
 
-      <Section title="Export and delete all data">
+      <Section title={t('Demo.Showcase.DataDialogs.Title')}>
         <DataDialogsDemo />
       </Section>
 
-      <Section title="Notifications">
+      <Section title={t('Demo.Showcase.Notifications.Title')}>
         {(['info', 'success', 'warning', 'error'] as Level[]).map((level) => (
           <Button
             key={level}
@@ -176,27 +181,28 @@ export function Showcase() {
             onClick={() =>
               announce({
                 level,
-                title: `A ${level} notification`,
-                body: 'It lands in the bell too.',
+                title: t('Demo.Showcase.Notifications.Level.Title', { level }),
+                body: t('Demo.Showcase.Notifications.Level.Body'),
                 source: 'Showcase',
                 persistent: level === 'error',
               })
             }
           >
-            {level}
+            {t('Demo.Showcase.Notifications.Level.Action', { level })}
           </Button>
         ))}
         <Button
           icon={<ExternalLink className="size-4" />}
           onClick={() =>
             announce({
-              title: 'Report is ready',
+              title: t('Demo.Showcase.Notifications.Report.Title'),
               source: 'Reports',
-              onOpen: () => toasts.show({ title: 'Opened the report' }),
+              onOpen: () =>
+                toasts.show({ title: t('Demo.Showcase.Notifications.ReportOpened.Title') }),
             })
           }
         >
-          With Open action
+          {t('Demo.Showcase.Notifications.WithOpen.Action')}
         </Button>
         <Button
           icon={<Layers className="size-4" />}
@@ -204,117 +210,127 @@ export function Showcase() {
             for (let i = 1; i <= 5; i++)
               announce({
                 level: (['info', 'success', 'warning'] as Level[])[i % 3],
-                title: `Burst ${i} of 5`,
+                title: t('Demo.Showcase.Notifications.Burst.Title', { n: i }),
                 source: 'Showcase',
               });
           }}
         >
-          Burst of 5
+          {t('Demo.Showcase.Notifications.Burst.Action')}
         </Button>
         <Button
           icon={<Bell className="size-4" />}
           onClick={() =>
             announce({
               level: 'error',
-              title: 'Sync failed',
-              body: 'Stays until you close it.',
+              title: t('Demo.Showcase.Notifications.SyncFailed.Title'),
+              body: t('Demo.Showcase.Notifications.SyncFailed.Body'),
               persistent: true,
               source: 'Sync',
             })
           }
         >
-          Persistent error
+          {t('Demo.Showcase.Notifications.Persistent.Action')}
         </Button>
       </Section>
 
-      <Section title="Dropdown">
+      <Section title={t('Demo.Showcase.Dropdown.Title')}>
         <Dropdown
-          label="Actions"
+          label={t('Demo.Showcase.Dropdown.Actions.Label')}
           icon={<Plus className="size-4" />}
           items={[
             {
               id: 'copy',
-              label: 'Copy',
+              label: t('Demo.Showcase.Dropdown.Copy.Action'),
               icon: <Copy className="size-4" />,
-              onSelect: () => announce({ title: 'Copied' }),
+              onSelect: () => announce({ title: t('Demo.Showcase.Dropdown.Copied.Title') }),
             },
             {
               id: 'dl',
-              label: 'Download',
+              label: t('Demo.Showcase.Dropdown.Download.Action'),
               icon: <Download className="size-4" />,
-              onSelect: () => announce({ title: 'Downloading' }),
+              onSelect: () => announce({ title: t('Demo.Showcase.Dropdown.Downloading.Title') }),
             },
             {
               id: 'rm',
-              label: 'Delete',
+              label: t('Demo.Showcase.Dropdown.Delete.Action'),
               icon: <Trash2 className="size-4" />,
               danger: true,
-              onSelect: () => announce({ level: 'warning', title: 'Deleted' }),
+              onSelect: () =>
+                announce({ level: 'warning', title: t('Demo.Showcase.Dropdown.Deleted.Title') }),
             },
           ]}
         />
       </Section>
 
-      <Section title="Input">
+      <Section title={t('Demo.Showcase.Input.Title')}>
         <Input
           className="w-64"
-          label="Your name"
+          label={t('Demo.Showcase.Input.Name.Label')}
           icon={<Search className="size-4" />}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Type here"
+          placeholder={t('Demo.Showcase.Input.Name.Placeholder')}
         />
-        <Input className="w-64" label="With an error" error="This field is required" />
+        <Input
+          className="w-64"
+          label={t('Demo.Showcase.Input.WithError.Label')}
+          error={t('Demo.Showcase.Input.Required.Error')}
+        />
       </Section>
 
-      <Section title="Command palette">
+      <Section title={t('Demo.Showcase.CommandPalette.Title')}>
         <p className="m-0 text-sm text-mute">
-          Press <kbd className="rounded border border-line px-1.5">Ctrl</kbd> +{' '}
-          <kbd className="rounded border border-line px-1.5">K</kbd> and type any part of a command.
+          {t('Demo.Showcase.CommandPalette.Hint.Description', { ctrl: 'Ctrl', key: 'K' })}
         </p>
       </Section>
 
-      <Section title="3D (React Three Fiber)" wide>
+      <Section title={t('Demo.Showcase.Scene3D.Title')} wide>
         <div className="h-[clamp(12rem,36vh,40rem)] w-full">
-          <Suspense fallback={<p className="text-mute">Loading 3D</p>}>
+          <Suspense fallback={<p className="text-mute">{t('Demo.Showcase.Scene3D.Loading')}</p>}>
             <Spinner3D />
           </Suspense>
         </div>
       </Section>
 
-      <Section title="Resizable sections" wide>
-        <p className="m-0 mb-3 text-sm text-mute">
-          Drag the divider, use the arrow keys, or double-click it to reset.
-        </p>
+      <Section title={t('Demo.Showcase.Resizable.Title')} wide>
+        <p className="m-0 mb-3 text-sm text-mute">{t('Demo.Showcase.Resizable.Description')}</p>
         <div className="h-48">
           <SplitPane
             id="demo-showcase-split"
             defaultSize={35}
             min={15}
             max={85}
-            start={<div className="h-full rounded-lg bg-surface p-3">Start panel</div>}
-            end={<div className="h-full rounded-lg bg-surface p-3">End panel</div>}
+            start={
+              <div className="h-full rounded-lg bg-surface p-3">
+                {t('Demo.Showcase.Resizable.Start.Label')}
+              </div>
+            }
+            end={
+              <div className="h-full rounded-lg bg-surface p-3">
+                {t('Demo.Showcase.Resizable.End.Label')}
+              </div>
+            }
           />
         </div>
       </Section>
 
-      <Section title="Adaptive performance" wide>
+      <Section title={t('Demo.Showcase.Adaptive.Title')} wide>
         <AdaptiveSection />
       </Section>
 
-      <Section title="Link preview (share card)" wide>
+      <Section title={t('Demo.Showcase.LinkPreview.Title')} wide>
         <ShareCardDemo />
       </Section>
 
-      <Section title="Themed scrollbars" wide>
+      <Section title={t('Demo.Showcase.Scrollbars.Title')} wide>
         <ScrollbarDemo />
       </Section>
 
-      <Section title="Fuzzy search">
+      <Section title={t('Demo.Showcase.Fuzzy.Title')}>
         <FuzzyDemo />
       </Section>
 
-      <Section title="Undo a delete">
+      <Section title={t('Demo.Showcase.Undo.Title')}>
         <UndoDemo />
       </Section>
     </div>

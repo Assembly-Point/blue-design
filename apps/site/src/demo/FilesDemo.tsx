@@ -15,6 +15,9 @@ import {
 } from '@apds/ui';
 import { Link2, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useDemosT } from './catalog.demos';
+
+type DemosT = ReturnType<typeof useDemosT>;
 
 const ACCEPTS = {
   any: undefined,
@@ -36,7 +39,7 @@ function Choice<T extends string>({
 }: {
   label: string;
   value: T;
-  options: readonly T[];
+  options: readonly { value: T; label: string }[];
   onChange: (v: T) => void;
 }) {
   return (
@@ -45,13 +48,13 @@ function Choice<T extends string>({
       <span className="text-sm text-mute">{label}</span>
       {options.map((o) => (
         <Button
-          key={o}
+          key={o.value}
           icon={<span className="size-2 rounded-full bg-current" />}
-          variant={o === value ? 'primary' : 'secondary'}
-          aria-pressed={o === value}
-          onClick={() => onChange(o)}
+          variant={o.value === value ? 'primary' : 'secondary'}
+          aria-pressed={o.value === value}
+          onClick={() => onChange(o.value)}
         >
-          {o}
+          {o.label}
         </Button>
       ))}
     </fieldset>
@@ -78,16 +81,17 @@ function Preview({ item }: { item: IngestedFile }) {
   return <img src={src} alt="" className="size-10 shrink-0 rounded object-cover" />;
 }
 
-function describe(i: IngestedFile): string {
-  if (i.status === 'rejected') return `rejected: ${i.reason}`;
-  if (i.status === 'linked') return 'linked, not read';
-  const parts = ['imported'];
-  if (i.converted) parts.push(`converted to ${i.type}`);
-  if (i.convertError) parts.push(`not converted (${i.convertError})`);
-  return parts.join(', ');
+function describe(i: IngestedFile, t: DemosT): string {
+  if (i.status === 'rejected')
+    return t('Demo.Files.Item.Rejected.Status', { reason: i.reason ?? '' });
+  if (i.status === 'linked') return t('Demo.Files.Item.Linked.Status');
+  if (i.converted) return t('Demo.Files.Item.Converted.Status', { type: i.type ?? '' });
+  if (i.convertError) return t('Demo.Files.Item.ConvertError.Status', { error: i.convertError });
+  return t('Demo.Files.Item.Imported.Status');
 }
 
 export function FilesDemo() {
+  const t = useDemosT();
   const [scope, setScope] = useState<'area' | 'page'>('area');
   const [accept, setAccept] = useState<AcceptKey>('any');
   const [mode, setMode] = useState<IngestMode>('import');
@@ -118,36 +122,61 @@ export function FilesDemo() {
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex flex-wrap gap-x-6 gap-y-2">
-        <Choice label="Scope" value={scope} options={['area', 'page']} onChange={setScope} />
         <Choice
-          label="Accept"
+          label={t('Demo.Files.Scope.Label')}
+          value={scope}
+          options={[
+            { value: 'area', label: t('Demo.Files.Scope.Area.Label') },
+            { value: 'page', label: t('Demo.Files.Scope.Page.Label') },
+          ]}
+          onChange={setScope}
+        />
+        <Choice
+          label={t('Demo.Files.Accept.Label')}
           value={accept}
-          options={Object.keys(ACCEPTS) as AcceptKey[]}
+          options={[
+            { value: 'any', label: t('Demo.Files.Accept.Any.Label') },
+            { value: 'images', label: t('Demo.Files.Accept.Images.Label') },
+            { value: 'data', label: t('Demo.Files.Accept.Data.Label') },
+          ]}
           onChange={setAccept}
         />
-        <Choice label="Mode" value={mode} options={['import', 'link', 'auto']} onChange={setMode} />
-        <Choice label="Convert" value={convert} options={['off', 'on']} onChange={setConvert} />
+        <Choice
+          label={t('Demo.Files.Mode.Label')}
+          value={mode}
+          options={[
+            { value: 'import', label: t('Demo.Files.Mode.Import.Label') },
+            { value: 'link', label: t('Demo.Files.Mode.Link.Label') },
+            { value: 'auto', label: t('Demo.Files.Mode.Auto.Label') },
+          ]}
+          onChange={setMode}
+        />
+        <Choice
+          label={t('Demo.Files.Convert.Label')}
+          value={convert}
+          options={[
+            { value: 'off', label: t('Demo.Files.Convert.Off.Label') },
+            { value: 'on', label: t('Demo.Files.Convert.On.Label') },
+          ]}
+          onChange={setConvert}
+        />
       </div>
 
       <FileDropZone
         {...common}
         scope="area"
         disabled={scope === 'page'}
-        label={
-          scope === 'page'
-            ? 'Page scope: drop anywhere on this page'
-            : 'Drop files here, or click to browse'
-        }
-        dropLabel="Release to add"
-        invalidLabel="This type is not accepted"
+        label={scope === 'page' ? t('Demo.Files.Drop.Page.Label') : t('Demo.Files.Drop.Area.Label')}
+        dropLabel={t('Demo.Files.Drop.Active.Label')}
+        invalidLabel={t('Demo.Files.Drop.Invalid.Label')}
       />
       {scope === 'page' ? (
         <FileDropZone
           {...common}
           scope="page"
-          label="Drop files anywhere"
-          dropLabel="Release to add"
-          invalidLabel="This type is not accepted"
+          label={t('Demo.Files.Drop.Anywhere.Label')}
+          dropLabel={t('Demo.Files.Drop.Active.Label')}
+          invalidLabel={t('Demo.Files.Drop.Invalid.Label')}
         />
       ) : null}
 
@@ -172,7 +201,7 @@ export function FilesDemo() {
                     className={i.status === 'rejected' ? 'text-sm text-bad' : 'text-sm text-mute'}
                   >
                     {i.size ? `${kb(i.size)}, ` : ''}
-                    {describe(i)}
+                    {describe(i, t)}
                   </div>
                 </div>
               </li>
@@ -180,7 +209,7 @@ export function FilesDemo() {
           </ul>
           <div>
             <Button icon={<Trash2 size={16} />} onClick={clear}>
-              Clear
+              {t('Demo.Files.Clear.Action')}
             </Button>
           </div>
         </>
