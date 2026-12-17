@@ -13,6 +13,7 @@ import { scheduledStatus } from '../../lib/system/status';
 import { accountRouter } from './account';
 import { accountDeleteRouter } from './account-delete';
 import { authRouter } from './auth';
+import { meDataRouter } from './me-data';
 import type { SysEnv } from './helpers';
 import { roadmapRouter } from './roadmap';
 import { statusRouter } from './status';
@@ -22,6 +23,7 @@ export const systemRoutes = new OpenAPIHono<SysEnv>();
 systemRoutes.route('/', authRouter);
 systemRoutes.route('/', accountRouter);
 systemRoutes.route('/', accountDeleteRouter);
+systemRoutes.route('/', meDataRouter);
 systemRoutes.route('/', roadmapRouter);
 systemRoutes.route('/', statusRouter);
 

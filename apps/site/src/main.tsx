@@ -24,6 +24,7 @@ import { createRoot } from 'react-dom/client';
 import { installConsoleBuffer } from './debugLog';
 import { router } from './router';
 import { startShowIds } from './showIds';
+import { registerServiceWorker } from './sw-register';
 import './styles.css';
 
 installConsoleBuffer(console);
@@ -31,6 +32,7 @@ startShowIds();
 startAdaptive();
 connectAdaptiveToFeedback();
 connectAdaptiveToParticles(setParticleQuality);
+registerServiceWorker();
 const queryClient = new QueryClient();
 
 const root = document.getElementById('root');

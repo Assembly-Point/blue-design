@@ -8,13 +8,14 @@
  */
 
 import { execSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build, createServer } from 'vite';
 import { writeBlogFeed } from './blog-feed.mjs';
 import { writeLicenses } from './licenses.mjs';
 import { REDIRECTS, ROUTES } from './routes.mjs';
 import { seoFiles } from './seo-files.mjs';
 import { writeSharePages } from './share-pages.mjs';
+import { buildServiceWorker, cacheNameFor, listPrecacheAssets } from './sw-generator.mjs';
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/design', { recursive: true });
@@ -75,6 +76,13 @@ try {
 } catch {}
 const v = { sha, built: new Date().toISOString() };
 writeFileSync('dist/design/version.json', JSON.stringify(v));
+
+// Offline service worker: precaches the built shell and is named after this build (sw-generator.mjs).
+{
+  const files = readdirSync('dist/design', { recursive: true }).map((f) => f.replaceAll('\\', '/'));
+  const assets = listPrecacheAssets(files);
+  writeFileSync('dist/design/sw.js', buildServiceWorker({ assets, cacheName: cacheNameFor(sha) }));
+}
 
 // Third-party licences, read from the installed packages, for /about/licenses.
 writeLicenses('dist/design/licenses.json');

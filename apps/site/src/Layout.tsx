@@ -3,6 +3,7 @@ import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/command
 import { NotificationBell, ToastHost } from '@apds/feedback';
 import { useLocale } from '@apds/i18n';
 import { BuildBanner, BuildCi } from '@apds/shell';
+import { Meta, pageMeta } from '@apds/meta';
 import { BlueLightFilter } from '@apds/tokens';
 import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
@@ -29,13 +30,10 @@ export function Layout() {
   const t = useSiteT();
   const { locale } = useLocale();
 
+  // Closes the drawer on each route change. The title and og/twitter tags come from <Meta> below.
   useEffect(() => {
     setOpen(false);
-    const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
-    const demo = DEMO_PAGES.find((p) => demoHref(p) === (path.replace(/\/+$/, '') || '/'));
-    const name = demo ? t(demo.key as never) : current && navLabel(t, current);
-    document.title = name ? `APDS · ${name}` : 'Assembly Point Design System';
-  }, [path, t]);
+  }, [path]);
 
   // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.
   useEffect(() => {
@@ -115,6 +113,7 @@ export function Layout() {
 
   return (
     <div className="flex h-dvh">
+      <Meta {...pageMeta('/design', path.replace(/^\/design/, '') || '/', locale)} />
       <header className="fixed inset-x-0 top-0 z-30 flex h-(--ap-bar) items-center gap-2 border-b border-line bg-panel px-3 md:hidden">
         <Button
           id="site-menu"

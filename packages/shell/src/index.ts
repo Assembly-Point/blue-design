@@ -69,4 +69,5 @@ export {
   withSection,
 } from './settings-nav';
 export { UpdateChangelog, UpdatePill, UpdateStrip, useNewVersion } from './Update';
+export { canReload, hasUnsavedWork, registerUnsavedGuard } from './unsaved-guard';
 export { fetchVersion, isNewer, type VersionInfo } from './version';
