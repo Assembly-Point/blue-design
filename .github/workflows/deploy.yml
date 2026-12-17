@@ -20,4 +20,5 @@ jobs:
       - run: npm run check
       - run: node scripts/build.mjs
       - run: npm run test:report
-      - run: npx --yes wrangler@4 deploy
+      # Stamp the build so /design/api/build (the CI pill and the new-build notice) knows what is live.
+      - run: npx --yes wrangler@4 deploy --var "BUILD_COMMIT:${GITHUB_SHA:0:7}" --var "BUILD_VERSION:$(node -p "require('./package.json').version")"
