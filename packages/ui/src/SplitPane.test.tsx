@@ -44,4 +44,15 @@ describe('SplitPane', () => {
     expect(bar.getAttribute('aria-valuemin')).toBe('20');
     expect(bar.getAttribute('aria-valuemax')).toBe('80');
   });
+
+  it('stacks the panes when vertical: up and down arrows resize, and the divider is horizontal', async () => {
+    const user = userEvent.setup();
+    const bar = setup({ direction: 'vertical' });
+    bar.focus();
+    expect(bar.getAttribute('aria-orientation')).toBe('horizontal');
+    await user.keyboard('{ArrowDown}');
+    expect(now(bar)).toBe(52);
+    await user.keyboard('{ArrowUp}{ArrowUp}');
+    expect(now(bar)).toBe(48);
+  });
 });
