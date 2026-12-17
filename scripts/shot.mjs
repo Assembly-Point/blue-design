@@ -1,4 +1,4 @@
-// Headless screenshot for agents: node scripts/shot.mjs <url> <out.png> [--w 1280] [--h 800] [--dark] [--full] [--wait 800] [--click "css"]...
+// Headless screenshot: node scripts/shot.mjs <url> <out.png> [--w 1280] [--h 800] [--dark] [--full] [--wait 800] [--click css] [--click-text "label"] [--init key=value] [--tour]
 // Prints the page title, console errors and the path written, so one call is a full smoke test.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +24,18 @@ const ctx = await browser.newContext({
   colorScheme: args.includes('--dark') ? 'dark' : 'light',
   ignoreHTTPSErrors: true,
 });
+// Seed localStorage before any script runs. APDS onboarding is skipped by default; add more with
+// --init key=value (repeatable), e.g. --init tp-onboarded=1 for Blue List. --tour keeps APDS onboarding.
+const seeds = args.flatMap((a, i) => (a === '--init' ? [args[i + 1]] : []));
+if (!args.includes('--tour')) seeds.push('apds.onboarding.v1={"step":0,"done":true}');
+await ctx.addInitScript((list) => {
+  for (const s of list) {
+    const i = s.indexOf('=');
+    try {
+      localStorage.setItem(s.slice(0, i), s.slice(i + 1));
+    } catch {}
+  }
+}, seeds);
 const page = await ctx.newPage();
 const errors = [];
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 160)));
@@ -33,6 +45,12 @@ await page
   .catch((e) => errors.push(`goto: ${e.message.slice(0, 120)}`));
 for (const sel of clicks)
   await page.click(sel, { timeout: 5000 }).catch(() => errors.push(`click failed: ${sel}`));
+for (const t of args.flatMap((a, i) => (a === '--click-text' ? [args[i + 1]] : [])))
+  await page
+    .getByText(t, { exact: false })
+    .first()
+    .click({ timeout: 5000 })
+    .catch(() => errors.push(`click-text failed: ${t}`));
 await page.waitForTimeout(Number(opt('wait', 800)));
 await page.screenshot({ path: out, fullPage: args.includes('--full') });
 console.log(
