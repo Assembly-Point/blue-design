@@ -1,5 +1,8 @@
 # Changelog
 
+- The side panel shows an eye to hide each item and a grip to drag items into order on desktop. The Wiki entry opens into its pages.
+  fr: Le panneau latéral affiche un œil pour masquer chaque élément et une poignée pour les réordonner sur ordinateur. L'entrée Wiki s'ouvre sur ses pages.
+
 - New History page lists every change to your profile settings, with filters, a side-by-side compare and a restore with Undo. The Status page now lists past incidents.
   fr: Nouvelle page Historique : elle liste chaque changement de votre profil, avec filtres, comparaison côte à côte et restauration avec Annuler. La page État affiche maintenant les incidents passés.
 

@@ -190,7 +190,9 @@ export function SidePanel({
         isHidden && 'opacity-50',
         dragId === n.id && 'opacity-40',
       );
-      const dnd = editing
+      // Drag handles and the eye toggle sit in the sidebar on desktop, not only in customize mode.
+      const reorderable = editing || (wide && !rail);
+      const dnd = reorderable
         ? {
             draggable: true,
             onDragStart: (e: React.DragEvent) => {
@@ -222,7 +224,7 @@ export function SidePanel({
       return (
         <div key={n.id} role="presentation" {...dnd}>
           <div className={wrap}>
-            {editing && (
+            {reorderable && (
               <GripVertical className="size-3.5 shrink-0 cursor-grab text-mute" aria-hidden />
             )}
             <div className="min-w-0 flex-1">
@@ -289,6 +291,17 @@ export function SidePanel({
               )}
             </div>
             {editing && !rail && controls(n, siblings, parent)}
+            {!editing && wide && !rail && (
+              <button
+                type="button"
+                className={tool}
+                aria-label={`${L.hide}: ${n.label}`}
+                title={L.hide}
+                onClick={() => toggle('hidden', n.id)}
+              >
+                <Eye className="size-3" aria-hidden />
+              </button>
+            )}
           </div>
           {section && open && !rail && (
             <div className="ml-2.5 border-l border-line pl-1">

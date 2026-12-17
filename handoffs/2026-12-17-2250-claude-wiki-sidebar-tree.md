@@ -9,6 +9,9 @@ Wiki in the left panel expands into a tree of wiki pages and sub pages (chevron 
 - [x] navTree: Wiki becomes a section over WIKI_TOPICS (nav.tsx, lang param)
 - [x] SidePanel: link and chevron share one highlighted row
 - [x] changelog, biome, tests, build, screenshots, PR
+- [x] rebase onto origin/main (PR #11 was dirty)
+- [x] eye (hide) and grip (drag) always visible on desktop, not only in customize mode
+- [ ] PR #11 green: main is red (worker/src/lib/system/account-erase.ts, possibly undefined); Alex to decide
 
 ## Decisions
 
