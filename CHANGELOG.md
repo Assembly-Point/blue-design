@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Spinners now react to your cursor (follow, avoid, move toward, circle around, tilt, grow) and pop with sparkles and a new colour when you tap or click them.
+  fr: Les indicateurs de chargement réagissent au curseur (suivre, fuir, s’approcher, tourner autour, s’incliner, grossir) et éclatent en étincelles avec une nouvelle couleur au toucher ou au clic.
 - Add 23 animated, colourful loading spinners (comet ring, atom, helix, radar, chomper and more) in rainbow, accent and mono tones, shown on the Elements page and used by loading buttons.
   fr: Ajout de 23 indicateurs de chargement animés et colorés (anneau, atome, hélice, radar et plus), en tons arc-en-ciel, accent et mono, visibles sur la page Éléments et utilisés par les boutons en chargement.
 - Add a Magic section to the docs: buttons ripple from where you press and bounce off their edges, plus the magic outline, pearl, liquid glass, shimmer and sparkle effects.

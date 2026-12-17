@@ -1,7 +1,7 @@
 import { Palette } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from './cn';
-import { SPINNER_KINDS, Spinner, type SpinnerTone } from './Spinner';
+import { SPINNER_CURSOR, SPINNER_KINDS, Spinner, type SpinnerTone } from './Spinner';
 
 const TONES: SpinnerTone[] = ['rainbow', 'accent', 'mono'];
 
@@ -36,7 +36,10 @@ export function SpinnerGallery({ size = 56 }: { size?: number }) {
             className="m-0 flex flex-col items-center gap-3 rounded-apds border border-line bg-bg px-2 py-5"
           >
             <Spinner kind={k.id} tone={tone} size={size} label={k.name} />
-            <figcaption className="text-center text-xs text-mute">{k.name}</figcaption>
+            <figcaption className="text-center text-xs text-mute">
+              {k.name}
+              <span className="block opacity-70">{SPINNER_CURSOR[k.id]}</span>
+            </figcaption>
           </figure>
         ))}
       </div>

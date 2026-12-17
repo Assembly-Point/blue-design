@@ -23,6 +23,7 @@ export { Input, type InputProps } from './Input';
 export { MagicOutline, type MagicOutlineProps } from './MagicOutline';
 export { ripple, sparkleBurst } from './ripple';
 export {
+  SPINNER_CURSOR,
   SPINNER_KINDS,
   Spinner,
   type SpinnerKind,

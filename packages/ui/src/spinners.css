@@ -322,7 +322,7 @@
 
 /* folding cube */
 .sp-fold {
-  transform: rotate(45deg) scale(0.52);
+  transform: rotate(45deg) scale(0.4);
 }
 .sp-fold i {
   width: 50%;
@@ -840,4 +840,17 @@
   .apds-sp *::after {
     animation-duration: 3s !important;
   }
+}
+
+/* wrapper: moved by the cursor tracker, tap target, tint changes smoothly after a pop */
+.apds-sp-wrap {
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 0.6s ease;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }

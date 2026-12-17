@@ -1,5 +1,7 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { cn } from './cn';
+import { type CursorMode, trackCursor } from './cursor';
+import { sparkleBurst } from './ripple';
 
 export type SpinnerTone = 'rainbow' | 'accent' | 'mono';
 
@@ -50,6 +52,33 @@ export const SPINNER_KINDS = [
 
 export type SpinnerKind = (typeof SPINNER_KINDS)[number]['id'];
 
+/** How each spinner behaves around the pointer by default. */
+export const SPINNER_CURSOR: Record<SpinnerKind, CursorMode> = {
+  ring: 'follow',
+  dual: 'orbit',
+  material: 'attract',
+  dots: 'avoid',
+  bounce: 'avoid',
+  bars: 'grow',
+  orbit: 'follow',
+  atom: 'tilt',
+  ripple: 'attract',
+  pulse: 'grow',
+  grid: 'tilt',
+  flip: 'tilt',
+  fold: 'avoid',
+  morph: 'follow',
+  heart: 'grow',
+  triangle: 'orbit',
+  square: 'tilt',
+  dna: 'tilt',
+  radar: 'follow',
+  ball: 'avoid',
+  clock: 'orbit',
+  pacman: 'attract',
+  spiral: 'attract',
+};
+
 export interface SpinnerProps {
   kind?: SpinnerKind;
   /** Pixels, or any CSS length. */
@@ -59,6 +88,8 @@ export interface SpinnerProps {
   /** Accessible name, read by screen readers. */
   label?: string;
   className?: string;
+  /** Pointer behaviour: its own default (auto), a specific one, or off. Tap or click always pops it. */
+  react?: CursorMode | 'auto' | 'off';
 }
 
 const HEART =
@@ -95,15 +126,48 @@ function svgFor(kind: SpinnerKind): ReactNode {
   }
 }
 
-/** A loading indicator. Pure CSS, themeable, follows reduced motion by slowing instead of stopping. */
+/** A loading indicator. Pure CSS, themeable, reacts to the pointer, and pops when tapped. */
 export function Spinner({
   kind = 'ring',
   size = 40,
   tone = 'rainbow',
   label = 'Loading',
   className,
+  react = 'auto',
 }: SpinnerProps) {
   const meta = SPINNER_KINDS.find((k) => k.id === kind) ?? SPINNER_KINDS[0];
+  const mode: CursorMode =
+    react === 'auto' ? SPINNER_CURSOR[meta.id] : react === 'off' ? 'follow' : react;
+  const wrap = useRef<HTMLSpanElement>(null);
+  const body = useRef<HTMLSpanElement>(null);
+  const [hue, setHue] = useState(0);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+  const live = react !== 'off';
+  useEffect(() => {
+    if (!live || !wrap.current) return;
+    return trackCursor(wrap.current, () => modeRef.current);
+  }, [live]);
+
+  const pop = (e: React.PointerEvent | React.KeyboardEvent) => {
+    setHue((h) => h + 70 + Math.random() * 80);
+    const el = body.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.animate(
+      [
+        { scale: 1, rotate: '0deg' },
+        { scale: 0.55, rotate: '-25deg', offset: 0.25 },
+        { scale: 1.45, rotate: '200deg', offset: 0.65 },
+        { scale: 1, rotate: '360deg' },
+      ],
+      { duration: 650, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+    );
+    const r = el.getBoundingClientRect();
+    const x = 'clientX' in e ? e.clientX : r.left + r.width / 2;
+    const y = 'clientY' in e ? e.clientY : r.top + r.height / 2;
+    sparkleBurst(x, y, 9);
+  };
+
   const children: ReactNode =
     meta.count === 0
       ? svgFor(meta.id)
@@ -116,12 +180,21 @@ export function Spinner({
         ));
   return (
     <span
-      role="status"
-      aria-label={label}
-      className={cn('apds-sp', `apds-sp--${tone}`, `sp-${meta.id}`, className)}
-      style={{ '--sp-size': typeof size === 'number' ? `${size}px` : size } as CSSProperties}
+      ref={wrap}
+      className="apds-sp-wrap"
+      style={{ filter: hue ? `hue-rotate(${hue}deg)` : undefined }}
+      onPointerDown={pop}
     >
-      {children}
+      <span
+        ref={body}
+        // biome-ignore lint/a11y/useSemanticElements: a status indicator that is also a tap target
+        role="status"
+        aria-label={label}
+        className={cn('apds-sp', `apds-sp--${tone}`, `sp-${meta.id}`, className)}
+        style={{ '--sp-size': typeof size === 'number' ? `${size}px` : size } as CSSProperties}
+      >
+        {children}
+      </span>
     </span>
   );
 }
