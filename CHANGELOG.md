@@ -1,5 +1,8 @@
 # Changelog
 
+- Fuzzy search forgives more typos: 3-letter words and misspellings inside a word now match, so "Togg lwe dark mdoe" finds "Toggle dark mode".
+  fr: La recherche floue pardonne plus de fautes de frappe : les mots de 3 lettres et les fautes à l'intérieur d'un mot trouvent maintenant leur résultat.
+
 - Copy to clipboard demo: the Copy button now lines up with the text field.
 ## 2026-12-17
 
