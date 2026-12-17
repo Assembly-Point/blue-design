@@ -5,6 +5,10 @@
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
   fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
+- Package layers are now written down and checked on every build: a package can only use packages below it, and the browser entry of the meta package no longer pulls the server image renderer.
+  fr: Les couches de paquets sont maintenant documentées et vérifiées à chaque compilation : un paquet ne peut utiliser que les paquets en dessous, et l’entrée navigateur du paquet meta n’emporte plus le rendu d’images du serveur.
+- Shared links to Builder and Vetos now show a proper card (title, description, image); the 404 "did you mean" guide is now one shared component, and every "done" roadmap item must have a package, demo route and test.
+  fr: Les liens partagés vers Builder et Vetos affichent maintenant une vraie carte (titre, description, image); le guide 404 « Vouliez-vous dire » est un composant partagé, et chaque élément « terminé » de la feuille de route doit avoir un paquet, une route de démo et un test.
 - The vetos gallery shows a "Sign in to save" link when you are not signed in as the owner, and keeps your decisions on this device until you are.
   fr: La galerie des vetos affiche « Se connecter pour enregistrer » quand vous n'êtes pas connecté comme propriétaire, et garde vos décisions sur cet appareil en attendant.
 - Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
