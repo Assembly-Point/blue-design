@@ -11,22 +11,22 @@
  * Gotcha: because the data is seeded, changing rng or the sample numbers changes every screenshot.
  */
 import { useEffect, useState } from 'react';
-import { BarChart } from './BarChart';
-import { Donut } from './Donut';
-import { ForceGraph } from './ForceGraph';
-import { GraphicsQuality } from './GraphicsQuality';
-import type { Graph } from './graphModel';
-import { Heatmap } from './Heatmap';
-import { Map2D } from './Map2D';
-import type { MapRegion } from './map2dModel';
-import { useChartMotion } from './motion';
-import { NodeEditor } from './NodeEditor';
-import { PerfPanel } from './PerfPanel';
-import type { FrameRecord } from './perf';
-import { DEFAULT_PREFS, type GfxPrefs } from './quality';
-import { Meter, Sparkline, StatTile } from './Stat';
-import type { Datum, XYData } from './types';
-import { XYChart, type XYKind } from './XYChart';
+import { BarChart } from '../BarChart';
+import { Donut } from '../Donut';
+import { ForceGraph } from '../ForceGraph';
+import { GraphicsQuality } from '../GraphicsQuality';
+import type { Graph } from '../graphModel';
+import { Heatmap } from '../Heatmap';
+import { Map2D } from '../Map2D';
+import type { MapRegion } from '../map2dModel';
+import { useChartMotion } from '../motion';
+import { NodeEditor } from '../NodeEditor';
+import { PerfPanel } from '../PerfPanel';
+import type { FrameRecord } from '../perf';
+import { DEFAULT_PREFS, type GfxPrefs } from '../quality';
+import { Meter, Sparkline, StatTile } from '../Stat';
+import type { Datum, XYData } from '../types';
+import { XYChart, type XYKind } from '../XYChart';
 
 /** Deterministic pseudo random so demos and screenshots are stable. */
 export function rng(seed: number) {

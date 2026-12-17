@@ -8,6 +8,7 @@
  * Create one engine per app (getAudio in hooks.ts does it) because each one holds an audio context that browsers limit.
  */
 
+import { localAdapter } from '@apds/core/storage';
 import { BeatClock } from './clock';
 import { type DomOptions, installDom } from './dom';
 import {
@@ -67,12 +68,7 @@ export class AudioEngine {
   private settings: AudioSettings;
 
   constructor(opts: EngineOptions = {}) {
-    this.storage =
-      opts.storage === undefined
-        ? typeof localStorage === 'undefined'
-          ? null
-          : localStorage
-        : opts.storage;
+    this.storage = opts.storage === undefined ? localAdapter() : opts.storage;
     this.settings = loadSettings(this.storage ?? undefined);
     this.clock.bpm = this.settings.bpm;
     for (const [name, synth] of Object.entries(SYNTH_SOUNDS)) this.sounds.set(name, { synth });

@@ -10,18 +10,18 @@
  */
 import { BarChart3, Settings as Cog, FileText, Home, Users } from 'lucide-react';
 import { useState } from 'react';
-import { CreditsCarousel, CreditsRoll, Licenses } from './About';
-import { type Bus, MixerList, MixerStrips, useMixer } from './AudioMixer';
-import { CiPill } from './CiPill';
-import type { CiFetcher } from './ci-progress';
-import { AppShell, Widget } from './Layout';
-import type { Lang } from './messages';
-import { LangContext } from './messages';
-import { MobileNav, type NavItem, Tabs } from './Nav';
-import { type SettingsProps, SettingsWindow } from './Settings';
-import { Splash } from './Splash';
-import type { SectionId } from './settings-nav';
-import { UpdateChangelog, UpdatePill, UpdateStrip } from './Update';
+import { CreditsCarousel, CreditsRoll, Licenses } from '../About';
+import { type Bus, MixerList, MixerStrips, useMixer } from '../AudioMixer';
+import { CiPill } from '../CiPill';
+import type { CiFetcher } from '../ci-progress';
+import { AppShell, Widget } from '../Layout';
+import type { Lang } from '../messages';
+import { LangContext } from '../messages';
+import { MobileNav, type NavItem, Tabs } from '../Nav';
+import { type SettingsProps, SettingsWindow } from '../Settings';
+import { Splash } from '../Splash';
+import type { SectionId } from '../settings-nav';
+import { UpdateChangelog, UpdatePill, UpdateStrip } from '../Update';
 
 const NAV: NavItem[] = [
   { id: 'home', label: 'Accueil', icon: <Home size={20} />, pinned: true },

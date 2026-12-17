@@ -16,7 +16,7 @@ import {
   KanbanDemo,
   LedgerDemo,
   TreeDemo,
-} from './componentDemos';
+} from './demos/componentDemos';
 
 export interface VariantMeta {
   id: string;

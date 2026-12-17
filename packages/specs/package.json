@@ -13,6 +13,9 @@
     "react": "*"
   },
   "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "type": "module",
   "version": "0.2.0"
 }

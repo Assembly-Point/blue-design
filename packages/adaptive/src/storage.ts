@@ -7,10 +7,20 @@
  * Bump the version when the shape changes, and keep old fields readable, so a returning visitor does not lose their setting.
  */
 
+import { registerKey } from '@apds/core/storage';
 import { DEFAULT_EFFECTS, EFFECT_KEYS, type EffectToggles, MODES, type PerfPref } from './types';
 
 export const STORAGE_KEY = 'apds.adaptive';
 export const STORAGE_VERSION = 1;
+
+// Written by serializeStored (its own envelope), so the registry only needs to know it exists.
+registerKey({
+  key: STORAGE_KEY,
+  version: STORAGE_VERSION,
+  label: 'Adaptive performance',
+  fallback: null,
+  format: 'json',
+});
 
 export interface Stored {
   pref: PerfPref;

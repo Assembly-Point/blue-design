@@ -10,7 +10,7 @@
  * Gotcha: keep each id unique, because the builder and the gallery refer to variants by id.
  */
 import { createElement, type ReactNode } from 'react';
-import { DemoContextMenu, DemoHistory, DemoPalette, DemoShortcuts } from './componentDemos';
+import { DemoContextMenu, DemoHistory, DemoPalette, DemoShortcuts } from './demos/componentDemos';
 
 export interface VariantMeta {
   id: string;
@@ -39,7 +39,7 @@ export const variants: VariantMeta[] = [
     id: 'shortcuts-rebind',
     component: 'Shortcuts',
     name: 'Rebind panel',
-    note: 'Click a shortcut, press the new combo. Conflicts offer Replace or Cancel. Saved in localStorage.',
+    note: 'Click a shortcut, press the new combo. Conflicts offer Replace or Cancel. Saved on this device.',
     render: () => createElement(DemoShortcuts, { kind: 'rebind' }),
   },
   {
