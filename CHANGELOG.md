@@ -3,6 +3,9 @@
 - Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
   fr: La documentation et les démos en direct forment maintenant une seule application : les démos s’ouvrent depuis le panneau latéral, avec le même menu, la même recherche et le même thème.
 
+- Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
+  fr: La documentation et les démos en direct forment maintenant une seule application : les démos s’ouvrent depuis le panneau latéral, avec le même menu, la même recherche et le même thème.
+
 - Charts: axis labels and values are now readable in dark mode.
   fr: Graphiques : les étiquettes des axes et les valeurs sont maintenant lisibles en mode sombre.
 

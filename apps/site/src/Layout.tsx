@@ -91,7 +91,7 @@ export function Layout() {
       run: () => void navigate({ to: n.to }),
     })),
     ...DEMO_PAGES.map((p) => ({
-      id: `demo:${p.slug || 'components'}`,
+      id: demoHref(p),
       label: `${t('Site.Demo.Label')}: ${t(p.key as never)}`,
       icon: p.Icon,
       run: () => void navigate({ to: demoHref(p) }),

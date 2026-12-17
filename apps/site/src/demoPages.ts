@@ -1,12 +1,11 @@
 /**
- * demoPages.ts: every page of the demo app, so the wiki can link to each one.
+ * demoPages.ts: every live demo page of the app, for the side panel and the command palette.
  *
  * Where it lives: apps/site/src. Read by nav.tsx (side panel) and Layout.tsx (command palette).
  * Problem: the demo app has a dozen pages but the wiki linked only to its front door, so pages like
  * 3D were reachable only by typing the address.
- * What it does: lists each demo route with its label key. The demos are routes of the site itself (apps/site/src/demo/routes.tsx),
- * so they share the layout, search and theme with the docs.
- * Gotcha: add a demo route here when you add it to apps/site/src/demo/routes.tsx.
+ * What it does: lists each demo route (under /demo, in the same app as the docs) with its label key.
+ * Gotcha: add a demo route here when you add it to demo/routes.tsx and to scripts/routes.mjs.
  */
 import {
   Boxes,
@@ -25,7 +24,7 @@ import {
 } from 'lucide-react';
 
 export interface DemoPage {
-  /** Path under /design/demo, no slashes. Empty for the front page. */
+  /** Path under /demo, no slashes. Empty for the front page. */
   slug: string;
   key: string;
   Icon: LucideIcon;
@@ -46,5 +45,5 @@ export const DEMO_PAGES: DemoPage[] = [
   { slug: '3d', key: 'Site.Demo.Page.ThreeD.Title', Icon: Boxes },
 ];
 
-/** The router path of a demo page: the demos live inside the site, under /demo. */
+/** The router path of a demo page. */
 export const demoHref = (p: DemoPage): string => (p.slug ? `/demo/${p.slug}` : '/demo');
