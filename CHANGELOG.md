@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Switching between light and dark (or a skin) now fades smoothly instead of snapping.
+  fr: Le passage entre le mode clair et le mode sombre (ou une apparence) se fait maintenant en douceur, sans coupure.
 - Vetos: the left panel is resizable, Ctrl+K opens a command palette, the Changelog tab lists what changed, and the buttons now come from the design system.
   fr: Vetos : le panneau de gauche est redimensionnable, Ctrl+K ouvre la palette de commandes, l’onglet Nouveautés liste les changements et les boutons viennent du système de design.
 - Buttons, inputs and colour pills now react to hover, press and keyboard focus (colour only, no movement).
