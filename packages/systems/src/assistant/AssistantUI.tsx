@@ -24,7 +24,7 @@ import type { Voice } from './voice';
 export { type AssistantProps, PersonaChips, VoiceConsent } from './AssistantSettings';
 export { assistantMessages } from './messages';
 
-function Transcript({
+export function Transcript({
   assistant,
   voice,
   lang,
@@ -87,7 +87,7 @@ function Transcript({
   );
 }
 
-function Composer({
+export function Composer({
   assistant,
   voice,
   lang,

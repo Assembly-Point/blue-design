@@ -60,6 +60,7 @@ select {
   overflow-x: auto;
 }
 .ab-brand {
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 6px;
