@@ -54,6 +54,7 @@ const box = defineElement({
       border: p.border ? '1px solid var(--ap-line,#d8dee4)' : undefined,
       width: p.width || undefined,
       minHeight: 32,
+      minWidth: 96,
     },
   }),
 });
@@ -181,6 +182,7 @@ const stack = defineElement({
       flexWrap: p.wrap ? 'wrap' : undefined,
       padding: p.padding || undefined,
       minHeight: 24,
+      minWidth: 96,
     },
   }),
 });
@@ -205,6 +207,7 @@ const grid = defineElement({
       gap: p.gap,
       padding: p.padding || undefined,
       minHeight: 24,
+      minWidth: 96,
     },
   }),
 });

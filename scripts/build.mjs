@@ -1,14 +1,14 @@
 // Builds the wiki to dist/design and the demo to dist/design/demo, then stamps version.json.
 import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { ROUTES } from './routes.mjs';
 import { build } from 'vite';
+import { ROUTES } from './routes.mjs';
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/design', { recursive: true });
 
 // Order matters: the site build empties dist/design, the demo build adds dist/design/demo.
-for (const app of ['site', 'demo']) {
+for (const app of ['site', 'demo', 'vetos', 'builder']) {
   await build({ root: `apps/${app}`, configFile: `apps/${app}/vite.config.ts`, logLevel: 'warn' });
 }
 

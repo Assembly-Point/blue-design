@@ -96,6 +96,7 @@ export function Canvas({ onContextMenu }: Props) {
   const [selRect, setSelRect] = useState<Rect | null>(null);
   const [hoverRect, setHoverRect] = useState<Rect | null>(null);
   const [drop, setDrop] = useState<Drop | null>(null);
+  const [, setTick] = useState(0);
   const [dragging, setDragging] = useState<{ id: string; pos: Pos } | null>(null);
 
   const frame = () => frameRef.current as HTMLDivElement;
@@ -271,6 +272,7 @@ export function Canvas({ onContextMenu }: Props) {
           style={{ ...tokenVars(project.theme, project.skin), width, minHeight: 640 }}
           onPointerDown={onPointerDown}
           onClick={(e) => e.preventDefault()}
+          onLoadCapture={() => setTick((t) => t + 1)}
           onDragStart={(e) => e.preventDefault()}
           onPointerMove={(e) => !dragging && setHover(idAt(e.target))}
           onPointerLeave={() => setHover(null)}
