@@ -68,7 +68,8 @@ export function Button({
       className={cn(
         'relative inline-flex items-center justify-center gap-2 rounded-apds-sm border px-3 py-1.5 text-sm font-medium',
         'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
-        'disabled:cursor-not-allowed disabled:opacity-50',
+        // pointer-events-none: a disabled button gets no hover, press or ripple, so it never looks clickable.
+        'disabled:pointer-events-none disabled:opacity-50',
         variants[variant],
         // Icon-only: a square target like shadcn's, not a squashed rectangle.
         !children && 'size-9 p-0',
