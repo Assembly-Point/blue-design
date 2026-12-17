@@ -7,12 +7,13 @@
  *
  * What it gives you: <SplitPane id="urls-tree" start={...} end={...} defaultSize={30} />.
  * Drag the divider, use the arrow keys, or double-click to reset to the default. The size of
- * the start pane is kept in localStorage under apds.split.v1.<id>, so each id remembers
+ * the start pane is kept on this device under apds.split.v1.<id>, so each id remembers
  * its own layout across visits.
  *
  * Worth knowing: min and max (percent) clamp the start pane, and the size is saved only
  * under a stable id, so give each split a fixed, unique id. The panes stack on phones.
  */
+import { registerKey } from '@apds/core/storage';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { cn } from './cn';
 
@@ -21,7 +22,7 @@ export interface SplitPaneProps {
   start: ReactNode;
   /** Right (or bottom) pane. */
   end: ReactNode;
-  /** Saved under this key so the size is remembered (localStorage, versioned). */
+  /** Saved under this key so the size is remembered (shared storage layer). */
   id: string;
   /** Initial size of the start pane in percent. */
   defaultSize?: number;
@@ -31,7 +32,15 @@ export interface SplitPaneProps {
   className?: string;
 }
 
-const KEY = (id: string) => `apds.split.v1.${id}`;
+/** One entry per split id, stored as the bare percent so older saved sizes keep working. */
+const splitKey = registerKey<number>({
+  key: 'apds.split.v1.',
+  version: 1,
+  label: 'Split pane sizes',
+  fallback: 0,
+  format: 'json',
+  prefix: true,
+});
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
 /**
@@ -49,22 +58,14 @@ export function SplitPane({
   className,
 }: SplitPaneProps) {
   const [size, setSize] = useState(() => {
-    try {
-      const saved = Number(localStorage.getItem(KEY(id)));
-      return saved ? clamp(saved, min, max) : defaultSize;
-    } catch {
-      return defaultSize;
-    }
+    const saved = Number(splitKey.at(id).get());
+    return saved ? clamp(saved, min, max) : defaultSize;
   });
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef(false);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(KEY(id), String(size));
-    } catch {
-      /* private mode: the size just is not remembered */
-    }
+    splitKey.at(id).set(size);
   }, [id, size]);
 
   const move = useCallback(

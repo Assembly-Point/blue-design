@@ -1,4 +1,5 @@
 /** Player overrides on top of the auto tier, persisted in versioned localStorage. Pure and testable. */
+import { registerKey } from '@apds/core/storage';
 import {
   type AaMode,
   QUALITY_PRESETS,
@@ -9,6 +10,15 @@ import {
 
 export const PREFS_KEY = 'apds.three.quality';
 export const PREFS_VERSION = 1;
+
+// Written by serializePrefs (its own versioned text), read by parseStored; the registry makes it exportable.
+registerKey({
+  key: PREFS_KEY,
+  version: PREFS_VERSION,
+  label: '3D quality preferences',
+  fallback: null,
+  format: 'json',
+});
 
 export type Auto<T> = 'auto' | T;
 export type Toggle = Auto<'on' | 'off'>;

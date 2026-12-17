@@ -5,16 +5,17 @@
  * and darkness behind a popup are user sliders, never hard-coded.
  *
  * What it gives you: useBackdrop, a zustand store with blur (0 to 24 px) and dim (0 to 90
- * percent), defaults 4 and 50. Its value is saved in localStorage (persist middleware), so
+ * percent), defaults 4 and 50. Its value is saved on this device (persist middleware), so
  * the choice survives reloads. backdropVars() turns the numbers into the two CSS variables
  * the dialog overlay uses. BackdropControls is the ready-made pair of sliders with a reset.
  *
  * Worth knowing: values are clamped and rounded on every write, so a bad input from the
  * settings page cannot break the overlay.
  */
+import { localAdapter, registerKey } from '@apds/core/storage';
 import { Droplets, Moon, RotateCcw } from 'lucide-react';
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import { Button } from './Button';
 
 /** How the page looks behind a popup. Applies to every Dialog through two CSS variables. */
@@ -47,6 +48,15 @@ function apply(blur: number, dim: number) {
   }
 }
 
+// zustand persist writes { state, version } under this name; the registry makes it exportable.
+registerKey({
+  key: 'apds.backdrop',
+  version: 1,
+  label: 'Popup backdrop blur and darkness',
+  fallback: null,
+  format: 'json',
+});
+
 export const useBackdrop = create<BackdropState>()(
   persist(
     (set) => ({
@@ -70,6 +80,7 @@ export const useBackdrop = create<BackdropState>()(
     {
       name: 'apds.backdrop',
       version: 1,
+      storage: createJSONStorage(() => localAdapter()),
       partialize: (s) => ({ blur: s.blur, dim: s.dim }),
       onRehydrateStorage: () => (s) => {
         if (s) apply(s.blur, s.dim);

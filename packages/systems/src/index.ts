@@ -1,3 +1,5 @@
+import './storage-keys';
+
 export * from './assistant';
 export * from './automations';
 export * from './kit';
