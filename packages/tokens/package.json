@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./first-paint": "./first-paint.mjs",
     ".": "./src/index.ts",
     "./tokens.css": "./src/tokens.css",
     "./skins.css": "./src/skins.css",

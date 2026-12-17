@@ -1,5 +1,5 @@
 /**
- * demos.tsx: sample data and small demo components that show every chart working.
+ * componentDemos.tsx: sample data and small demo components that show every chart working.
  *
  * Context: the chart kit of @apds/charts is documented on the wiki and the demo app, and those
  * pages need real-looking, repeatable examples. This file supplies them, so a screenshot or a

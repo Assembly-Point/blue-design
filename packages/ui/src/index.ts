@@ -32,7 +32,7 @@ export {
 export { Input, type InputProps } from './Input';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
 export { MagicOutline, type MagicOutlineProps } from './MagicOutline';
-export { Particles, type ParticlesHandle, type ParticlesProps } from './Particles';
+export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
 export { particles } from './particleApi';
 export { setParticleQuality } from './particleEngine';
 export { PARTICLE_PRESETS, type ParticlePreset, PRESETS as PARTICLE_DEFS } from './particlePresets';

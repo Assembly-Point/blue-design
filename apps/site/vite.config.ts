@@ -17,7 +17,7 @@ const roadmap = (): Plugin => ({
 
 export default defineConfig({
   base: '/design/',
-  plugins: [react(), tailwindcss(), stableMode(), roadmap()],
+  plugins: [firstPaint(), react(), tailwindcss(), stableMode(), roadmap()],
   build: { outDir: '../../dist/design', emptyOutDir: true },
   server: { port: 5174, proxy: { '/design/api': 'http://localhost:8787' } },
 });

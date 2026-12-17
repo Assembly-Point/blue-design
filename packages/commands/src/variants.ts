@@ -1,5 +1,5 @@
 import { createElement, type ReactNode } from 'react';
-import { DemoContextMenu, DemoHistory, DemoPalette, DemoShortcuts } from './demos';
+import { DemoContextMenu, DemoHistory, DemoPalette, DemoShortcuts } from './componentDemos';
 
 export interface VariantMeta {
   id: string;

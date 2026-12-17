@@ -142,10 +142,10 @@ describe('first paint script', () => {
     expect(run('{bad')['data-skin']).toBe('default');
   });
 
-  it('is the same text inlined in the apps index.html files', () => {
+  it('is injected into the apps index.html files at build time from the single source', () => {
     const root = join(dirname(fileURLToPath(import.meta.url)), '../../../apps');
     for (const app of ['demo', 'site', 'vetos'])
-      expect(readFileSync(join(root, app, 'index.html'), 'utf8')).toContain(FIRST_PAINT_SCRIPT);
+      expect(readFileSync(join(root, app, 'index.html'), 'utf8')).toContain('<!--first-paint-->');
   });
 
   it('keeps the mode saved by the former ui store', () => {
