@@ -16,6 +16,7 @@
   --apds-mute: var(--ap-text-muted);
   --apds-acc: var(--ap-accent);
   --apds-acc-fg: var(--ap-accent-text);
+  --apds-acc-solid: var(--ap-accent-solid);
   --apds-ok: var(--ap-ok);
   --apds-warn: var(--ap-warn);
   --apds-bad: var(--ap-danger);
@@ -35,6 +36,7 @@
   --color-mute: var(--ap-text-muted);
   --color-acc: var(--ap-accent);
   --color-acc-fg: var(--ap-accent-text);
+  --color-acc-solid: var(--ap-accent-solid);
   --color-ok: var(--ap-ok);
   --color-warn: var(--ap-warn);
   --color-bad: var(--ap-danger);
@@ -104,14 +106,10 @@ body {
 
 /* Menu rows: hover, keyboard focus and press all change colour only, never size. */
 .apds-menu-item {
-  box-shadow: inset 3px 0 0 transparent;
-  transition:
-    background-color 100ms,
-    box-shadow 100ms;
+  transition: background-color 100ms;
 }
 .apds-menu-item[data-active] {
   background: color-mix(in srgb, var(--ap-accent) 20%, transparent);
-  box-shadow: inset 3px 0 0 var(--ap-accent);
 }
 .apds-menu-item:active {
   background: color-mix(in srgb, var(--ap-accent) 34%, transparent);

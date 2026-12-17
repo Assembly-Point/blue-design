@@ -1,3 +1,15 @@
+/**
+ * Update.tsx: tells the user when a newer version of the app is live, and offers to reload.
+ *
+ * Context: APDS apps are deployed often (every push to main), so a tab left open can run an old
+ * build. Rather than let people work on stale code, the app checks for a newer version and shows a
+ * gentle notice. The version file is written at build time (version.ts).
+ * What it implements: useNewVersion polls version.json every five minutes and when the tab becomes
+ * visible again, and returns the newer version only when it is really newer (isNewer). Three ways
+ * to show it: UpdateStrip (a full-width banner), UpdatePill (a small button in the chrome) and
+ * UpdateChangelog (the release notes, with a reload button).
+ * Gotcha: polling pauses while the tab is hidden, so background tabs do not hit the server.
+ */
 import { ExternalLink, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useT } from './messages';

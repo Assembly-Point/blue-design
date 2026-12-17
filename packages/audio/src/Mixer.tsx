@@ -184,7 +184,7 @@ function Seg<T extends string>({
           onClick={() => onChange(o.id)}
           className={cn(
             'cursor-pointer border-0 px-2.5 py-1 text-xs transition-colors',
-            value === o.id ? 'bg-acc text-acc-fg' : 'bg-bg text-fg hover:bg-fg/10',
+            value === o.id ? 'bg-acc-solid text-acc-fg' : 'bg-bg text-fg hover:bg-fg/10',
           )}
         >
           {o.label}

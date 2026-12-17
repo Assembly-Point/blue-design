@@ -1,3 +1,14 @@
+/**
+ * parts.tsx: the basic controls of the shell (button, switch and settings row), in the APDS style.
+ *
+ * Context: the shell screens (Settings, Security, About, the mixer) are built from the same few
+ * controls, so they look and behave alike and follow the theme tokens.
+ * What it implements: Btn (a button that always has an icon, with an optional label and the danger
+ * or primary tone), Switch (an on/off control that is a real switch for assistive tech), and Row
+ * (a labelled line with an icon and a control on the right, used in lists of settings).
+ * The Settings window, About and SecurityPanel all import these parts.
+ * Gotcha: Btn is for icon-led actions. Icon-only buttons must set aria-label, as its prop note says.
+ */
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 type Tone = 'danger' | 'primary';

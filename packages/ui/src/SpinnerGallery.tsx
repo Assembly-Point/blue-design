@@ -53,7 +53,9 @@ export function SpinnerGallery({ size = 56 }: { size?: number }) {
             <Spinner kind={k.id} tone={tone} size={size} label={k.name} />
             <figcaption className="text-center text-xs text-mute">
               {k.name}
-              <span className="block opacity-70">{SPINNER_CURSOR[k.id]}</span>
+              {SPINNER_CURSOR[k.id] !== 'none' && (
+                <span className="block opacity-70">{SPINNER_CURSOR[k.id]}</span>
+              )}
             </figcaption>
           </figure>
         ))}

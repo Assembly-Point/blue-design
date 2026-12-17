@@ -1,4 +1,14 @@
-/** Console banner (assembly-point console-style/STANDARD.md section 2). Never throws. */
+/**
+ * console-banner.ts: the banner an APDS app prints to the browser console when it starts.
+ *
+ * Context: developers often open the console first. Every app prints the same friendly block there
+ * (name, version, build time, a few rows and a hint), in the shared console style, so the first
+ * thing they see tells them what is running. The style follows the team's console standard.
+ * What it implements: BannerInfo (what to show), bannerLines (builds the text lines, with a small
+ * ASCII wordmark when asked), and printBanner (sends the lines to the console, or to any sink the
+ * caller gives, and reports whether it printed).
+ * Gotcha: printBanner never throws. A broken banner must not stop the app from starting.
+ */
 export interface BannerInfo {
   name: string;
   version?: string;

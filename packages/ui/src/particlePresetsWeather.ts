@@ -43,7 +43,7 @@ function drop(e: ParticleEngine, x: number, y0: number, landY: number, vx: numbe
     vx,
     vy,
     life: Math.max(0.05, (landY - y0) / vy),
-    size: rand(1.6, 2.8),
+    size: rand(2.4, 4),
     shape: 'streak',
     color: RAIN,
     onDeath: (p, eng) => splash(eng, p.x, p.y),
@@ -132,7 +132,12 @@ function shootingStar(e: ParticleEngine, x: number, y: number) {
   e.add({ x, y, vx, vy, life, size: 18, shape: 'glow', color: 'rgba(200,220,255,0.7)' });
 }
 
-const AURORA = ['rgba(61,255,160,0.32)', 'rgba(45,224,208,0.3)', 'rgba(167,123,255,0.3)'];
+const AURORA = [
+  'rgba(61,255,160,0.6)',
+  'rgba(61,255,160,0.5)',
+  'rgba(45,224,208,0.5)',
+  'rgba(167,123,255,0.45)',
+];
 
 function mote(e: ParticleEngine, x: number, y: number, vx: number, vy: number, life: number) {
   e.add({
@@ -160,10 +165,10 @@ export const WEATHER_PRESETS: Record<WeatherPreset, PresetDef> = {
       }
     },
     ambient: {
-      rate: (w, h) => (w * h) / 5200,
+      rate: (w, h) => (w * h) / 800,
       warm: 1,
       spawn: (e, w, h) => {
-        const vy = rand(850, 1250);
+        const vy = rand(700, 1000);
         drop(e, rand(-300, w), -20, rand(h * 0.55, h), vy * 0.26, vy);
       },
     },
@@ -186,16 +191,16 @@ export const WEATHER_PRESETS: Record<WeatherPreset, PresetDef> = {
       }
     },
     ambient: {
-      rate: () => 1.6,
+      rate: (w, h) => 2 + (w * h) / 40000,
       warm: 2,
       spawn: (e, w, h) => {
-        if (Math.random() < 0.16) shootingStar(e, rand(-50, w * 0.7), rand(-20, h * 0.4));
+        if (Math.random() < 0.1) shootingStar(e, rand(-50, w * 0.7), rand(-20, h * 0.4));
         else {
           e.add({
             x: rand(0, w),
             y: rand(0, h),
-            life: rand(1.4, 3.2),
-            size: rand(4, 11),
+            life: rand(2, 4.5),
+            size: rand(6, 14),
             rot: rand(0, 3),
             vr: rand(-0.4, 0.4),
             shape: 'star',
@@ -239,7 +244,7 @@ export const WEATHER_PRESETS: Record<WeatherPreset, PresetDef> = {
       }
     },
     ambient: {
-      rate: (w, h) => (w * h) / 140000,
+      rate: (w, h) => (w * h) / 90000,
       warm: 8,
       spawn: (e, w, h) => {
         e.add({
@@ -248,7 +253,7 @@ export const WEATHER_PRESETS: Record<WeatherPreset, PresetDef> = {
           vx: rand(-14, 14),
           vy: rand(-4, 4),
           life: rand(6, 11),
-          size: rand(120, 260),
+          size: rand(90, 190),
           sway: rand(20, 40),
           swayF: rand(0.3, 0.7),
           shape: 'glow',
