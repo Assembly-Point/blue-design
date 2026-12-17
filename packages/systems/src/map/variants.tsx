@@ -65,19 +65,4 @@ export const mapVariants: VariantMeta[] = [
       <MapShell events={events} categories={categories} basemap={basemap} panel="side" />
     ),
   },
-  {
-    id: 'map-sheet',
-    component: 'MapShell',
-    name: 'Bottom sheet',
-    note: 'Panel slides up over the map; phone-first.',
-    render: () => (
-      <MapShell
-        events={events}
-        categories={categories}
-        basemap={basemap}
-        panel="sheet"
-        mode="light"
-      />
-    ),
-  },
 ];

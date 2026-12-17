@@ -11,7 +11,7 @@
  */
 import { useState } from 'react';
 import type { VariantMeta } from '../kit';
-import { RunHistoryList, WorkflowGraph, WorkflowSteps } from './AutomationsUI';
+import { RunHistoryList, WorkflowSteps } from './AutomationsUI';
 import { newRun, PermanentError, type Run, runWorkflow } from './engine';
 import {
   connect,
@@ -47,7 +47,7 @@ const handlers = {
   },
 };
 
-function Demo({ graph }: { graph: boolean }) {
+function Demo() {
   const [w, setW] = useState(seed);
   const [run, setRun] = useState<Run | null>(null);
   const [runs, setRuns] = useState<Run[]>([]);
@@ -63,10 +63,9 @@ function Demo({ graph }: { graph: boolean }) {
     setRun({ ...done, steps: { ...done.steps } });
     setRuns((p) => [{ ...done }, ...p]);
   };
-  const Ed = graph ? WorkflowGraph : WorkflowSteps;
   return (
     <div style={{ display: 'grid', gap: 12 }}>
-      <Ed workflow={w} registry={registry} onChange={setW} onRun={go} run={run} />
+      <WorkflowSteps workflow={w} registry={registry} onChange={setW} onRun={go} run={run} />
       <RunHistoryList runs={runs} />
     </div>
   );
@@ -78,20 +77,13 @@ export const automationVariants: VariantMeta[] = [
     component: 'WorkflowEditor',
     name: 'Steps list',
     note: 'Linear levels with link buttons; best on phones.',
-    render: () => <Demo graph={false} />,
-  },
-  {
-    id: 'automations-graph',
-    component: 'WorkflowEditor',
-    name: 'Graph',
-    note: 'SVG canvas with wires and live step status.',
-    render: () => <Demo graph />,
+    render: () => <Demo />,
   },
   {
     id: 'automations-runs',
     component: 'RunHistory',
     name: 'Run history',
     note: 'Per-step status, tries and errors after a run.',
-    render: () => <Demo graph={false} />,
+    render: () => <Demo />,
   },
 ];

@@ -11,7 +11,7 @@
  * Gotcha: because the data is seeded, changing rng or the sample numbers changes every screenshot.
  */
 import { useEffect, useState } from 'react';
-import { BarChart, BarList } from '../BarChart';
+import { BarChart } from '../BarChart';
 import { Donut } from '../Donut';
 import { ForceGraph } from '../ForceGraph';
 import { GraphicsQuality } from '../GraphicsQuality';
@@ -80,7 +80,6 @@ export function XYDemo({ kind }: { kind: XYKind }) {
   return <XYChart data={xyData} kind={kind} />;
 }
 export const BarsDemo = () => <BarChart title="Orders per weekday" data={demoBars} />;
-export const BarListDemo = () => <BarList title="Orders per weekday" data={demoBars} />;
 export const DonutDemo = ({ half }: { half?: boolean }) => (
   <Donut title="Traffic sources" data={demoShare} half={half} />
 );

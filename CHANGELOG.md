@@ -1,5 +1,11 @@
 # Changelog
 ## 2026-12-17
+- Your saved settings, layouts and offline copies now go through one storage layer, so Export all my data and Delete all my data cover everything the app keeps on this device, including new features. A full or blocked browser storage no longer loses a setting for the session.
+  fr: Vos réglages, mises en page et copies hors ligne passent maintenant par une seule couche de stockage : Exporter toutes mes données et Supprimer toutes mes données couvrent tout ce que l’application garde sur cet appareil, y compris les nouvelles fonctions. Un stockage plein ou bloqué ne fait plus perdre un réglage pendant la session.
+- One design kept per component; the extra options are gone.
+  fr: Un seul design gardé par composant; les options en trop sont retirées.
+
+## 2026-12-17
 - Removed the Vetos page: the agent now decides which variant stays.
   fr: Page Vetos retirée : l’agent décide maintenant quelle variante reste.
 
