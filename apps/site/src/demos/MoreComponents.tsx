@@ -66,7 +66,7 @@ function IconOnly() {
       themeClass={THEME}
       apds={
         <div className="flex gap-2">
-          <Button aria-label="Add" icon={<Plus className="size-4" />} />
+          <Button variant="primary" aria-label="Add" icon={<Plus className="size-4" />} />
           <Button variant="ghost" aria-label="Search" icon={<Search className="size-4" />} />
           <Button variant="danger" aria-label="Delete" icon={<Trash2 className="size-4" />} />
         </div>

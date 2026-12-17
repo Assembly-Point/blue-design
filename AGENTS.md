@@ -147,4 +147,5 @@ Many agents and Alex work here at once. Standing rules, on top of sections 1 and
 - Own paths only: each agent owns named folders; read others' files, do not edit them without re-reading first.
 - Bigger work or a dirty tree you do not own: use `git worktree add ..apds-<slug> -b agent/<slug> origin/main`, merge back, then remove it.
 - One handoff file per task in `handoffs/` (`YYYY-MM-DD-HHMM-<agent>-<slug>.md`); the monitor agent writes `*-review-*` handoffs: fix them, tick the boxes, mark them Done.
+- Before every push run `npx biome check --write` on the files you changed: Deploy runs `npm run check`, and one unformatted file blocks the whole site.
 - Append-only: CHANGELOG.md, handoffs/LOG.md, OPEN.md, MEMORY.md (merge=union).

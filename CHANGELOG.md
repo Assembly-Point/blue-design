@@ -3,6 +3,13 @@
 ## 2026-12-17
 - Every text in the app now has a clear key like Menu.Settings.Audio.Volume.Title, kept in a catalog next to its module, and a test checks the naming.
   fr: Chaque texte de l’app a maintenant une clé claire, comme Menu.Settings.Audio.Volume.Title, rangée dans un catalogue à côté de son module, et un test vérifie le nommage.
+
+- Icon-only buttons are now square, and the danger button is solid red, closer to the shadcn look.
+  fr: Les boutons à icône seule sont maintenant carrés, et le bouton de danger est rouge uni, plus proche du style shadcn.
+
+- Accessibility pass on every page: the language and search buttons are announced with their visible text, a few low-contrast labels and links are darker or underlined, and code blocks and the builder canvas can be scrolled with the keyboard.
+  fr: Passe d’accessibilité sur toutes les pages : les boutons de langue et de recherche sont annoncés avec leur texte visible, quelques libellés et liens peu contrastés sont plus foncés ou soulignés, et les blocs de code et le canevas du générateur défilent au clavier.
+
 - The Builder now shows the build version, time since build, commit and app status at the bottom.
   fr: Le Builder affiche maintenant en bas la version, le temps écoulé depuis la compilation, le commit et l’état de l’application.
 

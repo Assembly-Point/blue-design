@@ -6,8 +6,8 @@
   --sh-primary-fg: light-dark(#fafafa, #18181b);
   --sh-secondary: light-dark(#f4f4f5, #27272a);
   --sh-border: light-dark(#e4e4e7, #27272a);
-  --sh-mute: light-dark(#71717a, #a1a1aa);
-  --sh-bad: light-dark(#ef4444, #7f1d1d);
+  --sh-mute: light-dark(#63636b, #a1a1aa);
+  --sh-bad: light-dark(#dc2626, #7f1d1d);
   --sh-ring: light-dark(#a1a1aa, #d4d4d8);
   font-family: ui-sans-serif, system-ui, sans-serif;
   color: var(--sh-fg);
@@ -170,11 +170,11 @@
 }
 .sh-err {
   margin: 0.375rem 0 0;
-  color: light-dark(#ef4444, #f87171);
+  color: light-dark(#dc2626, #f87171);
   font-size: 0.8rem;
 }
 .sh-input[data-bad] {
-  border-color: light-dark(#ef4444, #f87171);
+  border-color: light-dark(#dc2626, #f87171);
 }
 .sh-row {
   display: flex;
@@ -364,9 +364,9 @@
   display: flex;
   gap: 0.75rem;
   padding: 1rem;
-  border: 1px solid light-dark(#ef4444, #7f1d1d);
+  border: 1px solid light-dark(#dc2626, #7f1d1d);
   border-radius: 0.5rem;
-  color: light-dark(#ef4444, #f87171);
+  color: light-dark(#dc2626, #f87171);
 }
 .sh-alert strong {
   display: block;
@@ -374,7 +374,6 @@
 }
 .sh-alert p {
   margin: 0.25rem 0 0;
-  opacity: 0.9;
 }
 dialog.sh-sheet {
   position: fixed;

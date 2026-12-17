@@ -83,6 +83,7 @@ export function BarChart({
                     height={ph}
                     fill="transparent"
                     tabIndex={0}
+                    role="img"
                     className="apc-focus"
                     aria-label={`${b.label}: ${format(b.value)}`}
                     onPointerEnter={() => setHot(i)}

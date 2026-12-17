@@ -70,7 +70,7 @@ export function Docs() {
       <TopicList topics={DEV_TOPICS} />
       <p className="mt-7 text-mute">
         {t('Site.Docs.Api.Label')}{' '}
-        <a className="text-acc" href="/design/api/docs">
+        <a className="text-acc underline" href="/design/api/docs">
           /design/api/docs
         </a>
       </p>

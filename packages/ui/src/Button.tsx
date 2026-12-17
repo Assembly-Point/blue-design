@@ -34,7 +34,7 @@ const variants: Record<ButtonVariant, string> = {
   secondary:
     'bg-bg text-fg border-line hover:border-acc hover:text-acc hover:bg-acc/10 active:bg-acc/20',
   ghost: 'bg-transparent text-fg border-transparent hover:bg-fg/10 active:bg-fg/20',
-  danger: 'bg-bad/10 text-bad border-bad/40 hover:bg-bad/20 active:bg-bad/30',
+  danger: 'bg-bad text-white border-transparent hover:bg-bad/90 active:bg-bad/80',
   pearl: 'apds-pearl border-white/70 hover:border-white active:brightness-90',
 };
 
@@ -70,6 +70,8 @@ export function Button({
         'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
         'disabled:cursor-not-allowed disabled:opacity-50',
         variants[variant],
+        // Icon-only: a square target like shadcn's, not a squashed rectangle.
+        !children && 'size-9 p-0',
         className,
       )}
       {...rest}

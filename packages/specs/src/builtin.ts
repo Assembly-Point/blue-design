@@ -12,7 +12,13 @@ import { defineSpec, esc } from '@apds/core';
 import { z } from 'zod';
 import { ICON_NAMES, PLACEHOLDER, svgIcon } from './icons';
 
-const tone = (t: string) => `var(--ap-${t === 'fg' ? 'fg' : t},#888)`;
+// The builder defines --ap-fg, --ap-mute and --ap-acc in its own output. Pages that do not define them fall back to the site tokens, which keep their contrast.
+const SITE_TOKEN: Record<string, string> = {
+  fg: '--ap-text',
+  mute: '--ap-text-muted',
+  acc: '--ap-accent',
+};
+const tone = (t: string) => `var(--ap-${t},var(${SITE_TOKEN[t] ?? '--ap-text'},#888))`;
 const TONES = ['fg', 'mute', 'acc'] as const;
 const SIZE_PX = { xs: 12, sm: 14, md: 16, lg: 20, xl: 28, xxl: 40 } as const;
 

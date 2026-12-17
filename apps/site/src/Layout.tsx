@@ -193,7 +193,7 @@ export function Layout() {
             <button
               type="button"
               onClick={openCommandPalette}
-              aria-label={t('Site.Search.Label')}
+              aria-label={rail ? t('Site.Search.Label') : `${t('Site.Search.Label')} Ctrl+K`}
               className="flex cursor-pointer items-center gap-1.5 rounded-apds-sm border-0 bg-transparent px-2 py-1.5 text-xs text-mute hover:bg-fg/10"
             >
               <Search className="size-3.5" aria-hidden />
