@@ -1,7 +1,21 @@
 /* biome-ignore-all lint/style/noDescendingSpecificity: chrome rules are grouped by component, not by specificity */
 @import "tailwindcss";
 @import "@apds/tokens/tokens.css";
-@source "../../../packages/ui/src/Footer.tsx";
+@import "@apds/ui/theme.css";
+@source "../../../packages/ui/src";
+@source "../../../packages/data/src/Tree.tsx";
+@source "../../../packages/data/src/table-parts.tsx";
+
+/* The shared components read the design-system colour names. The builder's tokens use shorter names. */
+@theme inline {
+  --color-bg: var(--ap-bg);
+  --color-panel: var(--ap-panel);
+  --color-line: var(--ap-line);
+  --color-fg: var(--ap-fg);
+  --color-mute: var(--ap-mute);
+  --color-acc: var(--ap-acc);
+  --color-acc-fg: var(--ap-acc-fg);
+}
 
 /* Builder chrome. Every colour is an --ap-* token with a fallback, so it follows the page theme. */
 html,
@@ -199,7 +213,7 @@ select {
 }
 .ab-items {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 6px;
   padding-bottom: 6px;
 }
