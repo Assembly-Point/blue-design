@@ -28,7 +28,7 @@ Translate the English still shown in French mode on Audio, Comparisons, the Magi
 ## Changelog line
 
 French: the Audio page describes the sound buses and events in French (names of code events stay as they are).
-  fr: La page Audio décrit maintenant en français les bus et les événements sonores (les noms d’événements du code restent tels quels).
+fr: La page Audio décrit maintenant en français les bus et les événements sonores (les noms d’événements du code restent tels quels).
 
 ## Retro
 
