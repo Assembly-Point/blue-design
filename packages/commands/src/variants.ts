@@ -56,7 +56,7 @@ export const variants: VariantMeta[] = [
     id: 'shortcuts-rebind',
     component: 'Shortcuts',
     name: 'Rebind panel',
-    note: 'Click a shortcut, press the new combo. Conflicts offer Replace or Cancel. Saved in localStorage.',
+    note: 'Click a shortcut, press the new combo. Conflicts offer Replace or Cancel. Saved on this device.',
     render: () => createElement(DemoShortcuts, { kind: 'rebind' }),
   },
   {

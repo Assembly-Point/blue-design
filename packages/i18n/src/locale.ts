@@ -15,7 +15,18 @@
 export const LOCALES = ['fr', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'fr';
+
+import { registerKey } from '@apds/core/storage';
+
 export const STORAGE_KEY = 'ap-lang';
+/** The chosen language, as the bare string 'fr' or 'en'. */
+const localeKey = registerKey<string | null>({
+  key: STORAGE_KEY,
+  version: 1,
+  label: 'Language',
+  fallback: null,
+  format: 'string',
+});
 export const URL_PARAM = 'lang';
 
 export const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
@@ -57,12 +68,7 @@ export function detectLocale({
 /** Detect from the real browser; safe on the server. */
 export function detectBrowserLocale(fallback: Locale = DEFAULT_LOCALE): Locale {
   if (typeof window === 'undefined') return fallback;
-  let stored: string | null = null;
-  try {
-    stored = window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    // storage blocked: ignore
-  }
+  const stored = localeKey.get();
   return detectLocale({
     search: window.location.search,
     stored,
@@ -73,11 +79,7 @@ export function detectBrowserLocale(fallback: Locale = DEFAULT_LOCALE): Locale {
 
 export function persistLocale(locale: Locale, url = true): void {
   if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, locale);
-  } catch {
-    // storage blocked: ignore
-  }
+  localeKey.set(locale);
   if (url) {
     const u = new URL(window.location.href);
     u.searchParams.set(URL_PARAM, locale);

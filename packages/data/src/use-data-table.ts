@@ -1,3 +1,4 @@
+import { registerKey } from '@apds/core/storage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   applyFilters,
@@ -31,12 +32,19 @@ export interface DataTableProps<T> {
   emptyText?: string;
 }
 
-const storageKey = (id: string) => `apds.table.${id}`;
+/** One entry per table id: `apds.table.<id>`. */
+const tablePrefs = registerKey<Partial<ColumnPrefs> | null>({
+  key: 'apds.table.',
+  version: 1,
+  label: 'Table column layout',
+  fallback: null,
+  format: 'json',
+  prefix: true,
+});
 
 function loadPrefs<T>(id: string, cols: readonly Column<T>[]): ColumnPrefs {
   try {
-    const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(storageKey(id));
-    return reconcilePrefs(cols, raw ? (JSON.parse(raw) as Partial<ColumnPrefs>) : null);
+    return reconcilePrefs(cols, tablePrefs.at(id).get());
   } catch {
     return defaultPrefs(cols);
   }
@@ -58,11 +66,8 @@ export function useDataTable<T>(props: DataTableProps<T>) {
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
 
   useEffect(() => {
-    try {
-      localStorage.setItem(storageKey(id), JSON.stringify(prefs));
-    } catch {
-      /* storage unavailable: the layout just does not persist */
-    }
+    // Quota or private mode: the layout stays for this session only.
+    tablePrefs.at(id).set(prefs);
   }, [id, prefs]);
 
   useEffect(() => {
