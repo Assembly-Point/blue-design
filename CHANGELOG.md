@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-17
+- The Builder now shows the build version, time since build, commit and app status at the bottom.
+  fr: Le Builder affiche maintenant en bas la version, le temps écoulé depuis la compilation, le commit et l’état de l’application.
+
 - Every component's text (menus, settings, tables, calendar, notifications, buttons) now follows the app language, with French and English kept in step by an automatic check.
   fr: Tout le texte des composants (menus, réglages, tableaux, calendrier, notifications, boutons) suit maintenant la langue de l’application, et le français et l’anglais sont gardés à jour par une vérification automatique.
 
