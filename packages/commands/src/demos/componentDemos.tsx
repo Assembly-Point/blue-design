@@ -26,7 +26,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { FloatingMenu, KebabMenu, SheetMenu, useContextMenu } from './ContextMenu';
+import { FloatingMenu, KebabMenu, SheetMenu, useContextMenu } from '../ContextMenu';
 import {
   DiffView,
   ScrubHistoryPanel,
@@ -34,19 +34,19 @@ import {
   TimelineHistoryPanel,
   UndoToolbar,
   useHistory,
-} from './HistoryUI';
+} from '../HistoryUI';
 import {
   itemsFromRegistry,
   type MenuItem,
   menuFromRegistry,
   type PaletteMode,
   type PaletteSource,
-} from './logic';
-import { type PaletteVariantId, SheetPalette, SpotlightPalette, TopBarPalette } from './Palette';
-import { createRegistry } from './registry';
-import { CheatSheet, RebindPanel, useCheatSheetKey } from './ShortcutPanels';
-import { createShortcutMap, installShortcuts } from './shortcuts';
-import { btnStyle, font, panelStyle, T } from './tokens';
+} from '../logic';
+import { type PaletteVariantId, SheetPalette, SpotlightPalette, TopBarPalette } from '../Palette';
+import { createRegistry } from '../registry';
+import { CheatSheet, RebindPanel, useCheatSheetKey } from '../ShortcutPanels';
+import { createShortcutMap, installShortcuts } from '../shortcuts';
+import { btnStyle, font, panelStyle, T } from '../tokens';
 
 const noop = () => {};
 

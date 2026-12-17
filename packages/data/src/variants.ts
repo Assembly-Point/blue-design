@@ -18,7 +18,7 @@ import {
   LedgerDemo,
   SheetDemo,
   TreeDemo,
-} from './componentDemos';
+} from './demos/componentDemos';
 
 export interface VariantMeta {
   id: string;

@@ -11,18 +11,18 @@
  */
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
-import type { BoardItem } from './board-model';
-import { Calendar } from './Calendar';
-import { CardGrid } from './CardGrid';
-import { DataTable } from './DataTable';
-import { createWorld, defineEntity, flatten, useQuery } from './entity';
-import { fieldsFromSchema, type SectionSpec } from './fields';
-import { Inspector } from './Inspector';
-import { Kanban } from './Kanban';
-import { SheetTable } from './SheetTable';
-import { Tree } from './Tree';
-import type { Column } from './table-model';
-import type { TreeNode } from './tree-model';
+import type { BoardItem } from '../board-model';
+import { Calendar } from '../Calendar';
+import { CardGrid } from '../CardGrid';
+import { DataTable } from '../DataTable';
+import { createWorld, defineEntity, flatten, useQuery } from '../entity';
+import { fieldsFromSchema, type SectionSpec } from '../fields';
+import { Inspector } from '../Inspector';
+import { Kanban } from '../Kanban';
+import { SheetTable } from '../SheetTable';
+import { Tree } from '../Tree';
+import type { Column } from '../table-model';
+import type { TreeNode } from '../tree-model';
 
 /** One entity type feeds every demo: the point of the entity-component model. */
 export const Task = defineEntity('task', {

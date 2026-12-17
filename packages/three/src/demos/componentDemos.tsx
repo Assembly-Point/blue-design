@@ -12,13 +12,13 @@
  * themselves, never this file.
  */
 import { OrbitControls } from '@react-three/drei';
-import { DotHero, FoldCardHero, HexTerrainHero } from './heroes';
-import { MapExtrusion } from './MapExtrusion';
-import { Pickable, PickerProvider } from './Picker';
-import { Scene } from './Scene';
-import { StudioFloor } from './StudioFloor';
-import { ComparisonRig, MaterialShowcase } from './showcase';
-import { Viewport3D } from './Viewport3D';
+import { DotHero, FoldCardHero, HexTerrainHero } from '../heroes';
+import { MapExtrusion } from '../MapExtrusion';
+import { Pickable, PickerProvider } from '../Picker';
+import { Scene } from '../Scene';
+import { StudioFloor } from '../StudioFloor';
+import { ComparisonRig, MaterialShowcase } from '../showcase';
+import { Viewport3D } from '../Viewport3D';
 
 const frame = (h: number): React.CSSProperties => ({ height: h, position: 'relative' });
 

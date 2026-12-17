@@ -20,7 +20,7 @@ import {
   QualityCompareDemo,
   SceneDemo,
   ViewportDemo,
-} from './componentDemos';
+} from './demos/componentDemos';
 
 export interface VariantMeta {
   id: string;
