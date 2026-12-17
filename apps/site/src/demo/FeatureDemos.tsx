@@ -10,15 +10,12 @@
  * Gotcha: the sample items are bilingual data (fr and en) and follow the language of the page,
  * using the same useLang() as the rest of the commands package. Screen text comes from the catalog.
  */
-import { fold, type Lang, rank, SearchBox, useLang } from '@apds/commands';
+import { fold, rank, SearchBox, useLang } from '@apds/commands';
 import { darkSkin, metaToHtml, pageCardText, pageMeta, renderPanel } from '@apds/meta';
 import { Button } from '@apds/ui';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 import { UndoQueue } from './undoQueue';
-
-// Sample data, not chrome: the brand name is written as is in both languages.
-const SAMPLE_CARD_TITLE = 'Assembly Point Design System';
 
 const SAMPLE_ITEMS: { fr: string; en: string; tags: string }[] = [
   { fr: 'Tableau de bord', en: 'Dashboard', tags: 'accueil home' },
