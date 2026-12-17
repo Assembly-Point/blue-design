@@ -4,6 +4,7 @@
 // top right shows the state, how many changes are waiting, and a Refresh button applies them.
 // Dev server only; nothing ships to production.
 
+// biome-ignore lint/complexity/noUselessStringRaw: keeps the injected script's backslashes literal
 const CLIENT = String.raw`(() => {
   const KEY = 'apds-stable';
   const read = () => {

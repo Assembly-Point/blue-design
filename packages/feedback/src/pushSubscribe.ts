@@ -45,7 +45,10 @@ export const postJson: PostJson = async (path, body) => {
 
 /** Converts a URL-safe base64 VAPID public key into the bytes PushManager expects. */
 export function urlBase64ToUint8Array(base64: string): Uint8Array {
-  const padded = base64.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(base64.length / 4) * 4, '=');
+  const padded = base64
+    .replace(/-/g, '+')
+    .replace(/_/g, '/')
+    .padEnd(Math.ceil(base64.length / 4) * 4, '=');
   const raw = atob(padded);
   return Uint8Array.from(raw, (ch) => ch.charCodeAt(0));
 }

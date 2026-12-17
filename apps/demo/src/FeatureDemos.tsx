@@ -10,7 +10,7 @@
  * Gotcha: the sample texts are bilingual (fr and en) and follow the language of the page, using
  * the same useLang() as the rest of the commands package.
  */
-import { fold, rank, SearchBox, useLang, type Lang } from '@apds/commands';
+import { fold, type Lang, rank, SearchBox, useLang } from '@apds/commands';
 import { darkSkin, metaToHtml, renderPanel } from '@apds/meta';
 import { Button } from '@apds/ui';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -116,7 +116,11 @@ export function ScrollbarDemo() {
       <p className="m-0 text-sm text-mute">{pick(T.scrollHint, lang)}</p>
       <ul className="m-0 max-h-56 w-full list-none overflow-auto rounded-apds bg-surface p-3">
         {Array.from({ length: 40 }, (_, i) => (
-          <li key={i} className="border-b border-line py-1.5 text-sm last:border-0">
+          <li
+            // biome-ignore lint/suspicious/noArrayIndexKey: fixed demo list
+            key={i}
+            className="border-b border-line py-1.5 text-sm last:border-0"
+          >
             {lang === 'fr' ? `Élément ${i + 1}` : `Item ${i + 1}`}
           </li>
         ))}

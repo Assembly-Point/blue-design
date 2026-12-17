@@ -7,10 +7,10 @@
  */
 import { localAdapter } from '@apds/core/storage';
 import {
+  loadProfile,
   type Preferences,
   type Profile,
   type ProfileData,
-  loadProfile,
   resetPreferences,
   saveProfile,
   updatePreferences,

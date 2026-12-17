@@ -20,12 +20,7 @@
     {
       "name": "dist",
       "runtimeExecutable": "npx",
-      "runtimeArgs": [
-        "serve",
-        "dist",
-        "-l",
-        "5188"
-      ],
+      "runtimeArgs": ["serve", "dist", "-l", "5188"],
       "port": 5188
     }
   ]

@@ -1,10 +1,10 @@
 import { Languages, Monitor, Moon, Sun } from 'lucide-react';
 import { useMemo } from 'react';
 import { Btn, pick } from '../kit';
-import { Onboarding } from './Onboarding';
 import { markOnboardingDone } from './coldStart';
-import { type OnboardingLang, onboardingSteps } from './steps';
+import { Onboarding } from './Onboarding';
 import { type OnboardingStore, readProgress, resetProgress, saveProgress } from './progress';
+import { type OnboardingLang, onboardingSteps } from './steps';
 
 export type ThemeChoice = 'auto' | 'light' | 'dark';
 
@@ -53,11 +53,26 @@ export function OnboardingFlow({
   };
   const children = [
     undefined,
-    <div key="lang" role="group" aria-label={m.langHint} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-      <Btn primary={lang === 'fr'} pressed={lang === 'fr'} icon={<Languages size={16} />} onClick={() => onLang('fr')}>
+    <div
+      key="lang"
+      role="group"
+      aria-label={m.langHint}
+      style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}
+    >
+      <Btn
+        primary={lang === 'fr'}
+        pressed={lang === 'fr'}
+        icon={<Languages size={16} />}
+        onClick={() => onLang('fr')}
+      >
         Français
       </Btn>
-      <Btn primary={lang === 'en'} pressed={lang === 'en'} icon={<Languages size={16} />} onClick={() => onLang('en')}>
+      <Btn
+        primary={lang === 'en'}
+        pressed={lang === 'en'}
+        icon={<Languages size={16} />}
+        onClick={() => onLang('en')}
+      >
         English
       </Btn>
     </div>,

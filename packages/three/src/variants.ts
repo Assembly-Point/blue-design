@@ -12,13 +12,7 @@
  * or it will not show up in the wiki.
  */
 import { createElement as h, type ReactNode } from 'react';
-import {
-  HeroDemo,
-  MapDemo,
-  PickerDemo,
-  SceneDemo,
-  ViewportDemo,
-} from './demos/componentDemos';
+import { HeroDemo, MapDemo, PickerDemo, SceneDemo, ViewportDemo } from './demos/componentDemos';
 
 export interface VariantMeta {
   id: string;

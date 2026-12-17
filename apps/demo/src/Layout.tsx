@@ -1,8 +1,8 @@
 import { EconomyButton } from '@apds/adaptive';
 import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
 import { announce, NotificationBell, ToastHost } from '@apds/feedback';
-import { BuildBanner, BuildCi } from '@apds/shell';
 import { LanguageSwitcher } from '@apds/i18n';
+import { BuildBanner, BuildCi } from '@apds/shell';
 import { BlueLightFilter, useTheme } from '@apds/tokens';
 import { Button, Footer, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate } from '@tanstack/react-router';

@@ -1,4 +1,5 @@
 # Log (one line per small fix: date, agent, what, files). Add at the bottom.
+
 2026-12-17 claude: moved Systems sub task statuses from systemsTasks.ts into site/roadmap.json (c field); site/roadmap.json, apps/site/src/SystemsPage.tsx
 2026-12-17 claude: rim highlight on buttons (packages/ui/src/magic.css)
 2026-12-17 claude: added --ap-accent-solid (darker fill in dark skins, white --ap-accent-text) for filled controls; packages/tokens/src/{tokens,skins,tailwind}.css, packages/adaptive/src/adaptive.css, packages/feedback/src/ui.tsx
@@ -6,13 +7,15 @@
 2026-12-17 claude: Dropdown rows react to hover/focus/press, check when selected (packages/ui Dropdown.tsx, theme.css)
 2026-12-17 claude: press/hover states on Button, Input, SpinnerGallery pills (packages/ui)
 2026-12-17 claude: notification QoL via 10 haiku agents (pulse, +N, dismiss all, error duration, announce count, inbox helpers, clearRead); packages/feedback/src, e2e/toast-stacking.spec.ts
+
 - 2026-12-17 claude: one token namespace, one theme store, one fuzzy/palette, one toast; checks added (handoffs/2026-12-17-1600-claude-review-one-theme-one-fuzzy-one-toast.md)
-2026-12-17 claude: builder press/focus states (apps/builder/src/styles.css); vetos styles.css not touched (dirty, other agent)
-2026-12-17 claude: removed the green left accent bar on active menu rows (packages/ui/src/theme.css)
-2026-12-17 claude: removed the coloured left stripe on Vetos cards (apps/vetos/src/styles.css)
+  2026-12-17 claude: builder press/focus states (apps/builder/src/styles.css); vetos styles.css not touched (dirty, other agent)
+  2026-12-17 claude: removed the green left accent bar on active menu rows (packages/ui/src/theme.css)
+  2026-12-17 claude: removed the coloured left stripe on Vetos cards (apps/vetos/src/styles.css)
 - 2026-12-17 claude: popup blur slider now wins over auto economy mode (packages/ui/src/backdrop.tsx, theme.css)
-2026-12-17 claude: vetos press and hover-on-selected states (apps/vetos/src/styles.css)
-2026-12-17 | claude | add setup-github-runners.bat (canonical copy) | setup-github-runners.bat
-2026-12-17 claude: useFlip hook for smooth list reorder, used in Sync demo (packages/ui/src/useFlip.ts, apps/demo/src/SyncDemo.tsx)
-2026-12-17 claude: global and local timescale (setTimescale, data-timescale, TimescaleControl); packages/tokens/src/{timescale.ts,TimescaleControl.tsx}, particleEngine.ts, three heroes/showcase
-2026-12-17 claude: useFlip hook for smooth list reorder, used in Sync demo (packages/ui/src/useFlip.ts, apps/demo/src/SyncDemo.tsx)
+  2026-12-17 claude: vetos press and hover-on-selected states (apps/vetos/src/styles.css)
+  2026-12-17 | claude | add setup-github-runners.bat (canonical copy) | setup-github-runners.bat
+  2026-12-17 claude: useFlip hook for smooth list reorder, used in Sync demo (packages/ui/src/useFlip.ts, apps/demo/src/SyncDemo.tsx)
+  2026-12-17 claude: global and local timescale (setTimescale, data-timescale, TimescaleControl); packages/tokens/src/{timescale.ts,TimescaleControl.tsx}, particleEngine.ts, three heroes/showcase
+  2026-12-17 claude: useFlip hook for smooth list reorder, used in Sync demo (packages/ui/src/useFlip.ts, apps/demo/src/SyncDemo.tsx)
+  2026-12-17 claude: force LF checkout (.gitattributes eol=lf) so Biome passes on the self-hosted Windows runner, which checked out CRLF and failed every Deploy; .gitattributes

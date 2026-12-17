@@ -17,8 +17,13 @@ test('a weak device switches to economy with a top-right toast, and Undo restore
   // so the page starts in full mode and the simulator is the only thing that lowers it.
   await page.addInitScript(() => {
     const get = WebGLRenderingContext.prototype.getExtension;
-    WebGLRenderingContext.prototype.getExtension = function (name: string) {
-      return name === 'WEBGL_debug_renderer_info' ? null : get.call(this, name);
+    WebGLRenderingContext.prototype.getExtension = function (
+      this: WebGLRenderingContext,
+      name: string,
+    ): any {
+      return name === 'WEBGL_debug_renderer_info'
+        ? null
+        : (get as (n: string) => unknown).call(this, name);
     };
   });
   await page.goto('/design/demo/');

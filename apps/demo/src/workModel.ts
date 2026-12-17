@@ -53,11 +53,7 @@ export interface MailThread {
 }
 
 export function fold(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .trim();
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
 
 /** Case- and accent-insensitive match on sender, subject and body. Empty query keeps everything. */
@@ -78,7 +74,7 @@ export function outline(markdown: string): Heading[] {
   const out: Heading[] = [];
   markdown.split('\n').forEach((raw, i) => {
     const m = /^(#{1,3})\s+(.+?)\s*$/.exec(raw);
-    if (m && m[1] && m[2]) out.push({ level: m[1].length, text: m[2], line: i });
+    if (m?.[1] && m[2]) out.push({ level: m[1].length, text: m[2], line: i });
   });
   return out;
 }

@@ -1,7 +1,7 @@
 import { BellRing } from 'lucide-react';
 import { type Lang, MSG, useLang } from './messages';
-import { type PushStatus, usePushSubscription } from './usePushSubscription';
 import { muted } from './ui';
+import { type PushStatus, usePushSubscription } from './usePushSubscription';
 
 const STATUS_TEXT: Partial<Record<PushStatus, keyof typeof MSG>> = {
   denied: 'pushDenied',
@@ -24,7 +24,11 @@ export function PushToggle({
   const lang = useLang(forced);
   const { status, enable, disable } = usePushSubscription(vapidPublicKey);
   const on = status === 'on';
-  const locked = status === 'busy' || status === 'unsupported' || status === 'unconfigured' || status === 'denied';
+  const locked =
+    status === 'busy' ||
+    status === 'unsupported' ||
+    status === 'unconfigured' ||
+    status === 'denied';
   const note = STATUS_TEXT[status];
 
   return (

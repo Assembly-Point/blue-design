@@ -18,8 +18,8 @@ export function HighlightText({ text, indices }: { text: string; indices: number
     <>
       {highlightRuns(text, indices).map(([chunk, on], i) =>
         on ? (
-          // biome-ignore lint/suspicious/noArrayIndexKey: runs are positional
           <mark
+            // biome-ignore lint/suspicious/noArrayIndexKey: runs are positional
             key={i}
             style={{
               background: 'transparent',

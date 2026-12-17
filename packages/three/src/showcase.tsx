@@ -63,21 +63,19 @@ export function MaterialShowcase() {
       root.current.rotation.y += scaledDt(Math.min(dt, 0.05)) * 0.25;
   });
   return (
-    <>
-      <group ref={root}>
-        <Piece kind="brushed" color={tokens.mute} metalness={0.9} x={-2.4} shape="torus" seed={3} />
-        <Piece
-          kind="paper"
-          color={mixColors(tokens.panel, tokens.fg, tokens.dark ? 0.7 : 0.14)}
-          metalness={0}
-          x={-0.8}
-          shape="box"
-          seed={5}
-        />
-        <Piece kind="floor" color={tokens.acc} metalness={0.1} x={0.8} shape="sphere" seed={9} />
-        <Piece kind="tiles" color={tokens.ok} metalness={0.05} x={2.4} shape="cone" seed={11} />
-      </group>
-    </>
+    <group ref={root}>
+      <Piece kind="brushed" color={tokens.mute} metalness={0.9} x={-2.4} shape="torus" seed={3} />
+      <Piece
+        kind="paper"
+        color={mixColors(tokens.panel, tokens.fg, tokens.dark ? 0.7 : 0.14)}
+        metalness={0}
+        x={-0.8}
+        shape="box"
+        seed={5}
+      />
+      <Piece kind="floor" color={tokens.acc} metalness={0.1} x={0.8} shape="sphere" seed={9} />
+      <Piece kind="tiles" color={tokens.ok} metalness={0.05} x={2.4} shape="cone" seed={11} />
+    </group>
   );
 }
 

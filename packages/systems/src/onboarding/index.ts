@@ -9,9 +9,10 @@
  * helpers (steps), which read and write the ?step= value in the URL.
  * Gotcha: this file only re-exports, so importing it has no side effects.
  */
+
+export * from './coldStart';
 export * from './model';
 export * from './Onboarding';
 export * from './OnboardingFlow';
-export * from './coldStart';
 export * from './progress';
 export * from './steps';

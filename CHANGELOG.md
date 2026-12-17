@@ -1,11 +1,14 @@
 # Changelog
+
 ## 2026-12-17
+
 - Your saved settings, layouts and offline copies now go through one storage layer, so Export all my data and Delete all my data cover everything the app keeps on this device, including new features. A full or blocked browser storage no longer loses a setting for the session.
   fr: Vos réglages, mises en page et copies hors ligne passent maintenant par une seule couche de stockage : Exporter toutes mes données et Supprimer toutes mes données couvrent tout ce que l’application garde sur cet appareil, y compris les nouvelles fonctions. Un stockage plein ou bloqué ne fait plus perdre un réglage pendant la session.
 - One design kept per component; the extra options are gone.
   fr: Un seul design gardé par composant; les options en trop sont retirées.
 
 ## 2026-12-17
+
 - Removed the Vetos page: the agent now decides which variant stays.
   fr: Page Vetos retirée : l’agent décide maintenant quelle variante reste.
 
@@ -23,6 +26,7 @@
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
   fr: Fenêtres : le curseur de flou d’arrière-plan fonctionne maintenant même quand l’appareil est passé seul en mode économie.
 ## 2026-12-17
+
 - Every component is now described once (a spec): the builder palette, the wiki Elements catalogue, the Vetos variants and the new `/design/components.json` are generated from it, with checks for states, accessibility and exported HTML.
   fr: Chaque composant est décrit une seule fois (une spec) : la palette du builder, le catalogue du wiki, les variantes de Vetos et le nouveau `/design/components.json` en sont générés, avec des vérifications des états, de l’accessibilité et du HTML exporté.
 - The Comparisons page has about 30 more live side-by-side demos: switch, tabs, toast, alert, confirm, sheet, resizable panels, data table, bar chart, donut, sparkline, stat tile, progress and heatmap against shadcn/ui, plus tabs, alert, table and progress against MUI, Ant Design and Chakra UI.

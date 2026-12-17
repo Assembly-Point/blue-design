@@ -7,9 +7,14 @@ let html;
 
 async function firstPaintHtml() {
   if (html) return html;
-  const entry = new URL('./src/firstPaint.ts', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+  const entry = new URL('./src/firstPaint.ts', import.meta.url).pathname.replace(
+    /^\/([A-Za-z]:)/,
+    '$1',
+  );
   const out = await build({ entryPoints: [entry], bundle: true, format: 'esm', write: false });
-  const mod = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`);
+  const mod = await import(
+    `data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`
+  );
   html = mod.FIRST_PAINT_HTML;
   return html;
 }
@@ -17,6 +22,9 @@ async function firstPaintHtml() {
 export function firstPaint() {
   return {
     name: 'apds-first-paint',
-    transformIndexHtml: { order: 'pre', handler: async (src) => src.replace('<!--first-paint-->', await firstPaintHtml()) },
+    transformIndexHtml: {
+      order: 'pre',
+      handler: async (src) => src.replace('<!--first-paint-->', await firstPaintHtml()),
+    },
   };
 }

@@ -3,7 +3,6 @@ import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/command
 import { ToastHost } from '@apds/feedback';
 import { LanguageSwitcher, useLocale } from '@apds/i18n';
 import { BuildBanner, BuildCi } from '@apds/shell';
-import { BlueLightFilter } from '@apds/tokens';
 import { Button, cn, Footer, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { ExternalLink, Menu, Search, X } from 'lucide-react';
@@ -27,7 +26,7 @@ export function Layout() {
     setOpen(false);
     const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
     document.title = current ? `APDS · ${navLabel(t, current)}` : 'Assembly Point Design System';
-  }, [path]);
+  }, [path, t]);
 
   // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.
   useEffect(() => {

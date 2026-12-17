@@ -9,6 +9,8 @@
  * Gotcha: shortcuts are skipped while focus is in an input, textarea, select or contenteditable,
  * so typing a value never triggers an edit. Keep SHORTCUTS in step with the help dialog.
  */
+
+import { BuildBanner } from '@apds/shell';
 import { Info, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Canvas } from './Canvas';
@@ -16,7 +18,6 @@ import { ContextMenu, type MenuState } from './ContextMenu';
 import { downloadHtml } from './export';
 import { Inspector } from './Inspector';
 import { Layers } from './Layers';
-import { BuildBanner } from '@apds/shell';
 import { Palette } from './Palette';
 import { loadProject, saveProject } from './persist';
 import { openPreview } from './preview';

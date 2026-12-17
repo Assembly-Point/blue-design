@@ -1,7 +1,7 @@
-import { CiPill } from './CiPill';
 import { buildCiFetcher } from './build-live';
-import { NewBuildBanner } from './NewBuildBanner';
+import { CiPill } from './CiPill';
 import { type Lang, LangContext } from './messages';
+import { NewBuildBanner } from './NewBuildBanner';
 
 // One module-level fetcher, so CiPill's effect does not restart on every render.
 const ciFetcher = buildCiFetcher();

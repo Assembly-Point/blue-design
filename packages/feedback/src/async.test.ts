@@ -74,7 +74,12 @@ describe('async runner', () => {
     await r.retry();
     const list = toasts.getState();
     expect(list).toHaveLength(1);
-    expect(list[0]).toMatchObject({ level: 'error', title: 'Save failed', body: 'Network down', count: 2 });
+    expect(list[0]).toMatchObject({
+      level: 'error',
+      title: 'Save failed',
+      body: 'Network down',
+      count: 2,
+    });
     toasts.dismissAll();
   });
 });

@@ -30,7 +30,10 @@ export async function writeBlogFeed(outDir) {
   try {
     const posts = await server.ssrLoadModule('/apps/site/src/blog-posts.ts');
     const feed = await server.ssrLoadModule('/packages/shell/src/blog.ts');
-    const xml = feed.buildRss(posts.SITE_POSTS.map((p) => posts.toFeedPost(p)), FEED);
+    const xml = feed.buildRss(
+      posts.SITE_POSTS.map((p) => posts.toFeedPost(p)),
+      FEED,
+    );
     mkdirSync(outDir, { recursive: true });
     const file = `${outDir}/rss.xml`;
     writeFileSync(file, xml);
