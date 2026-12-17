@@ -105,6 +105,11 @@ export function Magic() {
             magic={listening}
             getLevel={voiceMic.error ? undefined : voiceMic.getLevel}
             icon={<Sparkles className="size-4" />}
+            trailing={
+              listening && !voiceMic.error ? (
+                <ListeningOrb active size={22} getLevel={voiceMic.getLevel} />
+              ) : undefined
+            }
           />
           <Button
             variant={listening ? 'pearl' : 'secondary'}

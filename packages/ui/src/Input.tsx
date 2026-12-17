@@ -10,10 +10,12 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   magic?: boolean;
   /** Voice loudness (0 to 1) for the magic outline's glow and ripples. */
   getLevel?: () => number;
+  /** Shown at the end of the field (for example a ListeningOrb while voice listens). */
+  trailing?: ReactNode;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, icon, error, magic = false, getLevel, className, id, ...rest },
+  { label, icon, error, magic = false, getLevel, trailing, className, id, ...rest },
   ref,
 ) {
   const auto = useId();
@@ -39,6 +41,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             className="min-w-0 flex-1 border-0 bg-transparent py-1.5 text-sm text-fg outline-none placeholder:text-mute disabled:opacity-50"
             {...rest}
           />
+          {trailing}
         </div>
       </MagicOutline>
       {error && (

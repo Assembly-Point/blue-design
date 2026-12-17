@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Input fields can show a listening orb at their end, glowing with your voice next to the magic outline.
+  fr: Les champs de saisie peuvent afficher une orbe d’écoute à leur extrémité, qui brille avec votre voix à côté du contour magique.
 - Spinners hold still and grow while you hover them and run for a moment when you click or tap (the heart stays big, then pumps), and the radar sweep now points where your cursor points.
   fr: Les indicateurs de chargement s’immobilisent et grossissent au survol et s’animent un instant au clic ou au toucher (le cœur reste gros, puis bat), et le balayage du radar suit la direction du curseur.
 - Phones and big screens: a thin top bar with menu, search and theme, a drawer that closes with Escape or a tap outside, 44 px touch targets, a centred 72 rem wiki and a wider demo with a 3D box that fills it. The command palette now focuses its search field, the offline list can edit items and undo a delete, the status page spells out Working or Down, and /design/url-structure redirects to the URL page.
