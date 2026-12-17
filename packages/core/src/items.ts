@@ -10,10 +10,15 @@
  * edited items, so the UI updates at once and reconciles when the server answers.
  * Gotcha: the API base defaults to '/design/api'; pass another base for a different host.
  */
-
-import { type CreateItem, type Item, ItemListSchema, ItemSchema, type UpdateItem } from './schemas';
-import { createSyncStore, type SyncOptions, type Transport, TransportError } from './sync';
 import { validate } from './validate';
+import {
+  type CreateItem,
+  type Item,
+  ItemListSchema,
+  ItemSchema,
+  type UpdateItem,
+} from './schemas';
+import { createSyncStore, type SyncOptions, type Transport, TransportError } from './sync';
 
 /** fetch-based transport for the Worker's /items API. */
 export function itemsTransport(
