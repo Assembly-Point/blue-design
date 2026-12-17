@@ -544,3 +544,19 @@ body {
     display: none;
   }
 }
+@media (max-width: 520px) {
+  .v-review .v-card {
+    padding: 1rem;
+  }
+  .v-review .v-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .v-review .v-btn {
+    min-width: 0;
+    padding: 0 0.5rem;
+  }
+  .v-review .v-btn kbd {
+    display: none;
+  }
+}
