@@ -1,5 +1,6 @@
 import { Check, Trash2, Undo } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { useFeedbackT } from './catalog';
 import { Sheet } from './Sheet';
 import { Btn, cx, levelColor, muted } from './ui';
 
@@ -22,6 +23,7 @@ interface InlineProps {
  * focus moves to the field (or the confirm button), Cancel and Escape put focus back on the trigger.
  */
 export function InlineConfirm({ label, message, word, onConfirm, onCancel }: InlineProps) {
+  const t = useFeedbackT();
   const [armed, setArmed] = useState(false);
   const [typed, setTyped] = useState('');
   const trigger = useRef<HTMLButtonElement>(null);
@@ -92,7 +94,7 @@ export function InlineConfirm({ label, message, word, onConfirm, onCancel }: Inl
           onConfirm();
         }}
       >
-        Confirm
+        {t('confirm')}
       </Btn>
       <Btn
         icon={<Undo className="size-4" aria-hidden />}
@@ -101,7 +103,7 @@ export function InlineConfirm({ label, message, word, onConfirm, onCancel }: Inl
           onCancel?.();
         }}
       >
-        Cancel
+        {t('cancel')}
       </Btn>
     </fieldset>
   );
@@ -113,7 +115,7 @@ export function ConfirmSheet({
   title,
   message,
   word,
-  confirmLabel = 'Confirm',
+  confirmLabel,
   onConfirm,
   onCancel,
 }: {
@@ -125,6 +127,7 @@ export function ConfirmSheet({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  const t = useFeedbackT();
   const [typed, setTyped] = useState('');
   useEffect(() => {
     if (!open) setTyped('');
@@ -148,7 +151,7 @@ export function ConfirmSheet({
       )}
       <div className="flex justify-end gap-2">
         <Btn icon={<Undo className="size-4" aria-hidden />} onClick={onCancel}>
-          Cancel
+          {t('cancel')}
         </Btn>
         <Btn
           tone="danger"
@@ -156,7 +159,7 @@ export function ConfirmSheet({
           disabled={!wordMatches(typed, word)}
           onClick={onConfirm}
         >
-          {confirmLabel}
+          {confirmLabel ?? t('confirm')}
         </Btn>
       </div>
     </Sheet>

@@ -1,0 +1,121 @@
+/**
+ * catalog.ts: the French and English strings of the data package (table, calendar, tree, inspector, gantt)
+ *
+ * Context: declared with defineMessages from @apds/i18n and registered for the parity test. Labels
+ * an app passes in (column headers, row text) stay the app's own; only the package's controls are here.
+ * Use useDataT() in components and dataMsg() in plain functions.
+ */
+import {
+  createI18n,
+  currentLocale,
+  defineMessages,
+  registerCatalog,
+  translate,
+  type Values,
+} from '@apds/i18n/core';
+
+export const dataMessages = registerCatalog(
+  'data',
+  defineMessages(
+    {
+      calendar: 'Calendrier',
+      prevMonth: 'Mois précédent',
+      prevWeek: 'Semaine précédente',
+      nextMonth: 'Mois suivant',
+      nextWeek: 'Semaine suivante',
+      today: 'Aujourd’hui',
+      showWeek: 'Afficher la semaine',
+      showMonth: 'Afficher le mois',
+      nothingMatches: 'Aucun résultat',
+      nothingHere: 'Rien ici',
+      none: 'Aucun',
+      sort: 'Trier',
+      reverseSort: 'Inverser le tri ({dir})',
+      timeline: 'Échéancier',
+      noTasks: 'Aucune tâche',
+      mindMap: 'Carte mentale',
+      noTopics: 'Aucun sujet',
+      inspector: 'Inspecteur',
+      selectToInspect: 'Sélectionnez un élément à inspecter',
+      choose: 'Choisir',
+      closeInspector: 'Fermer l’inspecteur',
+      invalidFormula: 'Formule invalide',
+      formulaBar: 'Barre de formule',
+      formulaHint: 'Sélectionnez une cellule, tapez = pour une formule',
+      apply: 'Appliquer',
+      cancel: 'Annuler',
+      row: 'Ligne',
+      search: 'Rechercher',
+      searchRows: 'Rechercher dans les lignes',
+      columns: 'Colonnes',
+      showName: 'Afficher {name}',
+      hideName: 'Masquer {name}',
+      lockName: 'Verrouiller {name}',
+      unlockName: 'Déverrouiller {name}',
+      editCell: 'Modifier la cellule',
+      editHint: 'Double-clic ou Entrée pour modifier',
+      yes: 'Oui',
+      no: 'Non',
+      filter: 'Filtrer',
+      filterTree: 'Filtrer l’arborescence',
+      breadcrumb: 'Fil d’Ariane',
+      hierarchy: 'Hiérarchie',
+      collapseAll: 'Tout réduire',
+      expandAll: 'Tout développer',
+    },
+    {
+      calendar: 'Calendar',
+      prevMonth: 'Previous month',
+      prevWeek: 'Previous week',
+      nextMonth: 'Next month',
+      nextWeek: 'Next week',
+      today: 'Today',
+      showWeek: 'Show week',
+      showMonth: 'Show month',
+      nothingMatches: 'Nothing matches',
+      nothingHere: 'Nothing here',
+      none: 'None',
+      sort: 'Sort',
+      reverseSort: 'Reverse sort ({dir})',
+      timeline: 'Timeline',
+      noTasks: 'No tasks',
+      mindMap: 'Mind map',
+      noTopics: 'No topics',
+      inspector: 'Inspector',
+      selectToInspect: 'Select something to inspect',
+      choose: 'Choose',
+      closeInspector: 'Close inspector',
+      invalidFormula: 'Invalid formula',
+      formulaBar: 'Formula bar',
+      formulaHint: 'Select a cell, type = for a formula',
+      apply: 'Apply',
+      cancel: 'Cancel',
+      row: 'Row',
+      search: 'Search',
+      searchRows: 'Search rows',
+      columns: 'Columns',
+      showName: 'Show {name}',
+      hideName: 'Hide {name}',
+      lockName: 'Lock {name}',
+      unlockName: 'Unlock {name}',
+      editCell: 'Edit cell',
+      editHint: 'Double click or press Enter to edit',
+      yes: 'Yes',
+      no: 'No',
+      filter: 'Filter',
+      filterTree: 'Filter tree',
+      breadcrumb: 'Breadcrumb',
+      hierarchy: 'Hierarchy',
+      collapseAll: 'Collapse all',
+      expandAll: 'Expand all',
+    },
+  ),
+);
+
+export type DataMsgKey = keyof typeof dataMessages.fr;
+
+export const { useT: useDataT } = createI18n(dataMessages);
+
+/** For plain functions that are not components (no hook available). */
+export const dataMsg = (key: DataMsgKey, values?: Values): string =>
+  translate(dataMessages, currentLocale(), key, values);

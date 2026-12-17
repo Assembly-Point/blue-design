@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useFeedbackT } from './catalog';
 import { useBackToClose, useFocusRestore, useFocusTrap } from './hooks';
 import { Btn, cx, surface } from './ui';
 
@@ -24,6 +25,7 @@ export function Sheet({
   placement = 'bottom',
   backToClose = true,
 }: SheetProps) {
+  const t = useFeedbackT();
   const panel = useRef<HTMLDivElement>(null);
   useBackToClose(open && backToClose, onClose);
   useFocusRestore(open, panel);
@@ -45,7 +47,7 @@ export function Sheet({
       <button
         type="button"
         tabIndex={-1}
-        aria-label="Close"
+        aria-label={t('close')}
         className="absolute inset-0 cursor-default"
         onClick={onClose}
       />
@@ -64,7 +66,7 @@ export function Sheet({
           <h2 className="flex-1 text-base font-semibold">{title}</h2>
           <Btn
             iconOnly
-            aria-label="Close"
+            aria-label={t('close')}
             icon={<X className="size-4" aria-hidden />}
             onClick={onClose}
             className="border-transparent"

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDataT } from './catalog';
 import { virtualWindow } from './table-model';
 import {
   ColumnMenu,
@@ -44,8 +45,10 @@ export function TableToolbar<T>({
 
 /** Ledger variant: dense, ruled rows, grouped sections, inline edit, virtualised body. */
 export function DataTable<T>(props: DataTableProps<T>) {
+  const t = useDataT();
   const table = useDataTable(props);
-  const { rowId, onEdit, height = 420, emptyText = 'Nothing matches' } = props;
+  const { rowId, onEdit, height = 420 } = props;
+  const emptyText = props.emptyText ?? t('nothingMatches');
   const { win, onScroll } = useVirtual(table.display.length, height);
   const slice = table.display.slice(win.start, win.end);
   const span = table.visible.length;

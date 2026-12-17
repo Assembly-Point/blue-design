@@ -1,11 +1,14 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { useDataT } from './catalog';
 import { cellContent, IconButton, SearchBox } from './table-parts';
 import { type DataTableProps, useDataTable } from './use-data-table';
 
 /** Card grid variant, mobile first: one column on a phone, more as the width allows. The sort control mirrors the table headers. */
 export function CardGrid<T>(props: DataTableProps<T>) {
+  const t = useDataT();
   const table = useDataTable(props);
-  const { rowId, emptyText = 'Nothing matches' } = props;
+  const { rowId } = props;
+  const emptyText = props.emptyText ?? t('nothingMatches');
   const [first, ...rest] = table.visible;
   const sortable = table.ordered.filter((c) => c.sortable !== false);
   const Dir = !table.sort ? ArrowUpDown : table.sort.dir === 'asc' ? ArrowUp : ArrowDown;
@@ -14,13 +17,13 @@ export function CardGrid<T>(props: DataTableProps<T>) {
       <div className="flex flex-wrap items-center gap-2 pb-3">
         <SearchBox value={table.query} onChange={table.setQuery} />
         <label className="flex items-center gap-1 text-xs text-mute">
-          Sort
+          {t('sort')}
           <select
             value={table.sort?.col ?? ''}
             onChange={(e) => e.target.value && table.toggleSort(e.target.value)}
             className="rounded-apds-sm border border-line bg-bg px-2 py-1.5 text-sm text-fg"
           >
-            <option value="">None</option>
+            <option value="">{t('none')}</option>
             {sortable.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.header}
@@ -30,7 +33,7 @@ export function CardGrid<T>(props: DataTableProps<T>) {
         </label>
         <IconButton
           icon={<Dir className="size-4" />}
-          label={table.sort ? `Reverse sort (${table.sort.dir})` : 'Sort'}
+          label={table.sort ? t('reverseSort', { dir: table.sort.dir }) : t('sort')}
           disabled={!table.sort}
           onClick={() => table.sort && table.toggleSort(table.sort.col)}
         />

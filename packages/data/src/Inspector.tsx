@@ -6,6 +6,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { useId, useState } from 'react';
+import { useDataT } from './catalog';
 import { coerceField, type FieldSpec, type SectionSpec } from './fields';
 import { IconButton } from './table-parts';
 
@@ -36,6 +37,7 @@ export function FieldControl({
   value: unknown;
   onChange: (v: unknown) => void;
 }) {
+  const t = useDataT();
   const id = useId();
   const set = (raw: string | boolean) => onChange(coerceField(spec, raw));
   const str = value == null ? '' : String(value);
@@ -55,7 +57,7 @@ export function FieldControl({
     case 'select':
       input = (
         <select id={id} value={str} onChange={(e) => set(e.target.value)} className={control}>
-          {!spec.options?.includes(str) && <option value={str}>{str || 'Choose'}</option>}
+          {!spec.options?.includes(str) && <option value={str}>{str || t('choose')}</option>}
           {spec.options?.map((o) => (
             <option key={o} value={o}>
               {o}
@@ -178,14 +180,17 @@ function Section({
 }
 
 export function Inspector({
-  title = 'Inspector',
+  title: titleProp,
   sections,
   values,
   onChange,
   variant = 'docked',
   onClose,
-  emptyText = 'Select something to inspect',
+  emptyText: emptyProp,
 }: InspectorProps) {
+  const t = useDataT();
+  const title = titleProp ?? t('inspector');
+  const emptyText = emptyProp ?? t('selectToInspect');
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const floating = variant === 'floating';
   const startDrag = (e: React.PointerEvent) => {
@@ -227,7 +232,7 @@ export function Inspector({
         {onClose && (
           <IconButton
             icon={<PanelRightClose className="size-4" />}
-            label="Close inspector"
+            label={t('closeInspector')}
             onClick={onClose}
           />
         )}

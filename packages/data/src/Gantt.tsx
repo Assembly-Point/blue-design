@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useDataT } from './catalog';
 import { type GanttTask, ganttBars, ganttRange } from './gantt-model';
 
 export interface GanttLabels {
@@ -19,12 +20,9 @@ const ROW = 36;
 const LABEL_W = 180;
 
 /** Timeline of tasks. One row per task, one column per day, horizontal scroll on phones. */
-export function Gantt({
-  tasks,
-  dayWidth = 24,
-  labels = { title: 'Timeline', empty: 'No tasks' },
-  onSelectTask,
-}: GanttProps) {
+export function Gantt({ tasks, dayWidth = 24, labels: labelsProp, onSelectTask }: GanttProps) {
+  const t = useDataT();
+  const labels = labelsProp ?? { title: t('timeline'), empty: t('noTasks') };
   const range = useMemo(() => ganttRange(tasks), [tasks]);
   const bars = useMemo(() => (range ? ganttBars(tasks, range.start) : []), [tasks, range]);
   if (!range) {

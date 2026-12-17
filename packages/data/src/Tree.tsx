@@ -12,6 +12,7 @@ import {
   Search,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useDataT } from './catalog';
 import { IconButton } from './table-parts';
 import {
   breadcrumb,
@@ -42,6 +43,7 @@ export function Tree({
   onSelect,
   variant = 'outline',
 }: TreeProps) {
+  const t = useDataT();
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(
     () => new Set(expandableIds(nodes)),
   );
@@ -103,7 +105,7 @@ export function Tree({
             <Eye className="size-4" />
           )
         }
-        label={`${r.node.hidden ? 'Show' : 'Hide'} ${r.node.label}`}
+        label={t(r.node.hidden ? 'showName' : 'hideName', { name: r.node.label })}
         pressed={!!r.node.hidden}
         disabled={r.inheritedHidden}
         onClick={() => onChange(toggleFlag(nodes, r.node.id, 'hidden'))}
@@ -116,7 +118,7 @@ export function Tree({
             <LockOpen className="size-4" />
           )
         }
-        label={`${r.node.locked ? 'Unlock' : 'Lock'} ${r.node.label}`}
+        label={t(r.node.locked ? 'unlockName' : 'lockName', { name: r.node.label })}
         pressed={!!r.node.locked}
         disabled={r.inheritedLocked}
         onClick={() => onChange(toggleFlag(nodes, r.node.id, 'locked'))}
@@ -133,8 +135,8 @@ export function Tree({
             type="search"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            placeholder="Filter"
-            aria-label="Filter tree"
+            placeholder={t('filter')}
+            aria-label={t('filterTree')}
             className="w-full bg-transparent py-1.5 text-sm outline-none"
           />
         </label>
@@ -142,12 +144,12 @@ export function Tree({
           icon={
             allOpen ? <ChevronsDownUp className="size-4" /> : <ChevronsUpDown className="size-4" />
           }
-          label={allOpen ? 'Collapse all' : 'Expand all'}
+          label={t(allOpen ? 'collapseAll' : 'expandAll')}
           onClick={() => setExpanded(toggleAll(nodes, expanded))}
         />
       </div>
       <nav
-        aria-label="Breadcrumb"
+        aria-label={t('breadcrumb')}
         className="flex min-h-6 flex-wrap items-center gap-1 pb-2 text-xs text-mute"
       >
         {selectedId ? (
@@ -169,7 +171,11 @@ export function Tree({
           </span>
         )}
       </nav>
-      <div role="tree" aria-label="Hierarchy" className="rounded-apds border border-line bg-bg p-1">
+      <div
+        role="tree"
+        aria-label={t('hierarchy')}
+        className="rounded-apds border border-line bg-bg p-1"
+      >
         {rows.map((r, i) => {
           const id = r.node.id;
           const selected = id === selectedId;
@@ -247,7 +253,9 @@ export function Tree({
             </div>
           );
         })}
-        {rows.length === 0 && <p className="p-4 text-center text-sm text-mute">Nothing matches</p>}
+        {rows.length === 0 && (
+          <p className="p-4 text-center text-sm text-mute">{t('nothingMatches')}</p>
+        )}
       </div>
     </div>
   );

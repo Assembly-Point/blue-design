@@ -5,6 +5,7 @@
  * language follows the app's I18nProvider; a component may force one with its lang prop.
  */
 import {
+  createI18n,
   currentLocale,
   defineMessages,
   type Locale,
@@ -52,6 +53,26 @@ export const feedbackMessages = registerCatalog(
       dismissAll: 'Tout fermer',
       more: 'de plus',
       times: 'fois',
+      working: 'En cours',
+      retry: 'Réessayer',
+      failed: 'Échec',
+      cancelled: 'Annulé',
+      done: 'Terminé',
+      confirm: 'Confirmer',
+      somethingWrong: 'Une erreur est survenue',
+      copyForAi: 'Copier pour l’IA',
+      copied2: 'Copié',
+      tryAgain: 'Réessayer',
+      couldNotCopy: 'Copie impossible. Sélectionnez le texte et copiez-le à la main.',
+      syncing: 'Synchronisation de {n, plural, one {# changement} other {# changements}}',
+      offlinePending:
+        'Vous êtes hors ligne. {n, plural, one {# changement sera synchronisé} other {# changements seront synchronisés}} à la reconnexion.',
+      offlineSaved: 'Vous êtes hors ligne. Les changements sont enregistrés sur cet appareil.',
+      pushUnsupported: 'Ce navigateur ne peut pas afficher de notifications système.',
+      pushOn: 'Les notifications système sont activées.',
+      pushBlocked:
+        'Les notifications sont bloquées. Autorisez-les dans les réglages du site du navigateur.',
+      pushTurnOn: 'Activer les notifications système',
     },
     {
       notifications: 'Notifications',
@@ -87,6 +108,25 @@ export const feedbackMessages = registerCatalog(
       dismissAll: 'Dismiss all',
       more: 'more',
       times: 'times',
+      working: 'Working',
+      retry: 'Retry',
+      failed: 'Failed',
+      cancelled: 'Cancelled',
+      done: 'Done',
+      confirm: 'Confirm',
+      somethingWrong: 'Something went wrong',
+      copyForAi: 'Copy for AI',
+      copied2: 'Copied',
+      tryAgain: 'Try again',
+      couldNotCopy: 'Could not copy. Select the text and copy it by hand.',
+      syncing: 'Syncing {n, plural, one {# change} other {# changes}}',
+      offlinePending:
+        'You are offline. {n, plural, one {# change} other {# changes}} will sync when you reconnect.',
+      offlineSaved: 'You are offline. Changes are saved on this device.',
+      pushUnsupported: 'This browser cannot show system notifications.',
+      pushOn: 'System notifications are on.',
+      pushBlocked: 'Notifications are blocked. Allow them in the browser site settings.',
+      pushTurnOn: 'Turn on system notifications',
     },
   ),
 );
@@ -94,6 +134,8 @@ export const feedbackMessages = registerCatalog(
 export type MsgKey = keyof typeof feedbackMessages.fr;
 
 /** One string in a language (the current one by default). */
+export const { useT: useFeedbackT } = createI18n(feedbackMessages);
+
 export const msg = (key: MsgKey, lang: Lang = currentLocale()): string =>
   translate(feedbackMessages, lang, key);
 

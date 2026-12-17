@@ -11,6 +11,7 @@ import {
   Search,
 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { dataMsg, useDataT } from './catalog';
 import type { Column, SortState } from './table-model';
 import type { DataTableState } from './use-data-table';
 
@@ -131,6 +132,7 @@ export function IconButton({
 }
 
 export function SearchBox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const t = useDataT();
   return (
     <label className="flex min-w-0 flex-1 items-center gap-2 rounded-apds-sm border border-line bg-bg px-2.5 focus-within:border-acc">
       <Search className="size-4 shrink-0 text-mute" aria-hidden />
@@ -138,8 +140,8 @@ export function SearchBox({ value, onChange }: { value: string; onChange: (v: st
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Search"
-        aria-label="Search rows"
+        placeholder={t('search')}
+        aria-label={t('searchRows')}
         className="w-full bg-transparent py-1.5 text-sm text-fg outline-none"
       />
     </label>
@@ -148,6 +150,7 @@ export function SearchBox({ value, onChange }: { value: string; onChange: (v: st
 
 /** Show, hide and reorder columns from the keyboard; drag on the headers does the same by mouse. */
 export function ColumnMenu<T>({ table }: { table: DataTableState<T> }) {
+  const t = useDataT();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -160,13 +163,13 @@ export function ColumnMenu<T>({ table }: { table: DataTableState<T> }) {
     <div ref={ref} className="relative">
       <IconButton
         icon={<Columns3 className="size-4" />}
-        label="Columns"
+        label={t('columns')}
         pressed={open}
         onClick={() => setOpen(!open)}
       />
       {open && (
         <fieldset
-          aria-label="Columns"
+          aria-label={t('columns')}
           onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
           className="absolute right-0 z-20 m-0 mt-1 w-56 rounded-apds border border-line bg-panel p-2 shadow-lg"
         >
@@ -176,7 +179,7 @@ export function ColumnMenu<T>({ table }: { table: DataTableState<T> }) {
               <div key={c.id} className="flex items-center gap-1 py-0.5">
                 <IconButton
                   icon={hidden ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                  label={`${hidden ? 'Show' : 'Hide'} ${c.header}`}
+                  label={t(hidden ? 'showName' : 'hideName', { name: c.header })}
                   onClick={() => table.toggleHidden(c.id)}
                 />
                 <span className={cx('flex-1 truncate text-sm', hidden && 'text-mute line-through')}>
@@ -248,6 +251,7 @@ export function EditableCell({
   editable: boolean;
   onCommit: (v: string) => void;
 }) {
+  const t = useDataT();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   if (!editable) return <>{display}</>;
@@ -261,7 +265,7 @@ export function EditableCell({
         // biome-ignore lint/a11y/noAutofocus: focus moves into the editor the user just opened
         autoFocus
         value={draft}
-        aria-label="Edit cell"
+        aria-label={t('editCell')}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={() => done(true)}
         onKeyDown={(e) => {
@@ -275,7 +279,7 @@ export function EditableCell({
   return (
     <button
       type="button"
-      title="Double click or press Enter to edit"
+      title={t('editHint')}
       onDoubleClick={() => {
         setDraft(value);
         setEditing(true);
@@ -303,7 +307,8 @@ export function EditableCell({
 export function cellContent<T>(col: Column<T>, row: T): ReactNode {
   if (col.render) return col.render(row);
   const v = col.accessor(row);
-  const text = v == null ? '' : typeof v === 'boolean' ? (v ? 'Yes' : 'No') : String(v);
+  const text =
+    v == null ? '' : typeof v === 'boolean' ? (v ? dataMsg('yes') : dataMsg('no')) : String(v);
   const href = col.href?.(row);
   return href ? (
     <a href={href} className="text-acc underline-offset-2 hover:underline">

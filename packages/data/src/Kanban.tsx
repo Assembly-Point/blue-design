@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, GripVertical } from 'lucide-react';
 import { useState } from 'react';
 import { type BoardItem, cardsByColumn, moveCard } from './board-model';
+import { useDataT } from './catalog';
 import { IconButton } from './table-parts';
 
 export interface KanbanColumn {
@@ -65,6 +66,7 @@ function Card({
 }
 
 export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanProps) {
+  const t = useDataT();
   const ids = columns.map((c) => c.id);
   const lists = cardsByColumn(items, ids);
   const [drag, setDrag] = useState<string | null>(null);
@@ -78,7 +80,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
     const idx = columns.findIndex((c) => c.id === col?.id);
     return (
       <div className="text-fg">
-        <div role="tablist" aria-label="Columns" className="flex gap-1 overflow-x-auto pb-2">
+        <div role="tablist" aria-label={t('columns')} className="flex gap-1 overflow-x-auto pb-2">
           {columns.map((c) => (
             <button
               key={c.id}
@@ -109,7 +111,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
             />
           ))}
           {!lists[col?.id ?? '']?.length && (
-            <li className="p-4 text-center text-sm text-mute">Nothing here</li>
+            <li className="p-4 text-center text-sm text-mute">{t('nothingHere')}</li>
           )}
         </ul>
       </div>
