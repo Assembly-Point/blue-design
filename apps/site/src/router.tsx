@@ -16,13 +16,16 @@ import { Audio } from './Audio';
 import { Blog } from './Blog';
 import { BlogPostPage } from './BlogPost';
 import { Comparisons } from './Comparisons';
+import { DeveloperToolsPage } from './DeveloperTools';
 import { Docs, Wiki } from './Docs';
 import { TopicPage } from './DocTopicPage';
 import { demoRoutes } from './demo/routes';
 import { ALL_TOPICS, topicPath } from './docTopics';
+import { LabsSettingsPage } from './LabsSettings';
 import { Layout } from './Layout';
 import { Magic } from './Magic';
 import { NotFound } from './NotFound';
+import { OnboardingSettingsPage } from './Onboarding';
 import { Components, Elements } from './pages';
 import { Roadmap } from './Roadmap';
 import { SectionPage } from './SectionPage';
@@ -54,6 +57,9 @@ const routeTree = rootRoute.addChildren([
   page('/about/licenses', Licenses),
   page('/settings/appearance', () => <AppearanceSettingsPage />),
   page('/settings/audio', () => <AudioSettingsPage />),
+  page('/settings/experimental', LabsSettingsPage),
+  page('/about/developer', DeveloperToolsPage),
+  page('/settings/onboarding', () => <OnboardingSettingsPage />),
   page('/wiki', Wiki),
   page('/docs', Docs),
   page('/blog', Blog),

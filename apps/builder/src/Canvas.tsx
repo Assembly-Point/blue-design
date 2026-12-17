@@ -11,6 +11,8 @@
  * rename them in all three files at once. Each node sits in a Boundary, so one broken block
  * shows a placeholder instead of blanking the whole stage.
  */
+
+import { ArrowDown, ArrowUp, Copy, Group, Trash2 } from 'lucide-react';
 import {
   Component,
   createContext,
@@ -116,6 +118,12 @@ export function Canvas({ onContextMenu }: Props) {
   const wrapperOf = (id: string | null) =>
     id ? frame().querySelector<HTMLElement>(`[data-node-id="${id}"]`) : null;
 
+  // A new or newly selected block can be off screen (click to add, layers panel): bring it in view.
+  useLayoutEffect(() => {
+    const w = selected && frameRef.current?.querySelector(`[data-node-id="${selected}"]`);
+    if (w) (w as HTMLElement).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [selected]);
+
   // Measure overlays after every render; setState bails out when nothing moved.
   useLayoutEffect(() => {
     const f = frameRef.current;
@@ -206,7 +214,20 @@ export function Canvas({ onContextMenu }: Props) {
     e.preventDefault();
     const d = computeDrop(e.clientX, e.clientY, null, { x: 0, y: 0, w: 120, h: 40 });
     setDrop(null);
-    useBuilder.getState().add(type, d.parentId, d.index, d.pos);
+    const id = useBuilder.getState().add(type, d.parentId, d.index, d.pos);
+    if (!id || d.parentId !== null) return;
+    // The ghost was a guess (120x40). Once the real block is drawn, centre it on the pointer.
+    const at = {
+      x: e.clientX - frame().getBoundingClientRect().left,
+      y: e.clientY - frame().getBoundingClientRect().top,
+    };
+    requestAnimationFrame(() => {
+      const w = wrapperOf(id);
+      if (!w) return;
+      const r = relRect(boxEl(w), frame());
+      const snap = (n: number) => Math.max(0, Math.round(n / 8) * 8);
+      useBuilder.getState().setPos(id, { x: snap(at.x - r.w / 2), y: snap(at.y - r.h / 2) });
+    });
   };
 
   const idAt = (t: EventTarget | null) =>
@@ -316,6 +337,7 @@ export function Canvas({ onContextMenu }: Props) {
           {project.root.length === 0 && !drop && (
             <div className="ab-empty">Drag a component here</div>
           )}
+          {selRect && selected && <SelectionBar id={selected} rect={selRect} />}
           <div className="ab-overlay" aria-hidden>
             {hoverRect && <Box r={hoverRect} cls="ab-hover" />}
             {selRect && <Box r={selRect} cls="ab-selected" />}
@@ -337,4 +359,35 @@ export function Canvas({ onContextMenu }: Props) {
 
 function Box({ r, cls }: { r: Rect; cls: string }) {
   return <div className={cls} style={{ left: r.x, top: r.y, width: r.w, height: r.h }} />;
+}
+
+/** The name tag and quick actions that follow the selected block, like a design tool's selection chip. */
+function SelectionBar({ id, rect }: { id: string; rect: Rect }) {
+  const node = useBuilder((s) => locate(s.project.root, id)?.node);
+  if (!node) return null;
+  const st = useBuilder.getState();
+  const name = node.name || getComponent(node.type)?.name || node.type;
+  const act = (label: string, run: () => void, Icon: typeof Copy) => (
+    <button type="button" aria-label={label} title={label} onClick={run}>
+      <Icon size={13} aria-hidden />
+    </button>
+  );
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a floating toolbar over the canvas, not a form group
+    <div
+      className="ab-selbar"
+      role="toolbar"
+      aria-label={`${name} actions`}
+      style={{ left: rect.x, top: Math.max(rect.y - 30, 2) }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onContextMenu={(e) => e.stopPropagation()}
+    >
+      <span className="ab-seltag">{name}</span>
+      {act('Duplicate (Ctrl+D)', () => st.duplicate(id), Copy)}
+      {act('Wrap in a stack (Ctrl+G)', () => st.wrapInStack(id), Group)}
+      {act('Bring forward (])', () => st.shift(id, 1), ArrowUp)}
+      {act('Send backward ([)', () => st.shift(id, -1), ArrowDown)}
+      {act('Delete (Del)', () => st.remove(id), Trash2)}
+    </div>
+  );
 }
