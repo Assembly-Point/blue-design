@@ -394,15 +394,30 @@ body {
 }
 
 @media (max-width: 720px) {
+  .v-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .v-seg {
+    flex: none;
+    flex-wrap: nowrap;
+    min-width: max-content;
+  }
+  .v-chip,
+  .v-select {
+    flex: none;
+  }
   .v-body {
     flex-direction: column;
   }
   .v-side {
     position: static;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     width: auto;
     max-height: none;
+    flex: none;
     border-right: 0;
     border-bottom: 1px solid var(--v-line);
   }
