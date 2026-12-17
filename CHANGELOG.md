@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Package layers are now written down and checked on every build: a package can only use packages below it, and the browser entry of the meta package no longer pulls the server image renderer.
+  fr: Les couches de paquets sont maintenant documentées et vérifiées à chaque compilation : un paquet ne peut utiliser que les paquets en dessous, et l’entrée navigateur du paquet meta n’emporte plus le rendu d’images du serveur.
 - Dev servers have a Live / Stable toggle (top right, `?stable=1`): Stable freezes hot reload and hides broken builds until you click Refresh.
   fr: Les serveurs de dev ont un bouton Direct / Stable (en haut à droite, `?stable=1`) : Stable fige le rechargement à chaud et masque les builds cassés jusqu’à ce que vous cliquiez sur Actualiser.
 - Vetos now shows one design at a time with a short explanation, big Keep, Veto and Maybe buttons that stay in view, and moves to the next undecided one; display options are in a Display popup and comments are optional.
