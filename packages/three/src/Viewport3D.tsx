@@ -1,3 +1,16 @@
+/**
+ * Viewport3D.tsx: an interactive 3D viewer where a person can orbit, zoom and fit a model.
+ *
+ * Where it lives: packages/three. It is the "3D panel" used by the wiki and by apps that show a
+ * model next to their controls. It is a Scene with the camera controls already set up.
+ *
+ * What it gives you: <Viewport3D> adds OrbitControls (drag to orbit, wheel to zoom), drei Bounds so
+ * the view fits the contents on load, an optional ground grid, and a GizmoHelper view cube in the
+ * corner that snaps the camera to a side. Every prop of Scene is accepted except children.
+ *
+ * Worth knowing: the grid and the view cube are visual aids, switch them off for a clean product
+ * screen. The viewer keeps the default Scene behaviour, so it also pauses off screen.
+ */
 import {
   Bounds,
   GizmoHelper,
@@ -154,7 +167,7 @@ function ToolButton({
         padding: '4px 10px',
         font: '12px system-ui, sans-serif',
         color: pressed ? 'var(--ap-accent-text)' : 'var(--ap-text)',
-        background: pressed ? 'var(--ap-accent)' : 'var(--ap-surface)',
+        background: pressed ? 'var(--ap-accent-solid)' : 'var(--ap-surface)',
         border: '1px solid var(--ap-border)',
         borderRadius: 'var(--ap-radius-sm)',
         cursor: 'pointer',

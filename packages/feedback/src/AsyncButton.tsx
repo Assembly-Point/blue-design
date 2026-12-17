@@ -1,3 +1,17 @@
+/**
+ * AsyncButton.tsx: a button that runs a slow action and shows what is happening.
+ *
+ * Where it lives: packages/feedback, the notification and feedback kit that every app uses
+ * through @apds/feedback. Use it for any button that saves, sends or deletes something over
+ * the network, so the person always sees the state of the action.
+ *
+ * What it gives you: one button that moves through idle, pending (with a Cancel), success
+ * (with a tick and the doneLabel) and error (with a Retry). The state machine comes from
+ * useAsync in hooks.ts, which is built on the framework-free runner in async.ts.
+ *
+ * Worth knowing: the running action is aborted when the button unmounts, so a closed page
+ * never finishes a half-done write in the background. Every button still needs an icon.
+ */
 import { Check, Loader2, RotateCcw, Save, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { AsyncState } from './async';

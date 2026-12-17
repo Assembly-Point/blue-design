@@ -1,3 +1,17 @@
+/**
+ * kit.tsx: the small shared building blocks (token helpers, a button, card styles) every system uses
+ *
+ * Context: the systems (assistant, save, map and so on) must look like one product. Rather than
+ * each system styling its own button and card, they all start from this kit, which reads only the
+ * APDS design tokens (--ap-* CSS variables), so a skin, dark mode or the yellow filter applies to
+ * every system at once.
+ * What it implements: tk(role) turns a short role name (panel, line, fg, mute, acc, acc-fg, bad and so on)
+ * into the canonical token. frosted and card are the shared surface styles. Btn is the button: it always
+ * shows an icon, marks the pressed state with aria-pressed, and changes colour only on hover and press.
+ * Lang is the app locale (fr or en). VariantMeta is the shape every
+ * system's variants file follows (see variants.ts).
+ * Gotcha: a disabled Btn keeps its look but shows a not-allowed cursor and half opacity.
+ */
 import type { Locale } from '@apds/i18n/core';
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 
@@ -8,6 +22,7 @@ const ROLE: Record<string, string> = {
   mute: 'text-muted',
   acc: 'accent',
   'acc-fg': 'accent-text',
+  'acc-solid': 'accent-solid',
   bad: 'danger',
 };
 
@@ -55,7 +70,7 @@ export function Btn({ icon, primary, pressed, children, style, ...rest }: BtnPro
         justifyContent: 'center',
         borderRadius: 'var(--ap-radius-sm)',
         border: `1px solid ${on ? 'transparent' : tk('line')}`,
-        background: on ? tk('acc') : 'transparent',
+        background: on ? tk('acc-solid') : 'transparent',
         color: on ? tk('acc-fg') : tk('fg'),
         font: 'inherit',
         fontSize: 14,

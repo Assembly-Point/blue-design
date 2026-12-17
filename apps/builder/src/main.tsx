@@ -14,6 +14,8 @@
 import '@apds/adaptive/adaptive.css';
 import { connectAdaptiveToFeedback, startAdaptive } from '@apds/adaptive';
 import { ToastHost } from '@apds/feedback';
+import { I18nProvider } from '@apds/i18n';
+import { BlueLightFilter } from '@apds/tokens';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
@@ -32,8 +34,11 @@ const root = document.getElementById('root');
 if (root) {
   createRoot(root).render(
     <StrictMode>
-      <App />
-      <ToastHost />
+      <I18nProvider>
+        <App />
+        <ToastHost />
+        <BlueLightFilter />
+      </I18nProvider>
     </StrictMode>,
   );
 }

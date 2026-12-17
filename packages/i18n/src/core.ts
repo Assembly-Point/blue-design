@@ -1,10 +1,9 @@
 /**
- * core.ts: the part of @apds/i18n that packages below the UI layer can import
+ * core.ts: the lean entry of @apds/i18n that packages import for their own strings
  *
- * Context: the full entry point pulls in LanguageSwitcher, which depends on @apds/ui, and ui depends on
- * tokens. A package like tokens importing '@apds/i18n' would therefore form a cycle. This entry
- * exports the catalogs, hooks and locale rules with no UI dependency, so every package can use
- * '@apds/i18n/core' for its strings.
+ * Context: @apds/i18n sits at layer 0 with no UI dependency (the LanguageSwitcher lives in @apds/ui).
+ * Packages import '@apds/i18n/core' to declare and read their catalogs: it exports the catalog
+ * helpers, hooks and locale rules, without the persistence and detection extras of the main entry.
  */
 export {
   createI18n,

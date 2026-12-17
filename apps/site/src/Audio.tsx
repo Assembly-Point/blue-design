@@ -1,3 +1,13 @@
+/**
+ * Audio.tsx: the wiki page about sound in APDS, with a live mixer and a way to try your own sound.
+ *
+ * Where it lives: apps/site/src, the /audio page of the wiki. The sound engine itself is in @apds/audio.
+ * Problem: developers need to know how UI sounds are chosen, mixed and turned off, and to hear
+ * them before they add one to an app.
+ * What it does: explains the sound model in plain words, shows the AudioMixer with the engine's
+ * sources, and lets the reader fire a sound or add a custom one through getAudio.
+ * Gotcha: audio starts only after a click, as every browser requires, so the first press may be the one that unlocks it.
+ */
 import { AudioMixer, getAudio } from '@apds/audio';
 import { useLocale } from '@apds/i18n';
 import { Button } from '@apds/ui';
@@ -99,7 +109,7 @@ await audio.loadSamples();
 
 audio.music.start();                  // generated, on the shared beat clock
 audio.narrator.speak('Welcome.', { lang: 'en-US' });
-audio.update({ sync: '1/8', eq: { low: 4 }, reverb: { mix: 0.3 } });`}</Code>
+audio.update({ sync: '1/8', sfx: { send: [0.3, 0] } });`}</Code>
 
       <H2>Mixer</H2>
       <ul className="m-0 grid gap-2 p-0">

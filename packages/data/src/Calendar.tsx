@@ -1,3 +1,15 @@
+/**
+ * Calendar.tsx: a month or week calendar that shows dated items from the app.
+ *
+ * Context: @apds/data is the package of data views for APDS apps (tables, kanban, gantt, mind map,
+ * tree, inspector). This calendar is the dated view: the same BoardItem list that drives the
+ * kanban can be shown by day here. Apps pass the items in; the calendar does not store anything.
+ * What it implements: Calendar switches between a month grid and a week strip, moves backwards and
+ * forwards, and opens on `initial` (or today). Each item is a coloured dot on its day, and
+ * onSelectItem reports the id of the item the user picks. The grid maths is in board-model.ts.
+ * Gotcha: dates are plain ISO strings (YYYY-MM-DD) and the weeks start on weekStart (Monday by
+ * default), so timezone shifts cannot move an item to another day.
+ */
 import { CalendarDays, CalendarRange, ChevronLeft, ChevronRight, CircleDot } from 'lucide-react';
 import { useState } from 'react';
 import { addDays, type BoardItem, isoDate, itemsByDay, monthGrid, weekDays } from './board-model';
@@ -99,7 +111,7 @@ export function Calendar({
               <span
                 className={cx(
                   'inline-flex size-6 items-center justify-center self-end rounded-full text-xs',
-                  iso === today && 'bg-acc text-acc-fg',
+                  iso === today && 'bg-acc-solid text-acc-fg',
                 )}
               >
                 {d.getDate()}

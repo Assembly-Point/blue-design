@@ -5,12 +5,9 @@ import { describe, expect, it } from 'vitest';
 import { scan } from '../scripts/find-hardcoded.mjs';
 import { createI18n, I18nProvider } from './context';
 import { format, placeholders } from './format';
-import { LanguageSwitcher } from './LanguageSwitcher';
 import { detectLocale, matchLocale } from './locale';
 import { assertParity, defineMessages, parityIssues, translate } from './messages';
 import { frTypography } from './typography';
-import { uiMessages } from './ui-messages';
-import { variants } from './variants';
 
 const NB = ' ';
 
@@ -97,9 +94,6 @@ describe('messages', () => {
     expect(parityIssues(m)).toEqual([]);
     expect(() => assertParity(m)).not.toThrow();
   });
-  it('the package own catalog passes parity', () => {
-    expect(parityIssues(uiMessages)).toEqual([]);
-  });
   it('fails parity on a missing key, empty text or changed placeholders', () => {
     const bad = {
       fr: { a: 'x', b: 'y {n}', c: '', d: 'seul' },
@@ -136,18 +130,6 @@ describe('React bindings', () => {
   });
   it('<T> renders the message', () => {
     expect(wrap('en', createElement(T, { id: 'hi', values: { n: 5 } }))).toContain('Hi 5');
-  });
-  it('LanguageSwitcher renders in each variant with an icon', () => {
-    for (const variant of ['toggle', 'dropdown', 'segmented'] as const) {
-      const html = wrap('fr', createElement(LanguageSwitcher, { variant }));
-      expect(html).toContain('<svg');
-    }
-    expect(wrap('fr', createElement(LanguageSwitcher))).toContain('Passer en English');
-    expect(wrap('en', createElement(LanguageSwitcher))).toContain('Switch to Français');
-  });
-  it('exports three variants that render', () => {
-    expect(variants).toHaveLength(3);
-    for (const v of variants) expect(renderToString(v.render() as never)).toContain('<svg');
   });
 });
 

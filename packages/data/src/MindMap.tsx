@@ -1,3 +1,13 @@
+/**
+ * MindMap.tsx: a mind map that lays out a topic and its branches from left to right.
+ *
+ * Context: a view of @apds/data for brainstorming and outlines. Nodes come from the app with the
+ * parent each one hangs from, and the map turns them into a picture without anyone placing boxes.
+ * What it implements: MindMap computes the positions with layoutMindMap (mindmap-model.ts), draws
+ * the nodes and their connecting lines, and reports the node a user selects through onSelect.
+ * Labels are passed in, so the text follows the app's language.
+ * Gotcha: the layout is a pure function of the nodes, so the same data always draws the same map.
+ */
 import { useMemo } from 'react';
 import { useDataT } from './catalog';
 import { layoutMindMap, type MindNode } from './mindmap-model';

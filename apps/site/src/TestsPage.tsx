@@ -1,72 +1,97 @@
+/**
+ * TestsPage.tsx: the public /tests page, the latest test results for the build that is live.
+ *
+ * Where it lives: apps/site/src, the /tests route. CI writes the data file, the page only reads it.
+ * Problem: a visitor (or a reviewer) wants to know the tests passed for this exact build, not an old one.
+ * What it does: loads /design/test-results.json through useTestResults and shows the passing and
+ * failing tests, next to the build they ran on.
+ * Gotcha: the page never runs tests. If the file is missing or stale, it shows that, instead of
+ * a green result that nothing produced.
+ */
 import { cn } from '@apds/ui';
+import { RotateCw } from 'lucide-react';
+import { ConsolePanel } from './ConsolePanel';
 import { useTestResults } from './data';
+import { useSiteT } from './i18n';
 
-/** /tests: passing and failing tests, with the build they ran on. Data comes from /design/test-results.json, written by CI. */
+/** /tests: passing and failing tests, with the build they ran on, then the console buffer. Data comes from /design/test-results.json, written by CI (npm run test:report). */
 export function Tests() {
+  const t = useSiteT();
   const q = useTestResults();
 
   if (q.isPending) {
-    return <p className="py-6 text-mute">Loading test results...</p>;
+    return <p className="py-6 text-mute">{t('tests.loading')}</p>;
   }
   if (q.isError || !q.data) {
     return (
       <div className="flex flex-col items-start gap-3 py-6">
-        <p className="text-mute">No test results available yet.</p>
+        <p className="text-mute">{t('tests.none')}</p>
         <button
           type="button"
           onClick={() => q.refetch()}
-          className="rounded-md border border-line px-3 py-1.5 hover:bg-mute/10"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-3 hover:bg-mute/10"
         >
-          Retry
+          <RotateCw className="size-4" aria-hidden />
+          {t('tests.retry')}
         </button>
       </div>
     );
   }
 
   const { build, ran, tests } = q.data;
-  const failed = tests.filter((t) => t.status === 'fail');
-  const passed = tests.filter((t) => t.status === 'pass').length;
-  const skipped = tests.filter((t) => t.status === 'skip').length;
+  const failed = tests.filter((x) => x.status === 'fail').length;
+  const passed = tests.filter((x) => x.status === 'pass').length;
+  const skipped = tests.filter((x) => x.status === 'skip').length;
+  const when = new Date(ran).toLocaleString();
 
   return (
-    <section className="flex flex-col gap-4 py-6">
-      <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h1 className="text-2xl font-semibold">Tests</h1>
-        <p className="text-mute">
-          Build <code className="font-mono">{build}</code> · ran {ran}
+    <div className="flex flex-col gap-10 py-6">
+      <section className="flex flex-col gap-4">
+        <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h1 className="text-2xl font-semibold">{t('tests.title')}</h1>
+          <p className="text-mute">
+            {t('tests.build', { build })} · {t('tests.ran', { ran: when })}
+          </p>
+        </header>
+        <p>
+          <span className="text-ok">{t('tests.passing', { n: passed })}</span> ·{' '}
+          <span className={failed ? 'text-bad' : 'text-mute'}>
+            {t('tests.failing', { n: failed })}
+          </span>{' '}
+          · <span className="text-mute">{t('tests.skipped', { n: skipped })}</span>
         </p>
-      </header>
-      <p>
-        <span className="text-ok">{passed} passing</span> ·{' '}
-        <span className={failed.length ? 'text-bad' : 'text-mute'}>{failed.length} failing</span> ·{' '}
-        <span className="text-mute">{skipped} skipped</span>
-      </p>
-      <ul className="flex flex-col">
-        {tests.map((t) => (
-          <li
-            key={`${t.file}::${t.name}`}
-            className="flex items-start gap-2.5 border-b border-line py-2.5"
-          >
-            <span
-              aria-hidden
-              className={cn(
-                'mt-1.5 size-2.5 shrink-0 rounded-full',
-                t.status === 'pass' ? 'bg-ok' : t.status === 'fail' ? 'bg-bad' : 'bg-mute',
-              )}
-            />
-            <div className="min-w-0 flex-1">
-              <p className="break-words">{t.name}</p>
-              <p className="break-all font-mono text-sm text-mute">{t.file}</p>
-              {t.error ? (
-                <pre className="mt-1 whitespace-pre-wrap text-sm text-bad">{t.error}</pre>
-              ) : null}
-            </div>
-            <span className="shrink-0 text-sm text-mute">
-              {t.status === 'pass' ? 'Pass' : t.status === 'fail' ? 'Fail' : 'Skip'}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
+        <ul className="flex flex-col">
+          {tests.map((x) => (
+            <li
+              key={`${x.file}::${x.name}`}
+              className="flex items-start gap-2.5 border-b border-line py-2.5"
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  'mt-1.5 size-2.5 shrink-0 rounded-full',
+                  x.status === 'pass' ? 'bg-ok' : x.status === 'fail' ? 'bg-bad' : 'bg-mute',
+                )}
+              />
+              <div className="min-w-0 flex-1">
+                <p className="break-words">{x.name}</p>
+                <p className="break-all font-mono text-sm text-mute">{x.file}</p>
+                {x.error ? (
+                  <pre className="mt-1 whitespace-pre-wrap text-sm text-bad">{x.error}</pre>
+                ) : null}
+              </div>
+              <span className="shrink-0 text-sm text-mute">
+                {x.status === 'pass'
+                  ? t('tests.status.pass')
+                  : x.status === 'fail'
+                    ? t('tests.status.fail')
+                    : t('tests.status.skip')}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <ConsolePanel />
+    </div>
   );
 }

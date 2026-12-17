@@ -1,3 +1,17 @@
+/**
+ * inbox.ts: the pure rules that decide which notifications the inbox shows, and in what order.
+ *
+ * Where it lives: packages/feedback, used by Bell.tsx. It has no React and no DOM, so every
+ * rule can be tested with plain data.
+ *
+ * What it gives you: InboxFilter (level, unread only, free-text query), noFilter as the empty
+ * filter, isFiltered() to show a "filters on" hint, and filterInbox() which returns the rows to
+ * display, grouped in InboxGroup blocks. The free-text query uses fuzzyMatch from @apds/commands,
+ * so a typo still finds the notification.
+ *
+ * Worth knowing: the filter is applied to the list as given, never to the store itself, so
+ * clearing a filter never loses a notification.
+ */
 import { fuzzyMatch } from '@apds/commands';
 import type { Lang } from './catalog';
 import { msg } from './catalog';

@@ -1,3 +1,13 @@
+/**
+ * variants.tsx: the map's design options for the gallery, shown with three sample events
+ *
+ * Context: the team compares the map screen in the gallery. The
+ * gallery needs a map that works with no real data, so this file gives MapShell three sample events
+ * in three categories (culture, nature, sport) around one city, plus a blank basemap.
+ * What it implements: the sample categories and events, and the VariantMeta entries that render
+ * MapShell with them. The blank basemap means the gallery draws without a network tile server.
+ * Gotcha: the sample coordinates are invented demo places, not real data, and must never be shown as such.
+ */
 import type { VariantMeta } from '../kit';
 import { type MapCategory, MapShell } from './MapShell';
 import { createBlankBasemap, type MapEvent } from './model';

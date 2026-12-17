@@ -3,10 +3,14 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./schemas": "./src/schemas.ts",
-    "./api": "./src/api.ts"
+    "./api": "./src/api.ts",
+    "./storage": "./src/storage/index.ts"
   },
   "dependencies": {
     "zod": "^4.6.6",

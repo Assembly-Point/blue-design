@@ -15,4 +15,4 @@ Monitor review. Stack set by Alex: Hono, Zod, Drizzle/D1, OpenAPI+Scalar, OTel, 
 ## Done when
 OpenAPI test green; auth and vote tests exist; apps use the generated client.
 
-Progress: secrets script `scripts/setup-worker-secrets.ps1` + `setup-secrets.bat` added; no new D1 migration, nothing to apply. Open: apps still need to adopt `useSyncedQuery` (apps/ not touched).
+Progress: secrets script `scripts/setup-worker-secrets.ps1` + `setup-secrets.bat` added; no new D1 migration, nothing to apply. Adoption done: demo uses `useSyncedQuery` (SyncDemo); `itemsTransport`, site `systemApi`/`data` and vetos `api` use `createApiCall`. Vetos write was already admin-only (POST 401/403, ADMIN_EMAILS); added tests for non-admin 403 and owner 200 plus a sign-in prompt in the vetos SyncBadge. Not adopted: site and vetos keep plain useQuery/zustand (no offline entity list there). `worker/src/app.test.ts` needs routes/files and routes/docs, missing on main at the time (another session).

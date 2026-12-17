@@ -1,3 +1,17 @@
+/**
+ * entity.ts: a tiny entity-component store, the in-memory "world" that holds app records.
+ *
+ * Context: apps keep lists of things (tasks, people, shapes) that tables, boards and inspectors
+ * all read and write. Instead of one ad hoc state per screen, records are entities: an id plus a
+ * bag of components, each described by a Zod schema. The schema is the single source of truth for
+ * what a valid record looks like, and it is what fields.ts turns into form controls.
+ * What it implements: defineEntity (names a set of components and parses bags), createWorld (holds
+ * the entities and notifies subscribers on every change), runQuery and useQuery (select entities
+ * by the components they own, filter, and sort), and flatten (a flat record for tables).
+ * Why it exists here: it lets the views in @apds/data share one data source, and entity-store.ts
+ * can save and restore the same world.
+ * Gotcha: invalid data throws a Zod error on parse, so validate at the edges, not inside views.
+ */
 import { useSyncExternalStore } from 'react';
 import type { z } from 'zod';
 

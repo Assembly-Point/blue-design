@@ -9,10 +9,14 @@ Not found by search in `packages/` or `apps/` (verify, then build or record in O
 - Security page (sessions, devices, sign out everywhere); 404 that suggests the right page ("did you mean" from the route list).
 - Roadmap votes and live status: `apps/site` Roadmap/Status exist, confirm backend wiring.
 - Splash screen, "new version available" banner wired to build id, units toggle, audio mixer, node workflows, voice assistant, history compare, ASCII console banner.
+## Verified
+Already built, claim was wrong: GoogleSignInButton + useMe/useSessions (system-client), SecurityPanel, per-app 404 in site. Scrollbars are themed by one global rule in tokens.css.
+Real gaps: builder and vetos had no og image/url/twitter meta; no matrix; 404 not shared; no test on scrollbars.
 ## Plan
-- [ ] Requirement matrix in `site/roadmap.json` with `package`, `demoRoute`, `testFile`; CI fails when a "done" item has no demo route or test
-- [ ] `scripts/check.mjs`: every app `index.html` has og:title/description/image/url + twitter:card; every scrollable class uses the themed scrollbar token
-- [ ] Add Google sign-in button + session hook, Security page, smart 404 to `@apds/shell`
-- [ ] Anything unfinished shows as "planned", never a control that does nothing
+- [x] Requirement matrix in `site/roadmap.json` (package, demoRoute, testFile, or exempt) + gate in `scripts/check-requirements.mjs`
+- [x] og/twitter meta on every app (builder, vetos fixed) and scrollbar-token check, in the same gate
+- [x] Smart 404 in `@apds/shell` (SmartNotFound, suggestRoutes + test); sign-in button, session hooks and Security page already existed
+- [x] Unfinished items stay "next/later" in the roadmap; no inert control added
 ## Done when
 No "done" row without route and test; checks green.
+Commits: see `git log wt-gaps` (feat: requirements gate, fix: app meta, feat: SmartNotFound).

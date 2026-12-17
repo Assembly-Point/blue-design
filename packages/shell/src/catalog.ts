@@ -97,6 +97,9 @@ export const shellMessages = registerCatalog(
       securityExpires: 'Expire le',
       securityNotConfigured: 'La connexion Google n’est pas configurée sur ce serveur.',
       securityFailed: 'Action impossible, réessayez.',
+      profile: 'Profil',
+      resetSection: 'Réinitialiser cette section',
+      undo: 'Annuler',
     },
     {
       menu: 'Menu',
@@ -185,6 +188,9 @@ export const shellMessages = registerCatalog(
       securityExpires: 'Expires',
       securityNotConfigured: 'Google sign-in is not set up on this server.',
       securityFailed: 'That did not work, try again.',
+      profile: 'Profile',
+      resetSection: 'Reset this section',
+      undo: 'Undo',
     },
   ),
 );

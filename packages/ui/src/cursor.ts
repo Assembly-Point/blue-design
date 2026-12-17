@@ -1,49 +1,30 @@
 /**
  * cursor.ts: the pointer engine that makes spinners react to the mouse.
  *
- * Where it lives: packages/ui. Spinner.tsx calls trackCursor on each loader, so a loader
- * can follow, avoid, tilt, orbit or point at the cursor. It is a pure visual helper.
+ * Where it lives: packages/ui. Spinner.tsx calls trackCursor on each loader. The rule is
+ * restraint: a spinner only reacts when the pointer is close, never runs away from it, and
+ * goes back to its own animation when the pointer leaves. A click gives it a short kick.
  *
- * What it gives you: trackCursor(el, mode, kind) watches the pointer near an element and
- * writes the result as CSS variables on it, so the CSS does the animation. poseFor() works
- * out the position for one mode, and outlinePos() gives a point on the outline for the
- * trace mode. It returns a function that stops tracking, for use in effects.
+ * What it gives you: trackCursor(el, mode, kind) watches the pointer and writes the result
+ * as CSS variables and a data-live flag on the element, so the CSS does the drawing.
+ * kick(el) speeds a spinner up for a moment. outlinePos() gives a point on an outline for
+ * the trace mode. trackCursor returns a function that stops tracking, for use in effects.
  *
- * Worth knowing: the mode is read through a getter on every frame, so the spinner can change
+ * Worth knowing: the mode is read through a getter on every frame, so a spinner can change
  * mode without being re-created. Keep the list of modes in sync with SPINNER_CURSOR.
  */
+
 /**
- * How a spinner reacts to the pointer.
- * follow/attract/avoid/orbit move it, tilt/grow reshape it, and the rest drive CSS variables:
- * aim turns it to face the cursor, axis spins it about the axis pointing at the cursor,
- * trace slides a highlight round its outline, hands points clock hands, shrink shrinks cells under the cursor.
+ * How a spinner reacts to a nearby pointer.
+ * speed: spins faster the closer the pointer. bars: bars nearest the pointer grow.
+ * shrink: cells under the pointer shrink. aim: turns to face the pointer. axis: spins about
+ * the axis pointing at the pointer. trace: a highlight slides round the outline to the pointer.
+ * hands: hands or a sweep point at the pointer. jump: moves sideways to the pointer's spot.
+ * none: nothing, except the click kick.
  */
 export type CursorMode =
-  | 'follow'
-  | 'attract'
-  | 'avoid'
-  | 'orbit'
-  | 'tilt'
-  | 'grow'
-  | 'aim'
-  | 'axis'
-  | 'trace'
-  | 'hands'
-  | 'shrink';
+  'none' | 'speed' | 'bars' | 'shrink' | 'aim' | 'axis' | 'trace' | 'hands' | 'jump';
 
-interface Pose {
-  x: number;
-  y: number;
-  rx: number;
-  ry: number;
-  s: number;
-  /** Angle to the cursor in degrees, continuous (never wraps), 0 when there is no cursor. */
-  ang: number;
-  /** Position of the highlight round an outline, 0 to 100. */
-  tp: number;
-}
-
-const REST: Pose = { x: 0, y: 0, rx: 0, ry: 0, s: 1, ang: 0, tp: 0 };
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
 type Pt = [number, number];
@@ -101,137 +82,128 @@ export function outlinePos(kind: OutlineKind, ux: number, uy: number): number {
   return 0;
 }
 
-/** Target pose for a spinner of `size` px whose centre is (cx, cy), with the pointer at (px, py). Pure. */
-export function poseFor(
-  mode: CursorMode,
-  size: number,
-  cx: number,
-  cy: number,
-  px: number,
-  py: number,
-  kind?: string,
-): Pose {
-  const dx = px - cx;
-  const dy = py - cy;
-  const d = Math.hypot(dx, dy) || 1;
-  const ux = dx / d;
-  const uy = dy / d;
-  const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
-  switch (mode) {
-    case 'follow': {
-      const range = size * 7;
-      const m = size * 0.4 * clamp(d / size) * clamp(1 - d / range);
-      return { ...REST, x: ux * m, y: uy * m, ang };
-    }
-    case 'attract': {
-      const range = size * 12;
-      const m = size * 0.7 * clamp(d / (size * 1.5)) * clamp(1.4 - d / range);
-      return { ...REST, x: ux * m, y: uy * m, s: 1 + 0.15 * clamp(1 - d / (size * 4)), ang };
-    }
-    case 'avoid': {
-      const m = size * 0.6 * clamp(1 - d / (size * 3));
-      return { ...REST, x: -ux * m, y: -uy * m, s: 1 - 0.2 * clamp(1 - d / (size * 3)), ang };
-    }
-    case 'orbit': {
-      const k = clamp(1 - d / (size * 6));
-      const m = size * 0.45 * k;
-      return { ...REST, x: -uy * m + ux * m * 0.25, y: ux * m + uy * m * 0.25, ang };
-    }
-    case 'tilt': {
-      const k = clamp(1.5 - d / (size * 8));
-      return {
-        ...REST,
-        ry: clamp(dx / (size * 3), -1, 1) * 38 * k,
-        rx: -clamp(dy / (size * 3), -1, 1) * 38 * k,
-        ang,
-      };
-    }
-    case 'grow':
-      return { ...REST, s: 1 + 0.45 * clamp(1 - d / (size * 3.5)), ang };
-    case 'trace':
-      return {
-        ...REST,
-        ang,
-        tp: kind && kind in OUTLINES ? outlinePos(kind as OutlineKind, ux, uy) : 0,
-      };
-    default:
-      // aim, axis, hands, shrink: only the angle and the pointer position matter.
-      return { ...REST, ang };
-  }
-}
+/** Spinner sizes away from the pointer at which a mode starts to react. */
+const REACH: Record<CursorMode, number> = {
+  none: 0,
+  speed: 2.5,
+  bars: 1.6,
+  shrink: 1.6,
+  aim: 2.2,
+  axis: 2.2,
+  trace: 2.2,
+  hands: 2.2,
+  jump: 3,
+};
 
-const LIVE: ReadonlySet<CursorMode> = new Set(['aim', 'axis', 'trace', 'hands', 'shrink']);
+/** Modes that take over the spinner's own animation while the pointer is close. */
+const TAKEOVER: ReadonlySet<CursorMode> = new Set(['aim', 'axis', 'trace', 'hands']);
 
 interface Entry {
   el: HTMLElement;
   mode: () => CursorMode;
   kind: string;
-  pose: Pose;
+  /** Sideways offset in px (jump). */
+  x: number;
+  /** Angle to the pointer in degrees, continuous, kept while the pointer is close. */
+  ang: number;
+  /** Highlight position round an outline, 0 to 100. */
+  tp: number;
+  /** Playback rate of the spinner's own animations. */
+  rate: number;
+  /** Extra speed from a click, fades out. */
+  kick: number;
+  appliedRate: number;
 }
 
-const entries = new Set<Entry>();
+const entries = new Map<HTMLElement, Entry>();
 let pointer: { x: number; y: number } | null = null;
 let raf = 0;
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function setRate(e: Entry, rate: number) {
+  if (Math.abs(rate - e.appliedRate) < 0.01) return;
+  e.appliedRate = rate;
+  for (const a of e.el.getAnimations({ subtree: true })) a.playbackRate = rate;
+}
+
 function frame() {
   raf = 0;
-  let moving = false;
-  for (const e of entries) {
+  let busy = false;
+  for (const e of entries.values()) {
     const size = e.el.offsetWidth || 1;
     const b = e.el.getBoundingClientRect();
-    const p = e.pose;
-    // Centre of the box: transforms scale and rotate about it, only the translation needs removing.
-    const cx = b.left + b.width / 2 - p.x;
-    const cy = b.top + b.height / 2 - p.y;
+    const cx = b.left + b.width / 2 - e.x;
+    const cy = b.top + b.height / 2;
     const mode = e.mode();
-    const t = pointer ? poseFor(mode, size, cx, cy, pointer.x, pointer.y, e.kind) : REST;
-    p.x += (t.x - p.x) * 0.14;
-    p.y += (t.y - p.y) * 0.14;
-    p.rx += (t.rx - p.rx) * 0.14;
-    p.ry += (t.ry - p.ry) * 0.14;
-    p.s += (t.s - p.s) * 0.14;
-    // Angles take the short way round and stay continuous.
-    const dAng = ((((t.ang - p.ang) % 360) + 540) % 360) - 180;
-    p.ang += dAng * 0.2;
-    const dTp = ((((t.tp - p.tp) % 100) + 150) % 100) - 50;
-    if (pointer) p.tp = (((p.tp + dTp * 0.2) % 100) + 100) % 100;
-    const spin = mode === 'aim' || mode === 'axis' ? p.ang : 0;
-    e.el.style.transform = `translate3d(${p.x.toFixed(2)}px,${p.y.toFixed(2)}px,0) perspective(320px) rotateZ(${spin.toFixed(2)}deg) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg) scale(${p.s.toFixed(3)})`;
+    const dx = pointer ? pointer.x - cx : 0;
+    const dy = pointer ? pointer.y - cy : 0;
+    const d = Math.hypot(dx, dy) || 1;
+    const near = pointer ? clamp(1 - d / (size * REACH[mode])) : 0;
     const s = e.el.style;
-    if (pointer && LIVE.has(mode)) {
+
+    // Speed: ease towards a rate that grows with closeness, plus the click kick.
+    const rateTarget = 1 + (mode === 'speed' ? near * 1.4 : 0) + e.kick * 3;
+    e.rate += (rateTarget - e.rate) * 0.1;
+    setRate(e, e.rate);
+    e.kick *= 0.94;
+    if (e.kick < 0.01) e.kick = 0;
+
+    // Jump: slide to the pointer's column, gently.
+    const xTarget = mode === 'jump' && near > 0 ? clamp(dx, -size * 0.9, size * 0.9) : 0;
+    e.x += (xTarget - e.x) * 0.1;
+    s.transform = Math.abs(e.x) > 0.05 ? `translateX(${e.x.toFixed(2)}px)` : '';
+
+    // Take over the spinner's own animation only while the pointer is close.
+    const live = TAKEOVER.has(mode) && near > 0;
+    if (live) {
+      const target = (Math.atan2(dy, dx) * 180) / Math.PI;
+      const dAng = ((((target - e.ang) % 360) + 540) % 360) - 180;
+      e.ang += dAng * 0.2;
+      const tpTarget = e.kind in OUTLINES ? outlinePos(e.kind as OutlineKind, dx / d, dy / d) : 0;
+      const dTp = ((((tpTarget - e.tp) % 100) + 150) % 100) - 50;
+      e.tp = (((e.tp + dTp * 0.2) % 100) + 100) % 100;
       e.el.dataset.live = '1';
-      s.setProperty('--ang', p.ang.toFixed(2));
-      s.setProperty('--tp', p.tp.toFixed(2));
-      s.setProperty('--mx', clamp((pointer.x - cx) / size, -50, 50).toFixed(3));
-      s.setProperty('--my', clamp((pointer.y - cy) / size, -50, 50).toFixed(3));
-      if (mode === 'shrink') {
-        // Cells of the 3 by 3 grid shrink with how close the cursor is to their own centre.
-        const mx = (pointer.x - cx) / size;
-        const my = (pointer.y - cy) / size;
-        for (let k = 0; k < 9; k++) {
-          const dist = Math.hypot(mx - ((k % 3) - 1) / 3, my - (Math.floor(k / 3) - 1) / 3);
-          s.setProperty(`--s${k}`, Math.max(0.12, 1 - 0.9 * clamp(1 - dist / 0.8)).toFixed(3));
-        }
-      }
+      s.setProperty('--ang', e.ang.toFixed(2));
+      s.setProperty('--tp', e.tp.toFixed(2));
+      if (mode === 'aim' || mode === 'axis') s.setProperty('--rot', `${e.ang.toFixed(2)}deg`);
+      busy = true;
     } else {
       delete e.el.dataset.live;
-      s.removeProperty('--mx');
-      s.removeProperty('--my');
-      for (let k = 0; k < 9 && mode === 'shrink'; k++) s.removeProperty(`--s${k}`);
+      s.removeProperty('--rot');
+      // Keep the angle continuous with where the pointer will next appear.
+      e.ang = pointer ? (Math.atan2(dy, dx) * 180) / Math.PI : e.ang;
     }
-    const settled =
-      Math.abs(t.x - p.x) +
-      Math.abs(t.y - p.y) +
-      Math.abs(t.rx - p.rx) +
-      Math.abs(t.ry - p.ry) +
-      Math.abs(t.s - p.s) +
-      Math.abs(dAng) +
-      Math.abs(pointer ? dTp : 0);
-    if (settled > 0.02) moving = true;
+
+    // Cells: shrink (3 by 3 grid) and bars each scale with how close the pointer is to them.
+    if ((mode === 'shrink' || mode === 'bars') && near > 0) {
+      const mx = dx / size;
+      const my = dy / size;
+      const n = mode === 'shrink' ? 9 : 5;
+      for (let k = 0; k < n; k++) {
+        if (mode === 'shrink') {
+          const dist = Math.hypot(mx - ((k % 3) - 1) / 3, my - (Math.floor(k / 3) - 1) / 3);
+          s.setProperty(`--s${k}`, Math.max(0.15, 1 - 0.85 * clamp(1 - dist / 0.7)).toFixed(3));
+        } else {
+          const dist = Math.hypot(mx - (k - 2) * 0.2, my * 0.6);
+          s.setProperty(`--s${k}`, (1 + 0.3 * clamp(1 - dist / 0.6)).toFixed(3));
+        }
+      }
+      busy = true;
+    } else if (mode === 'shrink' || mode === 'bars') {
+      for (let k = 0; k < 9; k++) s.removeProperty(`--s${k}`);
+    }
+
+    if (
+      Math.abs(e.rate - rateTarget) > 0.01 ||
+      Math.abs(e.x - xTarget) > 0.05 ||
+      e.kick > 0 ||
+      near > 0 ||
+      busy
+    )
+      busy = true;
   }
-  if (moving) raf = requestAnimationFrame(frame);
+  if (busy) raf = requestAnimationFrame(frame);
 }
 
 const wake = () => {
@@ -247,6 +219,14 @@ const onLeave = () => {
   wake();
 };
 
+/** A click or tap: the spinner runs faster for a moment. */
+export function kick(el: HTMLElement) {
+  const e = entries.get(el);
+  if (!e) return;
+  e.kick = 1;
+  wake();
+}
+
 /** Makes `el` react to the pointer. Returns the cleanup. One shared listener and frame loop for all spinners. */
 export function trackCursor(el: HTMLElement, mode: () => CursorMode, kind = ''): () => void {
   if (reduced()) return () => {};
@@ -254,11 +234,11 @@ export function trackCursor(el: HTMLElement, mode: () => CursorMode, kind = ''):
     window.addEventListener('pointermove', onMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
   }
-  const entry: Entry = { el, mode, kind, pose: { ...REST } };
-  entries.add(entry);
+  entries.set(el, { el, mode, kind, x: 0, ang: 0, tp: 0, rate: 1, kick: 0, appliedRate: 1 });
   wake();
   return () => {
-    entries.delete(entry);
+    setRate(entries.get(el) ?? ({ el, appliedRate: 0 } as Entry), 1);
+    entries.delete(el);
     el.style.transform = '';
     delete el.dataset.live;
     if (!entries.size) {

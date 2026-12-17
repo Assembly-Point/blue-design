@@ -15,6 +15,7 @@
 export type { ContextMenuProps, ContextTrigger } from './ContextMenu';
 export { FloatingMenu, Kbd, KebabMenu, MenuList, SheetMenu, useContextMenu } from './ContextMenu';
 export { editDistance, fold, fuzzyMatch, highlightRuns, rank } from './fuzzy';
+export { type AskAi, aiMode, aiSource, AI_MODE_ID } from './aiMode';
 export { HighlightText } from './HighlightText';
 export type { UseHistory } from './HistoryUI';
 export {

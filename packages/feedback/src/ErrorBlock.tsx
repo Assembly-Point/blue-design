@@ -1,5 +1,19 @@
+/**
+ * ErrorBlock.tsx: the friendly error panel shown when something breaks on screen.
+ *
+ * Where it lives: packages/feedback. Apps place it where a failed view or action would
+ * otherwise show a blank page or a raw stack trace.
+ *
+ * What it gives you: a title (default "Something went wrong"), a plain message, a Retry
+ * button when onRetry is given, and a "Copy for AI" button. Copy for AI builds a text report
+ * with buildErrorReport (error, route, build, user agent), so a person can paste it into a
+ * chat and get help quickly.
+ *
+ * Worth knowing: the copied report is plain text, so no secrets or form values should be
+ * added to context. Pass only route and build information.
+ */
 import { Check, ClipboardCopy, RotateCcw } from 'lucide-react';
-import { useState } from 'react';
+import { useCopy } from '@apds/ui';
 import { useFeedbackT } from './catalog';
 import { buildErrorReport, type ErrorContext } from './errorReport';
 import { Btn, LevelIcon, levelColor, muted } from './ui';
@@ -18,17 +32,9 @@ export function ErrorBlock({
 }) {
   const t = useFeedbackT();
   const title = titleProp ?? t('somethingWrong');
-  const [copied, setCopied] = useState<'idle' | 'ok' | 'failed'>('idle');
+  const { copy: copyText, state } = useCopy(2500);
   const message = error instanceof Error ? error.message : String(error);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(buildErrorReport(error, context));
-      setCopied('ok');
-    } catch {
-      setCopied('failed');
-    }
-    setTimeout(() => setCopied('idle'), 2500);
-  };
+  const copy = () => copyText(buildErrorReport(error, context));
   return (
     <div
       role="alert"
@@ -45,7 +51,7 @@ export function ErrorBlock({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Btn
           icon={
-            copied === 'ok' ? (
+            state === 'copied' ? (
               <Check className="size-4" aria-hidden />
             ) : (
               <ClipboardCopy className="size-4" aria-hidden />
@@ -53,7 +59,7 @@ export function ErrorBlock({
           }
           onClick={copy}
         >
-          {copied === 'ok' ? t('copied2') : t('copyForAi')}
+          {state === 'copied' ? t('copied2') : t('copyForAi')}
         </Btn>
         {onRetry && (
           <Btn icon={<RotateCcw className="size-4" aria-hidden />} onClick={onRetry}>
@@ -61,7 +67,7 @@ export function ErrorBlock({
           </Btn>
         )}
         <span aria-live="polite" className={`text-xs ${muted}`}>
-          {copied === 'failed' && t('couldNotCopy')}
+          {state === 'failed' && t('couldNotCopy')}
         </span>
       </div>
     </div>

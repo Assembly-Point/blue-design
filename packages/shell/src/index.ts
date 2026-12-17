@@ -1,3 +1,14 @@
+/**
+ * index.ts: public entry point of @apds/shell, the app chrome every APDS app reuses.
+ *
+ * Context: packages/shell is the set of screens and pieces around the content of an app: the layout,
+ * the navigation, Settings, About, the mixer, the update banners, the debug log and the security
+ * panel. Apps import from '@apds/shell' and do not reach into src/ files, so this barrel is the contract.
+ * What it exports: the layout (AppShell, Widget), the navigation (MobileNav, Tabs, DockTabs), Settings,
+ * About and its credits and licences, the mixer, the update and build status pieces, the debug log,
+ * the data export and delete dialogs, the message table, and the storage and flag helpers.
+ * Gotcha: a new public symbol must be re-exported here, or no app can import it.
+ */
 export {
   About,
   type AboutProps,
@@ -36,7 +47,8 @@ export { AppShell, type AppShellProps, Widget } from './Layout';
 export { resizePanel, sizeForWidth, type TabDef, visibleTabs } from './layout-math';
 export { effectiveGain, loadMixer, type MixerState, saveMixer } from './mixer';
 export { DockTabs, MobileNav, type NavItem, type TabItem, Tabs } from './Nav';
-export { Btn, Row, Switch } from './parts';
+export { type NotFoundRoute, SmartNotFound, suggestRoutes } from './NotFound';
+export { Btn, Row } from './parts';
 export { SecurityPanel } from './SecurityPanel';
 export { type SettingsProps, SettingsWindow, settingsIndex } from './Settings';
 export { Splash } from './Splash';
@@ -47,5 +59,14 @@ export {
   sectionFromSearch,
   withSection,
 } from './settings-nav';
+export {
+  type BuildPayload,
+  buildCiFetcher,
+  ciFromBuild,
+  fetchBuildSha,
+  isNewBuild,
+} from './build-live';
+export { BuildBanner, BuildCi } from './LiveBuild';
+export { NewBuildBanner } from './NewBuildBanner';
 export { UpdateChangelog, UpdatePill, UpdateStrip, useNewVersion } from './Update';
 export { fetchVersion, isNewer, type VersionInfo } from './version';

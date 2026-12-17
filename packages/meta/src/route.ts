@@ -1,3 +1,16 @@
+/**
+ * route.ts: the Hono route that serves a share-card image for each known page.
+ *
+ * Where it lives: packages/meta, mounted by the Worker. A link preview asks for the card image of a
+ * page, and this route answers with a PNG.
+ *
+ * What it gives you: ogRoute({ pages }) returns a Hono app. Each entry in pages maps a slug to the card
+ * text and colours for that page. The route renders the card with card.ts, converts it with render.ts,
+ * and returns the PNG with a cache-control header (one hour by default).
+ *
+ * Worth knowing: only the slugs in pages are served. Any other slug is a 404, so nobody can use the route to
+ * render arbitrary text on your domain.
+ */
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { type CardTokens, darkSkin, lightSkin } from './card.js';

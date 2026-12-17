@@ -1,6 +1,17 @@
-import type { Locale } from '@apds/i18n/core';
+/**
+ * ThemePicker.tsx: the Appearance control where a person picks the skin, the light or dark mode,
+ * the text size, the units and the look of the picker itself.
+ *
+ * Context: this is the "Appearance" section of Settings in every APDS app (Settings.tsx renders it
+ * through @apds/tokens). The choices apply everywhere at once, because they set attributes on
+ * <html> that the token CSS reads.
+ * What it implements: ThemePicker groups the controls (skin, mode, scale, units) and offers three
+ * looks for the picker, chips, a list or swatches, chosen by PickerVariant. Each choice is a button
+ * with an icon and a text label, and the current one is shown with aria-pressed. The state comes
+ * from the hooks in react.ts, so every instance stays in step.
+ * Gotcha: the labels come from catalog.ts, so a new option needs its French and English text there.
+ */
 import type { ComponentType, ReactNode } from 'react';
-import { type MessageKey, useTokensT } from './catalog';
 import {
   AutoIcon,
   CheckIcon,
@@ -11,6 +22,8 @@ import {
   SunIcon,
   TextSizeIcon,
 } from './icons';
+import type { Locale } from '@apds/i18n/core';
+import { type MessageKey, useTokensT } from './catalog';
 import { useTheme, useUnits } from './react';
 import { MODES, type Mode, SCALES, SKINS, type Skin } from './theme';
 import { UNITS } from './units';

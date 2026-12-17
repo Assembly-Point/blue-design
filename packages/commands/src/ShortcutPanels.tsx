@@ -1,3 +1,17 @@
+/**
+ * ShortcutPanels.tsx: the keyboard cheat sheet and the panel where people change their shortcuts
+ *
+ * Context: APDS offers keyboard shortcuts for the power user, and a person must be able to find
+ * them and change them. This file draws the two screens for that: a read-only cheat sheet and a
+ * rebind panel where you pick a command, press the new keys, and see conflicts before saving.
+ * What it implements: CheatSheet lists every command with its shortcut, grouped by scope. RebindPanel
+ * lists the same commands; clicking a row records the next key press, findConflicts() (in
+ * shortcuts.ts) warns when another command already uses it, and a reset button restores the
+ * defaults. useCheatSheetKey() wires the "?" key that opens the cheat sheet. Both panels re-render
+ * when the shortcut map or the command registry changes, through useSyncExternalStore.
+ * Gotcha: the "?" key opens the cheat sheet only when focus is not in a text field (isEditable),
+ * so typing a question mark in a form never opens it.
+ */
 import { Keyboard, RotateCcw, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Kbd } from './ContextMenu';

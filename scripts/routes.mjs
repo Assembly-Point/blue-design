@@ -19,8 +19,27 @@ export const ROUTES = {
     'status',
     'urls',
     'comparisons',
+    'about',
+    'about/credits',
+    'about/brand',
+    'about/licenses',
+    'wiki',
+    'wiki/elements',
+    'wiki/components',
+    'wiki/systems',
+    'wiki/themes',
+    'docs',
+    'docs/tokens',
+    'docs/architecture',
+    'docs/api',
+    'docs/contributing',
+    // Keep in step with SITE_POSTS in apps/site/src/blog-posts.ts (one static page per post).
+    'blog',
+    'blog/welcome',
   ],
   '/design/demo': ['sync', 'assistant'],
+  // Apps with no public pages yet: they still get their own robots.txt and sitemap.xml.
+  '/design/builder': [],
 };
 
 // Renamed or guessed URLs keep working: [from, to]. Written to dist/_redirects as permanent redirects.

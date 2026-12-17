@@ -27,3 +27,6 @@ Added live side-by-side demos (LiveDemos.tsx, shadcn-look.css): shadcn look recr
 
 ## Update 20:45
 Three Sonnet agents added demos/MoreComponents.tsx (7 shadcn rows), Mui.tsx, Antd.tsx, Chakra.tsx, LookParts.tsx + look css. Checked dark, light, no overflow. Biome leaves a few noDescendingSpecificity CSS warnings. Mui.tsx is 303 lines.
+
+## Update
+Three Sonnet agents added ShadcnOverlays, ShadcnData, OthersMore (about 30 rows). Built in a worktree because the main checkout had an unresolved merge. Skipped: context menu, command palette, side panel, toast for MUI/Ant/Chakra. origin/main build of apps/demo was broken (missing ./DataDemo) when checked: not mine.

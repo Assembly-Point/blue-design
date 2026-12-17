@@ -1,3 +1,17 @@
+/**
+ * async.ts: the state machine behind every "run this, show the result" action.
+ *
+ * Where it lives: packages/feedback. It is plain TypeScript with no React, so the same runner
+ * can drive a button, a background job or a test. useAsync in hooks.ts wraps it for React.
+ *
+ * What it gives you: createAsyncRunner(task) returns a runner with getState() and subscribe().
+ * Its status moves through idle, pending, success, error and cancelled, and attempts counts
+ * how many times the task has started (so Retry can show "attempt 2"). The result or the
+ * error is kept in the state until the next run.
+ *
+ * Worth knowing: an older run cannot overwrite a newer one, because each run has its own
+ * identity. Cancel aborts the in-flight call through its AbortSignal.
+ */
 export type AsyncStatus = 'idle' | 'pending' | 'success' | 'error' | 'cancelled';
 
 export interface AsyncState<T> {

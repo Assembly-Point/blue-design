@@ -1,12 +1,23 @@
-import { highlightRuns } from '@apds/commands';
+/**
+ * Bell.tsx: the notification bell and its inbox, the place where a person reads what happened.
+ *
+ * Where it lives: packages/feedback. Every app puts <NotificationBell /> in its header. It
+ * reads the notification store (store.ts) and the filter rules of inbox.ts.
+ *
+ * What it gives you: a bell with an unread count, opened as a popover (small, next to the
+ * bell) or as a full panel (the variant prop). Inside: search with highlighted matches, filters
+ * (all, unread, by level), mark one or all as read, and "Open" to follow a notification's
+ * href. Matching uses fuzzyMatch and highlightRuns from @apds/commands.
+ *
+ * Worth knowing: labels come from the catalog in catalog.ts, so the inbox follows the page language
+ * (fr or en). Empty and no-result states have their own copy, and the list stays usable on phones.
+ */
 import {
   Bell as BellIcon,
   CheckCheck,
-  ExternalLink,
   Inbox,
   ListFilter,
   Mail,
-  MailOpen,
   RotateCcw,
   Search,
   SearchX,
@@ -14,24 +25,12 @@ import {
   X,
 } from 'lucide-react';
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type Lang, type MsgKey, msg, useLang } from './catalog';
 import { useStore } from './hooks';
-import {
-  filterInbox,
-  groupByDay,
-  type InboxFilter,
-  isFiltered,
-  noFilter,
-  relativeTime,
-} from './inbox';
-import {
-  type Level,
-  type Notification,
-  type NotificationStore,
-  notifications as shared,
-} from './store';
+import { filterInbox, groupByDay, type InboxFilter, isFiltered, noFilter } from './inbox';
+import { type Lang, type MsgKey, msg, useLang } from './catalog';
+import { type Notification, type NotificationStore, notifications as shared } from './store';
 import { toasts as sharedToasts, type ToastStore } from './toasts';
-import { Btn, cx, hoverBg, LevelIcon, levelColor, levelIcon, muted, surface } from './ui';
+import { Btn, cx, hoverBg, muted, surface } from './ui';
 
 export type BellVariant = 'popover' | 'panel';
 
@@ -45,70 +44,7 @@ interface Props {
   onNavigate?: (href: string) => void;
 }
 
-const levels: Level[] = ['info', 'success', 'warning', 'error'];
-
-function Marked({ text, hits }: { text: string; hits: number[] }) {
-  if (!hits.length) return <>{text}</>;
-  let at = 0;
-  return (
-    <>
-      {highlightRuns(text, hits).map(([chunk, on]) => {
-        const key = at;
-        at += chunk.length;
-        return on ? (
-          <mark
-            key={key}
-            className="rounded-sm bg-[color-mix(in_srgb,var(--ap-accent)_30%,transparent)] text-inherit"
-          >
-            {chunk}
-          </mark>
-        ) : (
-          <span key={key}>{chunk}</span>
-        );
-      })}
-    </>
-  );
-}
-
-/** Full local date and time, shown as the tooltip of a relative time ("2 min ago"). */
-function fullDate(at: number, lang: Lang) {
-  return new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', {
-    dateStyle: 'full',
-    timeStyle: 'medium',
-  }).format(new Date(at));
-}
-
-function ChipIcon({ level, on }: { level: Level; on: boolean }) {
-  const I = levelIcon[level];
-  return (
-    <I className="size-3.5" style={on ? undefined : { color: levelColor[level] }} aria-hidden />
-  );
-}
-
-function Chip({
-  on,
-  icon,
-  children,
-  ...rest
-}: { on: boolean; icon: React.ReactNode } & React.ComponentProps<'button'>) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      {...rest}
-      className={cx(
-        'inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium',
-        'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ap-accent)]',
-        on
-          ? 'border-transparent bg-[var(--ap-accent-solid)] text-[var(--ap-accent-text)]'
-          : cx('border-[var(--ap-border)]', hoverBg),
-      )}
-    >
-      {icon}
-      {children}
-    </button>
-  );
-}
+import { BellRow, Chip, ChipIcon, levels } from './BellParts';
 
 /**
  * Bell with an unread badge and an inbox: search, level and unread filters, open, mark read and
@@ -359,98 +295,10 @@ export function NotificationBell({
               </h3>
               <ul>
                 {g.rows.map(({ item: n, titleHits }) => (
-                  <li
+                  <BellRow
                     key={n.id}
-                    className="flex items-start gap-1 border-b border-[var(--ap-border)] pr-1 last:border-b-0"
-                  >
-                    <button
-                      type="button"
-                      data-row-main
-                      onClick={() => openItem(n)}
-                      onKeyDown={(e) => onRowKey(e, n)}
-                      className={cx(
-                        'flex min-w-0 flex-1 items-start gap-3 p-3 text-left',
-                        hoverBg,
-                        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--ap-accent)]',
-                      )}
-                    >
-                      <LevelIcon level={n.level} className="mt-0.5 size-4" />
-                      <span className="min-w-0 flex-1">
-                        <span
-                          className={cx('block text-sm break-words', !n.read && 'font-semibold')}
-                        >
-                          <Marked text={n.title} hits={titleHits} />
-                          {n.count > 1 && (
-                            <span className="ml-1.5 font-normal tabular-nums opacity-70">
-                              ({n.count})
-                            </span>
-                          )}
-                        </span>
-                        {n.body && (
-                          <span className={cx('block text-sm break-words', muted)}>{n.body}</span>
-                        )}
-                        <span
-                          className={cx(
-                            'mt-0.5 flex flex-wrap items-center gap-x-2 text-xs',
-                            muted,
-                          )}
-                        >
-                          {n.source && (
-                            <span className="rounded border border-[var(--ap-border)] px-1.5">
-                              {n.source}
-                            </span>
-                          )}
-                          <time
-                            dateTime={new Date(n.at).toISOString()}
-                            title={fullDate(n.at, lang)}
-                          >
-                            {relativeTime(n.at, now, lang)}
-                          </time>
-                        </span>
-                      </span>
-                      {!n.read && (
-                        <span
-                          role="img"
-                          aria-label={t('unreadOnly')}
-                          className="mt-1.5 size-2 shrink-0 rounded-full bg-[var(--ap-accent)]"
-                        />
-                      )}
-                    </button>
-                    <span className="flex shrink-0 flex-row gap-0.5 py-1.5">
-                      {(n.href || n.onOpen) && (
-                        <Btn
-                          iconOnly
-                          aria-label={t('open')}
-                          title={t('open')}
-                          className="min-h-8 min-w-8 border-transparent"
-                          icon={<ExternalLink className="size-4" aria-hidden />}
-                          onClick={() => openItem(n)}
-                        />
-                      )}
-                      <Btn
-                        iconOnly
-                        aria-label={n.read ? t('markUnread') : t('markRead')}
-                        title={n.read ? t('markUnread') : t('markRead')}
-                        className="min-h-8 min-w-8 border-transparent"
-                        icon={
-                          n.read ? (
-                            <Mail className="size-4" aria-hidden />
-                          ) : (
-                            <MailOpen className="size-4" aria-hidden />
-                          )
-                        }
-                        onClick={() => (n.read ? store.markUnread(n.id) : store.markRead(n.id))}
-                      />
-                      <Btn
-                        iconOnly
-                        aria-label={t('dismiss')}
-                        title={t('dismiss')}
-                        className="min-h-8 min-w-8 border-transparent"
-                        icon={<X className="size-4" aria-hidden />}
-                        onClick={() => dismiss(n)}
-                      />
-                    </span>
-                  </li>
+                    {...{ n, titleHits, lang, now, t, store, openItem, onRowKey, dismiss }}
+                  />
                 ))}
               </ul>
             </section>

@@ -1,3 +1,17 @@
+/**
+ * Layout.tsx: the app shell, the frame every APDS app draws its screens in.
+ *
+ * Context: every app has the same skeleton: a title bar, an optional sidebar, a main area, an
+ * inspector, a dock and, on phones, a bottom bar. AppShell puts those regions together once, so
+ * apps supply only their content and the layout rules stay the same across the suite.
+ * What it implements: AppShell lays out the regions from its props (title, topActions, sidebar,
+ * inspector, dock, mobileNav, children). The sidebar, inspector and dock resize by dragging or by
+ * arrow keys (useResize; the size maths is in layout-math.ts). Widget is a small card for
+ * dashboard tiles, with a compact or expanded size chosen from its width (sizeForWidth).
+ * Gotcha: the resize handles are keyboard accessible and report their value to assistive tech,
+ * so keep each rail's min and max sensible.
+ */
+import { EconomyButton } from '@apds/adaptive';
 import { Maximize2, Menu, Minimize2, PanelBottom, PanelRight } from 'lucide-react';
 import {
   type CSSProperties,
@@ -93,6 +107,7 @@ export function AppShell({
         )}
         <strong style={{ flex: 1, minWidth: 0 }}>{title}</strong>
         {topActions}
+        <EconomyButton />
         {inspector && (
           <Btn
             className="aps-ghost"

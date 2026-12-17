@@ -1,3 +1,15 @@
+/**
+ * fields.ts: turns a Zod schema into a description of form fields, so forms are generated.
+ *
+ * Context: the Inspector (Inspector.tsx) edits a record by drawing one control per field. Writing
+ * a form by hand for every record type would drift from the data's rules, so the schema is read
+ * instead: the type of each field, its label, its limits and its choices.
+ * What it implements: FieldSpec and SectionSpec (the description the Inspector consumes),
+ * fieldsFromSchema (walks a Zod object and returns one FieldSpec per key, reading optional and
+ * default wrappers and number or enum limits), and coerceField (turns the raw value from a control
+ * into the type the schema expects, such as a string into a number).
+ * Gotcha: labels are made from the key ("dueDate" becomes "Due date") unless the schema says otherwise.
+ */
 import type { z } from 'zod';
 
 export type FieldType =

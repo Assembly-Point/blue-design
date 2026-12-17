@@ -1,3 +1,15 @@
+/**
+ * model.ts: the pure rules of the onboarding tour (which step is shown, how the URL names it, dot states)
+ *
+ * Context: the tour is a short list of steps (welcome, pick a look, done). The current step must be
+ * visible in the URL, so a link can open the same step, and the dots that show progress must agree
+ * with the step the person is on. These rules are pure functions, kept apart from the screens.
+ * What it implements: StepDef is one step (id, title and an optional body). readStep() reads ?step=
+ * from the URL, accepting an id or a 1-based number, and falls back to the first step when the value is
+ * unknown. withStep() writes or removes that value and keeps the other parameters. clampStep() keeps an
+ * index inside the list. dotState() says whether a dot is done, current or still to do.
+ * Gotcha: an unknown step in the URL never breaks the tour, it simply opens the first step.
+ */
 export interface StepDef {
   id: string;
   title: string;

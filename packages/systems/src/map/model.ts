@@ -1,4 +1,17 @@
-/** Pure map logic: layer diff, hit picking, URL state, prev/next. No MapLibre import. */
+/**
+ * model.ts: the pure logic of the map (events, layers, layer diff, picking, URL state, prev and next)
+ *
+ * Context: the map screen (MapShell) draws events on a map, but deciding what to draw, what changed
+ * since the last render, and which event comes next is plain data work. Keeping it here, with no
+ * MapLibre import, means it can be tested without a browser or a GPU.
+ * What it implements: MapEvent is one place (id, title, category, longitude and latitude, optional
+ * summary and date). LayerSpec is one drawn layer, with a draw order and a list of features.
+ * fingerprint() gives a layer a stable signature, and diffLayers() compares two layer lists so only
+ * the added, removed or changed layers are touched. Also here: countByCategory() for the category
+ * counts, pickTopmost() for a click, neighbours() for previous and next, and readEventParam() and
+ * withEventParam() for the event value in the URL.
+ * Gotcha: the layer order decides what a click hits, so a higher order always sits on top.
+ */
 export interface MapEvent {
   id: string;
   title: string;

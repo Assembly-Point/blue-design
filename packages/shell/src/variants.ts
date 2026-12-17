@@ -1,3 +1,14 @@
+/**
+ * variants.ts: the catalogue of every @apds/shell variant, each with a name and a short note.
+ *
+ * Context: APDS documents each component in several variants (the update strip or pill, the
+ * compact or full mixer, the settings window on a phone or a desktop). apps/builder finds every
+ * variants file under packages by glob and lists these entries, so this file is the list for
+ * @apds/shell.
+ * What it implements: VariantMeta (id, component name, variant name, a one-line note and a render
+ * function) and the variants array. Each render returns a demo from demos.tsx.
+ * Gotcha: keep ids unique and add every new variant here, or it will be missing from the builder.
+ */
 import { createElement as h, type ReactNode } from 'react';
 import {
   DemoCi,
@@ -8,7 +19,7 @@ import {
   DemoShell,
   DemoSplash,
   DemoUpdate,
-} from './demos';
+} from './demos/componentDemos';
 
 export interface VariantMeta {
   id: string;

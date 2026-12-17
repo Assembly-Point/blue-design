@@ -3,6 +3,11 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./build-info.mjs",
+    "./stable-mode.mjs"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./theme.css": "./src/theme.css",

@@ -1,3 +1,17 @@
+/**
+ * showcase.tsx: side-by-side material and comparison displays for the wiki.
+ *
+ * Where it lives: packages/three. It is shown by the 3D demos and by the design wiki, so a designer
+ * can compare surfaces (floor, brushed metal, paper, tiles) and see how the theme colours look on them.
+ *
+ * What it gives you: MaterialShowcase lays out several generated surfaces in a row, each with its
+ * own maps from textures.ts. ComparisonRig arranges a side-by-side comparison on one floor. Both use
+ * scaledDt for their animation time.
+ *
+ * Worth knowing: this is a display component, not a production building block. Keep it out of the
+ * apps' runtime path.
+ */
+import { scaledDt } from '@apds/tokens';
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Group } from 'three';
@@ -46,7 +60,7 @@ export function MaterialShowcase() {
   const root = useRef<Group>(null);
   useFrame((_, dt) => {
     if (root.current && active && !reducedMotion)
-      root.current.rotation.y += Math.min(dt, 0.05) * 0.25;
+      root.current.rotation.y += scaledDt(Math.min(dt, 0.05)) * 0.25;
   });
   return (
     <>

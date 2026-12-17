@@ -3,8 +3,8 @@
  *
  * Context: APDS ships in Quebec French first, with English second, and every app must follow the
  * same rules for language, number formatting and typography. Apps import from '@apds/i18n' only.
- * What it exposes, grouped: the React side (I18nProvider, useLocale, createI18n, LanguageSwitcher),
- * the message catalogs (defineMessages, translate, parityIssues, assertParity, the shared uiMessages),
+ * What it exposes, grouped: the React side (I18nProvider, useLocale, createI18n),
+ * the message catalogs (defineMessages, translate, parityIssues, assertParity),
  * the formatter (format, placeholders) and the Quebec typography helper (frTypography), plus the
  * locale rules (locale list, default fr, detection from URL, storage and browser, persistence).
  * Gotcha: this file only re-exports. The order of the URL, the stored choice and the browser
@@ -19,11 +19,6 @@ export {
   useLocale,
 } from './context';
 export { format, placeholders, type Values } from './format';
-export {
-  LanguageSwitcher,
-  type LanguageSwitcherProps,
-  type SwitcherVariant,
-} from './LanguageSwitcher';
 export {
   DEFAULT_LOCALE,
   type DetectInput,
@@ -51,4 +46,3 @@ export {
 } from './messages';
 export { defineNested, type MessageTree, type NestedMessages } from './nested';
 export { frTypography } from './typography';
-export { uiMessages } from './ui-messages';

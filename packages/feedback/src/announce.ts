@@ -1,3 +1,18 @@
+/**
+ * announce.ts: the one-line way for app code to tell the person something happened.
+ *
+ * Where it lives: packages/feedback, the front door of the notification system. Call it from
+ * any handler, job or sync step. It writes to two places at once: the notification store (so
+ * the bell keeps the history) and the toast store (so a short toast appears now).
+ *
+ * What it gives you: announce({ level, title, body, source, href, key, count }). Level is
+ * info, success, warning or error. A key folds repeats of the same event into one entry, and
+ * count above 1 adds a line such as ", 3 times" to the title. The text follows the page
+ * language through currentLang() in catalog.ts.
+ *
+ * Worth knowing: do not announce every keystroke or tick. Use key and count for noisy events,
+ * otherwise the bell fills up with copies of the same message.
+ */
 import { currentLang, msg } from './catalog';
 import { type Level, type NotificationStore, notifications } from './store';
 import { type ToastAction, type ToastStore, toasts } from './toasts';
@@ -45,8 +60,6 @@ export function announce(
     title,
     body: input.body,
     ms: input.persistent || level === 'error' ? 0 : 5000,
-    action:
-      input.action ??
-      (open ? { label: msg('open', currentLang()), icon: 'open', run: open } : undefined),
+    action: input.action ?? (open ? { label: 'Open', icon: 'open', run: open } : undefined),
   });
 }

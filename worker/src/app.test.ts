@@ -77,7 +77,6 @@ describe('CSRF', () => {
     const evil = { origin: 'https://evil.test', 'content-type': 'application/json' };
     for (const [path, method] of [
       ['/items', 'POST'],
-      ['/vetos', 'POST'],
       ['/auth/logout', 'POST'],
       ['/account/sessions/revoke-all', 'POST'],
       ['/roadmap/x/vote', 'PUT'],
@@ -93,13 +92,6 @@ describe('CSRF', () => {
       headers: { 'content-type': 'application/json', 'sec-fetch-site': 'cross-site' },
     });
     expect(res.status).toBe(403);
-  });
-  it('keeps the vetos write admin-only', async () => {
-    const res = await call('/vetos', {
-      ...body({ decisions: [{ id: 'a', kind: 'variant', verdict: null, updatedAt: 1 }] }),
-      headers: { origin: ORIGIN, 'content-type': 'application/json' },
-    });
-    expect(res.status).toBe(401);
   });
 });
 

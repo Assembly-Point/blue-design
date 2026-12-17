@@ -10,6 +10,8 @@
  * Gotcha: import replaces the whole project through parseProject, so an invalid file is rejected
  * before it can overwrite the page. Each button shows its keyboard shortcut in its tooltip.
  */
+import { EconomyButton } from '@apds/adaptive';
+import { BuildCi } from '@apds/shell';
 import {
   Check,
   CloudOff,
@@ -195,6 +197,8 @@ export function Toolbar({ onHelp, onNotice }: Props) {
         >
           <Keyboard size={16} aria-hidden />
         </button>
+        <BuildCi />
+        <EconomyButton />
       </div>
     </header>
   );

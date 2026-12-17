@@ -1,7 +1,7 @@
 /**
  * particleEngine.ts: the canvas engine under every particle effect in APDS.
  *
- * Where it lives: packages/ui, the low-level layer. Particles.tsx (React) and particleApi.ts
+ * Where it lives: packages/ui, the low-level layer. ParticlesCanvas.tsx (React) and particleApi.ts
  * (no component) both drive this engine, and particlePresets.ts defines the named effects.
  *
  * What it gives you: ParticleEngine, a class that owns one canvas and one requestAnimationFrame
@@ -13,6 +13,8 @@
  * Worth knowing: the loop only runs while there are particles or an ambient effect, so an
  * idle page costs nothing. Respect prefersReducedMotion() before starting a burst.
  */
+
+import { timescaleFor } from '@apds/tokens';
 
 export type ParticleShape =
   | 'star'
@@ -169,7 +171,8 @@ export class ParticleEngine {
       quality.scale = Math.max(0.3, quality.scale * 0.8);
       this.slow = 0;
     }
-    this.step(Math.min(0.05, raw), false);
+    // Timescale (global x data-timescale on the canvas or an ancestor) slows or speeds the whole effect.
+    this.step(Math.min(0.05, raw) * timescaleFor(this.canvas), false);
     this.draw();
     if (this.busy) this.raf = requestAnimationFrame(this.frame);
     else this.ctx?.clearRect(0, 0, this.canvas.width, this.canvas.height);

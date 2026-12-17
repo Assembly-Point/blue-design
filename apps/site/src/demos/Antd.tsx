@@ -1,5 +1,16 @@
+/**
+ * Antd.tsx: the Ant Design comparison demo, APDS controls set next to a lookalike in the Ant Design style.
+ *
+ * Where it lives: apps/site/src/demos, shown in the Comparisons page through LiveDemos and Pair.
+ * Problem: "we look the same as Ant Design" is a claim readers should test, not trust. This page
+ * puts the real APDS button, menu, dialog and input beside a look-alike so the gap is visible.
+ * What it does: builds rows of paired examples (buttons, menus, a modal) using the shared LookParts
+ * helpers and the Ant-styled CSS, and notes which library each lookalike imitates.
+ * Gotcha: the Ant look is an approximation written for this demo, not the Ant library. Do not
+ * ship its CSS in an app.
+ */
 import { Button, Dropdown, Input } from '@apds/ui';
-import { Check, Copy, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Check, Copy, Pencil, Plus } from 'lucide-react';
 import { useState } from 'react';
 import './antd-look.css';
 import { Chakra } from './Chakra';

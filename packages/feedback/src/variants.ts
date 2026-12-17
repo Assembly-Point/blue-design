@@ -1,3 +1,16 @@
+/**
+ * variants.ts: the list of feedback variants the design wiki shows, one entry per demo.
+ *
+ * Where it lives: packages/feedback, next to Demos.tsx. Each component ships several variants
+ * (toast levels, bell popover or panel, sheet placements, and so on). The wiki
+ * reads this list to compare them.
+ *
+ * What it gives you: `variants` is an array of entries with an id, a component name, a
+ * display name and a render function that draws the matching demo from Demos.tsx.
+ *
+ * Worth knowing: nothing in a production app imports this file. Add a variant here when you add
+ * a new demo, or it will not show up in the wiki.
+ */
 import { createElement as h, type ReactNode } from 'react';
 import {
   AsyncDemo,
@@ -9,7 +22,7 @@ import {
   PushDemo,
   SheetDemo,
   ToastDemo,
-} from './demos';
+} from './demos/componentDemos';
 
 export type VariantMeta = {
   id: string;

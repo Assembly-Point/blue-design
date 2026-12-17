@@ -14,7 +14,7 @@ const SUGGESTIONS = ['Describe my latest photo', 'Tag the beach photos', 'What c
 const REPLIES = [
   'Done. I wrote a short description and three tags, ready for you to review.',
   'Found 12 photos. 9 are already described, 3 are waiting for you.',
-  'Two components were added and one variant was vetoed since Monday.',
+  'Two components were added and one variant was retired since Monday.',
 ];
 
 let nextId = 1;
@@ -89,7 +89,7 @@ export function Assistant() {
             key={m.id}
             className={
               m.from === 'me'
-                ? 'max-w-[85%] self-end rounded-apds bg-acc px-3.5 py-2 text-sm text-acc-fg'
+                ? 'max-w-[85%] self-end rounded-apds bg-acc-solid px-3.5 py-2 text-sm text-acc-fg'
                 : 'max-w-[85%] self-start rounded-apds border border-line bg-panel px-3.5 py-2 text-sm'
             }
           >

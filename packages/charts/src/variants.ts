@@ -2,10 +2,10 @@
  * variants.ts: the catalogue of every chart variant, each with a name and a short note.
  *
  * Context: APDS documents each component in several variants (for example the line and area
- * forms of a chart, or a compact and a full perf panel). The wiki and the vetoes review pages
- * list them so the owner can approve or reject each one. This file is that list for @apds/charts.
+ * forms of a chart, or a compact and a full perf panel). The wiki
+ * lists them. This file is that list for @apds/charts.
  * What it implements: VariantMeta (id, component name, variant name, a one-line note and a render
- * function) and the variants array itself. Each render returns a demo from demos.tsx.
+ * function) and the variants array itself. Each render returns a demo from componentDemos.tsx.
  * Gotcha: a new chart variant needs an entry here, or it will be missing from the wiki and the
  * review pages. Keep the ids unique, since other pages link to them.
  */
@@ -17,11 +17,12 @@ import {
   EditorDemo,
   ForceDemo,
   HeatDemo,
+  MapDemo,
   PerfDemo,
   QualityDemo,
   StatsDemo,
   XYDemo,
-} from './demos';
+} from './demos/componentDemos';
 
 export interface VariantMeta {
   id: string;
@@ -94,6 +95,13 @@ export const variants: VariantMeta[] = [
     name: 'Dots 7x24',
     note: 'Area-scaled dots: reads without colour, good for print and forced colours.',
     render: () => h(HeatDemo, { variant: 'dots' }),
+  },
+  {
+    id: 'map-2d',
+    component: 'Map2D',
+    name: 'Choropleth',
+    note: 'Flat regions shaded by value, keyboard focus per region, table twin.',
+    render: () => h(MapDemo),
   },
   {
     id: 'stat-tiles',

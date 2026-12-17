@@ -1,3 +1,15 @@
+/**
+ * blueFilter.ts: the rules of the blue-light filter, with no DOM and no React.
+ *
+ * Context: the yellow filter (BlueLightFilter.tsx) warms the screen for people who read late. Its
+ * settings can be manual, or automatic between a start and an end time. This file decides how strong
+ * the overlay is at any moment, so the rules can be tested with plain numbers.
+ * What it implements: BlueFilter (automatic, manual on or off, start and end times, strength),
+ * DEFAULT_FILTER, parseTime ("HH:MM" to minutes), normalizeFilter (repairs saved data), and
+ * filterOpacity (the overlay opacity now, scaled to MAX_OPACITY, which is 0.6 at most).
+ * Gotcha: the window can cross midnight (for example 22:00 to 06:00), so the check must handle an end
+ * time earlier than the start time.
+ */
 /** Yellow light filter: pure logic. The overlay opacity never exceeds MAX_OPACITY. */
 export const MAX_OPACITY = 0.6;
 

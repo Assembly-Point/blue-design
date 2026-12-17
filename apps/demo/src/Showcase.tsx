@@ -1,4 +1,5 @@
 import { announce, type Level, toasts } from '@apds/feedback';
+import { TimescaleControl } from '@apds/tokens';
 import {
   BackdropControls,
   Button,
@@ -23,7 +24,10 @@ import {
 import { lazy, type ReactNode, Suspense, useState } from 'react';
 import { AdaptiveSection } from './AdaptiveSection';
 import { FilesDemo } from './FilesDemo';
+import { FuzzyDemo, ScrollbarDemo, ShareCardDemo, UndoDemo } from './FeatureDemos';
+import { DataDialogsDemo, DebugLogDemo, KbdHighlightDemo, LegendDemo } from './PackageDemos';
 import { PromptDemo } from './PromptDemo';
+import { CopyDemo, ListeningOrbDemo, SliderSwitchDemo, VvdIconDemo } from './UiBasicsDemo';
 
 const Spinner3D = lazy(() => import('./Spinner3D'));
 
@@ -70,6 +74,7 @@ export function Showcase() {
       </h1>
 
       <Section title="Spinners" wide>
+        <TimescaleControl />
         <SpinnerGallery />
       </Section>
 
@@ -129,6 +134,38 @@ export function Showcase() {
 
       <Section title="Files (drag and drop, import, link, convert)">
         <FilesDemo />
+      </Section>
+
+      <Section title="Slider and Switch">
+        <SliderSwitchDemo />
+      </Section>
+
+      <Section title="Listening orb">
+        <ListeningOrbDemo />
+      </Section>
+
+      <Section title="VVD icons" wide>
+        <VvdIconDemo />
+      </Section>
+
+      <Section title="Copy to clipboard">
+        <CopyDemo />
+      </Section>
+
+      <Section title="Shortcut keys and highlighted matches">
+        <KbdHighlightDemo />
+      </Section>
+
+      <Section title="Chart legend and markers">
+        <LegendDemo />
+      </Section>
+
+      <Section title="Debug log" wide>
+        <DebugLogDemo />
+      </Section>
+
+      <Section title="Export and delete all data">
+        <DataDialogsDemo />
       </Section>
 
       <Section title="Notifications">
@@ -263,6 +300,22 @@ export function Showcase() {
 
       <Section title="Adaptive performance" wide>
         <AdaptiveSection />
+      </Section>
+
+      <Section title="Link preview (share card)" wide>
+        <ShareCardDemo />
+      </Section>
+
+      <Section title="Themed scrollbars" wide>
+        <ScrollbarDemo />
+      </Section>
+
+      <Section title="Fuzzy search">
+        <FuzzyDemo />
+      </Section>
+
+      <Section title="Undo a delete">
+        <UndoDemo />
       </Section>
     </div>
   );

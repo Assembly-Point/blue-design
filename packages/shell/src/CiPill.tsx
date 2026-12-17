@@ -1,3 +1,14 @@
+/**
+ * CiPill.tsx: a small status pill that shows the latest build or CI run of the app.
+ *
+ * Context: APDS apps are deployed by GitHub Actions. The pill sits in the app chrome (usually near
+ * the version) so a developer or the owner can see at a glance whether the newest build is queued,
+ * running, done or failed, and roughly how long is left.
+ * What it implements: useCiRun polls the app's CI fetcher every 10 seconds, but only while a run is
+ * queued or running; when idle it checks once and rests. CiPill renders the status icon, a progress
+ * bar and an estimated time left, using the math in ci-progress.ts.
+ * Gotcha: the fetcher is injected, so the pill makes no network call on its own and stays testable.
+ */
 import { CheckCircle2, CircleDashed, Loader2, RefreshCw, XCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { type MsgKey, useT } from './catalog';

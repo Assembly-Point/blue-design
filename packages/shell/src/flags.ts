@@ -1,3 +1,14 @@
+/**
+ * flags.ts: the app's feature switches (experimental features and developer tools), kept in the browser.
+ *
+ * Context: some features are not ready for everyone. The Experimental and Debug sections of Settings
+ * let a person turn them on for themselves, and the app reads the same switches to decide what to show.
+ * What it implements: Flags (experimental and developer, both off by default), getFlags (the current
+ * values), setFlag (changes one switch, saves it in versioned storage and tells every listener) and
+ * useFlags (a React hook that re-renders when a switch changes).
+ * Gotcha: the switches are local to this browser. They are never sent to the server, so a flag
+ * cannot be used to hide something from the server side.
+ */
 import { useCallback, useSyncExternalStore } from 'react';
 import { loadVersioned, saveVersioned } from './storage';
 

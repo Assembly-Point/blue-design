@@ -5,6 +5,7 @@
  * MAX_VOTES_PER_VOTER caps how many items one voter can support, so no one can flood the list.
  * ensureSeeded fills the table with the starting items the first time, and listRoadmap returns them with the vote counts for the caller.
  * setVote and setStatus make the two changes: a person toggles a vote, and an admin moves an item between todo, doing and done.
+ * Never trust a voter id sent by the client in a header: that was the Blue List flaw (anyone could pick any id). The id is the signed-in user, or a server-issued cookie.
  */
 
 import seed from '../../../../site/roadmap.json';

@@ -1,6 +1,6 @@
 import type { Item } from '@apds/core/schemas';
-import { Button, cn, Input } from '@apds/ui';
-import { useQuery } from '@tanstack/react-query';
+import { useSyncedQuery } from '@apds/system-client';
+import { Button, cn, Input, useFlip } from '@apds/ui';
 import {
   CheckCircle2,
   Circle,
@@ -16,19 +16,19 @@ import {
   X,
 } from 'lucide-react';
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { SaveBackup } from './SaveBackup';
 import { itemsStore, useItems } from './store';
 import { UndoQueue } from './undoQueue';
 
 function useServerSync() {
-  // TanStack Query owns the pull; the store owns the data and the queued changes.
-  return useQuery({
-    queryKey: ['items-sync'],
-    queryFn: async () => {
-      await itemsStore.getState().refresh();
-      return Date.now();
-    },
-    refetchInterval: 15_000,
-  });
+  // Query owns the server list, the sync store owns queued changes; useSyncedQuery merges them.
+  const synced = useSyncedQuery(itemsStore, ['items']);
+  const { refetch } = synced;
+  useEffect(() => {
+    const t = setInterval(() => void refetch(), 15_000);
+    return () => clearInterval(t);
+  }, [refetch]);
+  return synced;
 }
 
 function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void }) {
@@ -68,7 +68,7 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
   };
 
   return (
-    <li className="flex items-center gap-2 border-b border-line py-2">
+    <li data-flip-id={item.id} className="flex items-center gap-2 border-b border-line py-2">
       <Button
         variant="ghost"
         className="px-1.5"
@@ -172,6 +172,9 @@ export function SyncDemo() {
     .filter((i) => !hidden.has(i.id))
     .sort((a, b) => a.updatedAt - b.updatedAt);
 
+  const listRef = useRef<HTMLUListElement>(null);
+  useFlip(listRef);
+
   // Leaving the page commits the deletes still waiting for an undo.
   useEffect(() => {
     const q = undo.current;
@@ -243,6 +246,8 @@ export function SyncDemo() {
         {lastError && <span className="text-bad">{lastError}</span>}
       </div>
 
+      <SaveBackup />
+
       <form onSubmit={submit} className="flex flex-wrap items-start gap-2 sm:flex-nowrap">
         <Input
           className="flex-1"
@@ -268,7 +273,7 @@ export function SyncDemo() {
       {list.length === 0 ? (
         <p className="text-mute">Nothing yet. Add an item, then try going offline.</p>
       ) : (
-        <ul className="m-0 list-none p-0">
+        <ul ref={listRef} className="relative m-0 list-none p-0">
           {list.map((item) => (
             <Row key={item.id} item={item} onDelete={requestDelete} />
           ))}

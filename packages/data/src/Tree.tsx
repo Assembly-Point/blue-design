@@ -1,3 +1,16 @@
+/**
+ * Tree.tsx: an outline tree of nested items, with drag to reorder and show/hide/lock per node.
+ *
+ * Context: the layers or outline panel of an APDS app, such as the list of parts in a scene or the
+ * sections of a page. It is in @apds/data because it edits a list of records, like the tables.
+ * What it implements: Tree renders the visible rows from tree-model.ts (with indentation, expand
+ * and collapse, and a breadcrumb), supports drag and drop before, after or inside another node
+ * (moveNode), and has eye and lock toggles. Hiding or locking a node also marks its children as
+ * inherited, so the state shows through the whole branch.
+ * Why separate the model: the tree rules (children, ancestors, visible rows, moves) are pure
+ * functions in tree-model.ts, so they are tested without rendering.
+ * Gotcha: the component reports the new node list through onChange and stores nothing itself.
+ */
 import {
   ChevronDown,
   ChevronRight,
