@@ -239,7 +239,14 @@ registerKey({
   label: 'Notifications inbox',
   fallback: null,
   format: 'json',
-  legacyKeys: ['apds.inbox'],
+});
+registerKey({
+  key: 'apds.inbox',
+  version: 1,
+  label: 'Notifications inbox (older key)',
+  fallback: null,
+  format: 'json',
+  exportable: false,
 });
 
 /** Shared app-wide store, persisted in localStorage when available. */

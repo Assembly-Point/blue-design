@@ -1,11 +1,11 @@
 /**
- * variants.tsx: the onboarding tour's design options (clickable dots, step rail) for the gallery
+ * variants.tsx: the onboarding tour's design options (clickable dots, first-run flow) for the gallery
  *
  * Context: the team compares the tour's looks in the gallery. The
  * gallery needs a short sample tour to show each look, so this file holds three sample steps (welcome,
  * pick a look, done) and renders the tour with them.
  * What it implements: the sample steps, and one VariantMeta per look: dots on top that jump to any
- * step, and a labelled step rail beside the content for desktop. Both pass no-op skip and finish
+ * step, and the first-run flow. Both pass no-op skip and finish
  * handlers, so the gallery never changes saved progress.
  * Gotcha: the sample steps are English text only, so this demo is not a translation check.
  */
@@ -26,13 +26,6 @@ export const onboardingVariants: VariantMeta[] = [
     name: 'Clickable dots',
     note: 'Dots on top, each jumps to its step; ?step= in the URL.',
     render: () => <Onboarding steps={steps} onSkip={() => undefined} onFinish={() => undefined} />,
-  },
-  {
-    id: 'onboarding-rail',
-    component: 'Onboarding',
-    name: 'Step rail',
-    note: 'Labelled steps beside the content; desktop-first.',
-    render: () => <Onboarding steps={steps} layout="rail" onFinish={() => undefined} />,
   },
   {
     id: 'onboarding-flow',

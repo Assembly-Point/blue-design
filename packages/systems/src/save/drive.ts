@@ -1,3 +1,15 @@
+/**
+ * drive.ts: the Google Drive save target, with the rules for not overwriting someone else's edits
+ *
+ * Context: a document kept in Google Drive can also be edited elsewhere (another device, the Drive web
+ * app). The app must never silently overwrite a newer remote edit, and must never drop its own local
+ * edits. The rules for that decision live here, separate from the network calls, so they can be tested.
+ * What it implements: DRIVE_SCOPE is the one permission requested (drive.file). DriveApi is the thin port
+ * over the Drive calls the target needs, so tests and the demo run with no network (the real one is in
+ * drive-api.ts). planDrive() decides, for each save, whether to create the file, update it, or copy the
+ * newer remote version aside and then write ours. planDriveSave() makes that decision. createDriveTarget() wraps all of this as a SaveTarget.
+ * Gotcha: a remote file newer than the last known sync is kept as a dated copy, never thrown away.
+ */
 import { NeedsAccessError, type RemoteRevision, type SaveDoc, type SaveTarget } from './types';
 
 /** drive.file only: the app sees just the files it created or the user opened with it. */

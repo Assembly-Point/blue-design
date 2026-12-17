@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./src/storage-keys.ts"
   ],
   "exports": {
     ".": "./src/index.ts",

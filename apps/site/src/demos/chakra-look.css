@@ -171,3 +171,99 @@
 .chakra-switch[aria-checked="true"]::after {
   transform: translateX(16px);
 }
+
+/* More comparisons: tabs, alert, table, progress */
+.chakra-x-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--chakra-border);
+}
+.chakra-x-tabs button {
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chakra-x-tabs button:hover {
+  background: var(--chakra-hover);
+}
+.chakra-x-tabs button[aria-selected="true"] {
+  color: var(--chakra-primary);
+  border-bottom-color: var(--chakra-primary);
+}
+.chakra-x-tabs button:focus-visible {
+  outline: 3px solid light-dark(rgba(66, 153, 225, 0.6), rgba(144, 205, 244, 0.6));
+  outline-offset: -3px;
+}
+.chakra-x-panel {
+  padding: 16px;
+}
+.chakra-x-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: light-dark(#fed7d7, rgba(254, 178, 178, 0.16));
+  color: light-dark(#1a202c, #fed7d7);
+}
+.chakra-x-alert button {
+  margin-left: auto;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.chakra-x-alert button:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+.chakra-x-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.chakra-x-table th {
+  padding: 12px 24px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: light-dark(#4a5568, #a0aec0);
+  border-bottom: 1px solid var(--chakra-border);
+}
+.chakra-x-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--chakra-border);
+}
+.chakra-x-table td[data-n],
+.chakra-x-table th[data-n] {
+  text-align: right;
+}
+.chakra-x-table tbody tr:hover {
+  background: var(--chakra-hover);
+}
+.chakra-x-bar {
+  height: 12px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: light-dark(#edf2f7, #2d3748);
+}
+.chakra-x-bar span {
+  display: block;
+  height: 100%;
+  background: var(--chakra-primary);
+  transition: width 0.3s;
+}
+.chakra-x-bar-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
