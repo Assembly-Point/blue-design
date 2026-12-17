@@ -34,8 +34,8 @@ export function Dialog({ open, onClose, title, children, footer, className }: Di
         if (e.target === ref.current) onClose();
       }}
       className={cn(
-        'm-auto w-[min(32rem,92vw)] rounded-apds border border-line bg-panel p-0 text-fg shadow-2xl',
-        'apds-dialog',
+        'm-auto w-[min(32rem,92vw)] rounded-apds p-0 text-fg',
+        'apds-dialog apds-glass-surface',
         className,
       )}
     >

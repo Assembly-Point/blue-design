@@ -79,7 +79,7 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
           id={listId}
           role="menu"
           className={cn(
-            'absolute z-40 mt-1 min-w-48 list-none rounded-apds border border-line bg-panel p-1 shadow-lg',
+            'apds-glass-surface absolute z-40 mt-1 min-w-48 list-none rounded-apds p-1',
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >

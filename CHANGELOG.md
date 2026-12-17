@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Dialogs and menus are now liquid glass, and keyboard focus draws a soft pearl halo on every control.
+  fr: Les boîtes de dialogue et les menus sont en verre liquide, et le focus au clavier dessine un halo nacré sur chaque contrôle.
 - Spinners now react to your cursor (follow, avoid, move toward, circle around, tilt, grow) and pop with sparkles and a new colour when you tap or click them.
   fr: Les indicateurs de chargement réagissent au curseur (suivre, fuir, s’approcher, tourner autour, s’incliner, grossir) et éclatent en étincelles avec une nouvelle couleur au toucher ou au clic.
 - Add 23 animated, colourful loading spinners (comet ring, atom, helix, radar, chomper and more) in rainbow, accent and mono tones, shown on the Elements page and used by loading buttons.

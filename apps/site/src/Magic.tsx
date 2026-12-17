@@ -1,5 +1,5 @@
-import { Button, Glass, Input, sparkleBurst } from '@apds/ui';
-import { Check, Mic, MicOff, Save, Sparkles, Wand2 } from 'lucide-react';
+import { Button, Dialog, Dropdown, Glass, Input, sparkleBurst } from '@apds/ui';
+import { Check, Copy, Mic, MicOff, Save, Share2, Sparkles, Trash2, Wand2 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 
 const H2 = ({ children }: { children: ReactNode }) => (
@@ -34,12 +34,12 @@ const NEXT: { name: string; text: string; built: boolean }[] = [
   {
     name: 'Glass dialogs and menus',
     text: 'Popups become liquid glass over a softly blurred page.',
-    built: false,
+    built: true,
   },
   {
     name: 'Pearl focus ring',
-    text: 'Keyboard focus draws the magic outline on every control.',
-    built: false,
+    text: 'Keyboard focus draws a soft pearl halo on every control.',
+    built: true,
   },
   { name: 'Listening orb', text: 'A pearl orb that breathes with your voice.', built: false },
 ];
@@ -47,11 +47,12 @@ const NEXT: { name: string; text: string; built: boolean }[] = [
 export function Magic() {
   const [listening, setListening] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [dialog, setDialog] = useState(false);
 
   return (
     <>
       <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">Magic</h1>
-      <p className="m-0 mb-2 text-[17px] text-mute">
+      <p className="m-0 mb-2 text-[1.0625rem] text-mute">
         Where our UIs are going: clean, minimal, pearlescent, with a little glimmer. Everything here
         is live.
       </p>
@@ -159,6 +160,65 @@ export function Magic() {
           {saved ? 'Saved' : 'Save'}
         </Button>
       </Stage>
+
+      <H2>Glass popups and pearl focus</H2>
+      <Note>Dialogs and menus are liquid glass. Press Tab: focus is a soft pearl halo.</Note>
+      <Stage className="flex flex-wrap items-center gap-3">
+        <Button
+          variant="primary"
+          icon={<Sparkles className="size-4" />}
+          onClick={() => setDialog(true)}
+        >
+          Open a glass dialog
+        </Button>
+        <Dropdown
+          label="Menu"
+          icon={<Share2 className="size-4" />}
+          items={[
+            {
+              id: 'copy',
+              label: 'Copy link',
+              icon: <Copy className="size-4" />,
+              onSelect: () => {},
+            },
+            {
+              id: 'share',
+              label: 'Share',
+              icon: <Share2 className="size-4" />,
+              onSelect: () => {},
+            },
+            {
+              id: 'del',
+              label: 'Delete',
+              icon: <Trash2 className="size-4" />,
+              danger: true,
+              onSelect: () => {},
+            },
+          ]}
+        />
+        <Input className="min-w-48 flex-1" label="Press Tab to here" placeholder="Focus me" />
+      </Stage>
+      <Dialog
+        open={dialog}
+        onClose={() => setDialog(false)}
+        title="Photo metadata"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setDialog(false)}>
+              Later
+            </Button>
+            <Button
+              variant="pearl"
+              icon={<Check className="size-4" />}
+              onClick={() => setDialog(false)}
+            >
+              Review
+            </Button>
+          </>
+        }
+      >
+        <p className="m-0 text-sm text-mute">12 photos described. 3 waiting for you.</p>
+      </Dialog>
 
       <H2>What is coming</H2>
       <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
