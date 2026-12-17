@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-17
+- Shared links to Builder and Vetos now show a proper card (title, description, image); the 404 "did you mean" guide is now one shared component, and every "done" roadmap item must have a package, demo route and test.
+  fr: Les liens partagés vers Builder et Vetos affichent maintenant une vraie carte (titre, description, image); le guide 404 « Vouliez-vous dire » est un composant partagé, et chaque élément « terminé » de la feuille de route doit avoir un paquet, une route de démo et un test.
 - Dev servers have a Live / Stable toggle (top right, `?stable=1`): Stable freezes hot reload and hides broken builds until you click Refresh.
   fr: Les serveurs de dev ont un bouton Direct / Stable (en haut à droite, `?stable=1`) : Stable fige le rechargement à chaud et masque les builds cassés jusqu’à ce que vous cliquiez sur Actualiser.
 - Vetos now shows one design at a time with a short explanation, big Keep, Veto and Maybe buttons that stay in view, and moves to the next undecided one; display options are in a Display popup and comments are optional.

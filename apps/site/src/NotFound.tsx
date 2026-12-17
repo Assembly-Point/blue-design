@@ -1,33 +1,22 @@
-import { rank } from '@apds/commands';
+import { SmartNotFound } from '@apds/shell';
 import { Button } from '@apds/ui';
 import { Link, useRouterState } from '@tanstack/react-router';
-import { Compass } from 'lucide-react';
 import { NAV } from './nav';
 
-/** A 404 that guides: it guesses the page you meant, then lists every page. */
+/** The shared guiding 404, fed with this site's pages. */
 export function NotFound() {
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const wanted = path.replace(/^\/+/, '');
-  const guesses = wanted ? rank(NAV, wanted, (n) => n.label).slice(0, 3) : [];
-  const list = guesses.length ? guesses.map((g) => g.item) : NAV;
-
   return (
-    <div className="flex flex-col items-start gap-4">
-      <Compass className="size-10 text-acc" aria-hidden />
-      <h1 className="m-0 text-3xl font-bold tracking-tight">This page does not exist</h1>
-      <p className="m-0 text-mute">
-        Nothing at <code className="rounded bg-panel px-1.5 py-0.5">/{wanted}</code>.
-        {guesses.length > 0 ? ' Did you mean:' : ' Try one of these:'}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {list.map(({ to, label, Icon }) => (
-          <Link key={to} to={to} className="no-underline">
-            <Button variant="primary" icon={<Icon className="size-4" />}>
-              {label}
-            </Button>
-          </Link>
-        ))}
-      </div>
-    </div>
+    <SmartNotFound
+      path={path}
+      routes={NAV}
+      renderLink={({ to, label, Icon }) => (
+        <Link to={to} className="no-underline">
+          <Button variant="primary" icon={<Icon className="size-4" />}>
+            {label}
+          </Button>
+        </Link>
+      )}
+    />
   );
 }
