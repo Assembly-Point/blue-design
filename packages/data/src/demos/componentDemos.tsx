@@ -13,6 +13,7 @@ import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import type { BoardItem } from '../board-model';
 import { Calendar } from '../Calendar';
+import { CardGrid } from '../CardGrid';
 import { useDataT } from '../catalog';
 import { DataTable } from '../DataTable';
 import { createWorld, defineEntity, flatten, useQuery } from '../entity';
@@ -212,4 +213,23 @@ export function KanbanDemo({ variant }: { variant: 'lanes' | 'tabs' }) {
 export function CalendarDemo() {
   const b = useBoardItems();
   return <Calendar items={b.items} initial="2026-12-17" />;
+}
+
+export function CardGridDemo({ n = 12 }: { n?: number }) {
+  const label = useDataT();
+  const columns = useMemo(() => taskColumns(label), [label]);
+  const t = useTaskWorld(n);
+  const [picked, setPicked] = useState<string[]>([]);
+  return (
+    <CardGrid
+      id="demo-cards"
+      rows={t.rows}
+      columns={columns}
+      rowId={(r) => r.id}
+      urlSync={false}
+      selectable
+      onSelectionChange={setPicked}
+      onOpen={(r) => setPicked([r.id])}
+    />
+  );
 }

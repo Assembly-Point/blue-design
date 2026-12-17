@@ -13,12 +13,14 @@ import { Button } from '@apds/ui';
 import { ChevronRight, ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { usePagesT } from './catalog.pages';
-import { type RoadmapItem, type RoadmapStatus, useRoadmap } from './data';
+import { type RoadmapItem, type RoadmapStatus, roadmapTitle, useRoadmap } from './data';
 import { useSiteT } from './i18n';
+import { useLang } from './useLang';
 
 /** A task. A leaf has a status; a parent is the sum of its children. Lives in site/roadmap.json as `c`. */
 interface Task {
   t: string;
+  fr?: string;
   s?: RoadmapStatus;
   c?: Task[];
 }
@@ -107,6 +109,8 @@ function Row({
   toggle: (id: string) => void;
 }) {
   const n = count(task, fallback);
+  const lang = useLang();
+  const title = roadmapTitle(task, lang);
   const pad = { paddingLeft: `${depth * 1.25}rem` };
   if (!task.c?.length) {
     const s = task.s ?? fallback;
@@ -117,7 +121,7 @@ function Row({
       >
         <span className="w-4 shrink-0" />
         <span className={`mt-px w-14 shrink-0 text-xs ${COLOR[s]}`}>{s}</span>
-        <span className="min-w-0 flex-1">{task.t}</span>
+        <span className="min-w-0 flex-1">{title}</span>
       </li>
     );
   }
@@ -136,10 +140,10 @@ function Row({
           className={`size-4 shrink-0 transition-transform ${isOpen ? 'rotate-90' : ''}`}
         />
         <span className={`min-w-0 flex-1 basis-48 ${depth === 0 ? 'font-medium' : 'text-sm'}`}>
-          {task.t}
+          {title}
         </span>
         <span className="flex basis-full items-center gap-2.5 pl-[1.625rem] sm:basis-64 sm:pl-0">
-          <Bar n={n} label={task.t} />
+          <Bar n={n} label={title} />
           <span className="w-9 shrink-0 text-right text-xs tabular-nums text-mute">{pct(n)}%</span>
           <span className="w-12 shrink-0 text-right text-xs tabular-nums text-mute">
             {n.done}/{n.total}
@@ -165,7 +169,7 @@ function Row({
   );
 }
 
-const asTask = (i: Item): Task => ({ t: i.t, s: i.s, c: i.c });
+const asTask = (i: Item): Task => ({ t: i.t, fr: i.fr, s: i.s, c: i.c });
 
 function initialOpen(): Set<string> {
   const v = new URLSearchParams(window.location.search).get('open');
