@@ -13,10 +13,12 @@ import { appLog, DebugLog, DeleteAllDialog, ExportAllDialog } from '@apds/shell'
 import { Button, Input } from '@apds/ui';
 import { Download, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { useDemosT } from './catalog.demos';
 
 const WORDS = ['Open the command palette', 'Rename the selected item', 'Toggle dark mode'];
 
 export function KbdHighlightDemo() {
+  const t = useDemosT();
   const [query, setQuery] = useState('rnm');
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
@@ -25,7 +27,11 @@ export function KbdHighlightDemo() {
         <Kbd combo="mod+shift+z" />
         <Kbd combo="alt+enter" />
       </div>
-      <Input label="Fuzzy query" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <Input
+        label={t('Demo.Package.Fuzzy.Query.Label')}
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
       <ul className="m-0 list-none p-0">
         {WORDS.map((w) => {
           const m = fuzzyMatch(query, w);
@@ -47,6 +53,7 @@ const SERIES: LegendItem[] = [
 ];
 
 export function LegendDemo() {
+  const t = useDemosT();
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   return (
     <div className="flex flex-col gap-3">
@@ -65,22 +72,28 @@ export function LegendDemo() {
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <MarkerGlyph key={i} index={i} color="currentColor" size={16} />
         ))}
-        <BatteryLeaf size={20} aria-label="Economy mode icon" />
+        <BatteryLeaf size={20} aria-label={t('Demo.Package.Economy.Icon.Label')} />
       </div>
     </div>
   );
 }
 
 export function DebugLogDemo() {
+  const t = useDemosT();
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button onClick={() => appLog.add('info', 'demo', 'Something happened')}>Add info</Button>
-        <Button onClick={() => appLog.add('warn', 'demo', 'Careful, this looks odd')}>
-          Add warning
+        <Button onClick={() => appLog.add('info', 'demo', t('Demo.Package.Log.Info.Entry'))}>
+          {t('Demo.Package.Log.Info.Action')}
         </Button>
-        <Button variant="danger" onClick={() => appLog.add('error', 'demo', 'It broke')}>
-          Add error
+        <Button onClick={() => appLog.add('warn', 'demo', t('Demo.Package.Log.Warn.Entry'))}>
+          {t('Demo.Package.Log.Warn.Action')}
+        </Button>
+        <Button
+          variant="danger"
+          onClick={() => appLog.add('error', 'demo', t('Demo.Package.Log.Error.Entry'))}
+        >
+          {t('Demo.Package.Log.Error.Action')}
         </Button>
       </div>
       <DebugLog context={{ app: 'demo' }} />
@@ -94,14 +107,15 @@ const SOURCES = [
 const TARGETS = { databases: [], localKeyPrefixes: ['apds-demo-throwaway-'] } as const;
 
 export function DataDialogsDemo() {
+  const t = useDemosT();
   const [open, setOpen] = useState<'export' | 'delete' | null>(null);
   return (
     <>
       <Button icon={<Download size={16} />} onClick={() => setOpen('export')}>
-        Export all data
+        {t('Demo.Package.Data.Export.Action')}
       </Button>
       <Button variant="danger" icon={<Trash2 size={16} />} onClick={() => setOpen('delete')}>
-        Delete all data
+        {t('Demo.Package.Data.Delete.Action')}
       </Button>
       <ExportAllDialog
         open={open === 'export'}

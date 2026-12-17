@@ -35,6 +35,7 @@ import {
   UndoToolbar,
   useHistory,
 } from '../HistoryUI';
+import { useCommandsT } from '../i18n';
 import {
   itemsFromRegistry,
   type MenuItem,
@@ -129,6 +130,7 @@ const Target = ({ children, ...rest }: React.HTMLAttributes<HTMLDivElement>) => 
 );
 
 export function DemoContextMenu({ kind }: { kind: 'floating' | 'sheet' | 'kebab' }) {
+  const t = useCommandsT();
   const { registry, map, last } = useDemo();
   const ctx = useContextMenu();
   const items: MenuItem[] = menuIds().length
@@ -151,7 +153,7 @@ export function DemoContextMenu({ kind }: { kind: 'floating' | 'sheet' | 'kebab'
           <KebabMenu items={items} />
         </div>
       ) : (
-        <Target {...ctx.props}>Right-click here, or long-press on touch</Target>
+        <Target {...ctx.props}>{t('Commands.Demo.ContextMenu.Target.Description')}</Target>
       )}
       {kind === 'floating' && (
         <FloatingMenu
