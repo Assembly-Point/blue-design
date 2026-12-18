@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { DOCK_CHROME_PX, graphSplit, MIN_DOCK_PX } from './canvasHeight';
+import {
+  DOCK_CHROME_PX,
+  dockStartsCollapsed,
+  graphSplit,
+  MIN_DOCK_PX,
+  SHEET_BELOW_PX,
+} from './canvasHeight';
+
+describe('dockStartsCollapsed', () => {
+  it('collapses the dock below the sheet height and keeps it open at or above', () => {
+    expect(dockStartsCollapsed(SHEET_BELOW_PX - 1)).toBe(true);
+    expect(dockStartsCollapsed(SHEET_BELOW_PX)).toBe(false);
+  });
+});
 
 describe('graphSplit', () => {
   it('gives the dock at least its minimum body on a short space', () => {

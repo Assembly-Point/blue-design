@@ -17,7 +17,13 @@ import { registerKey } from '@blue-design/core/storage';
 import { SplitPane } from '@blue-design/ui';
 import { useMemo, useRef, useState } from 'react';
 import { Ds } from '../farm/xray';
-import { DOCK_CHROME_PX, MIN_DOCK_PX, useGraphSplit } from './canvasHeight';
+import {
+  DOCK_CHROME_PX,
+  MIN_DOCK_PX,
+  STRIP_PX,
+  useGraphSplit,
+  useShortViewport,
+} from './canvasHeight';
 import { useFieldT } from './catalog.field';
 import { type SampleKey, sampleGraph } from './graphSample';
 import { PerfReadout } from './PerfReadout';
@@ -124,7 +130,11 @@ export function GraphDemo() {
   const maxDockSplit = Math.floor(
     ((split.total - MIN_DOCK_PX - DOCK_CHROME_PX) / split.total) * 100,
   );
-  const height = split.canvas;
+  // Short viewports (under SHEET_BELOW_PX tall): the dock is the phone strip, and a tab opens a sheet.
+  const shortViewport = useShortViewport();
+  const shortDesk = !narrow && shortViewport;
+  const sheetMode = narrow || shortDesk;
+  const height = shortDesk ? split.total - STRIP_PX : split.canvas;
   const canvas = (
     <div className="h-full max-h-full overflow-auto">
       <Ds name="NodeEditor">
@@ -165,7 +175,11 @@ export function GraphDemo() {
         past={past}
         onRestore={(index) => setRestore((r) => ({ index, nonce: (r?.nonce ?? 0) + 1 }))}
         onFocusNode={(id) => setFocus((f) => ({ id, nonce: (f?.nonce ?? 0) + 1 }))}
-        sheet={narrow ? { open: dockOpen, onOpenChange: setDockOpen } : undefined}
+        sheet={
+          sheetMode
+            ? { open: dockOpen, onOpenChange: setDockOpen, maxPx: shortDesk ? height : undefined }
+            : undefined
+        }
       />
     </Ds>
   );
@@ -250,8 +264,11 @@ export function GraphDemo() {
         ref={graphRef}
         className="flex flex-col overflow-hidden rounded-blue-design border border-line"
       >
-        {narrow ? (
-          <div className="relative flex flex-col">
+        {sheetMode ? (
+          <div
+            className="relative flex flex-col"
+            style={shortDesk ? { height: split.total } : undefined}
+          >
             {canvas}
             {panel}
           </div>

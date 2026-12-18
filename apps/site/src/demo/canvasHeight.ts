@@ -4,8 +4,30 @@ import { type RefObject, useCallback, useEffect, useState } from 'react';
 export const MIN_DOCK_PX = 160;
 /** Dock tab strip and divider, in px: the dock pane is this much taller than its body. */
 export const DOCK_CHROME_PX = 56;
+/** Top and bottom border of the graph frame, in px (1 px each). */
+const FRAME_BORDER_PX = 2;
 /** Canvas share of the space above the footer, before the user drags the divider. */
 const CANVAS_SHARE = 0.6;
+/** Below this viewport height, the dock starts collapsed and opens as a sheet over the canvas. */
+export const SHEET_BELOW_PX = 800;
+/** Collapsed dock: the tab strip alone, one 44 px tap row. */
+export const STRIP_PX = 44;
+
+/** True when the viewport is too short for a docked body beside a useful canvas. */
+export function dockStartsCollapsed(viewportPx: number): boolean {
+  return viewportPx < SHEET_BELOW_PX;
+}
+
+/** Follows the window height: true while the viewport is below SHEET_BELOW_PX. */
+export function useShortViewport(): boolean {
+  const [short, setShort] = useState(() => dockStartsCollapsed(window.innerHeight));
+  useEffect(() => {
+    const onResize = () => setShort(dockStartsCollapsed(window.innerHeight));
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return short;
+}
 
 export interface GraphSplit {
   /** Space above the footer that the graph gets, in px. */
@@ -29,7 +51,8 @@ function measureAvailable(el: HTMLElement): number {
   const main = el.closest('main');
   if (!main) return window.innerHeight;
   const top = el.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop;
-  return main.clientHeight - top;
+  // The frame's own top and bottom border sit outside the split, so they come off the room too.
+  return main.clientHeight - top - FRAME_BORDER_PX;
 }
 
 /** Graph split that follows the room above the footer, on window resize and when the page re-lays out. */
