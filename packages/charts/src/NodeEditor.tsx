@@ -139,7 +139,7 @@ export function NodeEditor({
   }
   const ringOf = (i: ValidationIssue | undefined) =>
     i ? (i.level === 'error' ? 'var(--ap-danger)' : 'var(--ap-warn)') : undefined;
-  const selNode = sel ? byId.get(sel) : undefined;
+  const selNode = sel.size === 1 ? byId.get([...sel][0] ?? '') : undefined;
   const colorOf = (n: GNode) => (tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--ap-text-muted)');
 
   const tryConnect = (from: PinRef, to: PinRef) => {
