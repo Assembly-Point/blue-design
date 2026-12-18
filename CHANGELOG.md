@@ -1,5 +1,8 @@
 # Changelog
 
+- Gantt bars can hold stages (for example dough, bake, pack): each stage fills its share of the bar, labelled inside it, with a legend under the chart.
+  fr: Les barres du Gantt peuvent contenir des étapes (par exemple pâte, cuisson, emballage) : chaque étape occupe sa part de la barre, est nommée à l’intérieur, avec une légende sous le graphique.
+
 - Data tables can show saved views as tabs (All, Margin under 70 %) with the row count on each tab. The chosen view stays in the page address, so a reload or a shared link opens the same tab. Arrow keys move between tabs and the tabs are 44 px tall on phones.
   fr: Les tableaux de données peuvent afficher des vues enregistrées en onglets (Toutes, Marge sous 70 %) avec le nombre de lignes sur chaque onglet. La vue choisie reste dans l'adresse de la page, donc un rechargement ou un lien partagé ouvre le même onglet. Les flèches passent d'un onglet à l'autre, et les onglets font 44 px de haut sur téléphone.
 - Right-click inside a popup now opens its menu in front of the popup, where it can be used, instead of behind it.

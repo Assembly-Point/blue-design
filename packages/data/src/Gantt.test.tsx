@@ -226,3 +226,40 @@ describe('Gantt keyboard rows', () => {
     expect(document.activeElement).toBe(design);
   });
 });
+
+describe('Gantt stage segments', () => {
+  const staged: GanttTask[] = [
+    {
+      id: 's',
+      title: 'Harvest',
+      start: '2026-01-05',
+      end: '2026-01-08',
+      segments: [
+        { title: 'Pick', start: '2026-01-05', end: '2026-01-05' },
+        { title: 'Wash', start: '2026-01-06', end: '2026-01-08', tone: 'ok' },
+      ],
+    },
+  ];
+
+  it('gives each stage a share of the bar equal to its share of the days', () => {
+    render(<Gantt tasks={staged} labels={labels} />);
+    const pick = screen.getAllByTitle('Pick')[0];
+    const wash = screen.getAllByTitle('Wash')[0];
+    expect(pick?.style.width).toBe('25%');
+    expect(pick?.style.left).toBe('0%');
+    expect(wash?.style.width).toBe('75%');
+    expect(wash?.style.left).toBe('25%');
+  });
+
+  it('lists each stage in a legend under the chart', () => {
+    render(<Gantt tasks={staged} labels={{ ...labels, legend: 'Stages' }} />);
+    const legend = screen.getByRole('list', { name: 'Stages' });
+    expect(legend.textContent).toContain('Pick');
+    expect(legend.textContent).toContain('Wash');
+  });
+
+  it('shows no legend when no task has stages', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    expect(screen.queryByRole('list', { name: 'Stages' })).toBeNull();
+  });
+});
