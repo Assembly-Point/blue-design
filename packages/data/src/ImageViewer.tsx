@@ -31,6 +31,7 @@ import { type KeyboardEvent, useEffect, useState } from 'react';
 import { useDataT } from './catalog';
 import {
   actualSizeZoom,
+  boxPercent,
   counterParts,
   FIT_STATE,
   type ImageLayer,
@@ -81,6 +82,7 @@ export function ImageViewer({
   const [view, setView] = useState<ImageViewState>(FIT_STATE);
   const [fittedWidth, setFittedWidth] = useState(0);
   const [naturalWidth, setNaturalWidth] = useState(0);
+  const [ratio, setRatio] = useState(4 / 3);
   const [showInfo, setShowInfo] = useState(false);
   const [playing, setPlaying] = useState(false);
   const boxes = visibleBoxes(layers, enabledLayers);
@@ -260,30 +262,33 @@ export function ImageViewer({
       <div className="relative flex h-[min(55vh,40rem)] w-full items-center justify-center overflow-hidden rounded-blue-design bg-bg">
         {current ? (
           <div
-            className="relative inline-block max-w-full transition-transform"
-            style={{ transform: `rotate(${view.rotation}deg) scale(${view.zoom})` }}
+            className="relative max-w-full transition-transform"
+            style={{
+              // Wrapper = picture box: width from the aspect ratio, so the boxes line up at any width.
+              width: `min(100%, calc(min(55vh, 40rem) * ${ratio}))`,
+              aspectRatio: `${ratio}`,
+              transform: `rotate(${view.rotation}deg) scale(${view.zoom})`,
+            }}
           >
             <img
               src={current.src}
               alt={current.alt}
               draggable={false}
               onLoad={(e) => {
-                setNaturalWidth(e.currentTarget.naturalWidth);
-                setFittedWidth(e.currentTarget.clientWidth);
+                const { naturalWidth: nw, naturalHeight: nh, clientWidth } = e.currentTarget;
+                setNaturalWidth(nw);
+                setFittedWidth(clientWidth);
+                // Viewbox-only SVGs report no natural size: keep the 4:3 default.
+                if (nw > 0 && nh > 0) setRatio(nw / nh);
               }}
-              className="block max-h-[min(55vh,40rem)] max-w-full"
+              className="absolute inset-0 size-full"
             />
             {boxes.map((box) => (
               <span
                 key={`${box.x},${box.y},${box.w},${box.h}`}
                 aria-hidden="true"
                 className="pointer-events-none absolute border-2 border-acc"
-                style={{
-                  left: `${box.x * 100}%`,
-                  top: `${box.y * 100}%`,
-                  width: `${box.w * 100}%`,
-                  height: `${box.h * 100}%`,
-                }}
+                style={boxPercent(box)}
               />
             ))}
           </div>

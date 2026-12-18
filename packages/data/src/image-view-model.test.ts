@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   actualSizeZoom,
+  boxPercent,
   clampViewZoom,
   counterParts,
   rotateBy,
@@ -96,5 +97,16 @@ describe('image viewer detection boxes', () => {
     expect(box?.y).toBeCloseTo(0.9);
     expect(box?.w).toBeCloseTo(0.1);
     expect(box?.h).toBeCloseTo(0.1);
+  });
+});
+
+describe('image viewer box placement', () => {
+  it('maps a box to percentages of the picture', () => {
+    expect(boxPercent({ x: 0.25, y: 0.5, w: 0.1, h: 0.2 })).toEqual({
+      left: '25%',
+      top: '50%',
+      width: '10%',
+      height: '20%',
+    });
   });
 });

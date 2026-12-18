@@ -2,6 +2,8 @@
 
 - Data tables can show saved views as tabs (All, Margin under 70 %) with the row count on each tab. The chosen view stays in the page address, so a reload or a shared link opens the same tab. Arrow keys move between tabs and the tabs are 44 px tall on phones.
   fr: Les tableaux de données peuvent afficher des vues enregistrées en onglets (Toutes, Marge sous 70 %) avec le nombre de lignes sur chaque onglet. La vue choisie reste dans l'adresse de la page, donc un rechargement ou un lien partagé ouvre le même onglet. Les flèches passent d'un onglet à l'autre, et les onglets font 44 px de haut sur téléphone.
+- The image viewer draws a box on the photo for each detection layer that is on (Visages, Choses, OCR), and the boxes stay on the objects when the window is resized.
+  fr: La visionneuse d'images dessine une case sur la photo pour chaque couche de détection activée (Visages, Choses, OCR), et les cases restent sur les objets quand la fenêtre change de taille.
 - Right-click inside a popup now opens its menu in front of the popup, where it can be used, instead of behind it.
   fr: Le clic droit dans une fenêtre contextuelle ouvre maintenant son menu devant la fenêtre, où il est utilisable, au lieu de derrière.
 - Mouse page: press and drag to draw, with smoothing (exponential, moving average, 1 Euro, lazy string), interpolation (linear, quadratic, Catmull-Rom), prediction (velocity, acceleration, browser), width by pressure or speed, an eraser, undo and redo, PNG export, live speed, event rate and line lag, and every setting saved on your device.

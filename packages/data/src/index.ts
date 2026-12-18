@@ -59,6 +59,7 @@ export { ImageViewer, type ImageViewerProps, type ViewerImage } from './ImageVie
 export { FieldControl, Inspector, type InspectorProps } from './Inspector';
 export {
   actualSizeZoom,
+  boxPercent,
   clampViewZoom,
   counterParts,
   FIT_STATE,

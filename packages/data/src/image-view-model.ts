@@ -84,6 +84,21 @@ export function clampBox(box: LayerBox): LayerBox | null {
   return w > 0 && h > 0 ? { x, y, w, h } : null;
 }
 
+/** CSS percentages that place a box over the picture, whatever size the picture is drawn at. */
+export function boxPercent(box: LayerBox): {
+  left: string;
+  top: string;
+  width: string;
+  height: string;
+} {
+  return {
+    left: `${box.x * 100}%`,
+    top: `${box.y * 100}%`,
+    width: `${box.w * 100}%`,
+    height: `${box.h * 100}%`,
+  };
+}
+
 /** Boxes of the layers that are on, in layer order, clamped to the picture. */
 export function visibleBoxes(
   layers: readonly ImageLayer[],

@@ -24,4 +24,7 @@ The image viewer draws each detection layer as boxes on the photo while its chec
   fr: La visionneuse d’images dessine chaque couche de détection en cadres sur la photo tant que sa case est cochée; les cadres suivent la photo quand on la tourne ou la zoome.
 
 ## Retro
-Duration: ~25 min; Verified how: vitest model tests (11 pass), biome; Wasted time on: task pointed at Lightbox.tsx, the real viewer is in packages/data; Faster next time: name the file the component is in; Perfect? no; Follow-up: component-level test for checkbox -> box count not written (no jsdom render harness used).
+- Duration: ~15 min. Verified: vitest 14 pass, tsc, biome, scripts/check.mjs, PNGs at 1280/768/390 light+dark on /design/app/grading. Not run: check-layers (no such npm script in this repo).
+- Wasted time on: inline-block wrapper; the SVG has no intrinsic size, so it collapsed.
+- Faster next time: start from the picture-box wrapper, not inline-block.
+- Perfect? no. Follow-up: real raster photos would replace the 4:3 default.
