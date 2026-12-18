@@ -1,5 +1,8 @@
 # Changelog
 
+- The chess page highlights only the moves the rules allow for a selected piece.
+  fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
+
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.
 ## 2026-12-17
