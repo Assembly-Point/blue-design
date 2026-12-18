@@ -7,7 +7,7 @@ import {
   Wizard,
   type WizardState,
   type WizardStepDef,
-} from '@apds/ui';
+} from '@blue-design/ui';
 import { Check, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { useSiteT } from '../i18n';

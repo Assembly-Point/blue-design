@@ -1,4 +1,4 @@
-import { I18nProvider } from '@apds/i18n/core';
+import { I18nProvider } from '@blue-design/i18n/core';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
