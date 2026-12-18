@@ -21,10 +21,12 @@ export interface PagerProps {
   onPageChange: (page: number) => void;
   /** Draws one page. */
   renderPage: (index: number) => ReactNode;
+  /** Extra toolbar controls shown after the page buttons, e.g. a LanguageSwitcher. */
+  trailing?: ReactNode;
   className?: string;
 }
 
-export function Pager({ pages, page, onPageChange, renderPage, className }: PagerProps) {
+export function Pager({ pages, page, onPageChange, renderPage, trailing, className }: PagerProps) {
   const t = useUiT();
   const titleId = useId();
   const current = clampPage(page, pages);
@@ -56,7 +58,10 @@ export function Pager({ pages, page, onPageChange, renderPage, className }: Page
       <div className="min-h-0 flex-1" aria-live="polite">
         {pages > 0 ? renderPage(current) : null}
       </div>
-      <nav className="flex items-center justify-center gap-2" aria-label={t('Ui.Pager.Label')}>
+      <nav
+        className="flex flex-wrap items-center justify-center gap-2"
+        aria-label={t('Ui.Pager.Label')}
+      >
         <Button
           variant="ghost"
           aria-label={t('Ui.Pager.First.Action')}
@@ -92,6 +97,7 @@ export function Pager({ pages, page, onPageChange, renderPage, className }: Page
           disabled={!hasNext}
           onClick={() => go(pages - 1)}
         />
+        {trailing ? <div className="ms-2 flex items-center">{trailing}</div> : null}
       </nav>
     </section>
   );

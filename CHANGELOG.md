@@ -8,6 +8,8 @@
 
 - The Comparisons page demos (Ant Design, Chakra UI, MUI and shadcn/ui lookalikes) read fully in French; library names and competitors' own variant labels stay in English.
   fr: Les démonstrations de la page Comparaisons (imitations d’Ant Design, Chakra UI, MUI et shadcn/ui) se lisent entièrement en français ; les noms des bibliothèques et les libellés de variantes des concurrents restent en anglais.
+- The paged viewer has a language switch in its toolbar, and the page you are on is kept in the link (`?page=N`), so a shared link opens the same page.
+  fr: La visionneuse de pages a un bouton de langue dans sa barre d’outils, et la page affichée est gardée dans le lien (`?page=N`), donc un lien partagé ouvre la même page.
 - The assistant's star now lines up with the text in its input, and the microphone and send icons are larger.
   fr: L'étoile de l'assistant est maintenant alignée avec le texte de son champ, et les icônes du microphone et de l'envoi sont plus grandes.
 - New splash screen component (`SplashScreen`) from Card Studio, with a list of loading steps and their state, a progress bar, and a retry hint when the app starts slowly.
@@ -279,6 +281,7 @@
   fr: AperÃ§us de liens : le Builder et Vetos affichent maintenant une carte riche (titre, description, image de 1200 sur 630) quand on les colle dans Messenger, Facebook ou X.
 - Builder toolbar, layer buttons, palette items and menus now show press and keyboard focus feedback.
   fr: Les boutons du Builder (barre d'outils, calques, palette, menus) rÃ©agissent au clic et au clavier.
+  fr: Les boutons du Builder (barre d’outils, calques, palette, menus) réagissent au clic et au clavier.
 - Particles: five occasion presets on the Magic page: balloons, streamers, petals, leaves and spooky.
   fr: Particules : cinq effets de circonstance sur la page Magic : ballons, serpentins, pÃ©tales, feuilles et sinistre.
 - Dev servers have a Live / Stable toggle (top right, `?stable=1`): Stable freezes hot reload and hides broken builds until you click Refresh.
