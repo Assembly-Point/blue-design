@@ -40,6 +40,10 @@ export function demoRoutes(root: AnyRoute) {
       lazyRouteComponent(() => import('./AudioDemo')),
     ),
     lazy(
+      '/demo/graph',
+      lazyRouteComponent(() => import('./GraphDemo').then((m) => ({ default: m.GraphDemo }))),
+    ),
+    lazy(
       '/demo/issues',
       lazyRouteComponent(() => import('./IssuesDemo').then((m) => ({ default: m.IssuesDemo }))),
     ),

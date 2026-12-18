@@ -25,6 +25,7 @@ import {
   SquareStack,
   Ticket,
   Volume2,
+  Workflow,
 } from 'lucide-react';
 
 export interface DemoPage {
@@ -44,6 +45,7 @@ export const DEMO_PAGES: DemoPage[] = [
   { slug: 'inputs', key: 'Site.Demo.Page.Inputs.Title', Icon: Keyboard },
   { slug: 'data', key: 'Site.Demo.Page.Data.Title', Icon: Database },
   { slug: 'settings', key: 'Site.Demo.Page.Settings.Title', Icon: Settings },
+  { slug: 'graph', key: 'Site.Demo.Page.Graph.Title', Icon: Workflow },
   { slug: 'issues', key: 'Site.Demo.Page.Issues.Title', Icon: Ticket },
   { slug: 'github', key: 'Site.Demo.Page.Github.Title', Icon: GitBranch },
   { slug: 'gmail', key: 'Site.Demo.Page.Gmail.Title', Icon: Mail },

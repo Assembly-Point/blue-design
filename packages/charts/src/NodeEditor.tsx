@@ -3,6 +3,7 @@ import { Copy, Plus, Trash2, Unlink } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
 import {
+  bounds,
   commit,
   connect,
   copySelection,
@@ -446,6 +447,36 @@ export function NodeEditor({
               }}
             >
               <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
+                {(g.groups ?? []).map((grp) => {
+                  const members = g.nodes.filter((n) => grp.members.includes(n.id));
+                  if (members.length === 0) return null;
+                  const bb = bounds(members);
+                  const pad = 16;
+                  return (
+                    <g key={grp.id}>
+                      <rect
+                        x={bb.x - pad}
+                        y={bb.y - pad - 22}
+                        width={bb.w + pad * 2}
+                        height={bb.h + pad * 2 + 22}
+                        rx={10}
+                        fill="var(--ap-accent)"
+                        fillOpacity={0.06}
+                        stroke="var(--ap-border)"
+                        strokeDasharray={6 / view.k}
+                        strokeWidth={1 / view.k}
+                      />
+                      <text
+                        x={bb.x - pad + 8}
+                        y={bb.y - pad - 8}
+                        fontSize={12 / view.k}
+                        fill="var(--ap-text-muted)"
+                      >
+                        {grp.label}
+                      </text>
+                    </g>
+                  );
+                })}
                 {g.edges.map((e) => {
                   const a = nodeById(e.from.node);
                   const b = nodeById(e.to.node);
