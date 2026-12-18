@@ -243,8 +243,8 @@ describe('Gantt stage segments', () => {
 
   it('gives each stage a share of the bar equal to its share of the days', () => {
     render(<Gantt tasks={staged} labels={labels} />);
-    const pick = screen.getAllByText('Pick')[0]?.parentElement;
-    const wash = screen.getAllByText('Wash')[0]?.parentElement;
+    const pick = screen.getAllByTitle('Pick')[0];
+    const wash = screen.getAllByTitle('Wash')[0];
     expect(pick?.style.width).toBe('25%');
     expect(pick?.style.left).toBe('0%');
     expect(wash?.style.width).toBe('75%');

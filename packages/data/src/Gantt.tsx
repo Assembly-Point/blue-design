@@ -116,6 +116,18 @@ interface Pan {
 }
 
 const fill = { acc: 'bg-acc', ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad' } as const;
+/** Below this width a stage shows only its tinted block; its name stays in the title and the legend. */
+const SEGMENT_LABEL_MIN_PX = 56;
+/**
+ * Stages that share a tone (or nearly, like mint and green in dark) are told apart by a stripe on
+ * every second legend entry, so colour is never the only cue. Index comes from the legend order.
+ */
+function segmentHatch(legend: readonly { title: string }[], title: string): string | undefined {
+  const index = legend.findIndex((item) => item.title === title);
+  return index % 2 === 1
+    ? 'repeating-linear-gradient(135deg, transparent 0 5px, hsl(0 0% 0% / 0.28) 5px 7px)'
+    : undefined;
+}
 const ZOOM_ICON: Record<GanttZoom, LucideIcon> = {
   day: Sun,
   week: CalendarRange,
@@ -714,18 +726,23 @@ export function Gantt({
                         style={{ minHeight: 0 }}
                         className={`relative block h-full w-full overflow-hidden rounded-blue-design ${fill[b.tone]} opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
                       >
-                        {b.segments.map((seg) => (
-                          <div
-                            key={`${seg.offset}-${seg.title}`}
-                            className={`absolute inset-y-0 flex items-center overflow-hidden border-s border-bg/60 px-1 text-[11px] font-medium text-bg ${fill[seg.tone]}`}
-                            style={{
-                              left: `${(seg.offset / b.span) * 100}%`,
-                              width: `${(seg.span / b.span) * 100}%`,
-                            }}
-                          >
-                            <span className="truncate">{seg.title}</span>
-                          </div>
-                        ))}
+                        {b.segments.map((seg) => {
+                          const wide = seg.span * dayWidth >= SEGMENT_LABEL_MIN_PX;
+                          return (
+                            <div
+                              key={`${seg.offset}-${seg.title}`}
+                              title={seg.title}
+                              className={`absolute inset-y-0 flex items-center overflow-hidden border-s border-bg/60 px-1 text-[11px] font-medium text-bg ${fill[seg.tone]}`}
+                              style={{
+                                left: `${(seg.offset / b.span) * 100}%`,
+                                width: `${(seg.span / b.span) * 100}%`,
+                                backgroundImage: segmentHatch(legend, seg.title),
+                              }}
+                            >
+                              {wide ? <span className="truncate">{seg.title}</span> : null}
+                            </div>
+                          );
+                        })}
                         <div
                           className="absolute inset-y-0 left-0 bg-fg/30"
                           style={{ width: `${b.progress * 100}%` }}
@@ -786,6 +803,7 @@ export function Gantt({
               <span
                 aria-hidden="true"
                 className={`inline-block h-3 w-3 rounded-blue-design ${fill[item.tone]}`}
+                style={{ backgroundImage: segmentHatch(legend, item.title) }}
               />
               {item.title}
             </li>
