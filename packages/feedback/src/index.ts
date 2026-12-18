@@ -58,6 +58,18 @@ export {
   urlBase64ToUint8Array,
 } from './pushSubscribe';
 export { createPendingQueue, type PendingQueue } from './queue';
+export { ReconnectDialog, type ReconnectDialogProps, type ReconnectStat } from './ReconnectDialog';
+export {
+  type BarTone,
+  barPercent,
+  barTone,
+  clampPercent,
+  type LinkEvent,
+  type LinkState,
+  lastActivityLabel,
+  linkTransition,
+  retryDelay,
+} from './reconnect-model';
 export { Sheet, type SheetProps } from './Sheet';
 export {
   calm,
