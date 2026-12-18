@@ -70,4 +70,28 @@ describe('appMenu', () => {
     expect(some.find((i) => i.id === 'copy')?.disabled).toBe(false);
     expect(some.find((i) => i.id === 'reload')?.label).toBe('Actualiser');
   });
+
+  it('runs each row with what was clicked: the link address, the image address and name', () => {
+    const a = actions();
+    const link = appMenu({ kind: 'link', href: '/x', hasSelection: false }, a, 'en');
+    for (const id of ['open-link', 'open-link-tab', 'copy-link'])
+      link.find((i) => i.id === id)?.run();
+    expect(a.openLink).toHaveBeenNthCalledWith(1, '/x', false);
+    expect(a.openLink).toHaveBeenNthCalledWith(2, '/x', true);
+    expect(a.copyText).toHaveBeenCalledWith('/x');
+
+    const b = actions();
+    const image = appMenu(
+      { kind: 'image', src: '/i.png', name: 'i.png', linkHref: '/l', hasSelection: false },
+      b,
+      'en',
+    );
+    for (const id of ['open-image', 'copy-image-address', 'save-image', 'open-link', 'copy-link'])
+      image.find((i) => i.id === id)?.run();
+    expect(b.openImage).toHaveBeenCalledWith('/i.png');
+    expect(b.saveImage).toHaveBeenCalledWith('/i.png', 'i.png');
+    expect(b.openLink).toHaveBeenCalledWith('/l', false);
+    expect(b.copyText).toHaveBeenNthCalledWith(1, '/i.png');
+    expect(b.copyText).toHaveBeenNthCalledWith(2, '/l');
+  });
 });
