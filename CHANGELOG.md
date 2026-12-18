@@ -1,5 +1,7 @@
 # Changelog
 
+- The assistant's star now lines up with the text in its input, and the microphone and send icons are larger.
+  fr: L'étoile de l'assistant est maintenant alignée avec le texte de son champ, et les icônes du microphone et de l'envoi sont plus grandes.
 - New splash screen component (`SplashScreen`) from Card Studio, with a list of loading steps and their state, a progress bar, and a retry hint when the app starts slowly.
   fr: Nouveau composant d’écran de démarrage (`SplashScreen`) venu de Card Studio, avec la liste des étapes de chargement et leur état, une barre de progression, et un bouton de reprise si le démarrage est lent.
 - 3D demos have display layer buttons: textures, X-ray, wireframe, scene, lights, shadows and ambient occlusion.
