@@ -9,7 +9,7 @@
  * Gotcha: a failed load shows an error with a retry button, never an empty list that looks like
  * nothing is planned.
  */
-import { Button } from '@blue-design/ui';
+import { Button, SkeletonList } from '@blue-design/ui';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { usePagesT } from './catalog.pages';
@@ -54,7 +54,7 @@ export function Roadmap() {
             ? t('Site.Roadmap.Load.Error')
             : site('Site.State.Loading')}
       </p>
-      {isPending && <p className="text-mute">{site('Site.State.Loading')}</p>}
+      {isPending && <SkeletonList rows={5} label={site('Site.State.Loading')} />}
       {isError && !data && (
         <div
           role="alert"

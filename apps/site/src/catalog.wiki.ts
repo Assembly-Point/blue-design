@@ -50,6 +50,7 @@ export const wikiMessages = registerCatalog(
       'Site.Layers.Elements.Shapes.Icon.Description':
         'Une petite image qui parle en premier. Provient de vvd-icons.',
       'Site.Layers.Elements.Spinners.Title': 'Indicateurs de chargement',
+      'Site.Layers.Elements.Skeletons.Title': 'Squelettes de chargement',
       'Site.Layers.Components.Hero.Description':
         'Boutons, listes déroulantes, champs, menus : des éléments combinés pour un seul rôle. En direct depuis @blue-design/ui.',
       'Site.Layers.Components.Buttons.Primary.Action': 'Principal',
@@ -188,6 +189,7 @@ export const wikiMessages = registerCatalog(
       'Site.Layers.Elements.Shapes.Icon.Description':
         'A tiny picture that speaks first. From vvd-icons.',
       'Site.Layers.Elements.Spinners.Title': 'Spinners',
+      'Site.Layers.Elements.Skeletons.Title': 'Skeletons',
       'Site.Layers.Components.Hero.Description':
         'Buttons, dropdowns, inputs, menus: elements combined into one job. Live from @blue-design/ui.',
       'Site.Layers.Components.Buttons.Primary.Action': 'Primary',

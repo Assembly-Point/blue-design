@@ -8,7 +8,7 @@
  * STATUS_COLOR gives the colour of each roadmap status; system progress lives on the Roadmap page.
  * Gotcha: the status colours are shared with the Roadmap, so change STATUS_COLOR in one place only.
  */
-import { Button, Dropdown, Input, SpinnerGallery } from '@blue-design/ui';
+import { Button, Dropdown, Input, SkeletonGallery, SpinnerGallery } from '@blue-design/ui';
 import { Circle, Download, Plus, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ComponentGallery } from './ComponentGallery';
@@ -91,6 +91,8 @@ export function Elements() {
       </Grid>
       <H2>{t('Site.Layers.Elements.Spinners.Title')}</H2>
       <SpinnerGallery />
+      <H2>{t('Site.Layers.Elements.Skeletons.Title')}</H2>
+      <SkeletonGallery />
       <SpecCatalog layer="element" />
     </>
   );

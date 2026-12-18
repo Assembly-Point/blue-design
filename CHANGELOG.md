@@ -3,6 +3,8 @@
 - The new page picker offers a chess page: an 8 by 8 board, game tabs and a side panel.
   fr: Le choix de nouvelle page propose une page d’échecs : un plateau 8 × 8, des onglets de partie et un panneau latéral.
 
+- Pages that load data show a skeleton of their layout instead of a plain "Loading" line, and a refresh keeps the content on screen (dimmed, with the same rows). The motion stops for reduced motion.
+  fr: Les pages qui chargent des données affichent un squelette de leur mise en page au lieu d’une simple ligne « Chargement », et un rafraîchissement garde le contenu à l’écran (légèrement estompé). L’animation s’arrête si le mouvement réduit est activé.
 - Appearance has two new choices, Animations (follow the system or reduced) and Density (comfortable or compact). Both are remembered on this device.
   fr: L’apparence propose deux nouveaux choix, Animations (selon le système ou réduites) et Densité (confortable ou compacte). Ils sont gardés sur cet appareil.
 
