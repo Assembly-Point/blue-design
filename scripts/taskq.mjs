@@ -69,7 +69,17 @@ switch (cmd) {
     break;
   }
   case 'claim': {
-    const t = q.claim(flags.kind ?? 'any', flags.agent ?? 'agent', new Date(), flags.app ?? '');
+    const t = q.claim(
+      flags.kind ?? 'any',
+      flags.agent ?? 'agent',
+      new Date(),
+      flags.app ?? '',
+      flags.id ?? '',
+    );
+    if (t?.busy) {
+      out(`BUSY: you already hold ${t.busy}. Finish it with done or fail before claiming another.`);
+      process.exit(4);
+    }
     if (!t) {
       out('NO_TASK');
       process.exit(3);
