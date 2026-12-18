@@ -1,4 +1,5 @@
 # Changelog
+
 - The node graph's bottom panel can be resized, its problems jump to the node they are about (selected and centred), and its tabs are 44 px tall on phones.
   fr: Le panneau du bas du graphe de nœuds se redimensionne, chaque problème mène au nœud concerné (sélectionné et centré), et ses onglets font 44 px de haut sur téléphone.
 - The node graph's bottom panel has a History tab: each undo step is listed, and clicking Go back to this step restores that graph. The open tab is kept in the URL (dock=).
