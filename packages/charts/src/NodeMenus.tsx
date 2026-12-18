@@ -15,7 +15,7 @@ import { filterLibrary, type LibraryItem } from './graphModel';
 const panel =
   'absolute z-10 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-1 text-[var(--ap-text)] shadow-lg';
 const row =
-  'apc-focus flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
+  'apc-focus flex min-h-[var(--ap-menu-row,36px)] w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
 
 export interface MenuItem {
   id: string;

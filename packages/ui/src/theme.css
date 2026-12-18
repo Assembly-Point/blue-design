@@ -111,6 +111,8 @@ body {
 
 /* Menu rows: hover, keyboard focus and press all change colour only, never size. */
 .blue-design-menu-item {
+  /* Same row height as MenuList: 36 px with a mouse, 44 px on touch (responsive.css sets --ap-menu-row). */
+  min-height: var(--ap-menu-row, 36px);
   transition: background-color 100ms;
 }
 .blue-design-menu-item[data-active] {

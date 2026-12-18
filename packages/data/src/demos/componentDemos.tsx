@@ -10,7 +10,7 @@
  * Gotcha: the demo data is seeded, so changing the seed or the sample names changes every screenshot.
  */
 import { CircleCheck, ListTodo, Loader } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { z } from 'zod';
 import { type BoardItem, rescheduleItem } from '../board-model';
 import { Calendar } from '../Calendar';
@@ -24,7 +24,13 @@ import { isDirty, stepItem } from '../inspector-model';
 import { JobPipeline } from '../JobPipeline';
 import { JobQueue } from '../JobQueue';
 import { Kanban } from '../Kanban';
-import { type PipelineJob, type RunState, runTransition, type StageState } from '../pipeline-model';
+import {
+  type PipelineJob,
+  pipelineRatePerMinute,
+  type RunState,
+  runTransition,
+  type StageState,
+} from '../pipeline-model';
 import type { QueueItem } from '../queue-model';
 import { Tree } from '../Tree';
 import type { Column } from '../table-model';
@@ -309,14 +315,18 @@ export function JobQueueDemo() {
 }
 
 const pipelineStages = ['Import', 'Resize', 'Tag', 'Export'];
-const pipelineSeed: PipelineJob[] = [
-  ['2026-12-18 IMG_4411', 'done', 'done', 'running', 'queued'],
-  ['2026-12-18 IMG_4412', 'done', 'running', 'queued', 'queued'],
-  ['2026-12-18 IMG_4413', 'done', 'done', 'done', 'failed'],
-  ['2026-12-18 IMG_4414', 'queued', 'queued', 'queued', 'queued'],
-].map(([title, ...states], i) => ({
+// doneAt is run time in ms: the jobs that finished are the ones the rate counts.
+const pipelineRows: { doneAt?: number; row: string[] }[] = [
+  { doneAt: 40_000, row: ['2026-12-18 IMG_4411', 'done', 'done', 'done', 'done'] },
+  { row: ['2026-12-18 IMG_4412', 'done', 'running', 'queued', 'queued'] },
+  { doneAt: 95_000, row: ['2026-12-18 IMG_4413', 'done', 'done', 'done', 'done'] },
+  { row: ['2026-12-18 IMG_4414', 'done', 'done', 'done', 'failed'] },
+  { row: ['2026-12-18 IMG_4415', 'queued', 'queued', 'queued', 'queued'] },
+];
+const pipelineSeed: PipelineJob[] = pipelineRows.map(({ doneAt, row: [title, ...states] }, i) => ({
   id: `job-${i + 1}`,
   title: title as string,
+  doneAt,
   stages: pipelineStages.map((label, j) => ({
     id: `job-${i + 1}-${j}`,
     label,
@@ -328,6 +338,13 @@ const pipelineSeed: PipelineJob[] = [
 export function JobPipelineDemo() {
   const [jobs, setJobs] = useState<PipelineJob[]>(pipelineSeed);
   const [run, setRun] = useState<RunState>('running');
+  // Run time starts two minutes in and only advances while the run is going, so a pause freezes the rate.
+  const [elapsedMs, setElapsedMs] = useState(120_000);
+  useEffect(() => {
+    if (run !== 'running') return;
+    const id = window.setInterval(() => setElapsedMs((ms) => ms + 1000), 1000);
+    return () => window.clearInterval(id);
+  }, [run]);
   const move = (action: 'pause' | 'resume' | 'stop') => {
     const next = runTransition(run, action);
     setRun(next);
@@ -349,13 +366,17 @@ export function JobPipelineDemo() {
     );
   };
   return (
-    <JobPipeline
-      jobs={jobs}
-      run={run}
-      onPause={() => move('pause')}
-      onResume={() => move('resume')}
-      onStop={() => move('stop')}
-    />
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]">
+      <JobPipeline
+        jobs={jobs}
+        run={run}
+        onPause={() => move('pause')}
+        onResume={() => move('resume')}
+        onStop={() => move('stop')}
+        ratePerMinute={pipelineRatePerMinute(jobs, elapsedMs)}
+      />
+      <WatchedFolderDemo />
+    </div>
   );
 }
 

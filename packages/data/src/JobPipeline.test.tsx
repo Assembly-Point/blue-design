@@ -63,6 +63,16 @@ describe('JobPipeline', () => {
     }
   });
 
+  it('shows the rate under the stages when the app gives one', () => {
+    renderPipeline('running', { ratePerMinute: 1.5 });
+    expect(screen.getByText(/photos par minute\D*1,5/i)).toBeTruthy();
+  });
+
+  it('shows no rate line when the app gives none', () => {
+    renderPipeline('running');
+    expect(screen.queryByText(/photos par minute/i)).toBeNull();
+  });
+
   it('calls the matching handler for an enabled control only', () => {
     const handlers = renderPipeline('paused');
     fireEvent.click(button(names.resume));

@@ -1,5 +1,12 @@
 # Changelog
 
+- Menus on phones and touch screens: every menu row is 44 px tall (kebab, card, node and File menus), and rows stay 36 px with a mouse on desktop. A long menu scrolls inside the screen instead of running off it.
+  fr: Sur téléphone et écran tactile, chaque ligne de menu fait 44 px de haut (menus à trois points, des cartes, des nœuds et Fichier), et les lignes restent à 36 px à la souris sur ordinateur. Un menu long défile dans l’écran au lieu de déborder.
+- When the server stops answering, the app shows a reconnect popup once it has answered before: it retries with a growing wait, offers Retry now, and closes with a "Connection to the server restored" toast when it is back. It stays silent on static previews and in dev.
+  fr: Quand le serveur cesse de répondre, l’application affiche une fenêtre de reconnexion (après une première réponse du serveur) : elle réessaie avec une attente croissante, propose Réessayer maintenant, et se ferme avec une notification « Connexion au serveur rétablie » au retour. Elle reste silencieuse sur les aperçus statiques et en développement.
+- The node graph has an Assistant tab under the graph: a prompt box (it answers nothing yet) and quick actions, Find problems and Show history, that open the matching panel tab.
+  fr: Le graphe de nœuds a un onglet Assistant sous le graphe : une zone de saisie (elle ne répond pas encore) et des actions rapides, Trouver les problèmes et Voir l’historique, qui ouvrent l’onglet correspondant du panneau.
+
 - Server reconnect popup: a spinner shows the next try, when the server last answered, how many changes wait to sync, and resource bars that turn amber and red at 70 and 90 %.
   fr: Fenêtre de reconnexion au serveur : un indicateur de chargement annonce la prochaine tentative, l’heure de la dernière réponse du serveur, le nombre de modifications en attente, et des barres de ressources passent à l’ambre puis au rouge à 70 et 90 %.
 
@@ -24,6 +31,8 @@
 
 - The Gantt can show a live schedule: running tasks come first, only the most recent finished rows stay visible with a « Show N more » button, and rows keep their place while they start or end.
   fr: Le Gantt peut afficher un horaire en direct : les tâches en cours passent en premier, seules les tâches terminées les plus récentes restent visibles avec un bouton « Afficher N de plus », et les lignes gardent leur place quand elles commencent ou se terminent.
+- The job pipeline shows its rate in photos per minute under the stages, with the watched folder card and its scan interval beside it.
+  fr: Le pipeline des tâches affiche sa cadence en photos par minute sous les étapes, avec la carte du dossier surveillé et son intervalle de scan à côté.
 
 - The search field in data tables and card grids is now the same component as the palette and command lists: it has a clear button with an icon, a 44 px touch target and the same keyboard behaviour everywhere.
   fr: Le champ de recherche des tableaux de données et des grilles de cartes est maintenant le même composant que celui de la palette et des listes de commandes : il a un bouton d’effacement avec icône, une cible tactile de 44 px et le même comportement au clavier partout.
