@@ -2,6 +2,9 @@
 
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
+- Buttons, tabs and menu triggers keep their label and icon on one line instead of wrapping.
+  fr: Les boutons, onglets et déclencheurs de menu gardent leur libellé et leur icône sur une seule ligne au lieu de passer à la ligne.
+
 - The chess page highlights only the moves the rules allow for a selected piece.
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
 
