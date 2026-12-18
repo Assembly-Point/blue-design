@@ -10,46 +10,37 @@
  * Gotcha: the frame adds no padding or size. Wrap one component per frame, and use the exact name from the
  * Components page so the link finds it.
  */
+import { registerKey } from '@blue-design/core/storage';
 import { type ReactNode, useSyncExternalStore } from 'react';
 
-const KEY = 'apds:site:xray';
-const listeners = new Set<() => void>();
-
-const read = (): boolean => {
-  try {
-    return localStorage.getItem(KEY) === '1';
-  } catch {
-    return false;
-  }
-};
+/** Registered so "export all" and "delete all" find it; subscribe also fires for other tabs. */
+const lens = registerKey<boolean>({
+  key: 'apds:site:xray',
+  version: 1,
+  label: 'Design lens',
+  fallback: false,
+  format: 'json',
+});
 
 const apply = (on: boolean) => document.documentElement.toggleAttribute('data-xray', on);
 
-/** Flips the lens, remembers it and tells every subscriber. */
+/** Flips the lens and remembers it; every subscriber hears about it. */
 export function setXray(on: boolean): void {
-  try {
-    localStorage.setItem(KEY, on ? '1' : '0');
-  } catch {
-    // Private mode: the lens still works for this visit.
-  }
+  lens.set(on);
   apply(on);
-  for (const l of listeners) l();
 }
 
 /** Call once at start so a saved lens is on before the first paint of a page. */
 export function restoreXray(): void {
-  apply(read());
+  apply(lens.get());
 }
 
-const subscribe = (cb: () => void) => {
-  listeners.add(cb);
-  return () => listeners.delete(cb);
-};
+const subscribe = (cb: () => void) => lens.subscribe(cb);
 
 /** The lens state and a way to flip it. */
 export function useXray(): [boolean, (on?: boolean) => void] {
-  const on = useSyncExternalStore(subscribe, read, () => false);
-  return [on, (next) => setXray(next ?? !read())];
+  const on = useSyncExternalStore(subscribe, lens.get, () => false);
+  return [on, (next) => setXray(next ?? !lens.get())];
 }
 
 /** The documentation page of a component: the Components page, anchored on its name. */
