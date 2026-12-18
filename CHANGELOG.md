@@ -26,6 +26,8 @@
   fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
 ## 2026-12-18
 
+- While the site is being deployed, the footer shows a running-job pill with a progress bar; a click lists the jobs. The pill is hidden when nothing runs.
+  fr: Pendant la mise en ligne du site, le pied de page affiche une pastille de tâches avec une barre de progression; un clic liste les tâches. La pastille est absente quand rien ne tourne.
 - On a phone, a grouped table keeps each group's label and count in view when the table scrolls sideways.
   fr: Sur téléphone, un tableau groupé garde le nom de chaque groupe et son compte visibles quand le tableau défile latéralement.
 
