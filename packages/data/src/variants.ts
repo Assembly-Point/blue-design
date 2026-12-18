@@ -70,7 +70,7 @@ export const variants: VariantMeta[] = [
     id: 'job-pipeline-stages',
     component: 'JobPipeline',
     name: 'Stages',
-    note: 'One row per job, one segment per stage with its state in text and icon, and Pause, Resume and Stop with icons.',
+    note: 'One row per job, one segment per stage with its state in text and icon, Pause, Resume and Stop with icons, the rate per minute under the stages, and the watched-folder card with its interval beside them.',
     render: () => createElement(JobPipelineDemo),
   },
   {

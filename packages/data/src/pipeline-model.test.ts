@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { canRun, pipelineStageCounts, runTransition } from './pipeline-model';
+import {
+  canRun,
+  formatRate,
+  type PipelineJob,
+  pipelineRatePerMinute,
+  pipelineStageCounts,
+  runTransition,
+} from './pipeline-model';
+
+const job = (id: string, doneAt?: number): PipelineJob => ({ id, title: id, stages: [], doneAt });
 
 describe('runTransition', () => {
   it('pauses a running run and resumes a paused one', () => {
@@ -46,5 +55,25 @@ describe('pipelineStageCounts', () => {
       },
     ]);
     expect(counts).toEqual({ queued: 0, running: 1, paused: 0, done: 1, failed: 1 });
+  });
+});
+
+describe('pipelineRatePerMinute', () => {
+  it('counts only jobs finished by the elapsed run time', () => {
+    const jobs = [job('a', 60_000), job('b', 150_000), job('c')];
+    expect(pipelineRatePerMinute(jobs, 120_000)).toBeCloseTo(0.5);
+    expect(pipelineRatePerMinute(jobs, 300_000)).toBeCloseTo(0.4);
+  });
+
+  it('is zero before the run has started', () => {
+    expect(pipelineRatePerMinute([job('a', 0)], 0)).toBe(0);
+  });
+});
+
+describe('formatRate', () => {
+  it('writes one decimal with the decimal mark of the language', () => {
+    expect(formatRate(1.5, 'fr')).toBe('1,5');
+    expect(formatRate(1.5, 'en')).toBe('1.5');
+    expect(formatRate(2, 'en')).toBe('2');
   });
 });

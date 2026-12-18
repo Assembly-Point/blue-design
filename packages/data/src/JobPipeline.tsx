@@ -10,6 +10,8 @@
  * Gotcha: the panel runs and stops nothing itself. It takes the jobs and the run state as props and
  * reports clicks through onPause, onResume and onStop; the app owns the stage states.
  */
+
+import { useLocale } from '@blue-design/i18n/core';
 import {
   CircleCheck,
   CirclePause,
@@ -21,7 +23,13 @@ import {
   Square,
 } from 'lucide-react';
 import { useDataT } from './catalog';
-import { canRun, type PipelineJob, type RunState, type StageState } from './pipeline-model';
+import {
+  canRun,
+  formatRate,
+  type PipelineJob,
+  type RunState,
+  type StageState,
+} from './pipeline-model';
 
 export interface JobPipelineProps {
   jobs: readonly PipelineJob[];
@@ -29,6 +37,8 @@ export interface JobPipelineProps {
   onPause: () => void;
   onResume: () => void;
   onStop: () => void;
+  /** Finished jobs per minute, already computed by the app (see pipelineRatePerMinute). */
+  ratePerMinute?: number;
 }
 
 const buttonClass =
@@ -50,8 +60,16 @@ const segmentTone: Record<StageState, string> = {
   failed: 'border-bad bg-bad/15 text-bad',
 };
 
-export function JobPipeline({ jobs, run, onPause, onResume, onStop }: JobPipelineProps) {
+export function JobPipeline({
+  jobs,
+  run,
+  onPause,
+  onResume,
+  onStop,
+  ratePerMinute,
+}: JobPipelineProps) {
   const t = useDataT();
+  const { locale } = useLocale();
   const allowed = canRun(run);
   const runLabel = {
     running: t('Data.JobPipeline.Run.Running'),
@@ -106,6 +124,12 @@ export function JobPipeline({ jobs, run, onPause, onResume, onStop }: JobPipelin
           </li>
         ))}
       </ul>
+
+      {ratePerMinute !== undefined && (
+        <p className="text-sm text-muted">
+          {t('Data.JobPipeline.Rate', { rate: formatRate(ratePerMinute, locale) })}
+        </p>
+      )}
     </section>
   );
 }

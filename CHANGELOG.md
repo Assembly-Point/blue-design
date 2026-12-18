@@ -25,6 +25,9 @@
   fr: Le site redevient Blue Design et s’organise autour des composants : le menu se divise en Système de design, Écrans et Référence, chaque titre de page nomme le composant ou le motif présenté, et la bleuetière ne reste que comme données d’exemple. La page d’accueil présente le flux de conception (styles, éléments, composants, écrans) avec des composants en direct qui s’expliquent eux-mêmes.
 ## 2026-12-18
 
+- The job pipeline shows its rate in photos per minute under the stages, with the watched folder card and its scan interval beside it.
+  fr: Le pipeline des tâches affiche sa cadence en photos par minute sous les étapes, avec la carte du dossier surveillé et son intervalle de scan à côté.
+
 - The search field in data tables and card grids is now the same component as the palette and command lists: it has a clear button with an icon, a 44 px touch target and the same keyboard behaviour everywhere.
   fr: Le champ de recherche des tableaux de données et des grilles de cartes est maintenant le même composant que celui de la palette et des listes de commandes : il a un bouton d’effacement avec icône, une cible tactile de 44 px et le même comportement au clavier partout.
 
