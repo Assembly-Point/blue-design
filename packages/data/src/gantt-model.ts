@@ -115,10 +115,14 @@ function isoOf(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-/** A tick every 7 days across the range, starting on the range start. */
-export function ganttTicks(range: { start: Date; days: number }, dayWidth: number): GanttTick[] {
+/** A tick every `stepDays` (7 by default) across the range, starting on the range start. */
+export function ganttTicks(
+  range: { start: Date; days: number },
+  dayWidth: number,
+  stepDays = 7,
+): GanttTick[] {
   const ticks: GanttTick[] = [];
-  for (let day = 0; day < range.days; day += 7) {
+  for (let day = 0; day < range.days; day += stepDays) {
     const date = new Date(
       range.start.getFullYear(),
       range.start.getMonth(),
@@ -127,6 +131,29 @@ export function ganttTicks(range: { start: Date; days: number }, dayWidth: numbe
     ticks.push({ offset: day * dayWidth, label: isoOf(date) });
   }
   return ticks;
+}
+
+export type GanttZoom = 'day' | 'week' | 'month';
+
+/** Zoom levels from the most detailed to the most compact. */
+export const GANTT_ZOOMS: readonly GanttZoom[] = ['day', 'week', 'month'];
+
+const PX_PER_DAY: Record<GanttZoom, number> = { day: 40, week: 16, month: 6 };
+
+/** Pixels per day column at a zoom level. Strictly shrinks from day to month. */
+export function pxPerDay(zoom: GanttZoom): number {
+  return PX_PER_DAY[zoom];
+}
+
+/** Reads a zoom level from the URL, falling back to week for anything unknown. */
+export function parseGanttZoom(value: string | null): GanttZoom {
+  return (GANTT_ZOOMS as readonly string[]).includes(value ?? '') ? (value as GanttZoom) : 'week';
+}
+
+/** Column index of today inside the range, or -1 when today is outside it. */
+export function todayIndex(range: { start: Date; days: number }, today: Date): number {
+  const day = daysBetween(range.start, today);
+  return day < 0 || day >= range.days ? -1 : day;
 }
 
 /** Pixels from the left edge to today's column, or null when today is outside the range. */

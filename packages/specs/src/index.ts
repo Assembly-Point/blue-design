@@ -6,6 +6,7 @@
  * BUILTIN_SPECS, so there is no second hand-kept list.
  */
 export * from './builtin';
+export * from './builtin.fr';
 export * from './icons';
 export * from './manifest';
 export * from './react';

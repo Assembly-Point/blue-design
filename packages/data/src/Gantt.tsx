@@ -5,30 +5,40 @@
  * data from the app and reports selections back, so it never owns the records.
  * What it implements: Gantt draws one row per task, a bar from its start to its end, filled to its
  * progress. A ruler row on top shows an ISO date every 7 days, and a line marks today when today is
- * inside the range. The positions come from gantt-model.ts, so the geometry is tested apart from
- * the drawing. Labels are passed in, so the component follows the app's language.
+ * inside the range, with a faint column behind it. Zoom (day, week, month) is chosen with a
+ * segmented control or ctrl plus wheel, and lives in the URL as ?zoom=. The positions come from
+ * gantt-model.ts, so the geometry is tested apart from the drawing. Labels are passed in, so the
+ * component follows the app's language.
  * Bars can be dragged to move them, or by their first or last edge to resize, snapping to whole
  * days. The keyboard does the same: arrows move a focused bar, Shift plus arrows resize it. The
  * change is reported through onChangeTask on drop (or on each key press), never on every pointer
  * move, so the app saves once per edit.
- * Gotcha: with no tasks it shows the empty label instead of an empty chart.
+ * Gotcha: with no tasks it shows the empty label instead of an empty chart. Zoom steps are
+ * discrete, not animated.
  */
+import { CalendarDays, CalendarRange, type LucideIcon, Sun } from 'lucide-react';
 import {
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
+  useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import { useDataT } from './catalog';
 import {
   type BarEdge,
+  GANTT_ZOOMS,
   type GanttTask,
+  type GanttZoom,
   ganttBars,
   ganttRange,
   ganttTicks,
-  ganttTodayOffset,
   moveBar,
+  parseGanttZoom,
+  pxPerDay,
   resizeBar,
+  todayIndex,
 } from './gantt-model';
 
 export interface GanttLabels {
@@ -38,8 +48,6 @@ export interface GanttLabels {
 
 export interface GanttProps {
   tasks: GanttTask[];
-  /** Pixels per day column. */
-  dayWidth?: number;
   labels?: GanttLabels;
   onSelectTask?: (id: string) => void;
   /** Called once when a drag ends or a key moves a bar, with the task's new dates. */
@@ -56,28 +64,72 @@ interface Drag {
 }
 
 const fill = { acc: 'bg-acc', ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad' } as const;
+const ZOOM_ICON: Record<GanttZoom, LucideIcon> = {
+  day: Sun,
+  week: CalendarRange,
+  month: CalendarDays,
+};
+const ZOOM_LABEL = {
+  day: 'Data.Gantt.Zoom.Day',
+  week: 'Data.Gantt.Zoom.Week',
+  month: 'Data.Gantt.Zoom.Month',
+} as const satisfies Record<GanttZoom, string>;
 const ROW = 36;
 const LABEL_W = 180;
 
+/** Writes the zoom level into the URL without a navigation, so a link restores the view. */
+function writeZoomToUrl(zoom: GanttZoom): void {
+  const url = new URL(window.location.href);
+  url.searchParams.set('zoom', zoom);
+  window.history.replaceState(window.history.state, '', url);
+}
+
 /** Timeline of tasks. One row per task, one column per day, horizontal scroll on phones. */
-export function Gantt({
-  tasks,
-  dayWidth = 24,
-  labels: labelsProp,
-  onSelectTask,
-  onChangeTask,
-}: GanttProps) {
+export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }: GanttProps) {
   const t = useDataT();
   const labels = labelsProp ?? { title: t('Data.Gantt.Title'), empty: t('Data.Gantt.Empty') };
+  const [zoom, setZoomState] = useState<GanttZoom>(() =>
+    parseGanttZoom(new URLSearchParams(window.location.search).get('zoom')),
+  );
   const [drag, setDrag] = useState<Drag | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const dayWidth = pxPerDay(zoom);
   const shown = useMemo(
     () => (drag ? tasks.map((task) => (task.id === drag.id ? drag.task : task)) : tasks),
     [tasks, drag],
   );
   const range = useMemo(() => ganttRange(shown), [shown]);
   const bars = useMemo(() => (range ? ganttBars(shown, range.start) : []), [shown, range]);
-  const ticks = useMemo(() => (range ? ganttTicks(range, dayWidth) : []), [range, dayWidth]);
-  const todayOffset = range ? ganttTodayOffset(range, new Date(), dayWidth) : null;
+  // Keep labels at least 100 px apart: weekly ticks at month zoom would collide.
+  const tickStep = dayWidth * 7 < 100 ? 28 : 7;
+  const ticks = useMemo(
+    () => (range ? ganttTicks(range, dayWidth, tickStep) : []),
+    [range, dayWidth, tickStep],
+  );
+  const today = range ? todayIndex(range, new Date()) : -1;
+
+  const setZoom = (next: GanttZoom) => {
+    setZoomState(next);
+    writeZoomToUrl(next);
+  };
+
+  // Ctrl plus wheel steps the zoom. Attached natively so preventDefault stops the page zooming.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey || e.deltaY === 0) return;
+      e.preventDefault();
+      const i = GANTT_ZOOMS.indexOf(zoom);
+      // Wheel up zooms in, which means a more detailed level (lower index).
+      const j = Math.min(GANTT_ZOOMS.length - 1, Math.max(0, i + (e.deltaY < 0 ? -1 : 1)));
+      const next = GANTT_ZOOMS[j];
+      if (next && j !== i) setZoom(next);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  });
+
   if (!range) {
     return <p className="text-sm text-muted">{labels.empty}</p>;
   }
@@ -116,8 +168,28 @@ export function Gantt({
   };
 
   return (
-    <section aria-label={labels.title} className="text-fg">
-      <div className="overflow-x-auto rounded-apds border border-line bg-panel">
+    <section aria-label={labels.title} className="flex flex-col gap-2 text-fg">
+      <div role="group" aria-label={t('Data.Gantt.Zoom.Label')} className="flex gap-1 self-end">
+        {GANTT_ZOOMS.map((level) => {
+          const Icon = ZOOM_ICON[level];
+          const active = level === zoom;
+          return (
+            <button
+              key={level}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setZoom(level)}
+              className={`flex items-center gap-1 rounded-apds border border-line px-2 py-1 text-xs ${
+                active ? 'bg-acc/20 text-fg' : 'text-muted hover:text-fg'
+              }`}
+            >
+              <Icon className="size-4" aria-hidden="true" />
+              {t(ZOOM_LABEL[level])}
+            </button>
+          );
+        })}
+      </div>
+      <div ref={scrollRef} className="overflow-x-auto rounded-apds border border-line bg-panel">
         <div className="relative" style={{ width: LABEL_W + width, minWidth: '100%' }}>
           <div className="flex border-b border-line" style={{ height: ROW }} aria-hidden="true">
             <div
@@ -184,12 +256,19 @@ export function Gantt({
               </div>
             </div>
           ))}
-          {todayOffset !== null && (
+          {today >= 0 && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 bottom-0 bg-acc/10"
+              style={{ left: LABEL_W + today * dayWidth, width: dayWidth }}
+            />
+          )}
+          {today >= 0 && (
             <div
               role="img"
               aria-label={t('Data.Gantt.Today.Label')}
               className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-bad"
-              style={{ left: LABEL_W + todayOffset }}
+              style={{ left: LABEL_W + today * dayWidth }}
             />
           )}
         </div>
