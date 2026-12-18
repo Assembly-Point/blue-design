@@ -320,7 +320,7 @@ export function CardGridDemo({ n = 12 }: { n?: number }) {
   const label = useDataT();
   const columns = useMemo(() => taskColumns(label), [label]);
   const t = useTaskWorld(n);
-  const [picked, setPicked] = useState<string[]>([]);
+  const [, setPicked] = useState<string[]>([]);
   return (
     <CardGrid
       id="demo-cards"
