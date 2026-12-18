@@ -105,16 +105,47 @@ const ZOOM_LABEL = {
 } as const satisfies Record<GanttZoom, string>;
 const ROW = 36;
 const LABEL_W = 180;
+/** Below this width the label sits above its bar instead of in a sticky column. */
+export const GANTT_NARROW_PX = 600;
+/** Narrow row: the title line (20 px) above the bar track (24 px). */
+const NARROW_ROW = 44;
+const NARROW_TITLE = 20;
 /** Zoom per wheel unit (exponential, so the steps feel even at any width). */
 const WHEEL_ZOOM = 0.002;
 /** Factor applied by the zoom in and zoom out buttons. */
 const BUTTON_ZOOM = 1.25;
+
+/** Which edges of the timeline still hide columns, for the fade cue. */
+interface Cue {
+  start: boolean;
+  end: boolean;
+}
+
+function readCue(el: HTMLElement): Cue {
+  return {
+    start: el.scrollLeft > 1,
+    end: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
+  };
+}
 
 /** Writes the zoom level into the URL without a navigation, so a link restores the view. */
 function writeZoomToUrl(zoom: GanttZoom): void {
   const url = new URL(window.location.href);
   url.searchParams.set('zoom', zoom);
   window.history.replaceState(window.history.state, '', url);
+}
+
+/** Edge fade that tells the reader more of the timeline is hidden on that side. */
+function Fade({ side }: { side: 'start' | 'end' }) {
+  const toward = side === 'end' ? 'to left' : 'to right';
+  return (
+    <div
+      aria-hidden="true"
+      data-cue={side}
+      className={`pointer-events-none absolute inset-y-0 z-20 w-8 ${side === 'end' ? 'end-0' : 'start-0'}`}
+      style={{ background: `linear-gradient(${toward}, var(--ap-surface), transparent)` }}
+    />
+  );
 }
 
 /** Timeline of tasks. One row per task, one column per day, horizontal scroll on phones. */
@@ -124,8 +155,13 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
   const [dayPx, setDayPx] = useState<number>(() =>
     pxPerDay(parseGanttZoom(new URLSearchParams(window.location.search).get('zoom'))),
   );
-  const [visibleWidth, setVisibleWidth] = useState(0);
+  // Width of the scroller (label column included). Zero until measured, which reads as narrow.
+  const [viewport, setViewport] = useState(0);
+  const [cue, setCue] = useState<Cue>({ start: false, end: false });
   const [drag, setDrag] = useState<Drag | null>(null);
+  const narrow = viewport < GANTT_NARROW_PX;
+  const labelW = narrow ? 0 : LABEL_W;
+  const visibleWidth = Math.max(0, viewport - labelW);
   // The scroller is in state too, so the listeners below attach when it mounts (it is absent with no tasks).
   const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -145,8 +181,8 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
   const dayWidth = clampDayPx(dayPx, fit);
   const zoom = zoomForPx(dayWidth);
   // Event handlers attached once read the latest values from here.
-  const live = useRef({ dayWidth, fit, days });
-  live.current = { dayWidth, fit, days };
+  const live = useRef({ dayWidth, fit, days, labelW });
+  live.current = { dayWidth, fit, days, labelW };
   const bars = useMemo(() => (range ? ganttBars(shown, range.start) : []), [shown, range]);
   // Keep labels at least 100 px apart: weekly ticks at month zoom would collide.
   const tickStep = dayWidth * 7 < 100 ? 28 : 7;
@@ -159,11 +195,11 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
   // Zooms to `next` (clamped), keeping the day under `anchorX` in place once the DOM has grown.
   // It reads only refs and state setters, so it is stable and safe to use in the listeners.
   const zoomTo = useCallback((next: number, anchorX: number) => {
-    const { dayWidth: from, fit: minimum, days: count } = live.current;
+    const { dayWidth: from, fit: minimum, days: count, labelW: label } = live.current;
     const target = clampDayPx(next, minimum);
     const el = scrollRef.current;
     if (el && from > 0 && count > 0) {
-      pendingScroll.current = anchoredScrollLeft(el.scrollLeft, anchorX, LABEL_W, from, target);
+      pendingScroll.current = anchoredScrollLeft(el.scrollLeft, anchorX, label, from, target);
     }
     setDayPx(target);
     writeZoomToUrl(zoomForPx(target));
@@ -185,9 +221,13 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
 
   // The fit width follows the window and the chart's own size.
   useEffect(() => {
-    if (!scroller || typeof ResizeObserver === 'undefined') return;
-    const measure = () => setVisibleWidth(Math.max(0, scroller.clientWidth - LABEL_W));
+    if (!scroller) return;
+    const measure = () => {
+      setViewport(scroller.clientWidth);
+      setCue(readCue(scroller));
+    };
     measure();
+    if (typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(measure);
     observer.observe(scroller);
     return () => observer.disconnect();
@@ -384,115 +424,135 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
           })}
         </div>
       </div>
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer pan only; the bars are the keyboard-operable part */}
-      <div
-        ref={attachScroller}
-        onPointerDown={onPanStart}
-        onPointerMove={onPanMove}
-        onPointerUp={onPanEnd}
-        onPointerCancel={onPanEnd}
-        onMouseDown={(e) => {
-          // Stops the Windows auto-scroll cursor from appearing on a middle click.
-          if (e.button === 1) e.preventDefault();
-        }}
-        className="overflow-x-auto rounded-apds border border-line bg-panel"
-      >
-        <div className="relative" style={{ width: LABEL_W + width, minWidth: '100%' }}>
-          <div className="flex border-b border-line" style={{ height: ROW }} aria-hidden="true">
-            <div
-              className="sticky left-0 z-10 h-full shrink-0 bg-panel"
-              style={{ width: LABEL_W }}
-            />
-            <div className="relative h-full text-xs text-muted" style={{ width }}>
-              {ticks.map((tick) => (
-                <span
-                  key={tick.label}
-                  className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap border-s border-line ps-1"
-                  style={{ left: tick.offset }}
-                >
-                  {tick.label}
-                </span>
-              ))}
-            </div>
-          </div>
-          {bars.map((b) => (
-            <div
-              key={b.id}
-              className="flex items-center border-b border-line"
-              style={{ height: ROW }}
-            >
-              <button
-                type="button"
-                onClick={() => onSelectTask?.(b.id)}
-                className="sticky left-0 z-10 flex h-full shrink-0 items-center truncate bg-panel px-2 text-start text-sm hover:underline"
-                style={{ width: LABEL_W }}
-              >
-                {b.title}
-              </button>
-              <div className="relative h-full" style={{ width }}>
+      <div className="relative">
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer pan only; the bars are the keyboard-operable part */}
+        <div
+          ref={attachScroller}
+          onScroll={(e) => setCue(readCue(e.currentTarget))}
+          onPointerDown={onPanStart}
+          onPointerMove={onPanMove}
+          onPointerUp={onPanEnd}
+          onPointerCancel={onPanEnd}
+          onMouseDown={(e) => {
+            // Stops the Windows auto-scroll cursor from appearing on a middle click.
+            if (e.button === 1) e.preventDefault();
+          }}
+          className="overflow-x-auto rounded-apds border border-line bg-panel"
+        >
+          <div className="relative" style={{ width: labelW + width, minWidth: '100%' }}>
+            <div className="flex border-b border-line" style={{ height: ROW }} aria-hidden="true">
+              {narrow ? null : (
                 <div
-                  className="group absolute top-2 h-5"
-                  style={{ left: b.offset * dayWidth, width: b.span * dayWidth - 2 }}
-                >
-                  <button
-                    type="button"
-                    aria-label={barLabel(b)}
-                    aria-describedby={`gantt-tip-${b.id}`}
-                    aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"
-                    title={onChangeTask ? t('Data.Gantt.Keys') : undefined}
-                    onClick={() => onSelectTask?.(b.id)}
-                    onPointerDown={(e) => startDrag(e, b.id, 'move')}
-                    onPointerMove={moveDrag}
-                    onPointerUp={endDrag}
-                    onPointerCancel={endDrag}
-                    onKeyDown={(e) => onBarKey(e, b.id)}
-                    className={`block h-full w-full overflow-hidden rounded-apds ${fill[b.tone]} opacity-80 ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
-                  >
-                    <div className="h-full bg-fg/30" style={{ width: `${b.progress * 100}%` }} />
-                    {onChangeTask ? (
-                      <>
-                        <div
-                          aria-hidden="true"
-                          onPointerDown={(e) => startDrag(e, b.id, 'start')}
-                          className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize"
-                        />
-                        <div
-                          aria-hidden="true"
-                          onPointerDown={(e) => startDrag(e, b.id, 'end')}
-                          className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize"
-                        />
-                      </>
-                    ) : null}
-                  </button>
+                  className="sticky left-0 z-10 h-full shrink-0 bg-panel"
+                  style={{ width: LABEL_W }}
+                />
+              )}
+              <div className="relative h-full text-xs text-muted" style={{ width }}>
+                {ticks.map((tick) => (
                   <span
-                    id={`gantt-tip-${b.id}`}
-                    role="tooltip"
-                    className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-apds border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
+                    key={tick.label}
+                    className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap border-s border-line ps-1"
+                    style={{ left: tick.offset }}
                   >
-                    <span className="block font-medium">{b.title}</span>
-                    <span className="block text-muted">{barDates(b.id)}</span>
-                    <span className="block text-muted">{`${Math.round(b.progress * 100)}%`}</span>
+                    {tick.label}
                   </span>
-                </div>
+                ))}
               </div>
             </div>
-          ))}
-          {today >= 0 && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 bottom-0 bg-acc/10"
-              style={{ left: LABEL_W + today * dayWidth, width: dayWidth }}
-            />
-          )}
-          {today >= 0 && (
-            <div
-              role="img"
-              aria-label={t('Data.Gantt.Today.Label')}
-              className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-bad"
-              style={{ left: LABEL_W + today * dayWidth }}
-            />
-          )}
+            {bars.map((b) => (
+              <div
+                key={b.id}
+                className={`flex border-b border-line ${narrow ? 'flex-col' : 'items-center'}`}
+                style={{ height: narrow ? NARROW_ROW : ROW }}
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectTask?.(b.id)}
+                  className={
+                    narrow
+                      ? 'sticky left-0 z-10 block shrink-0 truncate bg-panel px-2 text-start text-sm leading-5 hover:underline'
+                      : 'sticky left-0 z-10 flex h-full shrink-0 items-center truncate bg-panel px-2 text-start text-sm hover:underline'
+                  }
+                  style={{
+                    width: narrow ? viewport : LABEL_W,
+                    height: narrow ? NARROW_TITLE : undefined,
+                    // Inline, because the touch rule (unlayered, min-height 44 px on buttons) beats min-h-0.
+                    minHeight: narrow ? 0 : undefined,
+                  }}
+                >
+                  {b.title}
+                </button>
+                <div
+                  className={narrow ? 'relative min-h-0 flex-1' : 'relative h-full'}
+                  style={{ width }}
+                >
+                  <div
+                    className={`group absolute ${narrow ? 'top-0.5' : 'top-2'} h-5`}
+                    style={{ left: b.offset * dayWidth, width: b.span * dayWidth - 2 }}
+                  >
+                    <button
+                      type="button"
+                      aria-label={barLabel(b)}
+                      aria-describedby={`gantt-tip-${b.id}`}
+                      aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"
+                      title={onChangeTask ? t('Data.Gantt.Keys') : undefined}
+                      onClick={() => onSelectTask?.(b.id)}
+                      onPointerDown={(e) => startDrag(e, b.id, 'move')}
+                      onPointerMove={moveDrag}
+                      onPointerUp={endDrag}
+                      onPointerCancel={endDrag}
+                      onKeyDown={(e) => onBarKey(e, b.id)}
+                      style={{ minHeight: 0 }}
+                      className={`block h-full w-full overflow-hidden rounded-apds ${fill[b.tone]} opacity-80 ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
+                    >
+                      <div className="h-full bg-fg/30" style={{ width: `${b.progress * 100}%` }} />
+                      {onChangeTask ? (
+                        <>
+                          <div
+                            aria-hidden="true"
+                            onPointerDown={(e) => startDrag(e, b.id, 'start')}
+                            className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize"
+                          />
+                          <div
+                            aria-hidden="true"
+                            onPointerDown={(e) => startDrag(e, b.id, 'end')}
+                            className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize"
+                          />
+                        </>
+                      ) : null}
+                    </button>
+                    <span
+                      id={`gantt-tip-${b.id}`}
+                      role="tooltip"
+                      className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-apds border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
+                    >
+                      <span className="block font-medium">{b.title}</span>
+                      <span className="block text-muted">{barDates(b.id)}</span>
+                      <span className="block text-muted">{`${Math.round(b.progress * 100)}%`}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+            {today >= 0 && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 bottom-0 bg-acc/10"
+                style={{ left: labelW + today * dayWidth, width: dayWidth }}
+              />
+            )}
+            {today >= 0 && (
+              <div
+                role="img"
+                aria-label={t('Data.Gantt.Today.Label')}
+                className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-bad"
+                style={{ left: labelW + today * dayWidth }}
+              />
+            )}
+          </div>
         </div>
+        {cue.start && <Fade side="start" />}
+        {cue.end && <Fade side="end" />}
       </div>
     </section>
   );

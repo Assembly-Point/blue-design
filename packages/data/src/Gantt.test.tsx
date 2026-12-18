@@ -82,3 +82,52 @@ describe('Gantt editing', () => {
     expect(screen.getByText('Empty')).toBeTruthy();
   });
 });
+
+describe('Gantt phone layout', () => {
+  /** Fakes the scroller's measured sizes, so the narrow or wide layout is chosen as in a browser. */
+  function setLayout(sizes: { client: number; scroll?: number }) {
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+      configurable: true,
+      get: () => sizes.client,
+    });
+    Object.defineProperty(HTMLElement.prototype, 'scrollWidth', {
+      configurable: true,
+      get: () => sizes.scroll ?? sizes.client,
+    });
+  }
+
+  afterEach(() => {
+    // Removing the fakes restores the jsdom values inherited from Element.
+    Reflect.deleteProperty(HTMLElement.prototype, 'clientWidth');
+    Reflect.deleteProperty(HTMLElement.prototype, 'scrollWidth');
+  });
+
+  it('puts each title above its bar when the chart is narrow', () => {
+    setLayout({ client: 390 });
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const title = screen.getByRole('button', { name: 'Design' });
+    const bar = screen.getByRole('button', { name: /^Design, / });
+    expect(title.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(title.parentElement?.className).toContain('flex-col');
+  });
+
+  it('keeps the title in a sticky label column when the chart is wide', () => {
+    setLayout({ client: 1000 });
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const title = screen.getByRole('button', { name: 'Design' });
+    expect(title.className).toContain('sticky');
+    expect(title.style.width).toBe('180px');
+  });
+
+  it('shows the end fade while columns are hidden to the right, and the start fade once scrolled', () => {
+    setLayout({ client: 390, scroll: 1000 });
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const scroller = document.querySelector('.overflow-x-auto') as HTMLElement;
+    expect(document.querySelector('[data-cue="end"]')).not.toBeNull();
+    expect(document.querySelector('[data-cue="start"]')).toBeNull();
+    scroller.scrollLeft = 700;
+    fireEvent.scroll(scroller);
+    expect(document.querySelector('[data-cue="start"]')).not.toBeNull();
+    expect(document.querySelector('[data-cue="end"]')).toBeNull();
+  });
+});
