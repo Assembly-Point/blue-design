@@ -8,7 +8,7 @@
  * Gotcha: the count is part of the tab label text, because LineTabs takes a plain string label.
  */
 import { type LineTabItem, LineTabs, tabId, tabPanelId } from '@blue-design/ui';
-import { X } from 'lucide-react';
+import { Undo2, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
 import { type GNode, type Graph, topoOrder, type ValidationIssue } from './graphModel';
@@ -238,9 +238,10 @@ export function NodeEditorPanel({
                     {onRestore && (
                       <button
                         type="button"
-                        className="apc-focus ms-auto rounded-blue-design border border-line px-2 py-0.5 text-xs hover:bg-[var(--ap-border)]"
+                        className="apc-focus ms-auto inline-flex items-center gap-1 rounded-blue-design border border-line px-2 py-0.5 text-xs hover:bg-[var(--ap-border)]"
                         onClick={() => onRestore(idx)}
                       >
+                        <Undo2 size={12} aria-hidden="true" />
                         {t('Charts.NodeEditor.Panel.History.Restore')}
                       </button>
                     )}
