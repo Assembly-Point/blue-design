@@ -17,12 +17,34 @@ import { type TabDef, visibleTabs } from './layout-math';
 import { Btn } from './parts';
 import './shell.css';
 
+/** A count (e.g. 18 open tasks), a plain dot, or an alert dot/count in the danger colour. */
+export interface NavBadge {
+  count?: number;
+  dot?: boolean;
+  alert?: boolean;
+}
+
 export interface NavItem {
   id: string;
   label: string;
   icon: ReactNode;
   /** Pinned items fill the bar; the rest go to the Plus sheet. */
   pinned?: boolean;
+  badge?: NavBadge;
+}
+
+function hasBadge(b?: NavBadge): boolean {
+  return !!b && (!!b.count || !!b.dot || !!b.alert);
+}
+
+/** Badge drawn over an icon; counts above 99 read 99+. Colour only, never a size change on active. */
+function NavBadgeMark({ badge }: { badge?: NavBadge }) {
+  if (!hasBadge(badge) || !badge) return null;
+  const tone = badge.alert ? ' aps-badge-alert' : '';
+  if (badge.count) {
+    return <span className={`aps-badge${tone}`}>{badge.count > 99 ? '99+' : badge.count}</span>;
+  }
+  return <span className={`aps-badge-dot${tone}`} />;
 }
 
 /** Phone bottom bar: pinned items plus a Plus button opening a sheet with the rest. */
@@ -41,6 +63,12 @@ export function MobileNav({
   const [open, setOpen] = useState(false);
   const pinned = items.filter((i) => i.pinned).slice(0, maxBar);
   const rest = items.filter((i) => !pinned.includes(i));
+  // The More button shows one dot for the hidden items: alert wins over a plain dot.
+  const restBadge: NavBadge | undefined = rest.some((i) => i.badge?.alert)
+    ? { dot: true, alert: true }
+    : rest.some((i) => hasBadge(i.badge))
+      ? { dot: true }
+      : undefined;
   const pick = (id: string) => {
     setOpen(false);
     onSelect(id);
@@ -55,7 +83,10 @@ export function MobileNav({
             aria-current={i.id === active ? 'page' : undefined}
             onClick={() => pick(i.id)}
           >
-            {i.icon}
+            <span className="aps-mnav-icon">
+              {i.icon}
+              <NavBadgeMark badge={i.badge} />
+            </span>
             {i.label}
           </button>
         ))}
@@ -66,7 +97,10 @@ export function MobileNav({
             aria-haspopup="dialog"
             onClick={() => setOpen((v) => !v)}
           >
-            <MoreHorizontal size={20} />
+            <span className="aps-mnav-icon">
+              <MoreHorizontal size={20} />
+              {restBadge && <NavBadgeMark badge={restBadge} />}
+            </span>
             {t('Menu.Nav.More.Label')}
           </button>
         )}

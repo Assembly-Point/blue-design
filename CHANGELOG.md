@@ -2,6 +2,10 @@
 
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.
+## 2026-12-17
+
+- The phone bottom bar shows count badges (for example 3 open items) and dots on its items, with a red alert variant; the More button shows a dot when a hidden item has one.
+  fr: La barre du bas des téléphones affiche des pastilles de compte (par exemple 3 éléments ouverts) et des points sur ses éléments, avec une variante d’alerte en rouge; le bouton Plus affiche un point quand un élément caché en a un.
 
 - The new page picker offers a chess page: an 8 by 8 board, game tabs and a side panel.
   fr: Le choix de nouvelle page propose une page d’échecs : un plateau 8 × 8, des onglets de partie et un panneau latéral.
