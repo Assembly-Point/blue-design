@@ -94,3 +94,25 @@ describe('DataTable on a phone', () => {
     expect(table.style.minWidth).toBe(`${columns.length * 120}px`);
   });
 });
+
+describe('DataTable group header on a phone', () => {
+  it('keeps the group label and its count in view while the table scrolls sideways', () => {
+    render(
+      <DataTable
+        id="people-grouped"
+        rows={rows}
+        columns={columns}
+        rowId={(r) => r.id}
+        groupBy={(r) => (r.age > 28 ? 'Senior' : 'Junior')}
+        urlSync={false}
+      />,
+    );
+    const toggle = screen.getByRole('button', { name: /Senior/ });
+    const sticky = toggle.parentElement as HTMLElement;
+    expect(sticky.className).toContain('sticky');
+    expect(sticky.className).toContain('left-0');
+    expect(sticky.className).toContain('bg-panel');
+    expect(sticky.contains(toggle)).toBe(true);
+    expect(within(toggle).getByText('2')).toBeTruthy();
+  });
+});

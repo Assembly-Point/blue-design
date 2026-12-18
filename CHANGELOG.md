@@ -14,6 +14,9 @@
   fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
 ## 2026-12-18
 
+- On a phone, a grouped table keeps each group's label and count in view when the table scrolls sideways.
+  fr: Sur téléphone, un tableau groupé garde le nom de chaque groupe et son compte visibles quand le tableau défile latéralement.
+
 - Multi-line text fields get the same single focus ring as other fields, and in economy mode every field keeps a visible keyboard focus outline.
   fr: Les champs de texte à plusieurs lignes ont le même contour de focus unique que les autres champs, et en mode économie chaque champ garde un contour de focus visible au clavier.
 - Each inspector section shows how many of its fields are filled (2/4), has a menu with Reset section, Expand all and Collapse all, and its header, star rating and stepper buttons are 44 px square on phones so they are easy to tap.

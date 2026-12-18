@@ -128,13 +128,16 @@ export function DataTable<T>(props: DataTableProps<T>) {
             {slice.map((item, i) =>
               item.kind === 'group' ? (
                 <tr key={`g-${item.key}`} style={{ height: ROW_H }} className="bg-panel">
-                  <td colSpan={span} className="px-3">
-                    <GroupToggle
-                      label={item.key}
-                      count={item.count}
-                      collapsed={item.collapsed}
-                      onToggle={() => table.toggleGroup(item.key)}
-                    />
+                  <td colSpan={span} className="bg-panel px-3">
+                    {/* A sticky cell as wide as the row cannot move, so the label itself sticks. */}
+                    <div className="sticky left-0 inline-flex bg-panel">
+                      <GroupToggle
+                        label={item.key}
+                        count={item.count}
+                        collapsed={item.collapsed}
+                        onToggle={() => table.toggleGroup(item.key)}
+                      />
+                    </div>
                   </td>
                 </tr>
               ) : (
