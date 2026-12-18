@@ -413,6 +413,38 @@
   flex: 1 1 12rem;
   min-width: 0;
 }
+/* Phones: one line, the close X first (bottom left), the text shortens with an ellipsis. */
+@media (max-width: 767.98px) {
+  .aps-strip {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding-block: 4px;
+    padding-inline: 4px 8px;
+    padding-bottom: calc(4px + env(safe-area-inset-bottom, 0));
+  }
+  .aps-strip > span {
+    flex: 1 1 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .aps-strip > svg {
+    display: none;
+  }
+  .aps-strip .aps-strip-x {
+    order: -1;
+    flex: none;
+  }
+  .aps-strip .aps-strip-x > span,
+  .aps-strip .aps-strip-go > span,
+  .aps-strip .aps-strip-detail {
+    display: none;
+  }
+  .aps-strip > .aps-btn,
+  .aps-strip > a {
+    flex: none;
+  }
+}
 .aps-pill {
   display: inline-flex;
   align-items: center;

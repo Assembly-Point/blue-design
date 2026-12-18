@@ -38,3 +38,4 @@
 - 2026-12-17 claude: independent verification report and 5 verify handoffs (docs/VERIFICATION-REPORT.md); biome format fix 2c24e02.
   2026-12-17 claude: CI pill and new-build banner were mounted but silent in production (GITHUB_REPO unset, no BUILD_* at deploy); set GITHUB_REPO in wrangler.jsonc, stamp BUILD_COMMIT/BUILD_VERSION in deploy.yml; wrangler.jsonc, .github/workflows/deploy.yml, CHANGELOG.md
 - 2026-12-17 claude: roadmap statuses and Verification group updated from docs/VERIFICATION-REPORT.md (site/roadmap.json, CHANGELOG.md).
+- 2026-12-18 claude: mobile update bar is one line, close X bottom left (packages/shell/src/Update.tsx, shell.css, CHANGELOG.md)

@@ -65,20 +65,26 @@ export function UpdateStrip({ info, onReload = reloadPage, onDismiss }: UpdatePr
     <div className="aps aps-strip" role="status">
       <Sparkles size={16} aria-hidden />
       <span>
-        {t('Shell.Update.Ready.Title')}: <strong>{info.version}</strong>
-        {info.notes?.length ? ` (${info.notes.join(', ')})` : ''}
+        {t('Shell.Update.Ready.Title')}
+        <span className="aps-strip-detail">
+          : <strong>{info.version}</strong>
+          {info.notes?.length ? ` (${info.notes.join(', ')})` : ''}
+        </span>
       </span>
       <Btn
         tone="primary"
+        className="aps-strip-go"
         icon={<RefreshCw size={16} />}
         label={t('Shell.Update.Reload.Action')}
+        aria-label={t('Shell.Update.Reload.Action')}
         onClick={() => guardedReload(onReload, t('Shell.Update.Unsaved.Confirm'))}
       />
       {onDismiss && (
         <Btn
-          className="aps-ghost"
+          className="aps-ghost aps-strip-x"
           icon={<X size={16} />}
           label={t('Shell.Update.Later.Action')}
+          aria-label={t('Shell.Update.Later.Action')}
           onClick={onDismiss}
         />
       )}
@@ -127,13 +133,15 @@ export function UpdateChangelog({ info, onReload = reloadPage, onDismiss }: Upda
       )}
       <Btn
         tone="primary"
+        className="aps-strip-go"
         icon={<RefreshCw size={16} />}
         label={t('Shell.Update.Reload.Action')}
+        aria-label={t('Shell.Update.Reload.Action')}
         onClick={() => guardedReload(onReload, t('Shell.Update.Unsaved.Confirm'))}
       />
       {onDismiss && (
         <Btn
-          className="aps-ghost"
+          className="aps-ghost aps-strip-x"
           icon={<X size={16} />}
           aria-label={t('Shell.Update.Later.Action')}
           onClick={onDismiss}
