@@ -130,6 +130,11 @@ export const siteMessages = registerCatalog(
         'Branchez votre microphone, voyez son niveau et envoyez-le au principal avec de la réverbération.',
       'Site.Audio.Microphone.Link': 'Page du microphone',
       'Site.Demo.Page.Camera.Title': 'Caméra',
+      'Site.Demo.Page.ChessBoard.Title': 'Échiquier',
+      'Site.Demo.Chess.Flip.Action': 'Retourner',
+      'Site.Demo.Chess.Start.Title': 'Position de départ',
+      'Site.Demo.Chess.Italian.Title': 'Partie italienne, après 3...Bc5',
+      'Site.Demo.Chess.Endgame.Title': 'Finale roi et pion',
       'Site.Demo.Page.Pager.Title': 'Pages',
       'Site.Demo.Page.Lightbox.Title': 'Image agrandie',
       'Site.Demo.Lightbox.Intro':
@@ -446,6 +451,11 @@ export const siteMessages = registerCatalog(
         'Plug in your microphone, watch its level and send it to the master with reverb.',
       'Site.Audio.Microphone.Link': 'Microphone page',
       'Site.Demo.Page.Camera.Title': 'Camera',
+      'Site.Demo.Page.ChessBoard.Title': 'Chessboard',
+      'Site.Demo.Chess.Flip.Action': 'Flip',
+      'Site.Demo.Chess.Start.Title': 'Starting position',
+      'Site.Demo.Chess.Italian.Title': 'Italian game after 3...Bc5',
+      'Site.Demo.Chess.Endgame.Title': 'King and pawn ending',
       'Site.Demo.Page.Pager.Title': 'Pages',
       'Site.Demo.Page.Lightbox.Title': 'Enlarged image',
       'Site.Demo.Lightbox.Intro':
