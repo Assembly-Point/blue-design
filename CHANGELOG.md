@@ -20,6 +20,8 @@
 - The photo album cards can be selected with click, shift or ctrl, cleared with Escape or the clear button, filtered by type, and show a number badge on each photo.
   fr: L’album de photos permet de sélectionner des cartes avec clic, Maj ou Ctrl, de tout effacer avec Échap ou le bouton d’effacement, de filtrer par type, et affiche un numéro sur chaque photo.
 
+- On phones the kitchen Gantt opens on today: the today line sits about a third from the left of the timeline instead of off-screen, until you scroll or pan it yourself.
+  fr: Sur téléphone, le diagramme de la cuisine s’ouvre sur aujourd’hui : la ligne du jour se trouve au tiers de la gauche de la frise au lieu d’être hors écran, jusqu’à ce que vous fassiez défiler ou déplacer la frise vous-même.
 - The farm schedule on the kitchen page is planned around today: the Gantt today line and the shaded past days show with the real clock, and the harvest, bake, market and calendar dates move with it.
   fr: Le calendrier de la ferme sur la page cuisine se planifie autour d’aujourd’hui : la ligne du jour et les jours passés en gris s’affichent avec l’heure réelle, et les dates de récolte, de cuisson, de marché et du calendrier suivent.
 - Job pipeline: each job in a batch shows its stages (import, resize, tag, export) as segments with their state in text and icon (queued, running, paused, done, failed), and Pause, Resume and Stop with icons sit above them, enabled only when they make sense.
