@@ -9,6 +9,8 @@
  * stages), runTransition (pause, resume and stop move the run between running, paused and
  * stopped; any other action in a state leaves it unchanged), canRun (which of the three buttons
  * is enabled) and pipelineStageCounts (how many stage segments are in each state).
+ * Also: pipelineRatePerMinute (finished jobs per minute of run time, from each job's finish time)
+ * and formatRate (the rate in the reader's language).
  * Gotcha: a stop does not rewrite the stages. The app decides what a stopped stage becomes; the
  * panel only shows what it is given.
  */
@@ -29,6 +31,8 @@ export interface PipelineJob {
   id: string;
   title: string;
   stages: PipelineStage[];
+  /** Milliseconds of run time when every stage finished; unset until the job is done. */
+  doneAt?: number;
 }
 
 /** Pause only from running, resume only from paused, stop from running or paused. */
@@ -54,4 +58,16 @@ export function pipelineStageCounts(jobs: readonly PipelineJob[]): StageCounts {
   const counts: StageCounts = { queued: 0, running: 0, paused: 0, done: 0, failed: 0 };
   for (const job of jobs) for (const stage of job.stages) counts[stage.state] += 1;
   return counts;
+}
+
+/** Finished jobs per minute of run time. A job counts once its doneAt is within the elapsed run time. */
+export function pipelineRatePerMinute(jobs: readonly PipelineJob[], elapsedMs: number): number {
+  if (elapsedMs <= 0) return 0;
+  const finished = jobs.filter((job) => job.doneAt !== undefined && job.doneAt <= elapsedMs).length;
+  return finished / (elapsedMs / 60_000);
+}
+
+/** The rate with at most one decimal, written the way the reader's language writes numbers. */
+export function formatRate(rate: number, locale: string): string {
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(rate);
 }
