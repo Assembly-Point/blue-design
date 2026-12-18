@@ -2,6 +2,8 @@
 
 - The battery economy window opens full screen on phones, with a close button, and on desktop it opens next to the button and stays on screen.
   fr: La fenêtre du mode économie (icône de batterie) s’ouvre en plein écran sur téléphone, avec un bouton pour fermer, et sur ordinateur elle s’ouvre à côté du bouton sans sortir de l’écran.
+- A light and dark switch now sits at the top right of every page on desktop, next to the one on phones.
+  fr: Un interrupteur clair et sombre se trouve maintenant en haut à droite de chaque page sur ordinateur, comme sur téléphone.
 - Toasts now say what they are about, for example "Performance switched to balanced".
   fr: Les notifications disent maintenant de quoi il s’agit, par exemple « Performance : passage au mode équilibré ».
 - On phones the footer is a single compact line; build time, commit and links are in its details panel.
