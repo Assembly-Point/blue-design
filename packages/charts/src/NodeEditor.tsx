@@ -1,10 +1,25 @@
 // biome-ignore-all lint/a11y/noStaticElementInteractions: wires and the canvas take right-click for their menus; their keys live on the pins and ZoomPan
 
 import { SplitPane } from '@apds/ui';
-import { Copy, Plus, Trash2, Unlink } from 'lucide-react';
+import {
+  Circle,
+  CircleCheck,
+  CircleX,
+  Cog,
+  Copy,
+  Database,
+  Flag,
+  Loader,
+  Plus,
+  Trash2,
+  TriangleAlert,
+  Unlink,
+} from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
 import {
+  BODY_H,
   bounds,
   commit,
   connect,
@@ -15,6 +30,7 @@ import {
   type Graph,
   history,
   insertOnEdge,
+  type Kind,
   type LibraryItem,
   moveNode,
   NODE_W,
@@ -22,11 +38,13 @@ import {
   type PinRef,
   pasteGraph,
   pinPos,
+  pinType,
   rectFromCorners,
   redo,
   removeEdge,
   removeNodes,
   selectInRect,
+  typesMatch,
   undo,
   type ValidationIssue,
   validateGraph,
@@ -38,10 +56,19 @@ import { AddNodePanel, ContextMenu, type MenuItem } from './NodeMenus';
 import { HEAD_H, KIND_COLOR, Minimap } from './NodeMinimap';
 import { NodeToolbar } from './NodeToolbar';
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
+import { typeColor } from './nodeStyle';
 import { ZoomPan } from './ZoomPan';
 import { type View, zoomAt } from './zoom';
 
 export type EditorTone = 'calm' | 'colored';
+
+const KIND_ICON: Record<Kind, typeof Database> = { source: Database, process: Cog, output: Flag };
+const STATUS_ICON: Record<NodeRunStatus, typeof Circle> = {
+  idle: Circle,
+  running: Loader,
+  done: CircleCheck,
+  failed: CircleX,
+};
 
 /** What a right-click landed on. */
 type MenuTarget =
@@ -65,6 +92,8 @@ export function NodeEditor({
   readOnly = false,
   height = 360,
   library = [],
+  issues,
+  renderBody,
   onChange,
   status,
   inspector = false,
@@ -75,6 +104,10 @@ export function NodeEditor({
   height?: number;
   /** Kinds the add-node popup offers. Empty means the add action is disabled. */
   library?: LibraryItem[];
+  /** Problems from validateGraph; a node with one shows a warning badge. */
+  issues?: ValidationIssue[];
+  /** Thumbnail or custom content for the node body. Replaces the preview line when given. */
+  renderBody?: (n: GNode) => ReactNode;
   onChange?: (g: Graph) => void;
   /** Run state per node id. Shown as a coloured outline and a text label on the node. */
   status?: Record<string, NodeRunStatus>;
@@ -121,6 +154,13 @@ export function NodeEditor({
   }, [size.width]);
 
   const detail = detailAt(view.k);
+  /** Problems to show: the issues prop when given, else the validator's result for this graph. */
+  const problems = useMemo(() => issues ?? validateGraph(g), [issues, g]);
+  const issueByNode = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const i of problems) if (i.node) counts.set(i.node, (counts.get(i.node) ?? 0) + 1);
+    return counts;
+  }, [problems]);
   const byId = useMemo(() => new Map(g.nodes.map((n) => [n.id, n])), [g.nodes]);
   const toWorld = (cx: number, cy: number) => {
     const r = ref.current?.getBoundingClientRect();
@@ -129,11 +169,10 @@ export function NodeEditor({
       y: (cy - (r?.top ?? 0) - view.y) / view.k,
     };
   };
-  const issues = useMemo(() => validateGraph(g), [g]);
   /** Pin rings: key `node:in|out:pin`. Node-level problems (no pin) ring the whole node. */
   const pinIssue = new Map<string, ValidationIssue>();
   const nodeIssue = new Map<string, ValidationIssue>();
-  for (const i of issues) {
+  for (const i of problems) {
     if (i.node && i.pin !== undefined) pinIssue.set(`${i.node}:in:${i.pin}`, i);
     else if (i.node && (!nodeIssue.has(i.node) || i.level === 'error')) nodeIssue.set(i.node, i);
   }
@@ -141,6 +180,7 @@ export function NodeEditor({
     i ? (i.level === 'error' ? 'var(--ap-danger)' : 'var(--ap-warn)') : undefined;
   const selNode = sel.size === 1 ? byId.get([...sel][0] ?? '') : undefined;
   const colorOf = (n: GNode) => (tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--ap-text-muted)');
+  const headInk = tone === 'colored' ? 'var(--ap-chart-ink)' : 'var(--ap-text)';
 
   const tryConnect = (from: PinRef, to: PinRef) => {
     const r = connect(g, from, to, `e${Date.now().toString(36)}`);
@@ -506,19 +546,18 @@ export function NodeEditor({
                   if (!a || !b) return null;
                   const d = wirePath(pinPos(a, 'out', e.from.pin), pinPos(b, 'in', e.to.pin));
                   const on = selEdge === e.id;
+                  const sent = pinType(a, 'out', e.from.pin);
+                  const broken = !typesMatch(sent, pinType(b, 'in', e.to.pin));
                   return (
                     <g key={e.id}>
                       <path
                         d={d}
                         fill="none"
                         stroke={
-                          on
-                            ? 'var(--ap-accent)'
-                            : tone === 'colored'
-                              ? KIND_COLOR[a.kind]
-                              : 'var(--ap-text-muted)'
+                          on ? 'var(--ap-accent)' : broken ? 'var(--ap-danger)' : typeColor(sent)
                         }
                         strokeWidth={(on ? 3 : 2) / Math.max(0.6, view.k)}
+                        strokeDasharray={broken ? '6 4' : undefined}
                       />
                       <path
                         d={d}
@@ -590,6 +629,10 @@ export function NodeEditor({
                         }}
                       />
                     );
+                  const KindIcon = KIND_ICON[n.kind];
+                  const runStatus = status?.[n.id] ?? n.status ?? 'idle';
+                  const StatusIcon = STATUS_ICON[runStatus];
+                  const issueCount = issueByNode.get(n.id) ?? 0;
                   return (
                     <g
                       key={n.id}
@@ -657,51 +700,48 @@ export function NodeEditor({
                         fill={colorOf(n)}
                         opacity={tone === 'colored' ? 0.9 : 0.25}
                       />
+                      <foreignObject x={8} y={5} width={16} height={16} pointerEvents="none">
+                        <KindIcon size={16} color={headInk} aria-hidden="true" />
+                      </foreignObject>
                       <text
-                        x={10}
+                        x={30}
                         y={17}
                         className="apc-ink"
-                        style={{
-                          fontWeight: 600,
-                          fill: tone === 'colored' ? 'var(--ap-chart-ink)' : undefined,
-                        }}
+                        style={{ fontWeight: 600, fill: headInk }}
                       >
                         {n.label}
                       </text>
-                      {status?.[n.id] && (
+                      {n.inputs.map((p, i) => (
                         <text
-                          x={10}
-                          y={h - 8}
-                          style={{ fill: statusColor(status[n.id]), fontWeight: 600 }}
+                          key={`i${p}`}
+                          x={12}
+                          y={HEAD_H + i * 18 + 13}
+                          fontSize={10.5}
+                          fill="var(--ap-text-muted)"
                         >
-                          {t(statusLabelKey(status[n.id]))}
+                          {p}
                         </text>
-                      )}
-                      {detail === 'full' &&
-                        n.inputs.map((p, i) => (
-                          <text key={`i${p}`} x={12} y={HEAD_H + 8 + i * 18 + 9}>
-                            {p}
-                          </text>
-                        ))}
-                      {detail === 'full' &&
-                        n.outputs.map((p, i) => (
-                          <text
-                            key={`o${p}`}
-                            x={NODE_W - 12}
-                            y={HEAD_H + 8 + i * 18 + 9}
-                            textAnchor="end"
-                          >
-                            {p}
-                          </text>
-                        ))}
+                      ))}
+                      {n.outputs.map((p, i) => (
+                        <text
+                          key={`o${p}`}
+                          x={NODE_W - 12}
+                          y={HEAD_H + i * 18 + 13}
+                          fontSize={10.5}
+                          fill="var(--ap-text-muted)"
+                          textAnchor="end"
+                        >
+                          {p}
+                        </text>
+                      ))}
                       {n.inputs.map((p, i) => (
                         <circle
                           key={`ip${p}`}
                           cx={0}
                           cy={HEAD_H + i * 18 + 9}
                           r={6}
-                          fill={pending ? 'var(--ap-accent)' : 'var(--ap-bg)'}
-                          stroke={ringOf(pinIssue.get(`${n.id}:in:${i}`)) ?? 'var(--ap-text-muted)'}
+                          fill={pending ? 'var(--ap-accent)' : typeColor(pinType(n, 'in', i))}
+                          stroke={ringOf(pinIssue.get(`${n.id}:in:${i}`)) ?? 'var(--ap-bg)'}
                           strokeWidth={pinIssue.has(`${n.id}:in:${i}`) ? 3 : 1.5}
                           tabIndex={readOnly ? -1 : 0}
                           role="button"
@@ -743,7 +783,7 @@ export function NodeEditor({
                           fill={
                             pending?.node === n.id && pending.pin === i
                               ? 'var(--ap-accent)'
-                              : 'var(--ap-text-muted)'
+                              : typeColor(pinType(n, 'out', i))
                           }
                           stroke="var(--ap-bg)"
                           strokeWidth={1.5}
@@ -773,6 +813,69 @@ export function NodeEditor({
                           }}
                         />
                       ))}
+                      <line
+                        x1={0}
+                        x2={NODE_W}
+                        y1={h - BODY_H}
+                        y2={h - BODY_H}
+                        stroke="var(--ap-border)"
+                        strokeWidth={1}
+                      />
+                      {renderBody ? (
+                        <foreignObject
+                          x={8}
+                          y={h - BODY_H + 4}
+                          width={NODE_W - 16}
+                          height={BODY_H - 26}
+                        >
+                          {renderBody(n)}
+                        </foreignObject>
+                      ) : (
+                        n.preview && (
+                          <text
+                            x={10}
+                            y={h - BODY_H + 16}
+                            fontSize={10.5}
+                            fill="var(--ap-text-muted)"
+                          >
+                            {n.preview}
+                          </text>
+                        )
+                      )}
+                      <g transform={`translate(8 ${h - 21})`}>
+                        <rect
+                          width={80}
+                          height={15}
+                          rx={7.5}
+                          fill={statusColor(runStatus)}
+                          fillOpacity={0.15}
+                        />
+                        <foreignObject x={3} y={1.5} width={12} height={12} pointerEvents="none">
+                          <StatusIcon
+                            size={12}
+                            color={statusColor(runStatus)}
+                            className={runStatus === 'running' ? 'apc-spin' : undefined}
+                            aria-hidden="true"
+                          />
+                        </foreignObject>
+                        <text x={19} y={11} fontSize={10} fill={statusColor(runStatus)}>
+                          {t(statusLabelKey(runStatus))}
+                        </text>
+                      </g>
+                      {issueCount > 0 && (
+                        <g transform={`translate(${NODE_W - 8} -8)`}>
+                          <title>{t('Charts.NodeEditor.Issue.Count', { count: issueCount })}</title>
+                          <circle
+                            r={9}
+                            fill="var(--ap-danger)"
+                            stroke="var(--ap-bg)"
+                            strokeWidth={2}
+                          />
+                          <foreignObject x={-6} y={-6} width={12} height={12} pointerEvents="none">
+                            <TriangleAlert size={12} color="var(--ap-bg)" aria-hidden="true" />
+                          </foreignObject>
+                        </g>
+                      )}
                     </g>
                   );
                 })}
@@ -830,7 +933,7 @@ export function NodeEditor({
       end={
         <NodeInspector
           node={selNode}
-          issues={issues.filter(touchesSel)}
+          issues={problems.filter(touchesSel)}
           status={selNode ? status?.[selNode.id] : undefined}
         />
       }
