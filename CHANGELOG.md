@@ -20,6 +20,8 @@
   fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.
 - Node cards grow to fit their title, so "Load photos" and "Remove duplicates" read in full at the fit zoom on desktop; the sample workflow is spaced to match.
   fr: Les cartes de nœuds s’élargissent pour leur titre : « Charger les photos » et « Retirer les doublons » se lisent en entier au zoom d’ajustement sur ordinateur; le graphe exemple est espacé en conséquence.
+- The language button no longer shrinks or cuts its label ("E...") after you switch language.
+  fr: Le bouton de langue ne rétrécit plus et ne coupe plus son texte (« E… ») après un changement de langue.
 
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
   fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.

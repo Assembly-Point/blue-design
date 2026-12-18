@@ -15,6 +15,8 @@
  * ripple from the centre. A label that changes (Copy for AI, then Copied) keeps the button's
  * width: the text shrinks, then truncates, see buttonLabel.ts.
  */
+
+import { useLocale } from '@apds/i18n/core';
 import { type ButtonHTMLAttributes, type ReactNode, useRef } from 'react';
 import { useButtonLabelFit } from './buttonLabel';
 import { useUiT } from './catalog';
@@ -56,10 +58,12 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const t = useUiT();
+  const { locale } = useLocale();
   const boxRef = useRef<HTMLButtonElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   // Keeps the width when the label changes, so neighbouring buttons never move.
-  useButtonLabelFit(boxRef, labelRef);
+  // A language change rewrites every label, so it starts a new lock instead of squeezing the new text.
+  useButtonLabelFit(boxRef, labelRef, locale);
   const hasLabel =
     children !== undefined && children !== null && children !== false && children !== '';
   return (
