@@ -54,6 +54,14 @@ describe('Kanban keyboard and menu', () => {
     expect(last.find((i) => i.id === 'a')?.column).toBe('doing');
   });
 
+  it('Shift+ArrowRight also moves the focused card one column right', () => {
+    spy.mockClear();
+    render(<Board />);
+    fireEvent.keyDown(card('Semer'), { key: 'ArrowRight', shiftKey: true });
+    const last = spy.mock.calls.at(-1)?.[0] ?? [];
+    expect(last.find((i) => i.id === 'a')?.column).toBe('doing');
+  });
+
   it('a contextmenu on a card opens a menu whose first action is Ouvrir', () => {
     const onOpen = vi.fn();
     render(<Board onOpen={onOpen} />);

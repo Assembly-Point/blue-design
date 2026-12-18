@@ -17,8 +17,8 @@
   fr: Le site redevient Blue Design et s’organise autour des composants : le menu se divise en Système de design, Écrans et Référence, chaque titre de page nomme le composant ou le motif présenté, et la bleuetière ne reste que comme données d’exemple. La page d’accueil présente le flux de conception (styles, éléments, composants, écrans) avec des composants en direct qui s’expliquent eux-mêmes.
 ## 2026-12-18
 
-fr: Les cartes du kanban s’ouvrent avec Entrée, une carte supprimée au clavier se rétablit avec Annuler la suppression, et le menu de carte commence par Ouvrir.
-fr: Les cartes du kanban s’ouvrent avec Entrée, une carte supprimée au clavier se rétablit avec Annuler la suppression, et le menu de carte commence par Ouvrir.
+- Kanban cards open with Enter or Space, a card deleted from the keyboard comes back with an Undo strip, and the card menu starts with Ouvrir.
+  fr: Les cartes du kanban s’ouvrent avec Entrée ou Espace, une carte supprimée au clavier se rétablit avec la bande Annuler, et le menu de carte commence par Ouvrir.
 
 - The photo album cards can be selected with click, shift or ctrl, cleared with Escape or the clear button, filtered by type, and show a number badge on each photo.
   fr: L’album de photos permet de sélectionner des cartes avec clic, Maj ou Ctrl, de tout effacer avec Échap ou le bouton d’effacement, de filtrer par type, et affiche un numéro sur chaque photo.
