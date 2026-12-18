@@ -19,6 +19,7 @@ import {
 import type { ReactNode } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
+import { layoutGraph } from './graphLayout';
 import {
   BODY_H,
   bounds,
@@ -284,6 +285,13 @@ export function NodeEditor({
   };
   const zoomBy = (f: number) => setView((v) => zoomAt(v, size.width / 2, height / 2, f));
   const fit = () => setView(fitView(g.nodes, size.width, height));
+  /** Tidy the graph as one undoable step, then fit it so the result is in view. */
+  const doLayout = () => {
+    const next = layoutGraph(g);
+    if (next === g) return;
+    change(next);
+    setView(fitView(next.nodes, size.width, height));
+  };
 
   const live = drag ? drag.g0 : g;
   const nodes = drag
@@ -455,6 +463,7 @@ export function NodeEditor({
           readOnly,
           onZoom: zoomBy,
           onFit: fit,
+          onLayout: doLayout,
           onUndo: doUndo,
           onRedo: doRedo,
           onRun,
