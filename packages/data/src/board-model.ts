@@ -18,6 +18,10 @@ export interface BoardItem {
   /** ISO date, YYYY-MM-DD. */
   date?: string;
   tone?: 'acc' | 'ok' | 'warn' | 'bad';
+  /** Longer text, edited in the card detail panel. */
+  notes?: string;
+  /** Short tags, edited in the card detail panel. */
+  labels?: string[];
 }
 
 export function cardsByColumn(
@@ -193,4 +197,37 @@ export function rescheduleItem(items: readonly BoardItem[], id: string, iso: str
   const hit = items.find((i) => i.id === id);
   if (!hit || hit.date === iso) return items as BoardItem[];
   return items.map((i) => (i.id === id ? { ...i, date: iso } : i));
+}
+
+/**
+ * Selection after a click on a card. Shift or Ctrl/Cmd toggles the card in the selection and keeps the
+ * others; a plain click clears the selection (the caller opens the card instead).
+ */
+export function selectionAfterClick(
+  selected: readonly string[],
+  id: string,
+  modifier: boolean,
+): string[] {
+  if (!modifier) return [];
+  return selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id];
+}
+
+/** Move every card in `ids` to `column`, each appended after the cards already there, in array order. */
+export function moveMany(
+  items: readonly BoardItem[],
+  ids: readonly string[],
+  column: string,
+): BoardItem[] {
+  const picked = new Set(ids);
+  // Cards keep their array order, so the moved group lands in the same relative order it had.
+  return items.reduce<BoardItem[]>(
+    (list, it) => (picked.has(it.id) ? moveCard(list, it.id, column) : list),
+    [...items],
+  );
+}
+
+/** The list without the cards in `ids`. */
+export function removeMany(items: readonly BoardItem[], ids: readonly string[]): BoardItem[] {
+  const picked = new Set(ids);
+  return items.filter((i) => !picked.has(i.id));
 }

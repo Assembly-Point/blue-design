@@ -17,7 +17,7 @@
  * or the board will snap back to the old order.
  */
 import { FloatingMenu, type MenuItem, useContextMenu } from '@blue-design/commands';
-import { Button, Dialog } from '@blue-design/ui';
+import { Button, Dialog, SplitPane } from '@blue-design/ui';
 import {
   ArrowLeft,
   ArrowRight,
@@ -45,9 +45,13 @@ import {
   type MoveKey,
   moveByKey,
   moveCard,
+  moveMany,
   nearestLane,
+  removeMany,
+  selectionAfterClick,
 } from './board-model';
 import { useDataT } from './catalog';
+import { CardDetail } from './KanbanDetail';
 import { IconButton } from './table-parts';
 
 export interface KanbanColumn {
@@ -75,6 +79,21 @@ const toneBar = { acc: 'bg-acc', ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad' } a
 const cx = (...p: Array<string | false | null | undefined>) => p.filter(Boolean).join(' ');
 const MOVE_KEYS = new Set<string>(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
 
+/** True from 768 px up: the detail panel docks beside the board; below it opens as a full-width dialog. */
+function useDesktop() {
+  const query = '(min-width: 768px)';
+  const [desk, setDesk] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches,
+  );
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const on = () => setDesk(mql.matches);
+    mql.addEventListener('change', on);
+    return () => mql.removeEventListener('change', on);
+  }, []);
+  return desk;
+}
+
 function sameOrder(a: readonly BoardItem[], b: readonly BoardItem[]) {
   return (
     a.length === b.length && a.every((it, i) => it.id === b[i]?.id && it.column === b[i]?.column)
@@ -96,6 +115,8 @@ function Card({
   draggable,
   onDragStart,
   meta,
+  selected,
+  onClick,
 }: {
   item: BoardItem;
   index: number;
@@ -106,6 +127,9 @@ function Card({
   onMenuTarget: () => void;
   onOpenMenu: (el: HTMLElement) => void;
   onOpen?: () => void;
+  /** Click on the card body: a plain click opens it, Shift or Ctrl/Cmd adds it to the selection. */
+  onClick: (modifier: boolean) => void;
+  selected: boolean;
   /** M on a focused card: opens the column picker next to the card. */
   onPick: (el: HTMLElement) => void;
   onDelete: () => void;
@@ -139,13 +163,20 @@ function Card({
     onKeyMove(e.key as MoveKey);
   };
   return (
+    // biome-ignore lint/a11y/useAriaPropsSupportedByRole: a card is a list item; aria-selected marks it picked for screen readers
     <li
       data-card-id={item.id}
+      aria-selected={selected}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: a card is an app control, arrow keys move it
       tabIndex={0}
       draggable={draggable}
       onDragStart={onDragStart}
       onKeyDown={onKeyDown}
+      onClick={(e) => {
+        // The arrow and menu buttons inside the card keep their own clicks.
+        if ((e.target as HTMLElement).closest('button')) return;
+        onClick(e.shiftKey || e.ctrlKey || e.metaKey);
+      }}
       onContextMenu={(e) => {
         onMenuTarget();
         menu.onContextMenu?.(e);
@@ -157,7 +188,10 @@ function Card({
       onTouchMove={menu.onTouchMove}
       onTouchEnd={menu.onTouchEnd}
       onTouchCancel={menu.onTouchCancel}
-      className="flex items-center gap-2 rounded-blue-design-sm border border-line bg-bg p-2 text-sm"
+      className={cx(
+        'flex cursor-pointer items-center gap-2 rounded-blue-design-sm border bg-bg p-2 text-sm',
+        selected ? 'border-acc bg-acc/10' : 'border-line',
+      )}
     >
       <span
         className={cx('h-6 w-1 shrink-0 rounded-full', toneBar[item.tone ?? 'acc'])}
@@ -211,6 +245,10 @@ export function Kanban({
   const [active, setActive] = useState(ids[0] ?? '');
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [confirmFor, setConfirmFor] = useState<string | null>(null);
+  // The card open in the detail panel, and the cards picked with Shift, Ctrl or Cmd.
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string[]>([]);
+  const desktop = useDesktop();
   const menu = useContextMenu();
   const root = useRef<HTMLDivElement>(null);
   // A moved card is remounted in its new column, so focus is restored by id after the list changes.
@@ -267,11 +305,62 @@ export function Kanban({
     el: HTMLElement;
   } | null>(null);
 
-  const commit = (id: string, next: BoardItem[], text: string, action: string) => {
+  // `id` is the card to focus afterwards; bulk actions pass null.
+  const commit = (id: string | null, next: BoardItem[], text: string, action: string) => {
     keepFocus.current = id;
-    setUndo({ id, text, action, before: items });
+    setUndo({ id: id ?? '', text, action, before: items });
     setAnnounce(text);
     onChange(next);
+  };
+  // Shift/Ctrl click only selects (bulk bar); a plain click opens the card in the panel.
+  const clickCard = (id: string, modifier: boolean) => {
+    if (modifier) {
+      setDetailId(null);
+      setSelected((s) => selectionAfterClick(s, id, true));
+    } else openDetail(id);
+  };
+  // Opening a card (Enter, click, Ouvrir) shows it in the detail panel and clears the multi-selection.
+  const openDetail = (id: string) => {
+    setSelected([]);
+    setDetailId(id);
+    onOpen?.(id);
+  };
+  const closeDetail = () => {
+    keepFocus.current = detailId;
+    setDetailId(null);
+  };
+  const saveCard = (id: string, patch: Pick<BoardItem, 'title' | 'notes' | 'labels'>) => {
+    const card = items.find((i) => i.id === id);
+    if (!card) return;
+    const next = items.map((i) => (i.id === id ? { ...i, ...patch } : i));
+    commit(
+      id,
+      next,
+      t('Data.Kanban.Detail.Saved.Label', { title: patch.title ?? card.title }),
+      t('Data.Kanban.Undo.Edit.Label'),
+    );
+  };
+  // Bulk actions: one commit each, so one Undo restores every selected card.
+  const moveSelected = (column: string) => {
+    if (selected.length === 0) return;
+    const name = columns.find((c) => c.id === column)?.title ?? '';
+    commit(
+      null,
+      moveMany(items, selected, column),
+      t('Data.Kanban.Selection.Moved.Label', { count: selected.length, column: name }),
+      t('Data.Kanban.Undo.Move.Label'),
+    );
+    setSelected([]);
+  };
+  const deleteSelected = () => {
+    if (selected.length === 0) return;
+    commit(
+      null,
+      removeMany(items, selected),
+      t('Data.Kanban.Selection.Deleted.Label', { count: selected.length }),
+      t('Data.Kanban.Undo.Label'),
+    );
+    setSelected([]);
   };
   const recordMove = (id: string, next: BoardItem[]) => {
     const after = next.find((i) => i.id === id);
@@ -345,16 +434,12 @@ export function Kanban({
   const menuCard = items.find((i) => i.id === menuFor);
   const menuItems: MenuItem[] = menuCard
     ? [
-        ...(onOpen
-          ? [
-              {
-                id: 'open',
-                label: t('Data.Kanban.Menu.Open.Label'),
-                icon: ExternalLink,
-                run: () => onOpen(menuCard.id),
-              },
-            ]
-          : []),
+        {
+          id: 'open',
+          label: t('Data.Kanban.Menu.Open.Label'),
+          icon: ExternalLink,
+          run: () => openDetail(menuCard.id),
+        },
         ...columns.map((c) => ({
           id: `column-${c.id}`,
           label: t('Data.Kanban.Menu.MoveTo.Label', { column: c.title }),
@@ -433,10 +518,93 @@ export function Kanban({
     </div>
   ) : null;
 
+  // Detail panel: one card (its editor) or, with several cards picked, only the count.
+  // Several cards picked: the panel stays closed and the bulk bar carries the count and actions.
+  const detailItem = items.find((i) => i.id === detailId);
+  const multi = selected.length > 1;
+  const panelBody: ReactNode =
+    !multi && detailItem ? (
+      <CardDetail
+        key={detailItem.id}
+        item={detailItem}
+        columnTitle={columns.find((c) => c.id === (detailItem.column ?? ids[0]))?.title ?? ''}
+        onSave={(patch) => saveCard(detailItem.id, patch)}
+        onClose={closeDetail}
+      />
+    ) : null;
+  // Escape closes the panel unless another layer (menu, picker, delete confirm) is open first.
+  useEffect(() => {
+    if (!detailItem || multi) return;
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== 'Escape' || menu.open || picker || confirmFor) return;
+      closeDetail();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+  const shell = (board: ReactNode) => {
+    if (!panelBody) return board;
+    if (!desktop) {
+      return (
+        <>
+          {board}
+          <Dialog open onClose={closeDetail} title={t('Data.Kanban.Detail.Panel.Label')} wide>
+            {panelBody}
+          </Dialog>
+        </>
+      );
+    }
+    return (
+      <SplitPane
+        id="kanban-detail"
+        defaultSize={52}
+        min={42}
+        max={66}
+        start={board}
+        end={
+          <section
+            aria-label={t('Data.Kanban.Detail.Panel.Label')}
+            className="h-full min-h-0 overflow-auto rounded-blue-design border border-line bg-panel"
+          >
+            {panelBody}
+          </section>
+        }
+      />
+    );
+  };
+  const selectionBar =
+    selected.length > 0 ? (
+      <div
+        role="toolbar"
+        aria-label={t('Data.Kanban.Selection.Bar.Label')}
+        className="mt-2 flex flex-wrap items-center gap-2 rounded-blue-design-sm border border-acc bg-panel p-2 text-sm"
+      >
+        <span className="mr-auto font-semibold">
+          {t('Data.Kanban.Selection.Count', { count: selected.length })}
+        </span>
+        {columns.map((c) => (
+          <Button
+            key={c.id}
+            variant="secondary"
+            icon={<Columns3 className="size-4" />}
+            onClick={() => moveSelected(c.id)}
+          >
+            {t('Data.Kanban.Menu.MoveTo.Label', { column: c.title })}
+          </Button>
+        ))}
+        <Button variant="danger" icon={<Trash2 className="size-4" />} onClick={deleteSelected}>
+          {t('Data.Kanban.Selection.Delete.Label')}
+        </Button>
+        <Button variant="secondary" icon={<X className="size-4" />} onClick={() => setSelected([])}>
+          {t('Data.Kanban.Selection.Clear.Label')}
+        </Button>
+      </div>
+    ) : null;
+
   if (variant === 'tabs') {
     const col = columns.find((c) => c.id === active) ?? columns[0];
     const idx = columns.findIndex((c) => c.id === col?.id);
-    return (
+    return shell(
       <div ref={root} className="text-fg">
         <div
           role="tablist"
@@ -475,7 +643,9 @@ export function Kanban({
               onMenuTarget={() => setMenuFor(it.id)}
               onOpenMenu={(el) => openMenu(it.id, el)}
               onPick={(el) => openPicker(it.id, el)}
-              onOpen={onOpen && (() => onOpen(it.id))}
+              onOpen={() => openDetail(it.id)}
+              onClick={(mod) => clickCard(it.id, mod)}
+              selected={selected.includes(it.id)}
               onDelete={() => deleteKeyed(it.id)}
               meta={renderMeta?.(it)}
             />
@@ -487,13 +657,14 @@ export function Kanban({
         {contextMenu}
         {pickerMenu}
         {deleteDialog}
+        {selectionBar}
         {undoStrip}
         {liveRegion}
-      </div>
+      </div>,
     );
   }
 
-  return (
+  return shell(
     <>
       {/* Phone only: one lane at a time, with a tab strip that jumps to a lane and follows the scroll. */}
       <div
@@ -573,7 +744,9 @@ export function Kanban({
                   onMenuTarget={() => setMenuFor(it.id)}
                   onOpenMenu={(el) => openMenu(it.id, el)}
                   onPick={(el) => openPicker(it.id, el)}
-                  onOpen={onOpen && (() => onOpen(it.id))}
+                  onOpen={() => openDetail(it.id)}
+                  onClick={(mod) => clickCard(it.id, mod)}
+                  selected={selected.includes(it.id)}
                   onDelete={() => deleteKeyed(it.id)}
                   meta={renderMeta?.(it)}
                 />
@@ -585,8 +758,9 @@ export function Kanban({
       {contextMenu}
       {pickerMenu}
       {deleteDialog}
+      {selectionBar}
       {undoStrip}
       {liveRegion}
-    </>
+    </>,
   );
 }
