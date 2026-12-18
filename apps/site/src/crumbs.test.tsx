@@ -7,11 +7,11 @@ const ids = (path: string) => siteTrail(tree, path).map((c) => c.id);
 
 describe('siteTrail', () => {
   it('stops at the parent of a page, since the page shows its own title', () => {
-    expect(ids('/elements')).toEqual(['design', 'layers']);
+    expect(ids('/elements')).toEqual(['components']);
     expect(ids('/roadmap')).toEqual(['project']);
   });
   it('ignores the /design base and a trailing slash', () => {
-    expect(ids('/design/elements/')).toEqual(['design', 'layers']);
+    expect(ids('/design/elements/')).toEqual(['components']);
   });
   it('shows nothing for the landing page and for a top level folder', () => {
     expect(ids('/')).toEqual([]);
