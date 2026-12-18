@@ -1,5 +1,7 @@
 # Changelog
 
+- Menus on phones and touch screens: every menu row is 44 px tall (kebab, card, node and File menus), and rows stay 36 px with a mouse on desktop. A long menu scrolls inside the screen instead of running off it.
+  fr: Sur téléphone et écran tactile, chaque ligne de menu fait 44 px de haut (menus à trois points, des cartes, des nœuds et Fichier), et les lignes restent à 36 px à la souris sur ordinateur. Un menu long défile dans l’écran au lieu de déborder.
 - Server reconnect popup: a spinner shows the next try, when the server last answered, how many changes wait to sync, and resource bars that turn amber and red at 70 and 90 %.
   fr: Fenêtre de reconnexion au serveur : un indicateur de chargement annonce la prochaine tentative, l’heure de la dernière réponse du serveur, le nombre de modifications en attente, et des barres de ressources passent à l’ambre puis au rouge à 70 et 90 %.
 

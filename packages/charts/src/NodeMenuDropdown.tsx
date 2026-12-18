@@ -38,7 +38,7 @@ const triggerCls =
 const panelCls =
   'fixed z-50 min-w-52 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-1 text-[var(--ap-text)] shadow-lg';
 const itemCls =
-  'apc-focus flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
+  'apc-focus flex min-h-[var(--ap-menu-row,36px)] w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
 
 /** Under the trigger, its left edge clamped so the whole list stays inside the viewport. */
 function placeList(trigger: HTMLElement, list: HTMLElement): { top: number; left: number } {
