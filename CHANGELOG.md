@@ -16,6 +16,9 @@
 
 ## 2026-12-17
 
+- The node editor now selects several nodes: Shift-click or Shift-drag a box, Ctrl+A selects all, Ctrl+C, Ctrl+V and Ctrl+D copy, paste and duplicate, Delete removes the selection. A shortcut line under the toolbar lists them.
+  fr: L’éditeur de nœuds sélectionne maintenant plusieurs nœuds : Maj-clic ou Maj-glisser un cadre, Ctrl+A sélectionne tout, Ctrl+C, Ctrl+V et Ctrl+D copient, collent et dupliquent, Suppr efface la sélection. Une ligne de raccourcis sous la barre d’outils les liste.
+
 - New paged viewer (Pager) in @apds/ui: previous, next, first and last buttons, a page n of N counter, and arrow, PageUp/PageDown, Home and End keys. Shown on the new /demo/pager page.
   fr: Nouveau visionneur paginé (Pager) dans @apds/ui : boutons page précédente, suivante, première et dernière, compteur page n sur N, et touches flèches, PageUp/PageDown, Début et Fin. Affiché sur la nouvelle page /demo/pager.
 
