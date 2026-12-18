@@ -168,6 +168,15 @@ export const siteMessages = registerCatalog(
       'Site.Demo.Graph.Node.Csv': 'Exporter en CSV',
       'Site.Demo.Graph.Group.Prep': 'Préparation',
       'Site.Demo.Pager.Intro': 'Feuilletez avec les flèches, PageUp, PageDown, Début et Fin.',
+      'Site.Demo.Page.Shell.Title': 'Barre du bas',
+      'Site.Demo.Shell.Intro':
+        'Pastilles de compte, point et alerte sur la barre du bas. Affichée à largeur de téléphone (390 px).',
+      'Site.Demo.Shell.Body': 'Contenu de la page.',
+      'Site.Demo.Shell.Nav.Home.Label': 'Accueil',
+      'Site.Demo.Shell.Nav.Agents.Label': 'Agents',
+      'Site.Demo.Shell.Nav.Projects.Label': 'Projets',
+      'Site.Demo.Shell.Nav.Tasks.Label': 'Tâches',
+      'Site.Demo.Shell.Nav.Docs.Label': 'Documents',
       'Site.Demo.Page.Wizard.Title': 'Assistant',
       'Site.Demo.Wizard.Intro':
         'Quatre étapes : la validation bloque Suivant, Entrée passe à la suite, Échap demande avant d’annuler.',
@@ -517,6 +526,15 @@ export const siteMessages = registerCatalog(
       'Site.Demo.Graph.Node.Csv': 'Export as CSV',
       'Site.Demo.Graph.Group.Prep': 'Preparation',
       'Site.Demo.Pager.Intro': 'Page through with the arrow keys, PageUp, PageDown, Home and End.',
+      'Site.Demo.Page.Shell.Title': 'Bottom bar',
+      'Site.Demo.Shell.Intro':
+        'Count badges, a dot and an alert on the bottom bar. Shown at phone width (390 px).',
+      'Site.Demo.Shell.Body': 'Page content.',
+      'Site.Demo.Shell.Nav.Home.Label': 'Home',
+      'Site.Demo.Shell.Nav.Agents.Label': 'Agents',
+      'Site.Demo.Shell.Nav.Projects.Label': 'Projects',
+      'Site.Demo.Shell.Nav.Tasks.Label': 'Tasks',
+      'Site.Demo.Shell.Nav.Docs.Label': 'Docs',
       'Site.Demo.Page.Wizard.Title': 'Wizard',
       'Site.Demo.Wizard.Intro':
         'Four steps: validation blocks Next, Enter goes on, Escape asks before cancelling.',
