@@ -1,8 +1,6 @@
 import { frTypography } from '@blue-design/i18n';
-import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import type { DocTopic } from './docTopics';
-import { useSiteT } from './i18n';
 import { useLang } from './useLang';
 
 const H1 = ({ children }: { children: ReactNode }) => (
@@ -11,20 +9,12 @@ const H1 = ({ children }: { children: ReactNode }) => (
   </h1>
 );
 
-/** One topic page: short text and a link back to its index. */
+/** One topic page: short text. The trail above it (Layout) leads back to its index. */
 export function TopicPage({ topic }: { topic: DocTopic }) {
-  const t = useSiteT();
   const lang = useLang();
-  const back = topic.group === 'wiki' ? '/wiki' : '/docs';
-  const indexLabel = topic.group === 'wiki' ? t('Site.Wiki.Title') : t('Site.Docs.Title');
   const fix = (s: string) => (lang === 'fr' ? frTypography(s) : s);
   return (
     <article className="max-w-[48rem]">
-      <p className="m-0 mb-3 text-sm">
-        <Link className="text-acc" to={back}>
-          {indexLabel}
-        </Link>
-      </p>
       <H1>{topic.title[lang]}</H1>
       <p className="m-0 mb-7 text-[1.0625rem] text-mute">{topic.summary[lang]}</p>
       {topic.body[lang].map((para) => (
