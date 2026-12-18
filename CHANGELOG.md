@@ -9,6 +9,8 @@
   fr: Échéancier : zoom à la molette ou au pincement autour du pointeur, boutons Zoomer, Dézoomer et Tout afficher, et glisser dans l’espace vide (ou bouton du milieu) pour se déplacer.
 - Node graphs: named workflows in a toolbar (pick, new, duplicate, rename, delete with a confirm step, export and import as JSON), kept in this browser.
   fr: Graphes de nœuds : flux de travail nommés dans une barre d'outils (choisir, nouveau, dupliquer, renommer, supprimer avec confirmation, exporter et importer en JSON), conservés dans ce navigateur.
+- Node graphs: each node has a coloured header with an icon, labelled pins on both sides, pins and wires coloured by data type, a status badge (idle, running, done, error), a warning badge when the graph has a problem on it, and a body strip for a preview.
+  fr: Graphes de nœuds : chaque nœud a un en-tête coloré avec une icône, des broches étiquetées des deux côtés, des broches et des fils colorés selon le type de donnée, un badge d’état (inactif, en cours, terminé, erreur), un avertissement quand le graphe a un problème sur ce nœud, et une bande de prévisualisation.
 
 - Node graphs: right-click for actions (add, duplicate, delete, insert on a wire, disconnect a pin), and a searchable add-node panel (double-click the canvas or press /).
   fr: Graphes de nœuds : clic droit pour les actions (ajouter, dupliquer, supprimer, insérer sur un fil, détacher une broche), et un panneau de recherche pour ajouter un nœud (double-clic sur le canevas ou touche /).
