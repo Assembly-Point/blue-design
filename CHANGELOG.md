@@ -1,5 +1,8 @@
 # Changelog
 
+- New pages start from a picker: a blank page or a code hosting page (a list of repositories with search and buttons). Undo brings back the previous page.
+  fr: Les nouvelles pages démarrent depuis un choix : une page vierge ou une page d’hébergement de code (liste de dépôts avec recherche et boutons). Annuler rétablit la page précédente.
+
 - On a laptop or desktop the graph canvas fills the height left under the toolbar, with the dock under it (at least 480 px); phones keep their size.
   fr: Sur ordinateur, le canevas du graphe remplit la hauteur restante sous la barre d’outils, avec le panneau du bas dessous (480 px minimum); les téléphones gardent leur taille.
 

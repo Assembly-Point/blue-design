@@ -25,6 +25,7 @@ import { Palette } from './Palette';
 import { loadProject, saveProject } from './persist';
 import { openPreview } from './preview';
 import { useBuilder } from './store';
+import { TemplatePicker } from './TemplatePicker';
 import { Toolbar } from './Toolbar';
 import { tokenVars } from './tokens';
 
@@ -150,6 +151,7 @@ export function App() {
   const { project } = useBuilder();
   const [menu, setMenu] = useState<MenuState | null>(null);
   const [help, setHelp] = useState(false);
+  const [templates, setTemplates] = useState(false);
   const notice = useBuilder((s) => s.notice);
   const setNotice = useBuilder((s) => s.say);
   const t = useT();
@@ -171,7 +173,7 @@ export function App() {
       data-theme={project.theme}
       style={tokenVars(project.theme, project.skin)}
     >
-      <Toolbar onHelp={toggleHelp} onNotice={setNotice} />
+      <Toolbar onHelp={toggleHelp} onNotice={setNotice} onNewPage={() => setTemplates(true)} />
       <div className="ab-banner">
         <BuildBanner />
       </div>
@@ -223,6 +225,7 @@ export function App() {
         commitUrl="https://github.com/AldeRoberge/apds/commit/"
       />
       {menu && <ContextMenu menu={menu} onClose={closeMenu} />}
+      <TemplatePicker open={templates} onClose={() => setTemplates(false)} />
       {notice && (
         <div className="ab-notice" role="status">
           <Info size={14} aria-hidden /> {notice}
