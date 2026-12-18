@@ -44,6 +44,8 @@
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
+- Builder: Shift-click or Ctrl-click adds blocks to a selection, Ctrl+A selects all, and Delete, arrow keys, Ctrl+D and dragging act on the whole group. The layers panel shows each block's kind as an icon, and double-click renames a layer.
+  fr: Dans le Constructeur, Maj-clic ou Ctrl-clic ajoute des blocs à la sélection, Ctrl+A sélectionne tout, et Supprimer, les flèches, Ctrl+D et le glissement agissent sur tout le groupe. Le panneau des calques montre le type de chaque bloc par une icône, et un double-clic renomme un calque.
 - The licences table shows what each package does, and each column can be sorted (the sort stays in the link).
   fr: Le tableau des licences présente ce que fait chaque paquet, et chaque colonne se trie (le tri reste dans le lien).
 - The mouse wheel zooms the graph demo, no Ctrl key needed; Ctrl+wheel and pinch still work.

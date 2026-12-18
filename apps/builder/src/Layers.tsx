@@ -11,7 +11,7 @@
  * under a parent loses its free position (only top-level nodes are positioned freely).
  */
 import { Tree, type TreeNode } from '@blue-design/data';
-import { Layers as LayersIcon } from 'lucide-react';
+import { Group, Layers as LayersIcon, Square } from 'lucide-react';
 import { useMemo } from 'react';
 import { useT } from './catalog';
 import type { BNode } from './model';
@@ -20,9 +20,20 @@ import { useBuilder } from './store';
 
 const label = (n: BNode) => n.name || getComponent(n.type)?.name || n.type;
 
+/** Each row shows its kind as an icon, and, when it has a custom name, the kind behind that name. */
 function flatten(nodes: BNode[], parentId: string | null, out: TreeNode[] = []): TreeNode[] {
   for (const n of nodes) {
-    out.push({ id: n.id, parentId, label: label(n), hidden: n.hidden, locked: n.locked });
+    const def = getComponent(n.type);
+    const kind = def?.container ? <Group className="size-3.5" /> : <Square className="size-3.5" />;
+    out.push({
+      id: n.id,
+      parentId,
+      label: label(n),
+      hidden: n.hidden,
+      locked: n.locked,
+      icon: kind,
+      detail: n.name ? def?.name : undefined,
+    });
     flatten(n.children, n.id, out);
   }
   return out;
@@ -86,7 +97,12 @@ export function Layers({ onMenu }: { onMenu: (id: string, x: number, y: number) 
             variant="layers"
             nodes={nodes}
             selectedId={selected}
-            onSelect={(id) => useBuilder.getState().select(id)}
+            onSelect={(id, e) => {
+              const st = useBuilder.getState();
+              if (e && (e.shiftKey || e.ctrlKey || e.metaKey)) st.toggleSelect(id);
+              else st.select(id);
+            }}
+            onRename={(id, value) => useBuilder.getState().patchNode(id, { name: value })}
             onChange={(next) => {
               const root = rebuild(next, project.root);
               if (root) useBuilder.getState().commit({ ...project, root }, undefined);
