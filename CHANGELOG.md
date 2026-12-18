@@ -10,6 +10,9 @@
   fr: Les visiteurs déconnectés n'obtiennent plus d'erreur 401 pour la synchro des raccourcis à chaque page, pour que les vraies erreurs de la console restent visibles.
 - Keyboard focus shows a clear accent outline on every control, including in economy mode.
   fr: Le focus au clavier affiche maintenant un contour d'accent net sur chaque contrôle, même en mode économie.
+- On phones, on/off switches keep their pill shape instead of turning into a big circle with a lost dot; the tap area stays 44 px.
+  fr: Sur téléphone, les interrupteurs gardent leur forme de pilule au lieu de devenir un gros cercle avec un point perdu; la zone tactile reste de 44 px.
+
 - On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.
   fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.
 - Node cards grow to fit their title, so "Load photos" and "Remove duplicates" read in full at the fit zoom on desktop; the sample workflow is spaced to match.
