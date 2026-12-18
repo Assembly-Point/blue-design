@@ -50,13 +50,20 @@ const statusTone: Record<QueueStatus, string> = {
 
 const cx = (...p: Array<string | false | null | undefined>) => p.filter(Boolean).join(' ');
 
+const statusLabelKey: Record<QueueStatus, string> = {
+  waiting: 'Data.Queue.Status.Waiting',
+  running: 'Data.Queue.Status.Running',
+  done: 'Data.Queue.Status.Done',
+  failed: 'Data.Queue.Status.Failed',
+};
+
 function StatusBadge({ status }: { status: QueueStatus }) {
   const t = useDataT();
   const Icon = statusIcon[status];
   return (
     <span className={cx('inline-flex items-center gap-1 text-xs', statusTone[status])}>
       <Icon aria-hidden="true" size={14} />
-      {t(`Data.Queue.Status.${status}`)}
+      {t(statusLabelKey[status])}
     </span>
   );
 }
