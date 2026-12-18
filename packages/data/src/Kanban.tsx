@@ -22,9 +22,11 @@ import {
   ArrowUpToLine,
   Columns3,
   EllipsisVertical,
+  ExternalLink,
   GripVertical,
   type LucideIcon,
   Trash2,
+  Undo2,
   X,
 } from 'lucide-react';
 import {
@@ -57,6 +59,8 @@ export interface KanbanProps {
   items: BoardItem[];
   columns: KanbanColumn[];
   onChange: (items: BoardItem[]) => void;
+  /** Enter on a focused card, or "Ouvrir" in its menu. Without it the card has no open action. */
+  onOpen?: (id: string) => void;
   /** lanes: side-by-side columns with drag and drop. tabs: one column at a time, built for a phone. */
   variant?: 'lanes' | 'tabs';
   /** Extra content under a card's title (owner, tags, a short body). The app decides what a card carries. */
@@ -78,6 +82,8 @@ function Card({
   menu,
   onMenuTarget,
   onOpenMenu,
+  onOpen,
+  onDelete,
   draggable,
   onDragStart,
   meta,
@@ -90,6 +96,8 @@ function Card({
   menu: CardMenu;
   onMenuTarget: () => void;
   onOpenMenu: (el: HTMLElement) => void;
+  onOpen?: () => void;
+  onDelete: () => void;
   draggable?: boolean;
   onDragStart?: () => void;
   meta?: ReactNode;
@@ -98,8 +106,19 @@ function Card({
   const prev = columns[index - 1];
   const next = columns[index + 1];
   const onKeyDown = (e: KeyboardEvent<HTMLLIElement>) => {
-    // Only the card itself handles arrows, not the move buttons inside it.
-    if (e.target !== e.currentTarget || !MOVE_KEYS.has(e.key)) return;
+    // Only the card itself handles these keys, not the buttons inside it.
+    if (e.target !== e.currentTarget) return;
+    if ((e.key === 'Enter' || e.key === ' ') && onOpen) {
+      e.preventDefault();
+      onOpen();
+      return;
+    }
+    if (e.key === 'Delete') {
+      e.preventDefault();
+      onDelete();
+      return;
+    }
+    if (!MOVE_KEYS.has(e.key)) return;
     e.preventDefault();
     onKeyMove(e.key as MoveKey);
   };
@@ -166,7 +185,14 @@ function Card({
   );
 }
 
-export function Kanban({ items, columns, onChange, variant = 'lanes', renderMeta }: KanbanProps) {
+export function Kanban({
+  items,
+  columns,
+  onChange,
+  onOpen,
+  variant = 'lanes',
+  renderMeta,
+}: KanbanProps) {
   const t = useDataT();
   const ids = columns.map((c) => c.id);
   const lists = cardsByColumn(items, ids);
@@ -223,10 +249,37 @@ export function Kanban({ items, columns, onChange, variant = 'lanes', renderMeta
     keepFocus.current = id;
     onChange(next);
   };
+  // Delete from the keyboard removes at once and offers Undo in a strip, instead of a confirm step.
+  const [removed, setRemoved] = useState<{ item: BoardItem; index: number } | null>(null);
+  const deleteKeyed = (id: string) => {
+    const index = items.findIndex((i) => i.id === id);
+    if (index < 0) return;
+    const item = items[index];
+    if (!item) return;
+    setRemoved({ item, index });
+    onChange(items.filter((i) => i.id !== id));
+  };
+  const undoDelete = () => {
+    if (!removed) return;
+    const next = items.slice();
+    next.splice(Math.min(removed.index, next.length), 0, removed.item);
+    setRemoved(null);
+    onChange(next);
+  };
 
   const menuCard = items.find((i) => i.id === menuFor);
   const menuItems: MenuItem[] = menuCard
     ? [
+        ...(onOpen
+          ? [
+              {
+                id: 'open',
+                label: t('Data.Kanban.Menu.Open.Label'),
+                icon: ExternalLink,
+                run: () => onOpen(menuCard.id),
+              },
+            ]
+          : []),
         ...columns.map((c) => ({
           id: `column-${c.id}`,
           label: t('Data.Kanban.Menu.MoveTo.Label', { column: c.title }),
@@ -296,6 +349,20 @@ export function Kanban({ items, columns, onChange, variant = 'lanes', renderMeta
     </Dialog>
   );
 
+  const undoStrip = removed ? (
+    <div
+      role="status"
+      className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-blue-design-sm border border-line bg-panel p-2 text-sm"
+    >
+      <span className="min-w-0 break-words">
+        {t('Data.Kanban.Deleted.Label', { title: removed.item.title })}
+      </span>
+      <Button variant="secondary" icon={<Undo2 className="size-4" />} onClick={undoDelete}>
+        {t('Data.Kanban.Undo.Label')}
+      </Button>
+    </div>
+  ) : null;
+
   if (variant === 'tabs') {
     const col = columns.find((c) => c.id === active) ?? columns[0];
     const idx = columns.findIndex((c) => c.id === col?.id);
@@ -337,6 +404,8 @@ export function Kanban({ items, columns, onChange, variant = 'lanes', renderMeta
               menu={menu.props}
               onMenuTarget={() => setMenuFor(it.id)}
               onOpenMenu={(el) => openMenu(it.id, el)}
+              onOpen={onOpen && (() => onOpen(it.id))}
+              onDelete={() => deleteKeyed(it.id)}
               meta={renderMeta?.(it)}
             />
           ))}
@@ -346,6 +415,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes', renderMeta
         </ul>
         {contextMenu}
         {deleteDialog}
+        {undoStrip}
       </div>
     );
   }
@@ -429,6 +499,8 @@ export function Kanban({ items, columns, onChange, variant = 'lanes', renderMeta
                   menu={menu.props}
                   onMenuTarget={() => setMenuFor(it.id)}
                   onOpenMenu={(el) => openMenu(it.id, el)}
+                  onOpen={onOpen && (() => onOpen(it.id))}
+                  onDelete={() => deleteKeyed(it.id)}
                   meta={renderMeta?.(it)}
                 />
               ))}
@@ -438,6 +510,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes', renderMeta
       </div>
       {contextMenu}
       {deleteDialog}
+      {undoStrip}
     </>
   );
 }

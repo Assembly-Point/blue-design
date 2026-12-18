@@ -245,7 +245,24 @@ export function KanbanDemo({ variant }: { variant: 'lanes' | 'tabs' }) {
     title: label(KANBAN_KEYS[s]),
     icon: KANBAN_ICONS[s],
   }));
-  return <Kanban items={b.items} columns={kanbanColumns} onChange={b.setItems} variant={variant} />;
+  const [opened, setOpened] = useState<string | null>(null);
+  const openedTitle = b.items.find((i) => i.id === opened)?.title;
+  return (
+    <div className="grid gap-2">
+      <Kanban
+        items={b.items}
+        columns={kanbanColumns}
+        onChange={b.setItems}
+        onOpen={setOpened}
+        variant={variant}
+      />
+      {openedTitle && (
+        <p className="text-sm text-mute" role="status">
+          {label('Data.Demo.Kanban.Opened.Label', { title: openedTitle })}
+        </p>
+      )}
+    </div>
+  );
 }
 export function CalendarDemo() {
   const b = useBoardItems();
