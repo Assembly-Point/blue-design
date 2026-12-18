@@ -10,6 +10,8 @@
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
+- The licences table shows what each package does, and each column can be sorted (the sort stays in the link).
+  fr: Le tableau des licences présente ce que fait chaque paquet, et chaque colonne se trie (le tri reste dans le lien).
 - The node editor has a File menu (new, export as JSON or SVG, import JSON with a check and a confirm before replacing the graph) and an Edit menu (undo, redo, select all, duplicate, delete), with icons and keyboard navigation.
   fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.
 - Side menu labels take their width from the row, so a label can no longer collapse to nothing next to its icon on some phones.
