@@ -31,12 +31,14 @@ import { type KeyboardEvent, useEffect, useState } from 'react';
 import { useDataT } from './catalog';
 import {
   actualSizeZoom,
+  boxPercent,
   counterParts,
   FIT_STATE,
   type ImageLayer,
   type ImageViewState,
   rotateBy,
   toggleImageLayer,
+  visibleBoxes,
   wrapIndex,
   zoomStep,
 } from './image-view-model';
@@ -80,8 +82,10 @@ export function ImageViewer({
   const [view, setView] = useState<ImageViewState>(FIT_STATE);
   const [fittedWidth, setFittedWidth] = useState(0);
   const [naturalWidth, setNaturalWidth] = useState(0);
+  const [ratio, setRatio] = useState(4 / 3);
   const [showInfo, setShowInfo] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const boxes = visibleBoxes(layers, enabledLayers);
 
   // A new image starts fitted and unrotated, like every photo viewer (state kept per index).
   const [viewFor, setViewFor] = useState(index);
@@ -257,17 +261,37 @@ export function ImageViewer({
 
       <div className="relative flex h-[min(55vh,40rem)] w-full items-center justify-center overflow-hidden rounded-blue-design bg-bg">
         {current ? (
-          <img
-            src={current.src}
-            alt={current.alt}
-            draggable={false}
-            onLoad={(e) => {
-              setNaturalWidth(e.currentTarget.naturalWidth);
-              setFittedWidth(e.currentTarget.clientWidth);
+          <div
+            className="relative max-w-full transition-transform"
+            style={{
+              // Wrapper = picture box: width from the aspect ratio, so the boxes line up at any width.
+              width: `min(100%, calc(min(55vh, 40rem) * ${ratio}))`,
+              aspectRatio: `${ratio}`,
+              transform: `rotate(${view.rotation}deg) scale(${view.zoom})`,
             }}
-            className="max-h-full max-w-full object-contain transition-transform"
-            style={{ transform: `rotate(${view.rotation}deg) scale(${view.zoom})` }}
-          />
+          >
+            <img
+              src={current.src}
+              alt={current.alt}
+              draggable={false}
+              onLoad={(e) => {
+                const { naturalWidth: nw, naturalHeight: nh, clientWidth } = e.currentTarget;
+                setNaturalWidth(nw);
+                setFittedWidth(clientWidth);
+                // Viewbox-only SVGs report no natural size: keep the 4:3 default.
+                if (nw > 0 && nh > 0) setRatio(nw / nh);
+              }}
+              className="absolute inset-0 size-full"
+            />
+            {boxes.map((box) => (
+              <span
+                key={`${box.x},${box.y},${box.w},${box.h}`}
+                aria-hidden="true"
+                className="pointer-events-none absolute border-2 border-acc"
+                style={boxPercent(box)}
+              />
+            ))}
+          </div>
         ) : (
           <p className="m-0 text-sm text-mute">{t('Data.Viewer.Empty')}</p>
         )}
