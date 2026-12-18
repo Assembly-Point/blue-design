@@ -1,5 +1,8 @@
 # Changelog
 
+- The webcam input shows "Saved camera (not found)" when the camera you chose before is gone, says so in a hint, and falls back to the default camera.
+  fr: L'entrée caméra affiche « Caméra enregistrée (introuvable) » lorsque la caméra choisie auparavant n'est plus là, l'indique dans un court message, et utilise la caméra par défaut.
+
 - The assistant's star now lines up with the text in its input, and the microphone and send icons are larger.
   fr: L'étoile de l'assistant est maintenant alignée avec le texte de son champ, et les icônes du microphone et de l'envoi sont plus grandes.
 - New splash screen component (`SplashScreen`) from Card Studio, with a list of loading steps and their state, a progress bar, and a retry hint when the app starts slowly.
