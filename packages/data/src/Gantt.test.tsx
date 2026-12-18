@@ -33,7 +33,7 @@ describe('Gantt zoom', () => {
     window.history.replaceState(null, '', '/?zoom=month');
     render(<Gantt tasks={tasks} labels={labels} />);
     const pressed = screen.getByRole('button', { pressed: true });
-    await userEvent.click(pressed.parentElement!.firstElementChild as HTMLElement);
+    await userEvent.click(pressed.parentElement?.firstElementChild as HTMLElement);
     expect(new URL(window.location.href).searchParams.get('zoom')).toBe('day');
   });
 
