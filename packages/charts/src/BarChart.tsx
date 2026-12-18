@@ -70,6 +70,10 @@ export function BarChart({
               const h = Math.max(0, y(0) - y(b.value));
               const x0 = band.start(i);
               const r = Math.min(4, band.width / 2, h);
+              const itemLabel = t('Charts.Bar.Item.Label', {
+                label: b.label,
+                value: format(b.value),
+              });
               return (
                 <g key={b.id}>
                   <path
@@ -87,15 +91,15 @@ export function BarChart({
                     tabIndex={0}
                     role="img"
                     className="apc-focus"
-                    aria-label={t('Charts.Bar.Item.Label', {
-                      label: b.label,
-                      value: format(b.value),
-                    })}
+                    aria-label={itemLabel}
                     onPointerEnter={() => setHot(i)}
                     onPointerLeave={() => setHot(null)}
                     onFocus={() => setHot(i)}
                     onBlur={() => setHot(null)}
-                  />
+                  >
+                    {/* native tooltip on hover, same text as the accessible name */}
+                    <title>{itemLabel}</title>
+                  </rect>
                   {i % every === 0 && (
                     <text x={x0 + band.width / 2} y={height - 8} textAnchor="middle">
                       {b.label}
