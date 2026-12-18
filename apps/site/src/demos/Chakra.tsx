@@ -12,6 +12,7 @@ import { Button, Dropdown, Input } from '@apds/ui';
 import { Pencil, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import './chakra-look.css';
+import { useComparisonT } from './catalog.comparisons';
 import { ApdsModal, LookMenu, LookModal, LookSwitch } from './LookParts';
 import { Pair as BasePair } from './Pair';
 
@@ -19,13 +20,17 @@ function C({ title, apds, other }: { title: string; apds: ReactNode; other: Reac
   return <BasePair title={title} apds={apds} other={other} name="Chakra UI" themeClass="chakra" />;
 }
 
-const MENU = ['Download', 'Create a copy', 'Mark as draft'];
-
 export function Chakra() {
+  const t = useComparisonT();
+  const menu = [
+    t('Site.Comparisons.Demo.Item.Download.Label'),
+    t('Site.Comparisons.Demo.Item.Copy.Label'),
+    t('Site.Comparisons.Demo.Item.Draft.Label'),
+  ];
   return (
     <>
       <C
-        title="Button"
+        title={t('Site.Comparisons.Demo.Button.Title')}
         apds={
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" icon={<Plus className="size-4" />}>
@@ -54,69 +59,73 @@ export function Chakra() {
         }
       />
       <C
-        title="Input"
+        title={t('Site.Comparisons.Demo.Input.Title')}
         apds={
           <Input
-            label="Email"
+            label={t('Site.Comparisons.Demo.Input.Email.Label')}
             type="email"
-            placeholder="you@example.com"
+            placeholder={t('Site.Comparisons.Demo.Input.Email.Placeholder')}
             icon={<Pencil className="size-4" />}
           />
         }
         other={
           <div>
             <label className="chakra-label" htmlFor="chakra-email">
-              Email
+              {t('Site.Comparisons.Demo.Input.Email.Label')}
             </label>
             <input
               id="chakra-email"
               type="email"
               className="chakra-input"
-              placeholder="you@example.com"
+              placeholder={t('Site.Comparisons.Demo.Input.Email.Placeholder')}
             />
           </div>
         }
       />
       <C
-        title="Menu"
+        title={t('Site.Comparisons.Demo.Menu.Title')}
         apds={
           <Dropdown
-            label="Actions"
-            items={MENU.map((l) => ({ id: l, label: l, onSelect: () => {} }))}
+            label={t('Site.Comparisons.Demo.Actions.Label')}
+            items={menu.map((l) => ({ id: l, label: l, onSelect: () => {} }))}
           />
         }
-        other={<LookMenu p="chakra" label="Actions" items={MENU} />}
+        other={
+          <LookMenu p="chakra" label={t('Site.Comparisons.Demo.Actions.Label')} items={menu} />
+        }
       />
       <C
-        title="Modal"
+        title={t('Site.Comparisons.Demo.Modal.Title')}
         apds={<ApdsModal />}
         other={
           <LookModal
             p="chakra"
             root="chakra"
-            title="Delete project?"
-            body="This cannot be undone."
-            cancel="Cancel"
-            confirm="Delete"
-            open="Open modal"
+            title={t('Site.Comparisons.Demo.Modal.Heading')}
+            body={t('Site.Comparisons.Demo.Modal.Body')}
+            cancel={t('Site.Comparisons.Demo.Modal.Cancel.Action')}
+            confirm={t('Site.Comparisons.Demo.Modal.Delete.Action')}
+            open={t('Site.Comparisons.Demo.Modal.Open.Action')}
           />
         }
       />
       <C
-        title="Switch and badge"
+        title={t('Site.Comparisons.Demo.Switch.Badge.Title')}
         apds={
           <div className="flex items-center gap-4">
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" defaultChecked className="size-4 accent-acc" />
-              Email alerts
+              {t('Site.Comparisons.Demo.EmailAlerts.Label')}
             </label>
-            <span className="rounded bg-acc/15 px-1 text-xs font-bold uppercase text-acc">New</span>
+            <span className="rounded bg-acc/15 px-1 text-xs font-bold uppercase text-acc">
+              {t('Site.Comparisons.Demo.New.Label')}
+            </span>
           </div>
         }
         other={
           <div className="flex items-center gap-4">
-            <LookSwitch p="chakra" label="Email alerts" />
-            <span className="chakra-badge">New</span>
+            <LookSwitch p="chakra" label={t('Site.Comparisons.Demo.EmailAlerts.Label')} />
+            <span className="chakra-badge">{t('Site.Comparisons.Demo.New.Label')}</span>
           </div>
         }
       />

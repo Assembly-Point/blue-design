@@ -11,8 +11,16 @@
 import { Button, Dialog, Dropdown, Input, Slider } from '@apds/ui';
 import { Copy, Pencil, Save, Trash2 } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
+import { useComparisonT } from './catalog.comparisons';
 import './mui-look.css';
 import { Pair as BasePair } from './Pair';
+
+/** Chip ids stay English (they are state keys); only the label is translated. */
+const CHIPS = [
+  { id: 'Design', label: 'Site.Comparisons.Demo.Chip.Design.Label' },
+  { id: 'Code', label: 'Site.Comparisons.Demo.Chip.Code.Label' },
+  { id: 'Docs', label: 'Site.Comparisons.Demo.Chip.Docs.Label' },
+] as const;
 
 function Pair({
   title,
@@ -27,6 +35,7 @@ function Pair({
 }
 
 function MuiMenu() {
+  const t = useComparisonT();
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState('');
   const id = useId();
@@ -41,7 +50,7 @@ function MuiMenu() {
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
       >
-        Actions
+        {t('Site.Comparisons.Demo.Actions.Label')}
       </button>
       {open && (
         <div
@@ -51,28 +60,35 @@ function MuiMenu() {
           tabIndex={-1}
           onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
         >
-          {['Edit', 'Duplicate', 'Delete'].map((label) => (
+          {[
+            { id: 'Edit', label: t('Site.Comparisons.Demo.Item.Edit.Label') },
+            { id: 'Duplicate', label: t('Site.Comparisons.Demo.Item.Duplicate.Label') },
+            { id: 'Delete', label: t('Site.Comparisons.Demo.Item.Delete.Label') },
+          ].map((item) => (
             <button
-              key={label}
+              key={item.id}
               type="button"
               role="menuitem"
               className="mui-item"
               onClick={() => {
-                setPicked(label);
+                setPicked(item.label);
                 setOpen(false);
               }}
             >
-              {label}
+              {item.label}
             </button>
           ))}
         </div>
       )}
-      {picked && <p aria-live="polite">Picked: {picked}</p>}
+      {picked && (
+        <p aria-live="polite">{t('Site.Comparisons.Demo.Picked.Status', { label: picked })}</p>
+      )}
     </div>
   );
 }
 
 function MuiDialog() {
+  const t = useComparisonT();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   return (
@@ -83,17 +99,17 @@ function MuiDialog() {
         data-v="outlined"
         onClick={() => ref.current?.showModal()}
       >
-        Open dialog
+        {t('Site.Comparisons.Demo.Modal.Open.Action')}
       </button>
       <dialog ref={ref} className="mui-dialog" aria-labelledby={titleId}>
-        <h4 id={titleId}>Delete project?</h4>
-        <p>This cannot be undone.</p>
+        <h4 id={titleId}>{t('Site.Comparisons.Demo.Modal.Heading')}</h4>
+        <p>{t('Site.Comparisons.Demo.Modal.Body')}</p>
         <div className="mui-actions">
           <button type="button" className="mui-btn" onClick={() => ref.current?.close()}>
-            Cancel
+            {t('Site.Comparisons.Demo.Modal.Cancel.Action')}
           </button>
           <button type="button" className="mui-btn" onClick={() => ref.current?.close()}>
-            Delete
+            {t('Site.Comparisons.Demo.Modal.Delete.Action')}
           </button>
         </div>
       </dialog>
@@ -102,6 +118,7 @@ function MuiDialog() {
 }
 
 function MuiSwitch() {
+  const t = useComparisonT();
   const [on, setOn] = useState(true);
   return (
     <label className="flex items-center gap-1">
@@ -112,24 +129,25 @@ function MuiSwitch() {
         className="mui-switch"
         onClick={() => setOn((v) => !v)}
       />
-      Notifications
+      {t('Site.Comparisons.Demo.Notifications.Label')}
     </label>
   );
 }
 
 function MuiChips() {
+  const t = useComparisonT();
   const [sel, setSel] = useState('Design');
   return (
     <div className="flex flex-wrap gap-2">
-      {['Design', 'Code', 'Docs'].map((t) => (
+      {CHIPS.map((chip) => (
         <button
-          key={t}
+          key={chip.id}
           type="button"
           className="mui-chip"
-          aria-pressed={sel === t}
-          onClick={() => setSel(t)}
+          aria-pressed={sel === chip.id}
+          onClick={() => setSel(chip.id)}
         >
-          {t}
+          {t(chip.label)}
         </button>
       ))}
     </div>
@@ -137,6 +155,7 @@ function MuiChips() {
 }
 
 export function Mui() {
+  const t = useComparisonT();
   const [dlg, setDlg] = useState(false);
   const [a, setA] = useState(40);
   const [b, setB] = useState(40);
@@ -147,78 +166,76 @@ export function Mui() {
   return (
     <div>
       <h2 className="mb-1 text-xl font-semibold">MUI (Material UI)</h2>
-      <p className="mt-0 mb-4 text-mute">
-        MUI's default Material look, recreated with plain CSS: not the real package.
-      </p>
+      <p className="mt-0 mb-4 text-mute">{t('Site.Comparisons.Look.Note')}</p>
 
       <Pair
-        title="Buttons"
+        title={t('Site.Comparisons.Demo.Buttons.Title')}
         apds={
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" icon={<Save className="size-4" />}>
-              Save
+              {t('Site.Comparisons.Demo.Save.Action')}
             </Button>
             <Button variant="secondary" icon={<Copy className="size-4" />}>
-              Copy
+              {t('Site.Comparisons.Demo.Copy.Action')}
             </Button>
             <Button variant="ghost" icon={<Pencil className="size-4" />}>
-              Edit
+              {t('Site.Comparisons.Demo.Edit.Action')}
             </Button>
           </div>
         }
         mui={
           <div className="flex flex-wrap gap-2">
             <button type="button" className="mui-btn" data-v="contained">
-              Save
+              {t('Site.Comparisons.Demo.Save.Action')}
             </button>
             <button type="button" className="mui-btn" data-v="outlined">
-              Copy
+              {t('Site.Comparisons.Demo.Copy.Action')}
             </button>
             <button type="button" className="mui-btn">
-              Edit
+              {t('Site.Comparisons.Demo.Edit.Action')}
             </button>
           </div>
         }
       />
 
       <Pair
-        title="Text field"
+        title={t('Site.Comparisons.Demo.TextField.Title')}
         apds={
           <Input
-            label="Project name"
-            placeholder="Roof repair"
+            label={t('Site.Comparisons.Demo.ProjectName.Label')}
+            placeholder={t('Site.Comparisons.Demo.ProjectName.Placeholder')}
             icon={<Pencil className="size-4" />}
           />
         }
         mui={
           <label className="mui-field" htmlFor={nameId}>
             <input id={nameId} placeholder=" " />
-            <span>Project name</span>
+            <span>{t('Site.Comparisons.Demo.ProjectName.Label')}</span>
           </label>
         }
       />
 
       <Pair
-        title="Menu"
+        title={t('Site.Comparisons.Demo.Menu.Title')}
         apds={
           <Dropdown
-            label="Actions"
+            label={t('Site.Comparisons.Demo.Actions.Label')}
             items={[
               {
                 id: 'edit',
-                label: 'Edit',
+                label: t('Site.Comparisons.Demo.Item.Edit.Label'),
                 icon: <Pencil className="size-4" />,
                 onSelect: () => {},
               },
               {
                 id: 'dup',
-                label: 'Duplicate',
+                label: t('Site.Comparisons.Demo.Item.Duplicate.Label'),
                 icon: <Copy className="size-4" />,
                 onSelect: () => {},
               },
               {
                 id: 'del',
-                label: 'Delete',
+                label: t('Site.Comparisons.Demo.Item.Delete.Label'),
                 icon: <Trash2 className="size-4" />,
                 danger: true,
                 onSelect: () => {},
@@ -230,30 +247,32 @@ export function Mui() {
       />
 
       <Pair
-        title="Dialog"
+        title={t('Site.Comparisons.Demo.Dialog.Title')}
         apds={
           <>
             <Button icon={<Trash2 className="size-4" />} onClick={() => setDlg(true)}>
-              Open dialog
+              {t('Site.Comparisons.Demo.Modal.Open.Action')}
             </Button>
             <Dialog
               open={dlg}
               onClose={() => setDlg(false)}
-              title="Delete project?"
+              title={t('Site.Comparisons.Demo.Modal.Heading')}
               footer={
                 <>
-                  <Button onClick={() => setDlg(false)}>Cancel</Button>
+                  <Button onClick={() => setDlg(false)}>
+                    {t('Site.Comparisons.Demo.Modal.Cancel.Action')}
+                  </Button>
                   <Button
                     variant="danger"
                     icon={<Trash2 className="size-4" />}
                     onClick={() => setDlg(false)}
                   >
-                    Delete
+                    {t('Site.Comparisons.Demo.Modal.Delete.Action')}
                   </Button>
                 </>
               }
             >
-              <p className="m-0">This cannot be undone.</p>
+              <p className="m-0">{t('Site.Comparisons.Demo.Modal.Body')}</p>
             </Dialog>
           </>
         }
@@ -261,11 +280,18 @@ export function Mui() {
       />
 
       <Pair
-        title="Slider"
-        apds={<Slider label="Volume" value={a} onChange={setA} format={(v) => `${v} %`} />}
+        title={t('Site.Comparisons.Demo.Slider.Plain.Title')}
+        apds={
+          <Slider
+            label={t('Site.Comparisons.Demo.Volume.Label')}
+            value={a}
+            onChange={setA}
+            format={(v) => t('Site.Comparisons.Demo.Percent.Value', { n: v })}
+          />
+        }
         mui={
           <div>
-            <label htmlFor={volId}>Volume: {b} %</label>
+            <label htmlFor={volId}>{t('Site.Comparisons.Demo.Volume.Value', { n: b })}</label>
             <input
               id={volId}
               className="mui-slider"
@@ -278,7 +304,7 @@ export function Mui() {
       />
 
       <Pair
-        title="Switch and chips"
+        title={t('Site.Comparisons.Demo.Switch.Chips.Title')}
         apds={
           <div className="flex flex-wrap items-center gap-3">
             <Button
@@ -286,16 +312,20 @@ export function Mui() {
               aria-pressed={on}
               onClick={() => setOn((v) => !v)}
             >
-              Notifications: {on ? 'on' : 'off'}
+              {t('Site.Comparisons.Demo.Notifications.Status', {
+                state: on
+                  ? t('Site.Comparisons.Demo.Notifications.On.Label')
+                  : t('Site.Comparisons.Demo.Notifications.Off.Label'),
+              })}
             </Button>
-            {['Design', 'Code', 'Docs'].map((t) => (
+            {CHIPS.map((chip) => (
               <Button
-                key={t}
-                variant={tag === t ? 'primary' : 'secondary'}
-                aria-pressed={tag === t}
-                onClick={() => setTag(t)}
+                key={chip.id}
+                variant={tag === chip.id ? 'primary' : 'secondary'}
+                aria-pressed={tag === chip.id}
+                onClick={() => setTag(chip.id)}
               >
-                {t}
+                {t(chip.label)}
               </Button>
             ))}
           </div>

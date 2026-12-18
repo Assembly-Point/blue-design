@@ -29,6 +29,9 @@ export const uiControlMessages = registerCatalog(
       'Ui.Webcam.Default.Label': 'Caméra par défaut',
       'Ui.Webcam.Preview.Label': 'Aperçu de la caméra',
       'Ui.Webcam.Unsupported.Empty': 'Ce navigateur ne donne pas accès à la caméra.',
+      'Ui.Webcam.Saved.NotFound': 'Caméra enregistrée (introuvable)',
+      'Ui.Webcam.Saved.Hint':
+        'La caméra enregistrée n’est plus branchée. La caméra par défaut est utilisée.',
       'Ui.ColorPicker.Saturation.Label': 'Saturation et luminosité',
       'Ui.ColorPicker.Hue.Label': 'Teinte',
       'Ui.ColorPicker.Hex.Label': 'Code hexadécimal',
@@ -62,6 +65,9 @@ export const uiControlMessages = registerCatalog(
       'Ui.Webcam.Default.Label': 'Default camera',
       'Ui.Webcam.Preview.Label': 'Camera preview',
       'Ui.Webcam.Unsupported.Empty': 'This browser cannot reach the camera.',
+      'Ui.Webcam.Saved.NotFound': 'Saved camera (not found)',
+      'Ui.Webcam.Saved.Hint':
+        'The saved camera is no longer connected. The default camera is used.',
       'Ui.ColorPicker.Saturation.Label': 'Saturation and brightness',
       'Ui.ColorPicker.Hue.Label': 'Hue',
       'Ui.ColorPicker.Hex.Label': 'Hex code',

@@ -4,6 +4,7 @@ import '../../../apps/builder/src/catalog';
 import '../../../apps/site/src/demo/catalog.showcase';
 import '../../../apps/site/src/demo/catalog.app';
 import '../../../apps/site/src/demo/catalog.demos';
+import '../../../apps/site/src/demos/catalog.comparisons';
 import '../../../apps/site/src/i18n';
 import '../../../apps/site/src/catalog.live';
 import '../../../apps/site/src/catalog.landing';
@@ -43,6 +44,7 @@ const ROOTS: Record<string, string | string[]> = {
   feedback: 'Feedback',
   shell: ['Menu', 'Shell'],
   site: 'Site',
+  'site.comparisonDemos': 'Site',
   three: 'Three',
   'site.live': 'Site',
   'site.landing': 'Site',
@@ -77,6 +79,7 @@ const EXPECTED = [
   'feedback',
   'shell',
   'site',
+  'site.comparisonDemos',
   'site.landing',
   'site.live',
   'site.pages',
