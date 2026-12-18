@@ -1,0 +1,31 @@
+/* Blue Design skeleton placeholders: a grey block with a soft sweep of light across it.
+   The base tone is --ap-hover, so it follows the skin, light and dark mode. The sweep moves
+   background-position only, so a block never changes size. Reduced motion keeps the static tone. */
+.blue-design-skeleton {
+  background-color: var(--ap-hover);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12)) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: blue-design-skeleton-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes blue-design-skeleton-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blue-design-skeleton {
+    background-image: none;
+    animation: none;
+  }
+}

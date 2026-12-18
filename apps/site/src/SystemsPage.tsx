@@ -9,7 +9,7 @@
  * Gotcha: a parent is never counted itself, only its leaves. Giving a parent a status does not change
  * the progress, and a parent with no children shows nothing to count.
  */
-import { Button } from '@blue-design/ui';
+import { Button, SkeletonPage } from '@blue-design/ui';
 import { ChevronRight, ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { usePagesT } from './catalog.pages';
@@ -232,7 +232,7 @@ export function SystemsProgress() {
     return ids;
   };
 
-  if (isPending) return <p className="text-mute">{site('Site.State.Loading')}</p>;
+  if (isPending) return <SkeletonPage blocks={2} label={site('Site.State.Loading')} />;
   if (isError || !data) return <p className="text-bad">{t('Site.Systems.Load.Error')}</p>;
 
   return (
