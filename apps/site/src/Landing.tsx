@@ -12,6 +12,7 @@
  * Text comes from catalog.landing.ts; no literal sentence lives in this file.
  */
 import { Button, Dialog, Dropdown, Glass, Input, Outline, Shimmer } from '@blue-design/ui';
+import { Link } from '@tanstack/react-router';
 import { Check, Circle, Clock, Download, Mic, MicOff, Sparkles, Wand2 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useLandingT } from './catalog.landing';
@@ -23,9 +24,9 @@ function Card({ title, link, children }: { title: string; link?: string; childre
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="m-0 text-base font-semibold">{title}</h2>
         {link && (
-          <a className="text-sm text-acc no-underline hover:underline" href={link}>
+          <Link className="text-sm text-acc no-underline hover:underline" to={link}>
             {t('Site.Landing.Details.Action')}
-          </a>
+          </Link>
         )}
       </div>
       <div className="flex flex-1 flex-col justify-center gap-3">{children}</div>

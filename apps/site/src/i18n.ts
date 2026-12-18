@@ -255,6 +255,10 @@ export const siteMessages = registerCatalog(
       'Site.Incidents.Title': 'Historique des incidents',
       'Site.Incidents.Empty': 'Aucun incident dans les 48 dernières heures.',
       'Site.Incidents.From': 'Du {from} au {to}',
+      'Site.Changelog.Title': 'Journal des changements',
+      'Site.Changelog.Description':
+        'Chaque changement que vous remarquerez, du plus récent au plus ancien.',
+      'Site.Changelog.Empty': 'Aucun changement pour le moment.',
       'Site.Blog.Title': 'Blogue',
       'Site.Blog.Description':
         'Nouvelles, notes de version et tutoriels, du plus récent au plus ancien.',
@@ -631,6 +635,9 @@ export const siteMessages = registerCatalog(
       'Site.Incidents.Title': 'Incident history',
       'Site.Incidents.Empty': 'No incidents in the last 48 hours.',
       'Site.Incidents.From': 'From {from} to {to}',
+      'Site.Changelog.Title': 'Changelog',
+      'Site.Changelog.Description': 'Every change you would notice, newest first.',
+      'Site.Changelog.Empty': 'No changes yet.',
       'Site.Blog.Title': 'Blog',
       'Site.Blog.Description': 'News, release notes and how-tos, newest first.',
       'Site.Catalogue.Title': 'Generated catalogue',
