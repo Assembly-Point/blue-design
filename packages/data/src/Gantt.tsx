@@ -50,9 +50,11 @@ import {
   type GanttTask,
   type GanttZoom,
   ganttBars,
+  ganttDayIso,
   ganttRange,
   ganttTicks,
   moveBar,
+  occupancy,
   parseGanttZoom,
   pxPerDay,
   resizeBar,
@@ -71,6 +73,8 @@ export interface GanttProps {
   onSelectTask?: (id: string) => void;
   /** Called once when a drag ends or a key moves a bar, with the task's new dates. */
   onChangeTask?: (task: GanttTask) => void;
+  /** Draws the occupancy strip above the rows: how many tasks run on each day. Off by default. */
+  showOccupancy?: boolean;
 }
 
 /** A drag in progress: the task as it was, and as it would be if dropped now. */
@@ -109,6 +113,8 @@ const LABEL_W = 180;
 export const GANTT_NARROW_PX = 600;
 /** Narrow row: the title line (20 px) above the bar track (24 px). */
 const NARROW_ROW = 44;
+/** Height of the occupancy strip above the rows. */
+const OCCUPANCY_H = 40;
 const NARROW_TITLE = 20;
 /** Zoom per wheel unit (exponential, so the steps feel even at any width). */
 const WHEEL_ZOOM = 0.002;
@@ -149,7 +155,13 @@ function Fade({ side }: { side: 'start' | 'end' }) {
 }
 
 /** Timeline of tasks. One row per task, one column per day, horizontal scroll on phones. */
-export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }: GanttProps) {
+export function Gantt({
+  tasks,
+  labels: labelsProp,
+  onSelectTask,
+  onChangeTask,
+  showOccupancy = false,
+}: GanttProps) {
   const t = useDataT();
   const labels = labelsProp ?? { title: t('Data.Gantt.Title'), empty: t('Data.Gantt.Empty') };
   const [dayPx, setDayPx] = useState<number>(() =>
@@ -184,6 +196,12 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
   const live = useRef({ dayWidth, fit, days, labelW });
   live.current = { dayWidth, fit, days, labelW };
   const bars = useMemo(() => (range ? ganttBars(shown, range.start) : []), [shown, range]);
+  const counts = useMemo(
+    () => (showOccupancy && range ? occupancy(bars, range.days) : []),
+    [showOccupancy, bars, range],
+  );
+  const peak = counts.reduce((max, n) => Math.max(max, n), 0);
+  const peakIndex = counts.indexOf(peak);
   // Keep labels at least 100 px apart: weekly ticks at month zoom would collide.
   const tickStep = dayWidth * 7 < 100 ? 28 : 7;
   const ticks = useMemo(
@@ -459,6 +477,46 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
                 ))}
               </div>
             </div>
+            {peak > 0 && range ? (
+              <div className="flex border-b border-line" style={{ height: OCCUPANCY_H }}>
+                {narrow ? null : (
+                  <div
+                    className="sticky left-0 z-10 flex h-full shrink-0 items-center bg-panel px-2 text-xs text-muted"
+                    style={{ width: LABEL_W }}
+                  >
+                    {t('Data.Gantt.Occupancy.Label')}
+                  </div>
+                )}
+                <div
+                  role="img"
+                  aria-label={t('Data.Gantt.Occupancy.Peak', {
+                    peak,
+                    date: ganttDayIso(range.start, peakIndex),
+                  })}
+                  className="relative h-full"
+                  style={{ width }}
+                >
+                  {counts.map((count, i) =>
+                    count > 0 ? (
+                      <div
+                        // biome-ignore lint/suspicious/noArrayIndexKey: columns are fixed day positions
+                        key={i}
+                        title={t('Data.Gantt.Occupancy.Count', {
+                          count,
+                          date: ganttDayIso(range.start, i),
+                        })}
+                        className="absolute bottom-0 bg-acc/70 hover:bg-acc"
+                        style={{
+                          left: i * dayWidth,
+                          width: Math.max(1, dayWidth - 1),
+                          height: `${(count / peak) * 100}%`,
+                        }}
+                      />
+                    ) : null,
+                  )}
+                </div>
+              </div>
+            ) : null}
             {bars.map((b) => (
               <div
                 key={b.id}
