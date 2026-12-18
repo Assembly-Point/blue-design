@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  GANTT_MAX_TICKS,
   type GanttSegment,
   type GanttTask,
   ganttBars,
@@ -151,6 +152,19 @@ describe('ganttTicks', () => {
 
   it('returns no ticks for an empty range', () => {
     expect(ganttTicks({ start: new Date(2026, 0, 5), days: 0 }, 24)).toEqual([]);
+  });
+
+  it('caps the ticks of a range that runs for centuries, still on the same weekday', () => {
+    const ticks = ganttTicks({ start: new Date(2020, 0, 1), days: 357_000 }, 1);
+    expect(ticks.length).toBeGreaterThan(GANTT_MAX_TICKS / 2);
+    expect(ticks.length).toBeLessThanOrEqual(GANTT_MAX_TICKS);
+    expect(ticks.every((tick) => tick.offset % 7 === 0)).toBe(true);
+  });
+
+  it('keeps every week up to the cap', () => {
+    const ticks = ganttTicks({ start: new Date(2020, 0, 1), days: 7 * GANTT_MAX_TICKS }, 1);
+    expect(ticks).toHaveLength(GANTT_MAX_TICKS);
+    expect(ticks[1]?.offset).toBe(7);
   });
 });
 

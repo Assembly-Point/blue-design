@@ -187,6 +187,9 @@ export function ganttDayIso(start: Date, index: number): string {
   return isoOf(new Date(start.getFullYear(), start.getMonth(), start.getDate() + index));
 }
 
+/** Most ruler ticks ever drawn: ten years of weeks. A far-off end date would otherwise freeze the page. */
+export const GANTT_MAX_TICKS = 520;
+
 /** A tick every `stepDays` (7 by default) across the range, starting on the range start. */
 export function ganttTicks(
   range: { start: Date; days: number },
@@ -194,7 +197,9 @@ export function ganttTicks(
   stepDays = 7,
 ): GanttTick[] {
   const ticks: GanttTick[] = [];
-  for (let day = 0; day < range.days; day += stepDays) {
+  // Past the cap, skip whole steps, so every tick still falls on the same weekday.
+  const step = stepDays * Math.max(1, Math.ceil(range.days / (stepDays * GANTT_MAX_TICKS)));
+  for (let day = 0; day < range.days; day += step) {
     const date = new Date(
       range.start.getFullYear(),
       range.start.getMonth(),
