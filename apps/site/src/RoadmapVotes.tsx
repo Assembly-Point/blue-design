@@ -7,7 +7,7 @@
  * once per item (useSetVote). Counts and errors are shown in the page's own language.
  * Gotcha: the one-vote-per-item rule is enforced on the server, not here. The page only shows what the server accepts.
  */
-import { cn } from '@blue-design/ui';
+import { cn, SkeletonList } from '@blue-design/ui';
 import { AlertTriangle, ThumbsUp } from 'lucide-react';
 import { useSiteT } from './i18n';
 import { useSetVote, useVoteList } from './systemApi';
@@ -24,7 +24,7 @@ export function RoadmapVotes() {
         {t('Site.Votes.Title')}
       </h2>
       <p className="mt-0 mb-4 text-sm text-mute">{t('Site.Votes.Description')}</p>
-      {isPending && <p className="text-mute">{t('Site.Votes.Loading')}</p>}
+      {isPending && <SkeletonList rows={3} label={t('Site.Votes.Loading')} />}
       {isError && (
         <p role="alert" className="flex items-center gap-2 text-sm text-bad">
           <AlertTriangle className="size-4" aria-hidden />

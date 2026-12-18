@@ -8,7 +8,7 @@
  * Gotcha: the page never runs tests. If the file is missing or stale, it shows that, instead of
  * a green result that nothing produced.
  */
-import { cn } from '@blue-design/ui';
+import { cn, SkeletonPage } from '@blue-design/ui';
 import { RotateCw } from 'lucide-react';
 import { ConsolePanel } from './ConsolePanel';
 import { useTestResults } from './data';
@@ -21,7 +21,7 @@ export function Tests() {
   const q = useTestResults();
 
   if (q.isPending) {
-    return <p className="text-mute">{t('Site.Tests.Loading')}</p>;
+    return <SkeletonPage blocks={2} label={t('Site.Tests.Loading')} />;
   }
   if (q.isError || !q.data) {
     return (

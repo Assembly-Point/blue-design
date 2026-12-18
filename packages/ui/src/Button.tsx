@@ -13,7 +13,7 @@
  * Worth knowing: a button without children is icon-only, so it needs an aria-label. Each
  * press calls ripple() from ripple.ts: mouse clicks ripple from the pointer, keyboard presses
  * ripple from the centre. A label that changes (Copy for AI, then Copied) keeps the button's
- * width: the text shrinks, then truncates, see buttonLabel.ts.
+ * width, and a longer label widens it once: text is never cut, see buttonLabel.ts.
  */
 
 import { useLocale } from '@blue-design/i18n/core';
@@ -101,7 +101,7 @@ export function Button({
         icon
       )}
       {hasLabel && (
-        <span ref={labelRef} className="min-w-0 truncate">
+        <span ref={labelRef} className="min-w-0">
           {children}
         </span>
       )}

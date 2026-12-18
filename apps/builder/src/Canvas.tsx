@@ -304,23 +304,67 @@ export function Canvas({ onContextMenu }: Props) {
   }, [selected]);
 
   // Measure overlays after every render; setState bails out when nothing moved.
+  // Renders are not the only thing that moves a block: a sibling that grows, text that loads or
+  // a font that arrives shifts it without re-rendering Canvas, so measureRef is also run by the
+  // observers below.
+  const measureRef = useRef<() => void>(() => {});
   useLayoutEffect(() => {
+    measureRef.current = () => {
+      const f = frameRef.current;
+      if (!f) return;
+      const measure = (id: string | null) => {
+        const w = id ? f.querySelector(`[data-node-id="${id}"]`) : null;
+        return w ? relRect(boxEl(w), f) : null;
+      };
+      const s = measure(selected);
+      const h = hover && hover !== selected ? measure(hover) : null;
+      const others = selection
+        .filter((id) => id !== selected)
+        .map(measure)
+        .filter((r): r is Rect => !!r);
+      setSelRect((prev) => (sameRect(prev, s) ? prev : s));
+      setGroupRects((prev) => (sameRects(prev, others) ? prev : others));
+      setHoverRect((prev) => (sameRect(prev, h) ? prev : h));
+    };
+    measureRef.current();
+  });
+
+  // Keep the overlays on their blocks while the page changes size underneath them.
+  useEffect(() => {
     const f = frameRef.current;
     if (!f) return;
-    const measure = (id: string | null) => {
-      const w = id ? f.querySelector(`[data-node-id="${id}"]`) : null;
-      return w ? relRect(boxEl(w), f) : null;
+    let frame = 0;
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => measureRef.current());
     };
-    const s = measure(selected);
-    const h = hover && hover !== selected ? measure(hover) : null;
-    const others = selection
-      .filter((id) => id !== selected)
-      .map(measure)
-      .filter((r): r is Rect => !!r);
-    setSelRect((prev) => (sameRect(prev, s) ? prev : s));
-    setGroupRects((prev) => (sameRects(prev, others) ? prev : others));
-    setHoverRect((prev) => (sameRect(prev, h) ? prev : h));
-  });
+    const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
+    const watchSizes = () => {
+      if (!sizes) return;
+      sizes.disconnect();
+      sizes.observe(f);
+      for (const w of f.querySelectorAll<HTMLElement>('[data-node-id]')) sizes.observe(boxEl(w));
+    };
+    const changes = new MutationObserver((records) => {
+      // Overlay boxes are drawn from the measurement itself; ignoring them stops a feedback loop.
+      if (records.some((r) => !(r.target as Element).closest?.('.ab-overlay'))) {
+        watchSizes();
+        schedule();
+      }
+    });
+    watchSizes();
+    changes.observe(f, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('resize', schedule);
+    document.fonts?.addEventListener('loadingdone', schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      sizes?.disconnect();
+      changes.disconnect();
+      window.removeEventListener('resize', schedule);
+      document.fonts?.removeEventListener('loadingdone', schedule);
+    };
+  }, []);
 
   /** Where would something dropped at this client point land? */
   const computeDrop = (cx: number, cy: number, excludeId: string | null, size: Rect): Drop => {
