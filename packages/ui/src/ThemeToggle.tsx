@@ -14,8 +14,19 @@ import { useTheme } from '@blue-design/tokens';
 import { Moon, Sun } from 'lucide-react';
 import { Button } from './Button';
 
+/** Accessible names for the switch, passed in by the app so they can be translated. */
+export interface ThemeToggleLabels {
+  toLight: string;
+  toDark: string;
+}
+
+const DEFAULT_LABELS: ThemeToggleLabels = {
+  toLight: 'Switch to light theme',
+  toDark: 'Switch to dark theme',
+};
+
 /** Light/dark switch. A thin view over the one theme store in @blue-design/tokens. */
-export function ThemeToggle() {
+export function ThemeToggle({ labels = DEFAULT_LABELS }: { labels?: ThemeToggleLabels }) {
   const { resolvedMode, setMode } = useTheme();
   const dark = resolvedMode === 'dark';
   return (
@@ -23,7 +34,7 @@ export function ThemeToggle() {
       variant="ghost"
       onClick={() => setMode(dark ? 'light' : 'dark')}
       icon={dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-label={dark ? labels.toLight : labels.toDark}
     />
   );
 }

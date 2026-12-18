@@ -7,6 +7,8 @@ export const siteMessages = registerCatalog(
     {
       'Site.Menu.Open.Action': 'Menu',
       'Site.Menu.Close.Action': 'Fermer le menu',
+      'Site.Theme.ToLight.Action': 'Passer au thème clair',
+      'Site.Theme.ToDark.Action': 'Passer au thème sombre',
       'Site.Menu.Label': 'Pages du wiki',
       'Site.History.Title': 'Historique',
       'Site.History.Who.Device': 'cet appareil',
@@ -328,6 +330,8 @@ export const siteMessages = registerCatalog(
     {
       'Site.Menu.Open.Action': 'Menu',
       'Site.Menu.Close.Action': 'Close the menu',
+      'Site.Theme.ToLight.Action': 'Switch to light theme',
+      'Site.Theme.ToDark.Action': 'Switch to dark theme',
       'Site.Menu.Label': 'Wiki pages',
       'Site.History.Title': 'History',
       'Site.History.Who.Device': 'this device',

@@ -48,6 +48,10 @@ export function Layout() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const drawer = useRef<HTMLElement>(null);
   const t = useSiteT();
+  const themeLabels = {
+    toLight: t('Site.Theme.ToLight.Action'),
+    toDark: t('Site.Theme.ToDark.Action'),
+  };
   const { locale } = useLocale();
 
   // Closes the drawer on each route change. The title and og/twitter tags come from <Meta> below.
@@ -166,7 +170,7 @@ export function Layout() {
           />
           <EconomyButton />
           <LanguageSwitcher variant="toggle" />
-          <ThemeToggle />
+          <ThemeToggle labels={themeLabels} />
         </span>
       </header>
       {open && (
@@ -233,7 +237,7 @@ export function Layout() {
               rail && 'flex-col px-0',
             )}
           >
-            <ThemeToggle />
+            <ThemeToggle labels={themeLabels} />
             <BuildCi lang={locale} />
             <EconomyButton />
             <NotificationBell />
@@ -260,6 +264,10 @@ export function Layout() {
       />
       {/* The footer sits in the column flow, so the page always scrolls above it whatever its height. */}
       <div inert={open || undefined} className="flex min-w-0 flex-1 flex-col">
+        {/* Desktop top-right switch: the phone header has its own copy above. */}
+        <div className="hidden shrink-0 justify-end px-[clamp(20px,5vw,72px)] pt-3 md:flex">
+          <ThemeToggle labels={themeLabels} />
+        </div>
         <main className="min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-6 md:pt-10 md:pb-10">
           <div className="mx-auto max-w-[72rem]">
             <Outlet />
