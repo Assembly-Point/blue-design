@@ -2,6 +2,9 @@
 
 - New pages start from a picker: a blank page or a code hosting page (a list of repositories with search and buttons). Undo brings back the previous page.
   fr: Les nouvelles pages démarrent depuis un choix : une page vierge ou une page d’hébergement de code (liste de dépôts avec recherche et boutons). Annuler rétablit la page précédente.
+- The new Wizard component guides people through numbered steps: a step bar (done steps are clickable), a progress bar, inline validation that blocks Next, Back, Skip and Finish with icons, Enter to go on, Escape to confirm before cancelling, and a step count on phones. A 4 step example is on the Wizard demo page.
+  fr: Le nouveau composant d’assistant guide les personnes par étapes numérotées : une barre d’étapes (les étapes faites sont cliquables), une barre de progression, une validation sous le champ qui bloque Suivant, Précédent, Passer et Terminer avec leurs icônes, Entrée pour continuer, Échap pour confirmer avant d’annuler, et le nombre d’étapes sur téléphone. Un exemple en 4 étapes est sur la page de démo.
+
 - The selection box in the builder follows its block when the content above it or inside it changes size, so it no longer sits on empty space.
   fr: Le cadre de sélection du constructeur suit son bloc quand le contenu au-dessus ou à l’intérieur change de taille, au lieu de rester sur un espace vide.
 
