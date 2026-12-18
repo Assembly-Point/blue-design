@@ -1,5 +1,8 @@
 # Changelog
 
+- Gantt with hundreds of tasks: only the rows near the viewport are drawn, so a 500-task schedule scrolls smoothly. The ruler, sections, folds, selection and Up and Down keys keep working, and Up or Down reaches a row that is off screen by scrolling to it. A new 500-task variant shows it.
+  fr: Échéancier avec des centaines de tâches : seules les lignes près de la zone visible sont dessinées, donc un échéancier de 500 tâches défile en douceur. La règle, les sections, les replis, la sélection et les touches Haut et Bas fonctionnent toujours, et Haut ou Bas atteint une ligne hors écran en défilant jusqu'à elle. Une nouvelle variante de 500 tâches le montre.
+
 - Kanban: pressing M on a focused card opens a column picker (the current column is greyed out). A move by keys, drag or buttons can be undone in one step, and screen readers hear where the card went.
   fr: Tableau kanban : la touche M sur une carte ouvre un choix de colonne (la colonne actuelle est grisée). Un déplacement, au clavier, par glisser-déposer ou avec les boutons, s’annule en une seule étape, et les lecteurs d’écran annoncent où la carte est allée.
 

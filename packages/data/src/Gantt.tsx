@@ -83,6 +83,7 @@ import {
   sortTasks,
   toggleSection,
 } from './gantt-sections';
+import { rowOffsets, visibleRows } from './gantt-window';
 
 export interface GanttLabels {
   title: string;
@@ -145,12 +146,19 @@ const ZOOM_LABEL = {
   week: 'Data.Gantt.Zoom.Week',
   month: 'Data.Gantt.Zoom.Month',
 } as const satisfies Record<GanttZoom, string>;
+/** The page query string, read during render only when there is a page (server rendering has none). */
+const pageSearch = () => (typeof window === 'undefined' ? '' : window.location.search);
+
 const ROW = 36;
 const LABEL_W = 180;
 /** Below this width the label sits above its bar instead of in a sticky column. */
 export const GANTT_NARROW_PX = 600;
 /** Narrow row: the title line (20 px) above the bar track (24 px). */
 const NARROW_ROW = 44;
+/** Rows drawn beyond each edge of the viewport, so a fast scroll never shows blank rows. */
+const ROW_OVERSCAN = 8;
+/** Viewport height assumed until the scroller is measured (and in tests, where layout is absent). */
+const FALLBACK_VIEW_H = 600;
 /** Height of the occupancy strip above the rows. */
 const OCCUPANCY_H = 40;
 const NARROW_TITLE = 20;
@@ -220,12 +228,17 @@ export function Gantt({
   const labels = labelsProp ?? { title: t('Data.Gantt.Title'), empty: t('Data.Gantt.Empty') };
   const legendLabel = labels.legend ?? t('Data.Gantt.Segments.Legend');
   const [dayPx, setDayPx] = useState<number>(() =>
-    pxPerDay(parseGanttZoom(new URLSearchParams(window.location.search).get('zoom'))),
+    pxPerDay(parseGanttZoom(new URLSearchParams(pageSearch()).get('zoom'))),
   );
   // Width of the scroller (label column included). Zero until measured, which reads as narrow.
   const [viewport, setViewport] = useState(0);
   const [cue, setCue] = useState<Cue>({ start: false, end: false });
   const [drag, setDrag] = useState<Drag | null>(null);
+  // Scroll position and height of the scroller, for the row window. Zero height until measured.
+  const [scrollTop, setScrollTop] = useState(0);
+  const [viewH, setViewH] = useState(0);
+  // A row that was off-screen when Up or Down asked for it: focused once it has been rendered.
+  const pendingFocus = useRef<{ index: number; part: 'bar' | 'title' } | null>(null);
   const narrow = viewport < GANTT_NARROW_PX;
   const labelW = narrow ? 0 : LABEL_W;
   const visibleWidth = Math.max(0, viewport - labelW);
@@ -238,7 +251,7 @@ export function Gantt({
   }, []);
   const pan = useRef<Pan | null>(null);
   const pendingScroll = useRef<number | null>(null);
-  const search = new URLSearchParams(window.location.search);
+  const search = new URLSearchParams(pageSearch());
   const [query, setQuery] = useState(() => search.get('q') ?? '');
   const [sort, setSort] = useState<GanttSort>(() => parseGanttSort(search.get('sort')));
   const [tone, setTone] = useState<GanttToneFilter>(() => parseGanttTone(search.get('tone')));
@@ -323,6 +336,17 @@ export function Gantt({
   );
   const peak = counts.reduce((max, n) => Math.max(max, n), 0);
   const peakIndex = counts.indexOf(peak);
+  // Row window: only the rows near the viewport are drawn; the rest is spacer height. Rows have a
+  // fixed height, so their tops come from a prefix sum. The ruler (and occupancy strip) sit above them.
+  const headerH = ROW + (peak > 0 ? OCCUPANCY_H : 0);
+  const rowHeights = rows.map((row) => (row.kind === 'task' && narrow ? NARROW_ROW : ROW));
+  const offsets = rowOffsets(rowHeights);
+  const span = visibleRows(
+    offsets,
+    scrollTop - headerH,
+    viewH > 0 ? viewH : FALLBACK_VIEW_H,
+    ROW_OVERSCAN,
+  );
   // Keep labels at least 100 px apart: weekly ticks at month zoom would collide.
   const tickStep = dayWidth * 7 < 100 ? 28 : 7;
   const ticks = useMemo(
@@ -393,6 +417,8 @@ export function Gantt({
     if (!scroller) return;
     const measure = () => {
       setViewport(scroller.clientWidth);
+      setViewH(scroller.clientHeight);
+      setScrollTop(scroller.scrollTop);
       setCue(readCue(scroller));
     };
     measure();
@@ -449,6 +475,17 @@ export function Gantt({
       el.removeEventListener('touchend', onTouchEnd);
     };
   }, [scroller, zoomTo]);
+
+  // Once the requested off-screen row has rendered, focus it.
+  useEffect(() => {
+    const want = pendingFocus.current;
+    const scroller = scrollRef.current;
+    if (!want || !scroller) return;
+    const row = scroller.querySelector(`[data-gantt-index="${want.index}"]`);
+    if (!row) return;
+    pendingFocus.current = null;
+    focusRow(row, want.part);
+  });
 
   if (!range) {
     return (
@@ -537,18 +574,37 @@ export function Gantt({
 
   // Up and Down move the focus to the same part of the neighbouring row: a section header, a
   // title or a bar. Rows are tagged data-gantt-row, parts data-gantt-part.
-  const moveRowFocus = (from: HTMLElement, delta: number) => {
-    const rows = Array.from(
-      scrollRef.current?.querySelectorAll<HTMLElement>('[data-gantt-row]') ?? [],
-    );
-    const row =
-      rows[rows.indexOf(from.closest<HTMLElement>('[data-gantt-row]') as HTMLElement) + delta];
-    if (!row) return;
-    const part = from.dataset.ganttPart === 'bar' ? 'bar' : 'title';
-    const target = row.matches('button')
-      ? row
-      : row.querySelector<HTMLElement>(`[data-gantt-part="${part}"]`);
+  // Rows outside the window are not in the DOM: the focus scrolls to them, then lands once they render.
+  const focusRow = (row: Element, part: 'bar' | 'title') => {
+    const target =
+      row instanceof HTMLButtonElement
+        ? row
+        : row.querySelector<HTMLElement>(`[data-gantt-part="${part}"]`);
     target?.focus();
+  };
+  const moveRowFocus = (from: HTMLElement, delta: number) => {
+    const scroller = scrollRef.current;
+    const current = from.closest<HTMLElement>('[data-gantt-row]');
+    const index = Number(current?.dataset.ganttIndex);
+    if (!scroller || !current || Number.isNaN(index)) return;
+    const next = index + delta;
+    if (next < 0 || next >= rows.length) return;
+    const part = from.dataset.ganttPart === 'bar' ? 'bar' : 'title';
+    const rendered = scroller.querySelector(`[data-gantt-index="${next}"]`);
+    if (rendered) {
+      focusRow(rendered, part);
+      return;
+    }
+    // Scroll so the row sits under the sticky ruler, inside the viewport, then focus it after the render.
+    const height = viewH > 0 ? viewH : FALLBACK_VIEW_H;
+    const top = offsets[next] ?? 0;
+    const bottom = top + (rowHeights[next] ?? ROW);
+    let to = scrollTop;
+    if (top < scrollTop) to = top;
+    else if (bottom > scrollTop + height - headerH) to = bottom - height + headerH;
+    pendingFocus.current = { index: next, part };
+    scroller.scrollTop = to;
+    setScrollTop(to);
   };
 
   const onRowArrow = (e: KeyboardEvent<HTMLElement>) => {
@@ -633,7 +689,11 @@ export function Gantt({
         {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer pan only; the bars are the keyboard-operable part */}
         <div
           ref={attachScroller}
-          onScroll={(e) => setCue(readCue(e.currentTarget))}
+          data-gantt-scroller=""
+          onScroll={(e) => {
+            setCue(readCue(e.currentTarget));
+            setScrollTop(e.currentTarget.scrollTop);
+          }}
           onPointerDown={onPanStart}
           onPointerMove={onPanMove}
           onPointerUp={onPanEnd}
@@ -714,13 +774,16 @@ export function Gantt({
                 style={{ left: labelW, width: today * dayWidth }}
               />
             )}
-            {rows.map((row) => {
+            <div aria-hidden="true" style={{ height: offsets[span.first] ?? 0 }} />
+            {rows.slice(span.first, span.end).map((row, k) => {
+              const index = span.first + k;
               if (row.kind === 'section') {
                 return (
                   <button
                     key={`section-${row.name}`}
                     type="button"
                     data-gantt-row=""
+                    data-gantt-index={index}
                     data-gantt-part="section"
                     aria-expanded={row.open}
                     onClick={() => toggleGroup(row.name)}
@@ -746,6 +809,7 @@ export function Gantt({
                 <div
                   key={b.id}
                   data-gantt-row=""
+                  data-gantt-index={index}
                   className={`flex border-b border-line ${narrow ? 'flex-col' : 'items-center'}`}
                   style={{ height: narrow ? NARROW_ROW : ROW }}
                 >
@@ -844,6 +908,10 @@ export function Gantt({
                 </div>
               );
             })}
+            <div
+              aria-hidden="true"
+              style={{ height: (offsets[rows.length] ?? 0) - (offsets[span.end] ?? 0) }}
+            />
             {today >= 0 && (
               <div
                 aria-hidden="true"
