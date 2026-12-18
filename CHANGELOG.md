@@ -20,6 +20,9 @@
 - New Graph demo page (/design/demo/graph) with a sample workflow of nine nodes, a group, and a wire that breaks the type rule, listed under the graph. The node editor now draws group frames.
   fr: Nouvelle page de démo Graphe (/design/demo/graph) avec un flux de travail d’exemple de neuf nœuds, un groupe et un fil qui enfreint la règle de type, listé sous le graphe. L’éditeur de nœuds dessine maintenant les cadres de groupe.
 
+- New Graph demo page (/design/demo/graph) with a sample workflow of nine nodes, a group, and a wire that breaks the type rule, listed under the graph. The node editor now draws group frames.
+  fr: Nouvelle page de démo Graphe (/design/demo/graph) avec un flux de travail d’exemple de neuf nœuds, un groupe et un fil qui enfreint la règle de type, listé sous le graphe. L’éditeur de nœuds dessine maintenant les cadres de groupe.
+
 - 3D demos have display layer buttons: textures, X-ray, wireframe, scene, lights, shadows and ambient occlusion.
   fr: Les démos 3D ont des boutons de couches d’affichage : textures, rayons X, fil de fer, scène, lumières, ombres et occlusion ambiante.
 
