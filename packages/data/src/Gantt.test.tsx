@@ -52,6 +52,13 @@ describe('Gantt zoom', () => {
     fireEvent.wheel(scroller, { ctrlKey: true, deltaY: -100 });
     expect(new URL(window.location.href).searchParams.get('zoom')).toBe('day');
   });
+
+  it('leaves a plain wheel to the page scroll, so it is not prevented', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const scroller = document.querySelector('.overflow-x-auto') as HTMLElement;
+    const handled = fireEvent.wheel(scroller, { deltaY: 100 });
+    expect(handled).toBe(true);
+  });
 });
 
 describe('Gantt bars', () => {
@@ -189,5 +196,33 @@ describe('Gantt sections, sort and filter', () => {
     screen.getByRole('button', { name: 'Copy' });
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'nothing' } });
     expect(screen.queryByRole('button', { name: 'Plan' })).toBeNull();
+  });
+});
+
+describe('Gantt keyboard rows', () => {
+  it('moves focus down and back up to the bar of the neighbouring row', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const design = screen.getByRole('button', { name: /^Design, / });
+    design.focus();
+    fireEvent.keyDown(design, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: /^Build, / }));
+    fireEvent.keyDown(document.activeElement as HTMLElement, { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(design);
+  });
+
+  it('keeps focus on the title column when moving between rows', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const title = screen.getByRole('button', { name: 'Design' });
+    title.focus();
+    fireEvent.keyDown(title, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Build' }));
+  });
+
+  it('stays on the first row when ArrowUp has nowhere to go', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const design = screen.getByRole('button', { name: /^Design, / });
+    design.focus();
+    fireEvent.keyDown(design, { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(design);
   });
 });
