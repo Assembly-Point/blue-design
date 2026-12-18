@@ -34,6 +34,8 @@
   fr: Le tableau des licences présente ce que fait chaque paquet, et chaque colonne se trie (le tri reste dans le lien).
 - The mouse wheel zooms the graph demo, no Ctrl key needed; Ctrl+wheel and pinch still work.
   fr: La molette de la souris zoome dans la démo de graphe, sans besoin de la touche Ctrl; Ctrl+molette et le pincement fonctionnent toujours.
+- On a phone the result bar of card lists (search, sort, count, group and density) is one row: search and sort are icons, and the row scrolls sideways only when it is too wide.
+  fr: Sur téléphone, la barre de résultats des listes en cartes (recherche, tri, compte, regroupement et densité) tient sur une seule ligne : la recherche et le tri sont des icônes, et la ligne ne défile de côté que si elle est trop large.
 
 - The keyboard demo lights every key you press, including the function row, the navigation keys, the Windows and menu keys, and the key above Tab, and held keys show their colour again.
   fr: La démo du clavier allume chaque touche que vous pressez, y compris la rangée de fonctions, les touches de navigation, les touches Windows et menu, et la touche au-dessus de Tab, et les touches maintenues reprennent leur couleur.
