@@ -1,9 +1,9 @@
 import { localAdapter, registerKey } from '@apds/core/storage';
-import { Documents, Gantt, MindMap } from '@apds/data';
-import { useMemo } from 'react';
+import { Documents, Gantt, MindMap, Queue, type QueueItem } from '@apds/data';
+import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
-// Timeline, mind map and rich-text document, each saved or laid out from plain data.
+// Timeline, work queue, mind map and rich-text document, each saved or laid out from plain data.
 
 const DOC_KEY = 'apds:demo:document';
 registerKey({ key: DOC_KEY, version: 1, label: 'Demo documents', fallback: null, format: 'json' });
@@ -39,6 +39,14 @@ export function DataDemo() {
     ],
     [t],
   );
+
+  const [queue, setQueue] = useState<QueueItem[]>(() => [
+    { id: 'import', title: t('Demo.Data.Queue.Item.Import'), status: 'done' },
+    { id: 'resize', title: t('Demo.Data.Queue.Item.Resize'), status: 'running', progress: 0.4 },
+    { id: 'tag', title: t('Demo.Data.Queue.Item.Tag'), status: 'waiting' },
+    { id: 'export', title: t('Demo.Data.Queue.Item.Export'), status: 'failed' },
+    { id: 'index', title: t('Demo.Data.Queue.Item.Index'), status: 'waiting' },
+  ]);
 
   const nodes = useMemo(
     () => [
@@ -77,6 +85,24 @@ export function DataDemo() {
             empty: t('Demo.Data.Timeline.Empty'),
           }}
         />
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Queue.Title')}</h2>
+        <Queue items={queue} onChange={setQueue} />
+      </section>
+      <section className="grid gap-4 sm:grid-cols-3">
+        <div className="flex flex-col gap-2">
+          <h2 className="text-sm font-medium text-fg">{t('Demo.Data.Queue.Empty.Title')}</h2>
+          <Queue items={[]} onChange={() => undefined} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <h2 className="text-sm font-medium text-fg">{t('Demo.Data.Queue.Loading.Title')}</h2>
+          <Queue items={[]} onChange={() => undefined} state="loading" />
+        </div>
+        <div className="flex flex-col gap-2">
+          <h2 className="text-sm font-medium text-fg">{t('Demo.Data.Queue.Error.Title')}</h2>
+          <Queue items={[]} onChange={() => undefined} state="error" />
+        </div>
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Map.Title')}</h2>
