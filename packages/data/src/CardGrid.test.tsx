@@ -127,3 +127,50 @@ describe('CardGrid selection', () => {
     expect(selectedIds(container)).toEqual([]);
   });
 });
+
+describe('CardGrid open and touch', () => {
+  const cards = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll<HTMLElement>('[data-card-id]'));
+  const selectedIds = (container: HTMLElement) =>
+    cards(container)
+      .filter((el) => el.getAttribute('aria-selected') === 'true')
+      .map((el) => el.dataset.cardId);
+
+  function touchScreen(coarse: boolean) {
+    window.matchMedia = vi.fn().mockImplementation((q: string) => ({
+      matches: coarse && q === '(pointer: coarse)',
+      media: q,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })) as unknown as typeof window.matchMedia;
+  }
+
+  it('a tap on a touch screen opens the card and selects nothing', () => {
+    touchScreen(true);
+    const onOpen = vi.fn();
+    const { container } = setup({ selectable: true, onOpen });
+    fireEvent.click(cards(container)[1] as HTMLElement);
+    expect(onOpen).toHaveBeenCalledWith(photos[1]);
+    expect(selectedIds(container)).toEqual([]);
+  });
+
+  it('the checkbox selects without opening', () => {
+    touchScreen(true);
+    const onOpen = vi.fn();
+    const { container } = setup({ selectable: true, onOpen });
+    const boxes = screen.getAllByRole('button', { name: 'Sélectionner' });
+    fireEvent.click(boxes[0] as HTMLElement);
+    expect(selectedIds(container)).toEqual(['a']);
+    expect(onOpen).not.toHaveBeenCalled();
+  });
+
+  it('the Open button on a card opens it without changing the selection', () => {
+    touchScreen(false);
+    const onOpen = vi.fn();
+    const { container } = setup({ selectable: true, onOpen });
+    const opens = screen.getAllByRole('button', { name: 'Ouvrir' });
+    fireEvent.click(opens[2] as HTMLElement);
+    expect(onOpen).toHaveBeenCalledWith(photos[2]);
+    expect(selectedIds(container)).toEqual([]);
+  });
+});

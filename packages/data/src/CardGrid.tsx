@@ -7,7 +7,9 @@
  * What it implements: CardGrid runs useDataTable, the shared state hook, and renders each row as
  * a card with its first visible column as the title. Its sort control mirrors the table headers,
  * so the two views stay in step. With `selectable`, cards become options of a listbox: click,
- * shift and ctrl selection, arrow keys to move, Enter to open, Ctrl+A to select all. The rules
+ * shift and ctrl selection, arrow keys to move, Enter to open, Ctrl+A to select all, Escape to clear.
+ * Each card has a checkbox (select) and, with `onOpen`, an Open button; on a touch screen a tap on
+ * the card opens it, so selection there goes through the checkbox. The rules
  * are in grid-selection.ts. The result bar shows the count, an app toolbar slot (sort, group-by),
  * a density toggle, and "group similar" when the app passes `groupSimilar` and `similarKey`.
  * Gotcha: because the state comes from the same hook, the search box and sort are shared with
@@ -21,8 +23,11 @@ import {
   ChevronRight,
   Layers,
   LayoutGrid,
+  Maximize2,
   Rows3,
   Search,
+  Square,
+  SquareCheck,
   X,
 } from 'lucide-react';
 import {
@@ -205,6 +210,9 @@ export function CardGrid<T>(props: CardGridProps<T>) {
     const selected = sel.selected.includes(id);
     const isFocus = sel.focus === id || (sel.focus === null && ordered[0] === id);
     const st = status?.(row);
+    // Touch screens: a tap on the card opens it; selecting goes through the checkbox (or long press is not needed).
+    const coarse = () =>
+      typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
     return (
       <li
         key={id}
@@ -214,17 +222,22 @@ export function CardGrid<T>(props: CardGridProps<T>) {
               role: 'option',
               'aria-selected': selected,
               tabIndex: isFocus ? 0 : -1,
-              onClick: (e: MouseEvent) =>
+              onClick: (e: MouseEvent) => {
+                if (onOpen && coarse()) {
+                  onOpen(row);
+                  return;
+                }
                 update(
                   pointerSelect(sel, ordered, id, {
                     shift: e.shiftKey,
                     toggle: e.ctrlKey || e.metaKey,
                   }),
-                ),
+                );
+              },
               onDoubleClick: onOpen ? () => onOpen(row) : undefined,
             }
           : {})}
-        className="overflow-hidden rounded-blue-design border border-line bg-panel p-3 transition-colors hover:border-acc aria-selected:border-acc aria-selected:ring-1 aria-selected:ring-acc focus-visible:outline-2 focus-visible:outline-acc"
+        className={`relative overflow-hidden rounded-blue-design border border-line bg-panel p-3 transition-colors hover:border-acc aria-selected:border-acc aria-selected:ring-1 aria-selected:ring-acc focus-visible:outline-2 focus-visible:outline-acc ${selectable && !media ? 'pt-14' : ''}`}
       >
         {media && (
           <div className="relative -mx-3 -mt-3 mb-3 aspect-video overflow-hidden bg-line">
@@ -235,6 +248,20 @@ export function CardGrid<T>(props: CardGridProps<T>) {
               </span>
             )}
           </div>
+        )}
+        {selectable && (
+          <button
+            type="button"
+            aria-pressed={selected}
+            aria-label={t('Data.Cards.Select')}
+            onClick={(e) => {
+              e.stopPropagation();
+              update(pointerSelect(sel, ordered, id, { toggle: true }));
+            }}
+            className="absolute top-1 left-1 z-10 flex size-11 items-center justify-center rounded-blue-design-sm bg-bg/80 text-fg"
+          >
+            {selected ? <SquareCheck className="size-5" /> : <Square className="size-5" />}
+          </button>
         )}
         {first && (
           <div className="flex min-w-0 items-center gap-2">
@@ -254,6 +281,19 @@ export function CardGrid<T>(props: CardGridProps<T>) {
             </div>
           ))}
         </dl>
+        {selectable && onOpen && (
+          <div className="mt-2 flex justify-end">
+            <IconButton
+              icon={<Maximize2 className="size-4" />}
+              label={t('Data.Cards.Open')}
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpen(row);
+              }}
+              className="max-sm:size-11"
+            />
+          </div>
+        )}
       </li>
     );
   };
