@@ -413,27 +413,6 @@ export function NodeEditor({
 
   const canvas = (
     <div className="flex flex-col gap-1.5">
-      {!readOnly && (
-        <NodeFileMenu
-          graph={g}
-          hasSelection={sel.size > 0}
-          canUndo={hist.past.length > 0}
-          canRedo={hist.future.length > 0}
-          onUndo={doUndo}
-          onRedo={doRedo}
-          onSelectAll={() => {
-            setSel(new Set(g.nodes.map((n) => n.id)));
-            setSelEdge(null);
-          }}
-          onDuplicate={() => sel.size && paste(copySelection(g, sel), 24)}
-          onDelete={del}
-          onReplace={(next) => {
-            setSel(new Set());
-            setSelEdge(null);
-            change(next);
-          }}
-        />
-      )}
       <NodeToolbar
         {...{
           readOnly,
@@ -448,6 +427,29 @@ export function NodeEditor({
         canUndo={hist.past.length > 0}
         canRedo={hist.future.length > 0}
         status={pending ? t('Charts.NodeEditor.Status.Pending') : msg ? t(msg) : runStatus}
+        leading={
+          readOnly ? null : (
+            <NodeFileMenu
+              graph={g}
+              hasSelection={sel.size > 0}
+              canUndo={hist.past.length > 0}
+              canRedo={hist.future.length > 0}
+              onUndo={doUndo}
+              onRedo={doRedo}
+              onSelectAll={() => {
+                setSel(new Set(g.nodes.map((n) => n.id)));
+                setSelEdge(null);
+              }}
+              onDuplicate={() => sel.size && paste(copySelection(g, sel), 24)}
+              onDelete={del}
+              onReplace={(next) => {
+                setSel(new Set());
+                setSelEdge(null);
+                change(next);
+              }}
+            />
+          )
+        }
       />
       {!readOnly && (
         <p className="hidden text-xs text-[var(--ap-text-muted)] sm:block">

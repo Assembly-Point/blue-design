@@ -151,7 +151,7 @@ export function NodeFileMenu({
   ];
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
+    <div className="contents">
       <NodeMenuDropdown
         label={t('Charts.NodeEditor.File.Menu.Label')}
         icon={<FilePlus size={ICON} />}
@@ -176,11 +176,24 @@ export function NodeFileMenu({
           if (file) void readFile(file);
         }}
       />
-      {error && (
-        <p role="alert" className="text-xs text-[var(--ap-danger,var(--ap-text))]">
-          {t(error)}
+      <Dialog
+        open={error !== null}
+        onClose={() => setError(null)}
+        title={t('Charts.NodeEditor.File.ImportJson.Label')}
+        footer={
+          <button
+            type="button"
+            className="apc-focus rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] px-3 py-1.5 text-sm"
+            onClick={() => setError(null)}
+          >
+            {t('Charts.NodeEditor.File.Replace.Cancel')}
+          </button>
+        }
+      >
+        <p role="alert" className="text-sm">
+          {error ? t(error) : null}
         </p>
-      )}
+      </Dialog>
       <Dialog
         open={pending !== null}
         onClose={() => setPending(null)}
