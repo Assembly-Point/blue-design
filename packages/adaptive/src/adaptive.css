@@ -237,11 +237,44 @@
 .blue-design-econ--icon[aria-pressed="true"] {
   background: color-mix(in srgb, var(--ap-ok) 18%, transparent);
 }
+/* Panel dialog: under the button on desktop, a full-screen sheet on phones (see the media query below). */
+.blue-design-adp__layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ap-z-modal, 300);
+}
+.blue-design-adp__scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
 .blue-design-adp__pop {
   position: absolute;
-  z-index: var(--ap-z-dropdown, 50);
-  margin-top: 8px;
-  right: 0;
+  left: var(--blue-design-adp-left, 12px);
+  top: var(--blue-design-adp-top, 56px);
+  bottom: var(--blue-design-adp-bottom, auto);
+  display: flex;
+  flex-direction: column;
+  width: min(40rem, calc(100vw - 24px));
+  max-height: var(--blue-design-adp-max, calc(100dvh - 68px));
+  overflow-y: auto;
+  border: 1px solid var(--ap-border);
+  border-radius: var(--ap-radius-md);
+  background: var(--ap-surface);
+  box-shadow: 0 12px 32px color-mix(in srgb, #000 28%, transparent);
+  outline: none;
+}
+.blue-design-adp__pop .blue-design-adp {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  max-width: none;
+}
+.blue-design-adp__bar {
+  display: none;
 }
 
 .blue-design-adp__sr {
@@ -261,6 +294,38 @@
 }
 .blue-design-adp__seg {
   margin: 0;
+}
+
+/* Phones: the panel dialog fills the whole screen, with a top bar and a close button. */
+@media (max-width: 767px) {
+  .blue-design-adp__pop {
+    inset: 0;
+    width: 100%;
+    max-height: none;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .blue-design-adp__bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: none;
+    padding: calc(env(safe-area-inset-top) + 8px) 16px 8px;
+    border-bottom: 1px solid var(--ap-border);
+    background: var(--ap-surface);
+    font-weight: 600;
+  }
+  .blue-design-adp__close {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 /* Touch screens and phones: economy controls keep a 44 px target. */
