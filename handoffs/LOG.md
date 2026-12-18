@@ -51,3 +51,4 @@
 - 2026-12-18 claude: all sounds moved into the Table de sons as square pads; Essayez keeps only the mixer: apps/site/src/Audio.tsx, CHANGELOG.md
 2026-12-18 claude: warning banner on /particles when the device prefers reduced motion; new useReducedMotion hook (packages/ui/src/useReducedMotion.ts, apps/site/src/MotionRequiredBanner.tsx, Particles.tsx, catalog.landing.ts)
 2026-12-18 claude: useReducedMotion lives only in packages/ui now; packages/three imports it from there (one source of truth, check-exports flagged the duplicate); packages/three/{package.json,src/hooks.ts,src/Scene.tsx}, package-lock.json
+2026-12-18 claude: w22 Blue List deep study (docs/studies/w22-blue-list.md); C second half of the assistant still to merge in
