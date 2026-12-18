@@ -4,6 +4,8 @@
   fr: Le pied de page ne couvre plus le bas des pages sur téléphone : le dernier contenu défile entièrement au-dessus du pied de page et de la barre du bas.
 - On phones the timeline puts each task's name above its bar, and a soft edge shows when more of the timeline is off-screen to the side.
   fr: Sur téléphone, l'échéancier affiche le nom de chaque tâche au-dessus de sa barre, et un fondu sur le bord indique qu'une partie de la chronologie est cachée sur le côté.
+- Node graphs: a dotted grid follows pan and zoom, the minimap drags to move the view, and a toolbar shows Run, Run node, Stop, Undo, Redo, Fit, Zoom in and Zoom out with icons and labels.
+  fr: Les graphes de nœuds ont une grille de points qui suit le déplacement et le zoom, la carte miniature se glisse pour déplacer la vue, et une barre d’outils affiche Lancer, Lancer le nœud, Arrêter, Annuler, Rétablir, Ajuster à la vue, Zoom avant et Zoom arrière, avec icônes et libellés.
 
 - Timeline bars are buttons: a click or Enter selects the task, and a tooltip shows its title, dates and progress on hover or keyboard focus.
   fr: Les barres de l’échéancier sont des boutons : un clic ou la touche Entrée sélectionne la tâche, et une info-bulle affiche son titre, ses dates et son avancement au survol ou au focus clavier.

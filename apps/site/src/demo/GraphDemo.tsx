@@ -54,6 +54,8 @@ export function GraphDemo() {
   );
   const refresh = () => setList(store.list());
   const fallbackName = () => t('Site.Demo.Page.Graph.Title');
+  const [ran, setRan] = useState(false);
+  const markRun = () => setRan(true);
   const nameOf = (id?: string) => {
     const node = graph.nodes.find((n) => n.id === id);
     return node ? node.label : '';
@@ -129,6 +131,10 @@ export function GraphDemo() {
         onChange={(g) => {
           if (currentId) store.save(currentId, g);
         }}
+        onRun={markRun}
+        onRunNode={markRun}
+        onStop={markRun}
+        runStatus={ran ? t('Site.Demo.Graph.Run.Demo') : ''}
       />
       <section className="flex flex-col gap-2" aria-labelledby="graph-issues">
         <h2 id="graph-issues" className="m-0 text-lg font-semibold">
