@@ -1,5 +1,8 @@
 # Changelog
 
+- Data tables show a facet picker for each column with a few values (status, owner, city) and a chip per active filter, with Clear filters. Picked filters stay after a reload and show the matching row count.
+  fr: Les tableaux de données affichent un sélecteur de facette pour chaque colonne à quelques valeurs (statut, responsable, ville) et une puce par filtre actif, avec Effacer les filtres. Les filtres choisis restent après un rechargement et le nombre de lignes correspondantes s’affiche.
+
 - The start-up splash shows the Card Studio mark: a card that folds open and shuts on a loop, instead of the plain logo box. The motion stops for reduced motion.
   fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
 ## 2026-12-18

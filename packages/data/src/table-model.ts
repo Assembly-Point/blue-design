@@ -214,13 +214,14 @@ export function applyFilters<T>(
 ): T[] {
   const active = Object.entries(filters).filter(([, v]) => v);
   if (!active.length) return [...rows];
+  // Facet filters pick one value: exact and case-insensitive, so "Paris" does not match "Paris Nord".
   return rows.filter((r) =>
     active.every(([id, v]) => {
       const c = cols.find((x) => x.id === id);
       return c
         ? String(c.accessor(r) ?? '')
-            .toLowerCase()
-            .includes(v.toLowerCase())
+            .trim()
+            .toLowerCase() === v.trim().toLowerCase()
         : true;
     }),
   );
