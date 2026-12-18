@@ -42,6 +42,12 @@ export function demoRoutes(root: AnyRoute) {
       lazyRouteComponent(() => import('./PagerDemo').then((m) => ({ default: m.PagerDemo }))),
     ),
     lazy(
+      '/demo/shell',
+      lazyRouteComponent(() =>
+        import('./ShellBadgesDemo').then((m) => ({ default: m.ShellBadgesDemo })),
+      ),
+    ),
+    lazy(
       '/demo/wizard',
       lazyRouteComponent(() => import('./WizardDemo').then((m) => ({ default: m.WizardDemo }))),
     ),
