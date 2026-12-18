@@ -46,3 +46,4 @@
 2026-12-18 claude: Sparkline hover/touch/keyboard shows a vertical line, a dot on the line and the value (sparkIndexAt, Stat.test.tsx); checked in browser light and dark: packages/charts/src/Stat.tsx, catalog.ts, index.ts, CHANGELOG.md
 - 2026-12-18 claude: fix: rename volumeIcon.ts to volumeLevel.ts (case clash broke Deploy on the Windows runner after #134); packages/ui/src/volumeLevel.ts, index.ts, VolumeIcon.tsx
 - 2026-12-18 claude: all sounds moved into the Table de sons as square pads; Essayez keeps only the mixer: apps/site/src/Audio.tsx, CHANGELOG.md
+2026-12-18 claude: warning banner on /particles when the device prefers reduced motion; new useReducedMotion hook (packages/ui/src/useReducedMotion.ts, apps/site/src/MotionRequiredBanner.tsx, Particles.tsx, catalog.landing.ts)

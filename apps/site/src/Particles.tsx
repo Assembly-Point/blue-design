@@ -23,6 +23,7 @@ import {
 import { Check, PartyPopper, Sparkles, Wand2 } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
 import { useLandingT } from './catalog.landing';
+import { MotionRequiredBanner } from './MotionRequiredBanner';
 
 const H2 = ({ children }: { children: ReactNode }) => (
   <h2 className="mt-9 mb-1 text-xl font-semibold">{children}</h2>
@@ -39,6 +40,7 @@ export function ParticlesPage() {
 
   return (
     <>
+      <MotionRequiredBanner />
       <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">
         {t('Site.Particles.Title')}
       </h1>
