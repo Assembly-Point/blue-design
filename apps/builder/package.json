@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@blue-design/adaptive": "*",
+    "@blue-design/commands": "*",
     "@blue-design/core": "*",
     "@blue-design/data": "*",
     "@blue-design/feedback": "*",

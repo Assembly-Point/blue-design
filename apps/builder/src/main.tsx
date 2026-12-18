@@ -13,6 +13,7 @@
  */
 import '@blue-design/adaptive/adaptive.css';
 import { connectAdaptiveToFeedback, startAdaptive } from '@blue-design/adaptive';
+import { AppContextMenu } from '@blue-design/commands';
 import { ToastHost } from '@blue-design/feedback';
 import { I18nProvider } from '@blue-design/i18n';
 import { BlueLightFilter } from '@blue-design/tokens';
@@ -36,6 +37,7 @@ if (root) {
     <StrictMode>
       <I18nProvider>
         <App />
+        <AppContextMenu />
         <ToastHost />
         <BlueLightFilter />
       </I18nProvider>

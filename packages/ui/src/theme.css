@@ -83,6 +83,10 @@ body {
     var(--ap-accent) var(--p, 50%),
     var(--ap-border) var(--p, 50%)
   );
+  /* Phones make every range 44 px tall for touch: keep the track a thin strip in the middle. */
+  background-size: 100% 6px;
+  background-position: center;
+  background-repeat: no-repeat;
   cursor: pointer;
 }
 .blue-design-range::-webkit-slider-thumb {
