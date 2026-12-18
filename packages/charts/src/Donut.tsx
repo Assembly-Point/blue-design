@@ -2,6 +2,8 @@
  * Donut.tsx: a ring chart that shows parts of a whole, with the total in the centre.
  *
  * Context: one of the charts of @blue-design/charts, wrapped in ChartShell (title, legend, table twin).
+ * Linked highlight: the slice under the pointer or focus is the active id; the other slices and the
+ * other legend entries dim, and pointing at a legend entry highlights its slice the same way.
  * Use it for shares such as "where the time went"; for trends use XYChart, for comparisons BarChart.
  * What it implements: Donut draws one SVG arc per value, coloured by series slot, and shows the
  * slice under the pointer or focus in the centre. The half option draws a gauge-style semicircle
@@ -11,7 +13,7 @@
  */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { useState } from 'react';
-import { ChartShell, Legend } from './ChartShell';
+import { ChartShell, LEGEND_DIM, Legend } from './ChartShell';
 import { useT } from './catalog';
 import { seriesColor } from './palette';
 import { arcPath } from './scale';
@@ -56,7 +58,11 @@ export function Donut({
     <ChartShell
       title={title}
       legend={
-        <Legend items={data.map((d, i) => ({ id: d.id, name: d.label, color: seriesColor(i) }))} />
+        <Legend
+          items={data.map((d, i) => ({ id: d.id, name: d.label, color: seriesColor(i) }))}
+          active={hot}
+          onActive={setHot}
+        />
       }
       table={{
         columns: [
@@ -89,9 +95,9 @@ export function Donut({
               key={d.id}
               d={arcPath(size / 2, size / 2, r, R, a0 * k + off, a1 * k + off)}
               fill={seriesColor(i)}
-              opacity={hot && hot !== d.id ? 0.5 : 1}
+              opacity={hot && hot !== d.id ? LEGEND_DIM : 1}
               tabIndex={0}
-              className="apc-focus"
+              className="apc-focus transition-opacity duration-150 motion-reduce:transition-none"
               role="img"
               aria-label={t('Charts.Donut.Slice.Label', { label: d.label, value: d.value })}
               onPointerEnter={() => setHot(d.id)}

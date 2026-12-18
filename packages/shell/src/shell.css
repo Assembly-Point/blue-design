@@ -166,6 +166,11 @@
     border-color 120ms,
     color 120ms;
 }
+/* Icon and label start at the left edge so the icon never moves when the label changes. */
+.aps-btn[data-labelled] {
+  justify-content: flex-start;
+  text-align: left;
+}
 .aps-btn:hover {
   border-color: var(--_acc);
   color: var(--_acc);
@@ -234,6 +239,41 @@
 .aps-mnav > button[aria-current="page"],
 .aps-mnav > button[aria-expanded="true"] {
   color: var(--_acc);
+}
+.aps-mnav-icon {
+  position: relative;
+  display: inline-flex;
+}
+.aps-badge,
+.aps-badge-dot {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: var(--_acc);
+  color: var(--_panel);
+  border-radius: 9px;
+  pointer-events: none;
+}
+.aps-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.aps-badge-dot {
+  top: -2px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.aps-badge-alert {
+  background: var(--_bad);
+  color: var(--ap-on-danger, #fff);
 }
 .aps-sheet {
   position: fixed;

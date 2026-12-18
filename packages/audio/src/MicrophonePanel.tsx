@@ -11,13 +11,13 @@
  */
 
 import type { MediaDevice } from '@blue-design/core/media';
-import { Button, Switch } from '@blue-design/ui';
-import { Headphones, Mic, MicOff } from 'lucide-react';
+import { Button, Slider, Switch, VolumeIcon } from '@blue-design/ui';
+import { Headphones, Mic, MicOff, Warehouse, Waves } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { detectLang, type Lang, type MsgKey, t } from './catalog';
 import type { AudioEngine } from './engine';
 import { getAudio } from './hooks';
-import { Slider } from './MixerParts';
+import { percent } from './MixerParts';
 import { getMic, MicInput, type MicSnapshot } from './mic';
 
 export function useMic(engine: AudioEngine = getAudio()): [MicInput, MicSnapshot] {
@@ -161,30 +161,33 @@ export function MicrophonePanel({
         </div>
         {s.monitor && <p className="m-0 text-xs text-mute">{tr('Audio.Mic.Headphones.Hint')}</p>}
         <Slider
+          icon={<VolumeIcon value={Math.round(s.level * 100)} max={200} />}
           label={tr('Audio.Mic.Level.Label')}
           value={Math.round(s.level * 100)}
           min={0}
           max={200}
           step={1}
-          unit="%"
+          format={percent}
           onChange={(v) => mic.setLevel(v / 100)}
         />
         <Slider
+          icon={<Waves className="size-4" />}
           label={tr('Audio.Mixer.Reverb.Label')}
           value={Math.round(s.reverb * 100)}
           min={0}
           max={100}
           step={1}
-          unit="%"
+          format={percent}
           onChange={(v) => mic.setReverb(v / 100)}
         />
         <Slider
+          icon={<Warehouse className="size-4" />}
           label={tr('Audio.Mixer.Room.Label')}
           value={Math.round(s.room * 100)}
           min={0}
           max={100}
           step={1}
-          unit="%"
+          format={percent}
           onChange={(v) => mic.setRoom(v / 100)}
         />
       </div>

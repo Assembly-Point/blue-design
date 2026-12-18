@@ -13,6 +13,7 @@
  * Worth knowing: children read their settings with useSceneEnv(), not props, so a new component
  * gets the theme and the quality for free. Re-exports useSceneEnv for that reason.
  */
+import { useReducedMotion } from '@blue-design/ui';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { DisplayLayerApplier } from './applyLayers';
@@ -26,7 +27,7 @@ import {
 } from './displayLayers';
 import { Effects, needsComposer } from './Effects';
 import { EnvCtx, type SceneEnv, useSceneEnv } from './env';
-import { useInView, useQuality, useReducedMotion, useSceneTokens } from './hooks';
+import { useInView, useQuality, useSceneTokens } from './hooks';
 import { Lighting } from './Lighting';
 import { QualityToast } from './QualityPanel';
 import type { QualityTier } from './quality';

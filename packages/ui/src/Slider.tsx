@@ -48,16 +48,17 @@ export function Slider({
   const shown = format ? format(value) : String(value);
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <div className="flex items-center justify-between gap-2 text-sm">
-        <label htmlFor={id} className="flex items-center gap-1.5 font-medium text-fg">
+      <div className="flex items-start justify-between gap-3 text-sm">
+        <label htmlFor={id} className="flex min-w-0 items-center gap-1.5 font-medium text-fg">
           {icon && (
-            <span className="text-mute" aria-hidden>
+            <span className="shrink-0 text-mute" aria-hidden>
               {icon}
             </span>
           )}
-          {label}
+          {/* min-w-0 + break-words: a long label wraps inside its own column, never over the track or the value. */}
+          <span className="min-w-0 break-words">{label}</span>
         </label>
-        <output htmlFor={id} className="tabular-nums text-mute">
+        <output htmlFor={id} className="shrink-0 whitespace-nowrap tabular-nums text-mute">
           {shown}
         </output>
       </div>
@@ -71,9 +72,14 @@ export function Slider({
         disabled={disabled}
         aria-valuetext={shown}
         onChange={(e) => onChange(Number(e.currentTarget.value))}
-        className="blue-design-slider h-2 w-full cursor-pointer appearance-none rounded-full bg-line accent-acc disabled:cursor-not-allowed disabled:opacity-50"
+        className="blue-design-slider h-2 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-acc disabled:cursor-not-allowed disabled:opacity-50"
+        // The track is a thin strip centred in the input: on phones the input is 44 px tall for touch
+        // (responsive.css), and a full-height gradient would turn the track into a thick bar.
         style={{
-          background: `linear-gradient(to right, var(--ap-accent-solid, currentColor) ${pct}%, var(--ap-border) ${pct}%)`,
+          backgroundImage: `linear-gradient(to right, var(--ap-accent-solid, currentColor) ${pct}%, var(--ap-border) ${pct}%)`,
+          backgroundSize: '100% 0.5rem',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
         }}
       />
     </div>

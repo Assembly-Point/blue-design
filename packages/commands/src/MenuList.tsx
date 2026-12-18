@@ -64,8 +64,12 @@ export function MenuList({ items, onClose, onBack, autoFocus = true, label, styl
     refs.current[i]?.focus();
   }, []);
 
+  // Start on the first row that can be chosen, so a disabled first row is never the highlighted one.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs once when the menu opens
   useEffect(() => {
-    if (autoFocus) refs.current[0]?.focus();
+    if (!autoFocus) return;
+    const first = items.findIndex((it) => !it.disabled);
+    focusAt(Math.max(first, 0));
   }, [autoFocus]);
 
   const enabled = (i: number) => !items[i]?.disabled;
@@ -158,6 +162,20 @@ export function MenuList({ items, onClose, onBack, autoFocus = true, label, styl
               aria-hidden
               style={{ border: 0, borderTop: `1px solid ${T.line}`, margin: '4px 0' }}
             />
+          )}
+          {it.heading && (
+            <div
+              aria-hidden
+              style={{
+                padding: '6px 10px 3px',
+                color: T.mute,
+                fontSize: 11,
+                fontWeight: 600,
+                userSelect: 'none',
+              }}
+            >
+              {it.heading}
+            </div>
           )}
           <button
             ref={(el) => {

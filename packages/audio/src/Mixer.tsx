@@ -8,13 +8,13 @@
  * Keep the visual style on the design tokens from @blue-design/ui, so the mixer follows the skin and the light or dark theme.
  */
 
-import { Button, cn } from '@blue-design/ui';
-import { Activity, Cable, Pause, Play, RotateCcw, SlidersVertical } from 'lucide-react';
+import { Button, cn, Slider } from '@blue-design/ui';
+import { Activity, Cable, Gauge, Pause, Play, RotateCcw, SlidersVertical } from 'lucide-react';
 import { detectLang, type Lang, type MsgKey, t } from './catalog';
 import { EqEditor } from './EqEditor';
 import type { AudioEngine } from './engine';
 import { getAudio, useAudioSettings } from './hooks';
-import { Group, Seg, SendPanel, Slider, Strip } from './MixerParts';
+import { Group, Seg, SendPanel, Strip } from './MixerParts';
 import { Patch } from './Patch';
 import { Spectrogram } from './Spectrogram';
 import {
@@ -99,12 +99,14 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
           onChange={(musicStyle) => engine.update({ musicStyle })}
         />
         <Slider
+          className="min-w-44 flex-1"
+          icon={<Gauge className="size-4" />}
           label={tr('Audio.Mixer.Tempo.Label')}
           value={s.bpm}
           min={BPM_MIN}
           max={BPM_MAX}
           step={1}
-          unit=" bpm"
+          format={(v) => `${v} bpm`}
           onChange={(bpm) => engine.update({ bpm })}
         />
         <label className="flex cursor-pointer items-center gap-1.5 text-xs">

@@ -23,6 +23,8 @@
 import {
   CalendarDays,
   CalendarRange,
+  ChevronDown,
+  ChevronRight,
   type LucideIcon,
   Maximize2,
   Sun,
@@ -40,6 +42,7 @@ import {
   useState,
 } from 'react';
 import { useDataT } from './catalog';
+import { GanttFilters } from './GanttFilters';
 import {
   anchoredScrollLeft,
   type BarEdge,
@@ -61,6 +64,17 @@ import {
   todayIndex,
   zoomForPx,
 } from './gantt-model';
+import {
+  arrangeTasks,
+  filterTasks,
+  type GanttSort,
+  type GanttToneFilter,
+  groupSections,
+  parseGanttSort,
+  parseGanttTone,
+  sortTasks,
+  toggleSection,
+} from './gantt-sections';
 
 export interface GanttLabels {
   title: string;
@@ -141,6 +155,19 @@ function writeZoomToUrl(zoom: GanttZoom): void {
   window.history.replaceState(window.history.state, '', url);
 }
 
+/** Writes one view option into the URL (or removes it when empty), so a link restores the view. */
+function writeParamToUrl(key: string, value: string): void {
+  const url = new URL(window.location.href);
+  if (value) url.searchParams.set(key, value);
+  else url.searchParams.delete(key);
+  window.history.replaceState(window.history.state, '', url);
+}
+
+/** A row of the chart: a section header, or a task bar with its depth. */
+type ChartRow =
+  | { kind: 'section'; name: string; count: number; open: boolean }
+  | { kind: 'task'; task: GanttTask; depth: number };
+
 /** Edge fade that tells the reader more of the timeline is hidden on that side. */
 function Fade({ side }: { side: 'start' | 'end' }) {
   const toward = side === 'end' ? 'to left' : 'to right';
@@ -183,11 +210,40 @@ export function Gantt({
   }, []);
   const pan = useRef<Pan | null>(null);
   const pendingScroll = useRef<number | null>(null);
+  const search = new URLSearchParams(window.location.search);
+  const [query, setQuery] = useState(() => search.get('q') ?? '');
+  const [sort, setSort] = useState<GanttSort>(() => parseGanttSort(search.get('sort')));
+  const [tone, setTone] = useState<GanttToneFilter>(() => parseGanttTone(search.get('tone')));
+  const [collapsed, setCollapsed] = useState<string[]>([]);
   const shown = useMemo(
     () => (drag ? tasks.map((task) => (task.id === drag.id ? drag.task : task)) : tasks),
     [tasks, drag],
   );
-  const range = useMemo(() => ganttRange(shown), [shown]);
+  const visible = useMemo(
+    () => sortTasks(filterTasks(shown, query, tone), sort),
+    [shown, query, tone, sort],
+  );
+  const range = useMemo(() => ganttRange(visible), [visible]);
+  const filterRow =
+    tasks.length > 0 ? (
+      <GanttFilters
+        query={query}
+        onQuery={(value) => {
+          setQuery(value);
+          writeParamToUrl('q', value);
+        }}
+        sort={sort}
+        onSort={(value) => {
+          setSort(value);
+          writeParamToUrl('sort', value === 'start' ? '' : value);
+        }}
+        tone={tone}
+        onTone={(value) => {
+          setTone(value);
+          writeParamToUrl('tone', value === 'all' ? '' : value);
+        }}
+      />
+    ) : null;
   const days = range?.days ?? 0;
   const fit = fitDayPx(visibleWidth, days);
   const dayWidth = clampDayPx(dayPx, fit);
@@ -195,7 +251,25 @@ export function Gantt({
   // Event handlers attached once read the latest values from here.
   const live = useRef({ dayWidth, fit, days, labelW });
   live.current = { dayWidth, fit, days, labelW };
-  const bars = useMemo(() => (range ? ganttBars(shown, range.start) : []), [shown, range]);
+  const bars = useMemo(() => (range ? ganttBars(visible, range.start) : []), [visible, range]);
+  const barById = useMemo(() => new Map(bars.map((bar) => [bar.id, bar])), [bars]);
+  // Headers only appear when at least one task has a section; then each section can fold.
+  const headers = visible.some((task) => task.section);
+  const rows = useMemo<ChartRow[]>(() => {
+    const out: ChartRow[] = [];
+    for (const section of groupSections(visible)) {
+      const open = !headers || !collapsed.includes(section.name);
+      if (headers) {
+        out.push({ kind: 'section', name: section.name, count: section.tasks.length, open });
+      }
+      if (!open) continue;
+      for (const row of arrangeTasks(section.tasks)) {
+        out.push({ kind: 'task', task: row.task, depth: row.depth });
+      }
+    }
+    return out;
+  }, [visible, collapsed, headers]);
+  const toggleGroup = (name: string) => setCollapsed((list) => toggleSection(list, name));
   const counts = useMemo(
     () => (showOccupancy && range ? occupancy(bars, range.days) : []),
     [showOccupancy, bars, range],
@@ -304,11 +378,16 @@ export function Gantt({
   }, [scroller, zoomTo]);
 
   if (!range) {
-    return <p className="text-sm text-muted">{labels.empty}</p>;
+    return (
+      <div className="flex flex-col gap-2 text-fg">
+        {filterRow}
+        <p className="text-sm text-muted">{labels.empty}</p>
+      </div>
+    );
   }
   const width = range.days * dayWidth;
   const barDates = (id: string) => {
-    const task = shown.find((item) => item.id === id);
+    const task = visible.find((item) => item.id === id);
     return task ? `${task.start} / ${task.end ?? task.start}` : '';
   };
   const barLabel = (bar: { id: string; title: string; progress: number }) =>
@@ -382,6 +461,14 @@ export function Gantt({
     }
   };
 
+  // Left collapses an open section, Right expands a closed one. Enter and Space come from the button.
+  const onSectionKey = (e: KeyboardEvent<HTMLElement>, row: { name: string; open: boolean }) => {
+    if ((e.key === 'ArrowLeft' && row.open) || (e.key === 'ArrowRight' && !row.open)) {
+      e.preventDefault();
+      toggleGroup(row.name);
+    }
+  };
+
   const onBarKey = (e: KeyboardEvent<HTMLElement>, id: string) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     const base = tasks.find((task) => task.id === id);
@@ -407,6 +494,7 @@ export function Gantt({
 
   return (
     <section aria-label={labels.title} className="flex flex-col gap-2 text-fg">
+      {filterRow}
       <div className="flex flex-wrap items-center gap-1 self-end">
         {zoomButton(
           t('Data.Gantt.Zoom.Out'),
@@ -517,81 +605,113 @@ export function Gantt({
                 </div>
               </div>
             ) : null}
-            {bars.map((b) => (
-              <div
-                key={b.id}
-                className={`flex border-b border-line ${narrow ? 'flex-col' : 'items-center'}`}
-                style={{ height: narrow ? NARROW_ROW : ROW }}
-              >
-                <button
-                  type="button"
-                  onClick={() => onSelectTask?.(b.id)}
-                  className={
-                    narrow
-                      ? 'sticky left-0 z-10 block shrink-0 truncate bg-panel px-2 text-start text-sm leading-5 hover:underline'
-                      : 'sticky left-0 z-10 flex h-full shrink-0 items-center truncate bg-panel px-2 text-start text-sm hover:underline'
-                  }
-                  style={{
-                    width: narrow ? viewport : LABEL_W,
-                    height: narrow ? NARROW_TITLE : undefined,
-                    // Inline, because the touch rule (unlayered, min-height 44 px on buttons) beats min-h-0.
-                    minHeight: narrow ? 0 : undefined,
-                  }}
-                >
-                  {b.title}
-                </button>
-                <div
-                  className={narrow ? 'relative min-h-0 flex-1' : 'relative h-full'}
-                  style={{ width }}
-                >
-                  <div
-                    className={`group absolute ${narrow ? 'top-0.5' : 'top-2'} h-5`}
-                    style={{ left: b.offset * dayWidth, width: b.span * dayWidth - 2 }}
+            {rows.map((row) => {
+              if (row.kind === 'section') {
+                return (
+                  <button
+                    key={`section-${row.name}`}
+                    type="button"
+                    aria-expanded={row.open}
+                    onClick={() => toggleGroup(row.name)}
+                    onKeyDown={(e) => onSectionKey(e, row)}
+                    className="sticky left-0 flex w-full items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10"
+                    style={{ height: ROW }}
                   >
-                    <button
-                      type="button"
-                      aria-label={barLabel(b)}
-                      aria-describedby={`gantt-tip-${b.id}`}
-                      aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"
-                      title={onChangeTask ? t('Data.Gantt.Keys') : undefined}
-                      onClick={() => onSelectTask?.(b.id)}
-                      onPointerDown={(e) => startDrag(e, b.id, 'move')}
-                      onPointerMove={moveDrag}
-                      onPointerUp={endDrag}
-                      onPointerCancel={endDrag}
-                      onKeyDown={(e) => onBarKey(e, b.id)}
-                      style={{ minHeight: 0 }}
-                      className={`block h-full w-full overflow-hidden rounded-blue-design ${fill[b.tone]} opacity-80 ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
-                    >
-                      <div className="h-full bg-fg/30" style={{ width: `${b.progress * 100}%` }} />
-                      {onChangeTask ? (
-                        <>
-                          <div
-                            aria-hidden="true"
-                            onPointerDown={(e) => startDrag(e, b.id, 'start')}
-                            className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize"
-                          />
-                          <div
-                            aria-hidden="true"
-                            onPointerDown={(e) => startDrag(e, b.id, 'end')}
-                            className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize"
-                          />
-                        </>
-                      ) : null}
-                    </button>
-                    <span
-                      id={`gantt-tip-${b.id}`}
-                      role="tooltip"
-                      className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-blue-design border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
-                    >
-                      <span className="block font-medium">{b.title}</span>
-                      <span className="block text-muted">{barDates(b.id)}</span>
-                      <span className="block text-muted">{`${Math.round(b.progress * 100)}%`}</span>
+                    {row.open ? (
+                      <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+                    ) : (
+                      <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
+                    )}
+                    <span className="truncate">{row.name || t('Data.Gantt.Section.None')}</span>
+                    <span className="shrink-0 text-xs font-normal text-muted">
+                      {t('Data.Gantt.Section.Count', { count: row.count })}
                     </span>
+                  </button>
+                );
+              }
+              const b = barById.get(row.task.id);
+              if (!b) return null;
+              return (
+                <div
+                  key={b.id}
+                  className={`flex border-b border-line ${narrow ? 'flex-col' : 'items-center'}`}
+                  style={{ height: narrow ? NARROW_ROW : ROW }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => onSelectTask?.(b.id)}
+                    className={
+                      narrow
+                        ? 'sticky left-0 z-10 block shrink-0 truncate bg-panel px-2 text-start text-sm leading-5 hover:underline'
+                        : 'sticky left-0 z-10 flex h-full shrink-0 items-center truncate bg-panel px-2 text-start text-sm hover:underline'
+                    }
+                    style={{
+                      width: narrow ? viewport : LABEL_W,
+                      height: narrow ? NARROW_TITLE : undefined,
+                      // Inline, because the touch rule (unlayered, min-height 44 px on buttons) beats min-h-0.
+                      minHeight: narrow ? 0 : undefined,
+                      // Subtasks sit one step deeper than their parent.
+                      paddingInlineStart: 8 + row.depth * 16,
+                    }}
+                  >
+                    {b.title}
+                  </button>
+                  <div
+                    className={narrow ? 'relative min-h-0 flex-1' : 'relative h-full'}
+                    style={{ width }}
+                  >
+                    <div
+                      className={`group absolute ${narrow ? 'top-0.5' : 'top-2'} h-5`}
+                      style={{ left: b.offset * dayWidth, width: b.span * dayWidth - 2 }}
+                    >
+                      <button
+                        type="button"
+                        aria-label={barLabel(b)}
+                        aria-describedby={`gantt-tip-${b.id}`}
+                        aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"
+                        title={onChangeTask ? t('Data.Gantt.Keys') : undefined}
+                        onClick={() => onSelectTask?.(b.id)}
+                        onPointerDown={(e) => startDrag(e, b.id, 'move')}
+                        onPointerMove={moveDrag}
+                        onPointerUp={endDrag}
+                        onPointerCancel={endDrag}
+                        onKeyDown={(e) => onBarKey(e, b.id)}
+                        style={{ minHeight: 0 }}
+                        className={`block h-full w-full overflow-hidden rounded-blue-design ${fill[b.tone]} opacity-80 ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
+                      >
+                        <div
+                          className="h-full bg-fg/30"
+                          style={{ width: `${b.progress * 100}%` }}
+                        />
+                        {onChangeTask ? (
+                          <>
+                            <div
+                              aria-hidden="true"
+                              onPointerDown={(e) => startDrag(e, b.id, 'start')}
+                              className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize"
+                            />
+                            <div
+                              aria-hidden="true"
+                              onPointerDown={(e) => startDrag(e, b.id, 'end')}
+                              className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize"
+                            />
+                          </>
+                        ) : null}
+                      </button>
+                      <span
+                        id={`gantt-tip-${b.id}`}
+                        role="tooltip"
+                        className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-blue-design border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
+                      >
+                        <span className="block font-medium">{b.title}</span>
+                        <span className="block text-muted">{barDates(b.id)}</span>
+                        <span className="block text-muted">{`${Math.round(b.progress * 100)}%`}</span>
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
             {today >= 0 && (
               <div
                 aria-hidden="true"

@@ -10,7 +10,8 @@
  * Gotcha: the bus ids passed to useMixer are the ones the saved state is loaded for, so keep them
  * stable between releases.
  */
-import { Music, Volume2, VolumeX } from 'lucide-react';
+import { VolumeIcon } from '@blue-design/ui';
+import { Music, VolumeX } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useT } from './catalog';
 import {
@@ -69,7 +70,7 @@ function Fader({
         onChange={(e) => onGain(Number(e.target.value) / 100)}
       />
       <Btn
-        icon={muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+        icon={<VolumeIcon value={value} min={0} max={1} muted={muted} />}
         aria-label={`${muted ? t('Menu.Settings.Audio.Unmute.Label') : t('Menu.Settings.Audio.Mute.Label')}: ${label}`}
         aria-pressed={muted}
         onClick={onMute}
@@ -136,7 +137,7 @@ export function MixerList({ buses, state, onState }: MixerProps) {
     >
       <div style={rowGrid}>
         <Btn
-          icon={state.muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+          icon={<VolumeIcon value={state.master} min={0} max={1} muted={state.muted} />}
           aria-label={
             state.muted
               ? t('Menu.Settings.Audio.Unmute.Label')
