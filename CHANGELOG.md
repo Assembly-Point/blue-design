@@ -1,5 +1,8 @@
 ﻿# Changelog
 
+- Timeline bars are buttons: a click or Enter selects the task, and a tooltip shows its title, dates and progress on hover or keyboard focus.
+  fr: Les barres de l’échéancier sont des boutons : un clic ou la touche Entrée sélectionne la tâche, et une info-bulle affiche son titre, ses dates et son avancement au survol ou au focus clavier.
+
 - Node graphs: right-click for actions (add, duplicate, delete, insert on a wire, disconnect a pin), and a searchable add-node panel (double-click the canvas or press /).
   fr: Graphes de nœuds : clic droit pour les actions (ajouter, dupliquer, supprimer, insérer sur un fil, détacher une broche), et un panneau de recherche pour ajouter un nœud (double-clic sur le canevas ou touche /).
 

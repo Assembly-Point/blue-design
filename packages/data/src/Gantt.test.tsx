@@ -31,13 +31,29 @@ describe('Gantt zoom', () => {
   });
 });
 
+describe('Gantt bars', () => {
+  it('selects the task when its bar is clicked', async () => {
+    const onSelectTask = vi.fn();
+    render(<Gantt tasks={tasks} labels={labels} onSelectTask={onSelectTask} />);
+    await userEvent.click(screen.getByRole('button', { name: /^Design, / }));
+    expect(onSelectTask).toHaveBeenCalledWith('a');
+  });
+
+  it('shows the title, dates and percent in the tooltip', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const tip = screen.getAllByRole('tooltip').find((el) => el.textContent?.includes('Design'));
+    expect(tip?.textContent).toContain('2026-01-05 / 2026-01-09');
+    expect(tip?.textContent).toContain('50%');
+  });
+});
+
 describe('Gantt editing', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it('moves a focused bar one day right with the arrow key', () => {
     const onChangeTask = vi.fn();
     render(<Gantt tasks={tasks} labels={labels} onChangeTask={onChangeTask} />);
-    const bar = screen.getByRole('button', { name: /Design \d+%/ });
+    const bar = screen.getByRole('button', { name: /^Design, / });
     fireEvent.keyDown(bar, { key: 'ArrowRight' });
     expect(onChangeTask).toHaveBeenCalledTimes(1);
     expect(onChangeTask.mock.calls[0]?.[0]).toMatchObject({
@@ -50,7 +66,7 @@ describe('Gantt editing', () => {
   it('resizes the end with Shift plus arrow', () => {
     const onChangeTask = vi.fn();
     render(<Gantt tasks={tasks} labels={labels} onChangeTask={onChangeTask} />);
-    fireEvent.keyDown(screen.getByRole('button', { name: /Design \d+%/ }), {
+    fireEvent.keyDown(screen.getByRole('button', { name: /^Design, / }), {
       key: 'ArrowRight',
       shiftKey: true,
     });

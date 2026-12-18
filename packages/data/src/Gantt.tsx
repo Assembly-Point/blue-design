@@ -12,7 +12,8 @@
  * Bars can be dragged to move them, or by their first or last edge to resize, snapping to whole
  * days. The keyboard does the same: arrows move a focused bar, Shift plus arrows resize it. The
  * change is reported through onChangeTask on drop (or on each key press), never on every pointer
- * move, so the app saves once per edit.
+ * move, so the app saves once per edit. Each bar is a button: a click or Enter selects the task
+ * through onSelectTask, and a tooltip shows its title, dates and progress on hover or focus.
  * Gotcha: with no tasks it shows the empty label instead of an empty chart. Zoom steps are
  * discrete, not animated.
  */
@@ -134,8 +135,14 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
     return <p className="text-sm text-muted">{labels.empty}</p>;
   }
   const width = range.days * dayWidth;
+  const barDates = (id: string) => {
+    const task = shown.find((item) => item.id === id);
+    return task ? `${task.start} / ${task.end ?? task.start}` : '';
+  };
+  const barLabel = (bar: { id: string; title: string; progress: number }) =>
+    `${bar.title}, ${barDates(bar.id)}, ${Math.round(bar.progress * 100)}%`;
 
-  const startDrag = (e: ReactPointerEvent<HTMLDivElement>, id: string, mode: Drag['mode']) => {
+  const startDrag = (e: ReactPointerEvent<HTMLElement>, id: string, mode: Drag['mode']) => {
     const base = tasks.find((task) => task.id === id);
     if (!base || !onChangeTask) return;
     e.stopPropagation();
@@ -143,7 +150,7 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
     setDrag({ id, mode, x0: e.clientX, base, task: base });
   };
 
-  const moveDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const moveDrag = (e: ReactPointerEvent<HTMLElement>) => {
     if (!drag) return;
     const days = Math.round((e.clientX - drag.x0) / dayWidth);
     const task =
@@ -157,7 +164,7 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
     setDrag(null);
   };
 
-  const onBarKey = (e: KeyboardEvent<HTMLDivElement>, id: string) => {
+  const onBarKey = (e: KeyboardEvent<HTMLElement>, id: string) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     const base = tasks.find((task) => task.id === id);
     if (!base || !onChangeTask) return;
@@ -224,34 +231,48 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
               </button>
               <div className="relative h-full" style={{ width }}>
                 <div
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${b.title} ${Math.round(b.progress * 100)}%`}
-                  aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"
-                  title={onChangeTask ? t('Data.Gantt.Keys') : undefined}
-                  onPointerDown={(e) => startDrag(e, b.id, 'move')}
-                  onPointerMove={moveDrag}
-                  onPointerUp={endDrag}
-                  onPointerCancel={endDrag}
-                  onKeyDown={(e) => onBarKey(e, b.id)}
-                  className={`absolute top-2 h-5 overflow-hidden rounded-apds ${fill[b.tone]} opacity-80 ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
+                  className="group absolute top-2 h-5"
                   style={{ left: b.offset * dayWidth, width: b.span * dayWidth - 2 }}
                 >
-                  <div className="h-full bg-fg/30" style={{ width: `${b.progress * 100}%` }} />
-                  {onChangeTask ? (
-                    <>
-                      <div
-                        aria-hidden="true"
-                        onPointerDown={(e) => startDrag(e, b.id, 'start')}
-                        className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize"
-                      />
-                      <div
-                        aria-hidden="true"
-                        onPointerDown={(e) => startDrag(e, b.id, 'end')}
-                        className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize"
-                      />
-                    </>
-                  ) : null}
+                  <button
+                    type="button"
+                    aria-label={barLabel(b)}
+                    aria-describedby={`gantt-tip-${b.id}`}
+                    aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"
+                    title={onChangeTask ? t('Data.Gantt.Keys') : undefined}
+                    onClick={() => onSelectTask?.(b.id)}
+                    onPointerDown={(e) => startDrag(e, b.id, 'move')}
+                    onPointerMove={moveDrag}
+                    onPointerUp={endDrag}
+                    onPointerCancel={endDrag}
+                    onKeyDown={(e) => onBarKey(e, b.id)}
+                    className={`block h-full w-full overflow-hidden rounded-apds ${fill[b.tone]} opacity-80 ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
+                  >
+                    <div className="h-full bg-fg/30" style={{ width: `${b.progress * 100}%` }} />
+                    {onChangeTask ? (
+                      <>
+                        <div
+                          aria-hidden="true"
+                          onPointerDown={(e) => startDrag(e, b.id, 'start')}
+                          className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize"
+                        />
+                        <div
+                          aria-hidden="true"
+                          onPointerDown={(e) => startDrag(e, b.id, 'end')}
+                          className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize"
+                        />
+                      </>
+                    ) : null}
+                  </button>
+                  <span
+                    id={`gantt-tip-${b.id}`}
+                    role="tooltip"
+                    className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-apds border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
+                  >
+                    <span className="block font-medium">{b.title}</span>
+                    <span className="block text-muted">{barDates(b.id)}</span>
+                    <span className="block text-muted">{`${Math.round(b.progress * 100)}%`}</span>
+                  </span>
                 </div>
               </div>
             </div>
