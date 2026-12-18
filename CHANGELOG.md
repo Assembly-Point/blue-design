@@ -1,4 +1,6 @@
 # Changelog
+- Kanban: pressing M on a focused card opens a column picker (the current column is greyed out). A move by keys, drag or buttons can be undone in one step, and screen readers hear where the card went.
+  fr: Tableau kanban : la touche M sur une carte ouvre un choix de colonne (la colonne actuelle est grisée). Un déplacement, au clavier, par glisser-déposer ou avec les boutons, s’annule en une seule étape, et les lecteurs d’écran annoncent où la carte est allée.
 
 - When the server stops answering, the app shows a reconnect popup once it has answered before: it retries with a growing wait, offers Retry now, and closes with a "Connection to the server restored" toast when it is back. It stays silent on static previews and in dev.
   fr: Quand le serveur cesse de répondre, l’application affiche une fenêtre de reconnexion (après une première réponse du serveur) : elle réessaie avec une attente croissante, propose Réessayer maintenant, et se ferme avec une notification « Connexion au serveur rétablie » au retour. Elle reste silencieuse sur les aperçus statiques et en développement.
