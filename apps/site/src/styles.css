@@ -21,3 +21,30 @@ body {
   font-size: 0.9375rem;
   line-height: 1.55;
 }
+
+/* Design lens (apps/site/src/farm/xray.tsx): outlines every <Ds> frame and shows its component name. */
+.ds-frame {
+  position: relative;
+}
+.ds-chip {
+  display: none;
+}
+html[data-xray] .ds-frame {
+  outline: 1.5px dashed var(--ap-accent);
+  outline-offset: 3px;
+  border-radius: var(--ap-radius-sm);
+}
+html[data-xray] .ds-chip {
+  position: absolute;
+  top: -11px;
+  right: 6px;
+  z-index: 5;
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--ap-accent-solid);
+  color: var(--ap-accent-text);
+  font: 600 10px / 16px var(--ap-font);
+  text-decoration: none;
+  pointer-events: auto;
+}
