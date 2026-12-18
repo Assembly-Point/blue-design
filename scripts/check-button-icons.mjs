@@ -15,6 +15,7 @@
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { parse } from '@babel/parser';
+import { isEntryPoint } from './entry-point.mjs';
 
 const BASELINE = 'scripts/check-button-icons.baseline.json';
 // LiveDemos.tsx pairs Blue Design with look-alikes of other libraries, whose own buttons have no icons.
@@ -69,7 +70,7 @@ export function iconlessButtons(source) {
   return found;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isEntryPoint(import.meta.url)) {
   const list = process.argv.includes('--list');
   const counts = {};
   for (const f of [...files('packages'), ...files('apps')].sort()) {

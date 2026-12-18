@@ -11,6 +11,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from '@babel/parser';
+import { isEntryPoint } from './entry-point.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'packages/ui/src');
@@ -61,7 +62,7 @@ export function buildProps(srcDir = SRC) {
   );
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (isEntryPoint(import.meta.url)) {
   const out = join(ROOT, 'dist/design/props.json');
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(buildProps(), null, 2));
