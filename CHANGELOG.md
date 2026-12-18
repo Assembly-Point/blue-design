@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- The paired comparison panels fit the phone screen: nothing pans sideways on the comparisons page.
+  fr: Les panneaux de comparaison en paires tiennent sur l’écran du téléphone : rien ne glisse latéralement sur la page des comparaisons.
 - Gantt sections fold and stay folded: the fold is kept in the link, and days before today are shaded.
   fr: Les sections du diagramme de Gantt se replient et restent repliées (le lien les garde), et les jours passés sont grisés.
 

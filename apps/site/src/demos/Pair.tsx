@@ -33,7 +33,7 @@ export function Pair({
   return (
     <section className="mb-6">
       <h3 className="m-0 mb-2 text-base font-semibold">{title}</h3>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
         <div className="rounded-lg border border-line bg-bg p-4">
           <div className="mb-3 text-xs font-medium uppercase tracking-wide text-mute">
             Blue Design
