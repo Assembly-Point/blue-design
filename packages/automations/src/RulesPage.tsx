@@ -8,8 +8,9 @@
 import { registry } from '@blue-design/commands';
 import { toasts } from '@blue-design/feedback';
 import { Button, Dialog, EmptyState, Switch } from '@blue-design/ui';
-import { Check, History, ListChecks, Play, Plus, Trash2, X, Zap } from 'lucide-react';
+import { Check, History, ListChecks, Pencil, Play, Plus, Trash2, X, Zap } from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';
+import { formFromRule } from './form-from-rule';
 import { type AutoLang, t } from './i18n';
 import { type Action, type LogEntry, parseRule, type Rule, type Trigger } from './model';
 import { actionStep, RuleChain, triggerStep } from './RuleChain';
@@ -72,6 +73,8 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
     writeTab(next);
   };
   const [creating, setCreating] = useState(false);
+  // The id of the rule being edited, or null when the dialog creates a new one.
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [error, setError] = useState<string | null>(null);
 
@@ -86,15 +89,38 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
       setError(t('Automations.Error.Invalid', lang));
       return;
     }
-    save([...readRules(), parsed.rule]);
+    if (editingId) {
+      // Keep the rule's id, on/off state and notification level; only what the form shows changes.
+      const old = readRules().find((r) => r.id === editingId);
+      if (!old) {
+        setError(t('Automations.Error.Invalid', lang));
+        return;
+      }
+      const next: Rule = { ...parsed.rule, id: old.id, enabled: old.enabled };
+      if (next.action.kind === 'notify' && old.action.kind === 'notify') {
+        next.action = { ...next.action, level: old.action.level };
+      }
+      save(readRules().map((r) => (r.id === old.id ? next : r)));
+    } else {
+      save([...readRules(), parsed.rule]);
+    }
     setForm(emptyForm());
     setError(null);
+    setEditingId(null);
     setCreating(false);
+  }
+
+  function openEdit(rule: Rule) {
+    setForm(formFromRule(rule));
+    setError(null);
+    setEditingId(rule.id);
+    setCreating(true);
   }
 
   function openNew(next: FormState = emptyForm()) {
     setForm(next);
     setError(null);
+    setEditingId(null);
     setCreating(true);
   }
 
@@ -248,6 +274,12 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
                     />
                     <Button
                       variant="ghost"
+                      icon={<Pencil className="size-4" />}
+                      aria-label={`${t('Automations.Rule.Edit', lang)}: ${rule.name}`}
+                      onClick={() => openEdit(rule)}
+                    />
+                    <Button
+                      variant="ghost"
                       icon={<Trash2 className="size-4" />}
                       aria-label={`${t('Automations.Rule.Delete', lang)}: ${rule.name}`}
                       onClick={() => remove(rule)}
@@ -297,7 +329,7 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
       <Dialog
         open={creating}
         onClose={() => setCreating(false)}
-        title={t('Automations.Rule.New', lang)}
+        title={t(editingId ? 'Automations.Rule.EditTitle' : 'Automations.Rule.New', lang)}
         footer={
           <>
             <Button

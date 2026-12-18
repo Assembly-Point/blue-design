@@ -29,11 +29,12 @@ const rows: R[] = [
 ];
 
 describe('table model', () => {
-  it('cycles sort asc then reverses', () => {
+  it('cycles sort asc, desc, then clears', () => {
     const a = nextSort(null, 'n');
     expect(a).toEqual({ col: 'n', dir: 'asc' });
-    expect(nextSort(a, 'n').dir).toBe('desc');
+    expect(nextSort(a, 'n')?.dir).toBe('desc');
     expect(nextSort(nextSort(a, 'n'), 'v')).toEqual({ col: 'v', dir: 'asc' });
+    expect(nextSort(nextSort(a, 'n'), 'n')).toBeNull();
   });
   it('sorts naturally with empties last', () => {
     expect(sortRows(rows, cols, { col: 'n', dir: 'asc' }).map((r) => r.n)).toEqual([
