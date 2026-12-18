@@ -148,7 +148,7 @@ export function KeyboardInput() {
                     data-code={code}
                     data-held={on ? 'true' : undefined}
                     style={{ flex: WIDTH[code] ?? 1 }}
-                    className={`flex h-9 min-w-0 items-center justify-center rounded-apds-sm border border-line px-1 text-xs font-semibold transition-colors ${
+                    className={`flex h-9 min-w-0 items-center justify-center rounded-blue-design-sm border border-line px-1 text-xs font-semibold transition-colors ${
                       on ? 'bg-accent-solid text-accent-text' : 'bg-surface'
                     }`}
                   >

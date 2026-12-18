@@ -1,4 +1,4 @@
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 /** Strings of the side-by-side demos (LiveDemos.tsx). The shadcn/ui side is a lookalike, not the package. French is the source. */
 export const liveMessages = registerCatalog(
@@ -7,7 +7,7 @@ export const liveMessages = registerCatalog(
     {
       'Site.Live.Intro.Title': 'Côte à côte, en direct',
       'Site.Live.Intro.Description':
-        'À gauche, le vrai composant APDS. À droite, le style par défaut de shadcn/ui, recréé ici avec les mêmes tailles et couleurs : pas le vrai paquet.',
+        'À gauche, le vrai composant Blue Design. À droite, le style par défaut de shadcn/ui, recréé ici avec les mêmes tailles et couleurs : pas le vrai paquet.',
       'Site.Live.Button.Title': 'Bouton',
       'Site.Live.Button.Save.Action': 'Enregistrer',
       'Site.Live.Button.Copy.Action': 'Copier',
@@ -35,7 +35,7 @@ export const liveMessages = registerCatalog(
     {
       'Site.Live.Intro.Title': 'Side by side, live',
       'Site.Live.Intro.Description':
-        'Left is the real APDS component. Right is shadcn/ui’s default look, recreated here with the same sizes and colours: not the real package.',
+        'Left is the real Blue Design component. Right is shadcn/ui’s default look, recreated here with the same sizes and colours: not the real package.',
       'Site.Live.Button.Title': 'Button',
       'Site.Live.Button.Save.Action': 'Save',
       'Site.Live.Button.Copy.Action': 'Copy',

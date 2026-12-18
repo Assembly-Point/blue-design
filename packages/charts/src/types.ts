@@ -1,5 +1,5 @@
 /**
- * types.ts: the data shapes that charts in @apds/charts accept.
+ * types.ts: the data shapes that charts in @blue-design/charts accept.
  *
  * Context: apps build data for the charts in their own code and pass it in. These types are the
  * contract, so an app knows exactly what a chart expects without reading the chart's code.

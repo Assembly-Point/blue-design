@@ -1,7 +1,7 @@
 /**
- * demos.tsx: sample tasks and small demo components that show every @apds/data view working.
+ * demos.tsx: sample tasks and small demo components that show every @blue-design/data view working.
  *
- * Context: the data views of @apds/data are documented on the wiki and in the demo app. Those pages
+ * Context: the data views of @blue-design/data are documented on the wiki and in the demo app. Those pages
  * need believable records, and they need the same ones every time so screenshots and tests agree.
  * What it implements: the Task entity (a title, a plan with status, estimate, due date and owner,
  * and look settings), seedTasks (a repeatable list of tasks), and one demo per view: LedgerDemo

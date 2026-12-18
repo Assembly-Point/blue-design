@@ -1,7 +1,7 @@
 /**
  * backdrop.tsx: the user's choice of how the page looks behind a popup.
  *
- * Where it lives: packages/ui. Every Dialog reads it, per the APDS popup rule that the blur
+ * Where it lives: packages/ui. Every Dialog reads it, per the Blue Design popup rule that the blur
  * and darkness behind a popup are user sliders, never hard-coded.
  *
  * What it gives you: useBackdrop, a zustand store with blur (0 to 24 px) and dim (0 to 90
@@ -12,7 +12,7 @@
  * Worth knowing: values are clamped and rounded on every write, so a bad input from the
  * settings page cannot break the overlay.
  */
-import { localAdapter, registerKey } from '@apds/core/storage';
+import { localAdapter, registerKey } from '@blue-design/core/storage';
 import { Droplets, Moon, RotateCcw } from 'lucide-react';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
@@ -130,7 +130,7 @@ function Slider({
         max={max}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="apds-range min-w-0 flex-1"
+        className="blue-design-range min-w-0 flex-1"
         style={{ '--p': `${((value - min) / (max - min)) * 100}%` } as React.CSSProperties}
       />
       <output className="w-12 text-right tabular-nums">

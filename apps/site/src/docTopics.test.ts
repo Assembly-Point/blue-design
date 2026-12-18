@@ -54,14 +54,17 @@ describe('doc topics', () => {
 
 describe('site messages', () => {
   it('keep French and English keys in parity', async () => {
-    const { parityIssues } = await import('@apds/i18n');
+    const { parityIssues } = await import('@blue-design/i18n');
     expect(parityIssues(siteMessages)).toEqual([]);
   });
 });
 
 describe('brand mark', () => {
   it('is a standalone SVG file', () => {
-    const svg = readFileSync(new URL('../public/brand/apds-mark.svg', import.meta.url), 'utf8');
+    const svg = readFileSync(
+      new URL('../public/brand/blue-design-mark.svg', import.meta.url),
+      'utf8',
+    );
     expect(svg.trimStart().startsWith('<svg')).toBe(true);
     expect(svg).toContain('xmlns="http://www.w3.org/2000/svg"');
   });

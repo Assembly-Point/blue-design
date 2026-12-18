@@ -9,7 +9,7 @@
  * Query hooks: useVoteList and useServiceStatus for reading, useSetVote for voting (which refreshes the list).
  * Gotcha: the static roadmap.json stays the fallback. If the API is down, the roadmap still shows.
  */
-import { createApiCall } from '@apds/core';
+import { createApiCall } from '@blue-design/core';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 /** Live API from the worker (/design/api). The static roadmap.json stays the fallback for the wiki. */

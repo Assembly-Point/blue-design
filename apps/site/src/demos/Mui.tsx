@@ -1,14 +1,14 @@
 /**
- * Mui.tsx: the Material UI (MUI) comparison demo, APDS controls set next to a lookalike in the MUI style.
+ * Mui.tsx: the Material UI (MUI) comparison demo, Blue Design controls set next to a lookalike in the MUI style.
  *
  * Where it lives: apps/site/src/demos, shown in the Comparisons page through Pair.
  * Problem: MUI is the most common React design system, so a fair comparison with it is the one
  * readers look for first. Showing the same controls side by side makes the differences concrete.
  * What it does: builds paired rows (buttons, inputs, sliders, dialogs, menus) with the MUI-styled CSS
- * and the shared Pair layout, APDS on the left and the lookalike on the right.
+ * and the shared Pair layout, Blue Design on the left and the lookalike on the right.
  * Gotcha: the MUI look is a stand-in written for this page. It is not MUI, so do not read it as MUI's behaviour.
  */
-import { Button, Dialog, Dropdown, Input, Slider } from '@apds/ui';
+import { Button, Dialog, Dropdown, Input, Slider } from '@blue-design/ui';
 import { Copy, Pencil, Save, Trash2 } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
 import { useComparisonT } from './catalog.comparisons';
@@ -24,14 +24,14 @@ const CHIPS = [
 
 function Pair({
   title,
-  apds,
+  blueDesign,
   mui,
 }: {
   title: string;
-  apds: React.ReactNode;
+  blueDesign: React.ReactNode;
   mui: React.ReactNode;
 }) {
-  return <BasePair title={title} apds={apds} other={mui} name="MUI" themeClass="mui" />;
+  return <BasePair title={title} blueDesign={blueDesign} other={mui} name="MUI" themeClass="mui" />;
 }
 
 function MuiMenu() {
@@ -170,7 +170,7 @@ export function Mui() {
 
       <Pair
         title={t('Site.Comparisons.Demo.Buttons.Title')}
-        apds={
+        blueDesign={
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" icon={<Save className="size-4" />}>
               {t('Site.Comparisons.Demo.Save.Action')}
@@ -200,7 +200,7 @@ export function Mui() {
 
       <Pair
         title={t('Site.Comparisons.Demo.TextField.Title')}
-        apds={
+        blueDesign={
           <Input
             label={t('Site.Comparisons.Demo.ProjectName.Label')}
             placeholder={t('Site.Comparisons.Demo.ProjectName.Placeholder')}
@@ -217,7 +217,7 @@ export function Mui() {
 
       <Pair
         title={t('Site.Comparisons.Demo.Menu.Title')}
-        apds={
+        blueDesign={
           <Dropdown
             label={t('Site.Comparisons.Demo.Actions.Label')}
             items={[
@@ -248,7 +248,7 @@ export function Mui() {
 
       <Pair
         title={t('Site.Comparisons.Demo.Dialog.Title')}
-        apds={
+        blueDesign={
           <>
             <Button icon={<Trash2 className="size-4" />} onClick={() => setDlg(true)}>
               {t('Site.Comparisons.Demo.Modal.Open.Action')}
@@ -281,7 +281,7 @@ export function Mui() {
 
       <Pair
         title={t('Site.Comparisons.Demo.Slider.Plain.Title')}
-        apds={
+        blueDesign={
           <Slider
             label={t('Site.Comparisons.Demo.Volume.Label')}
             value={a}
@@ -305,7 +305,7 @@ export function Mui() {
 
       <Pair
         title={t('Site.Comparisons.Demo.Switch.Chips.Title')}
-        apds={
+        blueDesign={
           <div className="flex flex-wrap items-center gap-3">
             <Button
               variant={on ? 'primary' : 'secondary'}

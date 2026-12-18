@@ -32,7 +32,7 @@ const SAME = /^(chart-|backdrop-|topbar-h|bar$|animation-scale|pearl|outline-ang
 
 const rename = (name) => (name in MAP ? MAP[name] : SAME.test(name) ? name : null);
 
-// Older unprefixed --ap-* names that never existed in @apds/tokens (builder keeps its own scheme).
+// Older unprefixed --ap-* names that never existed in @blue-design/tokens (builder keeps its own scheme).
 const OLD_RE = /--ap-(acc-fg|panel|line|fg|mute|acc|bad|radius|fast|normal)(?![a-z0-9-])/;
 
 /** Replaces every var(--apds-x[, fallback]) and bare --apds-x in `text`. */

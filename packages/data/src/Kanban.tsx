@@ -1,7 +1,7 @@
 /**
  * Kanban.tsx: a board of cards in columns, for tracking work through stages.
  *
- * Context: @apds/data shows the same records in several shapes. This is the board view: each card
+ * Context: @blue-design/data shows the same records in several shapes. This is the board view: each card
  * sits in one column (for example To do, Doing, Done) and moves when the user drags it, uses the
  * arrow keys, or picks a move from its right-click menu. The card list is the same BoardItem list
  * the calendar uses.
@@ -14,8 +14,8 @@
  * Gotcha: the component never edits its own data. The app must store the new list it receives,
  * or the board will snap back to the old order.
  */
-import { FloatingMenu, type MenuItem, useContextMenu } from '@apds/commands';
-import { Button, Dialog } from '@apds/ui';
+import { FloatingMenu, type MenuItem, useContextMenu } from '@blue-design/commands';
+import { Button, Dialog } from '@blue-design/ui';
 import {
   ArrowLeft,
   ArrowRight,
@@ -97,7 +97,7 @@ function Card({
       onTouchMove={menu.onTouchMove}
       onTouchEnd={menu.onTouchEnd}
       onTouchCancel={menu.onTouchCancel}
-      className="flex items-center gap-2 rounded-apds-sm border border-line bg-bg p-2 text-sm"
+      className="flex items-center gap-2 rounded-blue-design-sm border border-line bg-bg p-2 text-sm"
     >
       <span
         className={cx('h-6 w-1 shrink-0 rounded-full', toneBar[item.tone ?? 'acc'])}
@@ -243,7 +243,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
               aria-selected={c.id === col?.id}
               onClick={() => setActive(c.id)}
               className={cx(
-                'inline-flex cursor-pointer items-center gap-2 rounded-apds-sm border px-3 py-1.5 text-sm whitespace-nowrap',
+                'inline-flex cursor-pointer items-center gap-2 rounded-blue-design-sm border px-3 py-1.5 text-sm whitespace-nowrap',
                 c.id === col?.id ? 'border-acc bg-acc/15 text-acc' : 'border-line hover:border-acc',
               )}
             >
@@ -301,7 +301,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
               setOver(null);
             }}
             className={cx(
-              'rounded-apds border bg-panel p-2 transition-colors',
+              'rounded-blue-design border bg-panel p-2 transition-colors',
               over === c.id ? 'border-acc' : 'border-line',
             )}
           >

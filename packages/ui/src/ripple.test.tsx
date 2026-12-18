@@ -23,15 +23,15 @@ describe('ripple', () => {
   it('draws bouncing rings in wave and a single circle in soft', () => {
     const wave = host('wave');
     ripple(wave, 5, 5);
-    const waveLayer = wave.querySelector<HTMLElement>('.apds-ripple-layer');
+    const waveLayer = wave.querySelector<HTMLElement>('.blue-design-ripple-layer');
     expect(waveLayer?.dataset.ripple).toBe('wave');
-    expect(waveLayer?.querySelectorAll('.apds-ring').length).toBe(10);
+    expect(waveLayer?.querySelectorAll('.blue-design-ring').length).toBe(10);
 
     const soft = host('soft');
     ripple(soft, 5, 5);
-    const softLayer = soft.querySelector<HTMLElement>('.apds-ripple-layer');
+    const softLayer = soft.querySelector<HTMLElement>('.blue-design-ripple-layer');
     expect(softLayer?.dataset.ripple).toBe('soft');
-    expect(softLayer?.querySelectorAll('.apds-ring').length).toBe(1);
+    expect(softLayer?.querySelectorAll('.blue-design-ring').length).toBe(1);
   });
 
   it('removes its layer once the animation ends', async () => {
@@ -39,6 +39,6 @@ describe('ripple', () => {
     ripple(el);
     await Promise.resolve();
     await Promise.resolve();
-    expect(el.querySelector('.apds-ripple-layer')).toBeNull();
+    expect(el.querySelector('.blue-design-ripple-layer')).toBeNull();
   });
 });

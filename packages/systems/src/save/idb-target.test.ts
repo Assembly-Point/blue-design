@@ -1,4 +1,4 @@
-import type { IdbKeyValue } from '@apds/core/storage';
+import type { IdbKeyValue } from '@blue-design/core/storage';
 import { describe, expect, it } from 'vitest';
 import { createIdbTarget } from './idb-target';
 

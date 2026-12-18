@@ -145,7 +145,7 @@ export function ColorPicker({
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex size-9 items-center justify-center rounded-apds-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex size-9 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span
           aria-hidden
@@ -159,7 +159,7 @@ export function ColorPicker({
           role="dialog"
           aria-label={label}
           onKeyDown={onPanelKey}
-          className="apds-glass-surface absolute left-0 z-40 mt-1 flex w-64 flex-col gap-3 rounded-apds p-3"
+          className="blue-design-glass-surface absolute left-0 z-40 mt-1 flex w-64 flex-col gap-3 rounded-blue-design p-3"
         >
           <div
             ref={area}
@@ -179,7 +179,7 @@ export function ColorPicker({
               if (event.currentTarget.hasPointerCapture(event.pointerId)) pickFromPointer(event);
             }}
             onKeyDown={onAreaKey}
-            className="relative h-36 w-full cursor-crosshair touch-none rounded-apds-sm border border-line"
+            className="relative h-36 w-full cursor-crosshair touch-none rounded-blue-design-sm border border-line"
             style={{
               background: `linear-gradient(to top, rgb(0 0 0), transparent), linear-gradient(to right, rgb(255 255 255), hsl(${hue}, 100%, 50%))`,
             }}
@@ -201,7 +201,7 @@ export function ColorPicker({
           <div className="flex items-end gap-2">
             <span
               aria-hidden
-              className="mb-1 size-8 shrink-0 rounded-apds-sm border border-line"
+              className="mb-1 size-8 shrink-0 rounded-blue-design-sm border border-line"
               style={{ background: current }}
             />
             <Input
@@ -232,7 +232,7 @@ export function ColorPicker({
                   title={hex}
                   onClick={() => commit(hexToHsv(hex))}
                   className={cn(
-                    'size-6 rounded-apds-sm border transition-colors hover:border-mute focus-visible:border-acc',
+                    'size-6 rounded-blue-design-sm border transition-colors hover:border-mute focus-visible:border-acc',
                     hex === current ? 'border-acc' : 'border-line',
                   )}
                   style={{ background: hex }}

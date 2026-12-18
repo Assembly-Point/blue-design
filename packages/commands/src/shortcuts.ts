@@ -1,7 +1,7 @@
 /**
  * shortcuts.ts: turns keyboard presses into canonical combos and maps them to commands
  *
- * Context: every APDS app offers the same keyboard shortcuts (Ctrl+K for the palette, Ctrl+Z for
+ * Context: every Blue Design app offers the same keyboard shortcuts (Ctrl+K for the palette, Ctrl+Z for
  * undo) and lets people rebind them. Browsers report the same key in different ways (Ctrl on
  * Windows, Cmd on macOS, "Esc" or "Escape"), so this file first reduces every press to one spelling.
  * What it implements: normalizeCombo() writes any combo in the canonical order mod, alt, shift, key,
@@ -11,7 +11,7 @@
  * Gotcha: a shifted symbol such as "?" already carries its shift in the character, so "shift" is
  * not added in front of it.
  */
-import { localAdapter, registerKey } from '@apds/core/storage';
+import { localAdapter, registerKey } from '@blue-design/core/storage';
 import type { CommandRegistry } from './registry';
 
 /** Canonical combo: modifiers in the order mod, alt, shift, then the lowercase key. "mod" is Ctrl or Cmd. */

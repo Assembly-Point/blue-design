@@ -2384,8 +2384,8 @@
   },
   {
    "g": "App shell",
-   "t": "Comparisons page: APDS next to other design systems",
-   "fr": "Page des comparaisons : APDS à côté d’autres systèmes de design",
+   "t": "Comparisons page: Blue Design next to other design systems",
+   "fr": "Page des comparaisons : Blue Design à côté d’autres systèmes de design",
    "s": "done",
    "package": "apps/site",
    "demoRoute": "/comparisons",

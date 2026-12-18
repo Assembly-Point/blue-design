@@ -12,7 +12,7 @@
  * Worth knowing: the automatic downgrade is always reversible. Any manual choice the person makes
  * overrides it, and that choice is kept after a reload.
  */
-import { localAdapter } from '@apds/core/storage';
+import { localAdapter } from '@blue-design/core/storage';
 import { useSyncExternalStore } from 'react';
 import { downgrade, type QualityTier } from './quality';
 import {

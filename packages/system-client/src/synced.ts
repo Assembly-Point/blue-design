@@ -1,5 +1,5 @@
 /**
- * synced.ts: joins the server cache (TanStack Query) with the offline sync queue (@apds/core)
+ * synced.ts: joins the server cache (TanStack Query) with the offline sync queue (@blue-design/core)
  *
  * Context: a list that must work offline (for example a roadmap vote or an item the user edits
  * on a train) needs two things at once: the last list the server confirmed, and the changes the
@@ -12,7 +12,7 @@
  * flags, so the UI can show "saving" or "offline" without any extra logic.
  * Gotcha: items are sorted by updatedAt then id, so the order is stable across devices.
  */
-import type { Entity, SyncStore } from '@apds/core';
+import type { Entity, SyncStore } from '@blue-design/core';
 import { type QueryClient, type QueryKey, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useSyncExternalStore } from 'react';
 

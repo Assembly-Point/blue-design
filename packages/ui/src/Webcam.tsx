@@ -5,10 +5,10 @@
  * What it gives you: start and stop, the list of cameras, a mirrored preview (on by default, like a mirror),
  * and a snapshot as a PNG data URL. `onStream` hands the MediaStream to the caller (recording, vision, a call).
  * Gotcha: the camera light goes off when you press stop or when the component unmounts. Opening uses a timeout
- * (see @apds/core/media) because a camera held by another app can leave the browser hanging forever.
+ * (see @blue-design/core/media) because a camera held by another app can leave the browser hanging forever.
  * Labels come from the ui catalog (French and English); the stream never leaves the page.
  */
-import { listDevices, type MediaDevice, mediaSupported, openStream } from '@apds/core/media';
+import { listDevices, type MediaDevice, mediaSupported, openStream } from '@blue-design/core/media';
 import { Camera, CameraOff, FlipHorizontal2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from './Button';
@@ -109,7 +109,7 @@ export function Webcam({ onStream, onSnapshot, savedDeviceId, className }: Webca
 
   return (
     <div className={cn('flex flex-col gap-3', className)}>
-      <div className="relative aspect-video overflow-hidden rounded-apds border border-line bg-bg">
+      <div className="relative aspect-video overflow-hidden rounded-blue-design border border-line bg-bg">
         <video
           ref={video}
           autoPlay
@@ -148,7 +148,7 @@ export function Webcam({ onStream, onSnapshot, savedDeviceId, className }: Webca
           value={savedMissing && savedDeviceId ? savedDeviceId : deviceId}
           disabled={!live || devices.length < 2}
           onChange={(e) => void start(e.target.value)}
-          className="min-w-0 max-w-full flex-1 rounded-apds-sm border border-line bg-panel px-2 py-1.5 text-sm"
+          className="min-w-0 max-w-full flex-1 rounded-blue-design-sm border border-line bg-panel px-2 py-1.5 text-sm"
         >
           {!devices.length && <option value="">{t('Ui.Webcam.Default.Label')}</option>}
           {savedMissing && savedDeviceId && (

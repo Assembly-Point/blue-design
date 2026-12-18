@@ -7,7 +7,7 @@ const media = vi.hoisted(() => ({
   listDevices: vi.fn(),
 }));
 
-vi.mock('@apds/core/media', () => ({
+vi.mock('@blue-design/core/media', () => ({
   mediaSupported: () => true,
   openStream: media.openStream,
   listDevices: media.listDevices,

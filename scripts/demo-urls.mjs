@@ -1,4 +1,4 @@
-// Prints every live APDS page URL (one per line) so scouts and implementers can jump straight to a demo.
+// Prints every live Blue Design page URL (one per line) so scouts and implementers can jump straight to a demo.
 // Usage: node scripts/demo-urls.mjs [filter] [--base https://alderoberge.com]
 import { ROUTES } from './routes.mjs';
 

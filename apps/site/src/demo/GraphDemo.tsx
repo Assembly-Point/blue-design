@@ -10,8 +10,8 @@ import {
   validateGraph,
   WORKFLOW_STORAGE_KEY,
   WorkflowBar,
-} from '@apds/charts';
-import { registerKey } from '@apds/core/storage';
+} from '@blue-design/charts';
+import { registerKey } from '@blue-design/core/storage';
 import { useMemo, useState } from 'react';
 import { useSiteT } from '../i18n';
 import { useCanvasHeight } from './canvasHeight';
@@ -144,7 +144,7 @@ export function GraphDemo() {
           setCurrentId(r.workflow.id);
         }}
       />
-      <div className="flex flex-col overflow-hidden rounded-apds border border-line">
+      <div className="flex flex-col overflow-hidden rounded-blue-design border border-line">
         <NodeEditor
           key={currentId ?? 'none'}
           initial={base}

@@ -1,7 +1,7 @@
 /**
  * perf.ts: pure maths behind the performance panel (fps, frame times and the flame graph).
  *
- * Context: PerfPanel.tsx records how long each frame of an APDS app took and shows the result to
+ * Context: PerfPanel.tsx records how long each frame of a Blue Design app took and shows the result to
  * the developer or the user. This file holds the calculations, kept free of DOM and React so the
  * tests can check them directly (perf.test.ts).
  * What it implements: summarize (fps, average, 95th percentile, worst frame, share of frames over

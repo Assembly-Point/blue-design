@@ -1,4 +1,4 @@
-import { I18nProvider, type Locale } from '@apds/i18n/core';
+import { I18nProvider, type Locale } from '@blue-design/i18n/core';
 import { buildCiFetcher } from './build-live';
 import { CiPill } from './CiPill';
 import { NewBuildBanner } from './NewBuildBanner';

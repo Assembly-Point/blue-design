@@ -1,7 +1,7 @@
 /**
  * sync.ts: the generic offline-first sync engine behind every list in the apps
  *
- * Context: APDS apps must keep working when the network drops (a phone in a metro tunnel), and
+ * Context: Blue Design apps must keep working when the network drops (a phone in a metro tunnel), and
  * must feel instant when it is up. This engine is the shared answer: a Zustand store that
  * shows changes the moment they happen, keeps them in a persisted outbox, and sends them later.
  * The core idea is "prediction on top of confirmed data": `confirmed` is what the server last

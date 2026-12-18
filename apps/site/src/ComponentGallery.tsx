@@ -4,12 +4,12 @@
  * Where it lives: apps/site, shown under the Components page.
  * Problem: the page only showed buttons, a dropdown and an input, while the system now ships tables,
  * charts, menus, toasts, 3D and more that visitors could not find.
- * What it does: draws the small @apds/ui controls live (switch, slider, popup), then one card per
+ * What it does: draws the small @blue-design/ui controls live (switch, slider, popup), then one card per
  * component package with what it holds and a link to where it runs in the demo.
  * Gotcha: this list is by hand; add a card when a package gains a component, and point `demo` at a
  * route that exists in apps/site/src/demo/routes.tsx.
  */
-import { Button, Dialog, Slider, Switch } from '@apds/ui';
+import { Button, Dialog, Slider, Switch } from '@blue-design/ui';
 import { AppWindow, ExternalLink, SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
 import { usePagesT } from './catalog.pages';
@@ -19,42 +19,42 @@ type PagesKey = Parameters<ReturnType<typeof usePagesT>>[0];
 
 const PACKAGES: { pkg: string; what?: string; whatKey?: PagesKey; demo: string }[] = [
   {
-    pkg: '@apds/ui',
+    pkg: '@blue-design/ui',
     whatKey: 'Site.Gallery.Ui.What',
     demo: '/design/demo/',
   },
   {
-    pkg: '@apds/data',
+    pkg: '@blue-design/data',
     what: 'Table with sort and search, tree, inspector, calendar, Gantt, mind map, kanban, documents, sheet',
     demo: '/design/demo/data',
   },
   {
-    pkg: '@apds/charts',
+    pkg: '@blue-design/charts',
     what: 'Bar, line and area charts, donut, heatmap, stat tiles, 2D map, force graph, node editor, perf panel',
     demo: '/design/demo/',
   },
   {
-    pkg: '@apds/commands',
+    pkg: '@blue-design/commands',
     what: 'Ctrl+K palette with fuzzy search and AI mode, right-click menus, undo and redo, shortcuts',
     demo: '/design/demo/',
   },
   {
-    pkg: '@apds/feedback',
+    pkg: '@blue-design/feedback',
     what: 'Toasts with undo, bell and inbox, async states, error reports, push permission',
     demo: '/design/demo/',
   },
   {
-    pkg: '@apds/three',
+    pkg: '@blue-design/three',
     what: '3D scene, map extrusion, spinners, quality tiers that follow economy mode',
     demo: '/design/demo/3d',
   },
   {
-    pkg: '@apds/shell',
+    pkg: '@blue-design/shell',
     what: 'Header and navigation, settings window, splash, new version banner, CI pill, debug console',
     demo: '/design/demo/settings',
   },
   {
-    pkg: '@apds/systems',
+    pkg: '@blue-design/systems',
     what: 'Profile, saves (local, cloud, Drive), onboarding, automations, assistant, map',
     demo: '/design/demo/sync',
   },
@@ -69,7 +69,7 @@ export function ComponentGallery() {
   return (
     <>
       <h2 className="mt-9 mb-2.5 text-xl font-semibold">{t('Site.Gallery.Controls.Title')}</h2>
-      <div className="flex flex-wrap items-center gap-6 rounded-apds border border-line bg-panel p-5">
+      <div className="flex flex-wrap items-center gap-6 rounded-blue-design border border-line bg-panel p-5">
         <div className="flex items-center gap-2.5 text-sm">
           <Switch checked={on} onChange={setOn} label={t('Site.Gallery.Switch.Label')} />
           {t('Site.Gallery.Switch.Label')}
@@ -103,7 +103,7 @@ export function ComponentGallery() {
       <h2 className="mt-9 mb-2.5 text-xl font-semibold">{t('Site.Gallery.Packages.Title')}</h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3.5">
         {PACKAGES.map((p) => (
-          <article key={p.pkg} className="rounded-apds border border-line bg-panel p-4">
+          <article key={p.pkg} className="rounded-blue-design border border-line bg-panel p-4">
             <h3 className="m-0 mb-1.5 text-base font-semibold">
               <code>{p.pkg}</code>
             </h3>

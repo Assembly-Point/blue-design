@@ -4,7 +4,7 @@
  * Where it lives: packages/three, used by Scene.tsx and by every 3D component through useSceneEnv.
  *
  * What it gives you: useQuality() returns the quality settings for the device, merging the probed
- * capability, the economy mode from @apds/adaptive (toThreeQuality, usePerfMode) and the person's
+ * capability, the economy mode from @blue-design/adaptive (toThreeQuality, usePerfMode) and the person's
  * prefs. useSceneTokens() reads the theme colours. useReducedMotion() reports the OS setting, and
  * useInView(ref) says whether an element is on screen so a scene can pause. probedQuality() reads
  * the device capabilities.
@@ -12,7 +12,7 @@
  * Worth knowing: the adaptive economy mode is the reason 3D stays smooth on weak phones. A user's
  * explicit choice in the quality panel always beats the automatic choice.
  */
-import { toThreeQuality, usePerfMode } from '@apds/adaptive';
+import { toThreeQuality, usePerfMode } from '@blue-design/adaptive';
 import { useEffect, useState } from 'react';
 import {
   probeBrowser,

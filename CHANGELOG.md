@@ -1,5 +1,11 @@
 # Changelog
 
+- Toasts now say what they are about, for example "Performance switched to balanced".
+  fr: Les notifications disent maintenant de quoi il s’agit, par exemple « Performance : passage au mode équilibré ».
+- On phones the footer is a single compact line; build time, commit and links are in its details panel.
+  fr: Sur téléphone, le pied de page tient sur une seule ligne compacte; l’heure de compilation, la révision et les liens sont dans son panneau de détails.
+- The design system is now called Blue Design, everywhere in the wiki, demo, builder, link previews and docs.
+  fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
 - The node editor has a File menu (new, export as JSON or SVG, import JSON with a check and a confirm before replacing the graph) and an Edit menu (undo, redo, select all, duplicate, delete), with icons and keyboard navigation.

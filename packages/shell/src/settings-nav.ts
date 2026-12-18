@@ -7,10 +7,10 @@
  * What it implements: SECTION_IDS (the known sections, in order), sectionFromSearch and withSection
  * (read and write the section in the URL query), nextIndex (the index to move to for an arrow key,
  * wrapping at the ends), and searchSettings (ranks the settings index against a query, using the
- * shared rank function from @apds/commands).
+ * shared rank function from @blue-design/commands).
  * Gotcha: sections the shell does not draw itself only appear when the app supplies their content.
  */
-import { rank } from '@apds/commands';
+import { rank } from '@blue-design/commands';
 
 export const SECTION_IDS = [
   'appearance',

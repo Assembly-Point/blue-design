@@ -6,7 +6,7 @@
  * Keep it cheap: it runs on every health check, so it must not do real work.
  */
 
-import { HealthSchema } from '@apds/core/schemas';
+import { HealthSchema } from '@blue-design/core/schemas';
 import { createRoute, OpenAPIHono } from '@hono/zod-openapi';
 import { sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/d1';

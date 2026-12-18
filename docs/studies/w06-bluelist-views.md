@@ -28,10 +28,10 @@ Read-only study of `C:\Users\demersa\Documents\GitHub\blue-list`. Only files rea
 
 ## 3. Flaws and what to avoid
 
-- **Size**: `table-ui-statut.js` (1372), `kanban-ui-smart.js` (1370), `gantt-ui-chart.js` (1255), `mindmap-ui-node.js` (1249), `mindmap-ui-edge.js` (1234) all exceed the project's 400-line rule. Several of them are "parts" files sharing a per-call state object `M` through global namespaces (`TableUiParts`, `KanbanUiParts`, `MindmapUiParts`). Avoid that pattern in APDS: use real module imports and props.
+- **Size**: `table-ui-statut.js` (1372), `kanban-ui-smart.js` (1370), `gantt-ui-chart.js` (1255), `mindmap-ui-node.js` (1249), `mindmap-ui-edge.js` (1234) all exceed the project's 400-line rule. Several of them are "parts" files sharing a per-call state object `M` through global namespaces (`TableUiParts`, `KanbanUiParts`, `MindmapUiParts`). Avoid that pattern in Blue Design: use real module imports and props.
 - **Document-level listeners**: many views add `document` `keydown` or `pointermove` listeners with capture (`calendar-ui.js:495`, `calendar-popup.js:226`, `gantt-filters.js:375`, `kanban-ui-move.js:466`, `table-menu.js:390`). They can conflict. Scope them to the view root.
 - **Hard-coded fallbacks**: many CSS vars fall back to literal colors (`var(--tp-border, #dadce0)` in calendar; `#626f86` repeated in kanban and table). Duplicated palette values, drifting across files.
-- **Separate token namespaces** per view (`--cal-*`, `--dct-*`, `--gantt-*`, `--kb-*`, `--mm-*`) on top of `--tp-*`. Pick one set in APDS.
+- **Separate token namespaces** per view (`--cal-*`, `--dct-*`, `--gantt-*`, `--kb-*`, `--mm-*`) on top of `--tp-*`. Pick one set in Blue Design.
 - **Search is inconsistent**: docs folder uses a `SearchScope` binding; the table and kanban do not show a search input in the files read. Not verified for every view.
 
 ## 4. Design tokens seen

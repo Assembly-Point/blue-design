@@ -1,7 +1,7 @@
 /**
  * Inspector.tsx: the properties panel that edits the selected item, one control per field.
  *
- * Context: in an APDS app, selecting something (a shape, a record, a task) opens its properties
+ * Context: in a Blue Design app, selecting something (a shape, a record, a task) opens its properties
  * in the Inspector. The fields are described as data (SectionSpec, FieldSpec in fields.ts), so
  * the panel builds its controls from the spec and the caller never writes form markup.
  * What it implements: Inspector groups fields into collapsible sections and shows them docked in
@@ -38,7 +38,7 @@ export interface InspectorProps {
 
 const cx = (...p: Array<string | false | null | undefined>) => p.filter(Boolean).join(' ');
 const control =
-  'w-full rounded-apds-sm border border-line bg-bg px-2 py-1 text-sm text-fg outline-none focus:border-acc';
+  'w-full rounded-blue-design-sm border border-line bg-bg px-2 py-1 text-sm text-fg outline-none focus:border-acc';
 
 /** One renderer per field type; the spec decides the control, never the caller. */
 export function FieldControl({
@@ -118,7 +118,7 @@ export function FieldControl({
           type="color"
           value={str || '#000000'}
           onChange={(e) => set(e.target.value)}
-          className="h-8 w-14 cursor-pointer rounded-apds-sm border border-line bg-bg"
+          className="h-8 w-14 cursor-pointer rounded-blue-design-sm border border-line bg-bg"
         />
       );
       break;
@@ -227,7 +227,7 @@ export function Inspector({
       className={cx(
         'flex flex-col bg-panel text-fg',
         floating
-          ? 'w-72 max-w-full rounded-apds border border-line shadow-xl'
+          ? 'w-72 max-w-full rounded-blue-design border border-line shadow-xl'
           : 'h-full w-full border-l border-line md:w-80',
       )}
     >

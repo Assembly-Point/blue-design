@@ -1,4 +1,4 @@
-# APDS study 02: Blue List
+# Blue Design study 02: Blue List
 
 Read-only study of `C:\Users\demersa\Documents\GitHub\blue-list` (static reading of code and headers, nothing run). Paths are relative to the repo root.
 
@@ -63,7 +63,7 @@ Architecture in one paragraph: Blue List is a vanilla JS app (no framework bundl
 ### 10. Visible tests page (`components/testing/gym.js`, route `/testing/gym`)
 - Where: `components/testing/gym.js`, `gym.css`; node tests in `test/` (236 files); browser tests in `e2e/` and `sandbox/e2e/`; `playwright.config.js`, `scripts/run-tests.js`, `scripts/run-e2e.js`.
 - How it works: the gym renders every component under any theme and mode from the URL (`?theme=&mode=`) without saving the user's settings. Tests run in Node and Playwright; no public test-results page was found.
-- Best: a component gallery that is a theme-QA tool, with URL-driven state and no side effects on the user's choices. Strong candidate for APDS "showcase" pages.
+- Best: a component gallery that is a theme-QA tool, with URL-driven state and no side effects on the user's choices. Strong candidate for Blue Design "showcase" pages.
 - Flaws: it shows components, not test results. Gym coverage is not compared to the component list.
 
 ### 11. Brand page (`brand/index.html`, `brand/design/language/`, `brand/brand-logotype.js`, `brand/avatar/`)
@@ -81,7 +81,7 @@ Architecture in one paragraph: Blue List is a vanilla JS app (no framework bundl
 ### 13. Automations (`automations.html`, `components/automations/`)
 - Where: `automations-ui.js` (list, runs, templates), `automations-editor.js` (node editor on `GraphCanvas`), `automations-nodes.js` (channels and node types, shared with the Worker; `live` marks what the Worker runs, currently 8 nodes marked live), `automations-model.js` (concept stage, pure logic), `automations-panels.js` (side settings and run drawer), `automations-connectors.js`, `automations-api.js` (saves and runs through the Worker in the open app; simulates elsewhere).
 - How it works: each workflow is JSON nodes with typed pins; blocks are written as sentences with a verb ("Quand je reçois...", "Si...", "Créer une carte"); runs listed underneath with a timeline.
-- Best: blocks as sentences, typed pins, and a visible "live versus concept" flag per node type. Good model for APDS "workflow" components.
+- Best: blocks as sentences, typed pins, and a visible "live versus concept" flag per node type. Good model for Blue Design "workflow" components.
 - Flaws: most node types are not live yet; the flag protects users but the UI still shows them.
 
 ### 14. AI assistant (`assistant.html`, `components/agent/`, `components/shared/assistant-dock.js`)
@@ -182,14 +182,14 @@ Architecture in one paragraph: Blue List is a vanilla JS app (no framework bundl
 - Tokens (prefix `--tp-`): font `Lexend` (fallback system UI); radius `--tp-r-ctl: 8px` (controls), `--tp-r-panel: 12px` (panels); light surfaces `#ffffff`, `#f1f2f4` (subtle); text `#172b4d`, subtle `#44546f`, muted `#56637a`; border alpha `#091e4224`; primary `#0c66e4` (hover `#0055cc`); success `#216e4e` on `#dffcf0`; danger text `#ae2e24`; shadow `none`. Dark mode maps to elevation tokens (`--tp-elev-0..2`), primary `#579dff`.
 - Themes (`theme.js` `THEMES`, each with light and dark swatches): Classique, Cristal, Fluide, Tonal, Sauge, Biseau rétro, Vitre bleutée, Vitre ciel, Rayures fines, Studio doux, Pop bonbon (11 styles), with mode Auto, Clair, Sombre. Applied as `:root[data-theme][data-color-mode]`.
 - Spacing and type scales: not defined as named tokens in `tokens.css` (only colour, radius and font were found in the first 60 lines). Check the rest before reuse.
-- Best: one token file, themes as attribute overrides, swatch preview per theme. Strong parallel to APDS.
+- Best: one token file, themes as attribute overrides, swatch preview per theme. Strong parallel to Blue Design.
 - Flaws: many themes (11) for one product; tokens are Trello-flavoured (`trello-theme.css`), so the palette name is misleading.
 
-## Best elements to extract into APDS (ranked)
+## Best elements to extract into Blue Design (ranked)
 
-1. Themes as data plus attribute overrides (`theme.js` `THEMES` with light and dark swatches; `:root[data-theme][data-color-mode]`). Direct fit for APDS theme variants.
+1. Themes as data plus attribute overrides (`theme.js` `THEMES` with light and dark swatches; `:root[data-theme][data-color-mode]`). Direct fit for Blue Design theme variants.
 2. Settings search index (`settings-index.js`): fuzzy, accent-tolerant, English words, one row per card. Reusable as a generic command or settings finder.
-3. Component gallery with URL-driven theme and mode that saves nothing (`components/testing/gym.js`). Core of an APDS showcase page.
+3. Component gallery with URL-driven theme and mode that saves nothing (`components/testing/gym.js`). Core of a Blue Design showcase page.
 4. Roadmap with votes plus a build-generated progress tab (`roadmap-model.js`, `workers/.../roadmap.js`, `scripts/roadmap-build.js`), with the vote-limit and duplicate rules, and a fix for the spoofable voter id.
 5. Status page verdict and per-service rows (`about-status.js`, `status.js`), with vendor status links and an "unknown" state.
 6. Typed-word confirmation for destructive actions (`security-ui.js`).

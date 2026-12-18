@@ -68,11 +68,11 @@ export function ListeningOrb({
       ref={ref}
       role="img"
       aria-label={active ? label : `${label} off`}
-      className={cn('apds-orb', className)}
+      className={cn('blue-design-orb', className)}
       data-on={active}
       style={{ width: size, height: size }}
     >
-      <i className="apds-orb-core" />
+      <i className="blue-design-orb-core" />
     </div>
   );
 }

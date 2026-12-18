@@ -1,14 +1,14 @@
 /**
  * builtin.ts: the specs of the starter elements the builder, wiki and Vetos page all read.
  *
- * Where it lives: @apds/specs. Each entry is one ComponentSpec from @apds/core: props schema,
+ * Where it lives: @blue-design/specs. Each entry is one ComponentSpec from @blue-design/core: props schema,
  * defaults, structure (el), variants, states, a11y notes and wiki copy in one place.
  * Problem: the builder palette, the wiki and the Vetos page each kept their own list.
  * What it does: BUILTIN_SPECS is the single list; everything else is generated from it.
  * Gotcha: el() describes structure only. Colours come from --ap-* tokens, never hard-coded, and
  * visible words come from props or message keys, never from literals here (the spec test scans it).
  */
-import { defineSpec, esc } from '@apds/core';
+import { defineSpec, esc } from '@blue-design/core';
 import { z } from 'zod';
 import { ICON_NAMES, PLACEHOLDER, svgIcon } from './icons';
 

@@ -1,4 +1,4 @@
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 import { Languages, Monitor, Moon, Sun } from 'lucide-react';
 import { useMemo } from 'react';
 import { Btn } from '../kit';

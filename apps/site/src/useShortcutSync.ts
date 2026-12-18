@@ -8,7 +8,7 @@
  * local change.
  * Gotcha: signed out, the sync is skipped entirely, so no request is sent to the account API.
  */
-import { DEFAULT_BASE, useMe } from '@apds/system-client';
+import { DEFAULT_BASE, useMe } from '@blue-design/system-client';
 import { useEffect } from 'react';
 import { profileIdOf, useProfileData } from './demo/profileStore';
 import { applyStoredBindings, getStoredBindings, useShortcuts } from './shortcutStore';

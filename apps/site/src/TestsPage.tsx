@@ -8,7 +8,7 @@
  * Gotcha: the page never runs tests. If the file is missing or stale, it shows that, instead of
  * a green result that nothing produced.
  */
-import { cn } from '@apds/ui';
+import { cn } from '@blue-design/ui';
 import { RotateCw } from 'lucide-react';
 import { ConsolePanel } from './ConsolePanel';
 import { useTestResults } from './data';

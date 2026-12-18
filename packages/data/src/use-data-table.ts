@@ -1,5 +1,5 @@
 /**
- * use-data-table.ts: the React hook that holds the state of every data table in @apds/data.
+ * use-data-table.ts: the React hook that holds the state of every data table in @blue-design/data.
  *
  * Context: DataTable, CardGrid and SheetTable all show the same rows with the same sort, search,
  * filters and column layout. Instead of each one keeping its own copy, they call this hook, which
@@ -11,7 +11,7 @@
  * urlSync is false), so a shared link opens the same view.
  * Gotcha: keep the id unique per table. It keys both the saved layout and the URL parameters.
  */
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   applyFilters,

@@ -1,5 +1,5 @@
 /**
- * vite.config.ts: build and dev-server settings for the APDS Builder.
+ * vite.config.ts: build and dev-server settings for the Blue Design Builder.
  *
  * Where it lives: apps/builder, next to package.json. The root build script runs the site first,
  * then this app, and the output lands inside the site's dist folder.
@@ -10,8 +10,8 @@
  * Gotcha: emptyOutDir is false on purpose. Turning it on would delete the site built just before.
  */
 
-import { buildDefines } from '@apds/ui/build-info';
-import { stableMode } from '@apds/ui/stable-mode';
+import { buildDefines } from '@blue-design/ui/build-info';
+import { stableMode } from '@blue-design/ui/stable-mode';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';

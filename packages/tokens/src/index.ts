@@ -1,8 +1,8 @@
 /**
- * index.ts: public entry point of @apds/tokens, the design tokens and theme kit every APDS app uses.
+ * index.ts: public entry point of @blue-design/tokens, the design tokens and theme kit every Blue Design app uses.
  *
  * Context: packages/tokens holds the look of the whole suite: skins, light and dark modes, the text
- * scale, the blue-light filter, the units and the Appearance controls. Apps import from '@apds/tokens'
+ * scale, the blue-light filter, the units and the Appearance controls. Apps import from '@blue-design/tokens'
  * and do not reach into src/ files, so this barrel is the contract they see.
  * What it exports: the blue-light filter and its rules, the first-paint script (to apply the saved
  * theme before the page draws), the message table, the theme and unit hooks and stores, the

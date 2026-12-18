@@ -1,11 +1,11 @@
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 /** The front page (/) and the particles page. French is the source. */
 export const landingMessages = registerCatalog(
   'site.landing',
   defineMessages(
     {
-      'Site.Landing.Title': 'Système de design Assembly Point',
+      'Site.Landing.Title': 'Blue Design',
       'Site.Landing.Lead':
         'Boutons, champs, fenêtres et effets, tous en direct. Appuyez, modifiez, et voyez le thème suivre.',
       'Site.Landing.Details.Action': 'Détails',
@@ -56,7 +56,7 @@ export const landingMessages = registerCatalog(
       'Site.Particles.Screen.Done': 'Fait',
     },
     {
-      'Site.Landing.Title': 'Assembly Point Design System',
+      'Site.Landing.Title': 'Blue Design',
       'Site.Landing.Lead':
         'Buttons, fields, popups and effects, all live. Press them, change them, and see the theme follow.',
       'Site.Landing.Details.Action': 'Details',

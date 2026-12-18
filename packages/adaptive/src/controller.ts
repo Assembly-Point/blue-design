@@ -36,7 +36,7 @@ export const RATE_LIMIT_UP_MS = 90000;
 export const UNDO_QUIET_MS = 10 * 60 * 1000;
 const LOW_FPS = 45;
 
-/** The one thing we need from a notification system. @apds/feedback's `toasts` already fits. */
+/** The one thing we need from a notification system. @blue-design/feedback's `toasts` already fits. */
 export interface Notifier {
   undoable(o: { title: string; onUndo: () => void; label?: string; ms?: number }): unknown;
 }

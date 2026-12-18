@@ -1,5 +1,5 @@
 /**
- * index.ts: the public door of @apds/adaptive
+ * index.ts: the public door of @blue-design/adaptive
  * Apps import everything from this file, so it is the list of what the package promises to keep stable.
  * It re-exports the React components (BatteryLeaf, EconomyBadge, the panel pieces), the hooks and the feedback connector.
  * It also re-exports core.ts, which holds the React-free rules and types.

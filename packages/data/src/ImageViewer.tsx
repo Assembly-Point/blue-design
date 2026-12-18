@@ -13,7 +13,7 @@
  * in the URL. Zoom, rotation, info and slideshow are local. Pure rules live in image-view-model.ts.
  */
 
-import { Button } from '@apds/ui';
+import { Button } from '@blue-design/ui';
 import {
   ChevronLeft,
   ChevronRight,
@@ -150,7 +150,7 @@ export function ImageViewer({
       // biome-ignore lint/a11y/noNoninteractiveTabindex: the region is focusable so its keyboard shortcuts work
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="flex w-full flex-col gap-3 rounded-apds bg-surface p-3"
+      className="flex w-full flex-col gap-3 rounded-blue-design bg-surface p-3"
     >
       <div
         role="toolbar"
@@ -255,7 +255,7 @@ export function ImageViewer({
         />
       </div>
 
-      <div className="relative flex h-[min(55vh,40rem)] w-full items-center justify-center overflow-hidden rounded-apds bg-bg">
+      <div className="relative flex h-[min(55vh,40rem)] w-full items-center justify-center overflow-hidden rounded-blue-design bg-bg">
         {current ? (
           <img
             src={current.src}
@@ -272,7 +272,7 @@ export function ImageViewer({
           <p className="m-0 text-sm text-mute">{t('Data.Viewer.Empty')}</p>
         )}
         {showInfo && current ? (
-          <p className="absolute bottom-2 left-2 m-0 max-w-[80%] rounded-apds bg-surface px-3 py-2 text-sm">
+          <p className="absolute bottom-2 left-2 m-0 max-w-[80%] rounded-blue-design bg-surface px-3 py-2 text-sm">
             {current.alt}
           </p>
         ) : null}

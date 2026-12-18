@@ -83,20 +83,20 @@ From `backend/app/email_template.py` (copied into CSS vars by `emailStyle.js`):
 
 ## 5) Port to React: components, props, state
 
-Legal page (vvd-press-review) to APDS:
+Legal page (vvd-press-review) to Blue Design:
 - `<VerdictSummary sources>` props: `sources[{verdict}]`. No state.
-- `<DataTable cols rows rowKey rowTone defaultSort>`: state `sort {i, dir}`. `cols[{label, value(row), render(row), className}]`. Needs `aria-sort`, button headers, and an icon per sortable header (use APDS `arrow-up-down`, `chevron-up`, `chevron-down`).
+- `<DataTable cols rows rowKey rowTone defaultSort>`: state `sort {i, dir}`. `cols[{label, value(row), render(row), className}]`. Needs `aria-sort`, button headers, and an icon per sortable header (use Blue Design `arrow-up-down`, `chevron-up`, `chevron-down`).
 - `<Disclosure summary>`: state from native `<details>`. Can be a plain `<details>`.
 - `<LawText text>`: props `text`, `refs[{re, url, summary}]`. Escape `re` first.
 - `<AuditPanel audit error loading elapsed onRetry onRefresh>`: props only, no fetch. `elapsed` from a hook `useElapsed(loading)`.
 - `<TodoChecklist items storageKey>`: state `done[]`, persisted via a `usePersistentSet(key)` hook.
-- `<Badge tone icon>` with `tone` in ok | warn | high | bad (replaces VERDICTS and RISK_BADGE). Use APDS icons instead of emoji.
+- `<Badge tone icon>` with `tone` in ok | warn | high | bad (replaces VERDICTS and RISK_BADGE). Use Blue Design icons instead of emoji.
 - `<Section id title intro sub>`, with URL anchors (project rule: state in the URL).
 - Zustand is not needed here. TanStack Query fits `fetchLegalAudit` (`staleTime`, `refetch` as "Relancer", `isFetching` for the timer).
 
-vvd-icons to APDS (`@vvd/icons/react` already exists):
+vvd-icons to Blue Design (`@vvd/icons/react` already exists):
 - `<Icon name variant size color title className>` from `src/react.mjs`. Props match `IconProps` in `src/react.d.ts`.
-- Build step: `pack` CLI writes `icons.generated.ts`. APDS can import that file, or depend on the package at build time only if the owner agrees (MIGRATING.md forbids build-time dependency for projects, so keep the generator).
+- Build step: `pack` CLI writes `icons.generated.ts`. Blue Design can import that file, or depend on the package at build time only if the owner agrees (MIGRATING.md forbids build-time dependency for projects, so keep the generator).
 - Icon names needed for the licences page: `alert` (warning), `check`, `circle-alert`, `info`, `arrow-up-down`, `chevron-down`, `external-link`, `printer`, `refresh`, `shield-check`, `file-text`, `list-checks`. All exist in `src/icons.mjs`.
 
 ## 6) Variants worth offering

@@ -25,7 +25,7 @@ for (const app of ['site', 'builder']) {
   await build({ root: `apps/${app}`, configFile: `apps/${app}/vite.config.ts`, logLevel: 'warn' });
 }
 
-// The component catalogue is generated from the specs in @apds/specs (never hand-written).
+// The component catalogue is generated from the specs in @blue-design/specs (never hand-written).
 {
   const vite = await createServer({
     server: { middlewareMode: true },

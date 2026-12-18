@@ -21,7 +21,7 @@ the session (items appeared and vanished between my steps), so list contents are
 3. [medium] size 640x480 and 768x1024, /design/ and other wiki pages. Bare-path 404 and intermittent 404.
    Steps: navigate to https://alderoberge.com/design/elements (no trailing slash).
    Expected: 307 to /design/elements/ and the page. Saw once: direct 404, tab title is the raw URL,
-   so the APDS 404 page was not served. Same once for /design/components/. Retries returned 200
+   so the Blue Design 404 page was not served. Same once for /design/components/. Retries returned 200
    (3 of 3). Likely a redirect or edge cache race. Not reproduced on retry.
 
 4. [medium] all sizes, /design/philosophy/. Placeholder copy in production.
@@ -33,7 +33,7 @@ the session (items appeared and vanished between my steps), so list contents are
    double-click only selects the text. Add, done and delete work.
 
 6. [low] size 640x480, wiki drawer header. Menu button overlaps the brand.
-   Saw: the open drawer's hamburger button sits on top of the "APDS" label and hides its first letter.
+   Saw: the open drawer's hamburger button sits on top of the "Blue Design" label and hides its first letter.
 
 7. [low] size 640x480, /design/demo/ Notifications. Error toast covers content.
    Saw: toast at bottom right takes about half the width and covers the "With an error" input and the

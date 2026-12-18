@@ -1,7 +1,7 @@
 /**
  * Gantt.tsx: a timeline chart that shows tasks as bars, with their progress, for planning work.
  *
- * Context: a view of @apds/data for projects and schedules. Like the other views it takes plain
+ * Context: a view of @blue-design/data for projects and schedules. Like the other views it takes plain
  * data from the app and reports selections back, so it never owns the records.
  * What it implements: Gantt draws one row per task, a bar from its start to its end, filled to its
  * progress. A ruler row on top shows an ISO date every 7 days, and a line marks today when today is
@@ -381,7 +381,7 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex items-center rounded-apds border border-line p-1 text-muted hover:text-fg disabled:opacity-40"
+      className="flex items-center rounded-blue-design border border-line p-1 text-muted hover:text-fg disabled:opacity-40"
     >
       <Icon className="size-4" aria-hidden="true" />
     </button>
@@ -413,7 +413,7 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
                 type="button"
                 aria-pressed={active}
                 onClick={() => zoomToPreset(level)}
-                className={`flex items-center gap-1 rounded-apds border border-line px-2 py-1 text-xs ${
+                className={`flex items-center gap-1 rounded-blue-design border border-line px-2 py-1 text-xs ${
                   active ? 'bg-acc/20 text-fg' : 'text-muted hover:text-fg'
                 }`}
               >
@@ -437,7 +437,7 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
             // Stops the Windows auto-scroll cursor from appearing on a middle click.
             if (e.button === 1) e.preventDefault();
           }}
-          className="overflow-x-auto rounded-apds border border-line bg-panel"
+          className="overflow-x-auto rounded-blue-design border border-line bg-panel"
         >
           <div className="relative" style={{ width: labelW + width, minWidth: '100%' }}>
             <div className="flex border-b border-line" style={{ height: ROW }} aria-hidden="true">
@@ -503,7 +503,7 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
                       onPointerCancel={endDrag}
                       onKeyDown={(e) => onBarKey(e, b.id)}
                       style={{ minHeight: 0 }}
-                      className={`block h-full w-full overflow-hidden rounded-apds ${fill[b.tone]} opacity-80 ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
+                      className={`block h-full w-full overflow-hidden rounded-blue-design ${fill[b.tone]} opacity-80 ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
                     >
                       <div className="h-full bg-fg/30" style={{ width: `${b.progress * 100}%` }} />
                       {onChangeTask ? (
@@ -524,7 +524,7 @@ export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }:
                     <span
                       id={`gantt-tip-${b.id}`}
                       role="tooltip"
-                      className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-apds border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
+                      className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-blue-design border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
                     >
                       <span className="block font-medium">{b.title}</span>
                       <span className="block text-muted">{barDates(b.id)}</span>

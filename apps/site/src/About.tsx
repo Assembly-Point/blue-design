@@ -2,14 +2,14 @@
  * About.tsx: the "About" section of the wiki, with the index, the credits and the brand mark download.
  *
  * Where it lives: apps/site/src, the /about routes (about index, credits, brand) in router.tsx.
- * Problem: people want to know who made APDS, which open-source libraries it stands on, and how to
+ * Problem: people want to know who made Blue Design, which open-source libraries it stands on, and how to
  * use the logo correctly, all in one place that they can find from the footer.
  * What it does: AboutIndex lists the sub-pages, Credits lists the libraries as proper nouns (kept
  * as written in every language), and BRAND_MARK_PATH points at the logo shipped in public/brand so
  * the download works without the app running.
  * Gotcha: the library names are not translated, on purpose. Translate the words around them only.
  */
-import { Button, cn, Switch } from '@apds/ui';
+import { Button, cn, Switch } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
 import { Award, Download, FileText, Info, Palette } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
@@ -73,7 +73,7 @@ export function AboutIndex() {
           <Link
             key={to}
             to={to}
-            className="flex flex-col gap-2 rounded-apds border border-line bg-panel p-[18px] text-fg no-underline hover:border-acc"
+            className="flex flex-col gap-2 rounded-blue-design border border-line bg-panel p-[18px] text-fg no-underline hover:border-acc"
           >
             <Icon className="size-5 text-acc" aria-hidden />
             <span className="font-semibold">{label}</span>
@@ -90,7 +90,7 @@ export function AboutIndex() {
           {version.data ? `${version.data.sha} · ${version.data.built}` : '…'}
         </button>
       </p>
-      <section className="mt-4 flex max-w-[48rem] flex-col gap-3 rounded-apds border border-line bg-panel p-4">
+      <section className="mt-4 flex max-w-[48rem] flex-col gap-3 rounded-blue-design border border-line bg-panel p-4">
         <div className="flex items-center gap-4">
           <span className="mr-auto font-semibold">{tl('labs.dev.toggle')}</span>
           <Switch
@@ -145,7 +145,7 @@ export function Credits() {
 }
 
 /** The mark ships as a static file in public/brand, so the download works without the app. */
-export const BRAND_MARK_FILE = 'brand/apds-mark.svg';
+export const BRAND_MARK_FILE = 'brand/blue-design-mark.svg';
 
 export function Brand() {
   const t = useSiteT();
@@ -153,7 +153,7 @@ export function Brand() {
   const downloadPng = async () => {
     try {
       const blob = await renderSvgToPng(`${import.meta.env.BASE_URL}${BRAND_MARK_FILE}`);
-      saveBlob(blob, 'apds-mark.png');
+      saveBlob(blob, 'blue-design-mark.png');
       setPngFailed(false);
     } catch {
       setPngFailed(true);
@@ -170,7 +170,7 @@ export function Brand() {
     <>
       <H1>{t('Site.About.Brand.Title')}</H1>
       <Lead>{t('Site.About.Brand.Description')}</Lead>
-      <section className="mb-7 flex flex-wrap items-center gap-4 rounded-apds border border-line bg-panel p-5">
+      <section className="mb-7 flex flex-wrap items-center gap-4 rounded-blue-design border border-line bg-panel p-5">
         <span className="block size-16 rounded-full bg-acc" aria-hidden />
         <div className="mr-auto">
           <p className="m-0 text-lg font-semibold">{t('Site.About.Brand.Name')}</p>
@@ -178,8 +178,8 @@ export function Brand() {
         </div>
         <a
           href={`${import.meta.env.BASE_URL}${BRAND_MARK_FILE}`}
-          download="apds-mark.svg"
-          className="inline-flex min-h-11 items-center gap-2 rounded-apds border border-line px-3.5 text-sm font-semibold text-acc hover:border-acc"
+          download="blue-design-mark.svg"
+          className="inline-flex min-h-11 items-center gap-2 rounded-blue-design border border-line px-3.5 text-sm font-semibold text-acc hover:border-acc"
         >
           <Download className="size-4" aria-hidden />
           {t('Site.About.Brand.Download.Action')}
@@ -187,7 +187,7 @@ export function Brand() {
         <button
           type="button"
           onClick={downloadPng}
-          className="inline-flex min-h-11 items-center gap-2 rounded-apds border border-line px-3.5 text-sm font-semibold text-acc hover:border-acc"
+          className="inline-flex min-h-11 items-center gap-2 rounded-blue-design border border-line px-3.5 text-sm font-semibold text-acc hover:border-acc"
         >
           <Download className="size-4" aria-hidden />
           {t('Site.About.Brand.Download.Png')}
@@ -202,7 +202,7 @@ export function Brand() {
       <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
         {swatches.map((s) => (
           <li key={s.label} className="flex items-center gap-2 text-sm">
-            <span className={cn('block size-8 rounded-apds-sm', s.cls)} aria-hidden />
+            <span className={cn('block size-8 rounded-blue-design-sm', s.cls)} aria-hidden />
             {s.label}
           </li>
         ))}
@@ -217,7 +217,7 @@ export function Licenses() {
     <>
       <H1>{t('Site.About.Licenses.Title')}</H1>
       <Lead>{t('Site.About.Licenses.Description')}</Lead>
-      <div className="flex items-start gap-3 rounded-apds border border-line bg-panel p-4">
+      <div className="flex items-start gap-3 rounded-blue-design border border-line bg-panel p-4">
         <Info className="mt-0.5 size-5 shrink-0 text-warn" aria-hidden />
         <p className="m-0">{t('Site.About.Licenses.Empty')}</p>
       </div>

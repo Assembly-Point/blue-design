@@ -11,7 +11,7 @@
  * Gotcha: console output is captured from page load (main.tsx installs the buffer once). Do not
  * install it again here, or every entry would be logged twice.
  */
-import { Badge, Button, Switch } from '@apds/ui';
+import { Badge, Button, Switch } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
 import { useState, useSyncExternalStore } from 'react';
 import { consoleBuffer, entriesToText, LOG_LEVELS, type LogLevel } from './debugLog';
@@ -22,7 +22,7 @@ const H2 = ({ children }: { children: string }) => (
   <h2 className="mb-2 mt-7 text-xl font-semibold">{children}</h2>
 );
 
-const PANEL = 'rounded-apds border border-line bg-panel p-4';
+const PANEL = 'rounded-blue-design border border-line bg-panel p-4';
 
 function copy(text: string): void {
   void globalThis.navigator?.clipboard?.writeText(text);

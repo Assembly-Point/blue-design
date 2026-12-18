@@ -10,16 +10,16 @@ import {
   toStatus,
 } from './footerStatus';
 
-declare const __APDS_VERSION__: string | undefined;
-declare const __APDS_BUILD_TIME__: string | undefined;
-declare const __APDS_COMMIT__: string | undefined;
+declare const __BLUE_DESIGN_VERSION__: string | undefined;
+declare const __BLUE_DESIGN_BUILD_TIME__: string | undefined;
+declare const __BLUE_DESIGN_COMMIT__: string | undefined;
 
-/** Build facts injected by `buildDefines()` from `@apds/ui/build-info`; empty when it is not wired. */
+/** Build facts injected by `buildDefines()` from `@blue-design/ui/build-info`; empty when it is not wired. */
 export function readBuildInfo() {
   return {
-    version: typeof __APDS_VERSION__ === 'string' ? __APDS_VERSION__ : '',
-    buildTime: typeof __APDS_BUILD_TIME__ === 'string' ? __APDS_BUILD_TIME__ : '',
-    commit: typeof __APDS_COMMIT__ === 'string' ? __APDS_COMMIT__ : '',
+    version: typeof __BLUE_DESIGN_VERSION__ === 'string' ? __BLUE_DESIGN_VERSION__ : '',
+    buildTime: typeof __BLUE_DESIGN_BUILD_TIME__ === 'string' ? __BLUE_DESIGN_BUILD_TIME__ : '',
+    commit: typeof __BLUE_DESIGN_COMMIT__ === 'string' ? __BLUE_DESIGN_COMMIT__ : '',
   };
 }
 
@@ -158,11 +158,13 @@ function Chip({
   icon,
   title,
   href,
+  className,
   children,
 }: {
   icon: ReactNode;
   title?: string;
   href?: string;
+  className?: string;
   children: ReactNode;
 }) {
   const inner = (
@@ -173,7 +175,10 @@ function Chip({
       {children}
     </>
   );
-  const base = 'inline-flex items-center gap-1.5 whitespace-nowrap';
+  const base = cn(
+    'inline-flex items-center gap-1.5 whitespace-nowrap max-sm:min-h-6! max-sm:min-w-0!',
+    className,
+  );
   if (href) {
     return (
       <a className={cn(base, 'hover:text-[var(--ap-accent)]')} title={title} href={href}>
@@ -235,7 +240,8 @@ export function Footer({
   return (
     <footer
       className={cn(
-        'relative flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--ap-border)] bg-[var(--ap-bg)]/90 px-4 py-3 text-xs text-[var(--ap-text-muted)] backdrop-blur-md',
+        // Phones: one short line. Build age, commit and links move into the details panel.
+        'relative flex flex-nowrap items-center gap-x-3 border-t border-[var(--ap-border)] bg-[var(--ap-bg)]/90 px-3 py-0.5 text-[11px] text-[var(--ap-text-muted)] backdrop-blur-md sm:flex-wrap sm:gap-x-5 sm:gap-y-2 sm:px-4 sm:py-3 sm:text-xs',
         className,
       )}
     >
@@ -309,6 +315,17 @@ export function Footer({
               </>
             )}
           </dl>
+          {links && links.length > 0 && (
+            <ul className="m-0 mt-3 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 sm:hidden">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a className="hover:text-[var(--ap-accent)]" href={l.href}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
       {v && (
@@ -317,12 +334,16 @@ export function Footer({
         </Chip>
       )}
       {builtAgo && (
-        <Chip icon={<Hammer size={13} />} title={new Date(built).toLocaleString(lang)}>
+        <Chip
+          icon={<Hammer size={13} />}
+          title={new Date(built).toLocaleString(lang)}
+          className="max-sm:hidden"
+        >
           {t.built} {builtAgo}
         </Chip>
       )}
       {sha && (
-        <Chip icon={<GitCommitHorizontal size={13} />} title={t.commit}>
+        <Chip icon={<GitCommitHorizontal size={13} />} title={t.commit} className="max-sm:hidden">
           {commitUrl ? (
             <a
               className="inline-flex items-center font-mono hover:text-[var(--ap-accent)]"
@@ -340,26 +361,29 @@ export function Footer({
       <span
         role="status"
         title={statusTitle}
-        className="inline-flex items-center gap-1.5 whitespace-nowrap text-[var(--ap-text)]"
+        className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap text-[var(--ap-text)]"
       >
         <span
           aria-hidden="true"
-          className="size-2 rounded-full"
+          className="size-2 shrink-0 rounded-full"
           style={{ background: DOT[status.level] }}
         />
         {statusHref ? (
-          <a className="inline-flex items-center hover:text-[var(--ap-accent)]" href={statusHref}>
-            {statusText}
+          <a
+            className="inline-flex min-w-0 items-center hover:text-[var(--ap-accent)] max-sm:min-h-0!"
+            href={statusHref}
+          >
+            <span className="truncate max-sm:leading-6">{statusText}</span>
           </a>
         ) : (
-          statusText
+          <span className="truncate max-sm:leading-6">{statusText}</span>
         )}
       </span>
-      <span className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2">
+      <span className="ml-auto flex shrink-0 flex-nowrap items-center gap-x-4 gap-y-2 sm:flex-wrap">
         {links?.map((l) => (
           <a
             key={l.href}
-            className="inline-flex items-center hover:text-[var(--ap-accent)]"
+            className="inline-flex items-center hover:text-[var(--ap-accent)] max-sm:hidden"
             href={l.href}
           >
             {l.label}
@@ -373,7 +397,7 @@ export function Footer({
           aria-label={open ? t.hide : t.details}
           title={open ? t.hide : t.details}
           onClick={() => setOpen((o) => !o)}
-          className="inline-flex size-8 cursor-pointer items-center justify-center rounded-apds-sm border-0 bg-transparent text-[var(--ap-text-muted)] hover:bg-[var(--ap-text)]/10 hover:text-[var(--ap-text)]"
+          className="inline-flex size-6 cursor-pointer max-sm:min-h-0! max-sm:min-w-0! sm:size-8 items-center justify-center rounded-blue-design-sm border-0 bg-transparent text-[var(--ap-text-muted)] hover:bg-[var(--ap-text)]/10 hover:text-[var(--ap-text)]"
         >
           <ChevronUp
             size={14}

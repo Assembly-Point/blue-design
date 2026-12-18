@@ -1,5 +1,5 @@
-import { BarChart, DataTable, Donut, Meter, Sparkline, StatTile } from '@apds/charts';
-import { Button } from '@apds/ui';
+import { BarChart, DataTable, Donut, Meter, Sparkline, StatTile } from '@blue-design/charts';
+import { Button } from '@blue-design/ui';
 import { ArrowUpDown } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { type ComparisonKey, useComparisonT } from './catalog.comparisons';
@@ -256,7 +256,7 @@ export function ShadcnData() {
         title={t('Site.Comparisons.Demo.Data.Table.Title')}
         name={NAME}
         themeClass={THEME}
-        apds={
+        blueDesign={
           <DataTable
             caption={t('Site.Comparisons.Demo.Data.Customers.Caption')}
             columns={columns.map((c) => ({ ...c, label: t(c.label) }))}
@@ -269,7 +269,7 @@ export function ShadcnData() {
         title={t('Site.Comparisons.Demo.Data.Bar.Title')}
         name={NAME}
         themeClass={THEME}
-        apds={
+        blueDesign={
           <BarChart
             title={t('Site.Comparisons.Demo.Data.Orders.Title')}
             data={DAYS.map((d, i) => ({ id: d.id, label: t(d.label), value: VALUES[i] ?? 0 }))}
@@ -281,7 +281,7 @@ export function ShadcnData() {
         title={t('Site.Comparisons.Demo.Data.Donut.Title')}
         name={NAME}
         themeClass={THEME}
-        apds={
+        blueDesign={
           <Donut
             title={t('Site.Comparisons.Demo.Data.Traffic.Title')}
             data={SOURCES.map((d) => ({ ...d, label: t(d.label) }))}
@@ -293,7 +293,7 @@ export function ShadcnData() {
         title={t('Site.Comparisons.Demo.Data.Sparkline.Title')}
         name={NAME}
         themeClass={THEME}
-        apds={
+        blueDesign={
           <div className="flex items-center gap-3">
             <span className="text-2xl font-semibold tabular-nums">41</span>
             <Sparkline values={trend} label={t('Site.Comparisons.Demo.Data.Signups.Label')} area />
@@ -310,7 +310,7 @@ export function ShadcnData() {
         title={t('Site.Comparisons.Demo.Data.Stat.Title')}
         name={NAME}
         themeClass={THEME}
-        apds={
+        blueDesign={
           <StatTile
             label={t('Site.Comparisons.Demo.Data.Revenue.Label')}
             value="45,231"
@@ -334,7 +334,7 @@ export function ShadcnData() {
         title={t('Site.Comparisons.Demo.Data.Meter.Title')}
         name={NAME}
         themeClass={THEME}
-        apds={<MeterDemo />}
+        blueDesign={<MeterDemo />}
         other={<ShProgress />}
       />
       <ShadcnData2 />

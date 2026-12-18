@@ -1,5 +1,5 @@
 /**
- * particleEngine.ts: the canvas engine under every particle effect in APDS.
+ * particleEngine.ts: the canvas engine under every particle effect in Blue Design.
  *
  * Where it lives: packages/ui, the low-level layer. ParticlesCanvas.tsx (React) and particleApi.ts
  * (no component) both drive this engine, and particlePresets.ts defines the named effects.
@@ -14,7 +14,7 @@
  * idle page costs nothing. Respect prefersReducedMotion() before starting a burst.
  */
 
-import { timescaleFor } from '@apds/tokens';
+import { timescaleFor } from '@blue-design/tokens';
 
 export type ParticleShape =
   | 'star'

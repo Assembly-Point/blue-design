@@ -1,5 +1,5 @@
 /**
- * SystemsPage.tsx: the system progress tree shown on the /roadmap page, the full task tree of APDS with a progress bar at every level.
+ * SystemsPage.tsx: the system progress tree shown on the /roadmap page, the full task tree of Blue Design with a progress bar at every level.
  *
  * Where it lives: apps/site/src, shown by Roadmap.tsx. The tree is the `c` (children) field of site/roadmap.json.
  * Problem: "how far along is the whole system?" needs an answer that adds up. A flat list hides
@@ -9,7 +9,7 @@
  * Gotcha: a parent is never counted itself, only its leaves. Giving a parent a status does not change
  * the progress, and a parent with no children shows nothing to count.
  */
-import { Button } from '@apds/ui';
+import { Button } from '@blue-design/ui';
 import { ChevronRight, ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { usePagesT } from './catalog.pages';
@@ -237,7 +237,7 @@ export function SystemsProgress() {
 
   return (
     <>
-      <div className="mb-6 rounded-apds border border-line bg-panel p-4">
+      <div className="mb-6 rounded-blue-design border border-line bg-panel p-4">
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
           <strong className="text-lg">{t('Site.Systems.Overall.Title', { pct: pct(all) })}</strong>
           <span className="text-sm text-mute">

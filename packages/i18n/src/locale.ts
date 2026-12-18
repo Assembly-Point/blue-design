@@ -1,7 +1,7 @@
 /**
- * locale.ts: the language rules of APDS: which languages exist, and how the current one is chosen
+ * locale.ts: the language rules of Blue Design: which languages exist, and how the current one is chosen
  *
- * Context: APDS is French first (Quebec), English second. Every app must pick the same language
+ * Context: Blue Design is French first (Quebec), English second. Every app must pick the same language
  * the same way, and must keep the choice when the visitor comes back or shares a link. This file
  * holds those rules, with no React in it, so they can be tested and reused by the provider.
  * What it implements: the supported locales (LOCALES, default fr), the storage key and URL
@@ -16,7 +16,7 @@ export const LOCALES = ['fr', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'fr';
 
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 
 export const STORAGE_KEY = 'ap-lang';
 /** The chosen language, as the bare string 'fr' or 'en'. */

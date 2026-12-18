@@ -6,7 +6,7 @@
  * The same editor is used for the master EQ and for the EQ on each effect send, so the two always feel the same.
  */
 
-import { cn } from '@apds/ui';
+import { cn } from '@blue-design/ui';
 import { useEffect, useRef, useState } from 'react';
 import { type Lang, t } from './catalog';
 import type { AudioEngine } from './engine';
@@ -132,7 +132,8 @@ export function EqEditor({
   };
 
   const b = bands[sel] as EqBand;
-  const num = 'w-16 rounded-apds-sm border border-line bg-bg px-1.5 py-0.5 text-xs tabular-nums';
+  const num =
+    'w-16 rounded-blue-design-sm border border-line bg-bg px-1.5 py-0.5 text-xs tabular-nums';
 
   return (
     <div className="flex flex-col gap-2">
@@ -140,7 +141,7 @@ export function EqEditor({
         ref={svg}
         viewBox={`0 0 ${W} ${H}`}
         style={{ height: H }}
-        className="block w-full touch-none select-none rounded-apds-sm border border-line bg-bg"
+        className="block w-full touch-none select-none rounded-blue-design-sm border border-line bg-bg"
         aria-label={t('Audio.Mixer.Eq.Title', lang)}
         onPointerMove={move}
         onPointerUp={() => {
@@ -277,7 +278,7 @@ export function EqEditor({
               key={name}
               type="button"
               onClick={() => onChange(applyPreset(bands, gains))}
-              className="cursor-pointer rounded-apds-sm border border-line bg-bg px-2 py-0.5 text-xs hover:border-acc hover:text-acc"
+              className="cursor-pointer rounded-blue-design-sm border border-line bg-bg px-2 py-0.5 text-xs hover:border-acc hover:text-acc"
             >
               {name}
             </button>

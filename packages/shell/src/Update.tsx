@@ -1,7 +1,7 @@
 /**
  * Update.tsx: tells the user when a newer version of the app is live, and offers to reload.
  *
- * Context: APDS apps are deployed often (every push to main), so a tab left open can run an old
+ * Context: Blue Design apps are deployed often (every push to main), so a tab left open can run an old
  * build. Rather than let people work on stale code, the app checks for a newer version and shows a
  * gentle notice. The version file is written at build time (version.ts).
  * What it implements: useNewVersion polls version.json every five minutes and when the tab becomes

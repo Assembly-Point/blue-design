@@ -2,7 +2,7 @@
  * Sheet.tsx: the popup panel for forms, details and confirmations.
  *
  * Where it lives: packages/feedback. It is the feedback kit's version of a dialog, and it
- * follows the APDS rule "popups over page changes": the task opens on top of the page.
+ * follows the Blue Design rule "popups over page changes": the task opens on top of the page.
  *
  * What it gives you: <Sheet open onClose title placement="bottom|centered"> renders into a
  * portal. On phones "bottom" slides up from the edge (the thumb-friendly choice), and

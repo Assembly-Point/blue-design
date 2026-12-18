@@ -85,7 +85,7 @@ describe('debug log', () => {
 describe('banner', () => {
   it('has title with version and rows', () => {
     const l = bannerLines({
-      name: 'APDS',
+      name: 'Blue Design',
       version: '1.2.3',
       build: '9',
       rows: { URL: 'x' },

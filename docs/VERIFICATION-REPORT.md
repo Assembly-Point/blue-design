@@ -1,6 +1,6 @@
-# APDS verification report
+# Blue Design verification report
 
-Verifier: claude, 2026-12-17. Snapshot: `origin/main` at `97aac6e` plus my format fix `2c24e02`, built and tested in worktree `apds-verify` (junctioned `node_modules`, own `@apds` links). Live site checked through the in-app browser (curl is blocked by a Cloudflare challenge). Live `version.json` was `99d0d04` (built 22:23Z), so **the live site is behind `main`** (see G1).
+Verifier: claude, 2026-12-17. Snapshot: `origin/main` at `97aac6e` plus my format fix `2c24e02`, built and tested in worktree `apds-verify` (junctioned `node_modules`, own `@blue-design` links). Live site checked through the in-app browser (curl is blocked by a Cloudflare challenge). Live `version.json` was `99d0d04` (built 22:23Z), so **the live site is behind `main`** (see G1).
 
 Verdict words: Done = seen working or proven by a test that asserts the outcome; Partial = exists but incomplete or not wired into the live pages; Missing; Not checked = I could not exercise it.
 
@@ -19,7 +19,7 @@ Verdict words: Done = seen working or proven by a test that asserts the outcome;
 
 ## Sections
 
-### A. What APDS is
+### A. What Blue Design is
 
 | ID | Requirement | Verdict | Evidence | Gap or fix |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ Verdict words: Done = seen working or proven by a test that asserts the outcome;
 | A8 | OpenAPI + Scalar at `/api/docs`; OpenTelemetry | Done | live `/design/api/docs` 200, `/api/openapi.json` 200; `worker/src/otel.ts` | |
 | A9 | Vitest, Playwright, Biome, GitHub Actions CI | Partial | all present; but Playwright is 94 red and **CI is red on the last 6 runs** | G1, G3 |
 | A10 | Electron only if needed; FastAPI only for Python | Done | one mention only, no Electron code | |
-| A11 | Docs state the real stack of each app; path for plain-JS apps | Partial | `docs/SYNTHESIS.md:121` says F and B are vanilla, S and C React; no adoption guide for plain-JS apps (no web-component or script-tag entry point, grep found none) | Write a "Using APDS from plain JS" doc topic |
+| A11 | Docs state the real stack of each app; path for plain-JS apps | Partial | `docs/SYNTHESIS.md:121` says F and B are vanilla, S and C React; no adoption guide for plain-JS apps (no web-component or script-tag entry point, grep found none) | Write a "Using Blue Design from plain JS" doc topic |
 
 ### B. The wiki
 
@@ -50,7 +50,7 @@ Verdict words: Done = seen working or proven by a test that asserts the outcome;
 | ID | Requirement | Verdict | Evidence | Gap or fix |
 |---|---|---|---|---|
 | C1 | Catalog of components and systems | Partial | `docs/SYNTHESIS.md` (231 lines) dated early; roadmap has 25 partial slices and 78 open Systems leaves (`handoffs/OPEN.md`) | Refresh catalog against `site/roadmap.json` |
-| C2 | Several variants per component, every package exports `variants` | Partial | `variants.ts` in 11 of 17 packages; only `meta`, `specs`, `systems`, `three`, `tokens`, `variants` export it from `index.ts`; `core`, `audio`, `i18n`, `system-client` have none | Re-export or migrate to `@apds/specs` (OPEN.md already lists this) |
+| C2 | Several variants per component, every package exports `variants` | Partial | `variants.ts` in 11 of 17 packages; only `meta`, `specs`, `systems`, `three`, `tokens`, `variants` export it from `index.ts`; `core`, `audio`, `i18n`, `system-client` have none | Re-export or migrate to `@blue-design/specs` (OPEN.md already lists this) |
 | C3 | Veto experience for the 22 cross-app decisions | Missing | Vetos page and API removed (`46e496f`); `worker/migrations/0100_vetos.sql` still creates the table; stale untracked `apps/vetos` folder still in the main checkout. Deliberate: `CLAUDE.md` project section says "no review page, the agent picks the variant" (Alex, 2026-12-17) | The 22 decisions cannot be answered or saved. If still wanted, restore from `46e496f` |
 | C4 | Figma-like drag and drop builder that exports valid HTML | Partial | `apps/builder/src/export.ts`, `export-a11y.test.ts` (passes); live `/design/builder/` 200 with its own og card; a11y e2e on builder fails | Not exercised by hand |
 | C5 | Demo app at /design/demo with GitHub, Linear, Gmail, Sheets, Docs clones | Partial | live routes `demo/github`, `gmail`, `sheets`, `docs`, `issues` all 200; merged into the site by `7dc68a7`; 92 a11y failures include these | Visual quality not judged |
@@ -79,7 +79,7 @@ Verdict words: Done = seen working or proven by a test that asserts the outcome;
 | D15 | Undo/redo | Done (code) | `UndoToolbar` | |
 | D16 | Rebindable shortcuts, conflicts, help dialog | Done (code) | `ShortcutPanels.tsx`, conflict logic in 9 files | |
 | D17 | Saves local, cloud, Google Drive with status | Partial | `packages/systems/src/save/drive-api.ts` uses `drive.file`; Drive needs a client id (OPEN.md) | |
-| D18 | Offline-first, one storage registry, export and delete all data | Partial | `registerKey` registry in `@apds/core/storage` (adaptive, audio, commands use it); `check-storage` passes; export/delete exist in 3 and 2 files; large data still in localStorage, IndexedDB used in 7 files only | confirm completeness with a test |
+| D18 | Offline-first, one storage registry, export and delete all data | Partial | `registerKey` registry in `@blue-design/core/storage` (adaptive, audio, commands use it); `check-storage` passes; export/delete exist in 3 and 2 files; large data still in localStorage, IndexedDB used in 7 files only | confirm completeness with a test |
 | D19 | Prediction with reconciliation; async ops | Done (code) | optimistic and rollback in 10 files, `async.test.ts` | |
 | D20 | Debug logs, ASCII console, dev mode, experimental switch | Partial | `apps/site/src/debugLog.ts`, `packages/shell/src/console-banner.ts` (ASCII), `Menu.Settings.Debug.Developer.Label`; experimental in 4 files | |
 | D21 | Audio mixer and /settings/audio | Done | live `/settings/audio` 200, Mixer in 21 files | |

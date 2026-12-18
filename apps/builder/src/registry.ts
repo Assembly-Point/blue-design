@@ -13,8 +13,8 @@
  * not hide the rest. Check the console if a component is missing from the palette.
  */
 
-import { type ComponentSpec, type El, elToHtml, esc, styleString } from '@apds/core';
-import { elToReact } from '@apds/specs';
+import { type ComponentSpec, type El, elToHtml, esc, styleString } from '@blue-design/core';
+import { elToReact } from '@blue-design/specs';
 import type { ReactNode } from 'react';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';

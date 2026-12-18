@@ -48,7 +48,7 @@ export function SpinnerGallery({ size = 56 }: { size?: number }) {
           <figure
             key={k.id}
             title={k.note}
-            className="m-0 flex flex-col items-center gap-3 rounded-apds border border-line bg-bg px-2 py-5"
+            className="m-0 flex flex-col items-center gap-3 rounded-blue-design border border-line bg-bg px-2 py-5"
           >
             <Spinner kind={k.id} tone={tone} size={size} label={k.name} />
             <figcaption className="text-center text-xs text-mute">

@@ -7,7 +7,7 @@
  * app owns the data (issues, run state, durations, logs); this component only shows it.
  * Gotcha: the count is part of the tab label text, because LineTabs takes a plain string label.
  */
-import { type LineTabItem, LineTabs, tabId, tabPanelId } from '@apds/ui';
+import { type LineTabItem, LineTabs, tabId, tabPanelId } from '@blue-design/ui';
 import { useMemo, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
 import { type GNode, type Graph, topoOrder, type ValidationIssue } from './graphModel';

@@ -44,7 +44,7 @@ const statusKey: Record<
 };
 
 const buttonClass =
-  'inline-flex cursor-pointer items-center gap-1 rounded-apds-sm border border-line px-3 py-1.5 text-sm text-fg transition-colors hover:border-acc hover:text-acc focus-visible:outline-2 focus-visible:outline-acc';
+  'inline-flex cursor-pointer items-center gap-1 rounded-blue-design-sm border border-line px-3 py-1.5 text-sm text-fg transition-colors hover:border-acc hover:text-acc focus-visible:outline-2 focus-visible:outline-acc';
 
 export function JobQueue({
   items,
@@ -98,7 +98,7 @@ export function JobQueue({
         {stats.map((stat) => (
           <div
             key={stat.key}
-            className="flex flex-col gap-1 rounded-apds-sm border border-line bg-bg p-2"
+            className="flex flex-col gap-1 rounded-blue-design-sm border border-line bg-bg p-2"
           >
             <dt className="text-xs text-muted">{t(stat.key)}</dt>
             <dd className={`text-lg font-semibold tabular-nums ${stat.tone}`}>{stat.value}</dd>

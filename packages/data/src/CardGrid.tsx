@@ -1,7 +1,7 @@
 /**
  * CardGrid.tsx: the same data as a DataTable, shown as cards for phones and narrow panels.
  *
- * Context: @apds/data gives every list one data model (columns, rows, sort, search, filters) and
+ * Context: @blue-design/data gives every list one data model (columns, rows, sort, search, filters) and
  * several views of it. A table is too wide for a phone, so CardGrid offers the card variant of
  * the same props: one column of cards on a phone, more as the width grows.
  * What it implements: CardGrid runs useDataTable, the shared state hook, and renders each row as
@@ -129,7 +129,7 @@ export function CardGrid<T>(props: CardGridProps<T>) {
           <select
             value={table.sort?.col ?? ''}
             onChange={(e) => e.target.value && table.toggleSort(e.target.value)}
-            className="rounded-apds-sm border border-line bg-bg px-2 py-1.5 text-sm text-fg"
+            className="rounded-blue-design-sm border border-line bg-bg px-2 py-1.5 text-sm text-fg"
           >
             <option value="">{t('Data.Cards.Sort.None')}</option>
             {sortable.map((c) => (
@@ -184,13 +184,13 @@ export function CardGrid<T>(props: CardGridProps<T>) {
                     onDoubleClick: onOpen ? () => onOpen(row) : undefined,
                   }
                 : {})}
-              className="overflow-hidden rounded-apds border border-line bg-panel p-3 transition-colors hover:border-acc aria-selected:border-acc aria-selected:ring-1 aria-selected:ring-acc focus-visible:outline-2 focus-visible:outline-acc"
+              className="overflow-hidden rounded-blue-design border border-line bg-panel p-3 transition-colors hover:border-acc aria-selected:border-acc aria-selected:ring-1 aria-selected:ring-acc focus-visible:outline-2 focus-visible:outline-acc"
             >
               {media && (
                 <div className="relative -mx-3 -mt-3 mb-3 aspect-video overflow-hidden bg-line">
                   {media(row)}
                   {badge && (
-                    <span className="absolute top-2 right-2 rounded-apds-sm bg-bg px-1.5 py-0.5 text-xs text-fg">
+                    <span className="absolute top-2 right-2 rounded-blue-design-sm bg-bg px-1.5 py-0.5 text-xs text-fg">
                       {badge(row)}
                     </span>
                   )}

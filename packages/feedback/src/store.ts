@@ -15,7 +15,7 @@
  * existing entry and increases its count, instead of adding a new line. The list is capped, so
  * the history cannot grow without limit.
  */
-import { localAdapter, registerKey, watchKey } from '@apds/core/storage';
+import { localAdapter, registerKey, watchKey } from '@blue-design/core/storage';
 
 export type Level = 'info' | 'success' | 'warning' | 'error';
 

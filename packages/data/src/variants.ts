@@ -1,9 +1,9 @@
 /**
- * variants.ts: the catalogue of every @apds/data variant, each with a name and a short note.
+ * variants.ts: the catalogue of every @blue-design/data variant, each with a name and a short note.
  *
- * Context: APDS documents each component in several variants (a dense table, a card grid, a
+ * Context: Blue Design documents each component in several variants (a dense table, a card grid, a
  * spreadsheet view, a docked or floating inspector). apps/builder finds every variants file under
- * packages by glob and lists these entries, so this file is the list for @apds/data.
+ * packages by glob and lists these entries, so this file is the list for @blue-design/data.
  * What it implements: VariantMeta (id, component name, variant name, a one-line note and a render
  * function) and the variants array. Each render returns a demo from demos.tsx.
  * Gotcha: keep the ids unique, since other pages link to them, and add every new variant here or

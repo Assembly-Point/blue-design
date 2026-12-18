@@ -1,24 +1,24 @@
-# Unified prompt: verify that everything Alex asked for in APDS is implemented
+# Unified prompt: verify that everything Alex asked for in Blue Design is implemented
 
 Paste everything below the line into an AI agent (Claude Code, Codex, or similar) that has the repo, a browser, and shell access.
 
 ---
 
-You are the independent verifier for the **Assembly Point Design System (APDS)**: repo `C:\Users\demersa\Documents\GitHub\apds` (GitHub `AldeRoberge/apds`), live at **https://alderoberge.com/design**. Alex (the owner) asked for the requirements below over one long session. Your job is to check each one against the real code and the real live site, never from memory or from what a report says, and to say plainly what is done, partial or missing. Do not guess: every verdict needs evidence (file path and line, a URL you opened, a test you ran, or a screenshot). If you could not check something, say "not checked" and why.
+You are the independent verifier for the **Blue Design**: repo `C:\Users\demersa\Documents\GitHub\apds` (GitHub `AldeRoberge/apds`), live at **https://alderoberge.com/design**. Alex (the owner) asked for the requirements below over one long session. Your job is to check each one against the real code and the real live site, never from memory or from what a report says, and to say plainly what is done, partial or missing. Do not guess: every verdict needs evidence (file path and line, a URL you opened, a test you ran, or a screenshot). If you could not check something, say "not checked" and why.
 
 ## How to work
 1. Read `AGENTS.md`, `CLAUDE.md`, `docs/SYNTHESIS.md`, `docs/ARCHITECTURE.md`, `handoffs/OPEN.md`, `handoffs/MEMORY.md` and every `handoffs/*review*.md`. Run `git status`, `git fetch`, `git log --oneline -40`.
-2. Never edit files you do not own, never use destructive git commands (reset --hard, checkout --, restore, clean, stash, rebase, force-push). Work in your own worktree: `git worktree add ..\apds-verify -b agent/verify origin/main`, with a real `node_modules` folder in the worktree whose entries are junctions to the main repo's `node_modules` (except `@apds`, which must point at the worktree's own packages). Build and test only there.
+2. Never edit files you do not own, never use destructive git commands (reset --hard, checkout --, restore, clean, stash, rebase, force-push). Work in your own worktree: `git worktree add ..\apds-verify -b agent/verify origin/main`, with a real `node_modules` folder in the worktree whose entries are junctions to the main repo's `node_modules` (except `@blue-design`, which must point at the worktree's own packages). Build and test only there.
 3. Run: `npm run build`, `npx vitest run`, `npx tsc -p tsconfig.json`, `npx biome check .`, the check scripts in `scripts/check*.mjs`, and `npx playwright test` against a local build (`npx wrangler dev --port <free port>`).
 4. Verify visually in a browser at **phone portrait (375x812), phone landscape (812x375), desktop (1280x720), 480p (854x480), 1080p and 4K (3840x2160)**, in light and dark, French and English. Use `?v=<random>` on live URLs to avoid stale caches. Check the console and network tab for errors.
 5. For every requirement write one row: `ID | Requirement | Verdict (Done / Partial / Missing / Not checked) | Evidence | Gap or fix`. Group rows by section. Anything not Done gets a handoff file `handoffs/YYYY-MM-DD-HHMM-<agent>-verify-<slug>.md` (Asked, Plan with checkboxes, Evidence, Done when). Fix only small, clearly safe gaps yourself and say what you changed; commit with explicit paths and push `main` (fetch and fast-forward first).
 6. Finish with: a summary count per verdict, the 10 most important gaps, anything that looks like a regression or a deleted feature, and any security problem. Write the report to `docs/VERIFICATION-REPORT.md`.
 
-## A. What APDS is
+## A. What Blue Design is
 - A new GitHub repo with description and README (French `README.md` and English `README.en.md`), deployed first to **alderoberge.com/design**, so Alex can watch it being built; auto-deploys when `main` changes; build version and time visible.
 - A reusable, **TypeScript** UI framework that goes from the smallest (icons from `vvd-icons`) to the largest (full rich UIs), extracted from Alex's apps: Hexalt, Card Studio (Folding, Cards), Chess XP, vvd-photo-metadata, Storage, Blue List, Autobots, assembly-point and the other vvd-* projects. Every app will end up using it, so it must be easy to use and very customizable and reactive.
 - **Stack decided by Alex:** React + Vite + Tailwind CSS; Three.js via React Three Fiber and drei; Hono on Cloudflare Workers (Cloudflare Workers are first class); Zod; Vitest and Playwright; TanStack Query (server data) and Zustand (client state); TanStack Router; D1 + Drizzle, KV, R2; Biome; GitHub Actions CI; OpenAPI with Scalar at `/api/docs`; OpenTelemetry traces, logs and metrics; Electron only if needed; FastAPI only for Python-only work. TypeScript everywhere. Verify each is really used, not just listed.
-- Alex noticed that not every app is React: some are plain JS. Verify the docs state the real stack of each app, and that there is a path for plain-JS apps to adopt APDS.
+- Alex noticed that not every app is React: some are plain JS. Verify the docs state the real stack of each app, and that there is a path for plain-JS apps to adopt Blue Design.
 
 ## B. The wiki (shaped as a wiki, in this order)
 1. **Philosophy:** "computers should be our friends", with an **exact** quote from Ninajirachi that Alex must supply (it must never be invented; a clearly intentional "Quote coming" slot is acceptable until then). Also on the page as principles: popups over page changes, icons everywhere, resizable everywhere, Lexend by default, adaptive performance.
@@ -49,7 +49,7 @@ Also: a roadmap page, a status page, a guiding 404, a URL-structure guide, a Com
 20. **Exposed debug logs** and developer console output with **ASCII art** (like vvd-photo-metadata); **developer mode toggle**; **experimental features** switch (like Hexalt).
 21. **Audio mixer** (music on/off, sfx on/off, sliders) and a `/settings/audio` page.
 22. **Performance window** (like Chess and Hexalt quality settings) and **Adaptive performance**: detect an underpowered device and switch to **economy mode** (battery with leaf icon) that reduces animations and 3D, always visible, reversible with Undo, user override wins.
-23. **About page** (build version and time), **Credits**, **Licenses** (which licence APDS uses; the licence itself is undecided and must be flagged), **Wiki** page (user guide), **Docs** (developer docs), **visible tests** page, **Brand page** (png, svg) now under `/about/brand`.
+23. **About page** (build version and time), **Credits**, **Licenses** (which licence Blue Design uses; the licence itself is undecided and must be flagged), **Wiki** page (user guide), **Docs** (developer docs), **visible tests** page, **Brand page** (png, svg) now under `/about/brand`.
 24. **Node workflows**, **calendars, Gantt, tables, mind maps, documents, kanban** (like Blue List); **great tables**: sortable (sort icon on every sortable header, second click reverses, keyboard focusable, `aria-sort`), editable, searchable, collapsible, with product and project names linking to their page.
 25. **AI assistants with voice chat** and **assistant style customization**; **automations** (like Blue List); **history page with comparison** (like Storage and Blue List); **nice onboarding**; **entity component system** for complex data (like Storage, improved).
 26. **Tight Google Drive integration**; **first-class Google sign-in**; **user profile**; **security page** (account info, sessions, devices, sign out everywhere).

@@ -1,11 +1,11 @@
 /**
- * store.ts: keeps the rules and the run log in storage, through the APDS storage registry.
+ * store.ts: keeps the rules and the run log in storage, through the Blue Design storage registry.
  *
  * Rules live under apds.automations.rules and the run log under apds.automations.log (capped at
  * LOG_LIMIT entries). Both are registered, so export-all and delete-all cover them. Bad stored data
  * falls back to an empty list instead of breaking the page. Pass an adapter in tests (memoryAdapter).
  */
-import { registerKey, type StorageAdapter } from '@apds/core/storage';
+import { registerKey, type StorageAdapter } from '@blue-design/core/storage';
 import { LOG_LIMIT, type LogEntry, LogEntrySchema, type Rule, RulesSchema } from './model';
 
 export const rulesKey = registerKey<Rule[]>({

@@ -1,9 +1,9 @@
 /**
  * variants.ts: the catalogue of every chart variant, each with a name and a short note.
  *
- * Context: APDS documents each component in several variants (for example the line and area
+ * Context: Blue Design documents each component in several variants (for example the line and area
  * forms of a chart, or a compact and a full perf panel). The wiki
- * lists them. This file is that list for @apds/charts.
+ * lists them. This file is that list for @blue-design/charts.
  * What it implements: VariantMeta (id, component name, catalog keys for the variant name and note,
  * and a render function) and the variants array itself. Each render returns a demo from
  * componentDemos.tsx.

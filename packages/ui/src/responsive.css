@@ -56,7 +56,7 @@ html {
 
 /* Phones: popups rise from the bottom edge as a sheet, scrollable, clear of the home indicator. */
 @media (max-width: 767px) {
-  .apds-dialog {
+  .blue-design-dialog {
     margin: auto 0 0;
     width: 100%;
     max-width: 100%;

@@ -1,4 +1,4 @@
-# Study 03: storage and vvd-photo-metadata, for the APDS
+# Study 03: storage and vvd-photo-metadata, for the Blue Design
 
 Read-only study. Sources: `C:\Users\demersa\Documents\GitHub\storage` (apps/web/src) and `C:\Users\demersa\Documents\GitHub\vvd-photo-metadata` (src/vvd_photo/web/static). Not checked: `storage-base` and the other storage-* worktrees, `vvd-photo-metadata-refactor`. Excerpts were read with grep and head, not whole files. Line counts are from `wc -l`.
 
@@ -98,7 +98,7 @@ See section 6 (V two-axis model) and section 7 (S adaptive mode). Both use `colo
 - **Where:** S `i18n/index.ts`, `i18n/en.ts`, `i18n/fr-CA.ts`, `i18n/common.ts`, `i18n/define.ts`, `i18n/i18n.test.ts`, `lib/languages.ts`. V `i18n.js` (STRINGS tables, `data-i18n`, `data-i18n-attr`), `i18n-runtime.js` (1,659 lines).
 - **How it works (S):** typed keys (`TranslationKey`), so a missing translation fails the build. `defineMessages(en, frCA)` forces both bundles to share keys. A parity test checks placeholders match. `detectLocale` reads `navigator.languages` (`fr*` gives fr-CA). The choice is saved locally and sent to the server (`DIRTY_KEY` until it lands).
 - **How it works (V):** static text via `data-i18n`; dynamic text via `t()`. `i18n-runtime.js` is a runtime fallback that translates baked-in French to English, which shows how much French was hardcoded.
-- **Best:** S's typed keys plus parity test. This is the right model for APDS.
+- **Best:** S's typed keys plus parity test. This is the right model for Blue Design.
 - **Flaws:** V's runtime translator is a sign of debt; avoid it. S's `DIRTY_KEY` sync adds state to reason about.
 
 ## 14. Node workflow editor (autosubs)
@@ -153,7 +153,7 @@ See section 6 (V two-axis model) and section 7 (S adaptive mode). Both use `colo
 
 - **Where:** S `lib/notify.ts` (one API: web Notification, badging, live-activity bridge, kinds `update | task | review`, inbox with `seen`), `ui/Notifications.tsx` (`NotificationList` with `fresh` set and `onReview`), `ui/LiveIsland.tsx`. V `orville.js` (browser notification for each new notice if allowed in Profile).
 - **Best:** one `notify()` with a kind, an inbox with seen state, and a fresh set for "new since you looked". Permission requested only when needed.
-- **Flaws:** native live-activity bridge is extra code that only matters on iOS. Trim it for APDS.
+- **Flaws:** native live-activity bridge is extra code that only matters on iOS. Trim it for Blue Design.
 
 ## 22. Pages seen in the request list (404, status, roadmap, Google sign-in)
 
@@ -163,7 +163,7 @@ See section 6 (V two-axis model) and section 7 (S adaptive mode). Both use `colo
 
 ---
 
-## Best elements to extract into APDS (ranked)
+## Best elements to extract into Blue Design (ranked)
 
 1. **Two-axis theme model with one shared picker** (V `theme-core.js`, `themes/`), plus **adaptive mode** (S `adaptiveTheme.ts`) as a third option. Highest value.
 2. **Typed i18n with a parity test** (S `i18n/define.ts`, `i18n.test.ts`). Rule: no hardcoded UI strings.

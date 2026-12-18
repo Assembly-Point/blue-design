@@ -65,7 +65,7 @@ Values as found in the files (not a complete list):
 - `useThemeSounds()`: returns `play(kind, arg)`, returns `false` when the caller should play its default. Needs a Web Audio context created on first gesture.
 - `<VoiceOrb />` or `<ConverseOutline />`: canvas, props `level` (0 to 1), `active`, `palette`; `useMicLevel(enabled)` reads an `AnalyserNode`, no recording.
 - `useSpeech({ auto })`: owns a Worker, exposes `speak(text)`, `stop()`, `progress`, `failed`; `cleanForSpeech(text)` strips links, code blocks and URLs before speaking.
-- `<StartupBanner />` is CLI only (Python). In APDS, port only as an optional dev-server console banner (`console.log` with ANSI, or a `vite` plugin hook).
+- `<StartupBanner />` is CLI only (Python). In Blue Design, port only as an optional dev-server console banner (`console.log` with ANSI, or a `vite` plugin hook).
 - `<AssistantPatchPreview ops onAccept onReject />`: shows each `add_node`/`connect`/`set_config`/`remove_node` before apply. `applyPatch` validates against a typed registry (Zod schema per op).
 
 ## 6. Variants worth offering

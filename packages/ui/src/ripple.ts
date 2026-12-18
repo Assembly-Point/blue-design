@@ -40,7 +40,7 @@ export function ripple(host: HTMLElement, clientX?: number, clientY?: number): v
   const y = clientY === undefined ? h / 2 : clientY - b.top;
 
   const layer = document.createElement('span');
-  layer.className = 'apds-ripple-layer';
+  layer.className = 'blue-design-ripple-layer';
   layer.dataset.ripple = style;
   layer.setAttribute('aria-hidden', 'true');
   host.append(layer);
@@ -55,7 +55,7 @@ export function ripple(host: HTMLElement, clientX?: number, clientY?: number): v
 
 function makeRing(layer: HTMLElement, radius: number, cx: number, cy: number): HTMLElement {
   const ring = document.createElement('span');
-  ring.className = 'apds-ring';
+  ring.className = 'blue-design-ring';
   Object.assign(ring.style, {
     width: `${radius * 2}px`,
     height: `${radius * 2}px`,

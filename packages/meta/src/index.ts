@@ -1,5 +1,5 @@
 /**
- * index.ts: the public door of @apds/meta, the link-preview and sharing package.
+ * index.ts: the public door of @blue-design/meta, the link-preview and sharing package.
  *
  * Where it lives: packages/meta, the package root. Apps and the Worker import from here only.
  *
