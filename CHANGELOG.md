@@ -4,6 +4,10 @@
 
 - Every slider now has an icon, and long labels (like "Réverbération") wrap instead of overlapping the slider; on phones the slider track stays thin.
   fr: Chaque curseur a maintenant une icône, et les longs libellés (comme « Réverbération ») passent à la ligne au lieu de chevaucher le curseur; sur téléphone, la piste du curseur reste fine.
+- Mini charts (sparklines) show the value on hover, touch or keyboard: a vertical line, a dot on the line and the number.
+  fr: Les mini-graphiques affichent la valeur au survol, au toucher ou au clavier : une ligne verticale, un point sur la courbe et le nombre.
+- Hovering a slice of a donut chart dims the other legend entries, and hovering a legend entry highlights its slice.
+  fr: Survoler une part d’un graphique en anneau estompe les autres entrées de la légende, et survoler une entrée de la légende met sa part en valeur.
 - Skeleton placeholders for grids of tiles, forms and detail pages are ready for views that load those shapes.
   fr: Des squelettes de chargement pour les grilles de vignettes, les formulaires et les pages de détail sont disponibles pour les vues qui chargent ces mises en page.
 - The new page picker offers a Card Studio page: a template list, a preview, and width, height, depth and angle fields in millimetres.
