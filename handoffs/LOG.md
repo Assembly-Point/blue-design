@@ -61,3 +61,4 @@
 2026-12-18 impl-99: default vitest testTimeout and hookTimeout 30000 ms in the shared config so slow tests stop failing Deploy on the loaded runner; vitest.config.ts, handoffs/LOG.md
 2026-12-18 claude: CI (ci.yml) now runs on the self-hosted Windows runners like Deploy ([self-hosted, windows], bash shell, no npm cache upload); .github/workflows/ci.yml
 - 2026-12-18 claude: cap the Gantt ruler at 520 ticks, a far-off end date drew 51,000 and timed out CI on main; packages/data/src/gantt-model.ts, gantt-model.test.ts, CHANGELOG.md
+2026-12-18 claude: recovered two orphaned handoffs from deleted branches and logged the worktree cleanup; handoffs/
