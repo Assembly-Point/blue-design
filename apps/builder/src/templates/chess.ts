@@ -13,6 +13,7 @@
  */
 import type { MsgKey } from '../catalog';
 import { type BNode, emptyProject, makeNode, type Project } from '../model';
+import { legalTargets, START_BOARD, sq } from './chess-rules';
 import type { Translate } from './index';
 
 const stack = (props: Record<string, unknown>, children: BNode[]): BNode => ({
@@ -58,8 +59,11 @@ const GLYPH: Record<string, string> = {
   p: '♟',
 };
 
-/** The two squares of the last move (e2 to e4), shown in the accent colour. */
-const LIT = new Set(['6-4', '4-4']);
+/** The example selection: the e2 pawn and the squares the rules allow it to reach. */
+const SELECTED = sq('e2');
+const LIT = new Set([SELECTED, ...legalTargets(START_BOARD, SELECTED)]);
+const cellOf = (i: number) => `${Math.floor(i / 8)}-${i % 8}`;
+const LIT_CELLS = new Set([...LIT].map(cellOf));
 
 /**
  * An 8 by 8 board of boxes. Each cell is a box with a fixed width; dark cells use the panel colour,
@@ -78,7 +82,7 @@ function board(): BNode {
           as: 'div',
           padding: 0,
           radius: 0,
-          background: LIT.has(`${row}-${col}`) ? 'acc' : dark ? 'panel' : 'none',
+          background: LIT_CELLS.has(`${row}-${col}`) ? 'acc' : dark ? 'panel' : 'none',
           border: false,
           width: `${CELL}px`,
         },
