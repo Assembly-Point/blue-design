@@ -1,18 +1,19 @@
 import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
-/** The farm story, the team and the credits of the About pages. French is the source. */
+/** Purpose, contents, sample team cards and sample-data note of the About pages. French is the source. */
 export const aboutMessages = registerCatalog(
   'site.about',
   defineMessages(
     {
-      'Site.About.Story.Title': 'La ferme',
+      'Site.About.Story.Title': 'Pourquoi Blue Design',
       'Site.About.Story.Text':
-        'La Ferme Bleuet cultive le bleuet à Saint-Félicien, au Lac-Saint-Jean, depuis 1987. Quatorze hectares, six variétés, des tartes en fin de saison et un tableur qui avait fini par se prendre pour un système. Bleuet est né le jour où il a fallu le remplacer.',
-      'Site.About.Product.Title': 'L’outil',
+        'Blue Design est le système de design de toutes les applications Assembly Point. Il existe pour que chaque application ait les mêmes jetons, les mêmes états et les mêmes gestes, en clair comme en sombre, sur mobile comme sur ordinateur, en français comme en anglais.',
+      'Site.About.Product.Title': 'Ce que contient le système',
       'Site.About.Product.Text':
-        'Bleuet suit les champs, les cueillettes, les tâches, les fournées de tartes et les acheteurs. Il est bâti avec Blue Design, le système de design que ce site présente : chaque composant que vous voyez travaille vraiment ici, et la lentille de design le montre.',
-      'Site.About.Team.Title': 'L’équipe',
-      'Site.About.Team.Text': 'Cinq personnes, dont une à quatre pattes.',
+        'Des éléments, des composants, des jetons, des thèmes, un wiki et un éditeur visuel. Ce site est bâti avec Blue Design : chaque composant que vous voyez travaille vraiment ici, et la lentille de design le nomme. Les données des écrans sont fictives (une bleuetière).',
+      'Site.About.Team.Title': 'Fiches de profil',
+      'Site.About.Team.Text':
+        'Exemple de cartes d’équipe. Les personnes et leurs rôles sont fictifs (une bleuetière).',
       'Site.About.Team.Gilles.Role': 'Propriétaire, cueillette et machinerie',
       'Site.About.Team.Marie-Ève.Role': 'Tartes, ventes et abeilles',
       'Site.About.Team.Noor.Role': 'Irrigation, sol et chiffres',
@@ -20,19 +21,20 @@ export const aboutMessages = registerCatalog(
       'Site.About.Team.Biscuit.Role': 'Responsable de l’assurance qualité',
       'Site.About.Team.Biscuit.Note':
         'Golden retriever, 4 ans. Goûte une baie de chaque lot avant l’expédition (dogfooding, littéralement).',
-      'Site.About.Credits.Farm.Title': 'Sur la ferme',
+      'Site.About.Credits.Farm.Title': 'Données fictives',
       'Site.About.Credits.Farm.Thanks':
-        'Merci aux cueilleurs de l’été, aux abeilles louées chaque printemps et au Lac, qui garde le gel loin de la Pointe Nord.',
+        'Les noms, les rôles et les lieux des exemples sont inventés. Aucune donnée réelle n’est utilisée.',
     },
     {
-      'Site.About.Story.Title': 'The farm',
+      'Site.About.Story.Title': 'Why Blue Design',
       'Site.About.Story.Text':
-        'Ferme Bleuet has grown blueberries in Saint-Félicien, Lac-Saint-Jean, since 1987. Fourteen hectares, six varieties, pies at the end of the season, and a spreadsheet that had started to think it was a system. Bleuet was born the day it had to be replaced.',
-      'Site.About.Product.Title': 'The tool',
+        'Blue Design is the design system behind every Assembly Point app. It exists so that every app shares the same tokens, states and gestures, in light and dark, on mobile and desktop, in French and English.',
+      'Site.About.Product.Title': 'What the system contains',
       'Site.About.Product.Text':
-        'Bleuet tracks fields, picking, tasks, pie batches and buyers. It is built with Blue Design, the design system this site presents: every component you see is doing real work here, and the design lens shows it.',
-      'Site.About.Team.Title': 'The team',
-      'Site.About.Team.Text': 'Five people, one of them on four legs.',
+        'Elements, components, tokens, themes, a wiki and a visual editor. This site is built with Blue Design: every component you see does real work here, and the design lens names it. The data in the screens is fictional (a blueberry farm).',
+      'Site.About.Team.Title': 'Profile cards',
+      'Site.About.Team.Text':
+        'Sample team cards. The people and their roles are fictional (a blueberry farm).',
       'Site.About.Team.Gilles.Role': 'Owner, picking and machinery',
       'Site.About.Team.Marie-Ève.Role': 'Pies, sales and bees',
       'Site.About.Team.Noor.Role': 'Irrigation, soil and numbers',
@@ -40,9 +42,9 @@ export const aboutMessages = registerCatalog(
       'Site.About.Team.Biscuit.Role': 'Head of quality assurance',
       'Site.About.Team.Biscuit.Note':
         'Golden retriever, 4. Tastes one berry from every batch before it ships (dogfooding, literally).',
-      'Site.About.Credits.Farm.Title': 'On the farm',
+      'Site.About.Credits.Farm.Title': 'Fictional data',
       'Site.About.Credits.Farm.Thanks':
-        'Thanks to the summer pickers, to the bees we rent every spring, and to the Lake, which keeps the frost away from Pointe Nord.',
+        'The names, roles and places in the examples are made up. No real data is used.',
     },
   ),
 );

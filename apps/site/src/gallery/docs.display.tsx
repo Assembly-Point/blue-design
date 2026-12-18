@@ -288,6 +288,10 @@ export const DISPLAY_DOCS = [
       fr: 'Un message en ligne, avec un ton (info, succès, avertissement, danger) et une action facultative.',
       en: 'An inline message with a tone (info, success, warning, danger) and an optional action.',
     },
+    use: {
+      fr: 'Pour un message qui reste en place dans la page. Pour un retour bref après une action, utilisez ToastHost.',
+      en: 'For a message that stays in the page. For brief feedback after an action, use ToastHost.',
+    },
     props: [
       ['tone', "'info' | 'success' | 'warning' | 'danger'", "'info'"],
       ['title', 'string'],
@@ -308,6 +312,10 @@ export const DISPLAY_DOCS = [
       fr: 'Une petite étiquette de statut, en trois styles et cinq tons.',
       en: 'A small status label in three styles and five tones.',
     },
+    use: {
+      fr: 'Pour un statut ou une catégorie en un mot. Le sens ne repose jamais sur la couleur seule.',
+      en: 'For a status or category in one word. Meaning never rests on colour alone.',
+    },
     props: [
       ['tone', "'neutral' | 'accent' | 'ok' | 'warn' | 'bad'", "'neutral'"],
       ['variant', "'subtle' | 'solid' | 'outline'", "'subtle'"],
@@ -326,6 +334,10 @@ export const DISPLAY_DOCS = [
     what: {
       fr: 'Une barre d’avancement, déterminée ou non, avec compte, temps restant et états de fin.',
       en: 'A progress bar, determinate or not, with a count, time left and end states.',
+    },
+    use: {
+      fr: 'Pour l’avancement d’une tâche mesurable. Si la durée est inconnue, utilisez la barre indéterminée.',
+      en: 'For the progress of a measurable task. If the duration is unknown, use the indeterminate bar.',
     },
     props: [
       ['value', 'number'],
@@ -351,6 +363,10 @@ export const DISPLAY_DOCS = [
       fr: 'La forme grise d’un contenu qui charge. Annoncé une seule fois aux lecteurs d’écran.',
       en: 'The grey shape of content that is loading. Announced once to screen readers.',
     },
+    use: {
+      fr: 'Pour réserver la place d’un contenu qui charge, sans faire sauter la page. Pour une attente courte et sans forme, utilisez Spinner.',
+      en: 'To reserve the space of content that is loading, without the page jumping. For a short wait with no shape, use Spinner.',
+    },
     props: [
       ['width', 'string', "'100%'"],
       ['height', 'string', "'1rem'"],
@@ -371,6 +387,10 @@ export const DISPLAY_DOCS = [
     what: {
       fr: 'Une vingtaine d’animations d’attente, qui suivent le thème et réagissent au pointeur.',
       en: 'About twenty waiting animations that follow the theme and react to the pointer.',
+    },
+    use: {
+      fr: 'Pour une attente courte dont on ne connaît pas la durée. Au-delà de quelques secondes, préférez Progress.',
+      en: 'For a short wait of unknown length. Beyond a few seconds, prefer Progress.',
     },
     props: [
       ['kind', 'SpinnerKind', "'ring'"],
@@ -394,6 +414,10 @@ export const DISPLAY_DOCS = [
       fr: 'Un reflet qui passe sur un texte pendant qu’une tâche travaille.',
       en: 'A glint that sweeps over text while a task is working.',
     },
+    use: {
+      fr: 'Pour dire qu’un traitement travaille, dans une phrase. Pas pour remplacer une barre de progression.',
+      en: 'To say a process is working, inside a sentence. Not a replacement for a progress bar.',
+    },
     props: [['active', 'boolean', 'true']],
     states: ['loading'],
     app: '/app/harvest',
@@ -410,6 +434,10 @@ export const DISPLAY_DOCS = [
       fr: 'Ce qu’on montre quand il n’y a rien : une icône, une phrase et la prochaine action.',
       en: 'What to show when there is nothing: an icon, a sentence and the next action.',
     },
+    use: {
+      fr: 'Pour toute liste ou vue qui peut être vide. Dites pourquoi c’est vide et proposez la prochaine action.',
+      en: 'For any list or view that can be empty. Say why it is empty and offer the next action.',
+    },
     props: [
       ['title', 'string'],
       ['icon', 'ReactNode | null'],
@@ -418,8 +446,8 @@ export const DISPLAY_DOCS = [
     states: ['empty'],
     app: '/app/kitchen',
     where: {
-      fr: 'Le four est vide : on propose de cuire une tarte.',
-      en: 'The oven is empty: we offer to bake a pie.',
+      fr: 'Le four est vide : l’action propose de cuire une tarte.',
+      en: 'The oven is empty: the action offers to bake a pie.',
     },
     Demo: EmptyStateDemo,
   }),
@@ -430,6 +458,10 @@ export const DISPLAY_DOCS = [
     what: {
       fr: 'Une fenêtre par-dessus la page. L’action principale est à droite, la fermeture loin du bord.',
       en: 'A window over the page. The primary action is on the right, the close button away from the edge.',
+    },
+    use: {
+      fr: 'Pour une tâche courte qui demande l’attention complète. Pour une longue tâche, ouvrez une page.',
+      en: 'For a short task that needs full attention. For a long task, open a page.',
     },
     props: [
       ['open', 'boolean'],
@@ -454,6 +486,10 @@ export const DISPLAY_DOCS = [
       fr: 'Une fenêtre qui pose une seule question et rend la réponse choisie.',
       en: 'A popup that asks one question and returns the chosen answer.',
     },
+    use: {
+      fr: 'Pour poser une seule question avant un geste. Pour plusieurs champs, utilisez Dialog avec un formulaire.',
+      en: 'To ask a single question before an action. For several fields, use Dialog with a form.',
+    },
     props: [
       ['open', 'boolean'],
       ['title', 'string'],
@@ -466,8 +502,8 @@ export const DISPLAY_DOCS = [
     variants: ['question', 'info', 'warning', 'danger'],
     app: '/app/operations',
     where: {
-      fr: 'Arrêter les gicleurs alors qu’il gèle : mieux vaut demander.',
-      en: 'Stopping the sprinklers in a frost: better ask first.',
+      fr: 'Arrêter les gicleurs pendant un gel : une question avant le geste.',
+      en: 'Stopping the sprinklers during a frost: a question before the action.',
     },
     Demo: PromptDemo,
   }),

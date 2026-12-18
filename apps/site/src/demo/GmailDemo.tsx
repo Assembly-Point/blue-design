@@ -18,7 +18,7 @@ import {
 } from './farmMail';
 import { useFarmPrefs } from './farmPrefs';
 
-// Buyer inbox of Ferme Bleuet: search, label filter, a reading pane, labels and a reply.
+// Mail inbox (blueberry farm sample data): search, label filter, a reading pane, labels and a reply.
 // Stacks on phones: the list shows first, the reader replaces it when a mail is picked.
 // Sample data only: nothing here reads or sends real mail.
 

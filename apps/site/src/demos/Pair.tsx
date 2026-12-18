@@ -35,13 +35,11 @@ export function Pair({
       <h3 className="m-0 mb-2 text-base font-semibold">{title}</h3>
       <div className="grid gap-3 md:grid-cols-2">
         <div className="rounded-lg border border-line bg-bg p-4">
-          <div className="mb-3 text-xs font-medium uppercase tracking-wide text-mute">
-            Blue Design
-          </div>
+          <div className="mb-3 text-xs font-medium tracking-wide text-mute">Blue Design</div>
           {blueDesign}
         </div>
         <div className={`${themeClass} rounded-lg border border-line p-4`}>
-          <div className="mb-3 text-xs font-medium uppercase tracking-wide opacity-70">{name}</div>
+          <div className="mb-3 text-xs font-medium tracking-wide opacity-70">{name}</div>
           {other}
         </div>
       </div>

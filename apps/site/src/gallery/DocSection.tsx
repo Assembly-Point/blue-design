@@ -1,18 +1,23 @@
 /**
- * DocSection.tsx: one documented component, laid out as "what it is" on the left and "it running in Bleuet" on the right.
+ * DocSection.tsx: one documented component, laid out as its description on the left and a live example on the right.
  *
  * Where it lives: apps/site/src/gallery, used by the Components page and by the Elements catalogue.
- * Problem: the site must display every component of the design system AND show it in action; the two halves
- * belong side by side so a reader sees the description and the proof at once.
+ * Problem: the site must show every component of the design system AND let it explain itself; the two halves
+ * belong side by side so a reader sees what it is for and the proof at once.
  * What it does: an anchored <section> (id = lowercase-hyphen name, so lens links land on it), a left column
- * with the words and facts, a right column with the live demo inside a <Ds> frame, and a link to the app page.
+ * with what it is, when to use it and the facts (props, variants, states), a right column with the live
+ * example inside a <Ds> frame, and a link to the sample screen that uses it ("Used in: <screen>").
  * Gotcha: the section id comes from slugOf(name); aliases get invisible anchors so older lens names still land.
  */
 import { ExternalLink } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { usePagesT } from '../catalog.pages';
+import { DEMO_PAGES } from '../demoPages';
 import { slugOf } from '../farm/lensScan';
 import { Ds } from '../farm/xray';
+import { useSiteT } from '../i18n';
+import { navText } from '../navItems.i18n';
+import { useLang } from '../useLang';
 import { LazyMount } from './LazyMount';
 
 interface DocSectionProps {
@@ -21,9 +26,11 @@ interface DocSectionProps {
   /** The package or the layer the component comes from. */
   origin: string;
   what: string;
-  /** One line about the component at work in the tool. */
+  /** When to use it, and when not to. */
+  use?: string;
+  /** A short caption of the sample data in the live example. */
   where: string;
-  /** Route to the page where it works for real, under /design. */
+  /** Route to the sample screen that uses it, under /design. */
   appHref: string;
   /** Facts under the description: props, variants, states. */
   facts?: ReactNode;
@@ -33,11 +40,32 @@ interface DocSectionProps {
   children: ReactNode;
 }
 
+/** Sample screens that are not in the side menu list, by route, with their title key. */
+const OTHER_SCREENS = {
+  '/particles': 'Site.Page.Particles.Title',
+  '/audio': 'Site.Page.Audio.Title',
+  '/audio/microphone': 'Site.Page.Microphone.Title',
+  '/status': 'Site.Page.Status.Title',
+  '/automations': 'Site.Palette.Automations.Title',
+} as const;
+
+/** The design-oriented name of the screen at `href`, or empty when it has none. */
+function useScreenName(href: string): string {
+  const site = useSiteT();
+  const lang = useLang();
+  if (href === '/') return navText(lang, 'Nav.Home.Label');
+  const page = DEMO_PAGES.find((p) => p.to === href);
+  if (page) return navText(lang, page.key);
+  const key = OTHER_SCREENS[href as keyof typeof OTHER_SCREENS];
+  return key ? site(key) : '';
+}
+
 export function DocSection({
   name,
   aliases,
   origin,
   what,
+  use,
   where,
   appHref,
   facts,
@@ -47,6 +75,7 @@ export function DocSection({
 }: DocSectionProps) {
   const t = usePagesT();
   const id = slugOf(name);
+  const screen = useScreenName(appHref);
   return (
     <section
       id={id}
@@ -64,6 +93,13 @@ export function DocSection({
           <code>{origin}</code>
         </p>
         <p className="m-0 mb-3">{what}</p>
+        {use ? (
+          <p className="m-0 mb-3 text-sm">
+            <span className="font-medium">{t('Site.Gallery.Section.Use.Title')}</span>
+            {' · '}
+            {use}
+          </p>
+        ) : null}
         {facts}
       </div>
       <div className="min-w-0">
@@ -78,7 +114,9 @@ export function DocSection({
             href={`/design${appHref}`}
           >
             <ExternalLink className="size-4" aria-hidden />
-            {t('Site.Gallery.Section.SeeInApp.Action')}
+            {screen
+              ? t('Site.Gallery.Section.UsedIn.Label', { screen })
+              : t('Site.Gallery.Section.SeeInApp.Action')}
           </a>
         </div>
         <Ds name={name}>

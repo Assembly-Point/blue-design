@@ -132,7 +132,6 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
             style={{
               ...font,
               fontSize: 11,
-              textTransform: 'uppercase',
               letterSpacing: '.06em',
               color: T.mute,
               margin: '10px 4px 4px',
@@ -261,7 +260,6 @@ export function CheatSheet({ registry, map, open, onClose, lang: forced }: Cheat
                   style={{
                     ...font,
                     fontSize: 11,
-                    textTransform: 'uppercase',
                     letterSpacing: '.06em',
                     color: T.mute,
                     margin: '0 0 4px',

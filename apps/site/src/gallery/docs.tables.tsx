@@ -258,6 +258,10 @@ export const TABLE_DOCS = [
       fr: 'Un tableau de vraies données : tri, recherche, filtres, regroupement, colonnes déplaçables, 10 000 lignes sans effort.',
       en: 'A table for real data: sort, search, filters, grouping, movable columns, 10,000 rows without effort.',
     },
+    use: {
+      fr: 'Pour comparer, trier et filtrer de nombreuses lignes de même forme. Pour quelques éléments visuels, utilisez CardGrid.',
+      en: 'To compare, sort and filter many rows of the same shape. For a few visual items, use CardGrid.',
+    },
     props: [
       ['id', 'string'],
       ['rows', 'readonly T[]'],
@@ -285,6 +289,10 @@ export const TABLE_DOCS = [
       fr: 'Le même tableau, en chiffrier : cellules sélectionnables, édition au clavier, copier-coller.',
       en: 'The same table as a spreadsheet: selectable cells, keyboard editing, copy and paste.',
     },
+    use: {
+      fr: 'Pour des cellules qu’on édite et calcule comme dans un tableur. Pour la lecture seule, utilisez DataTable.',
+      en: 'For cells that are edited and calculated like a spreadsheet. For read-only data, use DataTable.',
+    },
     props: [
       ['id', 'string'],
       ['rows', 'readonly T[]'],
@@ -307,6 +315,10 @@ export const TABLE_DOCS = [
     what: {
       fr: 'Les mêmes données en cartes : image, pastille d’état, sélection, regroupement des semblables.',
       en: 'The same data as cards: thumbnail, status dot, selection, grouping of similar ones.',
+    },
+    use: {
+      fr: 'Pour des éléments qui se reconnaissent à l’image. Pour comparer des valeurs, utilisez DataTable.',
+      en: 'For items recognised by their picture. To compare values, use DataTable.',
     },
     props: [
       ['selectable', 'boolean', 'false'],
@@ -332,6 +344,10 @@ export const TABLE_DOCS = [
       fr: 'Des lignes groupées à trier vite : sélection multiple et actions sur le groupe ou la sélection.',
       en: 'Grouped rows to sort through fast: multi-select and actions on a group or the selection.',
     },
+    use: {
+      fr: 'Pour trier vite un grand nombre d’éléments, par groupe ou par sélection.',
+      en: 'To sort through many items quickly, by group or by selection.',
+    },
     props: [
       ['id', 'string'],
       ['rows', 'readonly T[]'],
@@ -344,8 +360,8 @@ export const TABLE_DOCS = [
     states: ['empty'],
     app: '/app/kitchen',
     where: {
-      fr: 'Les tartes ratées, classées par cause. Biscuit s’occupe du reste.',
-      en: 'Failed bakes sorted by cause. Biscuit takes care of the rest.',
+      fr: 'Les tartes ratées, classées par cause.',
+      en: 'Failed bakes sorted by cause.',
     },
     Demo: TriageDemo,
   }),
@@ -355,6 +371,10 @@ export const TABLE_DOCS = [
     what: {
       fr: 'Une file de tâches en attente, en cours, finies ou échouées, avec reprise.',
       en: 'A queue of waiting, running, finished and failed tasks, with retry.',
+    },
+    use: {
+      fr: 'Pour montrer des tâches en attente, en cours, finies ou échouées, avec reprise.',
+      en: 'To show tasks that are waiting, running, done or failed, with retry.',
     },
     props: [
       ['items', 'QueueItem[]'],
@@ -377,6 +397,10 @@ export const TABLE_DOCS = [
       fr: 'La file avec pause, reprise, arrêt et débit : pour les travaux longs.',
       en: 'The queue with pause, resume, stop and throughput: for long jobs.',
     },
+    use: {
+      fr: 'Pour des travaux longs qu’on veut pouvoir mettre en pause, reprendre ou arrêter.',
+      en: 'For long jobs that people need to pause, resume or stop.',
+    },
     props: [
       ['items', 'QueueItem[]'],
       ['paused', 'boolean'],
@@ -390,8 +414,8 @@ export const TABLE_DOCS = [
     states: ['empty', 'loading', 'error'],
     app: '/app/kitchen',
     where: {
-      fr: 'La cuisson du matin : on peut tout mettre en pause pour manger.',
-      en: 'The morning bake: you can pause everything to eat.',
+      fr: 'La cuisson du matin, avec pause et reprise.',
+      en: 'The morning bake, with pause and resume.',
     },
     Demo: JobQueueDemo,
   }),

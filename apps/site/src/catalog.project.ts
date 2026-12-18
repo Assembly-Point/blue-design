@@ -1,10 +1,10 @@
 /**
- * catalog.project.ts: French and English copy for the project pages of the Bleuet tool.
+ * catalog.project.ts: French and English copy for the project pages of Blue Design.
  *
  * Where it lives: apps/site/src. Read by Particles, Audio, Microphone, Automations, Roadmap,
  * Comparisons, Tests and the licences list.
- * Problem: these pages describe Blue Design features (particles, sound, rules, a roadmap) that must read
- * as real parts of a blueberry farm tool, not as a generic design-system wiki.
+ * Problem: these pages show Blue Design features (particles, sound, rules, a roadmap). Titles and leads name
+ * the component and what it teaches; only the sample data (a made-up blueberry farm) keeps the farm wording.
  * What it does: one flat catalog, French first. Keys are Site.Farm.<Page>.<Item>.
  * Gotcha: the names of the particle presets live in farm/particleLabels.ts (data keyed by preset id).
  */
@@ -14,19 +14,19 @@ export const projectMessages = registerCatalog(
   'site.project',
   defineMessages(
     {
-      'Site.Farm.Particles.Title': 'Particules : la météo de la ferme',
+      'Site.Farm.Particles.Title': 'Particules : effets et ambiance',
       'Site.Farm.Particles.Lead':
-        'Pollen, floraison, gel, pluie, abeilles et confettis de bleuets. Chaque effet a un vrai rôle dans Bleuet : il accompagne une alerte, une saison ou une récolte terminée. Touchez la scène pour le déclencher.',
+        'Pollen, floraison, gel, pluie, abeilles et confettis. Chaque effet accompagne un événement (alerte, saison, tâche terminée), s’éteint en mode économie et respecte le mouvement réduit. Touchez la scène pour le déclencher. Les données sont fictives (une bleuetière).',
       'Site.Farm.Audio.Lead':
-        'Chaque son de Bleuet est un événement : une cueillette, une alerte de gel, un lot approuvé. L’application dit ce qui s’est passé, et la bibliothèque audio décide de son son, généré à la volée ou tiré d’un échantillon, par un seul mélangeur.',
-      'Site.Farm.Audio.Soundboard.Title': 'Les sons de la ferme',
+        'Chaque son de Blue Design est un événement : une tâche terminée, une alerte, un lot approuvé. L’application dit ce qui s’est passé, et la bibliothèque audio décide de son son, généré à la volée ou tiré d’un échantillon, par un seul mélangeur.',
+      'Site.Farm.Audio.Soundboard.Title': 'Table de sons',
       'Site.Farm.Audio.Microphone.Text':
-        'Les notes vocales du carnet de champ passent par le microphone : branchez-le, voyez son niveau et entendez-vous avec de la réverbération, comme dans la grange.',
+        'Les notes vocales passent par le microphone : branchez-le, voyez son niveau et entendez-vous avec de la réverbération.',
       'Site.Farm.Audio.Notes.Text':
-        'Le son démarre après un premier clic, comme l’exige tout navigateur. Au champ, sur un téléphone en mode économie, les sons générés ne coûtent presque rien : aucun fichier à télécharger sur un mauvais réseau.',
+        'Le son démarre après un premier clic, comme l’exige tout navigateur. Sur un téléphone en mode économie, les sons générés ne coûtent presque rien : aucun fichier à télécharger sur un mauvais réseau.',
       'Site.Farm.Microphone.Lead':
-        'Le microphone est la source des notes vocales du carnet de champ. Vérifiez le niveau et la boucle de retour avant de dicter vos observations dans les rangs : « mildiou possible, champ 2 ».',
-      'Site.Farm.Automations.Sensors.Title': 'Capteurs du champ (simulés)',
+        'Le microphone est la source des notes vocales. Vérifiez le niveau et la boucle de retour avant de dicter, par exemple « mildiou possible, champ 2 » (donnée fictive).',
+      'Site.Farm.Automations.Sensors.Title': 'Déclencheurs simulés : capteurs',
       'Site.Farm.Automations.Sensors.Text':
         'Un capteur n’écrit une valeur que lorsqu’il franchit un seuil. Appuyez pour en simuler un et regardez la règle correspondante se déclencher dans le journal.',
       'Site.Farm.Automations.Moisture.Action': 'Humidité du sol à 17 %',
@@ -51,33 +51,32 @@ export const projectMessages = registerCatalog(
       'Site.Farm.Automations.Summary.Body':
         'Un courriel attend pour la coop et les marchés : stocks, prix et prochaine cueillette.',
       'Site.Farm.Roadmap.Lead':
-        'La feuille de route de Bleuet et de Blue Design, lue comme un calendrier de verger : ce qui est récolté, ce qui pousse et ce qu’on plantera ensuite.',
-      'Site.Farm.Roadmap.Doing.Title': 'En croissance',
-      'Site.Farm.Roadmap.Next.Title': 'À planter',
-      'Site.Farm.Roadmap.Later.Title': 'Prochaine saison',
-      'Site.Farm.Roadmap.Done.Title': 'Récolté',
-      'Site.Farm.Roadmap.Progress.Title': 'Avancement de la saison',
+        'La feuille de route de Blue Design en colonnes d’état : ce qui est livré, ce qui est en cours et ce qui vient ensuite.',
+      'Site.Farm.Roadmap.Doing.Title': 'En cours',
+      'Site.Farm.Roadmap.Next.Title': 'À venir',
+      'Site.Farm.Roadmap.Later.Title': 'Plus tard',
+      'Site.Farm.Roadmap.Done.Title': 'Livré',
+      'Site.Farm.Roadmap.Progress.Title': 'Avancement',
       'Site.Farm.Comparisons.Lead':
-        'Comment Blue Design se compare aux autres systèmes, jugé sur ce qu’il faut pour bâtir Bleuet : thèmes clair et sombre, mobile dans le champ, hors ligne sans réseau, deux langues. Les cotes viennent de la documentation publique de chaque projet.',
+        'Comment Blue Design se compare aux autres systèmes, jugé sur ce qu’il faut pour bâtir une application complète : thèmes clair et sombre, mobile, hors ligne, deux langues. Les cotes viennent de la documentation publique de chaque projet.',
       'Site.Farm.Tests.Lead':
-        'Chaque build est goûté avant de partir, comme chaque lot. Si un test échoue, Biscuit recrache la baie et on ouvre un billet.',
-      'Site.Farm.Licenses.Lead':
-        'Les racines de Bleuet : chaque paquet libre livré avec l’outil, avec sa licence.',
+        'Chaque build passe ses tests avant de partir. Si un test échoue, la publication s’arrête et un billet s’ouvre.',
+      'Site.Farm.Licenses.Lead': 'Chaque paquet libre livré avec Blue Design, avec sa licence.',
     },
     {
-      'Site.Farm.Particles.Title': 'Particles: the weather on the farm',
+      'Site.Farm.Particles.Title': 'Particles: effects and atmosphere',
       'Site.Farm.Particles.Lead':
-        'Pollen, blossom, frost, rain, bees and blueberry confetti. Every effect has a real job in Bleuet: it goes with an alert, a season or a finished harvest. Tap the stage to fire one.',
+        'Pollen, blossom, frost, rain, bees and confetti. Every effect goes with an event (alert, season, finished task), turns off in economy mode and respects reduced motion. Tap the stage to fire one. The data is fictional (a blueberry farm).',
       'Site.Farm.Audio.Lead':
-        'Every sound in Bleuet is an event: a pick, a frost alert, an approved batch. The app says what happened, and the audio library decides how it sounds, generated on the fly or taken from a sample, through one mixer.',
-      'Site.Farm.Audio.Soundboard.Title': 'Sounds of the farm',
+        'Every sound in Blue Design is an event: a finished task, an alert, an approved batch. The app says what happened, and the audio library decides how it sounds, generated on the fly or taken from a sample, through one mixer.',
+      'Site.Farm.Audio.Soundboard.Title': 'Sound table',
       'Site.Farm.Audio.Microphone.Text':
-        'Voice notes for the field journal go through the microphone: plug it in, watch its level and hear yourself with reverb, as if you were in the barn.',
+        'Voice notes go through the microphone: plug it in, watch its level and hear yourself with reverb.',
       'Site.Farm.Audio.Notes.Text':
-        'Sound starts after a first click, as every browser requires. In the field, on a phone in economy mode, generated sounds cost almost nothing: no files to download on a poor network.',
+        'Sound starts after a first click, as every browser requires. On a phone in economy mode, generated sounds cost almost nothing: no files to download on a poor network.',
       'Site.Farm.Microphone.Lead':
-        'The microphone is the source of the field journal’s voice notes. Check the level and the loopback before you dictate what you see in the rows: “possible mildew, field 2”.',
-      'Site.Farm.Automations.Sensors.Title': 'Field sensors (simulated)',
+        'The microphone is the source of voice notes. Check the level and the loopback before you dictate, for example “possible mildew, field 2” (sample data).',
+      'Site.Farm.Automations.Sensors.Title': 'Simulated triggers: sensors',
       'Site.Farm.Automations.Sensors.Text':
         'A sensor only writes a value when it crosses a threshold. Press one to simulate it and watch the matching rule fire in the log.',
       'Site.Farm.Automations.Moisture.Action': 'Soil moisture at 17%',
@@ -102,18 +101,18 @@ export const projectMessages = registerCatalog(
       'Site.Farm.Automations.Summary.Body':
         'An email is waiting for the co-op and the markets: stock, prices and the next pick.',
       'Site.Farm.Roadmap.Lead':
-        'The roadmap of Bleuet and Blue Design, read like an orchard calendar: what is harvested, what is growing and what we plant next.',
-      'Site.Farm.Roadmap.Doing.Title': 'Growing',
-      'Site.Farm.Roadmap.Next.Title': 'To plant',
-      'Site.Farm.Roadmap.Later.Title': 'Next season',
-      'Site.Farm.Roadmap.Done.Title': 'Harvested',
-      'Site.Farm.Roadmap.Progress.Title': 'Season progress',
+        'The Blue Design roadmap as status columns: what is shipped, what is in progress and what comes next.',
+      'Site.Farm.Roadmap.Doing.Title': 'In progress',
+      'Site.Farm.Roadmap.Next.Title': 'Coming up',
+      'Site.Farm.Roadmap.Later.Title': 'Later',
+      'Site.Farm.Roadmap.Done.Title': 'Shipped',
+      'Site.Farm.Roadmap.Progress.Title': 'Progress',
       'Site.Farm.Comparisons.Lead':
-        'How Blue Design compares with other systems, judged on what it takes to build Bleuet: light and dark themes, mobile in the field, offline with no signal, two languages. Ratings come from each project’s public docs.',
+        'How Blue Design compares with other systems, judged on what it takes to build a complete app: light and dark themes, mobile, offline, two languages. Ratings come from each project’s public docs.',
       'Site.Farm.Tests.Lead':
-        'Every build is tasted before it ships, like every batch. If a test fails, Biscuit spits the berry out and we open a ticket.',
+        'Every build passes its tests before it ships. If a test fails, the release stops and a ticket opens.',
       'Site.Farm.Licenses.Lead':
-        'The roots of Bleuet: every open source package shipped with the tool, with its licence.',
+        'Every open source package shipped with Blue Design, with its licence.',
     },
   ),
 );

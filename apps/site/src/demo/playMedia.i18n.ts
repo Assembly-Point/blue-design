@@ -1,5 +1,5 @@
 /**
- * playMedia.i18n.ts: the strings of the leaf scanner, the harvest album (lightbox and viewer) and the recipe book.
+ * playMedia.i18n.ts: the strings of the camera page, the photo gallery (lightbox and viewer) and the pager.
  * French is the source.
  *
  * Where it lives: apps/site/src/demo. Used by CameraDemo.tsx, LightboxDemo.tsx, ImageViewerDemo.tsx and PagerDemo.tsx.
@@ -10,7 +10,7 @@ import { createI18n, defineMessages } from '@blue-design/i18n';
 
 export const playMediaMessages = defineMessages(
   {
-    'Play.Camera.Title': 'Scanneur de feuilles',
+    'Play.Camera.Title': 'Caméra : scanneur de feuilles',
     'Play.Camera.Live.Title': 'Photographier une feuille',
     'Play.Camera.Sample.Action': 'Scanner une feuille d’exemple',
     'Play.Camera.Scanning.Label': 'Analyse de la feuille en cours',
@@ -28,15 +28,15 @@ export const playMediaMessages = defineMessages(
     'Play.Camera.History.Title': 'Feuilles scannées aujourd’hui',
     'Play.Camera.Scan.Label': 'Feuille {n}',
     'Play.Camera.Photo.Alt': 'Feuille photographiée {n}',
-    'Play.Album.Title': 'Album de la récolte',
+    'Play.Album.Title': 'Galerie de photos : album de la récolte',
     'Play.Album.Open.Action': 'Agrandir\u00A0: {title}',
     'Play.Album.Count': '{n} photos',
-    'Play.Viewer.Title': 'Visionneuse de la récolte',
+    'Play.Viewer.Title': 'Visionneuse d’images : photos de la récolte',
     'Play.Viewer.Label': 'Photos de la récolte',
     'Play.Viewer.Layer.Berries': 'Baies repérées',
     'Play.Viewer.Layer.Bees': 'Abeilles',
     'Play.Viewer.Layer.Spots': 'Taches suspectes',
-    'Play.Recipes.Title': 'Livre de recettes',
+    'Play.Recipes.Title': 'Pagination en livre : recettes de tartes',
     'Play.Recipes.Berries': 'Bleuets',
     'Play.Recipes.Bake': 'Cuisson',
     'Play.Recipes.Temp': 'Four',
@@ -50,7 +50,7 @@ export const playMediaMessages = defineMessages(
     'Play.Recipes.Photo.Alt': 'Tarte aux bleuets',
   },
   {
-    'Play.Camera.Title': 'Leaf scanner',
+    'Play.Camera.Title': 'Camera: leaf scanner',
     'Play.Camera.Live.Title': 'Photograph a leaf',
     'Play.Camera.Sample.Action': 'Scan a sample leaf',
     'Play.Camera.Scanning.Label': 'Analysing the leaf',
@@ -67,15 +67,15 @@ export const playMediaMessages = defineMessages(
     'Play.Camera.History.Title': 'Leaves scanned today',
     'Play.Camera.Scan.Label': 'Leaf {n}',
     'Play.Camera.Photo.Alt': 'Photographed leaf {n}',
-    'Play.Album.Title': 'Harvest album',
+    'Play.Album.Title': 'Photo gallery: harvest album',
     'Play.Album.Open.Action': 'Enlarge: {title}',
     'Play.Album.Count': '{n} photos',
-    'Play.Viewer.Title': 'Harvest viewer',
+    'Play.Viewer.Title': 'Image viewer: harvest photos',
     'Play.Viewer.Label': 'Harvest photos',
     'Play.Viewer.Layer.Berries': 'Berries spotted',
     'Play.Viewer.Layer.Bees': 'Bees',
     'Play.Viewer.Layer.Spots': 'Suspect spots',
-    'Play.Recipes.Title': 'Recipe book',
+    'Play.Recipes.Title': 'Book pager: pie recipes',
     'Play.Recipes.Berries': 'Berries',
     'Play.Recipes.Bake': 'Baking',
     'Play.Recipes.Temp': 'Oven',

@@ -54,7 +54,7 @@ describe('doc topics', () => {
     for (const text of all) expect(text).not.toContain('—');
   });
 
-  it('say the farm line of each topic in both languages', () => {
+  it('give each topic a subtitle in both languages', () => {
     for (const topic of ALL_TOPICS) {
       for (const lang of LANGS) expect(topic.subtitle[lang].trim()).not.toBe('');
     }
@@ -63,10 +63,11 @@ describe('doc topics', () => {
   it('open the handbook with the dogfooding rule, quoted from the farm data', () => {
     expect(WIKI_TOPICS[0]?.slug).toBe('dogfooding');
     expect(WIKI_TOPICS[0]?.callout).toBe('dogfood');
-    expect(DOGFOOD.docs.en).toContain(DOGFOOD.dog);
+    expect(DOGFOOD.docs.en.trim()).not.toBe('');
+    expect(DOGFOOD.docs.fr.trim()).not.toBe('');
   });
 
-  it('keep Biscuit out of the topic text: the callout quotes him once, from the farm data', () => {
+  it('keep the callout paragraph out of the topic text: it is quoted once, from the farm data', () => {
     const dogfooding = WIKI_TOPICS[0];
     const text = LANGS.flatMap((l) => dogfooding?.body[l] ?? []).join(' ');
     expect(text).not.toContain(DOGFOOD.docs.en);

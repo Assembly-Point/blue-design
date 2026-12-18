@@ -1,5 +1,5 @@
 /**
- * playFlow.i18n.ts: the strings of the "Plant a new field" wizard, the harvest progress page and the phone bar.
+ * playFlow.i18n.ts: the strings of the step form, the progress bars page and the mobile navigation bar.
  * French is the source.
  *
  * Where it lives: apps/site/src/demo. Used by WizardDemo.tsx, ProgressDemo.tsx and ShellBadgesDemo.tsx.
@@ -9,7 +9,7 @@ import { createI18n, defineMessages } from '@blue-design/i18n';
 
 export const playFlowMessages = defineMessages(
   {
-    'Flow.Wizard.Title': 'Planter un nouveau champ',
+    'Flow.Wizard.Title': 'Formulaire en étapes : planter un champ',
     'Flow.Wizard.Step.Variety': 'Variété',
     'Flow.Wizard.Step.Soil': 'Sol',
     'Flow.Wizard.Step.Rows': 'Rangs',
@@ -49,17 +49,17 @@ export const playFlowMessages = defineMessages(
     'Flow.Wizard.Done':
       'Champ {n} planifié\u00A0: {bushes} plants de {variety}. Trois tâches ajoutées au tableau.',
     'Flow.Wizard.Restart.Action': 'Planifier un autre champ',
-    'Flow.Progress.Title': 'Récolte et cuisson',
+    'Flow.Progress.Title': 'Barres de progression : récolte et cuisson',
     'Flow.Progress.Harvest.Label': 'Cueillette du Champ du Ruisseau (caisses de 5 kg)',
     'Flow.Progress.Bake.Label': 'Cuisson des tartes pour le marché (fournées)',
     'Flow.Progress.Start.Action': 'Lancer la journée',
     'Flow.Progress.Pause.Action': 'Mettre en pause',
     'Flow.Progress.Restart.Action': 'Recommencer',
-    'Flow.Progress.Samples.Title': 'Autres chantiers',
+    'Flow.Progress.Samples.Title': 'Autres états : indéterminé, échec, terminé',
     'Flow.Progress.Indeterminate.Label': 'Tri des baies par calibre',
     'Flow.Progress.Failed.Label': 'Livraison à la coop (camion en panne)',
     'Flow.Progress.Done.Label': 'Pesée du Champ du Ruisseau',
-    'Flow.Shell.Title': 'Barre du bas du téléphone',
+    'Flow.Shell.Title': 'Barre de navigation mobile',
     'Flow.Shell.Nav.Fields': 'Champs',
     'Flow.Shell.Nav.Harvest': 'Récolte',
     'Flow.Shell.Nav.Pies': 'Tartes',
@@ -73,7 +73,7 @@ export const playFlowMessages = defineMessages(
     'Flow.Shell.Meta.Buyers': '{n} kg par semaine',
   },
   {
-    'Flow.Wizard.Title': 'Plant a new field',
+    'Flow.Wizard.Title': 'Step form: plant a field',
     'Flow.Wizard.Step.Variety': 'Variety',
     'Flow.Wizard.Step.Soil': 'Soil',
     'Flow.Wizard.Step.Rows': 'Rows',
@@ -112,17 +112,17 @@ export const playFlowMessages = defineMessages(
     'Flow.Wizard.Done':
       'Field {n} planned: {bushes} {variety} bushes. Three tasks added to the board.',
     'Flow.Wizard.Restart.Action': 'Plan another field',
-    'Flow.Progress.Title': 'Harvest and baking',
+    'Flow.Progress.Title': 'Progress bars: harvest and baking',
     'Flow.Progress.Harvest.Label': 'Picking Champ du Ruisseau (5 kg crates)',
     'Flow.Progress.Bake.Label': 'Baking pies for the market (batches)',
     'Flow.Progress.Start.Action': 'Start the day',
     'Flow.Progress.Pause.Action': 'Pause',
     'Flow.Progress.Restart.Action': 'Start over',
-    'Flow.Progress.Samples.Title': 'Other jobs',
+    'Flow.Progress.Samples.Title': 'Other states: indeterminate, failed, done',
     'Flow.Progress.Indeterminate.Label': 'Sorting berries by size',
     'Flow.Progress.Failed.Label': 'Delivery to the co-op (truck broke down)',
     'Flow.Progress.Done.Label': 'Weighing Champ du Ruisseau',
-    'Flow.Shell.Title': 'Phone bottom bar',
+    'Flow.Shell.Title': 'Mobile navigation bar',
     'Flow.Shell.Nav.Fields': 'Fields',
     'Flow.Shell.Nav.Harvest': 'Harvest',
     'Flow.Shell.Nav.Pies': 'Pies',

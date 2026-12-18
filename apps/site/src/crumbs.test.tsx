@@ -7,18 +7,18 @@ const ids = (path: string) => siteTrail(tree, path).map((c) => c.id);
 
 describe('siteTrail', () => {
   it('stops at the parent of a page, since the page shows its own title', () => {
-    expect(ids('/elements')).toEqual(['design', 'components']);
+    expect(ids('/elements')).toEqual(['components']);
     expect(ids('/roadmap')).toEqual(['design', 'project']);
   });
   it('ignores the /design base and a trailing slash', () => {
-    expect(ids('/design/elements/')).toEqual(['design', 'components']);
+    expect(ids('/design/elements/')).toEqual(['components']);
   });
   it('shows nothing for the dashboard and for a group page', () => {
     expect(ids('/')).toEqual([]);
     expect(ids('/section/design')).toEqual([]);
     expect(ids('/section/farm')).toEqual([]);
   });
-  it('ends a farm page at its section, under the Bleuet group', () => {
+  it('ends a farm page at its section, under the Screens group', () => {
     expect(ids('/app/recipes')).toEqual(['farm', 'harvest']);
     expect(ids('/section/grow')).toEqual(['farm']);
   });

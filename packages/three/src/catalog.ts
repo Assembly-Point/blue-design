@@ -1,5 +1,5 @@
 /**
- * catalog.ts: the French and English strings of the 3D package (viewport, quality panel, blueberry demos, variants)
+ * catalog.ts: the French and English strings of the 3D package (viewport, quality panel, 3D demos with blueberry sample scenes, variants)
  *
  * Context: declared with defineMessages from @blue-design/i18n and registered for the parity test.
  * Components read text with useT(); the quality tier names are looked up through TIER_KEY.
@@ -44,7 +44,7 @@ export const threeMessages = registerCatalog(
       'Three.Demo.Orchard.Label': 'Rangées de bleuetiers',
       'Three.Demo.Viewport.Label': 'Un bleuetier et sa caisse',
       'Three.Demo.Map.Label': 'Les champs de la ferme, extrudés selon le rendement',
-      'Three.Demo.Material.Label': 'Matériaux de la ferme',
+      'Three.Demo.Material.Label': 'Matériaux procéduraux',
       'Three.Spinner.Label': 'Bleuet en rotation',
       'Three.Ripeness.Label': 'Maturité',
       'Three.Ripeness.Green': 'Verte',
@@ -62,16 +62,16 @@ export const threeMessages = registerCatalog(
       'Three.Demo.Picked.Crate': '{name} : {kg} kg',
       'Three.Demo.Picked.None': 'Aucune sélection',
       'Three.Map.Unit': 't',
-      'Three.Variant.ScenePlain.Name': 'Grappe',
+      'Three.Variant.ScenePlain.Name': 'Scène simple\u00a0: grappe',
       'Three.Variant.ScenePlain.Note':
         'Une scène simple éclairée par les jetons, qui se met en pause hors écran et respecte le mouvement réduit. Le curseur fait mûrir la grappe.',
-      'Three.Variant.HeroBush.Name': 'Bleuetier',
+      'Three.Variant.HeroBush.Name': 'Héros animé\u00a0: bleuetier',
       'Three.Variant.HeroBush.Note':
         'Un bleuetier sur sa butte de terre. Les baies passent du vert au rouge puis au bleu profond, chacune à son rythme, et les feuilles bougent au vent.',
-      'Three.Variant.HeroPie.Name': 'Tarte aux bleuets',
+      'Three.Variant.HeroPie.Name': 'Héros animé\u00a0: tarte',
       'Three.Variant.HeroPie.Note':
         'Les baies tombent dans la croûte, le treillis se pose lanière par lanière, puis la pâte dore. Une boucle de douze secondes.',
-      'Three.Variant.HeroOrchard.Name': 'Champs hexagonaux',
+      'Three.Variant.HeroOrchard.Name': 'Carte de prismes\u00a0: champs hexagonaux',
       'Three.Variant.HeroOrchard.Note':
         'Un patchwork de champs : plus le rendement est riche, plus le prisme est haut et bleu. Les champs riches mûrissent en premier.',
       'Three.Variant.Viewport.Name': 'Fenêtre avec grille',
@@ -80,15 +80,15 @@ export const threeMessages = registerCatalog(
       'Three.Variant.Picker.Name': 'Sélection par contour',
       'Three.Variant.Picker.Note':
         'Des caisses de bleuets et un plant en pot. Le survol trace un contour discret, la sélection un contour d’accent.',
-      'Three.Variant.Map.Name': 'Carte des champs',
+      'Three.Variant.Map.Name': 'Carte extrudée\u00a0: champs',
       'Three.Variant.Map.Note':
-        'Les six champs de la ferme extrudés selon le rendement de la saison, plantés de bleuetiers qui mûrissent selon l’état du champ. Aucun réseau.',
-      'Three.Variant.Material.Name': 'Matériaux de la ferme',
+        'Une carte 3D extrudée selon une valeur, ici le rendement de la saison, avec des arbustes qui mûrissent selon l’état du champ. Les données sont fictives (une bleuetière). Aucun réseau.',
+      'Three.Variant.Material.Name': 'Matériaux procéduraux',
       'Three.Variant.Material.Note':
-        'Peau du bleuet, feuille, sol acide, pâte à tarte et caisse en bois, générés dans le navigateur, sans fichier image.',
-      'Three.Variant.Orchard.Name': 'Rangées de bleuetiers',
+        'Textures générées dans le navigateur, sans fichier image : peau de baie, feuille, sol acide, pâte à tarte et caisse en bois.',
+      'Three.Variant.Orchard.Name': 'Instanciation\u00a0: rangées',
       'Three.Variant.Orchard.Note':
-        'Des milliers de bleuetiers en deux maillages instanciés. Le niveau de qualité éclaircit les rangées, le vent est calculé par la carte graphique.',
+        'Des milliers d’arbustes en deux maillages instanciés. Le niveau de qualité éclaircit les rangées, le vent est calculé par la carte graphique.',
       'Three.Variant.Quality.Name': 'Comparaison de qualité',
       'Three.Variant.Quality.Note':
         'Bas et Ultra côte à côte sur le même plateau tournant : ombres, occlusion, anticrénelage et textures.',
@@ -128,7 +128,7 @@ export const threeMessages = registerCatalog(
       'Three.Demo.Orchard.Label': 'Rows of blueberry bushes',
       'Three.Demo.Viewport.Label': 'A blueberry bush and its crate',
       'Three.Demo.Map.Label': 'The farm’s fields, extruded by yield',
-      'Three.Demo.Material.Label': 'Farm materials',
+      'Three.Demo.Material.Label': 'Procedural materials',
       'Three.Spinner.Label': 'Spinning blueberry',
       'Three.Ripeness.Label': 'Ripeness',
       'Three.Ripeness.Green': 'Green',
@@ -146,16 +146,16 @@ export const threeMessages = registerCatalog(
       'Three.Demo.Picked.Crate': '{name}: {kg} kg',
       'Three.Demo.Picked.None': 'Nothing selected',
       'Three.Map.Unit': 't',
-      'Three.Variant.ScenePlain.Name': 'Cluster',
+      'Three.Variant.ScenePlain.Name': 'Plain scene: cluster',
       'Three.Variant.ScenePlain.Note':
         'A plain scene lit by the tokens that pauses offscreen and respects reduced motion. The slider ripens the cluster.',
-      'Three.Variant.HeroBush.Name': 'Bush',
+      'Three.Variant.HeroBush.Name': 'Animated hero: bush',
       'Three.Variant.HeroBush.Note':
         'A blueberry bush on its mound of soil. Berries go from green to red to deep blue, each at its own pace, and the leaves move in the wind.',
-      'Three.Variant.HeroPie.Name': 'Blueberry pie',
+      'Three.Variant.HeroPie.Name': 'Animated hero: pie',
       'Three.Variant.HeroPie.Note':
         'Berries drop into the crust, the lattice goes on strip by strip, then the dough turns golden. A twelve second loop.',
-      'Three.Variant.HeroOrchard.Name': 'Hex fields',
+      'Three.Variant.HeroOrchard.Name': 'Prism map: hex fields',
       'Three.Variant.HeroOrchard.Note':
         'A patchwork of fields: the richer the yield, the taller and bluer the prism. Rich fields ripen first.',
       'Three.Variant.Viewport.Name': 'Viewport with grid',
@@ -164,13 +164,13 @@ export const threeMessages = registerCatalog(
       'Three.Variant.Picker.Name': 'Outline picking',
       'Three.Variant.Picker.Note':
         'Crates of berries and a potted bush. Hover draws a muted outline, selection an accent outline.',
-      'Three.Variant.Map.Name': 'Field map',
+      'Three.Variant.Map.Name': 'Extruded map: fields',
       'Three.Variant.Map.Note':
-        'The farm’s six fields extruded by season yield and planted with bushes that ripen with the state of each field. No network.',
-      'Three.Variant.Material.Name': 'Farm materials',
+        'A 3D map extruded by a value, here the season yield, with bushes that ripen with the state of each field. The data is fictional (a blueberry farm). No network.',
+      'Three.Variant.Material.Name': 'Procedural materials',
       'Three.Variant.Material.Note':
-        'Berry skin, leaf, acid soil, pie crust and a wooden crate, generated in the browser with no image file.',
-      'Three.Variant.Orchard.Name': 'Orchard rows',
+        'Textures generated in the browser with no image file: berry skin, leaf, acid soil, pie crust and a wooden crate.',
+      'Three.Variant.Orchard.Name': 'Instancing: rows',
       'Three.Variant.Orchard.Note':
         'Thousands of bushes in two instanced meshes. The quality tier thins the rows and the graphics card computes the wind.',
       'Three.Variant.Quality.Name': 'Quality comparison',

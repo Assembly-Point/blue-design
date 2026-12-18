@@ -151,12 +151,79 @@ function Pointer() {
     <p className="m-0 flex items-center gap-2 text-sm text-mute">
       <Blocks className="size-4 shrink-0" aria-hidden />
       {x(
-        'Un motif de Bleuet, assemblé avec les composants de cette page. Il travaille pour de vrai dans l’application.',
-        'A Bleuet pattern, assembled from the components on this page. It does real work in the app.',
+        'Un motif assemblé avec les composants de cette page. Il travaille pour de vrai dans l’écran d’exemple lié.',
+        'A pattern assembled from the components on this page. It does real work in the linked sample screen.',
       )}
     </p>
   );
 }
+
+const PATTERN_USE: Record<string, { fr: string; en: string }> = {
+  AdaptivePerformancePanel: {
+    fr: 'Pour laisser la personne voir et défaire le mode économie, qui s’active sur un appareil faible.',
+    en: 'To let people see and undo economy mode, which turns on for a weak device.',
+  },
+  AudioMixer: {
+    fr: 'Pour régler les niveaux de chaque bus sonore d’une application, avec égaliseur et réverbération.',
+    en: 'To set the level of each sound bus of an app, with equaliser and reverb.',
+  },
+  BackupPanel: {
+    fr: 'Pour sauvegarder et restaurer les données d’une application : local, nuage ou Drive, avec export et suppression.',
+    en: 'To back up and restore an app’s data: local, cloud or Drive, with export and delete.',
+  },
+  Dashboard: {
+    fr: 'Pour la page d’accueil d’une application : l’essentiel d’un coup d’œil, chaque tuile menant à sa vue détaillée.',
+    en: 'For an app’s home page: the essentials at a glance, each tile leading to its detail view.',
+  },
+  DebugLog: {
+    fr: 'Pour diagnostiquer une application : niveaux, filtre, et copie du journal pour l’IA ou le support.',
+    en: 'To diagnose an app: levels, filter, and copying the log for AI or support.',
+  },
+  FileDropZone: {
+    fr: 'Pour recevoir des fichiers par glisser, coller ou parcourir. Toujours avec l’option de parcourir au clavier.',
+    en: 'To receive files by drag, paste or browse. Always with a keyboard-friendly browse option.',
+  },
+  Meta: {
+    fr: 'À mettre sur toute page partageable. Chaque page a son titre, sa description et son image 1200 x 630.',
+    en: 'Put it on every shareable page. Each page has its own title, description and 1200 x 630 image.',
+  },
+  MicrophonePanel: {
+    fr: 'Avant toute entrée vocale, pour choisir l’appareil, vérifier le niveau et faire un essai.',
+    en: 'Before any voice input, to choose the device, check the level and test.',
+  },
+  MobileNav: {
+    fr: 'Pour la navigation principale d’une application sur téléphone : les pages les plus utilisées sous le pouce.',
+    en: 'For an app’s main navigation on a phone: the most used pages under the thumb.',
+  },
+  NodeEditorPanel: {
+    fr: 'Pour offrir un éditeur de flux complet d’un seul bloc, au lieu d’assembler la barre, le canvas et l’inspecteur.',
+    en: 'To offer a complete flow editor as one block, instead of assembling the bar, canvas and inspector.',
+  },
+  PreferencesForm: {
+    fr: 'Pour les réglages d’une personne (langue, unités, thème) enregistrés par appareil.',
+    en: 'For a person’s settings (language, units, theme), saved per device.',
+  },
+  ProfileCard: {
+    fr: 'Pour montrer qui est la personne ou le membre d’équipe, avec son rôle, partout où un nom apparaît.',
+    en: 'To show who a person or team member is, with their role, wherever a name appears.',
+  },
+  RulesPage: {
+    fr: 'Pour des automatisations que la personne active, règle par règle, avec l’historique de ce qui s’est passé.',
+    en: 'For automations the person switches on rule by rule, with a history of what happened.',
+  },
+  Scrollbars: {
+    fr: 'Rien à ajouter par composant : le thème s’applique à toute zone qui défile.',
+    en: 'Nothing to add per component: the theme applies to every scrollable area.',
+  },
+  TimescaleControl: {
+    fr: 'Pour changer l’échelle de temps d’un graphique ou d’un tableau, de la minute à la saison.',
+    en: 'To change the time scale of a chart or table, from minute to season.',
+  },
+  WorkflowBar: {
+    fr: 'Au-dessus d’un éditeur de nœuds, pour exécuter le flux et lire l’état de la dernière exécution.',
+    en: 'Above a node editor, to run the flow and read the status of the last run.',
+  },
+};
 
 const pattern = (
   name: string,
@@ -172,6 +239,7 @@ const pattern = (
     aliases,
     group: 'shell',
     what: { fr, en },
+    use: PATTERN_USE[name],
     props: [],
     app,
     where: { fr: fr2, en: en2 },
@@ -186,13 +254,20 @@ export const MORE_DOCS = [
       fr: 'Un contour nacré qui scintille et ondule pendant qu’on parle, au rythme du niveau de voix.',
       en: 'A pearl outline that glows and ripples while someone speaks, following the voice level.',
     },
+    use: {
+      fr: 'Pour signaler qu’une zone écoute ou travaille, sans changer sa disposition.',
+      en: 'To show that an area is listening or working, without changing its layout.',
+    },
     props: [
       ['active', 'boolean'],
       ['getLevel', '() => number'],
       ['children', 'ReactNode'],
     ],
     app: '/app/berry-sage',
-    where: { fr: 'Le Sage des baies vous écoute.', en: 'The Berry Sage is listening.' },
+    where: {
+      fr: 'Une zone à l’écoute (ici, l’assistant vocal).',
+      en: 'An area that listens (here, the voice assistant).',
+    },
     Demo: OutlineDemo,
   }),
   doc({
@@ -202,6 +277,10 @@ export const MORE_DOCS = [
       fr: 'Une bille lumineuse qui suit le niveau de la voix; elle repose, tamisée, quand le micro est coupé.',
       en: 'A glowing orb that follows the voice level; it rests dimmed when the mic is off.',
     },
+    use: {
+      fr: 'Pour montrer l’entrée vocale active. Toujours avec un bouton qui coupe le micro.',
+      en: 'To show active voice input. Always with a button that mutes the mic.',
+    },
     props: [
       ['active', 'boolean'],
       ['getLevel', '() => number'],
@@ -209,7 +288,7 @@ export const MORE_DOCS = [
       ['label', 'string'],
     ],
     app: '/app/berry-sage',
-    where: { fr: 'Le micro du Sage des baies.', en: 'The Berry Sage’s microphone.' },
+    where: { fr: 'Le micro de l’assistant vocal.', en: 'The voice assistant’s microphone.' },
     Demo: OrbDemo,
   }),
   doc({
@@ -219,6 +298,10 @@ export const MORE_DOCS = [
       fr: 'La bibliothèque d’icônes partagée, en SVG intégré : sans police ni requête réseau.',
       en: 'The shared icon library as inline SVG: no icon font, no network request.',
     },
+    use: {
+      fr: 'Pour une icône de la bibliothèque partagée. Un bouton garde une étiquette accessible, même avec une icône.',
+      en: 'For an icon from the shared library. A button keeps an accessible label, even with an icon.',
+    },
     props: [
       ['name', 'VvdIconName'],
       ['size', 'number', '16'],
@@ -227,7 +310,10 @@ export const MORE_DOCS = [
     ],
     variants: ['outline', 'filled'],
     app: '/app/operations',
-    where: { fr: 'Les icônes des boutons de la ferme.', en: 'The icons on the farm’s buttons.' },
+    where: {
+      fr: 'Dix icônes de la bibliothèque partagée.',
+      en: 'Ten icons from the shared library.',
+    },
     Demo: IconsDemo,
   }),
   doc({
@@ -236,6 +322,10 @@ export const MORE_DOCS = [
     what: {
       fr: 'Une visionneuse avec zoom, diaporama et couches de détection cochables.',
       en: 'A viewer with zoom, slideshow and checkable detection layers.',
+    },
+    use: {
+      fr: 'Pour examiner une image de près, avec zoom, couches ou diaporama. Pour un simple aperçu, utilisez Lightbox.',
+      en: 'To inspect an image closely, with zoom, layers or a slideshow. For a simple preview, use Lightbox.',
     },
     props: [
       ['images', 'readonly ViewerImage[]'],
@@ -260,6 +350,10 @@ export const MORE_DOCS = [
       fr: 'La légende d’un graphique : survol lié, masquer ou montrer une série, au clavier.',
       en: 'A chart legend: linked hover, hide or show a series, by keyboard.',
     },
+    use: {
+      fr: 'Pour expliquer les séries d’un graphique et les masquer ou les montrer. Aussi pour toute clé de couleurs.',
+      en: 'To explain a chart’s series and hide or show them. Also for any colour key.',
+    },
     props: [
       ['items', 'LegendItem[]'],
       ['hidden', 'Set<string>'],
@@ -281,6 +375,10 @@ export const MORE_DOCS = [
       fr: 'Un texte dont les lettres trouvées par la recherche floue sont mises en valeur.',
       en: 'Text with the letters found by the fuzzy search emphasised.',
     },
+    use: {
+      fr: 'Pour montrer pourquoi un résultat de recherche correspond. Aussi pour tout texte à surligner.',
+      en: 'To show why a search result matches. Also for any text to highlight.',
+    },
     props: [
       ['text', 'string'],
       ['indices', 'number[]'],
@@ -294,8 +392,8 @@ export const MORE_DOCS = [
     'Le tableau de bord : tuiles de chiffres, graphiques et listes assemblés sur une page.',
     'The dashboard: stat tiles, charts and lists assembled on one page.',
     '/',
-    'C’est la page d’accueil de Bleuet : récolte, météo, tâches et acheteurs.',
-    'It is the Bleuet home page: harvest, weather, tasks and buyers.',
+    'La page d’accueil de l’exemple : récolte, météo, tâches et acheteurs.',
+    'The sample home page: harvest, weather, tasks and buyers.',
   ),
   pattern(
     'RulesPage',
@@ -311,8 +409,8 @@ export const MORE_DOCS = [
     'Le composant d’aperçu de lien : titre, description et image de partage de chaque page.',
     'The link preview component: title, description and share image of every page.',
     '/app/operations',
-    'Collez le lien d’une page de Bleuet dans Messenger pour voir sa carte.',
-    'Paste a Bleuet page link in Messenger to see its card.',
+    'Collez le lien d’une page de ce site dans Messenger pour voir sa carte.',
+    'Paste a link to a page of this site in Messenger to see its card.',
     ['MetaTags'],
   ),
   pattern(
@@ -352,8 +450,8 @@ export const MORE_DOCS = [
     'Le panneau du micro : choix de l’appareil, niveau et essai.',
     'The microphone panel: device choice, level and test.',
     '/audio/microphone',
-    'Parler au Sage des baies.',
-    'Talking to the Berry Sage.',
+    'Parler à l’assistant vocal.',
+    'Talking to the voice assistant.',
   ),
   pattern(
     'DebugLog',
@@ -384,8 +482,8 @@ export const MORE_DOCS = [
     'La barre du bas sur téléphone : les pages principales sous le pouce.',
     'The bottom bar on phones: the main pages under your thumb.',
     '/',
-    'Dans le champ, tout se fait d’une main.',
-    'In the field, everything works one-handed.',
+    'Les pages principales à portée du pouce.',
+    'The main pages within reach of the thumb.',
   ),
   pattern(
     'TimescaleControl',
@@ -408,15 +506,15 @@ export const MORE_DOCS = [
     'Le panneau du mode économie : détecte un appareil faible et allège les animations et la 3D.',
     'The economy mode panel: spots a weak device and lightens animations and 3D.',
     '/app/operations',
-    'Le vieux téléphone dans le tracteur reste fluide.',
-    'The old phone in the tractor stays smooth.',
+    'Un vieux téléphone qui reste fluide.',
+    'An old phone that stays smooth.',
   ),
   pattern(
     'BackupPanel',
     'Le panneau de sauvegarde : local, nuage ou Drive, exporter, tout supprimer.',
     'The backup panel: local, cloud or Drive, export, delete everything.',
     '/app/picking',
-    'La liste de cueillette hors ligne, enfin sauvegardée.',
-    'The offline picking list, finally backed up.',
+    'La liste de cueillette hors ligne, sauvegardée.',
+    'The offline picking list, backed up.',
   ),
 ];

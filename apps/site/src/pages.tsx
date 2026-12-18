@@ -2,11 +2,11 @@
  * pages.tsx: the two "layer" pages of the wiki (Elements, Components) in one file.
  *
  * Where it lives: apps/site/src, the routes for those layers in router.tsx.
- * Problem: Blue Design is taught in layers, from basic shapes up to components, and the site is itself a tool
- * (Bleuet, for growing blueberries) built with them. Each page must teach its layer with live examples.
- * What it does: Elements shows the basic shapes as a berry, a crate, a frost warning, a name and a gesture, then
+ * Problem: Blue Design is taught in layers, from basic shapes up to components, and the site is itself built
+ * with them. Each page must teach its layer with live examples.
+ * What it does: Elements shows the basic shapes (state, container, alert, label, action) with blueberry sample data, then
  * the element catalogue. Components shows every component of the system, described on the left and running in
- * Bleuet on the right (gallery/ComponentDocs.tsx), then the package map and the popup rules.
+ * a real screen on the right (gallery/ComponentDocs.tsx), then the package map and the popup rules.
  * STATUS_COLOR gives the colour of each roadmap status; system progress lives on the Roadmap page.
  * Gotcha: the status colours are shared with the Roadmap, so change STATUS_COLOR in one place only.
  */

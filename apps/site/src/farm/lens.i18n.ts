@@ -6,7 +6,8 @@ export const lensMessages = registerCatalog(
   defineMessages(
     {
       'Site.Lens.Button.Label': 'Loupe du design',
-      'Site.Lens.Button.Tooltip': 'Voir quel composant travaille où (touche X)',
+      'Site.Lens.Button.Tooltip':
+        'Afficher quel composant dessine chaque partie de la page (touche X)',
       'Site.Lens.Panel.Title': 'Composants sur cette page',
       'Site.Lens.Panel.Open.Label': 'Liste des composants : {count}',
       'Site.Lens.Panel.Close.Label': 'Fermer la liste',
@@ -17,7 +18,7 @@ export const lensMessages = registerCatalog(
     },
     {
       'Site.Lens.Button.Label': 'Design lens',
-      'Site.Lens.Button.Tooltip': 'See which component works where (key X)',
+      'Site.Lens.Button.Tooltip': 'Show which component draws each part of the page (key X)',
       'Site.Lens.Panel.Title': 'Components on this page',
       'Site.Lens.Panel.Open.Label': 'Component list: {count}',
       'Site.Lens.Panel.Close.Label': 'Close the list',

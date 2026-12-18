@@ -47,7 +47,7 @@ export function MoveList({ moves, tookBy, status, className }: MoveListProps) {
 
   return (
     <section className={cn('flex flex-col gap-4 text-sm', className)} aria-labelledby={headingId}>
-      <h2 id={headingId} className="m-0 text-xs font-semibold uppercase tracking-wide text-mute">
+      <h2 id={headingId} className="m-0 text-xs font-semibold tracking-wide text-mute">
         {t('Ui.MoveList.Moves.Label')}
       </h2>
 

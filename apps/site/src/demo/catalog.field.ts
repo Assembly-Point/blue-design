@@ -1,5 +1,5 @@
 /**
- * catalog.field.ts: French and English text of the picking list, the orchard graph, the sound room and the grower settings.
+ * catalog.field.ts: French and English text of the offline list, the node graph, the audio page and the profile settings.
  * Keys follow the Blue Design standard (packages/i18n README): a PascalCase path from the screen to the text.
  * Sample data (rows, node names in the stress sample, narration of the mixer) lives next to its logic.
  */
@@ -10,10 +10,10 @@ export const fieldMessages = registerCatalog(
   'demo.field',
   defineMessages(
     {
-      'Demo.Picking.Title': 'Liste de cueillette',
-      'Demo.Picking.Rules.Title': 'Pas de signal au champ?',
+      'Demo.Picking.Title': 'Liste hors ligne avec synchronisation',
+      'Demo.Picking.Rules.Title': 'Sans réseau, la liste continue de fonctionner',
       'Demo.Picking.Rules.Body':
-        'Cochez les rangées quand même : les changements attendent sur ce téléphone et partent dès que la connexion revient. Si le serveur en refuse un (un autre cueilleur a modifié la rangée), il revient en arrière avec un avis.',
+        'Cochez des rangées sans réseau : les changements attendent sur cet appareil et partent dès que la connexion revient. Si le serveur en refuse un (la rangée a été modifiée ailleurs), il est annulé avec un avis.',
       'Demo.Picking.Field.Required.Error': 'Ce champ est obligatoire.',
       'Demo.Picking.Item.MarkDone.Label': 'Marquer comme cueillie',
       'Demo.Picking.Item.MarkNotDone.Label': 'Remettre à cueillir',
@@ -43,13 +43,13 @@ export const fieldMessages = registerCatalog(
       'Demo.Picking.Undo.Title': 'Rangée « {title} » retirée',
       'Demo.Picking.Undo.Action': 'Annuler',
 
-      'Demo.Orchard.Title': 'Champs, irrigation et livraisons',
+      'Demo.Orchard.Title': 'Graphe de nœuds',
       'Demo.Orchard.Intro':
-        'Du puits aux caisses livrées : l’eau, les mesures et les commandes sont reliées. Les problèmes détectés sont sous le graphe.',
+        'Nœuds, liens, groupes, états d’exécution et journal, avec les problèmes détectés sous le graphe. Les données sont fictives (une bleuetière).',
       'Demo.Orchard.Workflow.Name': 'Irrigation et livraisons',
-      'Demo.Orchard.Size.Label': 'Taille du verger',
-      'Demo.Orchard.Size.Off': 'Notre ferme (exemple)',
-      'Demo.Orchard.Size.N': 'Verger agrandi : {count} nœuds',
+      'Demo.Orchard.Size.Label': 'Taille du graphe',
+      'Demo.Orchard.Size.Off': 'Exemple de base',
+      'Demo.Orchard.Size.N': 'Test de charge : {count} nœuds',
       'Demo.Orchard.Row.Prefix': 'Rangée',
       'Demo.Orchard.Run.Demo': 'Démo : rien ne s’arrose pour de vrai.',
       'Demo.Orchard.Log.Pump': 'Pompe du puits démarrée, quatre vannes ouvertes',
@@ -67,7 +67,7 @@ export const fieldMessages = registerCatalog(
       'Demo.Orchard.Node.Ship': 'Livraison à la coop',
       'Demo.Orchard.Group.Irrigation': 'Irrigation',
 
-      'Demo.Audio.Title': 'Salle des sons',
+      'Demo.Audio.Title': 'Audio : mixage, sons d’interface et ambiances',
       'Demo.Audio.Mixer.Title': 'Console de mixage',
       'Demo.Audio.Music.Sample.Action': 'Boucle d’échantillon ({bpm} bpm)',
       'Demo.Audio.Music.Tempo.Description':
@@ -78,7 +78,7 @@ export const fieldMessages = registerCatalog(
       'Demo.Audio.Narration.French.Label': 'Français',
       'Demo.Audio.Narration.Unsupported.Text':
         'La synthèse vocale n’est pas disponible dans ce navigateur.',
-      'Demo.Audio.Narration.Welcome.Text': 'Bienvenue à la Ferme Bleuet, au Lac-Saint-Jean.',
+      'Demo.Audio.Narration.Welcome.Text': 'Bienvenue dans la démo audio de Blue Design.',
       'Demo.Audio.Narration.Fader.Text':
         'Les effets, la musique et la narration ont chacun leur curseur, et le curseur principal les commande tous.',
       'Demo.Audio.Narration.Sync.Text':
@@ -89,12 +89,12 @@ export const fieldMessages = registerCatalog(
       'Demo.Audio.Sounds.Emit.Action': 'Émettre notify:success',
       'Demo.Audio.Keys.Input.Label': 'Tapez pour entendre les touches',
       'Demo.Audio.Keys.Input.Placeholder': 'Tapez ici',
-      'Demo.Berries.Title': 'Baies dans la caisse',
+      'Demo.Berries.Title': 'Animation au rythme : baies dans la caisse',
       'Demo.Berries.Canvas.Label': 'Baies qui rebondissent dans une caisse',
       'Demo.Berries.Add.Action': 'Baie',
       'Demo.Berries.Remove.Action': 'Baie',
       'Demo.Berries.Beat.Label': 'Temps',
-      'Demo.Soundscape.Title': 'Ambiances de la ferme',
+      'Demo.Soundscape.Title': 'Ambiances sonores en boucle',
       'Demo.Soundscape.Bees.Label': 'Bourdonnement des abeilles',
       'Demo.Soundscape.Rain.Label': 'Pluie sur les feuilles',
       'Demo.Soundscape.Wind.Label': 'Vent dans les rangs',
@@ -104,7 +104,7 @@ export const fieldMessages = registerCatalog(
 
       'Demo.Grower.About.Site.Label': 'Site',
       'Demo.Grower.Shortcuts.Palette.Label': 'Palette de commandes',
-      'Demo.Grower.Farm.Title': 'Ma ferme',
+      'Demo.Grower.Farm.Title': 'Profil de démonstration',
       'Demo.Grower.Farm.Name.Label': 'Nom de la ferme',
       'Demo.Grower.Units.Label': 'Unités de poids',
       'Demo.Grower.Units.Kg.Action': 'Kilogrammes (kg)',
@@ -116,10 +116,10 @@ export const fieldMessages = registerCatalog(
       'Demo.Grower.Alerts.Timer.Label': 'La minuterie des tartes sonne',
     },
     {
-      'Demo.Picking.Title': 'Picking list',
-      'Demo.Picking.Rules.Title': 'No signal in the field?',
+      'Demo.Picking.Title': 'Offline list with sync',
+      'Demo.Picking.Rules.Title': 'Without a network, the list keeps working',
       'Demo.Picking.Rules.Body':
-        'Tick the rows anyway: changes wait on this phone and go out as soon as the connection returns. If the server refuses one (another picker changed that row), it rolls back with a notice.',
+        'Tick rows without a network: changes wait on this device and go out as soon as the connection returns. If the server refuses one (the row was changed elsewhere), it rolls back with a notice.',
       'Demo.Picking.Field.Required.Error': 'This field is required.',
       'Demo.Picking.Item.MarkDone.Label': 'Mark as picked',
       'Demo.Picking.Item.MarkNotDone.Label': 'Put back to pick',
@@ -148,13 +148,13 @@ export const fieldMessages = registerCatalog(
       'Demo.Picking.Undo.Title': 'Row “{title}” removed',
       'Demo.Picking.Undo.Action': 'Undo',
 
-      'Demo.Orchard.Title': 'Fields, irrigation and deliveries',
+      'Demo.Orchard.Title': 'Node graph',
       'Demo.Orchard.Intro':
-        'From the well to the delivered crates: water, readings and orders are wired together. Detected problems are listed under the graph.',
+        'Nodes, links, groups, run states and a log, with detected problems listed under the graph. The data is fictional (a blueberry farm).',
       'Demo.Orchard.Workflow.Name': 'Irrigation and deliveries',
-      'Demo.Orchard.Size.Label': 'Orchard size',
-      'Demo.Orchard.Size.Off': 'Our farm (sample)',
-      'Demo.Orchard.Size.N': 'Bigger orchard: {count} nodes',
+      'Demo.Orchard.Size.Label': 'Graph size',
+      'Demo.Orchard.Size.Off': 'Base sample',
+      'Demo.Orchard.Size.N': 'Stress test: {count} nodes',
       'Demo.Orchard.Row.Prefix': 'Row',
       'Demo.Orchard.Run.Demo': 'Demo: nothing is really watered.',
       'Demo.Orchard.Log.Pump': 'Well pump started, four valves open',
@@ -172,7 +172,7 @@ export const fieldMessages = registerCatalog(
       'Demo.Orchard.Node.Ship': 'Delivery to the co-op',
       'Demo.Orchard.Group.Irrigation': 'Irrigation',
 
-      'Demo.Audio.Title': 'Sound room',
+      'Demo.Audio.Title': 'Audio: mixer, interface sounds and soundscapes',
       'Demo.Audio.Mixer.Title': 'Mixer',
       'Demo.Audio.Music.Sample.Action': 'Sample loop ({bpm} bpm)',
       'Demo.Audio.Music.Tempo.Description':
@@ -182,7 +182,7 @@ export const fieldMessages = registerCatalog(
       'Demo.Audio.Narration.Stop.Action': 'Stop narrator',
       'Demo.Audio.Narration.French.Label': 'French',
       'Demo.Audio.Narration.Unsupported.Text': 'Speech synthesis is not available in this browser.',
-      'Demo.Audio.Narration.Welcome.Text': 'Welcome to Ferme Bleuet, in Lac-Saint-Jean.',
+      'Demo.Audio.Narration.Welcome.Text': 'Welcome to the Blue Design audio demo.',
       'Demo.Audio.Narration.Fader.Text':
         'Sound effects, music and narration each have their own fader, and the main fader rules them all.',
       'Demo.Audio.Narration.Sync.Text':
@@ -192,12 +192,12 @@ export const fieldMessages = registerCatalog(
       'Demo.Audio.Sounds.Emit.Action': 'Emit notify:success',
       'Demo.Audio.Keys.Input.Label': 'Type to hear keys',
       'Demo.Audio.Keys.Input.Placeholder': 'Type here',
-      'Demo.Berries.Title': 'Berries in the crate',
+      'Demo.Berries.Title': 'Beat-synced animation: berries in a crate',
       'Demo.Berries.Canvas.Label': 'Berries bouncing in a crate',
       'Demo.Berries.Add.Action': 'Berry',
       'Demo.Berries.Remove.Action': 'Berry',
       'Demo.Berries.Beat.Label': 'Beat',
-      'Demo.Soundscape.Title': 'Farm soundscapes',
+      'Demo.Soundscape.Title': 'Looping soundscapes',
       'Demo.Soundscape.Bees.Label': 'Bee hum',
       'Demo.Soundscape.Rain.Label': 'Rain on leaves',
       'Demo.Soundscape.Wind.Label': 'Wind in the rows',
@@ -207,7 +207,7 @@ export const fieldMessages = registerCatalog(
 
       'Demo.Grower.About.Site.Label': 'Site',
       'Demo.Grower.Shortcuts.Palette.Label': 'Command palette',
-      'Demo.Grower.Farm.Title': 'My farm',
+      'Demo.Grower.Farm.Title': 'Demo profile',
       'Demo.Grower.Farm.Name.Label': 'Farm name',
       'Demo.Grower.Units.Label': 'Weight units',
       'Demo.Grower.Units.Kg.Action': 'Kilograms (kg)',

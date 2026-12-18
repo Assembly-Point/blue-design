@@ -1,17 +1,17 @@
 /**
- * catalog.farm.ts: the text of the farm dashboard (Dashboard.tsx and its widgets). French is the source.
+ * catalog.farm.ts: the text of the dashboard composition demo (Dashboard.tsx and its widgets). French is the source.
  *
  * Where it lives: apps/site/src/farm. Not registered with registerCatalog on purpose (like labs.i18n.ts):
  * the registered-catalog list is a fixed test, and this file belongs to the dashboard only.
- * Gotcha: farm data (field names, task titles) comes from domain.ts as {fr, en} pairs and is not repeated here.
+ * Gotcha: widget headings name the component or pattern first; the sample data (blueberry fields, task titles) comes from domain.ts as {fr, en} pairs and is not repeated here.
  */
 import { createI18n, defineMessages } from '@blue-design/i18n';
 
 export const farmMessages = defineMessages(
   {
-    'Site.Farm.Dashboard.Label': 'Tableau de bord de la ferme',
+    'Site.Farm.Dashboard.Label': 'Composition de tableau de bord',
     'Site.Farm.Dashboard.Source.Description':
-      'Données de démonstration de la saison 2026, mises à jour le 24 juillet à 6 h 30. Sources : sondes, balance du hangar et journal de cuisson.',
+      'Les données sont fictives (une bleuetière), arrêtées au 24 juillet à 6 h 30. La grille se réorganise selon la largeur, de la tuile au tableau, sans rien rogner.',
 
     'Site.Farm.Kpi.PickedToday.Label': 'Cueillis aujourd’hui',
     'Site.Farm.Kpi.PickedSeason.Label': 'Cueillis cette saison',
@@ -21,13 +21,14 @@ export const farmMessages = defineMessages(
     'Site.Farm.Kpi.OpenTasks.Detail': '{doing} en cours, {review} à réviser',
     'Site.Farm.Kpi.Unit.Kg': 'kg',
 
-    'Site.Farm.Yield.Title': 'Rendement prévu par champ (kg)',
+    'Site.Farm.Yield.Title': 'Graphique en barres\u00a0: rendement prévu par champ (kg)',
     'Site.Farm.Yield.Field.Label': '{field} ({variety})',
-    'Site.Farm.Soil.Ph.Title': 'pH du sol, 14 derniers jours',
-    'Site.Farm.Soil.Moisture.Title': 'Humidité du sol (%), 14 derniers jours',
+    'Site.Farm.Soil.Ph.Title': 'Graphique linéaire\u00a0: pH du sol, 14 derniers jours',
+    'Site.Farm.Soil.Moisture.Title':
+      'Graphique linéaire\u00a0: humidité du sol (%), 14 derniers jours',
     'Site.Farm.Soil.Moisture.Unit': '\u00a0%',
 
-    'Site.Farm.Weather.Title': 'Météo et risque de gel',
+    'Site.Farm.Weather.Title': 'Alerte et sparkline\u00a0: météo et risque de gel',
     'Site.Farm.Weather.Hourly.Label': 'Température sur 24 heures',
     'Site.Farm.Weather.Today.Label': 'Aujourd’hui',
     'Site.Farm.Weather.Range.Label': 'Maximum {hi} °C, minimum {lo} °C',
@@ -46,7 +47,7 @@ export const farmMessages = defineMessages(
     'Site.Farm.Frost.High.Description':
       'Allumez les gicleurs avant 22 h et couvrez les fleurs de la Pointe Nord.',
 
-    'Site.Farm.Harvest.Title': 'Progression de la récolte',
+    'Site.Farm.Harvest.Title': 'Jauge de progression\u00a0: récolte de la saison',
     'Site.Farm.Harvest.Progress.Label': 'Récolte de la saison',
     'Site.Farm.Harvest.Total.Description': '{picked} sur {total} kg prévus',
     'Site.Farm.Harvest.Eta.Label': 'Fin prévue le {date}, à {rate} kg par jour',
@@ -58,19 +59,19 @@ export const farmMessages = defineMessages(
     'Site.Farm.Status.Harvesting.Label': 'En récolte',
     'Site.Farm.Status.Resting.Label': 'En repos',
 
-    'Site.Farm.Tasks.Title': 'Prochaines tâches',
+    'Site.Farm.Tasks.Title': 'Table de données\u00a0: prochaines tâches',
     'Site.Farm.Tasks.Task.Label': 'Tâche',
     'Site.Farm.Tasks.Owner.Label': 'Responsable',
     'Site.Farm.Tasks.Start.Label': 'Début',
     'Site.Farm.Tasks.Stage.Label': 'Étape',
-    'Site.Farm.Tasks.Empty': 'Aucune tâche ouverte. Les bleuets se cueillent tout seuls ?',
+    'Site.Farm.Tasks.Empty': 'Aucune tâche ouverte. C’est l’état vide de la table.',
     'Site.Farm.Stage.Backlog.Label': 'En attente',
     'Site.Farm.Stage.Todo.Label': 'À faire',
     'Site.Farm.Stage.Doing.Label': 'En cours',
     'Site.Farm.Stage.Review.Label': 'À réviser',
     'Site.Farm.Stage.Done.Label': 'Terminé',
 
-    'Site.Farm.Buyers.Title': 'Acheteurs (kg par semaine)',
+    'Site.Farm.Buyers.Title': 'Liste de barres\u00a0: acheteurs (kg par semaine)',
     'Site.Farm.Buyer.Label': '{name} ({kind})',
     'Site.Farm.BuyerKind.Coop.Label': 'coopérative',
     'Site.Farm.BuyerKind.Market.Label': 'marché',
@@ -78,9 +79,9 @@ export const farmMessages = defineMessages(
     'Site.Farm.BuyerKind.Jam.Label': 'confiturier',
   },
   {
-    'Site.Farm.Dashboard.Label': 'Farm dashboard',
+    'Site.Farm.Dashboard.Label': 'Dashboard composition',
     'Site.Farm.Dashboard.Source.Description':
-      'Demo data for the 2026 season, updated July 24 at 6:30 a.m. Sources: soil probes, the packing-shed scale and the baking log.',
+      'The data is fictional (a blueberry farm), as of July 24 at 6:30 a.m. The grid reflows with the width, from tile to table, without cropping anything.',
 
     'Site.Farm.Kpi.PickedToday.Label': 'Picked today',
     'Site.Farm.Kpi.PickedSeason.Label': 'Picked this season',
@@ -90,13 +91,13 @@ export const farmMessages = defineMessages(
     'Site.Farm.Kpi.OpenTasks.Detail': '{doing} in progress, {review} to review',
     'Site.Farm.Kpi.Unit.Kg': 'kg',
 
-    'Site.Farm.Yield.Title': 'Forecast yield by field (kg)',
+    'Site.Farm.Yield.Title': 'Bar chart: forecast yield by field (kg)',
     'Site.Farm.Yield.Field.Label': '{field} ({variety})',
-    'Site.Farm.Soil.Ph.Title': 'Soil pH, last 14 days',
-    'Site.Farm.Soil.Moisture.Title': 'Soil moisture (%), last 14 days',
+    'Site.Farm.Soil.Ph.Title': 'Line chart: soil pH, last 14 days',
+    'Site.Farm.Soil.Moisture.Title': 'Line chart: soil moisture (%), last 14 days',
     'Site.Farm.Soil.Moisture.Unit': '%',
 
-    'Site.Farm.Weather.Title': 'Weather and frost risk',
+    'Site.Farm.Weather.Title': 'Alert and sparkline: weather and frost risk',
     'Site.Farm.Weather.Hourly.Label': 'Temperature over 24 hours',
     'Site.Farm.Weather.Today.Label': 'Today',
     'Site.Farm.Weather.Range.Label': 'High {hi} °C, low {lo} °C',
@@ -115,7 +116,7 @@ export const farmMessages = defineMessages(
     'Site.Farm.Frost.High.Description':
       'Start the sprinklers before 10 p.m. and cover the Pointe Nord blossoms.',
 
-    'Site.Farm.Harvest.Title': 'Harvest progress',
+    'Site.Farm.Harvest.Title': 'Progress bar: season harvest',
     'Site.Farm.Harvest.Progress.Label': 'Season harvest',
     'Site.Farm.Harvest.Total.Description': '{picked} of {total} kg forecast',
     'Site.Farm.Harvest.Eta.Label': 'Expected to finish {date}, at {rate} kg a day',
@@ -127,19 +128,19 @@ export const farmMessages = defineMessages(
     'Site.Farm.Status.Harvesting.Label': 'Harvesting',
     'Site.Farm.Status.Resting.Label': 'Resting',
 
-    'Site.Farm.Tasks.Title': 'Next tasks',
+    'Site.Farm.Tasks.Title': 'Data table: next tasks',
     'Site.Farm.Tasks.Task.Label': 'Task',
     'Site.Farm.Tasks.Owner.Label': 'Owner',
     'Site.Farm.Tasks.Start.Label': 'Start',
     'Site.Farm.Tasks.Stage.Label': 'Stage',
-    'Site.Farm.Tasks.Empty': 'No open tasks. Do the blueberries pick themselves?',
+    'Site.Farm.Tasks.Empty': 'No open tasks. This is the table’s empty state.',
     'Site.Farm.Stage.Backlog.Label': 'Backlog',
     'Site.Farm.Stage.Todo.Label': 'To do',
     'Site.Farm.Stage.Doing.Label': 'In progress',
     'Site.Farm.Stage.Review.Label': 'In review',
     'Site.Farm.Stage.Done.Label': 'Done',
 
-    'Site.Farm.Buyers.Title': 'Buyers (kg per week)',
+    'Site.Farm.Buyers.Title': 'Bar list: buyers (kg per week)',
     'Site.Farm.Buyer.Label': '{name} ({kind})',
     'Site.Farm.BuyerKind.Coop.Label': 'co-op',
     'Site.Farm.BuyerKind.Market.Label': 'market',

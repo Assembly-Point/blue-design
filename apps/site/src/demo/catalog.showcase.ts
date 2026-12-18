@@ -1,18 +1,18 @@
 /**
- * catalog.showcase.ts: French and English text for the demo front page, "components at work on the farm".
+ * catalog.showcase.ts: French and English text for the demo front page, the component gallery.
  * Keys follow the Blue Design standard (packages/i18n/README.en.md): the root is `Demo`, then the screen, then the text.
  * Source ids shown in notifications (Showcase, Sync, Reports) are data, not text, so they stay in English.
- * Every sample is a chore of Ferme Bleuet (see farm/domain.ts): batch 12, field 3, Biscuit the dog.
+ * Titles name the component; the sample data is a blueberry farm (see farm/domain.ts): batch 12, field 3.
  */
 
 import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 const messages = defineMessages(
   {
-    'Demo.Showcase.Title': 'Composants au travail',
+    'Demo.Showcase.Title': 'Galerie de composants',
     'Demo.Showcase.Lead':
-      'Bleuet est bâti avec Blue Design : chaque section ci-dessous est un vrai composant qui travaille à la ferme. Activez la loupe pour lire leurs noms.',
-    'Demo.Showcase.Spinners.Title': 'Indicateurs de chargement : les corvées de la ferme',
+      'Chaque section montre un vrai composant de Blue Design en fonctionnement, avec ses états et ses variantes. Activez la loupe pour lire leurs noms. Les données sont fictives (une bleuetière).',
+    'Demo.Showcase.Spinners.Title': 'Indicateurs de chargement : tous les styles',
     'Demo.Showcase.Spinners.Tone.Label': 'Couleur',
     'Demo.Showcase.Spinners.Tone.Rainbow.Action': 'Arc-en-ciel',
     'Demo.Showcase.Spinners.Tone.Accent.Action': 'Thème',
@@ -66,11 +66,11 @@ const messages = defineMessages(
     'Demo.Showcase.Tabs.Flowering.Label': 'Floraison',
     'Demo.Showcase.Tabs.Harvest.Label': 'Récolte',
     'Demo.Showcase.Tabs.Next.Label': 'Saison 2027',
-    'Demo.Showcase.ListeningOrb.Title': 'Orbe d’écoute : une note vocale au champ',
+    'Demo.Showcase.ListeningOrb.Title': 'Orbe d’écoute : dictée d’une note vocale',
     'Demo.Showcase.Orb.Listening.Label': 'Écoute',
     'Demo.Showcase.Orb.Stop.Action': 'Arrêter la note',
     'Demo.Showcase.Orb.Listen.Action': 'Dicter une note',
-    'Demo.Showcase.VvdIcons.Title': 'Icônes VVD : le jeu d’icônes de Bleuet',
+    'Demo.Showcase.VvdIcons.Title': 'Icônes VVD : le jeu d’icônes de Blue Design',
     'Demo.Showcase.Icon.Outline.Action': 'Contour',
     'Demo.Showcase.Icon.Filled.Action': 'Plein',
     'Demo.Showcase.Copy.Title': 'Copier dans le presse-papiers',
@@ -88,14 +88,14 @@ const messages = defineMessages(
     'Demo.Showcase.Legend.Moisture.Label': 'Humidité du sol',
     'Demo.Showcase.Legend.Ph.Label': 'pH du sol',
     'Demo.Showcase.Legend.Economy.Label': 'Icône du mode économie',
-    'Demo.Showcase.DebugLog.Title': 'Journal de la ferme (débogage)',
+    'Demo.Showcase.DebugLog.Title': 'Journal de débogage : événements d’exemple',
     'Demo.Showcase.DebugLog.Info.Action': 'Noter une cueillette',
     'Demo.Showcase.DebugLog.Info.Entry': 'Gilles a cueilli 40 caisses au champ 1',
     'Demo.Showcase.DebugLog.Warn.Action': 'Signaler un gel',
     'Demo.Showcase.DebugLog.Warn.Entry': 'Température sous 2 °C à la Pointe Nord',
     'Demo.Showcase.DebugLog.Error.Action': 'Signaler une panne',
     'Demo.Showcase.DebugLog.Error.Entry': 'La pompe 2 ne répond plus',
-    'Demo.Showcase.DataDialogs.Title': 'Exporter le carnet et tout effacer',
+    'Demo.Showcase.DataDialogs.Title': 'Dialogues de données : exporter et tout effacer',
     'Demo.Showcase.DataDialogs.Export.Action': 'Exporter le carnet de la saison',
     'Demo.Showcase.DataDialogs.Delete.Action': 'Tout effacer (nouvelle saison)',
     'Demo.Showcase.Notifications.Title': 'Notifications',
@@ -129,22 +129,22 @@ const messages = defineMessages(
     'Demo.Showcase.CommandPalette.Title': 'Palette de commandes',
     'Demo.Showcase.CommandPalette.Hint.Description':
       'Appuyez sur {ctrl} + {key}, puis tapez une commande de la ferme : irriguer, récolter, lot 12.',
-    'Demo.Showcase.Scene3D.Title': 'Un bleuetier en 3D (React Three Fiber)',
+    'Demo.Showcase.Scene3D.Title': 'Scène 3D (React Three Fiber) : un bleuetier',
     'Demo.Showcase.Scene3D.Loading': 'Le buisson pousse…',
     'Demo.Showcase.Spinner3D.Label': 'Bleuetier en rotation',
-    'Demo.Showcase.Resizable.Title': 'Sections redimensionnables : carte et registre',
+    'Demo.Showcase.Resizable.Title': 'Sections redimensionnables : deux volets',
     'Demo.Showcase.Resizable.Description':
       'Glissez le séparateur, utilisez les flèches ou double-cliquez dessus pour le remettre à sa place.',
     'Demo.Showcase.Resizable.Start.Label': 'Carte des champs',
     'Demo.Showcase.Resizable.End.Label': 'Registre des cueillettes',
-    'Demo.Showcase.Adaptive.Title': 'Performance adaptative : le téléphone du cueilleur',
-    'Demo.Showcase.LinkPreview.Title': 'Aperçu de lien : la carte du kiosque',
+    'Demo.Showcase.Adaptive.Title': 'Performance adaptative : appareil peu puissant',
+    'Demo.Showcase.LinkPreview.Title': 'Aperçu de lien : carte de partage',
     'Demo.Showcase.LinkPreview.Description':
-      'La carte que Messenger affiche quand on partage la page du kiosque, avec les balises og: et twitter:.',
+      'La carte que Messenger affiche quand on partage une page, avec les balises og: et twitter:.',
     'Demo.Showcase.LinkPreview.Tags.Label': 'Balises du lien',
-    'Demo.Showcase.Scrollbars.Title': 'Barres de défilement thématisées : le registre des caisses',
+    'Demo.Showcase.Scrollbars.Title': 'Barres de défilement thématisées : liste longue',
     'Demo.Showcase.Scrollbars.Description':
-      'Le registre des caisses défile avec les barres du thème, en clair comme en sombre.',
+      'Une liste longue défile avec les barres du thème, en clair comme en sombre.',
     'Demo.Showcase.Scrollbars.Item.Label': 'Caisse {n} : 8 kg de bleuets',
     'Demo.Showcase.Fuzzy.Title': 'Recherche floue : retrouver une page',
     'Demo.Showcase.Fuzzy.Description':
@@ -164,10 +164,10 @@ const messages = defineMessages(
     'Demo.NotFound.OfflineList.Action': 'Liste hors ligne',
   },
   {
-    'Demo.Showcase.Title': 'Components at work',
+    'Demo.Showcase.Title': 'Component gallery',
     'Demo.Showcase.Lead':
-      'Bleuet is built with Blue Design: every section below is a real component working on the farm. Turn on the lens to read their names.',
-    'Demo.Showcase.Spinners.Title': 'Spinners: the chores of the farm',
+      'Each section shows a real Blue Design component at work, with its states and variants. Turn on the lens to read their names. The data is fictional (a blueberry farm).',
+    'Demo.Showcase.Spinners.Title': 'Spinners: every style',
     'Demo.Showcase.Spinners.Tone.Label': 'Colour',
     'Demo.Showcase.Spinners.Tone.Rainbow.Action': 'Rainbow',
     'Demo.Showcase.Spinners.Tone.Accent.Action': 'Theme',
@@ -221,11 +221,11 @@ const messages = defineMessages(
     'Demo.Showcase.Tabs.Flowering.Label': 'Flowering',
     'Demo.Showcase.Tabs.Harvest.Label': 'Harvest',
     'Demo.Showcase.Tabs.Next.Label': '2027 season',
-    'Demo.Showcase.ListeningOrb.Title': 'Listening orb: a voice note in the field',
+    'Demo.Showcase.ListeningOrb.Title': 'Listening orb: dictating a voice note',
     'Demo.Showcase.Orb.Listening.Label': 'Listening',
     'Demo.Showcase.Orb.Stop.Action': 'Stop the note',
     'Demo.Showcase.Orb.Listen.Action': 'Dictate a note',
-    'Demo.Showcase.VvdIcons.Title': 'VVD icons: the icon set of Bleuet',
+    'Demo.Showcase.VvdIcons.Title': 'VVD icons: the Blue Design icon set',
     'Demo.Showcase.Icon.Outline.Action': 'Outline',
     'Demo.Showcase.Icon.Filled.Action': 'Filled',
     'Demo.Showcase.Copy.Title': 'Copy to clipboard',
@@ -243,14 +243,14 @@ const messages = defineMessages(
     'Demo.Showcase.Legend.Moisture.Label': 'Soil moisture',
     'Demo.Showcase.Legend.Ph.Label': 'Soil pH',
     'Demo.Showcase.Legend.Economy.Label': 'Economy mode icon',
-    'Demo.Showcase.DebugLog.Title': 'Farm log (debug)',
+    'Demo.Showcase.DebugLog.Title': 'Debug log: sample events',
     'Demo.Showcase.DebugLog.Info.Action': 'Log a pick',
     'Demo.Showcase.DebugLog.Info.Entry': 'Gilles picked 40 crates in field 1',
     'Demo.Showcase.DebugLog.Warn.Action': 'Report frost',
     'Demo.Showcase.DebugLog.Warn.Entry': 'Temperature below 2 °C at Pointe Nord',
     'Demo.Showcase.DebugLog.Error.Action': 'Report a breakdown',
     'Demo.Showcase.DebugLog.Error.Entry': 'Pump 2 is not answering',
-    'Demo.Showcase.DataDialogs.Title': 'Export the journal and delete all',
+    'Demo.Showcase.DataDialogs.Title': 'Data dialogs: export and delete all',
     'Demo.Showcase.DataDialogs.Export.Action': 'Export the season’s journal',
     'Demo.Showcase.DataDialogs.Delete.Action': 'Delete everything (new season)',
     'Demo.Showcase.Notifications.Title': 'Notifications',
@@ -284,22 +284,22 @@ const messages = defineMessages(
     'Demo.Showcase.CommandPalette.Title': 'Command palette',
     'Demo.Showcase.CommandPalette.Hint.Description':
       'Press {ctrl} + {key} and type a farm command: irrigate, harvest, batch 12.',
-    'Demo.Showcase.Scene3D.Title': 'A blueberry bush in 3D (React Three Fiber)',
+    'Demo.Showcase.Scene3D.Title': '3D scene (React Three Fiber): a blueberry bush',
     'Demo.Showcase.Scene3D.Loading': 'The bush is growing…',
     'Demo.Showcase.Spinner3D.Label': 'Spinning blueberry bush',
-    'Demo.Showcase.Resizable.Title': 'Resizable sections: map and ledger',
+    'Demo.Showcase.Resizable.Title': 'Resizable sections: two panes',
     'Demo.Showcase.Resizable.Description':
       'Drag the divider, use the arrow keys, or double-click it to put it back.',
     'Demo.Showcase.Resizable.Start.Label': 'Field map',
     'Demo.Showcase.Resizable.End.Label': 'Picking ledger',
-    'Demo.Showcase.Adaptive.Title': 'Adaptive performance: the picker’s phone',
-    'Demo.Showcase.LinkPreview.Title': 'Link preview: the farm stand card',
+    'Demo.Showcase.Adaptive.Title': 'Adaptive performance: an underpowered device',
+    'Demo.Showcase.LinkPreview.Title': 'Link preview: the share card',
     'Demo.Showcase.LinkPreview.Description':
-      'The card Messenger shows when someone shares the farm stand page, with the og: and twitter: tags.',
+      'The card Messenger shows when someone shares a page, with the og: and twitter: tags.',
     'Demo.Showcase.LinkPreview.Tags.Label': 'Link tags',
-    'Demo.Showcase.Scrollbars.Title': 'Themed scrollbars: the crate ledger',
+    'Demo.Showcase.Scrollbars.Title': 'Themed scrollbars: a long list',
     'Demo.Showcase.Scrollbars.Description':
-      'The crate ledger scrolls with the theme’s scrollbars, in light and in dark.',
+      'A long list scrolls with the theme’s scrollbars, in light and in dark.',
     'Demo.Showcase.Scrollbars.Item.Label': 'Crate {n}: 8 kg of blueberries',
     'Demo.Showcase.Fuzzy.Title': 'Fuzzy search: find a page',
     'Demo.Showcase.Fuzzy.Description':

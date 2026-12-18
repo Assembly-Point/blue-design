@@ -358,12 +358,7 @@ export function NotificationBell({
         ) : (
           groups.map((g) => (
             <section key={g.key} aria-label={t(GROUP_TITLE[g.key])}>
-              <h3
-                className={cx(
-                  'px-3 pt-3 pb-1 text-xs font-semibold tracking-wide uppercase',
-                  muted,
-                )}
-              >
+              <h3 className={cx('px-3 pt-3 pb-1 text-xs font-semibold tracking-wide', muted)}>
                 {t(GROUP_TITLE[g.key])}
               </h3>
               <ul>

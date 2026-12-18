@@ -76,7 +76,7 @@ export function Hierarchy({
       className={cx('flex h-full min-h-0 flex-col bg-panel', className)}
     >
       <header className="flex items-center gap-2 px-3 pt-3 pb-2">
-        <h2 className="m-0 text-xs font-semibold tracking-wider text-mute uppercase">
+        <h2 className="m-0 text-xs font-semibold tracking-wider text-mute">
           {title ?? t('Data.Tree.Hierarchy.Label')}
         </h2>
         <span className="ml-auto text-xs text-mute tabular-nums">

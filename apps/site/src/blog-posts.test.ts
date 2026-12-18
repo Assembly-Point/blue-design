@@ -28,7 +28,7 @@ describe('SITE_POSTS', () => {
   });
 });
 
-describe('the Bleuet posts', () => {
+describe('the blog posts', () => {
   const all = SITE_POSTS.flatMap((p) =>
     (['fr', 'en'] as const).flatMap((l) => [p.text[l].title, p.text[l].summary, ...p.text[l].body]),
   );
@@ -51,16 +51,17 @@ describe('the Bleuet posts', () => {
     for (const text of all) expect(text).not.toContain('—');
   });
 
-  it('quote the season numbers computed from the farm data', () => {
+  it('quote the season numbers computed from the sample farm data', () => {
     const harvest = SITE_POSTS.find((p) => p.slug === 'harvest-2026');
     expect(harvest?.text.en.summary).toContain(num(SEASON.estimatedKg, 'en'));
     expect(harvest?.text.fr.summary).toContain(num(SEASON.estimatedKg, 'fr'));
   });
 
-  it('keep Biscuit the dog in the QA post and the release notes', () => {
+  it('tag the dogfooding post and title it after the design practice, not the farm', () => {
     const qa = SITE_POSTS.find((p) => p.slug === 'why-our-dog-is-our-qa');
-    expect(qa?.text.en.body.join(' ')).toContain('Biscuit');
     expect(qa?.tags).toContain('dogfooding');
+    expect(qa?.text.en.title).toContain('Dogfooding');
+    expect(qa?.text.fr.title).toContain('Dogfooding');
   });
 });
 

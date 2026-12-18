@@ -2,7 +2,7 @@
  * PieHero.tsx: a blueberry pie that assembles itself, then bakes, in a loop.
  *
  * Where it lives: packages/three. A landing hero, and the bridge between the orchard and the pie tables
- * of the Bleuet site.
+ * of the sample data.
  * What it gives you: <PieHero /> shows a crust in a tin on a wooden board. Berries drop in one after
  * another, a woven lattice slides on strip by strip, then the dough bakes from pale to golden. The
  * timeline comes from pieBerryFall, pieLattice and pieBake in berries.ts (pure, tested).

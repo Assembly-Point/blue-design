@@ -34,7 +34,7 @@ export function SettingsRoute() {
   const { locale, setLocale } = useLocale();
   const theme = useTheme();
   const about = {
-    name: 'Bleuet',
+    name: 'Blue Design',
     version: typeof __BLUE_DESIGN_VERSION__ === 'string' ? __BLUE_DESIGN_VERSION__ : '',
     builtAt:
       typeof __BLUE_DESIGN_BUILD_TIME__ === 'string' ? __BLUE_DESIGN_BUILD_TIME__ : undefined,

@@ -66,8 +66,15 @@ export const pagesMessages = registerCatalog(
       'Site.Gallery.Doc.Usage.Label': 'Importer',
       'Site.Gallery.Doc.Done.Action': 'Terminé',
       'Site.Gallery.Index.Title': 'Composants par paquet',
-      'Site.Gallery.Section.InApp.Title': 'Dans Bleuet',
-      'Site.Gallery.Section.SeeInApp.Action': 'Voir dans l’application',
+      'Site.Gallery.Section.InApp.Title': 'Exemple en direct',
+      'Site.Gallery.Section.SeeInApp.Action': 'Ouvrir un écran d’exemple',
+      'Site.Gallery.Section.UsedIn.Label': 'Utilisé dans : {screen}',
+      'Site.Gallery.Section.Use.Title': 'Quand l’utiliser',
+      'Site.Gallery.Notes.States.Label': 'États',
+      'Site.Gallery.Notes.Keyboard.Label': 'Clavier',
+      'Site.Gallery.Notes.Mobile.Label': 'Mobile',
+      'Site.Gallery.Notes.Theming.Label': 'Thèmes',
+      'Site.Gallery.Notes.Group.Title': 'Valable pour tout le groupe',
       'Site.Gallery.Section.Loading.Label': 'Chargement de la démo de {name}',
       'Site.Gallery.Group.Ui.Title': 'Interface',
       'Site.Gallery.Group.Ui.Description':
@@ -90,31 +97,86 @@ export const pagesMessages = registerCatalog(
       'Site.Gallery.Group.Shell.Title': 'Coque',
       'Site.Gallery.Group.Shell.Description':
         'L’en-tête, les réglages et les bannières de chaque application.',
+      'Site.Gallery.Group.Ui.States':
+        'Vide, chargement, erreur et désactivé ont chacun leur apparence, avec un texte qui dit quoi faire ensuite.',
+      'Site.Gallery.Group.Ui.Keyboard':
+        'Tab entre dans le composant, Entrée ou Espace l’active, Échap le ferme. L’anneau de focus reste visible.',
+      'Site.Gallery.Group.Ui.Mobile':
+        'Cibles tactiles d’au moins 44 px. Les fenêtres montent du bas et les menus deviennent des tiroirs.',
+      'Site.Gallery.Group.Ui.Theming':
+        'Couleurs, rayons et espacements viennent des jetons --ap-*. Clair, sombre et peaux suivent sans code en plus.',
+      'Site.Gallery.Group.Data.States':
+        'Vide (message et action), chargement (squelettes), erreur (reprise) : chaque vue prévoit les trois.',
+      'Site.Gallery.Group.Data.Keyboard':
+        'Les flèches se déplacent entre lignes, cartes et nœuds. Entrée ouvre, Espace sélectionne.',
+      'Site.Gallery.Group.Data.Mobile':
+        'Les tableaux défilent à l’horizontale, le kanban montre une colonne à la fois, les sections s’empilent.',
+      'Site.Gallery.Group.Data.Theming':
+        'Teintes de statut et lignes de grille viennent des jetons. La densité (compacte ou aérée) est un réglage.',
+      'Site.Gallery.Group.Charts.States':
+        'Sans données, en chargement ou en erreur, le graphique affiche un message au même endroit, sans déplacer la page.',
+      'Site.Gallery.Group.Charts.Keyboard':
+        'Les flèches parcourent les points. Le tableau de données équivalent se lit au lecteur d’écran.',
+      'Site.Gallery.Group.Charts.Mobile':
+        'Le graphique s’adapte à la largeur de son conteneur. Le survol devient un appui.',
+      'Site.Gallery.Group.Charts.Theming':
+        'Les séries prennent leurs couleurs des jetons et suivent le clair-sombre et les peaux.',
+      'Site.Gallery.Group.Commands.States':
+        'Une recherche sans résultat le dit. Une action indisponible est grisée.',
+      'Site.Gallery.Group.Commands.Keyboard':
+        'Ctrl+K (Cmd+K sur Mac) ouvre la palette. Flèches, Entrée et Échap font le reste. Les raccourcis sont affichés.',
+      'Site.Gallery.Group.Commands.Mobile':
+        'Le clic droit devient un appui long. La recherche reste utilisable au toucher.',
+      'Site.Gallery.Group.Commands.Theming':
+        'Menus et palette utilisent les mêmes jetons de surface, de bordure et d’accent que le reste.',
+      'Site.Gallery.Group.Feedback.States':
+        'Chaque message dit où en est l’action : en cours, réussie, en échec avec reprise, ou hors ligne.',
+      'Site.Gallery.Group.Feedback.Keyboard':
+        'Les messages sont annoncés aux lecteurs d’écran sans prendre le focus. Annuler reste accessible au clavier.',
+      'Site.Gallery.Group.Feedback.Mobile': 'Les actions gardent une cible tactile de 44 px.',
+      'Site.Gallery.Group.Feedback.Theming':
+        'Les tons info, succès, avertissement et danger viennent des jetons et s’appuient aussi sur une icône et un texte.',
+      'Site.Gallery.Group.Three.States':
+        'Le chargement et l’échec du rendu ont chacun leur message.',
+      'Site.Gallery.Group.Three.Keyboard':
+        'La scène porte une étiquette pour les lecteurs d’écran et sa barre d’outils se parcourt au clavier.',
+      'Site.Gallery.Group.Three.Mobile':
+        'Le niveau de qualité baisse tout seul sur un appareil faible, et le mode économie le force.',
+      'Site.Gallery.Group.Three.Theming':
+        'Les couleurs de la scène suivent les jetons, en clair comme en sombre.',
+      'Site.Gallery.Group.Shell.States':
+        'Hors ligne et erreur ont chacun une bande ou un bloc prévu.',
+      'Site.Gallery.Group.Shell.Keyboard':
+        'La palette, le menu et les réglages se parcourent entièrement au clavier.',
+      'Site.Gallery.Group.Shell.Mobile':
+        'La navigation passe en barre du bas et en tiroir. Les fenêtres montent du bas.',
+      'Site.Gallery.Group.Shell.Theming':
+        'Thème clair, sombre ou système, peaux et filtre jaune se règlent une fois pour toute l’application.',
       'Site.Components.Lead':
-        'Chaque composant du système, décrit à gauche et au travail à droite dans Bleuet, l’outil de la Ferme Bleuet qui est fait avec lui. Allumez la loupe du design (touche X) pour voir chacun d’eux sur toutes les pages.',
+        'Chaque composant du système se décrit lui-même : à quoi il sert, quand l’utiliser, ses propriétés et ses variantes, ses états (vide, chargement, erreur, désactivé), son comportement au clavier et sur mobile, puis son thème (jetons, peaux, clair et sombre). L’exemple en direct suit la description. Les données sont fictives (une bleuetière). Allumez la loupe du design (touche X) pour voir chaque composant sur toutes les pages.',
       'Site.Elements.Lead':
-        'Le point est la seule chose qui existe. Tout le reste en est façonné : ici, une baie, une caisse, un avertissement de gel, un mot et une icône.',
+        'Le point est la seule chose qui existe. Tout le reste en est façonné : un cercle, un carré, un triangle, un texte et une icône, avec leurs états et leurs couleurs.',
       'Site.Elements.Shapes.Title': 'Les formes de base',
-      'Site.Elements.Circle.Title': 'Cercle : la baie',
+      'Site.Elements.Circle.Title': 'Cercle : état et couleur',
       'Site.Elements.Circle.Description':
-        'La première forme : un point qui mûrit du vert au bleu profond.',
-      'Site.Elements.Square.Title': 'Carré : la caisse',
+        'La première forme : un point dont la teinte suit l’état (ici, une baie qui passe du vert au bleu profond).',
+      'Site.Elements.Square.Title': 'Carré : le conteneur',
       'Site.Elements.Square.Description':
-        'Le contenu : une caisse de bleuets, un champ, une carte.',
-      'Site.Elements.Triangle.Title': 'Triangle : l’avertissement',
+        'Le contenu : une carte, un champ, un bloc (ici, une caisse de bleuets).',
+      'Site.Elements.Triangle.Title': 'Triangle : direction et alerte',
       'Site.Elements.Triangle.Description':
-        'Une direction ou une alerte : le gel arrive, le prix monte.',
-      'Site.Elements.Text.Title': 'Texte : le nom',
+        'Une direction ou une alerte (ici, le gel arrive ou le prix monte).',
+      'Site.Elements.Text.Title': 'Texte : étiquette et valeur',
       'Site.Elements.Text.Description':
-        'Les mots d’une variété, d’un champ, d’une étiquette de caisse.',
+        'Les mots d’une étiquette ou d’une valeur (ici, une variété de bleuet).',
       'Site.Elements.Text.Sample': 'Duke',
-      'Site.Elements.Icon.Title': 'Icône : le geste',
+      'Site.Elements.Icon.Title': 'Icône : un dessin par action',
       'Site.Elements.Icon.Description':
-        'Arroser, cueillir, planter, surveiller : un dessin par geste.',
+        'Un dessin par action, jamais seul sans libellé accessible (ici, arroser, cueillir, planter, surveiller).',
       'Site.Elements.Ripeness.Green': 'Verte',
       'Site.Elements.Ripeness.Pink': 'Presque mûre',
       'Site.Elements.Ripeness.Blue': 'Mûre',
-      'Site.Elements.Catalogue.Title': 'Éléments du catalogue, avec le contenu de la ferme',
+      'Site.Elements.Catalogue.Title': 'Éléments du catalogue, avec des données fictives',
       'Site.Elements.Origin.Label': 'Élément du système',
       'Site.Roadmap.Updated.Description': 'Mise à jour : {date}',
       'Site.Roadmap.Load.Error': 'La feuille de route ne s’est pas chargée.',
@@ -294,8 +356,15 @@ export const pagesMessages = registerCatalog(
       'Site.Gallery.Doc.Usage.Label': 'Import',
       'Site.Gallery.Doc.Done.Action': 'Done',
       'Site.Gallery.Index.Title': 'Components by package',
-      'Site.Gallery.Section.InApp.Title': 'In Bleuet',
-      'Site.Gallery.Section.SeeInApp.Action': 'See it in the app',
+      'Site.Gallery.Section.InApp.Title': 'Live example',
+      'Site.Gallery.Section.SeeInApp.Action': 'Open a sample screen',
+      'Site.Gallery.Section.UsedIn.Label': 'Used in: {screen}',
+      'Site.Gallery.Section.Use.Title': 'When to use it',
+      'Site.Gallery.Notes.States.Label': 'States',
+      'Site.Gallery.Notes.Keyboard.Label': 'Keyboard',
+      'Site.Gallery.Notes.Mobile.Label': 'Mobile',
+      'Site.Gallery.Notes.Theming.Label': 'Theming',
+      'Site.Gallery.Notes.Group.Title': 'Applies to the whole group',
       'Site.Gallery.Section.Loading.Label': 'Loading the {name} demo',
       'Site.Gallery.Group.Ui.Title': 'Interface',
       'Site.Gallery.Group.Ui.Description':
@@ -317,28 +386,83 @@ export const pagesMessages = registerCatalog(
         'The same scene on a strong computer or an old phone, thanks to quality tiers.',
       'Site.Gallery.Group.Shell.Title': 'Shell',
       'Site.Gallery.Group.Shell.Description': 'The header, settings and banners of every app.',
+      'Site.Gallery.Group.Ui.States':
+        'Empty, loading, error and disabled each have their own look, with text that says what to do next.',
+      'Site.Gallery.Group.Ui.Keyboard':
+        'Tab enters the component, Enter or Space activates it, Esc closes it. The focus ring stays visible.',
+      'Site.Gallery.Group.Ui.Mobile':
+        'Touch targets of at least 44 px. Dialogs rise from the bottom and menus become drawers.',
+      'Site.Gallery.Group.Ui.Theming':
+        'Colours, radii and spacing come from the --ap-* tokens. Light, dark and skins follow with no extra code.',
+      'Site.Gallery.Group.Data.States':
+        'Empty (message and action), loading (skeletons), error (retry): every view plans all three.',
+      'Site.Gallery.Group.Data.Keyboard':
+        'Arrow keys move between rows, cards and nodes. Enter opens, Space selects.',
+      'Site.Gallery.Group.Data.Mobile':
+        'Tables scroll sideways, the kanban shows one column at a time, sections stack.',
+      'Site.Gallery.Group.Data.Theming':
+        'Status hues and grid lines come from the tokens. Density (compact or roomy) is a setting.',
+      'Site.Gallery.Group.Charts.States':
+        'With no data, while loading or on error, the chart shows a message in the same place without moving the page.',
+      'Site.Gallery.Group.Charts.Keyboard':
+        'Arrow keys walk the points. The equivalent data table reads well in a screen reader.',
+      'Site.Gallery.Group.Charts.Mobile':
+        'The chart fits the width of its container. Hover becomes a tap.',
+      'Site.Gallery.Group.Charts.Theming':
+        'Series take their colours from the tokens and follow light and dark and skins.',
+      'Site.Gallery.Group.Commands.States':
+        'A search with no result says so. An unavailable action is greyed out.',
+      'Site.Gallery.Group.Commands.Keyboard':
+        'Ctrl+K (Cmd+K on Mac) opens the palette. Arrows, Enter and Esc do the rest. Shortcuts are shown.',
+      'Site.Gallery.Group.Commands.Mobile':
+        'Right-click becomes a long press. Search stays usable by touch.',
+      'Site.Gallery.Group.Commands.Theming':
+        'Menus and palette use the same surface, border and accent tokens as everything else.',
+      'Site.Gallery.Group.Feedback.States':
+        'Every message says where the action stands: running, done, failed with retry, or offline.',
+      'Site.Gallery.Group.Feedback.Keyboard':
+        'Messages are announced to screen readers without taking focus. Undo stays reachable by keyboard.',
+      'Site.Gallery.Group.Feedback.Mobile': 'Actions keep a 44 px touch target.',
+      'Site.Gallery.Group.Feedback.Theming':
+        'The info, success, warning and danger tones come from the tokens and also rely on an icon and text.',
+      'Site.Gallery.Group.Three.States': 'Loading and a failed render each have their own message.',
+      'Site.Gallery.Group.Three.Keyboard':
+        'The scene carries a label for screen readers and its toolbar works by keyboard.',
+      'Site.Gallery.Group.Three.Mobile':
+        'The quality tier drops by itself on a weak device, and economy mode forces it.',
+      'Site.Gallery.Group.Three.Theming': 'Scene colours follow the tokens, in light and in dark.',
+      'Site.Gallery.Group.Shell.States': 'Offline and error each have a planned strip or block.',
+      'Site.Gallery.Group.Shell.Keyboard':
+        'The palette, the menu and the settings can be used entirely by keyboard.',
+      'Site.Gallery.Group.Shell.Mobile':
+        'Navigation becomes a bottom bar and a drawer. Dialogs rise from the bottom.',
+      'Site.Gallery.Group.Shell.Theming':
+        'Light, dark or system theme, skins and the yellow filter are set once for the whole app.',
       'Site.Components.Lead':
-        'Every component of the system, described on the left and at work on the right inside Bleuet, the Ferme Bleuet tool that is built with it. Turn on the design lens (key X) to see each one on every page.',
+        'Every component of the system describes itself: what it is for, when to use it, its props and variants, its states (empty, loading, error, disabled), its keyboard and mobile behaviour, then its theming (tokens, skins, light and dark). The live example follows the description. The data is fictional (a blueberry farm). Turn on the design lens (key X) to see each component on every page.',
       'Site.Elements.Lead':
-        'The point is the only thing that exists. Everything else is shaped from it: here, a berry, a crate, a frost warning, a word and an icon.',
+        'The point is the only thing that exists. Everything else is shaped from it: a circle, a square, a triangle, a text and an icon, with their states and colours.',
       'Site.Elements.Shapes.Title': 'The basic shapes',
-      'Site.Elements.Circle.Title': 'Circle: the berry',
+      'Site.Elements.Circle.Title': 'Circle: state and colour',
       'Site.Elements.Circle.Description':
-        'The first shape: a point that ripens from green to deep blue.',
-      'Site.Elements.Square.Title': 'Square: the crate',
-      'Site.Elements.Square.Description': 'The content: a crate of blueberries, a field, a card.',
-      'Site.Elements.Triangle.Title': 'Triangle: the warning',
+        'The first shape: a point whose hue follows its state (here, a berry going from green to deep blue).',
+      'Site.Elements.Square.Title': 'Square: the container',
+      'Site.Elements.Square.Description':
+        'The content: a card, a field, a block (here, a crate of blueberries).',
+      'Site.Elements.Triangle.Title': 'Triangle: direction and alert',
       'Site.Elements.Triangle.Description':
-        'A direction or an alert: frost is coming, the price is rising.',
-      'Site.Elements.Text.Title': 'Text: the name',
-      'Site.Elements.Text.Description': 'The words of a variety, a field, a crate label.',
+        'A direction or an alert (here, frost is coming or the price is rising).',
+      'Site.Elements.Text.Title': 'Text: label and value',
+      'Site.Elements.Text.Description':
+        'The words of a label or a value (here, a blueberry variety).',
       'Site.Elements.Text.Sample': 'Duke',
-      'Site.Elements.Icon.Title': 'Icon: the gesture',
-      'Site.Elements.Icon.Description': 'Water, pick, plant, watch: one drawing per gesture.',
+      'Site.Elements.Icon.Title': 'Icon: one drawing per action',
+      'Site.Elements.Icon.Description':
+        'One drawing per action, never alone without an accessible label (here, water, pick, plant, watch).',
       'Site.Elements.Ripeness.Green': 'Green',
       'Site.Elements.Ripeness.Pink': 'Nearly ripe',
       'Site.Elements.Ripeness.Blue': 'Ripe',
-      'Site.Elements.Catalogue.Title': 'Catalogue elements, with the farm’s own content',
+      'Site.Elements.Catalogue.Title': 'Catalogue elements, with sample data',
       'Site.Elements.Origin.Label': 'System element',
       'Site.Roadmap.Updated.Description': 'Updated {date}',
       'Site.Roadmap.Load.Error': 'The roadmap did not load.',

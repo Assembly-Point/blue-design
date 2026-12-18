@@ -1,5 +1,5 @@
 /**
- * PieLog.tsx: the bake log and the market orders, two more DataTable ledgers of Ferme Bleuet.
+ * PieLog.tsx: the bake log and the market orders, two more DataTable ledgers (blueberry farm sample data).
  *
  * Where it lives: apps/site/src/demo, composed by PieTables. The log groups by result, oven or pie; the order
  * quantities are editable and the totals and "still to collect" follow.

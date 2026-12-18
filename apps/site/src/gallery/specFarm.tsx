@@ -1,11 +1,11 @@
 /**
- * specFarm.tsx: the farm's own words for the starter elements of the spec catalogue.
+ * specFarm.tsx: the sample data (a blueberry farm) shown in the starter elements of the spec catalogue.
  *
  * Where it lives: apps/site/src/gallery, read by SpecCatalog.tsx on the Elements page.
- * Problem: the spec variants render with placeholder text ("Button", "Label"); the page must show a real
- * Bleuet screen instead, without touching packages/specs.
+ * Problem: the spec variants render with placeholder text ("Button", "Label"); the page must show realistic
+ * sample data instead, without touching packages/specs.
  * What it does: per spec id, the props that replace the placeholder words, the children for container
- * elements, a line about where the element works in the tool, and the app page that shows it.
+ * elements, a caption of the sample data, and the sample screen that uses the element.
  */
 import type { ReactNode } from 'react';
 import type { Text } from '../farm/domain';
@@ -36,7 +36,7 @@ export const SPEC_FARM: Record<string, SpecFarm> = {
       </p>
     ),
     where: {
-      fr: 'La carte d’un champ sur le tableau de bord.',
+      fr: 'Une carte de champ sur le tableau de bord.',
       en: 'A field card on the dashboard.',
     },
     app: '/',
@@ -46,24 +46,24 @@ export const SPEC_FARM: Record<string, SpecFarm> = {
       text: x('Bleuet Duke, 11 brix, mûr tôt.', 'Duke blueberry, 11 brix, ripens early.'),
     }),
     where: {
-      fr: 'Les noms de variétés et les notes de champ.',
-      en: 'Variety names and field notes.',
+      fr: 'Un nom de variété et une note de champ.',
+      en: 'A variety name and a field note.',
     },
     app: '/app/journal',
   },
   button: {
     props: (x) => ({ label: x('Arroser les buissons', 'Water the bushes') }),
-    where: { fr: 'Chaque geste de la ferme.', en: 'Every farm gesture.' },
+    where: { fr: 'Une action : arroser les buissons.', en: 'An action: water the bushes.' },
     app: '/app/operations',
   },
   input: {
     props: (x) => ({ label: x('pH du sol', 'Soil pH'), placeholder: x('ex. 4,8', 'e.g. 4.8') }),
-    where: { fr: 'Les mesures notées au champ.', en: 'Measurements noted in the field.' },
+    where: { fr: 'Une mesure saisie au champ.', en: 'A measurement typed in the field.' },
     app: '/app/devices',
   },
   image: {
     props: (x) => ({ src: BERRY_SVG, alt: x('Trois bleuets mûrs', 'Three ripe blueberries') }),
-    where: { fr: 'Les photos du lot avant l’expédition.', en: 'The batch photos before shipping.' },
+    where: { fr: 'Une photo de lot avant l’expédition.', en: 'A batch photo before shipping.' },
     app: '/app/grading',
   },
   stack: {
@@ -88,29 +88,35 @@ export const SPEC_FARM: Record<string, SpecFarm> = {
     app: '/app/kitchen',
   },
   icon: {
-    props: (x) => ({ name: 'heart', label: x('On aime nos baies', 'We love our berries') }),
+    props: (x) => ({ name: 'heart', label: x('J’aime cette baie', 'I like this berry') }),
     where: {
-      fr: 'Les gestes et les états : cueillir, aimer, surveiller.',
-      en: 'Gestures and states: pick, love, watch.',
+      fr: 'Une action ou un état : cueillir, aimer, surveiller.',
+      en: 'An action or a state: pick, like, watch.',
     },
     app: '/app/operations',
   },
   circle: {
     props: () => ({}),
     where: {
-      fr: 'Une baie, du vert au bleu : la maturité d’un champ.',
-      en: 'A berry, green to blue: a field’s ripeness.',
+      fr: 'Un état en couleur, du vert au bleu (ici, la maturité d’un champ).',
+      en: 'A state shown in colour, green to blue (here, a field’s ripeness).',
     },
     app: '/',
   },
   square: {
     props: () => ({}),
-    where: { fr: 'Une caisse de bleuets sur la carte.', en: 'A crate of blueberries on the map.' },
+    where: {
+      fr: 'Un bloc de contenu sur la carte (ici, une caisse).',
+      en: 'A content block on the map (here, a crate).',
+    },
     app: '/app/orchard',
   },
   triangle: {
     props: () => ({}),
-    where: { fr: 'Le marqueur d’un gel qui s’en vient.', en: 'The marker of a frost on its way.' },
+    where: {
+      fr: 'Un marqueur d’alerte (ici, un gel annoncé).',
+      en: 'An alert marker (here, a frost warning).',
+    },
     app: '/',
   },
 };

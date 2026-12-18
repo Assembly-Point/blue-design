@@ -264,7 +264,7 @@ export const siteMessages = registerCatalog(
       'Site.Changelog.Empty': 'Aucun changement pour le moment.',
       'Site.Blog.Title': 'Blogue',
       'Site.Blog.Description':
-        'Notes de version de Bleuet et notes de champ de la ferme, du plus récent au plus ancien.',
+        'Notes de version et textes sur le flux de travail du design, du plus récent au plus ancien.',
       'Site.Catalogue.Title': 'Catalogue généré',
       'Site.Catalogue.Json.Label': 'components.json',
       'Site.Catalogue.Props.Title': 'Propriétés',
@@ -310,7 +310,7 @@ export const siteMessages = registerCatalog(
       'Site.Nav.Help.Label': 'Aide',
       'Site.Nav.Settings.Label': 'Réglages',
       'Site.Back.Action': 'Retour',
-      'Site.About.Title': 'À propos de Bleuet',
+      'Site.About.Title': 'À propos de Blue Design',
       'Site.About.Description':
         'La ferme, l’équipe et l’outil : qui cultive, qui construit, et sur quoi tout repose.',
       'Site.About.Card.Credits.Title': 'Crédits',
@@ -322,13 +322,13 @@ export const siteMessages = registerCatalog(
       'Site.About.Card.Licenses.Description': 'L’état de la licence et les avis des tiers.',
       'Site.About.Credits.Title': 'Crédits',
       'Site.About.Credits.Description':
-        'L’équipe de la ferme, les outils et les ressources qui font Bleuet.',
+        'L’équipe, les outils et les ressources qui font Blue Design.',
       'Site.About.Credits.Design.Title': 'Conception et direction',
       'Site.About.Credits.Built.Title': 'Construit avec',
       'Site.About.Brand.Title': 'Marque',
       'Site.About.Brand.Description':
-        'Bleuet est fait avec Blue Design : le symbole est un cercle, le point. Les couleurs viennent des jetons de thème, donc elles suivent le mode clair, le mode sombre et l’habillage choisi.',
-      'Site.About.Brand.Name': 'Bleuet',
+        'Le symbole de Blue Design est un cercle, le point. Les couleurs viennent des jetons de thème, donc elles suivent le mode clair, le mode sombre et l’habillage choisi.',
+      'Site.About.Brand.Name': 'Blue Design',
       'Site.About.Brand.Subtitle': 'Fait avec Blue Design',
       'Site.About.Brand.Colours.Title': 'Couleurs',
       'Site.About.Brand.Download.Action': 'Télécharger le symbole (SVG)',
@@ -350,9 +350,9 @@ export const siteMessages = registerCatalog(
       'Site.About.Brand.Swatch.Panel.Label': 'Panneau',
       'Site.About.Licenses.Title': 'Licences',
       'Site.About.Licenses.Description':
-        'La licence de Bleuet et de Blue Design, et les avis des paquets livrés.',
+        'La licence de Blue Design, et les avis des paquets livrés.',
       'Site.About.Licenses.Empty':
-        'Bleuet et Blue Design n’ont pas encore de licence publiée. Tant qu’il n’y en a pas, tous les droits sont réservés à leur auteur.',
+        'Blue Design n’a pas encore de licence publiée. Tant qu’il n’y en a pas, tous les droits sont réservés à leur auteur.',
       'Site.About.Licenses.Third.Title': 'Avis des tiers',
       'Site.About.Licenses.Third.Description':
         'Chaque dépendance garde sa propre licence. La liste complète est dans le fichier de verrouillage et dans le dossier de chaque paquet.',
@@ -362,12 +362,12 @@ export const siteMessages = registerCatalog(
       'Site.Wiki.Guides.Title': 'Guides',
       'Site.Docs.Title': 'Documentation pour développeurs',
       'Site.Docs.Description':
-        'Les jetons, l’architecture, l’API et la façon de livrer un changement, pour qui construit Bleuet ou un outil de plus avec Blue Design.',
+        'Les jetons, l’architecture, l’API et la façon de livrer un changement, pour qui construit une application de plus avec Blue Design.',
       'Site.Docs.Topics.Title': 'Sujets',
       'Site.Docs.Api.Label': 'Référence interactive de l’API :',
-      'Site.Onboarding.Welcome.Title': 'Bienvenue à la Ferme Bleuet',
+      'Site.Onboarding.Welcome.Title': 'Bienvenue dans Blue Design',
       'Site.Onboarding.Welcome.Body':
-        'Bleuet suit vos champs, vos cueillettes et vos tartes. Choisissez d’abord la langue.',
+        'Des composants qui s’expliquent d’eux-mêmes. Choisissez d’abord la langue.',
       'Site.Onboarding.Theme.Title': 'Choisissez un thème',
       'Site.Onboarding.Theme.Body':
         'Clair pour le plein soleil au champ, sombre pour la grange le soir. Vous pourrez le changer en tout temps.',
@@ -651,7 +651,7 @@ export const siteMessages = registerCatalog(
       'Site.Changelog.Description': 'Every change you would notice, newest first.',
       'Site.Changelog.Empty': 'No changes yet.',
       'Site.Blog.Title': 'Blog',
-      'Site.Blog.Description': 'Bleuet release notes and field notes from the farm, newest first.',
+      'Site.Blog.Description': 'Release notes and design workflow write-ups, newest first.',
       'Site.Catalogue.Title': 'Generated catalogue',
       'Site.Catalogue.Json.Label': 'components.json',
       'Site.Catalogue.Props.Title': 'Props',
@@ -697,7 +697,7 @@ export const siteMessages = registerCatalog(
       'Site.Nav.Help.Label': 'Help',
       'Site.Nav.Settings.Label': 'Settings',
       'Site.Back.Action': 'Back',
-      'Site.About.Title': 'About Bleuet',
+      'Site.About.Title': 'About Blue Design',
       'Site.About.Description':
         'The farm, the team and the tool: who grows, who builds, and what it all rests on.',
       'Site.About.Card.Credits.Title': 'Credits',
@@ -707,13 +707,13 @@ export const siteMessages = registerCatalog(
       'Site.About.Card.Licenses.Title': 'Licences',
       'Site.About.Card.Licenses.Description': 'The licence status and third-party notices.',
       'Site.About.Credits.Title': 'Credits',
-      'Site.About.Credits.Description': 'The farm crew, the tools and the assets that make Bleuet.',
+      'Site.About.Credits.Description': 'The team, the tools and the assets that make Blue Design.',
       'Site.About.Credits.Design.Title': 'Design and direction',
       'Site.About.Credits.Built.Title': 'Built with',
       'Site.About.Brand.Title': 'Brand',
       'Site.About.Brand.Description':
-        'Bleuet is made with Blue Design: the mark is a circle, the point. Colours come from the theme tokens, so they follow light, dark and the skin you pick.',
-      'Site.About.Brand.Name': 'Bleuet',
+        'The Blue Design mark is a circle, the point. Colours come from the theme tokens, so they follow light, dark and the skin you pick.',
+      'Site.About.Brand.Name': 'Blue Design',
       'Site.About.Brand.Subtitle': 'Made with Blue Design',
       'Site.About.Brand.Colours.Title': 'Colours',
       'Site.About.Brand.Download.Action': 'Download the mark (SVG)',
@@ -734,9 +734,9 @@ export const siteMessages = registerCatalog(
       'Site.About.Brand.Swatch.Panel.Label': 'Panel',
       'Site.About.Licenses.Title': 'Licences',
       'Site.About.Licenses.Description':
-        'The licence of Bleuet and Blue Design, and the notices of the packages shipped.',
+        'The licence of Blue Design, and the notices of the packages shipped.',
       'Site.About.Licenses.Empty':
-        'Bleuet and Blue Design do not have a published licence yet. Until one is chosen, all rights are reserved by their author.',
+        'Blue Design does not have a published licence yet. Until one is chosen, all rights are reserved by their author.',
       'Site.About.Licenses.Third.Title': 'Third-party notices',
       'Site.About.Licenses.Third.Description':
         'Each dependency keeps its own licence. The full list is in the lockfile and in each package folder.',
@@ -746,12 +746,12 @@ export const siteMessages = registerCatalog(
       'Site.Wiki.Guides.Title': 'Guides',
       'Site.Docs.Title': 'Developer docs',
       'Site.Docs.Description':
-        'Tokens, architecture, the API and how to ship a change, for whoever builds Bleuet or one more tool with Blue Design.',
+        'Tokens, architecture, the API and how to ship a change, for whoever builds one more app with Blue Design.',
       'Site.Docs.Topics.Title': 'Topics',
       'Site.Docs.Api.Label': 'Interactive API reference:',
-      'Site.Onboarding.Welcome.Title': 'Welcome to Ferme Bleuet',
+      'Site.Onboarding.Welcome.Title': 'Welcome to Blue Design',
       'Site.Onboarding.Welcome.Body':
-        'Bleuet keeps track of your fields, your picking and your pies. Start by choosing the language.',
+        'Components that explain themselves. Start by choosing the language.',
       'Site.Onboarding.Theme.Title': 'Pick a theme',
       'Site.Onboarding.Theme.Body':
         'Light for full sun in the field, dark for the barn at night. You can change it at any time.',

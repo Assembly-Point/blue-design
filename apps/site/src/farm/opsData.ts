@@ -2,8 +2,9 @@
  * opsData.ts: the farm's equipment, incidents and settings history, the sample data of the Status and History pages.
  *
  * Where it lives: apps/site/src/farm. Read by Status.tsx, IncidentHistory.tsx and History.tsx.
- * Problem: those pages were written for a software product (services, outages). In Ferme Bleuet the things that
- * break are sensors, irrigation pumps, the frost alarm, the packing-shed scale, the ovens and the bird nets.
+ * Problem: those pages were written for a software product (services, outages). The sample data has to give
+ * them something to show, so the things that break are sensors, irrigation pumps, the frost alarm, the
+ * packing-shed scale, the ovens and the bird nets of the fictional blueberry farm.
  * What it does: one list of equipment with its state, a list of past incidents ("starlings breached the north
  * nets"), and a seed of changes to farm settings for the History page. Text is a {fr, en} pair (see domain.ts).
  * Gotcha: demo data, fixed dates in July 2026 so screenshots and tests never change. The History seed is only

@@ -7,7 +7,7 @@ import { useCommsT } from './catalog.comms';
 import { BRANCHES, COMMITS, fieldOf, forBranch, PULLS, type PullState } from './plantingLog';
 import { RowMap } from './RowMap';
 
-// The planting log of Ferme Bleuet told as a git repository: one branch per field, a commit per planting,
+// The planting log (blueberry farm sample data) told as a version history: one branch per field, a commit per planting,
 // a pull request for the big changes, and a row map for the diff. Sample data only.
 
 type Tab = 'commits' | 'pulls';

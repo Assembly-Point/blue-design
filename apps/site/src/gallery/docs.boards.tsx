@@ -245,6 +245,10 @@ export const BOARD_DOCS = [
       fr: 'Un tableau de colonnes où l’on glisse des cartes. Sur téléphone, une colonne à la fois.',
       en: 'A board of columns where you drag cards. On a phone, one column at a time.',
     },
+    use: {
+      fr: 'Pour suivre des éléments qui changent d’étape (à faire, en cours, fini). Pour un simple classement, préférez une liste triée.',
+      en: 'To follow items that move through stages (to do, doing, done). For a plain ranking, prefer a sorted list.',
+    },
     props: [
       ['items', 'BoardItem[]'],
       ['columns', 'KanbanColumn[]'],
@@ -255,8 +259,8 @@ export const BOARD_DOCS = [
     states: ['empty'],
     app: '/app/kitchen',
     where: {
-      fr: 'Le tableau de la ferme. Une carte s’occupe de la santé de Biscuit.',
-      en: 'The farm board. One card looks after Biscuit’s health.',
+      fr: 'Les tâches de la ferme, en colonnes.',
+      en: 'The farm’s tasks, in columns.',
     },
     Demo: KanbanDemo,
   }),
@@ -267,6 +271,10 @@ export const BOARD_DOCS = [
     what: {
       fr: 'Un calendrier mensuel qui affiche des éléments datés, avec départ de semaine et langue.',
       en: 'A month calendar that shows dated items, with week start and language.',
+    },
+    use: {
+      fr: 'Pour placer des éléments sur des dates précises. Pour des durées qui se chevauchent, utilisez Gantt.',
+      en: 'To place items on exact dates. For overlapping durations, use Gantt.',
     },
     props: [
       ['items', 'BoardItem[]'],
@@ -291,6 +299,10 @@ export const BOARD_DOCS = [
       fr: 'Des barres sur une ligne du temps, déplaçables à la souris et au clavier.',
       en: 'Bars on a timeline, movable with the mouse and the keyboard.',
     },
+    use: {
+      fr: 'Pour planifier des tâches qui ont une durée et des dépendances. Pour des événements ponctuels, utilisez Calendar.',
+      en: 'To plan tasks that have a duration and dependencies. For one-off events, use Calendar.',
+    },
     props: [
       ['tasks', 'GanttTask[]'],
       ['labels', 'GanttLabels'],
@@ -314,6 +326,10 @@ export const BOARD_DOCS = [
       fr: 'Une carte d’idées mise en page toute seule, à partir d’une liste de nœuds et de parents.',
       en: 'A mind map laid out by itself from a list of nodes and parents.',
     },
+    use: {
+      fr: 'Pour explorer ou présenter des idées reliées. Pour des données qui doivent se trier ou se filtrer, utilisez DataTable.',
+      en: 'To explore or present linked ideas. For data that must be sorted or filtered, use DataTable.',
+    },
     props: [
       ['nodes', 'MindNode[]'],
       ['selectedId', 'string'],
@@ -334,6 +350,10 @@ export const BOARD_DOCS = [
     what: {
       fr: 'Un arbre pliable, avec glisser-déposer, renommage et sélection.',
       en: 'A collapsible tree with drag and drop, rename and selection.',
+    },
+    use: {
+      fr: 'Pour une hiérarchie profonde qu’on parcourt et réorganise. Pour une liste à un seul niveau, utilisez Hierarchy.',
+      en: 'For a deep hierarchy that people browse and reorganise. For a single level, use Hierarchy.',
     },
     props: [
       ['nodes', 'TreeNode[]'],
@@ -359,6 +379,10 @@ export const BOARD_DOCS = [
       fr: 'Une liste plate d’objets avec icône, couleur et étiquette, comme le panneau d’une scène.',
       en: 'A flat list of objects with icon, colour and tag, like a scene panel.',
     },
+    use: {
+      fr: 'Pour lister les objets d’une scène ou d’un document, un niveau à la fois, avec icône et couleur.',
+      en: 'To list the objects of a scene or document, one level at a time, with an icon and a colour.',
+    },
     props: [
       ['items', 'HierarchyRow[]'],
       ['selectedId', 'string | null'],
@@ -379,6 +403,10 @@ export const BOARD_DOCS = [
     what: {
       fr: 'Un panneau de propriétés construit à partir d’un schéma : texte, curseur, case, liste, couleur, date.',
       en: 'A properties panel built from a schema: text, slider, checkbox, list, colour, date.',
+    },
+    use: {
+      fr: 'Pour modifier les propriétés de l’élément sélectionné sans quitter la vue. Pour un formulaire à remplir en entier, utilisez des champs.',
+      en: 'To edit the properties of the selected item without leaving the view. For a form to fill in completely, use fields.',
     },
     props: [
       ['sections', 'SectionSpec[]'],
@@ -404,6 +432,10 @@ export const BOARD_DOCS = [
       fr: 'Un document riche avec titre, gras, italique, titres et enregistrement automatique.',
       en: 'A rich document with title, bold, italic, headings and autosave.',
     },
+    use: {
+      fr: 'Pour des textes longs qu’on écrit et garde (notes, journaux). Pour une note d’une ligne, utilisez Textarea.',
+      en: 'For long texts that people write and keep (notes, journals). For a one-line note, use Textarea.',
+    },
     props: [
       ['store', 'KeyValueStore'],
       ['storeKey', 'string'],
@@ -414,8 +446,8 @@ export const BOARD_DOCS = [
     states: ['empty'],
     app: '/app/journal',
     where: {
-      fr: 'Le journal de champ, écrit à la main chaque soir.',
-      en: 'The field journal, written by hand every evening.',
+      fr: 'Le journal de champ.',
+      en: 'The field journal.',
     },
     Demo: DocumentsDemo,
   }),
@@ -425,6 +457,10 @@ export const BOARD_DOCS = [
     what: {
       fr: 'Le réglage d’un dossier surveillé : intervalle, analyse immédiate, progression et résultat.',
       en: 'The settings of a watched folder: interval, scan now, progress and result.',
+    },
+    use: {
+      fr: 'Pour lancer une analyse automatique sur un dossier, à intervalle fixe ou sur demande.',
+      en: 'To run an automatic analysis on a folder, at a fixed interval or on demand.',
     },
     props: [
       ['path', 'string'],

@@ -1,5 +1,5 @@
 /**
- * PieTables.tsx: the pie ledgers of Ferme Bleuet, shown with the DataTable component.
+ * PieTables.tsx: the pie ledgers (blueberry farm sample data), shown with the DataTable component.
  *
  * Where it lives: apps/site/src/demo, composed by DataDemo. Four tables tell one story: the recipes (with
  * margin and season totals), what a classic pie costs to make, the bake log and the market orders.

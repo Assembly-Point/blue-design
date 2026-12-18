@@ -19,6 +19,16 @@ describe('component documentation registry', () => {
     }
   });
 
+  it('says when to use every component, in both languages, without naming the product', () => {
+    for (const d of DOCS) {
+      expect(d.use?.fr.length, d.name).toBeGreaterThan(10);
+      expect(d.use?.en.length, d.name).toBeGreaterThan(10);
+      for (const text of [d.what, d.where, d.use ?? { fr: '', en: '' }]) {
+        expect(`${text.fr} ${text.en}`, d.name).not.toMatch(/Bleuet\b/);
+      }
+    }
+  });
+
   it('sends the app link to a route under /design', () => {
     for (const d of DOCS) expect(d.app.startsWith('/'), d.name).toBe(true);
   });
