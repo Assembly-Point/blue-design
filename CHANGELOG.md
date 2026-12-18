@@ -33,6 +33,8 @@
 
 - While the site is being deployed, the footer shows a running-job pill with a progress bar; a click lists the jobs. The pill is hidden when nothing runs.
   fr: Pendant la mise en ligne du site, le pied de page affiche une pastille de tâches avec une barre de progression; un clic liste les tâches. La pastille est absente quand rien ne tourne.
+- The image viewer toolbar wraps onto several rows on a phone instead of scrolling sideways, and its buttons are 44 px targets. The demo detection boxes now sit on the bee and the leaf spots of their own photos.
+  fr: La barre d’outils de la visionneuse passe à la ligne sur téléphone au lieu de défiler de côté, et ses boutons font 44 px. Les cadres de détection de la démo sont maintenant posés sur l’abeille et les taches de la feuille de leur propre photo.
 - On a phone, a grouped table keeps each group's label and count in view when the table scrolls sideways.
   fr: Sur téléphone, un tableau groupé garde le nom de chaque groupe et son compte visibles quand le tableau défile latéralement.
 
