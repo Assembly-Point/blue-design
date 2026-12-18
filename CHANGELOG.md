@@ -1,5 +1,7 @@
 # Changelog
 
+- The new page picker offers a Card Studio page: a template list, a preview, and width, height, depth and angle fields in millimetres.
+  fr: Le choix de nouvelle page propose une page Card Studio : une liste de modèles, un aperçu et des champs de largeur, hauteur, profondeur et angle en millimètres.
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
 - The chess page highlights only the moves the rules allow for a selected piece.
