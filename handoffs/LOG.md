@@ -52,3 +52,4 @@
 - 2026-12-18 claude: all sounds moved into the Table de sons as square pads; Essayez keeps only the mixer: apps/site/src/Audio.tsx, CHANGELOG.md
 2026-12-18 claude: warning banner on /particles when the device prefers reduced motion; new useReducedMotion hook (packages/ui/src/useReducedMotion.ts, apps/site/src/MotionRequiredBanner.tsx, Particles.tsx, catalog.landing.ts)
 2026-12-18 claude: useReducedMotion lives only in packages/ui now; packages/three imports it from there (one source of truth, check-exports flagged the duplicate); packages/three/{package.json,src/hooks.ts,src/Scene.tsx}, package-lock.json
+2026-12-18 impl-68: tests for packages/commands domActions and useHistory, commands functions coverage 52.75 to 59.13 so the CI gate passes again; packages/commands/src/domActions.test.tsx, packages/commands/src/useHistory.test.tsx, handoffs/LOG.md
