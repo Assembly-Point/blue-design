@@ -27,6 +27,9 @@
 
 - French: the Audio page describes the sound buses and events in French (names of code events stay as they are).
   fr: La page Audio décrit maintenant en français les bus et les événements sonores (les noms d’événements du code restent tels quels).
+- Labels can be previewed at their printed size, with a Print button and an empty state.
+  fr: Les étiquettes s'aperçoivent maintenant à leur taille d'impression, avec un bouton Imprimer et un état vide.
+
 - The footer now floats over the bottom of every page with a details panel (version, build time, commit, connection and each health check) and clickable version and status. Pages no longer scroll into empty space sideways, and the component catalogue no longer stretches past the screen.
   fr: Le pied de page flotte maintenant en bas de chaque page avec un panneau de détails (version, date de compilation, révision, connexion et chaque vérification) et des éléments cliquables. Les pages ne défilent plus vers un espace vide sur le côté, et le catalogue des composants ne dépasse plus l'écran.
 - French: the Shell and feedback labels Today, Just now and Delete confirmations use typographic apostrophes and Québec spacing; the page titles of the home page, Tests, Brand, Credits and Licenses are now in French.
