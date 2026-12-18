@@ -2,6 +2,8 @@
 
 - Skeleton placeholders for grids of tiles, forms and detail pages are ready for views that load those shapes.
   fr: Des squelettes de chargement pour les grilles de vignettes, les formulaires et les pages de détail sont disponibles pour les vues qui chargent ces mises en page.
+- Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
+  fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
 - The chess page highlights only the moves the rules allow for a selected piece.
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
 
