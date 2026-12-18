@@ -29,6 +29,8 @@ export const fieldMessages = registerCatalog(
       'Demo.Picking.Network.Online.Label': 'En ligne',
       'Demo.Picking.Network.Offline.Label': 'Hors ligne',
       'Demo.Picking.Refresh.Action': 'Synchroniser',
+      'Demo.Picking.Error.Server': 'Le serveur a répondu {status}',
+      'Demo.Picking.Error.Network': 'Réseau injoignable',
       'Demo.Picking.Queue.Count':
         '{n, plural, one {# changement en file} other {# changements en file}}',
       'Demo.Picking.Synced.Label': 'synchronisé à {time}',
@@ -133,6 +135,8 @@ export const fieldMessages = registerCatalog(
       'Demo.Picking.Network.Online.Label': 'Online',
       'Demo.Picking.Network.Offline.Label': 'Offline',
       'Demo.Picking.Refresh.Action': 'Sync',
+      'Demo.Picking.Error.Server': 'Server answered {status}',
+      'Demo.Picking.Error.Network': 'Network unreachable',
       'Demo.Picking.Queue.Count': '{n, plural, one {# change queued} other {# changes queued}}',
       'Demo.Picking.Synced.Label': 'synced {time}',
       'Demo.Picking.Add.Item.Label': 'Row to pick',
