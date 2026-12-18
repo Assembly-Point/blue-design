@@ -60,6 +60,7 @@ export const ROUTES = {
     'demo/camera',
     'demo/chess-board',
     'demo/pager',
+    'demo/progress',
     'demo/lightbox',
     'demo/image-viewer',
     'demo/graph',
