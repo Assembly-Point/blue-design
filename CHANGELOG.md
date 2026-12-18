@@ -17,6 +17,7 @@
 - The design system is now called Blue Design, everywhere in the wiki, demo, builder, link previews and docs.
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
+
 - The mouse wheel zooms the graph demo, no Ctrl key needed; Ctrl+wheel and pinch still work.
   fr: La molette de la souris zoome dans la démo de graphe, sans besoin de la touche Ctrl; Ctrl+molette et le pincement fonctionnent toujours.
 
