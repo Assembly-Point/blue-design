@@ -10,6 +10,7 @@
  * Gotcha: this file only re-exports, so importing it has no side effects.
  */
 export * from './AssistantUI';
+export * from './composerKeys';
 export * from './fake';
 export * from './http-provider';
 export * from './persist';

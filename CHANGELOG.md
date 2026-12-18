@@ -1,5 +1,8 @@
 # Changelog
 
+- The graph's Assistant tab now answers: type a prompt and press Enter. "Problems" selects the first node with a problem, "Tidy" tidies the graph, "Run" runs it, "Undo" undoes the last change, and "History" opens the history. Words in French or English work, ArrowUp recalls your last prompts, and an unknown prompt lists what it can do.
+  fr: L’onglet Assistant du graphe répond maintenant : tapez une demande et appuyez sur Entrée. « Problèmes » sélectionne le premier nœud en défaut, « Ranger » range le graphe, « Lancer » le lance, « Annuler » annule la dernière modification et « Historique » ouvre l’historique. Les mots en français ou en anglais fonctionnent, la flèche Haut rappelle vos dernières demandes, et une demande inconnue énumère ce que l’assistant sait faire.
+
 - Kanban: pressing M on a focused card opens a column picker (the current column is greyed out). A move by keys, drag or buttons can be undone in one step, and screen readers hear where the card went.
   fr: Tableau kanban : la touche M sur une carte ouvre un choix de colonne (la colonne actuelle est grisée). Un déplacement, au clavier, par glisser-déposer ou avec les boutons, s’annule en une seule étape, et les lecteurs d’écran annoncent où la carte est allée.
 

@@ -2,6 +2,7 @@
   "dependencies": {
     "@blue-design/adaptive": "*",
     "@blue-design/i18n": "*",
+    "@blue-design/systems": "*",
     "@blue-design/ui": "*"
   },
   "exports": {
