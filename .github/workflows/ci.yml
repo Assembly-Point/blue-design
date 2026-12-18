@@ -1,4 +1,5 @@
 # Lint, typecheck and unit tests on every push and pull request. Deploy stays in deploy.yml.
+# Runs on the self-hosted Windows runners (setup-github-runners.bat), like Deploy: same machine type, no GitHub-hosted minutes.
 name: CI
 on:
   push:
@@ -9,14 +10,16 @@ on:
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
+defaults: { run: { shell: bash } }
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, windows]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+      # No `cache: npm`: the runner keeps its own npm cache on disk, and saving a copy to GitHub only slows the job.
       - uses: actions/setup-node@v5
-        with: { node-version: 22, cache: npm }
+        with: { node-version: 22, package-manager-cache: false }
       - run: npm ci
       - run: npm run lint
       - run: node scripts/check-layers.mjs
