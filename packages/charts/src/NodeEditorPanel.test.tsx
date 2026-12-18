@@ -124,14 +124,12 @@ describe('NodeEditorPanel', () => {
   });
 });
 
-describe('NodeEditorPanel phone sheet (stateful)', () => {
-  function Harness() {
-    const [open, setOpen] = useState(false);
-    return (
-      <NodeEditorPanel graph={graph} issues={issues} sheet={{ open, onOpenChange: setOpen }} />
-    );
-  }
+function Harness() {
+  const [open, setOpen] = useState(false);
+  return <NodeEditorPanel graph={graph} issues={issues} sheet={{ open, onOpenChange: setOpen }} />;
+}
 
+describe('NodeEditorPanel phone sheet (stateful)', () => {
   it('a tab click opens the body, a second click on the same tab collapses it', () => {
     render(<Harness />);
     expect(screen.queryByRole('tabpanel')).toBeNull();
