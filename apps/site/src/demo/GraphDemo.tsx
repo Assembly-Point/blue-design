@@ -4,7 +4,9 @@ import {
   type GraphWorkflow,
   type ImportErrorCode,
   NodeEditor,
-  type ValidationIssue,
+  NodeEditorPanel,
+  type NodeRunStatus,
+  type PanelLog,
   validateGraph,
   WORKFLOW_STORAGE_KEY,
   WorkflowBar,
@@ -23,15 +25,23 @@ const workflowsKey = registerKey<string>({
   fallback: '[]',
 });
 
+/** Run state and timings of the sample run, shown on the nodes and in the panel. */
+const RUN_STATUS: Record<string, NodeRunStatus> = {
+  load: 'done',
+  dedupe: 'failed',
+  exif: 'running',
+};
+const RUN_MS: Record<string, number> = { load: 420, template: 12, dedupe: 1310 };
+
 /**
- * The node editor on a sample workflow, with the problems the validator finds listed under it.
- * Workflows are kept in localStorage: pick, create, rename, duplicate, delete, export and import.
- * Gotcha: the sample run states (done, failed, running) are fixed here, not computed by a run.
+ * The node editor on a sample workflow, with the run panel under it: the problems the validator
+ * finds, the run of each node, and the log of the sample run. Workflows are kept in localStorage:
+ * pick, create, rename, duplicate, delete, export and import.
+ * Gotcha: the panel shows the graph being edited, so the edit is kept with the workflow id it belongs to.
  */
 export function GraphDemo() {
   const t = useSiteT();
   const graph = useMemo(() => sampleGraph((key: SampleKey) => t(key)), [t]);
-  const issues = useMemo(() => validateGraph(graph), [graph]);
   const store = useMemo(
     () =>
       createWorkflowStore({
@@ -53,15 +63,26 @@ export function GraphDemo() {
     () => (currentId ? (store.load(currentId) ?? graph) : graph),
     [currentId, store, graph],
   );
+  const [edited, setEdited] = useState<{ id: string | null; graph: Graph }>(() => ({
+    id: currentId,
+    graph: base,
+  }));
+  const shown = edited.id === currentId ? edited.graph : base;
+  const issues = useMemo(() => validateGraph(shown), [shown]);
+  const logs = useMemo<PanelLog[]>(
+    () => [
+      { level: 'info', text: t('Site.Demo.Graph.Log.Load') },
+      { level: 'warn', text: t('Site.Demo.Graph.Log.Dedupe') },
+      { level: 'error', text: t('Site.Demo.Graph.Log.DedupeFailed') },
+      { level: 'info', text: t('Site.Demo.Graph.Log.Exif') },
+    ],
+    [t],
+  );
   const refresh = () => setList(store.list());
   const fallbackName = () => t('Site.Demo.Page.Graph.Title');
   const [ran, setRan] = useState(false);
   const markRun = () => setRan(true);
   const height = useCanvasHeight();
-  const nameOf = (id?: string) => {
-    const node = graph.nodes.find((n) => n.id === id);
-    return node ? node.label : '';
-  };
   return (
     <div className="flex max-w-5xl flex-col gap-5">
       <h1 className="m-0 text-3xl font-bold">{t('Site.Demo.Page.Graph.Title')}</h1>
@@ -123,49 +144,31 @@ export function GraphDemo() {
           setCurrentId(r.workflow.id);
         }}
       />
-      <NodeEditor
-        key={currentId ?? 'none'}
-        initial={base}
-        tone="colored"
-        height={height}
-        inspector
-        status={{ load: 'done', dedupe: 'failed', exif: 'running' }}
-        onChange={(g) => {
-          if (currentId) store.save(currentId, g);
-        }}
-        onRun={markRun}
-        onRunNode={markRun}
-        onStop={markRun}
-        runStatus={ran ? t('Site.Demo.Graph.Run.Demo') : ''}
-      />
-      <section className="flex flex-col gap-2" aria-labelledby="graph-issues">
-        <h2 id="graph-issues" className="m-0 text-lg font-semibold">
-          {t('Site.Demo.Graph.Issues.Title')}
-        </h2>
-        {issues.length === 0 ? (
-          <p className="m-0 text-sm text-mute">{t('Site.Demo.Graph.Issues.None')}</p>
-        ) : (
-          <ul className="m-0 flex list-none flex-col gap-2 p-0">
-            {issues.map((issue) => (
-              <li
-                key={issue.message}
-                className="rounded-apds border border-line p-3 text-sm"
-                data-level={issue.level}
-              >
-                <strong>{nameOf(issue.node)}</strong> {issueText(issue, t)}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <div className="flex flex-col overflow-hidden rounded-apds border border-line">
+        <NodeEditor
+          key={currentId ?? 'none'}
+          initial={base}
+          tone="colored"
+          height={height}
+          inspector
+          status={RUN_STATUS}
+          onChange={(g) => {
+            setEdited({ id: currentId, graph: g });
+            if (currentId) store.save(currentId, g);
+          }}
+          onRun={markRun}
+          onRunNode={markRun}
+          onStop={markRun}
+          runStatus={ran ? t('Site.Demo.Graph.Run.Demo') : ''}
+        />
+        <NodeEditorPanel
+          graph={shown}
+          issues={issues}
+          status={RUN_STATUS}
+          durations={RUN_MS}
+          logs={logs}
+        />
+      </div>
     </div>
   );
 }
-
-function issueText(issue: ValidationIssue, t: (key: IssueKey) => string): string {
-  return issue.code === 'type-mismatch'
-    ? t('Site.Demo.Graph.Issue.TypeMismatch')
-    : t('Site.Demo.Graph.Issue.Other');
-}
-
-type IssueKey = 'Site.Demo.Graph.Issue.TypeMismatch' | 'Site.Demo.Graph.Issue.Other';

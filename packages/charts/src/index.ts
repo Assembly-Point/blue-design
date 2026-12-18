@@ -24,6 +24,12 @@ export { Map2D } from './Map2D';
 export { type MapRegion, type ProjectedRegion, projectRegions } from './map2dModel';
 export { type ChartMotion, useChartMotion } from './motion';
 export { type EditorTone, NodeEditor } from './NodeEditor';
+export {
+  NodeEditorPanel,
+  type NodeEditorPanelProps,
+  type PanelLog,
+  type PanelTab,
+} from './NodeEditorPanel';
 export { NodeInspector } from './NodeInspector';
 export { WorkflowBar, type WorkflowBarProps } from './NodeToolbar';
 export { type NodeRunStatus, statusLabelKey } from './nodeStatus';

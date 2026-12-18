@@ -11,7 +11,8 @@ import { cn } from './cn';
 
 export interface LineTabItem {
   id: string;
-  label: string;
+  /** Text, or text with a count badge. */
+  label: ReactNode;
   icon?: ReactNode;
   disabled?: boolean;
 }

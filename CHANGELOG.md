@@ -12,6 +12,8 @@
 - Node graphs on phones: the canvas is 60 percent of the window height, small graphs open with their titles visible, and titles stay readable when zoomed out.
   fr: Graphes de nœuds sur téléphone : le canevas occupe 60 % de la hauteur de la fenêtre, les petits graphes s'ouvrent avec leurs titres visibles, et les titres restent lisibles en zoom arrière.
 
+- Node graph has a panel under the canvas with Problems (count badge), Execution (each node's state and duration) and Logs.
+  fr: Le graphe de nœuds a un panneau sous le canevas : Problèmes (avec le nombre), Exécution (état et durée de chaque nœud) et Journaux.
 - Timeline bars are buttons: a click or Enter selects the task, and a tooltip shows its title, dates and progress on hover or keyboard focus.
   fr: Les barres de l’échéancier sont des boutons : un clic ou la touche Entrée sélectionne la tâche, et une info-bulle affiche son titre, ses dates et son avancement au survol ou au focus clavier.
 - Timeline (Gantt): zoom with the mouse wheel or a pinch around the pointer, zoom in, zoom out and Fit buttons, and drag empty space (or middle button) to pan.
