@@ -19,4 +19,4 @@ APDS side (where gaps get fixed): `packages/ui`, `packages/data` (Gantt, Calenda
 
 Compare on: features, interaction depth (drag, resize, zoom, keyboard, undo, multi-select), visual polish, mobile, light and dark, empty and loading and error states, speed with large data, accessibility. A gap is "high" when a user of the old app would notice the loss on day one.
 
-Live APDS pages (every demo route): `node C:\Users\demersa\Documents\GitHubpds-parity\scripts\demo-urls.mjs [filter]`. A new demo route needs an entry in `scripts/routes.mjs` or the build has no folder (404).
+Live APDS pages (every demo route): run `node scripts/demo-urls.mjs [filter]` inside the apds-parity folder. A new demo route needs an entry in `scripts/routes.mjs` or the build has no folder (404).
