@@ -1,5 +1,7 @@
 # Changelog
 
+- The start-up splash shows the Card Studio mark: a card that folds open and shuts on a loop, instead of the plain logo box. The motion stops for reduced motion.
+  fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
 ## 2026-12-18
 
 - The Pause/Resume button in background jobs keeps its width when toggled, and Gantt task names wrap instead of being cut off.
