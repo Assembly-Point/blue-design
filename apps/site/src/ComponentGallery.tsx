@@ -15,10 +15,12 @@ import { useState } from 'react';
 import { usePagesT } from './catalog.pages';
 import { useSiteT } from './i18n';
 
-const PACKAGES = [
+type PagesKey = Parameters<ReturnType<typeof usePagesT>>[0];
+
+const PACKAGES: { pkg: string; what?: string; whatKey?: PagesKey; demo: string }[] = [
   {
     pkg: '@apds/ui',
-    what: 'Button, Dropdown, Input, Switch, Slider, Dialog, SidePanel, SplitPane, Spinner, Glass, file drop zone',
+    whatKey: 'Site.Gallery.Ui.What',
     demo: '/design/demo/',
   },
   {
@@ -105,7 +107,7 @@ export function ComponentGallery() {
             <h3 className="m-0 mb-1.5 text-base font-semibold">
               <code>{p.pkg}</code>
             </h3>
-            <p className="m-0 mb-3 text-sm text-mute">{p.what}</p>
+            <p className="m-0 mb-3 text-sm text-mute">{p.whatKey ? t(p.whatKey) : p.what}</p>
             <a
               className="inline-flex items-center gap-1.5 text-sm text-acc underline"
               href={p.demo}
