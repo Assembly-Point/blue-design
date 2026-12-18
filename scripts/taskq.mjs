@@ -91,7 +91,7 @@ switch (cmd) {
     break;
   }
   case 'beat': {
-    const r = q.beat(pos[0], flags.note ?? '');
+    const r = q.beat(pos[0], flags.note ?? '', new Date(), Number(flags.extend ?? 0));
     out(
       r.overdue
         ? `OVERDUE by ${-r.minutesLeft} min: finish or run fail now`
