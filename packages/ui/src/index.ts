@@ -10,6 +10,7 @@ export {
   backdropVars,
   useBackdrop,
 } from './backdrop';
+export { useButtonLabelFit } from './buttonLabel';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
 export { ColorPicker, type ColorPickerProps } from './ColorPicker';

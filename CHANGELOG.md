@@ -78,6 +78,15 @@
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
+- The small buttons in error panels and settings (Copy for AI, then Copied) keep their width and icon position when the label changes, instead of shrinking.
+  fr: Les petits boutons des panneaux d’erreur et des réglages (Copier pour l’IA, puis Copié) gardent leur largeur et la position de leur icône quand le texte change, au lieu de rétrécir.
+
+- Text fields show one clean focus ring around the whole box; the extra green lines inside it are gone.
+  fr: Les champs de texte affichent un seul contour de focus propre autour de toute la boîte; les lignes vertes en trop à l’intérieur ont disparu.
+
+- Buttons keep their icon and label at the left edge, so the icon no longer shifts when the label changes (for example Send, then Sending).
+  fr: Les boutons gardent leur icône et leur texte à gauche, donc l’icône ne bouge plus quand le texte change (par exemple Envoyer, puis Envoi en cours).
+
 - The image viewer's toolbar icons are larger and easier to see.
   fr: Les icônes de la barre d’outils de la visionneuse sont plus grandes et plus faciles à voir.
 - Builder: Shift-click or Ctrl-click adds blocks to a selection, Ctrl+A selects all, and Delete, arrow keys, Ctrl+D and dragging act on the whole group. The layers panel shows each block's kind as an icon, and double-click renames a layer.
