@@ -15,6 +15,7 @@
 import { useFrame } from '@react-three/fiber';
 import { type ReactNode, useRef } from 'react';
 import type * as THREE from 'three';
+import { KEEP_KEY } from './displayLayers';
 import { Pickable } from './Picker';
 import { advancePhysics, type PhysicsBody } from './physics';
 
@@ -27,6 +28,8 @@ export interface PhysicsBodiesProps {
   selectedId?: string | null;
   /** Glow colour of the selected body. */
   highlight?: string;
+  /** Ids of bodies that are backdrop (a floor): the display layer "scene" never hides them. */
+  backdropIds?: string[];
 }
 
 function BodyBox({
@@ -34,12 +37,14 @@ function BodyBox({
   color,
   outline,
   glow,
+  backdrop,
 }: {
   body: PhysicsBody;
   color: string;
   outline: ReactNode;
   /** Emissive colour while selected, or null. */
   glow: string | null;
+  backdrop: boolean;
 }) {
   const mesh = useRef<THREE.Mesh>(null);
   useFrame(() => {
@@ -49,7 +54,12 @@ function BodyBox({
   });
   const isStatic = body.mass <= 0;
   return (
-    <mesh ref={mesh} castShadow={!isStatic} receiveShadow>
+    <mesh
+      ref={mesh}
+      castShadow={!isStatic}
+      receiveShadow
+      userData={backdrop ? { [KEEP_KEY]: true } : undefined}
+    >
       <boxGeometry args={body.size} />
       <meshStandardMaterial
         color={color}
@@ -72,6 +82,7 @@ export function PhysicsBodies({
   colors = {},
   selectedId = null,
   highlight = '#7cf2c4',
+  backdropIds = [],
 }: PhysicsBodiesProps) {
   const latest = useRef(bodies);
   latest.current = bodies;
@@ -95,6 +106,7 @@ export function PhysicsBodies({
               color={colors[body.id] ?? DEFAULT_COLOR}
               outline={outline}
               glow={body.id === selectedId ? highlight : null}
+              backdrop={backdropIds.includes(body.id)}
             />
           )}
         </Pickable>
