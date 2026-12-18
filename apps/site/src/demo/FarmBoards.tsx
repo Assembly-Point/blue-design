@@ -32,7 +32,7 @@ import { DOGFOOD, FARM, L, type Lang, TASKS } from '../farm/domain';
 import { Ds } from '../farm/xray';
 import { useDemosT } from './catalog.demos';
 import { FarmSection } from './FarmSection';
-import { boardItems, farmMap, SEASON_TODAY, scheduleTasks, seasonItems } from './seasonModel';
+import { boardItems, farmMap, scheduleTasks, seasonItems } from './seasonModel';
 
 const TAG_KEY = {
   harvest: 'Demo.Data.Tag.Harvest',
@@ -168,7 +168,7 @@ function Season({ lang }: { lang: Lang }) {
   return (
     <FarmSection id="season" title={t('Demo.Data.Season.Title')}>
       <Ds name="Calendar">
-        <Calendar items={items} initial={SEASON_TODAY} locale={lang} />
+        <Calendar items={items} locale={lang} />
       </Ds>
     </FarmSection>
   );

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FIELDS, TASKS } from '../farm/domain';
-import { boardItems, farmMap, progressAt, scheduleTasks, seasonItems } from './seasonModel';
+import { boardItems, farmMap, isoOn, progressAt, scheduleTasks, seasonItems } from './seasonModel';
 
 describe('progressAt', () => {
   it('is 0 before a window, 1 after it, and a share inside it', () => {
@@ -38,6 +38,24 @@ describe('scheduleTasks', () => {
     const tasks = scheduleTasks('en', labels);
     expect(tasks.find((t) => t.id === 'h-f6')?.progress).toBe(0);
     expect(tasks.find((t) => t.id === 'bk1')?.progress).toBeGreaterThan(0);
+  });
+
+  it('brackets today: some work is already past and some is still ahead', () => {
+    const now = new Date(2026, 11, 18, 12);
+    const today = isoOn(now);
+    const tasks = scheduleTasks('en', labels, now);
+    const starts = tasks.map((t) => t.start);
+    const ends = tasks.map((t) => t.end ?? t.start);
+    expect(starts.some((s) => s < today)).toBe(true);
+    expect(ends.some((e) => e > today)).toBe(true);
+    expect(tasks.some((t) => t.progress === 1)).toBe(true);
+    expect(tasks.some((t) => t.progress === 0)).toBe(true);
+  });
+
+  it('plans the market on Saturdays, starting today or the next one', () => {
+    const now = new Date(2026, 11, 18, 12); // a Friday
+    const markets = scheduleTasks('en', labels, now).filter((t) => t.section === 'M');
+    expect(markets.map((t) => t.start)).toEqual(['2026-12-19', '2026-12-26', '2027-01-02']);
   });
 });
 

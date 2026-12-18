@@ -4,8 +4,27 @@ import {
   clampDayPx,
   fitDayPx,
   GANTT_MAX_DAY_PX,
+  thirdScrollLeft,
   zoomForPx,
 } from './gantt-model';
+
+describe('gantt opening scroll', () => {
+  it('puts today about a third from the left of the viewport', () => {
+    expect(thirdScrollLeft(600, 300, 2000)).toBe(500);
+  });
+
+  it('never scrolls before the start', () => {
+    expect(thirdScrollLeft(50, 300, 2000)).toBe(0);
+  });
+
+  it('never scrolls past the end of the chart', () => {
+    expect(thirdScrollLeft(1900, 300, 2000)).toBe(1700);
+  });
+
+  it('does not scroll when the whole chart fits', () => {
+    expect(thirdScrollLeft(400, 900, 800)).toBe(0);
+  });
+});
 
 describe('gantt zoom helpers', () => {
   it('fits the whole range into the visible width', () => {
