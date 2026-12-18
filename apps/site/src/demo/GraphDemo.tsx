@@ -25,7 +25,7 @@ const workflowsKey = registerKey<string>({
 /**
  * The node editor on a sample workflow, with the problems the validator finds listed under it.
  * Workflows are kept in localStorage: pick, create, rename, duplicate, delete, export and import.
- * Gotcha: the editor draws no badge on a node yet, so problems are listed with the node name.
+ * Gotcha: the sample run states (done, failed, running) are fixed here, not computed by a run.
  */
 export function GraphDemo() {
   const t = useSiteT();
@@ -122,7 +122,7 @@ export function GraphDemo() {
       <NodeEditor
         key={currentId ?? 'none'}
         initial={base}
-        tone="calm"
+        tone="colored"
         height={420}
         inspector
         status={{ load: 'done', dedupe: 'failed', exif: 'running' }}

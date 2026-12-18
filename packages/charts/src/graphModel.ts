@@ -10,6 +10,7 @@
  * level) and topoOrder (a run order for the flow, or null when it has a cycle).
  * Gotcha: every function returns a new graph and never mutates the one it gets, so history works.
  */
+import type { NodeRunStatus } from './nodeStatus';
 /** Pure node-graph model: connect rules, cycle check, history, geometry. */
 
 export type Kind = 'source' | 'process' | 'output';
@@ -24,6 +25,10 @@ export interface GNode {
   /** Optional pin type per input / output index. A missing type is 'any' and matches everything. */
   inTypes?: string[];
   outTypes?: string[];
+  /** Run state, used when the editor's status record has no entry for this node. Missing means idle. */
+  status?: NodeRunStatus;
+  /** One line of preview text shown in the node body. */
+  preview?: string;
 }
 /** A named set of nodes, drawn as one frame. A node belongs to at most one group. */
 export interface Group {
@@ -55,11 +60,13 @@ export const typesMatch = (out: string, input: string) =>
   out === input || out === 'any' || input === 'any';
 
 export const NODE_W = 150;
-const HEAD = 26;
+export const HEAD = 26;
 const ROW = 18;
+/** Body strip under the pins: preview text on top, status badge below. */
+export const BODY_H = 44;
 
 export const nodeHeight = (n: GNode) =>
-  HEAD + Math.max(1, n.inputs.length, n.outputs.length) * ROW + 8;
+  HEAD + Math.max(1, n.inputs.length, n.outputs.length) * ROW + 8 + BODY_H;
 
 /** World position of a pin's connection point. */
 export function pinPos(n: GNode, side: 'in' | 'out', pin: number) {

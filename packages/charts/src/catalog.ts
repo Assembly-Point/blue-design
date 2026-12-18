@@ -73,6 +73,7 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Status.Pending':
         'Choisissez une entrée pour terminer le fil (Échap annule)',
       'Charts.NodeEditor.Status.Connected': 'Connecté',
+      'Charts.NodeEditor.Issue.Count': '{count, plural, one {# problème} other {# problèmes}}',
       'Charts.NodeEditor.Error.Unknown': 'Nœud inconnu',
       'Charts.NodeEditor.Run.Idle': 'Inactif',
       'Charts.NodeEditor.Run.Running': 'En cours',
@@ -291,6 +292,7 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Pin.Output.Label': '{node} output {pin}. Enter to start a wire.',
       'Charts.NodeEditor.Status.Pending': 'Pick an input pin to finish the wire (Esc cancels)',
       'Charts.NodeEditor.Status.Connected': 'Connected',
+      'Charts.NodeEditor.Issue.Count': '{count, plural, one {# problem} other {# problems}}',
       'Charts.NodeEditor.Error.Unknown': 'Unknown node',
       'Charts.NodeEditor.Run.Idle': 'Idle',
       'Charts.NodeEditor.Run.Running': 'Running',
