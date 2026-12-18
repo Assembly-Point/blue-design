@@ -1,3 +1,5 @@
+// biome-ignore-all lint/a11y/noStaticElementInteractions: wires and the canvas take right-click for their menus; their keys live on the pins and ZoomPan
+import { Copy, Plus, Trash2, Unlink } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
 import {
@@ -9,6 +11,8 @@ import {
   type GNode,
   type Graph,
   history,
+  insertOnEdge,
+  type LibraryItem,
   moveNode,
   NODE_W,
   nodeHeight,
@@ -24,6 +28,7 @@ import {
   wirePath,
 } from './graphModel';
 import { useResizeObserver } from './hooks';
+import { AddNodePanel, ContextMenu, type MenuItem } from './NodeMenus';
 import { HEAD_H, KIND_COLOR, Minimap } from './NodeMinimap';
 import { NodeToolbar } from './NodeToolbar';
 import { ZoomPan } from './ZoomPan';
@@ -31,23 +36,36 @@ import { type View, zoomAt } from './zoom';
 
 export type EditorTone = 'calm' | 'colored';
 
+/** What a right-click landed on. */
+type MenuTarget =
+  | { kind: 'canvas' }
+  | { kind: 'node'; id: string }
+  | { kind: 'edge'; id: string }
+  | { kind: 'pin'; node: string; pin: number; side: 'in' | 'out' };
+
+type Point = { x: number; y: number };
+
 /**
  * Node graph viewer/editor. Pan (drag), zoom (Ctrl+wheel, pinch, + / -), pins and wires,
  * minimap, loop-safe connections, semantic zoom (dot, title, full) and undo/redo.
  * Keyboard: Tab between nodes and pins, Enter on an output then an input to wire, Delete removes,
- * Ctrl+Z / Ctrl+Y history. `readOnly` makes it a viewer.
+ * Ctrl+Z / Ctrl+Y history, / adds a node from `library`. Right-click (or double-click the empty
+ * canvas) opens the actions popups. `readOnly` makes it a viewer.
  */
 export function NodeEditor({
   initial,
   tone = 'calm',
   readOnly = false,
   height = 360,
+  library = [],
   onChange,
 }: {
   initial: Graph;
   tone?: EditorTone;
   readOnly?: boolean;
   height?: number;
+  /** Kinds the add-node popup offers. Empty means the add action is disabled. */
+  library?: LibraryItem[];
   onChange?: (g: Graph) => void;
 }) {
   const t = useT();
@@ -74,6 +92,8 @@ export function NodeEditor({
   const [wireTo, setWireTo] = useState<{ x: number; y: number } | null>(null);
   const fitted = useRef(false);
   const dragStart = useRef({ px: 0, py: 0 });
+  const [menu, setMenu] = useState<(Point & { world: Point; target: MenuTarget }) | null>(null);
+  const [adder, setAdder] = useState<(Point & { at: Point; onWire?: string }) | null>(null);
   const change = (next: Graph) => {
     setHist((h) => commit(h, next));
     onChange?.(next);
@@ -157,6 +177,163 @@ export function NodeEditor({
     : g.nodes;
   const nodeById = (id: string) => (drag ? nodes.find((n) => n.id === id) : byId.get(id));
 
+  const localPos = (cx: number, cy: number): Point => {
+    const r = ref.current?.getBoundingClientRect();
+    return { x: cx - (r?.left ?? 0), y: cy - (r?.top ?? 0) };
+  };
+  const openMenu = (
+    ev: { clientX: number; clientY: number; preventDefault: () => void },
+    target: MenuTarget,
+  ) => {
+    ev.preventDefault();
+    if (readOnly) return;
+    setAdder(null);
+    setMenu({
+      ...localPos(ev.clientX, ev.clientY),
+      world: toWorld(ev.clientX, ev.clientY),
+      target,
+    });
+  };
+  const openAdderAt = (p: Point, at: Point, onWire?: string) => {
+    setMenu(null);
+    setAdder({ ...p, at, onWire });
+  };
+  const openAdderCenter = () => {
+    const cx = size.width / 2;
+    const cy = height / 2;
+    openAdderAt({ x: cx, y: cy }, { x: (cx - view.x) / view.k, y: (cy - view.y) / view.k });
+  };
+  const edgeMid = (e: Graph['edges'][number]): Point | null => {
+    const a = byId.get(e.from.node);
+    const b = byId.get(e.to.node);
+    if (!a || !b) return null;
+    const p = pinPos(a, 'out', e.from.pin);
+    const q = pinPos(b, 'in', e.to.pin);
+    return { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+  };
+  const addNodeAt = (item: LibraryItem, at: Point, onWire?: string) => {
+    const id = `n${Date.now().toString(36)}`;
+    const node: GNode = {
+      id,
+      label: item.label,
+      kind: item.kind,
+      x: Math.round(at.x - NODE_W / 2),
+      y: Math.round(at.y - HEAD_H),
+      inputs: item.inputs,
+      outputs: item.outputs,
+    };
+    setAdder(null);
+    if (!onWire) {
+      change({ ...g, nodes: [...g.nodes, node] });
+      setMsg('Charts.NodeEditor.Status.Added');
+      return;
+    }
+    const r = insertOnEdge(g, onWire, node, [`e${id}a`, `e${id}b`]);
+    if (r.ok) {
+      change(r.graph);
+      setMsg('Charts.NodeEditor.Status.Added');
+    } else setMsg(r.reasonKey);
+  };
+  const runMenu = (id: string) => {
+    const m = menu;
+    setMenu(null);
+    if (!m || readOnly) return;
+    const target = m.target;
+    if (target.kind === 'canvas' && id === 'add') openAdderAt({ x: m.x, y: m.y }, m.world);
+    if (target.kind === 'node') {
+      const src = byId.get(target.id);
+      if (!src) return;
+      if (id === 'duplicate')
+        change({
+          ...g,
+          nodes: [
+            ...g.nodes,
+            { ...src, id: `n${Date.now().toString(36)}`, x: src.x + 24, y: src.y + 24 },
+          ],
+        });
+      if (id === 'delete') {
+        change(removeNodes(g, new Set([src.id])));
+        setSel(new Set());
+      }
+    }
+    if (target.kind === 'edge') {
+      const e = g.edges.find((x) => x.id === target.id);
+      const mid = e && edgeMid(e);
+      if (id === 'insert' && mid) openAdderAt({ x: m.x, y: m.y }, mid, target.id);
+      if (id === 'deleteWire') change(removeEdge(g, target.id));
+    }
+    if (target.kind === 'pin' && id === 'disconnect') {
+      const hit = (node: string, pin: number) => node === target.node && pin === target.pin;
+      change({
+        ...g,
+        edges: g.edges.filter((e) =>
+          target.side === 'out' ? !hit(e.from.node, e.from.pin) : !hit(e.to.node, e.to.pin),
+        ),
+      });
+    }
+  };
+  const menuFor = (target: MenuTarget): MenuItem[] => {
+    if (target.kind === 'canvas')
+      return [
+        {
+          id: 'add',
+          label: t('Charts.NodeEditor.Action.Add.Label'),
+          icon: <Plus size={14} />,
+          disabled: library.length === 0,
+        },
+      ];
+    if (target.kind === 'node')
+      return [
+        {
+          id: 'duplicate',
+          label: t('Charts.NodeEditor.Action.Duplicate.Label'),
+          icon: <Copy size={14} />,
+        },
+        {
+          id: 'delete',
+          label: t('Charts.NodeEditor.Action.Delete.Label'),
+          icon: <Trash2 size={14} />,
+          danger: true,
+        },
+      ];
+    if (target.kind === 'edge')
+      return [
+        {
+          id: 'insert',
+          label: t('Charts.NodeEditor.Action.InsertOnWire.Label'),
+          icon: <Plus size={14} />,
+          disabled: library.length === 0,
+        },
+        {
+          id: 'deleteWire',
+          label: t('Charts.NodeEditor.Action.DeleteWire.Label'),
+          icon: <Trash2 size={14} />,
+          danger: true,
+        },
+      ];
+    const wired = g.edges.some((e) =>
+      target.side === 'out'
+        ? e.from.node === target.node && e.from.pin === target.pin
+        : e.to.node === target.node && e.to.pin === target.pin,
+    );
+    return [
+      {
+        id: 'disconnect',
+        label: t('Charts.NodeEditor.Action.Disconnect.Label'),
+        icon: <Unlink size={14} />,
+        disabled: !wired,
+      },
+    ];
+  };
+  const menuLabelKey = (target: MenuTarget) =>
+    target.kind === 'canvas'
+      ? 'Charts.NodeEditor.Menu.Canvas.Label'
+      : target.kind === 'node'
+        ? 'Charts.NodeEditor.Menu.Node.Label'
+        : target.kind === 'edge'
+          ? 'Charts.NodeEditor.Menu.Wire.Label'
+          : 'Charts.NodeEditor.Menu.Pin.Label';
+
   return (
     <div className="flex flex-col gap-1.5">
       <NodeToolbar
@@ -190,6 +367,8 @@ export function NodeEditor({
             setPending(null);
             setWireTo(null);
             setSel(new Set());
+            setMenu(null);
+            setAdder(null);
             return true;
           }
           if (mod && k === 'a') {
@@ -205,6 +384,10 @@ export function NodeEditor({
           }
           if (mod && k === 'v' && !readOnly) {
             paste(clip.current);
+            return true;
+          }
+          if (e.key === '/' && !readOnly) {
+            openAdderCenter();
             return true;
           }
           if (mod && !readOnly && (k === 'z' || k === 'y')) {
@@ -238,7 +421,14 @@ export function NodeEditor({
                 }
                 setSel(new Set());
                 setSelEdge(null);
+                setMenu(null);
+                setAdder(null);
               }}
+              onDoubleClick={(e) => {
+                if (readOnly || e.target !== e.currentTarget) return;
+                openAdderAt(localPos(e.clientX, e.clientY), toWorld(e.clientX, e.clientY));
+              }}
+              onContextMenu={(e) => openMenu(e, { kind: 'canvas' })}
               onPointerMove={(e) => {
                 if (marquee) {
                   const p = toWorld(e.clientX, e.clientY);
@@ -286,6 +476,11 @@ export function NodeEditor({
                           setSelEdge(e.id);
                           setSel(new Set());
                         }}
+                        onContextMenu={(ev) => {
+                          ev.stopPropagation();
+                          setSelEdge(e.id);
+                          openMenu(ev, { kind: 'edge', id: e.id });
+                        }}
                       />
                     </g>
                   );
@@ -330,6 +525,11 @@ export function NodeEditor({
                         tabIndex={0}
                         aria-label={n.label}
                         className="apc-focus"
+                        onContextMenu={(ev) => {
+                          ev.stopPropagation();
+                          setSel(new Set([n.id]));
+                          openMenu(ev, { kind: 'node', id: n.id });
+                        }}
                         onPointerDown={(ev) => {
                           ev.stopPropagation();
                           selectNode(n.id, ev.shiftKey);
@@ -350,6 +550,11 @@ export function NodeEditor({
                       })}
                       className="apc-focus"
                       onFocus={() => setSel(new Set([n.id]))}
+                      onContextMenu={(ev) => {
+                        ev.stopPropagation();
+                        setSel(new Set([n.id]));
+                        openMenu(ev, { kind: 'node', id: n.id });
+                      }}
                       onPointerDown={(ev) => {
                         ev.stopPropagation();
                         selectNode(n.id, ev.shiftKey);
@@ -428,6 +633,10 @@ export function NodeEditor({
                           strokeWidth={1.5}
                           tabIndex={readOnly ? -1 : 0}
                           role="button"
+                          onContextMenu={(ev) => {
+                            ev.stopPropagation();
+                            openMenu(ev, { kind: 'pin', node: n.id, pin: i, side: 'in' });
+                          }}
                           aria-label={t('Charts.NodeEditor.Pin.Input.Label', {
                             node: n.label,
                             pin: p,
@@ -458,6 +667,10 @@ export function NodeEditor({
                           strokeWidth={1.5}
                           tabIndex={readOnly ? -1 : 0}
                           role="button"
+                          onContextMenu={(ev) => {
+                            ev.stopPropagation();
+                            openMenu(ev, { kind: 'pin', node: n.id, pin: i, side: 'out' });
+                          }}
                           aria-label={t('Charts.NodeEditor.Pin.Output.Label', {
                             node: n.label,
                             pin: p,
@@ -492,6 +705,25 @@ export function NodeEditor({
               onGo={(wx, wy) =>
                 setView((v) => ({ ...v, x: size.width / 2 - wx * v.k, y: height / 2 - wy * v.k }))
               }
+            />
+          )}
+          {menu && (
+            <ContextMenu
+              x={menu.x}
+              y={menu.y}
+              label={t(menuLabelKey(menu.target))}
+              items={menuFor(menu.target)}
+              onPick={runMenu}
+              onClose={() => setMenu(null)}
+            />
+          )}
+          {adder && (
+            <AddNodePanel
+              x={adder.x}
+              y={adder.y}
+              library={library}
+              onPick={(item) => addNodeAt(item, adder.at, adder.onWire)}
+              onClose={() => setAdder(null)}
             />
           )}
         </div>

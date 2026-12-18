@@ -16,7 +16,7 @@ import { useT } from '../catalog';
 import { Donut } from '../Donut';
 import { ForceGraph } from '../ForceGraph';
 import { GraphicsQuality } from '../GraphicsQuality';
-import type { Graph } from '../graphModel';
+import type { Graph, LibraryItem } from '../graphModel';
 import { Heatmap } from '../Heatmap';
 import { Map2D } from '../Map2D';
 import type { MapRegion } from '../map2dModel';
@@ -334,6 +334,12 @@ export function ForceDemo({ view }: { view: 'graph' | 'list' }) {
     />
   );
 }
+const demoLibrary: LibraryItem[] = [
+  { kind: 'source', label: 'Source', category: 'Input', inputs: [], outputs: ['out'] },
+  { kind: 'process', label: 'Filter', category: 'Transform', inputs: ['in'], outputs: ['out'] },
+  { kind: 'process', label: 'Merge', category: 'Transform', inputs: ['a', 'b'], outputs: ['out'] },
+  { kind: 'output', label: 'Export', category: 'Output', inputs: ['in'], outputs: [] },
+];
 export const EditorDemo = ({ tone }: { tone: 'calm' | 'colored' }) => (
-  <NodeEditor initial={demoGraph} tone={tone} />
+  <NodeEditor initial={demoGraph} tone={tone} library={demoLibrary} />
 );
