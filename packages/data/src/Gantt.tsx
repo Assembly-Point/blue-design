@@ -686,10 +686,12 @@ export function Gantt({
         </div>
       </div>
       <div className="relative">
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer pan only; the bars are the keyboard-operable part */}
         <div
           ref={attachScroller}
           data-gantt-scroller=""
+          role="grid"
+          aria-label={labels.title}
+          aria-rowcount={rows.length}
           onScroll={(e) => {
             setCue(readCue(e.currentTarget));
             setScrollTop(e.currentTarget.scrollTop);
@@ -779,28 +781,34 @@ export function Gantt({
               const index = span.first + k;
               if (row.kind === 'section') {
                 return (
-                  <button
+                  <div
                     key={`section-${row.name}`}
-                    type="button"
-                    data-gantt-row=""
-                    data-gantt-index={index}
-                    data-gantt-part="section"
-                    aria-expanded={row.open}
-                    onClick={() => toggleGroup(row.name)}
-                    onKeyDown={(e) => onSectionKey(e, row)}
-                    className="sticky left-0 flex w-full items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc"
-                    style={{ height: ROW }}
+                    role="row"
+                    aria-rowindex={index + 1}
+                    className="contents"
                   >
-                    {row.open ? (
-                      <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
-                    ) : (
-                      <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
-                    )}
-                    <span className="truncate">{row.name || t('Data.Gantt.Section.None')}</span>
-                    <span className="shrink-0 text-xs font-normal text-muted">
-                      {t('Data.Gantt.Section.Count', { count: row.count })}
-                    </span>
-                  </button>
+                    <button
+                      type="button"
+                      data-gantt-row=""
+                      data-gantt-index={index}
+                      data-gantt-part="section"
+                      aria-expanded={row.open}
+                      onClick={() => toggleGroup(row.name)}
+                      onKeyDown={(e) => onSectionKey(e, row)}
+                      className="sticky left-0 flex w-full items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc"
+                      style={{ height: ROW }}
+                    >
+                      {row.open ? (
+                        <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+                      ) : (
+                        <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
+                      )}
+                      <span className="truncate">{row.name || t('Data.Gantt.Section.None')}</span>
+                      <span className="shrink-0 text-xs font-normal text-muted">
+                        {t('Data.Gantt.Section.Count', { count: row.count })}
+                      </span>
+                    </button>
+                  </div>
                 );
               }
               const b = barById.get(row.task.id);
@@ -808,6 +816,8 @@ export function Gantt({
               return (
                 <div
                   key={b.id}
+                  role="row"
+                  aria-rowindex={index + 1}
                   data-gantt-row=""
                   data-gantt-index={index}
                   className={`flex border-b border-line ${narrow ? 'flex-col' : 'items-center'}`}

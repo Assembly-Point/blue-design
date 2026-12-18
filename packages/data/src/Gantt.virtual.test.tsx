@@ -28,6 +28,20 @@ describe('Gantt row window with 500 tasks', () => {
     expect(bottom).toBeGreaterThan(400 * 36);
   });
 
+  it('tells assistive tech the full grid size and the position of each drawn row', () => {
+    const { container } = render(<Gantt tasks={ganttStressTasks()} labels={labels} />);
+    const grid = container.querySelector('[role="grid"]');
+    // 500 tasks plus 10 section headers: the count covers every row, not just the drawn window.
+    expect(grid?.getAttribute('aria-rowcount')).toBe('510');
+    const rows = Array.from(container.querySelectorAll<HTMLElement>('[role="row"]'));
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      const index = (row.querySelector<HTMLElement>('[data-gantt-index]') ?? row).dataset
+        .ganttIndex;
+      expect(row.getAttribute('aria-rowindex')).toBe(String(Number(index) + 1));
+    }
+  });
+
   it('moves focus down to a row that is not drawn yet, and draws it', () => {
     const { container } = render(<Gantt tasks={ganttStressTasks()} labels={labels} />);
     const last = Math.max(...renderedIndexes(container));

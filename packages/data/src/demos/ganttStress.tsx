@@ -26,8 +26,9 @@ function seeded(seed: number): () => number {
   };
 }
 
+/** Day 0 is 2026-11-18, so starts land in the weeks around today (2026-12-18) and bars show in the default view. */
 function isoPlus(days: number): string {
-  const d = new Date(Date.UTC(2026, 0, 5 + days));
+  const d = new Date(Date.UTC(2026, 10, 18 + days));
   return d.toISOString().slice(0, 10);
 }
 
@@ -37,7 +38,7 @@ export function ganttStressTasks(count = GANTT_STRESS_COUNT): GanttTask[] {
   const tones = ['acc', 'ok', 'warn', 'bad'] as const;
   const out: GanttTask[] = [];
   for (let i = 0; i < count; i++) {
-    const start = Math.floor(rand() * 330);
+    const start = Math.floor(rand() * 60);
     const length = 1 + Math.floor(rand() * 21);
     const id = `t${i}`;
     const section = `Secteur ${String.fromCharCode(65 + (i % SECTIONS))}`;
