@@ -82,7 +82,7 @@ function Section({
   if (items.length === 0) return null;
   return (
     <section className="flex flex-col gap-1">
-      <h3 className="text-xs font-medium uppercase text-muted">
+      <h3 className="text-xs font-medium text-muted">
         {title} ({items.length})
       </h3>
       <ol className="flex flex-col gap-1">{items.map((item) => children(item))}</ol>

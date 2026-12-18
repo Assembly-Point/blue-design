@@ -231,7 +231,7 @@ export function SidePanel({
     ) : (
       <div
         id={`${uid}-${n.id}`}
-        className="px-2.5 pt-5 pb-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-mute"
+        className="px-2.5 pt-5 pb-1.5 text-[0.68rem] font-semibold tracking-[0.12em] text-mute"
       >
         {n.label}
       </div>

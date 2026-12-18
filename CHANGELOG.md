@@ -1,5 +1,7 @@
 # Changelog
 
+- Labels are never set in capitals any more: menu group names, badges, panel headings and the console level now use normal sentence case.
+  fr: Les étiquettes ne sont plus jamais en majuscules : les titres de groupes du menu, les pastilles, les titres de panneaux et le niveau de la console s’écrivent en casse normale.
 - The site is Blue Design again, organised around components: the menu is Design system, Screens and Reference, every page title names the component or pattern it shows, and the blueberry farm stays only as the sample data. The home page lists the design workflow (styles, elements, components, screens) with live components that explain themselves.
   fr: Le site redevient Blue Design et s’organise autour des composants : le menu se divise en Système de design, Écrans et Référence, chaque titre de page nomme le composant ou le motif présenté, et la bleuetière ne reste que comme données d’exemple. La page d’accueil présente le flux de conception (styles, éléments, composants, écrans) avec des composants en direct qui s’expliquent eux-mêmes.
 - The design side menu groups the building blocks as Components, adds a Screens group for the visual builder, and keeps the wiki and guides apart under Documentation. Each package on the Components page has a Documentation popup.

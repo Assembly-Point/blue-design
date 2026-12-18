@@ -284,7 +284,6 @@ export function DiffView({
           style={{
             ...font,
             fontSize: 11,
-            textTransform: 'uppercase',
             color: T.mute,
             margin: '0 0 4px',
           }}

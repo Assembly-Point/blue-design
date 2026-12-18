@@ -351,7 +351,7 @@ export function DocLive({ id }: { id: LiveId }) {
   if (!render) return null;
   return (
     <section aria-label={t('Site.Handbook.Live.Title')} className="mt-3">
-      <h3 className="m-0 mb-2 text-xs font-semibold uppercase tracking-wide text-mute">
+      <h3 className="m-0 mb-2 text-xs font-semibold tracking-wide text-mute">
         {t('Site.Handbook.Live.Title')}
       </h3>
       {render()}

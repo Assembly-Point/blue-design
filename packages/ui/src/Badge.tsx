@@ -1,6 +1,6 @@
 /**
  * Badge.tsx: a small status label shared by every app, styled after Chakra's Badge
- * (uppercase, bold, small radius; subtle, solid and outline variants).
+ * (bold, small radius; subtle, solid and outline variants).
  *
  * Where it lives: packages/ui. Use it for a short state or count next to a title ("New", "Beta",
  * "3"). It is not interactive: use Button for anything clickable. Colour only; no hover state.
@@ -44,7 +44,7 @@ export function Badge({ tone = 'neutral', variant = 'subtle', className, ...rest
   return (
     <span
       className={cn(
-        'inline-block whitespace-nowrap rounded-sm px-1 text-[0.7rem] font-bold uppercase leading-normal',
+        'inline-block whitespace-nowrap rounded-sm px-1 text-[0.7rem] font-bold leading-normal',
         STYLES[variant][tone],
         className,
       )}

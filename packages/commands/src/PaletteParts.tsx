@@ -86,7 +86,6 @@ export function ResultList({
                   padding: '8px 10px 2px',
                   color: T.mute,
                   fontSize: 11,
-                  textTransform: 'uppercase',
                   letterSpacing: '.06em',
                 }}
               >

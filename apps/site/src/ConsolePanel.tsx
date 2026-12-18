@@ -79,7 +79,7 @@ export function ConsolePanel() {
           {entries.map((e) => (
             <li key={e.id} className="flex gap-2 border-b border-line px-3 py-1.5 last:border-b-0">
               <span className="shrink-0 text-mute">{e.time.slice(11, 19)}</span>
-              <span className={cn('shrink-0 uppercase', LEVEL_CLASS[e.level])}>{e.level}</span>
+              <span className={cn('shrink-0', LEVEL_CLASS[e.level])}>{e.level}</span>
               <span className="min-w-0 flex-1 whitespace-pre-wrap break-words">{e.text}</span>
             </li>
           ))}
