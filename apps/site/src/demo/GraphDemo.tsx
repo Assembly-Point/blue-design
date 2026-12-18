@@ -12,7 +12,7 @@ import {
   WorkflowBar,
 } from '@blue-design/charts';
 import { registerKey } from '@blue-design/core/storage';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useSiteT } from '../i18n';
 import { useCanvasHeight } from './canvasHeight';
 import { type SampleKey, sampleGraph } from './graphSample';
@@ -82,7 +82,8 @@ export function GraphDemo() {
   const fallbackName = () => t('Site.Demo.Page.Graph.Title');
   const [ran, setRan] = useState(false);
   const markRun = () => setRan(true);
-  const height = useCanvasHeight();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const height = useCanvasHeight(cardRef);
   return (
     <div className="flex max-w-5xl flex-col gap-5">
       <h1 className="m-0 text-3xl font-bold">{t('Site.Demo.Page.Graph.Title')}</h1>
@@ -144,7 +145,10 @@ export function GraphDemo() {
           setCurrentId(r.workflow.id);
         }}
       />
-      <div className="flex flex-col overflow-hidden rounded-blue-design border border-line">
+      <div
+        ref={cardRef}
+        className="flex flex-col overflow-hidden rounded-blue-design border border-line"
+      >
         <NodeEditor
           key={currentId ?? 'none'}
           initial={base}
