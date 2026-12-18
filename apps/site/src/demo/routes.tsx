@@ -34,6 +34,7 @@ const LAZY: Record<string, () => Promise<{ default: React.ComponentType }>> = {
   '/app/buyers': () => import('./GmailDemo').then((m) => ({ default: m.GmailDemo })),
   '/app/yields': () => import('./SheetsDemo').then((m) => ({ default: m.SheetsDemo })),
   '/app/journal': () => import('./DocsDemo').then((m) => ({ default: m.DocsDemo })),
+  '/app/share': () => import('../share/ShareBuilder'),
   '/app/orchard': () => import('./Scene3D'),
   '/app/orchard-game': () => import('./MiniUnityDemo'),
   '/app/devices': () => import('../inputs/InputsIndex').then((m) => ({ default: m.InputsIndex })),

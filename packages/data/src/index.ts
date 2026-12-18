@@ -9,6 +9,8 @@
  * Inspector.
  * Gotcha: a new public symbol must be re-exported here, or no app can import it.
  */
+
+export * from '@blue-design/core/share';
 export * from './board-model';
 export { Calendar, type CalendarProps } from './Calendar';
 export { CardGrid } from './CardGrid';
@@ -88,6 +90,7 @@ export {
 export { Kanban, type KanbanColumn, type KanbanProps } from './Kanban';
 export { MindMap, type MindMapLabels, type MindMapProps } from './MindMap';
 export { layoutMindMap, type MindNode, type MindPlaced } from './mindmap-model';
+export { ProgressRing, type ProgressRingProps } from './ProgressRing';
 export {
   canRun,
   type PipelineJob,
@@ -108,6 +111,7 @@ export {
   type QueuePartition,
   type QueueStatus,
 } from './queue-model';
+export { ShareList, type ShareListProps } from './ShareList';
 export { SheetTable } from './SheetTable';
 export { Tree, type TreeProps } from './Tree';
 export { groupRows, type TriageAction, TriageList, type TriageListProps } from './TriageList';

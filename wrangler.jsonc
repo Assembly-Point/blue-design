@@ -9,7 +9,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/design/api/*"]
+    "run_worker_first": ["/design/api/*", "/design/share", "/design/share/"]
   },
   "d1_databases": [
     {

@@ -8,6 +8,7 @@
     "src",
     "drizzle.config.ts",
     "../packages/core/src/schemas.ts",
-    "../packages/variants/src/schemas.ts"
+    "../packages/variants/src/schemas.ts",
+    "../packages/core/src/share.ts"
   ]
 }

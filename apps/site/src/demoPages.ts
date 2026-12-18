@@ -30,6 +30,7 @@ import {
   Mail,
   MessageSquare,
   Settings,
+  Share2,
   Sheet,
   Smartphone,
   SquareMousePointer,
@@ -119,6 +120,7 @@ export const DEMO_PAGES: DemoPage[] = [
   },
   { to: '/app/pests', slug: 'issues', key: 'Nav.Pests.Label', Icon: Bug, section: 'office' },
   { to: '/app/journal', slug: 'docs', key: 'Nav.Journal.Label', Icon: FileText, section: 'office' },
+  { to: '/app/share', slug: 'share', key: 'Nav.Share.Label', Icon: Share2, section: 'office' },
   {
     to: '/app/berry-sage',
     slug: 'assistant',
