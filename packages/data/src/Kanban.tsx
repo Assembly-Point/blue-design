@@ -51,7 +51,7 @@ import {
   selectionAfterClick,
 } from './board-model';
 import { useDataT } from './catalog';
-import { CardDetail, SelectionSummary } from './KanbanDetail';
+import { CardDetail } from './KanbanDetail';
 import { IconButton } from './table-parts';
 
 export interface KanbanColumn {
@@ -312,9 +312,12 @@ export function Kanban({
     setAnnounce(text);
     onChange(next);
   };
+  // Shift/Ctrl click only selects (bulk bar); a plain click opens the card in the panel.
   const clickCard = (id: string, modifier: boolean) => {
-    if (modifier) setSelected((s) => selectionAfterClick(s, id, true));
-    else openDetail(id);
+    if (modifier) {
+      setDetailId(null);
+      setSelected((s) => selectionAfterClick(s, id, true));
+    } else openDetail(id);
   };
   // Opening a card (Enter, click, Ouvrir) shows it in the detail panel and clears the multi-selection.
   const openDetail = (id: string) => {
@@ -516,19 +519,19 @@ export function Kanban({
   ) : null;
 
   // Detail panel: one card (its editor) or, with several cards picked, only the count.
+  // Several cards picked: the panel stays closed and the bulk bar carries the count and actions.
   const detailItem = items.find((i) => i.id === detailId);
   const multi = selected.length > 1;
-  const panelBody: ReactNode = multi ? (
-    <SelectionSummary count={selected.length} />
-  ) : detailItem ? (
-    <CardDetail
-      key={detailItem.id}
-      item={detailItem}
-      columnTitle={columns.find((c) => c.id === (detailItem.column ?? ids[0]))?.title ?? ''}
-      onSave={(patch) => saveCard(detailItem.id, patch)}
-      onClose={closeDetail}
-    />
-  ) : null;
+  const panelBody: ReactNode =
+    !multi && detailItem ? (
+      <CardDetail
+        key={detailItem.id}
+        item={detailItem}
+        columnTitle={columns.find((c) => c.id === (detailItem.column ?? ids[0]))?.title ?? ''}
+        onSave={(patch) => saveCard(detailItem.id, patch)}
+        onClose={closeDetail}
+      />
+    ) : null;
   // Escape closes the panel unless another layer (menu, picker, delete confirm) is open first.
   useEffect(() => {
     if (!detailItem || multi) return;
@@ -545,12 +548,7 @@ export function Kanban({
       return (
         <>
           {board}
-          <Dialog
-            open
-            onClose={() => (multi ? setSelected([]) : closeDetail())}
-            title={t('Data.Kanban.Detail.Panel.Label')}
-            wide
-          >
+          <Dialog open onClose={closeDetail} title={t('Data.Kanban.Detail.Panel.Label')} wide>
             {panelBody}
           </Dialog>
         </>

@@ -82,7 +82,8 @@ export const dataMessages = registerCatalog(
       'Data.Kanban.Detail.Labels.Label': 'Étiquettes (séparées par des virgules)',
       'Data.Kanban.Detail.Saved.Label': '« {title} » enregistrée.',
       'Data.Kanban.Undo.Edit.Label': 'Annuler la modification',
-      'Data.Kanban.Selection.Count': '{count} carte(s) sélectionnée(s)',
+      'Data.Kanban.Selection.Count':
+        '{count, plural, one {# carte sélectionnée} other {# cartes sélectionnées}}',
       'Data.Kanban.Selection.Bar.Label': 'Sélection',
       'Data.Kanban.Selection.Moved.Label': '{count} carte(s) déplacée(s) vers {column}.',
       'Data.Kanban.Selection.Deleted.Label': '{count} carte(s) supprimée(s).',
@@ -312,7 +313,8 @@ export const dataMessages = registerCatalog(
       'Data.Kanban.Detail.Labels.Label': 'Labels (comma-separated)',
       'Data.Kanban.Detail.Saved.Label': '"{title}" saved.',
       'Data.Kanban.Undo.Edit.Label': 'Undo edit',
-      'Data.Kanban.Selection.Count': '{count} card(s) selected',
+      'Data.Kanban.Selection.Count':
+        '{count, plural, one {# card selected} other {# cards selected}}',
       'Data.Kanban.Selection.Bar.Label': 'Selection',
       'Data.Kanban.Selection.Moved.Label': '{count} card(s) moved to {column}.',
       'Data.Kanban.Selection.Deleted.Label': '{count} card(s) deleted.',

@@ -4,11 +4,10 @@
  * Context: a card opens here from Enter, a click, a double-click or "Ouvrir". The panel edits the
  * title, notes and labels of one card; Save sends one change to the board, so one Undo reverts it.
  * What it implements: CardDetail shows a draft of one card in an Inspector (docked, with Save and
- * Revert). Labels are typed comma-separated and stored as a list. With several cards selected the
- * caller shows SelectionSummary instead, which only reports the count.
+ * Revert). Labels are typed comma-separated and stored as a list. The panel never opens for a
+ * multi-selection: the board's bulk bar shows the count.
  * Gotcha: the draft is kept until Save or Revert; a different card resets it through `key`.
  */
-import { Layers3 } from 'lucide-react';
 import { useState } from 'react';
 import type { BoardItem } from './board-model';
 import { useDataT } from './catalog';
@@ -100,16 +99,5 @@ export function CardDetail({ item, columnTitle, onSave, onClose }: CardDetailPro
         }}
       />
     </div>
-  );
-}
-
-/** Shown instead of one card when several are selected: the count and the bulk actions stay on the bar. */
-export function SelectionSummary({ count }: { count: number }) {
-  const t = useDataT();
-  return (
-    <p className="m-0 flex items-center gap-2 p-3 text-sm font-semibold" role="status">
-      <Layers3 className="size-4 text-acc" aria-hidden />
-      {t('Data.Kanban.Selection.Count', { count })}
-    </p>
   );
 }

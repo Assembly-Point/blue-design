@@ -72,13 +72,33 @@ describe('Kanban card detail and selection', () => {
     expect(document.activeElement).toBe(cardOf('Semer'));
   });
 
-  it('Shift-click twice selects two cards and the panel reports 2', () => {
+  it('Shift-click twice selects two cards, shows the bulk bar and does not open the panel', () => {
     render(<Board />);
     fireEvent.click(cardOf('Semer'), { shiftKey: true });
     fireEvent.click(cardOf('Arroser'), { shiftKey: true });
     expect(cardOf('Semer').getAttribute('aria-selected')).toBe('true');
     expect(cardOf('Arroser').getAttribute('aria-selected')).toBe('true');
-    expect(screen.getByRole('status').textContent).toContain('2');
+    expect(screen.getByRole('toolbar', { name: 'Sélection' }).textContent).toContain(
+      '2 cartes sélectionnées',
+    );
+    expect(screen.queryByRole('region', { name: 'Détail de la carte' })).toBeNull();
+    expect(screen.queryByDisplayValue('Semer')).toBeNull();
+  });
+
+  it('Ctrl-click on a second card selects it without opening the panel', () => {
+    render(<Board />);
+    fireEvent.click(cardOf('Semer'), { ctrlKey: true });
+    fireEvent.click(cardOf('Arroser'), { ctrlKey: true });
+    expect(screen.queryByDisplayValue('Arroser')).toBeNull();
+    expect(screen.queryByDisplayValue('Semer')).toBeNull();
+  });
+
+  it('one selected card shows the singular count', () => {
+    render(<Board />);
+    fireEvent.click(cardOf('Semer'), { shiftKey: true });
+    expect(screen.getByRole('toolbar', { name: 'Sélection' }).textContent).toContain(
+      '1 carte sélectionnée',
+    );
   });
 
   it('a bulk move sends every selected card to the column and one Undo restores them', () => {
