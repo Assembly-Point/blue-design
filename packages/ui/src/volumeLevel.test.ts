@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { VVD_ICON_NAMES } from './VvdIcon';
-import { volumeIconName } from './volumeIcon';
+import { volumeIconName } from './volumeLevel';
 
 describe('volumeIconName', () => {
   it('goes from muted to three lines as the level rises', () => {
