@@ -642,8 +642,8 @@ export function Gantt({
                     onClick={() => onSelectTask?.(b.id)}
                     className={
                       narrow
-                        ? 'sticky left-0 z-10 block shrink-0 truncate bg-panel px-2 text-start text-sm leading-5 hover:underline'
-                        : 'sticky left-0 z-10 flex h-full shrink-0 items-center truncate bg-panel px-2 text-start text-sm hover:underline'
+                        ? 'sticky left-0 z-10 block shrink-0 break-words bg-panel px-2 text-start text-sm leading-5 hover:underline'
+                        : 'sticky left-0 z-10 flex h-full shrink-0 items-center break-words bg-panel px-2 text-start text-sm leading-tight hover:underline'
                     }
                     style={{
                       width: narrow ? viewport : LABEL_W,
