@@ -5,10 +5,13 @@ import {
   connect,
   copySelection,
   detailAt,
+  filterLibrary,
   fitView,
   type Graph,
   groupNodes,
   history,
+  insertOnEdge,
+  type LibraryItem,
   pasteGraph,
   rectFromCorners,
   redo,
@@ -257,5 +260,62 @@ describe('selection and paste', () => {
     ]);
     // the clipboard itself is not changed
     expect(clip.nodes.map((x) => x.id)).toEqual(['a', 'b']);
+  });
+});
+
+describe('add-node library', () => {
+  const lib: LibraryItem[] = [
+    { kind: 'source', label: 'Fichier', category: 'Entrée', inputs: [], outputs: ['out'] },
+    {
+      kind: 'process',
+      label: 'Filtrer',
+      category: 'Transformation',
+      inputs: ['in'],
+      outputs: ['out'],
+    },
+    { kind: 'output', label: 'Sortie', category: 'Fin', inputs: ['in'], outputs: [] },
+  ];
+  it('keeps every entry for an empty query and filters by every word', () => {
+    expect(filterLibrary(lib, '  ')).toHaveLength(3);
+    expect(filterLibrary(lib, 'filt trans').map((i) => i.label)).toEqual(['Filtrer']);
+    expect(filterLibrary(lib, 'FICHIER').map((i) => i.label)).toEqual(['Fichier']);
+    expect(filterLibrary(lib, 'zzz')).toEqual([]);
+  });
+  it('ignores accents when matching', () => {
+    const items = [{ label: 'Été', category: 'x' }];
+    expect(filterLibrary(items, 'ete')).toHaveLength(1);
+  });
+});
+
+describe('insertOnEdge', () => {
+  const mk = (id: string, inputs: string[], outputs: string[], x = 0): Graph['nodes'][number] => ({
+    id,
+    label: id,
+    kind: 'process',
+    x,
+    y: 0,
+    inputs,
+    outputs,
+  });
+  const base: Graph = {
+    nodes: [mk('a', [], ['out']), mk('b', ['in'], [], 300)],
+    edges: [{ id: 'w', from: { node: 'a', pin: 0 }, to: { node: 'b', pin: 0 } }],
+  };
+  it('splits the wire through the new node', () => {
+    const r = insertOnEdge(base, 'w', mk('m', ['in'], ['out'], 150), ['w1', 'w2']);
+    if (!r.ok) throw new Error(r.reason);
+    expect(r.graph.nodes.map((n) => n.id)).toEqual(['a', 'b', 'm']);
+    expect(r.graph.edges.map((e) => [e.id, e.from.node, e.to.node])).toEqual([
+      ['w1', 'a', 'm'],
+      ['w2', 'm', 'b'],
+    ]);
+  });
+  it('refuses a node with no input, and an unknown wire', () => {
+    expect(insertOnEdge(base, 'w', mk('m', [], ['out']), ['w1', 'w2']).ok).toBe(false);
+    expect(insertOnEdge(base, 'nope', mk('m', ['in'], ['out']), ['w1', 'w2']).ok).toBe(false);
+  });
+  it('leaves the source graph untouched', () => {
+    insertOnEdge(base, 'w', mk('m', ['in'], ['out']), ['w1', 'w2']);
+    expect(base.edges.map((e) => e.id)).toEqual(['w']);
   });
 });

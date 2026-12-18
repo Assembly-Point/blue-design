@@ -403,3 +403,55 @@ export function pasteGraph(
     ids: nodes.map((n) => n.id),
   };
 }
+
+/** One entry of the add-node library: what a node kind looks like before it is placed. */
+export interface LibraryItem {
+  kind: Kind;
+  label: string;
+  category: string;
+  inputs: string[];
+  outputs: string[];
+}
+
+const foldText = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+/** Entries whose label or category contains every word of the query (case and accents ignored). */
+export function filterLibrary<T extends Pick<LibraryItem, 'label' | 'category'>>(
+  items: T[],
+  query: string,
+): T[] {
+  const words = foldText(query).split(/\s+/).filter(Boolean);
+  if (words.length === 0) return items;
+  return items.filter((it) => {
+    const hay = foldText(`${it.label} ${it.category}`);
+    return words.every((w) => hay.includes(w));
+  });
+}
+
+/**
+ * Put `node` on the wire `edgeId`: source -> node input 0, node output 0 -> old target.
+ * Refuses when the node has no input or no output, or when either new wire is not allowed.
+ */
+export function insertOnEdge(
+  g: Graph,
+  edgeId: string,
+  node: GNode,
+  ids: [string, string],
+): ConnectResult {
+  const e = g.edges.find((x) => x.id === edgeId);
+  if (!e)
+    return { ok: false, reason: 'Unknown node', reasonKey: 'Charts.NodeEditor.Error.Unknown' };
+  if (node.inputs.length === 0 || node.outputs.length === 0)
+    return {
+      ok: false,
+      reason: 'Wires go from an output to an input',
+      reasonKey: 'Charts.NodeEditor.Error.Direction',
+    };
+  const base: Graph = {
+    nodes: [...g.nodes, node],
+    edges: g.edges.filter((x) => x.id !== edgeId),
+  };
+  const into = connect(base, e.from, { node: node.id, pin: 0 }, ids[0]);
+  if (!into.ok) return into;
+  return connect(into.graph, { node: node.id, pin: 0 }, e.to, ids[1]);
+}

@@ -87,6 +87,21 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Toolbar.Fit.Label': 'Ajuster à la vue',
       'Charts.NodeEditor.Shortcuts.Hint':
         'Maj-clic ou Maj-glisser : sélectionner · Ctrl+A : tout · Ctrl+C, Ctrl+V, Ctrl+D : copier, coller, dupliquer · Suppr : effacer',
+      'Charts.NodeEditor.Add.Label': 'Ajouter un nœud',
+      'Charts.NodeEditor.Add.Search.Label': 'Rechercher un nœud',
+      'Charts.NodeEditor.Add.Empty': 'Aucun nœud ne correspond',
+      'Charts.NodeEditor.Close.Label': 'Fermer',
+      'Charts.NodeEditor.Menu.Canvas.Label': 'Actions du graphe',
+      'Charts.NodeEditor.Menu.Node.Label': 'Actions du nœud',
+      'Charts.NodeEditor.Menu.Wire.Label': 'Actions du fil',
+      'Charts.NodeEditor.Menu.Pin.Label': 'Actions de la broche',
+      'Charts.NodeEditor.Action.Add.Label': 'Ajouter un nœud',
+      'Charts.NodeEditor.Action.Duplicate.Label': 'Dupliquer',
+      'Charts.NodeEditor.Action.Delete.Label': 'Supprimer',
+      'Charts.NodeEditor.Action.InsertOnWire.Label': 'Insérer un nœud sur le fil',
+      'Charts.NodeEditor.Action.DeleteWire.Label': 'Supprimer le fil',
+      'Charts.NodeEditor.Action.Disconnect.Label': 'Détacher la broche',
+      'Charts.NodeEditor.Status.Added': 'Nœud ajouté',
 
       'Charts.Zoom.Hint.Label':
         '{label}. Ctrl et molette pour zoomer, flèches pour déplacer, 0 pour réinitialiser.',
@@ -262,6 +277,21 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Toolbar.Fit.Label': 'Fit to view',
       'Charts.NodeEditor.Shortcuts.Hint':
         'Shift-click or Shift-drag: select · Ctrl+A: all · Ctrl+C, Ctrl+V, Ctrl+D: copy, paste, duplicate · Delete: remove',
+      'Charts.NodeEditor.Add.Label': 'Add node',
+      'Charts.NodeEditor.Add.Search.Label': 'Search for a node',
+      'Charts.NodeEditor.Add.Empty': 'No node matches',
+      'Charts.NodeEditor.Close.Label': 'Close',
+      'Charts.NodeEditor.Menu.Canvas.Label': 'Graph actions',
+      'Charts.NodeEditor.Menu.Node.Label': 'Node actions',
+      'Charts.NodeEditor.Menu.Wire.Label': 'Wire actions',
+      'Charts.NodeEditor.Menu.Pin.Label': 'Pin actions',
+      'Charts.NodeEditor.Action.Add.Label': 'Add node',
+      'Charts.NodeEditor.Action.Duplicate.Label': 'Duplicate',
+      'Charts.NodeEditor.Action.Delete.Label': 'Delete',
+      'Charts.NodeEditor.Action.InsertOnWire.Label': 'Insert node on wire',
+      'Charts.NodeEditor.Action.DeleteWire.Label': 'Delete wire',
+      'Charts.NodeEditor.Action.Disconnect.Label': 'Disconnect pin',
+      'Charts.NodeEditor.Status.Added': 'Node added',
 
       'Charts.Zoom.Hint.Label': '{label}. Ctrl and wheel to zoom, arrows to pan, 0 to reset.',
 
