@@ -11,6 +11,8 @@
 
 ## 2026-12-17
 
+- Screen readers and contrast: the charts, the navigation tabs, the search button, the GitHub demo file tree and the builder footer are now labelled and readable, checked by axe on every page, in light and dark, on phone and desktop.
+  fr: Lecteurs d’écran et contraste : les graphiques, les onglets de navigation, le bouton de recherche, l’arbre de fichiers de la démo GitHub et le pied de page du bâtisseur sont maintenant étiquetés et lisibles, vérifiés avec axe sur chaque page, en clair et en sombre, sur téléphone et ordinateur.
 - The roadmap, its progress tree and its filter show French titles on French pages, and the component catalogue reads its states, accessibility notes and variant notes in French.
   fr: La feuille de route, son arbre d’avancement et son filtre affichent les titres en français sur les pages françaises, et le catalogue des composants lit ses états, ses notes d’accessibilité et ses notes de variantes en français.
 

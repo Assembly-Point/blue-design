@@ -267,6 +267,20 @@
   overflow: hidden;
   padding: 4px;
 }
+.aps-tabbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  border-bottom: 1px solid var(--_line);
+  padding: 4px;
+}
+.aps-tabbar > .aps-tabs {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
 .aps-tab {
   white-space: nowrap;
 }
