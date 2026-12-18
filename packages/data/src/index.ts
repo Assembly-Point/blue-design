@@ -99,5 +99,7 @@ export * from './table-model';
 export { SortHeader } from './table-parts';
 export * from './tree-model';
 export { type DataTableProps, useDataTable } from './use-data-table';
+export { ViewTabs, type ViewTabsProps } from './ViewTabs';
+export * from './view-tabs';
 export { WatchedFolder, type WatchedFolderProps } from './WatchedFolder';
 export * from './watched-folder-model';
