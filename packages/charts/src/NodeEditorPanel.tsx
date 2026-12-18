@@ -55,7 +55,7 @@ export interface NodeEditorPanelProps {
   sheet?: {
     open: boolean;
     onOpenChange: (open: boolean) => void;
-    /** Tallest the sheet may be, in px: the room above the strip when the canvas is short. */
+    /** Tallest the sheet may be, in px: the graph height above the tab strip, so it stays inside the frame. */
     maxPx?: number;
   };
 }
@@ -152,7 +152,7 @@ export function NodeEditorPanel({
           className={
             sheet
               ? 'absolute inset-x-0 bottom-full z-10 h-[50vh] overflow-y-auto border-t border-line bg-[var(--ap-bg)] p-3 shadow-lg'
-              : 'max-h-60 overflow-y-auto p-3'
+              : 'min-h-40 max-h-60 overflow-y-auto p-3'
           }
           style={sheet?.maxPx ? { maxHeight: sheet.maxPx } : undefined}
         >
