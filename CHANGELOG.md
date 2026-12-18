@@ -1,5 +1,7 @@
 # Changelog
 
+- The row count in data tables reads "6 rows" in English and "6 lignes" in French (singular for one row, "Aucune ligne" for none) instead of staying in English.
+  fr: Le compte de lignes des tableaux de données affiche « 6 lignes » en français (singulier pour une ligne, « Aucune ligne » pour aucune) au lieu de rester en anglais.
 - Gantt bars can hold stages (for example dough, bake, pack): each stage fills its share of the bar, labelled inside it, with a legend under the chart.
   fr: Les barres du Gantt peuvent contenir des étapes (par exemple pâte, cuisson, emballage) : chaque étape occupe sa part de la barre, est nommée à l’intérieur, avec une légende sous le graphique.
 
