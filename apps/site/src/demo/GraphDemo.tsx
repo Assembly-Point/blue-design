@@ -177,7 +177,7 @@ export function GraphDemo() {
         onFocusNode={(id) => setFocus((f) => ({ id, nonce: (f?.nonce ?? 0) + 1 }))}
         sheet={
           sheetMode
-            ? { open: dockOpen, onOpenChange: setDockOpen, maxPx: shortDesk ? height : undefined }
+            ? { open: dockOpen, onOpenChange: setDockOpen, maxPx: split.total - STRIP_PX }
             : undefined
         }
       />
