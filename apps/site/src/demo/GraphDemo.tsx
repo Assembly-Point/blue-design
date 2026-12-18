@@ -15,9 +15,15 @@ import {
 } from '@blue-design/charts';
 import { registerKey } from '@blue-design/core/storage';
 import { SplitPane } from '@blue-design/ui';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Ds } from '../farm/xray';
-import { useCanvasHeight } from './canvasHeight';
+import {
+  DOCK_CHROME_PX,
+  MIN_DOCK_PX,
+  STRIP_PX,
+  useGraphSplit,
+  useShortViewport,
+} from './canvasHeight';
 import { useFieldT } from './catalog.field';
 import { type SampleKey, sampleGraph } from './graphSample';
 import { PerfReadout } from './PerfReadout';
@@ -41,9 +47,6 @@ const RUN_STATUS: Record<string, NodeRunStatus> = {
   probe: 'running',
 };
 const RUN_MS: Record<string, number> = { pump: 420, orders: 12, filter: 1310 };
-
-/** Dock height under the canvas, in px, before the user drags the divider. */
-const DOCK_PX = 220;
 
 const DOCK_TABS: PanelTab[] = ['problems', 'execution', 'logs', 'history'];
 
@@ -120,8 +123,18 @@ export function GraphDemo() {
     [stress, t],
   );
   const markRun = () => setRan(true);
-  // The canvas keeps 60 percent of the window height; the dock sits under it.
-  const height = useCanvasHeight();
+  // The graph fills the space above the footer: canvas 60 percent, dock at least MIN_DOCK_PX.
+  const graphRef = useRef<HTMLDivElement>(null);
+  const split = useGraphSplit(graphRef);
+  // Divider limits in percent: the dock body keeps MIN_DOCK_PX; the canvas keeps half the space when it can.
+  const maxDockSplit = Math.floor(
+    ((split.total - MIN_DOCK_PX - DOCK_CHROME_PX) / split.total) * 100,
+  );
+  // Short viewports (under SHEET_BELOW_PX tall): the dock is the phone strip, and a tab opens a sheet.
+  const shortViewport = useShortViewport();
+  const shortDesk = !narrow && shortViewport;
+  const sheetMode = narrow || shortDesk;
+  const height = shortDesk ? split.total - STRIP_PX : split.canvas;
   const canvas = (
     <div className="h-full max-h-full overflow-auto">
       <Ds name="NodeEditor">
@@ -162,7 +175,11 @@ export function GraphDemo() {
         past={past}
         onRestore={(index) => setRestore((r) => ({ index, nonce: (r?.nonce ?? 0) + 1 }))}
         onFocusNode={(id) => setFocus((f) => ({ id, nonce: (f?.nonce ?? 0) + 1 }))}
-        sheet={narrow ? { open: dockOpen, onOpenChange: setDockOpen } : undefined}
+        sheet={
+          sheetMode
+            ? { open: dockOpen, onOpenChange: setDockOpen, maxPx: split.total - STRIP_PX }
+            : undefined
+        }
       />
     </Ds>
   );
@@ -243,21 +260,27 @@ export function GraphDemo() {
           ))}
         </select>
       </label>
-      <div className="flex flex-col overflow-hidden rounded-blue-design border border-line">
-        {narrow ? (
-          <div className="relative flex flex-col">
+      <div
+        ref={graphRef}
+        className="flex flex-col overflow-hidden rounded-blue-design border border-line"
+      >
+        {sheetMode ? (
+          <div
+            className="relative flex flex-col"
+            style={shortDesk ? { height: split.total } : undefined}
+          >
             {canvas}
             {panel}
           </div>
         ) : (
-          <div style={{ height: height + DOCK_PX }}>
+          <div style={{ height: split.total }}>
             <SplitPane
               id="graph-dock"
               direction="vertical"
               className="h-full"
-              defaultSize={Math.round((height / (height + DOCK_PX)) * 100)}
-              min={30}
-              max={85}
+              defaultSize={Math.round((split.canvas / split.total) * 100)}
+              min={Math.min(50, maxDockSplit)}
+              max={maxDockSplit}
               start={canvas}
               end={panel}
             />

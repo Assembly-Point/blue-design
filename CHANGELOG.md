@@ -1,9 +1,16 @@
 # Changelog
 
+- Server reconnect popup: a spinner shows the next try, when the server last answered, how many changes wait to sync, and resource bars that turn amber and red at 70 and 90 %.
+  fr: Fenêtre de reconnexion au serveur : un indicateur de chargement annonce la prochaine tentative, l’heure de la dernière réponse du serveur, le nombre de modifications en attente, et des barres de ressources passent à l’ambre puis au rouge à 70 et 90 %.
+
+- The Gantt's right-edge fade on phones now updates when zoom, filters or collapsed sections change the timeline width, so it shows only while columns are actually hidden.
+  fr: Sur téléphone, le dégradé du bord droit du Gantt se met à jour quand le zoom, les filtres ou les sections repliées changent la largeur de la frise, et n’apparaît que lorsque des colonnes sont masquées.
 - On phones the node graph toolbar wraps onto more lines instead of running off the screen: Undo and Redo stay reachable, every toolbar button is 44 px tall, and the workflow name field grows with the screen (its full name shows in a tooltip).
   fr: Sur téléphone, la barre d’outils du graphe de nœuds passe à la ligne au lieu de déborder : Annuler et Rétablir restent accessibles, chaque bouton fait 44 px de haut, et le champ du nom du flux s’élargit (son nom complet s’affiche dans une info-bulle).
 - Share a public link to your progress (Apps, Shared views): pick projects and tasks, and the link opens a Notes-style list where each task and sub task has a progress circle, with an overall bar and the time left on top. The link updates itself as you tick tasks.
   fr: Partagez un lien public de votre avancement (Applications, Vues partagées) : choisissez des projets et des tâches, et le lien ouvre une liste façon Notes où chaque tâche et sous-tâche a son cercle de progression, avec une barre globale et le temps restant en haut. Le lien se met à jour quand vous cochez des tâches.
+- The node graph's bottom panel no longer hides under the footer on desktop. On short screens (under 800 px tall) it starts as a tab strip, and a tab opens as a sheet over the canvas.
+  fr: Le panneau du bas du graphe de nœuds ne se cache plus sous le pied de page sur ordinateur. Sur les écrans courts (moins de 800 px de haut), il commence réduit à sa barre d'onglets, et un onglet l'ouvre en volet par-dessus le canevas.
 - The node graph's bottom panel can be resized, its problems jump to the node they are about (selected and centred), and its tabs are 44 px tall on phones.
   fr: Le panneau du bas du graphe de nœuds se redimensionne, chaque problème mène au nœud concerné (sélectionné et centré), et ses onglets font 44 px de haut sur téléphone.
 - The node graph's bottom panel has a History tab: each undo step is listed, and clicking Go back to this step restores that graph. The open tab is kept in the URL (dock=).
@@ -15,9 +22,16 @@
   fr: Le site redevient Blue Design et s’organise autour des composants : le menu se divise en Système de design, Écrans et Référence, chaque titre de page nomme le composant ou le motif présenté, et la bleuetière ne reste que comme données d’exemple. La page d’accueil présente le flux de conception (styles, éléments, composants, écrans) avec des composants en direct qui s’expliquent eux-mêmes.
 ## 2026-12-18
 
+- Kanban cards open with Enter or Space, a card deleted from the keyboard comes back with an Undo strip, and the card menu starts with Ouvrir.
+  fr: Les cartes du kanban s’ouvrent avec Entrée ou Espace, une carte supprimée au clavier se rétablit avec la bande Annuler, et le menu de carte commence par Ouvrir.
+
 - The photo album cards can be selected with click, shift or ctrl, cleared with Escape or the clear button, filtered by type, and show a number badge on each photo.
   fr: L’album de photos permet de sélectionner des cartes avec clic, Maj ou Ctrl, de tout effacer avec Échap ou le bouton d’effacement, de filtrer par type, et affiche un numéro sur chaque photo.
 
+- On phones the kitchen Gantt opens on today: the today line sits about a third from the left of the timeline instead of off-screen, until you scroll or pan it yourself.
+  fr: Sur téléphone, le diagramme de la cuisine s’ouvre sur aujourd’hui : la ligne du jour se trouve au tiers de la gauche de la frise au lieu d’être hors écran, jusqu’à ce que vous fassiez défiler ou déplacer la frise vous-même.
+- The farm schedule on the kitchen page is planned around today: the Gantt today line and the shaded past days show with the real clock, and the harvest, bake, market and calendar dates move with it.
+  fr: Le calendrier de la ferme sur la page cuisine se planifie autour d’aujourd’hui : la ligne du jour et les jours passés en gris s’affichent avec l’heure réelle, et les dates de récolte, de cuisson, de marché et du calendrier suivent.
 - Job pipeline: each job in a batch shows its stages (import, resize, tag, export) as segments with their state in text and icon (queued, running, paused, done, failed), and Pause, Resume and Stop with icons sit above them, enabled only when they make sense.
   fr: Pipeline des tâches : chaque tâche d’un lot affiche ses étapes (importation, redimensionnement, étiquetage, exportation) en segments avec leur état en texte et en icône (en file, en cours, en pause, réussie, échec), et Mettre en pause, Reprendre et Arrêter, avec icônes, n’apparaissent actifs que lorsqu’ils ont un sens.
 - The paired comparison panels fit the phone screen: nothing pans sideways on the comparisons page.

@@ -5,7 +5,8 @@
  * Problem: Kanban, Gantt, Calendar and MindMap each want a thin shape of their own (BoardItem, GanttTask,
  * MindNode). Without one place that projects the farm into those shapes, the four views would drift apart.
  * What it does: pure functions that turn TASKS, FIELDS, VARIETIES, BUYERS and PIES from farm/domain.ts into
- * those shapes, in the language asked. Progress bars are computed from the fiction's "today".
+ * those shapes, in the language asked. The dates are planned around the real today (the clock), so the
+ * Gantt today line and the past shading show on the live page; pass `now` to pin them in tests.
  * Gotcha: dates are ISO strings (YYYY-MM-DD) compared as text, which is correct for that format.
  */
 import type { BoardItem, GanttSegment, GanttTask, MindNode } from '@blue-design/data';
@@ -20,16 +21,23 @@ import {
   TASKS,
   VARIETIES,
 } from '../farm/domain';
-import { BAKE_TODAY } from './pieModel';
-
-/** Same "today" as the bake log. */
-export const SEASON_TODAY = BAKE_TODAY;
 
 const DAY = 86_400_000;
 const dayNumber = (iso: string) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / DAY);
 
+/** The local calendar day of `now` as YYYY-MM-DD. */
+export function isoOn(now: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+/** The ISO day `days` after `now` (before it when negative). */
+export function dayOffset(now: Date, days: number): string {
+  return isoOn(new Date(now.getFullYear(), now.getMonth(), now.getDate() + days));
+}
+
 /** Share of a window already behind us on `today`: 0 before it starts, 1 once it has ended. */
-export function progressAt(start: string, end: string, today: string = SEASON_TODAY): number {
+export function progressAt(start: string, end: string, today: string = isoOn(new Date())): number {
   const total = dayNumber(end) - dayNumber(start) + 1;
   const done = dayNumber(today) - dayNumber(start) + 1;
   return Math.max(0, Math.min(1, Math.round((done / total) * 100) / 100));
@@ -49,51 +57,56 @@ export function boardItems(lang: Lang): BoardItem[] {
 
 export const BOARD_STAGES: readonly Stage[] = STAGES;
 
-/** Harvest windows per field, in order of picking. The varieties ripen early, mid or late. */
-const HARVEST: Record<string, [start: string, end: string]> = {
-  f2: ['2026-07-15', '2026-07-31'],
-  f1: ['2026-07-20', '2026-08-05'],
-  f4: ['2026-07-30', '2026-08-14'],
-  f5: ['2026-08-03', '2026-08-14'],
-  f3: ['2026-08-10', '2026-08-28'],
-  f6: ['2026-08-15', '2026-09-05'],
+/** Harvest windows per field, in days from today, in order of picking (negative: already under way). */
+const HARVEST: Record<string, [start: number, end: number]> = {
+  f2: [-20, -4],
+  f1: [-15, 1],
+  f4: [-8, 6],
+  f5: [-3, 6],
+  f3: [2, 14],
+  f6: [5, 20],
 };
 
 export interface BakeWindow {
   id: string;
   title: { fr: string; en: string };
-  start: string;
-  end: string;
+  /** Days from today. */
+  start: number;
+  end: number;
 }
 
 const BAKES: BakeWindow[] = [
   {
     id: 'bk1',
     title: { fr: 'Chaussons pour la coop', en: 'Hand pies for the co-op' },
-    start: '2026-07-23',
-    end: '2026-07-25',
+    start: -1,
+    end: 1,
   },
   {
     id: 'bk2',
     title: { fr: '200 tartes pour le marché', en: '200 pies for the market' },
-    start: '2026-07-24',
-    end: '2026-07-27',
+    start: 0,
+    end: 3,
   },
   {
     id: 'bk3',
     title: { fr: 'Tartes à croisillons de l’auberge', en: 'Lattice pies for the inn' },
-    start: '2026-07-28',
-    end: '2026-07-30',
+    start: 4,
+    end: 6,
   },
   {
     id: 'bk4',
     title: { fr: 'Grosse cuisson de la mi-août', en: 'Big mid-August bake' },
-    start: '2026-08-10',
-    end: '2026-08-14',
+    start: 23,
+    end: 27,
   },
 ];
 
-const MARKET_DAYS = ['2026-07-25', '2026-08-01', '2026-08-08'];
+/** The next three Saturdays, counting today when it is one. */
+function marketDays(now: Date): string[] {
+  const toSaturday = (6 - now.getDay() + 7) % 7;
+  return [0, 7, 14].map((n) => dayOffset(now, toSaturday + n));
+}
 
 const tone = (progress: number): GanttTask['tone'] => (progress >= 1 ? 'ok' : undefined);
 
@@ -105,29 +118,37 @@ export interface SeasonLabels {
 }
 
 /** The stages of the co-op bake, drawn inside its bar (dough, oven, packing). */
-function bakeStages(lang: Lang): GanttSegment[] {
+function bakeStages(lang: Lang, now: Date): GanttSegment[] {
+  const day = (n: number) => dayOffset(now, n);
   return [
     {
       title: lang === 'fr' ? 'Pâte' : 'Dough',
-      start: '2026-07-23',
-      end: '2026-07-23',
+      start: day(-1),
+      end: day(-1),
       tone: 'warn',
     },
-    { title: lang === 'fr' ? 'Cuisson' : 'Bake', start: '2026-07-24', end: '2026-07-24' },
+    { title: lang === 'fr' ? 'Cuisson' : 'Bake', start: day(0), end: day(0) },
     {
       title: lang === 'fr' ? 'Emballage' : 'Pack',
-      start: '2026-07-25',
-      end: '2026-07-25',
+      start: day(1),
+      end: day(1),
       tone: 'ok',
     },
   ];
 }
 
-/** The harvest and pie-baking schedule, grouped in three sections. */
-export function scheduleTasks(lang: Lang, labels: SeasonLabels): GanttTask[] {
-  const harvest = Object.entries(HARVEST).map(([fieldId, [start, end]]): GanttTask => {
+/** The harvest and pie-baking schedule, grouped in three sections. `now` defaults to the clock. */
+export function scheduleTasks(
+  lang: Lang,
+  labels: SeasonLabels,
+  now: Date = new Date(),
+): GanttTask[] {
+  const today = isoOn(now);
+  const harvest = Object.entries(HARVEST).map(([fieldId, [from, to]]): GanttTask => {
     const field = FIELDS.find((f) => f.id === fieldId);
-    const progress = progressAt(start, end);
+    const start = dayOffset(now, from);
+    const end = dayOffset(now, to);
+    const progress = progressAt(start, end, today);
     return {
       id: `h-${fieldId}`,
       title: field?.name ?? fieldId,
@@ -139,25 +160,27 @@ export function scheduleTasks(lang: Lang, labels: SeasonLabels): GanttTask[] {
     };
   });
   const bakes = BAKES.map((b): GanttTask => {
-    const progress = progressAt(b.start, b.end);
+    const start = dayOffset(now, b.start);
+    const end = dayOffset(now, b.end);
+    const progress = progressAt(start, end, today);
     return {
       id: b.id,
       title: b.title[lang],
       section: labels.pies,
-      start: b.start,
-      end: b.end,
+      start,
+      end,
       progress,
       tone: tone(progress),
-      segments: b.id === 'bk1' ? bakeStages(lang) : undefined,
+      segments: b.id === 'bk1' ? bakeStages(lang, now) : undefined,
     };
   });
-  const market = MARKET_DAYS.map(
+  const market = marketDays(now).map(
     (day, i): GanttTask => ({
       id: `m${i + 1}`,
       title: labels.marketName,
       section: labels.market,
       start: day,
-      progress: progressAt(day, day),
+      progress: progressAt(day, day, today),
       tone: 'warn',
     }),
   );
@@ -173,24 +196,34 @@ export interface CalendarLabels {
   frost: string;
 }
 
-/** Flowering, harvest windows per variety, market Saturdays and the first frost watch. */
-export function seasonItems(labels: CalendarLabels): BoardItem[] {
+/** Flowering, harvest windows per variety, market Saturdays and the first frost watch, around `now`. */
+export function seasonItems(labels: CalendarLabels, now: Date = new Date()): BoardItem[] {
   const items: BoardItem[] = [
-    { id: 'fl-a', title: labels.floweringStart, date: '2026-05-28', tone: 'acc' },
-    { id: 'fl-b', title: labels.floweringEnd, date: '2026-06-14', tone: 'acc' },
+    { id: 'fl-a', title: labels.floweringStart, date: dayOffset(now, -45), tone: 'acc' },
+    { id: 'fl-b', title: labels.floweringEnd, date: dayOffset(now, -30), tone: 'acc' },
   ];
-  for (const [fieldId, [start, end]] of Object.entries(HARVEST)) {
+  for (const [fieldId, [from, to]] of Object.entries(HARVEST)) {
     const field = FIELDS.find((f) => f.id === fieldId);
     const variety = VARIETIES.find((v) => v.id === field?.variety);
     const name = variety?.name ?? fieldId;
     items.push(
-      { id: `hs-${fieldId}`, title: `${labels.harvestStart}: ${name}`, date: start, tone: 'ok' },
-      { id: `he-${fieldId}`, title: `${labels.harvestEnd}: ${name}`, date: end, tone: 'warn' },
+      {
+        id: `hs-${fieldId}`,
+        title: `${labels.harvestStart}: ${name}`,
+        date: dayOffset(now, from),
+        tone: 'ok',
+      },
+      {
+        id: `he-${fieldId}`,
+        title: `${labels.harvestEnd}: ${name}`,
+        date: dayOffset(now, to),
+        tone: 'warn',
+      },
     );
   }
-  for (const [i, day] of MARKET_DAYS.entries())
+  for (const [i, day] of marketDays(now).entries())
     items.push({ id: `mk-${i}`, title: labels.market, date: day, tone: 'acc' });
-  items.push({ id: 'frost', title: labels.frost, date: '2026-09-12', tone: 'bad' });
+  items.push({ id: 'frost', title: labels.frost, date: dayOffset(now, 30), tone: 'bad' });
   return items;
 }
 
