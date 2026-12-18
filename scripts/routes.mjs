@@ -58,6 +58,7 @@ export const ROUTES = {
     'demo/settings',
     'demo/audio',
     'demo/camera',
+    'demo/pager',
     'demo/issues',
     'demo/data',
     'demo/github',

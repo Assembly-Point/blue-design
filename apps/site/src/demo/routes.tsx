@@ -32,6 +32,10 @@ export function demoRoutes(root: AnyRoute) {
       lazyRouteComponent(() => import('./CameraDemo').then((m) => ({ default: m.CameraDemo }))),
     ),
     lazy(
+      '/demo/pager',
+      lazyRouteComponent(() => import('./PagerDemo').then((m) => ({ default: m.PagerDemo }))),
+    ),
+    lazy(
       '/demo/audio',
       lazyRouteComponent(() => import('./AudioDemo')),
     ),

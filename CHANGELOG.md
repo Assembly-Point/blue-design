@@ -2,6 +2,13 @@
 
 - The Comparisons page demos (Ant Design, Chakra UI, MUI and shadcn/ui lookalikes) read fully in French; library names and competitors' own variant labels stay in English.
   fr: Les démonstrations de la page Comparaisons (imitations d’Ant Design, Chakra UI, MUI et shadcn/ui) se lisent entièrement en français ; les noms des bibliothèques et les libellés de variantes des concurrents restent en anglais.
+- The assistant's star now lines up with the text in its input, and the microphone and send icons are larger.
+  fr: L'étoile de l'assistant est maintenant alignée avec le texte de son champ, et les icônes du microphone et de l'envoi sont plus grandes.
+- New splash screen component (`SplashScreen`) from Card Studio, with a list of loading steps and their state, a progress bar, and a retry hint when the app starts slowly.
+  fr: Nouveau composant d’écran de démarrage (`SplashScreen`) venu de Card Studio, avec la liste des étapes de chargement et leur état, une barre de progression, et un bouton de reprise si le démarrage est lent.
+- 3D demos have display layer buttons: textures, X-ray, wireframe, scene, lights, shadows and ambient occlusion.
+  fr: Les démos 3D ont des boutons de couches d’affichage : textures, rayons X, fil de fer, scène, lumières, ombres et occlusion ambiante.
+
 - Five new looks (Arctic, Sable, Violet, Rosé and Forêt), and every colour of the look can now be changed in Appearance, for light and dark mode separately.
   fr: Cinq nouveaux styles (Arctique, Sable, Violet, Rosé et Forêt), et chaque couleur du style se règle maintenant dans Apparence, pour le mode clair et le mode sombre séparément.
 - On a phone the site has a bottom bar (Elements, Components, Roadmap, Wiki and More), popups rise as bottom sheets, and buttons, links, switches and checkboxes are at least 44 px to tap.
@@ -13,11 +20,20 @@
 
 ## 2026-12-17
 
+- The node editor now selects several nodes: Shift-click or Shift-drag a box, Ctrl+A selects all, Ctrl+C, Ctrl+V and Ctrl+D copy, paste and duplicate, Delete removes the selection. A shortcut line under the toolbar lists them.
+  fr: L’éditeur de nœuds sélectionne maintenant plusieurs nœuds : Maj-clic ou Maj-glisser un cadre, Ctrl+A sélectionne tout, Ctrl+C, Ctrl+V et Ctrl+D copient, collent et dupliquent, Suppr efface la sélection. Une ligne de raccourcis sous la barre d’outils les liste.
+
+- New paged viewer (Pager) in @apds/ui: previous, next, first and last buttons, a page n of N counter, and arrow, PageUp/PageDown, Home and End keys. Shown on the new /demo/pager page.
+  fr: Nouveau visionneur paginé (Pager) dans @apds/ui : boutons page précédente, suivante, première et dernière, compteur page n sur N, et touches flèches, PageUp/PageDown, Début et Fin. Affiché sur la nouvelle page /demo/pager.
+
 - The roadmap, its progress tree and its filter show French titles on French pages, and the component catalogue reads its states, accessibility notes and variant notes in French.
   fr: La feuille de route, son arbre d’avancement et son filtre affichent les titres en français sur les pages françaises, et le catalogue des composants lit ses états, ses notes d’accessibilité et ses notes de variantes en français.
 
 - French: the Audio page describes the sound buses and events in French (names of code events stay as they are).
   fr: La page Audio décrit maintenant en français les bus et les événements sonores (les noms d’événements du code restent tels quels).
+- Labels can be previewed at their printed size, with a Print button and an empty state.
+  fr: Les étiquettes s'aperçoivent maintenant à leur taille d'impression, avec un bouton Imprimer et un état vide.
+
 - The footer now floats over the bottom of every page with a details panel (version, build time, commit, connection and each health check) and clickable version and status. Pages no longer scroll into empty space sideways, and the component catalogue no longer stretches past the screen.
   fr: Le pied de page flotte maintenant en bas de chaque page avec un panneau de détails (version, date de compilation, révision, connexion et chaque vérification) et des éléments cliquables. Les pages ne défilent plus vers un espace vide sur le côté, et le catalogue des composants ne dépasse plus l'écran.
 - French: the Shell and feedback labels Today, Just now and Delete confirmations use typographic apostrophes and Québec spacing; the page titles of the home page, Tests, Brand, Credits and Licenses are now in French.

@@ -2,7 +2,8 @@
   "dependencies": {
     "@apds/core": "*",
     "@apds/i18n": "*",
-    "@apds/tokens": "*"
+    "@apds/tokens": "*",
+    "lucide-react": "^1.94.0"
   },
   "exports": {
     ".": "./src/index.ts"

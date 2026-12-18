@@ -126,7 +126,9 @@ export function Assistant() {
       <form onSubmit={onSubmit} className="sticky bottom-4">
         <Outline active={magic}>
           <div className="apds-field flex items-end gap-2 rounded-apds border border-line bg-bg p-2">
-            <Sparkles className="mt-2 ml-1 size-4 shrink-0 text-mute" aria-hidden />
+            <span className="flex h-9 shrink-0 items-center pl-1" aria-hidden>
+              <Sparkles className="size-5 text-mute" />
+            </span>
             <textarea
               ref={box}
               rows={1}
@@ -157,7 +159,13 @@ export function Assistant() {
               aria-label={labels.reply}
               title={labels.reply}
               className="size-11 min-h-11 min-w-11 p-0"
-              icon={voiceReplies ? <Volume2 className="size-5" /> : <VolumeX className="size-5" />}
+              icon={
+                voiceReplies ? (
+                  <Volume2 className="size-5 shrink-0" />
+                ) : (
+                  <VolumeX className="size-5 shrink-0" />
+                )
+              }
               onClick={() => setVoiceReplies((v) => !v)}
             />
             <Button
@@ -165,7 +173,7 @@ export function Assistant() {
               variant="primary"
               aria-label={t('Demo.Assistant.Send.Label')}
               disabled={!hasText || thinking}
-              icon={<Send className="size-4" />}
+              icon={<Send className="size-5 shrink-0" />}
               onClick={(e) => {
                 if (!hasText) return;
                 const r = e.currentTarget.getBoundingClientRect();

@@ -3,13 +3,17 @@ import {
   bounds,
   commit,
   connect,
+  copySelection,
   detailAt,
   fitView,
   type Graph,
   groupNodes,
   history,
+  pasteGraph,
+  rectFromCorners,
   redo,
   removeNodes,
+  selectInRect,
   topoOrder,
   undo,
   ungroup,
@@ -215,5 +219,43 @@ describe('history', () => {
     expect(h.past).toEqual([2, 3, 4]);
     expect(commit(h, 5)).toBe(h);
     expect(undo(history(1)).present).toBe(1);
+  });
+});
+
+describe('selection and paste', () => {
+  it('selects the nodes a marquee touches, whatever the drag direction', () => {
+    const r = rectFromCorners(230, 60, 20, -10);
+    expect(r).toEqual({ x: 20, y: -10, w: 210, h: 70 });
+    // a is at x 0..150, b at 200..350 (touches the rectangle), c at 400 (outside)
+    expect([...selectInRect(g0.nodes, r)].sort()).toEqual(['a', 'b']);
+    expect(selectInRect(g0.nodes, rectFromCorners(1000, 1000, 1100, 1100)).size).toBe(0);
+  });
+
+  it('copies only the wires that join two selected nodes', () => {
+    let g = ok(connect(g0, { node: 'a', pin: 0 }, { node: 'b', pin: 0 }, 'ab'));
+    g = ok(connect(g, { node: 'b', pin: 0 }, { node: 'c', pin: 0 }, 'bc'));
+    const clip = copySelection(g, new Set(['a', 'b']));
+    expect(clip.nodes.map((x) => x.id)).toEqual(['a', 'b']);
+    expect(clip.edges.map((e) => e.id)).toEqual(['ab']);
+  });
+
+  it('pastes with new ids, keeps internal wires and drops external ones', () => {
+    const clip: Graph = {
+      nodes: [n('a'), n('b', 200)],
+      edges: [
+        { id: 'ab', from: { node: 'a', pin: 0 }, to: { node: 'b', pin: 0 } },
+        { id: 'ax', from: { node: 'a', pin: 0 }, to: { node: 'zz', pin: 0 } },
+      ],
+    };
+    let k = 0;
+    const r = pasteGraph(g0, clip, 24, 24, () => `p${k++}`);
+    expect(r.ids).toEqual(['p0', 'p1']);
+    expect(r.graph.nodes.map((x) => x.id)).toEqual(['a', 'b', 'c', 'p0', 'p1']);
+    expect(r.graph.nodes[3]).toMatchObject({ label: 'a', x: 24, y: 24 });
+    expect(r.graph.edges).toEqual([
+      { id: 'p2', from: { node: 'p0', pin: 0 }, to: { node: 'p1', pin: 0 } },
+    ]);
+    // the clipboard itself is not changed
+    expect(clip.nodes.map((x) => x.id)).toEqual(['a', 'b']);
   });
 });
