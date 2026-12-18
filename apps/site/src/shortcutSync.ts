@@ -19,6 +19,14 @@ export interface SyncResult {
   bindings?: StoredBindings;
 }
 
+/**
+ * GET /auth/me answers 200 for everyone (signedIn false when nobody is signed in), so
+ * "has data" is not "signed in". Only signedIn: true may trigger the account document calls.
+ */
+export function isSignedInMe(me: { signedIn: boolean } | undefined): boolean {
+  return me?.signedIn === true;
+}
+
 /** Which side holds the newer bindings for one profile. */
 export function newest(
   local: StoredBindings,
