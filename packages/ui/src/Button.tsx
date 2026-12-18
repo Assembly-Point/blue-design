@@ -82,7 +82,8 @@ export function Button({
         onClick?.(e);
       }}
       className={cn(
-        'relative inline-flex items-center justify-center gap-2 rounded-blue-design-sm border px-3 py-1.5 text-sm font-medium',
+        // whitespace-nowrap: a label takes more width before it ever takes a second line.
+        'relative inline-flex items-center justify-center gap-2 rounded-blue-design-sm border px-3 py-1.5 text-sm font-medium whitespace-nowrap',
         'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
         // pointer-events-none: a disabled button gets no hover, press or ripple, so it never looks clickable.
         'disabled:pointer-events-none disabled:opacity-50',
@@ -100,11 +101,7 @@ export function Button({
       ) : (
         icon
       )}
-      {hasLabel && (
-        <span ref={labelRef} className="min-w-0">
-          {children}
-        </span>
-      )}
+      {hasLabel && <span ref={labelRef}>{children}</span>}
     </button>
   );
 }

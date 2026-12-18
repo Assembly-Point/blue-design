@@ -84,8 +84,10 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
           setActive(0);
         }}
       >
-        {label}
-        <ChevronDown className="size-4" aria-hidden />
+        <span className="inline-flex items-center gap-2">
+          {label}
+          <ChevronDown className="size-4 shrink-0" aria-hidden />
+        </span>
       </Button>
       {open && (
         <div
