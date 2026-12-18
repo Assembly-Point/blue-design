@@ -1,4 +1,6 @@
 # Changelog
+- The node graph's bottom panel has a History tab: each undo step is listed, and clicking Go back to this step restores that graph. The open tab is kept in the URL (dock=).
+  fr: Le panneau du bas du graphe de nœuds a un onglet Historique : chaque étape d’annulation est listée, et cliquer sur Revenir à cette étape restaure ce graphe. L’onglet ouvert est gardé dans l’URL (dock=).
 
 - Labels are never set in capitals any more: menu group names, badges, panel headings and the console level now use normal sentence case.
   fr: Les étiquettes ne sont plus jamais en majuscules : les titres de groupes du menu, les pastilles, les titres de panneaux et le niveau de la console s’écrivent en casse normale.

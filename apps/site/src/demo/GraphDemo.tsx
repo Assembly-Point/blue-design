@@ -7,6 +7,7 @@ import {
   NodeEditorPanel,
   type NodeRunStatus,
   type PanelLog,
+  type PanelTab,
   validateGraph,
   WORKFLOW_STORAGE_KEY,
   WorkflowBar,
@@ -38,6 +39,14 @@ const RUN_STATUS: Record<string, NodeRunStatus> = {
   probe: 'running',
 };
 const RUN_MS: Record<string, number> = { pump: 420, orders: 12, filter: 1310 };
+
+const DOCK_TABS: PanelTab[] = ['problems', 'execution', 'logs', 'history'];
+
+/** The dock tab named in the URL (`?dock=history`), so a link reopens the same tab. */
+function dockFromUrl(): PanelTab {
+  const v = new URLSearchParams(window.location.search).get('dock');
+  return DOCK_TABS.find((tab) => tab === v) ?? 'problems';
+}
 
 /**
  * The node editor on a sample workflow, with the run panel under it: the problems the validator
@@ -74,6 +83,15 @@ export function GraphDemo() {
     graph: base,
   }));
   const shown = edited.id === currentId ? edited.graph : base;
+  const [past, setPast] = useState<Graph[]>([]);
+  const [restore, setRestore] = useState<{ index: number; nonce: number }>();
+  const [dock, setDock] = useState<PanelTab>(dockFromUrl);
+  const changeDock = (next: PanelTab) => {
+    setDock(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set('dock', next);
+    window.history.replaceState(null, '', url);
+  };
   const issues = useMemo(() => validateGraph(shown), [shown]);
   const logs = useMemo<PanelLog[]>(
     () => [
@@ -190,6 +208,8 @@ export function GraphDemo() {
               setEdited({ id: currentId, graph: g });
               if (currentId) store.save(currentId, g);
             }}
+            onHistoryChange={setPast}
+            restore={restore}
             onRun={markRun}
             onRunNode={markRun}
             onStop={markRun}
@@ -203,6 +223,10 @@ export function GraphDemo() {
             status={RUN_STATUS}
             durations={RUN_MS}
             logs={logs}
+            tab={dock}
+            onTabChange={changeDock}
+            past={past}
+            onRestore={(index) => setRestore((r) => ({ index, nonce: (r?.nonce ?? 0) + 1 }))}
           />
         </Ds>
         <PerfReadout

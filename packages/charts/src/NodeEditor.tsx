@@ -46,6 +46,7 @@ import {
   redo,
   removeEdge,
   removeNodes,
+  restoreTo,
   selectInRect,
   TITLE_X,
   typesMatch,
@@ -105,6 +106,8 @@ export function NodeEditor({
   issues,
   renderBody,
   onChange,
+  onHistoryChange,
+  restore,
   status,
   inspector = false,
   onRun,
@@ -135,10 +138,30 @@ export function NodeEditor({
   onStop?: () => void;
   /** Already translated run state, shown in the toolbar when no edit message is up. */
   runStatus?: string;
+  /** Called with the snapshots before each undo step, so the app can show the history. */
+  onHistoryChange?: (past: Graph[]) => void;
+  /** Ask the editor to go back to the snapshot at `index`. A new `nonce` applies it once. */
+  restore?: { index: number; nonce: number };
 }) {
   const t = useT();
   const [hist, setHist] = useState(() => history(initial));
   const g = hist.present;
+  // Latest state and callbacks for the effects below, so they run only when their own input changes.
+  const latest = useRef({ hist, onChange, onHistoryChange });
+  latest.current = { hist, onChange, onHistoryChange };
+  const appliedNonce = useRef(0);
+  useEffect(() => {
+    latest.current.onHistoryChange?.(hist.past);
+  }, [hist.past]);
+  useEffect(() => {
+    if (!restore || restore.nonce === appliedNonce.current) return;
+    appliedNonce.current = restore.nonce;
+    const { hist: current, onChange: notify } = latest.current;
+    const next = restoreTo(current, restore.index);
+    if (next === current) return;
+    setHist(next);
+    notify?.(next.present);
+  }, [restore]);
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 });
   const [sel, setSel] = useState<Set<string>>(() => new Set());

@@ -14,7 +14,7 @@ import { type GNode, type Graph, topoOrder, type ValidationIssue } from './graph
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
 import { refusalText } from './nodeStyle';
 
-export type PanelTab = 'problems' | 'execution' | 'logs';
+export type PanelTab = 'problems' | 'execution' | 'logs' | 'history';
 
 export interface PanelLog {
   level: 'info' | 'warn' | 'error';
@@ -36,8 +36,15 @@ export interface NodeEditorPanelProps {
   /** Run time per node id, in milliseconds. A node without one shows "unknown". */
   durations?: Record<string, number>;
   logs?: PanelLog[];
-  /** Tab shown first. */
+  /** Tab shown first, when the app does not control the tab. */
   defaultTab?: PanelTab;
+  /** Controlled tab, kept in the URL by the app. Wins over defaultTab. */
+  tab?: PanelTab;
+  onTabChange?: (tab: PanelTab) => void;
+  /** Snapshots of the graph before each undo step, oldest first. */
+  past?: Graph[];
+  /** Jump back to the snapshot at this index of `past`. */
+  onRestore?: (index: number) => void;
 }
 
 /** Nodes in run order when the graph has one, else in the order they were added. */
@@ -56,9 +63,18 @@ export function NodeEditorPanel({
   durations = {},
   logs = [],
   defaultTab = 'problems',
+  tab: controlled,
+  onTabChange,
+  past = [],
+  onRestore,
 }: NodeEditorPanelProps) {
   const t = useT();
-  const [tab, setTab] = useState<PanelTab>(defaultTab);
+  const [ownTab, setOwnTab] = useState<PanelTab>(defaultTab);
+  const tab = controlled ?? ownTab;
+  const setTab = (next: PanelTab) => {
+    setOwnTab(next);
+    onTabChange?.(next);
+  };
   const order = useMemo(() => runOrder(graph), [graph]);
   const maxMs = Math.max(1, ...Object.values(durations));
   const nameOf = (id?: string) => graph.nodes.find((n) => n.id === id)?.label ?? '';
@@ -77,6 +93,7 @@ export function NodeEditorPanel({
     },
     { id: 'execution', label: t('Charts.NodeEditor.Panel.Tab.Execution') },
     { id: 'logs', label: t('Charts.NodeEditor.Panel.Tab.Logs') },
+    { id: 'history', label: t('Charts.NodeEditor.Panel.Tab.History') },
   ];
 
   return (
@@ -157,6 +174,40 @@ export function NodeEditorPanel({
             })}
           </ul>
         )}
+
+        {tab === 'history' &&
+          (past.length === 0 ? (
+            <p className="m-0 text-[var(--ap-text-muted)]">
+              {t('Charts.NodeEditor.Panel.History.Empty')}
+            </p>
+          ) : (
+            <ol className="m-0 flex list-none flex-col gap-1 p-0">
+              {past.map((snap, idx) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: steps are numbered and only ever append
+                <li key={`step-${idx}`} className="flex flex-wrap items-center gap-2">
+                  <span>
+                    {t('Charts.NodeEditor.Panel.History.Step', {
+                      n: idx + 1,
+                      nodes: snap.nodes.length,
+                      edges: snap.edges.length,
+                    })}
+                  </span>
+                  {onRestore && (
+                    <button
+                      type="button"
+                      className="apc-focus ms-auto rounded-blue-design border border-line px-2 py-0.5 text-xs hover:bg-[var(--ap-border)]"
+                      onClick={() => onRestore(idx)}
+                    >
+                      {t('Charts.NodeEditor.Panel.History.Restore')}
+                    </button>
+                  )}
+                </li>
+              ))}
+              <li className="font-medium text-[var(--ap-text-muted)]">
+                {t('Charts.NodeEditor.Panel.History.Current')}
+              </li>
+            </ol>
+          ))}
 
         {tab === 'logs' &&
           (logs.length === 0 ? (

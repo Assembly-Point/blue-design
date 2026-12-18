@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Graph, ValidationIssue } from './graphModel';
 import { NodeEditorPanel } from './NodeEditorPanel';
 
@@ -65,5 +65,30 @@ describe('NodeEditorPanel', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Journaux' }));
     const rows = within(screen.getByRole('tabpanel')).getAllByRole('listitem');
     expect(rows.map((r) => r.textContent)).toEqual(['Infofirst', 'Erreursecond']);
+  });
+
+  it('lists each undo step and restores the one clicked', () => {
+    const onRestore = vi.fn();
+    render(
+      <NodeEditorPanel
+        graph={graph}
+        issues={[]}
+        past={[graph, { ...graph, edges: [] }]}
+        onRestore={onRestore}
+      />,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Historique' }));
+    const rows = within(screen.getByRole('tabpanel')).getAllByRole('listitem');
+    expect(rows).toHaveLength(3);
+    expect(rows[1]?.textContent).toContain('Étape 2');
+    fireEvent.click(within(rows[0] as HTMLElement).getByRole('button'));
+    expect(onRestore).toHaveBeenCalledWith(0);
+  });
+
+  it('follows the tab the app controls', () => {
+    render(<NodeEditorPanel graph={graph} issues={[]} tab="logs" logs={[]} />);
+    expect(screen.getByRole('tab', { name: 'Journaux' }).getAttribute('aria-selected')).toBe(
+      'true',
+    );
   });
 });
