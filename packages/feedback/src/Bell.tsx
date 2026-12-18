@@ -24,10 +24,20 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { createPortal } from 'react-dom';
 import { type Lang, type MsgKey, msg, useLang } from './catalog';
 import { useStore } from './hooks';
 import { filterInbox, groupByDay, type InboxFilter, isFiltered, noFilter } from './inbox';
+import { type Placement, placeBeside } from './placement';
 import {
   type Level,
   type Notification,
@@ -36,6 +46,10 @@ import {
 } from './store';
 import { toasts as sharedToasts, type ToastStore } from './toasts';
 import { Btn, cx, hoverBg, muted, surface } from './ui';
+
+/** Popover width on screens from 640 px up (Tailwind's sm breakpoint); narrower screens get a sheet. */
+const POPOVER_WIDTH = 384;
+const SM_BREAKPOINT = 640;
 
 /** Catalog keys for the level chips and the day group headings (the data keeps short names). */
 const LEVEL_LABEL: Record<Level, MsgKey> = {
@@ -86,6 +100,30 @@ export function NotificationBell({
   const btn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  // The popover is drawn in a portal on <body> and placed from the bell's screen position, so a
+  // bell in a side drawer cannot push it off the screen.
+  const [place, setPlace] = useState<Placement | null>(null);
+
+  const measure = useCallback(() => {
+    const r = btn.current?.getBoundingClientRect();
+    if (!r || variant !== 'popover' || window.innerWidth < SM_BREAKPOINT) {
+      setPlace(null);
+      return;
+    }
+    setPlace(
+      placeBeside(r, { width: window.innerWidth, height: window.innerHeight }, POPOVER_WIDTH),
+    );
+  }, [variant]);
+
+  useLayoutEffect(() => {
+    if (open) measure();
+  }, [open, measure]);
+
+  useEffect(() => {
+    if (!open) return;
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [open, measure]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -104,7 +142,14 @@ export function NotificationBell({
       }
     };
     const onDown = (e: MouseEvent) => {
-      if (variant === 'popover' && !root.current?.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Node;
+      if (
+        variant === 'popover' &&
+        !root.current?.contains(target) &&
+        !panel.current?.contains(target)
+      ) {
+        setOpen(false);
+      }
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('mousedown', onDown);
@@ -176,9 +221,20 @@ export function NotificationBell({
         surface,
         'flex flex-col shadow-xl outline-none',
         variant === 'popover'
-          ? 'fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] rounded-t-xl pb-[env(safe-area-inset-bottom)] sm:absolute sm:inset-x-auto sm:right-0 sm:bottom-auto sm:z-40 sm:mt-2 sm:max-h-[min(36rem,calc(100dvh-5rem))] sm:w-96 sm:rounded-lg sm:pb-0'
+          ? 'fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] rounded-t-xl pb-[env(safe-area-inset-bottom)] sm:inset-x-auto sm:bottom-auto sm:rounded-lg sm:pb-0'
           : 'fixed inset-0 z-50 sm:inset-y-0 sm:right-0 sm:left-auto sm:w-96',
       )}
+      style={
+        place
+          ? {
+              left: place.left,
+              width: place.width,
+              top: place.top,
+              bottom: place.bottom,
+              maxHeight: place.maxHeight,
+            }
+          : undefined
+      }
     >
       <header className="flex items-center gap-2 border-b border-[var(--ap-border)] p-2">
         <h2 className="flex-1 px-1 text-sm font-semibold">
@@ -354,10 +410,20 @@ export function NotificationBell({
           </span>
         )}
       </button>
-      {open && variant === 'popover' && (
-        <div aria-hidden className="fixed inset-0 z-40 bg-black/40 sm:hidden" onClick={close} />
-      )}
-      {open && body}
+      {open &&
+        createPortal(
+          <>
+            {variant === 'popover' && (
+              <div
+                aria-hidden
+                className="fixed inset-0 z-40 bg-black/40 sm:hidden"
+                onClick={close}
+              />
+            )}
+            {body}
+          </>,
+          document.body,
+        )}
     </div>
   );
 }
