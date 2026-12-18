@@ -798,6 +798,7 @@ export function Gantt({
             {today >= 0 && (
               <div
                 role="img"
+                aria-current="date"
                 aria-label={t('Data.Gantt.Today.Label')}
                 className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-bad"
                 style={{ left: labelW + today * dayWidth }}
