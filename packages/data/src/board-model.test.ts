@@ -3,6 +3,7 @@ import {
   addMonths,
   type BoardItem,
   cardsByColumn,
+  ITEM_MOVE_DAYS,
   isoDate,
   itemsByDay,
   keyboardTargetDate,
@@ -11,6 +12,7 @@ import {
   moveCard,
   nearestLane,
   parseIso,
+  rescheduleItem,
   weekDays,
 } from './board-model';
 
@@ -120,5 +122,27 @@ describe('nearestLane', () => {
   });
   it('falls back to the first lane when there are none', () => {
     expect(nearestLane([], 120)).toBe(0);
+  });
+});
+
+describe('rescheduleItem', () => {
+  const items: BoardItem[] = [
+    { id: 'a', title: 'Semis', date: '2026-12-01' },
+    { id: 'b', title: 'Récolte', date: '2026-12-03', tone: 'ok' },
+  ];
+  it('moves one item to the new day and keeps its other fields', () => {
+    const next = rescheduleItem(items, 'a', '2026-12-02');
+    expect(next[0]).toEqual({ id: 'a', title: 'Semis', date: '2026-12-02' });
+    expect(next[1]).toBe(items[1]);
+  });
+  it('returns the same list when the day does not change or the id is unknown', () => {
+    expect(rescheduleItem(items, 'a', '2026-12-01')).toBe(items);
+    expect(rescheduleItem(items, 'zz', '2026-12-05')).toBe(items);
+  });
+  it('shifts by the Alt+Arrow step: one day sideways, one week up or down', () => {
+    expect(ITEM_MOVE_DAYS.ArrowRight).toBe(1);
+    expect(ITEM_MOVE_DAYS.ArrowLeft).toBe(-1);
+    expect(ITEM_MOVE_DAYS.ArrowDown).toBe(7);
+    expect(ITEM_MOVE_DAYS.ArrowUp).toBe(-7);
   });
 });

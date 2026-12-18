@@ -173,3 +173,24 @@ export function moveByKey(
   // Inserting before the card two places down lands the moved card just after its neighbour.
   return moveCard(items, id, col, list[at + 2]?.id);
 }
+
+/**
+ * Days that Alt+Arrow moves a calendar item by: left and right one day, up and down one week.
+ * Kept apart from ARROW_DAYS so focus moves and item moves never share a key meaning.
+ */
+export const ITEM_MOVE_DAYS: Record<string, number> = {
+  ArrowLeft: -1,
+  ArrowRight: 1,
+  ArrowUp: -7,
+  ArrowDown: 7,
+};
+
+/**
+ * Put one item on another ISO day and return a new list (the same list when nothing changes).
+ * BoardItem has no end date, so an item is one day and keeps its length by construction.
+ */
+export function rescheduleItem(items: readonly BoardItem[], id: string, iso: string): BoardItem[] {
+  const hit = items.find((i) => i.id === id);
+  if (!hit || hit.date === iso) return items as BoardItem[];
+  return items.map((i) => (i.id === id ? { ...i, date: iso } : i));
+}
