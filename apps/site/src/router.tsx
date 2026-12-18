@@ -36,6 +36,7 @@ import { Components, Elements } from './pages';
 import { Roadmap } from './Roadmap';
 import { SectionPage } from './SectionPage';
 import { Status } from './Status';
+import { SharePage } from './share/SharePage';
 import { Tests } from './TestsPage';
 import { Urls } from './Urls';
 
@@ -55,6 +56,7 @@ const routeTree = rootRoute.addChildren([
   page('/status', Status),
   page('/tests', Tests),
   page('/urls', Urls),
+  page('/share', SharePage),
   page('/comparisons', Comparisons),
   page('/history', History),
   page('/automations', Automations),

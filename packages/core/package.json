@@ -11,7 +11,8 @@
     "./schemas": "./src/schemas.ts",
     "./media": "./src/media.ts",
     "./api": "./src/api.ts",
-    "./storage": "./src/storage/index.ts"
+    "./storage": "./src/storage/index.ts",
+    "./share": "./src/share.ts"
   },
   "dependencies": {
     "zod": "^4.6.6",

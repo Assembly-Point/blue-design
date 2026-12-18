@@ -518,6 +518,18 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     'Un éditeur de documents : titres, listes et mise en forme du texte.',
     'A document editor: headings, lists and text formatting.',
   ),
+  'app/share': page(
+    'Vues partagées',
+    'Shared views',
+    'Partagez un lien public de votre avancement : projets, tâches et sous-tâches avec cercles de progression et temps restant.',
+    'Share a public link to your progress: projects, tasks and sub tasks with progress circles and time left.',
+  ),
+  share: page(
+    'Avancement partagé',
+    'Shared progress',
+    'Une liste de tâches et de projets avec l’avancement de chacun et le temps restant.',
+    'A list of tasks and projects with the progress of each and the time left.',
+  ),
   'app/devices': page(
     'Démo · Entrées',
     'Demo inputs',
