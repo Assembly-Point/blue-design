@@ -1,5 +1,8 @@
 # Changelog
 
+- The design side menu groups the building blocks as Components, adds a Screens group for the visual builder, and keeps the wiki and guides apart under Documentation. Each package on the Components page has a Documentation popup.
+  fr: Le menu latéral du design regroupe les briques sous Briques, ajoute un groupe Écrans pour l’éditeur visuel, et garde le wiki et les guides à part sous Documentation. Chaque paquet de la page Composants a une fenêtre de documentation.
+
 - Gantt bars can hold stages (for example dough, bake, pack): each stage fills its share of the bar, labelled inside it, with a legend under the chart.
   fr: Les barres du Gantt peuvent contenir des étapes (par exemple pâte, cuisson, emballage) : chaque étape occupe sa part de la barre, est nommée à l’intérieur, avec une légende sous le graphique.
 

@@ -83,8 +83,9 @@ export const SECTION_IDS = [
   'harvest',
   'office',
   'play',
-  'layers',
-  'help',
+  'components',
+  'screens',
+  'docs',
   'project',
   'settings',
   'about',
@@ -144,26 +145,30 @@ export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanel
     n('Nav.Design.Group.Label'),
     Sparkles,
     [
-      section('layers', n('Nav.Section.Layers.Label'), Blocks, [
+      // Small things: the elements and components a builder reaches for.
+      section('components', n('Nav.Section.Layers.Label'), Blocks, [
         nav('/elements'),
         nav('/components'),
         nav('/particles'),
         nav('/audio'),
         nav('/audio/microphone'),
-        // A separate app: the side panel links it with a plain anchor (see Layout renderLink).
+      ]),
+      // Big screens: the visual builder is a separate app, so the side panel links it with a plain anchor.
+      section('screens', n('Nav.Section.Screens.Label'), LayoutTemplate, [
         page('/design/builder/', tr('Site.Nav.Builder.Label'), LayoutTemplate),
       ]),
-      section('help', n('Nav.Section.Help.Label'), GraduationCap, [
+      // Documentation is kept apart from the demos: how things work and how to use them.
+      section('docs', n('Nav.Section.Docs.Label'), GraduationCap, [
         nav('/wiki'),
         nav('/docs'),
         nav('/blog'),
-        nav('/urls'),
-        nav('/comparisons'),
       ]),
       section('project', tr('Site.Nav.Project.Label'), ListChecks, [
         nav('/roadmap'),
         nav('/status'),
         nav('/history'),
+        nav('/urls'),
+        nav('/comparisons'),
         page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
         page('/automations', tr('Site.Palette.Automations.Title'), Zap),
       ]),
