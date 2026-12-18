@@ -75,7 +75,7 @@ describe('appMenu', () => {
     const a = actions();
     const link = appMenu({ kind: 'link', href: '/x', hasSelection: false }, a, 'en');
     for (const id of ['open-link', 'open-link-tab', 'copy-link'])
-      link.find((i) => i.id === id)?.run();
+      link.find((i) => i.id === id)?.run?.();
     expect(a.openLink).toHaveBeenNthCalledWith(1, '/x', false);
     expect(a.openLink).toHaveBeenNthCalledWith(2, '/x', true);
     expect(a.copyText).toHaveBeenCalledWith('/x');
@@ -87,7 +87,7 @@ describe('appMenu', () => {
       'en',
     );
     for (const id of ['open-image', 'copy-image-address', 'save-image', 'open-link', 'copy-link'])
-      image.find((i) => i.id === id)?.run();
+      image.find((i) => i.id === id)?.run?.();
     expect(b.openImage).toHaveBeenCalledWith('/i.png');
     expect(b.saveImage).toHaveBeenCalledWith('/i.png', 'i.png');
     expect(b.openLink).toHaveBeenCalledWith('/l', false);
