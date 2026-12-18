@@ -62,6 +62,7 @@ export function SearchBox({
       <Search size={18} aria-hidden style={{ color: T.mute, flex: 'none' }} />
       <input
         ref={inputRef}
+        data-search-box=""
         // biome-ignore lint/a11y/noAutofocus: opt-in by the caller
         autoFocus={autoFocus}
         type="search"
