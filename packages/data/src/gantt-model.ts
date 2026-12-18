@@ -102,6 +102,20 @@ export function ganttBars(tasks: readonly GanttTask[], rangeStart: Date): GanttB
   });
 }
 
+/**
+ * How many bars run on each day column: element i counts the bars whose days cover column i.
+ * Columns past the last bar, or before the range start, are not counted.
+ */
+export function occupancy(bars: readonly GanttBar[], bucketCount: number): number[] {
+  const counts = new Array<number>(Math.max(0, bucketCount)).fill(0);
+  for (const bar of bars) {
+    const from = Math.max(0, bar.offset);
+    const to = Math.min(counts.length, bar.offset + bar.span);
+    for (let i = from; i < to; i++) counts[i] = (counts[i] ?? 0) + 1;
+  }
+  return counts;
+}
+
 export interface GanttTick {
   /** Pixels from the left edge of the timeline. */
   offset: number;
@@ -113,6 +127,11 @@ export interface GanttTick {
 function isoOf(d: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** ISO date (YYYY-MM-DD) of column `index` counted from the range start. */
+export function ganttDayIso(start: Date, index: number): string {
+  return isoOf(new Date(start.getFullYear(), start.getMonth(), start.getDate() + index));
 }
 
 /** A tick every `stepDays` (7 by default) across the range, starting on the range start. */

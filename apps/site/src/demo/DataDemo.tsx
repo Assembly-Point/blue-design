@@ -15,7 +15,7 @@ import {
   TriageList,
 } from '@blue-design/data';
 import { useLocale } from '@blue-design/i18n';
-import { CircleCheck, ListTodo, Loader, RotateCcw, X } from 'lucide-react';
+import { Activity, CircleCheck, ListTodo, Loader, RotateCcw, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -122,6 +122,7 @@ export function DataDemo() {
   ]);
   const [jobsPaused, setJobsPaused] = useState(false);
   const [groupSimilar, setGroupSimilar] = useState(false);
+  const [showOccupancy, setShowOccupancy] = useState(false);
   const kanbanColumns = useMemo(
     () => [
       { id: 'todo', title: t('Demo.Data.Kanban.Todo'), icon: ListTodo },
@@ -266,8 +267,20 @@ export function DataDemo() {
       <h1 className="text-2xl font-semibold text-fg">{t('Demo.Data.Title')}</h1>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Timeline.Title')}</h2>
+        <button
+          type="button"
+          aria-pressed={showOccupancy}
+          onClick={() => setShowOccupancy((on) => !on)}
+          className={`flex items-center gap-1 self-start rounded-blue-design border border-line px-2 py-1 text-xs ${
+            showOccupancy ? 'bg-acc/20 text-fg' : 'text-muted hover:text-fg'
+          }`}
+        >
+          <Activity className="size-4" aria-hidden="true" />
+          {t('Demo.Data.Timeline.Occupancy.Toggle')}
+        </button>
         <Gantt
           tasks={tasks}
+          showOccupancy={showOccupancy}
           labels={{
             title: t('Demo.Data.Timeline.Title'),
             empty: t('Demo.Data.Timeline.Empty'),

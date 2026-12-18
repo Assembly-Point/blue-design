@@ -5,6 +5,9 @@
 
 - Pages that load data show a skeleton of their layout instead of a plain "Loading" line, and a refresh keeps the content on screen (dimmed, with the same rows). The motion stops for reduced motion.
   fr: Les pages qui chargent des données affichent un squelette de leur mise en page au lieu d’une simple ligne « Chargement », et un rafraîchissement garde le contenu à l’écran (légèrement estompé). L’animation s’arrête si le mouvement réduit est activé.
+- Timeline charts can show an occupancy strip above the rows: how many tasks run on each day, with the peak and its day on hover and for screen readers.
+  fr: Les échéanciers peuvent afficher une bande d’occupation au-dessus des lignes : le nombre de tâches en cours chaque jour, avec le pic et son jour au survol et pour les lecteurs d’écran.
+
 - Appearance has two new choices, Animations (follow the system or reduced) and Density (comfortable or compact). Both are remembered on this device.
   fr: L’apparence propose deux nouveaux choix, Animations (selon le système ou réduites) et Densité (confortable ou compacte). Ils sont gardés sur cet appareil.
 
