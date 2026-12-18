@@ -14,10 +14,18 @@
   fr: Les visiteurs déconnectés n'obtiennent plus d'erreur 401 pour la synchro des raccourcis à chaque page, pour que les vraies erreurs de la console restent visibles.
 - Keyboard focus shows a clear accent outline on every control, including in economy mode.
   fr: Le focus au clavier affiche maintenant un contour d'accent net sur chaque contrôle, même en mode économie.
+- On phones, the footer's status dot and commit icon line up with their text instead of sitting below it.
+  fr: Sur téléphone, le point d’état et l’icône de révision du pied de page s’alignent avec leur texte au lieu de se trouver plus bas.
+
+- On phones, on/off switches keep their pill shape instead of turning into a big circle with a lost dot; the tap area stays 44 px.
+  fr: Sur téléphone, les interrupteurs gardent leur forme de pilule au lieu de devenir un gros cercle avec un point perdu; la zone tactile reste de 44 px.
+
 - On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.
   fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.
 - Node cards grow to fit their title, so "Load photos" and "Remove duplicates" read in full at the fit zoom on desktop; the sample workflow is spaced to match.
   fr: Les cartes de nœuds s’élargissent pour leur titre : « Charger les photos » et « Retirer les doublons » se lisent en entier au zoom d’ajustement sur ordinateur; le graphe exemple est espacé en conséquence.
+- The language button no longer shrinks or cuts its label ("E...") after you switch language.
+  fr: Le bouton de langue ne rétrécit plus et ne coupe plus son texte (« E… ») après un changement de langue.
 
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
   fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.
