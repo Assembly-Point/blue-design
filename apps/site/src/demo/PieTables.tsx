@@ -135,7 +135,7 @@ function RecipeTable({ lang }: { lang: Lang }) {
           columns={columns}
           rowId={(r) => r.id}
           onEdit={onEdit}
-          urlSync={false}
+          urlSync
           height={300}
         />
       </Ds>
