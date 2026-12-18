@@ -23,6 +23,13 @@ afterEach(() => {
   Reflect.deleteProperty(document, 'elementFromPoint');
 });
 
+describe('Calendar chips', () => {
+  it('shows the full event title as a tooltip', () => {
+    render(<Calendar items={items} initial="2026-12-01" />);
+    expect(chip().getAttribute('title')).toBe('Semis');
+  });
+});
+
 describe('Calendar moves', () => {
   it('Alt+ArrowRight moves the focused item one day later', () => {
     const onMove = vi.fn();
