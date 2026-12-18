@@ -2,7 +2,20 @@
   "measuredAt": "2026-12-18T06:35Z",
   "commit": "531f86b",
   "branch": "overnight/evolution (from main)",
-  "npmCheck": { "exit": 0, "testFiles": 283, "tests": 1779, "testDurationSec": 36.7, "checkWallSec": 43.3 },
-  "build": { "exit": 0, "wallSec": 7.9, "distTotalKB": 15108, "jsRawBytes": 8285184, "jsGzipBytes": 2356382, "htmlFiles": 217 },
+  "npmCheck": {
+    "exit": 0,
+    "testFiles": 283,
+    "tests": 1779,
+    "testDurationSec": 36.7,
+    "checkWallSec": 43.3
+  },
+  "build": {
+    "exit": 0,
+    "wallSec": 7.9,
+    "distTotalKB": 15108,
+    "jsRawBytes": 8285184,
+    "jsGzipBytes": 2356382,
+    "htmlFiles": 217
+  },
   "notes": "Measured on the cloud container (4 vCPU class). Gzip size is gzip -9 over concatenated JS, an estimate, not what a browser downloads per route."
 }

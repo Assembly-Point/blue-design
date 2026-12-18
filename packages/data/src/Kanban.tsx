@@ -135,14 +135,20 @@ function Card({
       </div>
       <IconButton
         icon={<ArrowLeft className="size-4" />}
-        label={`Move ${item.title} to ${prev?.title ?? 'previous'}`}
+        label={t('Data.Kanban.Move.Button.Label', {
+          title: item.title,
+          column: prev?.title ?? t('Data.Kanban.Move.Previous'),
+        })}
         disabled={!prev}
         onClick={() => prev && onMove(prev.id)}
         className="max-sm:size-11"
       />
       <IconButton
         icon={<ArrowRight className="size-4" />}
-        label={`Move ${item.title} to ${next?.title ?? 'next'}`}
+        label={t('Data.Kanban.Move.Button.Label', {
+          title: item.title,
+          column: next?.title ?? t('Data.Kanban.Move.Next'),
+        })}
         disabled={!next}
         onClick={() => next && onMove(next.id)}
         className="max-sm:size-11"
