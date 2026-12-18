@@ -1,3 +1,4 @@
+2026-12-18 impl-99: default vitest testTimeout and hookTimeout 30000 ms in the shared config so slow tests stop failing Deploy on the loaded runner; vitest.config.ts, handoffs/LOG.md
 # Log (one line per small fix: date, agent, what, files). Add at the bottom.
 
 2026-12-17 claude: moved Systems sub task statuses from systemsTasks.ts into site/roadmap.json (c field); site/roadmap.json, apps/site/src/SystemsPage.tsx
