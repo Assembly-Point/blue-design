@@ -325,6 +325,15 @@ export function undo<T>(h: History<T>): History<T> {
   if (p === undefined) return h;
   return { past: h.past.slice(0, -1), present: p, future: [h.present, ...h.future] };
 }
+/** Jump back to the snapshot at `index` in `past`; the steps after it become redo steps. */
+export function restoreTo<T>(h: History<T>, index: number): History<T> {
+  if (index < 0 || index >= h.past.length) return h;
+  return {
+    past: h.past.slice(0, index),
+    present: h.past[index] as T,
+    future: [...h.past.slice(index + 1), h.present, ...h.future],
+  };
+}
 export function redo<T>(h: History<T>): History<T> {
   const [n, ...rest] = h.future;
   if (n === undefined) return h;
