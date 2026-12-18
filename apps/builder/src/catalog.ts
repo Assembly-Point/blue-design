@@ -14,6 +14,7 @@ const builderMessages = registerCatalog(
   defineMessages(
     {
       'Builder.Toolbar.Label': 'Barre d’outils',
+      'Builder.Toolbar.Back.Title': 'Retour au wiki APDS',
       'Builder.Toolbar.Undo.Label': 'Annuler',
       'Builder.Toolbar.Undo.Tooltip': 'Annuler (Ctrl+Z)',
       'Builder.Toolbar.Redo.Label': 'Rétablir',
@@ -127,6 +128,7 @@ const builderMessages = registerCatalog(
     },
     {
       'Builder.Toolbar.Label': 'Toolbar',
+      'Builder.Toolbar.Back.Title': 'Back to the APDS wiki',
       'Builder.Toolbar.Undo.Label': 'Undo',
       'Builder.Toolbar.Undo.Tooltip': 'Undo (Ctrl+Z)',
       'Builder.Toolbar.Redo.Label': 'Redo',

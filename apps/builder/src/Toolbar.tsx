@@ -82,9 +82,9 @@ export function Toolbar({ onHelp, onNotice }: Props) {
 
   return (
     <header className="ab-toolbar" role="toolbar" aria-label={t('Builder.Toolbar.Label')}>
-      <div className="ab-brand">
+      <a className="ab-brand" href="/design/" title={t('Builder.Toolbar.Back.Title')}>
         <PaletteIcon size={16} aria-hidden /> {BRAND}
-      </div>
+      </a>
       <div className="ab-group-btns">
         <button
           type="button"

@@ -19,6 +19,7 @@ import {
   Heart,
   History as HistoryIcon,
   Info,
+  LayoutTemplate,
   ListChecks,
   Mic,
   Newspaper,
@@ -99,6 +100,8 @@ export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanel
         leafT('/audio'),
         leafT('/audio/microphone'),
       ]),
+      // A separate app: the side panel links it with a plain anchor (see Layout renderLink).
+      page('/design/builder/', tr('Site.Nav.Builder.Label'), LayoutTemplate),
     ]),
     folder('reference', tr('Site.Nav.Reference.Label'), FolderTree, [
       leafT('/urls'),
