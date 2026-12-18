@@ -21,18 +21,29 @@ import {
   ArrowRight,
   ArrowUpToLine,
   Columns3,
+  EllipsisVertical,
   GripVertical,
+  type LucideIcon,
   Trash2,
   X,
 } from 'lucide-react';
-import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { type BoardItem, cardsByColumn, type MoveKey, moveByKey, moveCard } from './board-model';
+import { type KeyboardEvent, type MouseEvent, useEffect, useRef, useState } from 'react';
+import {
+  type BoardItem,
+  cardsByColumn,
+  type MoveKey,
+  moveByKey,
+  moveCard,
+  nearestLane,
+} from './board-model';
 import { useDataT } from './catalog';
 import { IconButton } from './table-parts';
 
 export interface KanbanColumn {
   id: string;
   title: string;
+  /** Shown in the phone lane tab strip. Defaults to Columns3. */
+  icon?: LucideIcon;
 }
 
 export interface KanbanProps {
@@ -57,6 +68,7 @@ function Card({
   onKeyMove,
   menu,
   onMenuTarget,
+  onOpenMenu,
   draggable,
   onDragStart,
 }: {
@@ -67,9 +79,11 @@ function Card({
   onKeyMove: (key: MoveKey) => void;
   menu: CardMenu;
   onMenuTarget: () => void;
+  onOpenMenu: (el: HTMLElement) => void;
   draggable?: boolean;
   onDragStart?: () => void;
 }) {
+  const t = useDataT();
   const prev = columns[index - 1];
   const next = columns[index + 1];
   const onKeyDown = (e: KeyboardEvent<HTMLLIElement>) => {
@@ -110,13 +124,24 @@ function Card({
         label={`Move ${item.title} to ${prev?.title ?? 'previous'}`}
         disabled={!prev}
         onClick={() => prev && onMove(prev.id)}
+        className="max-sm:size-11"
       />
       <IconButton
         icon={<ArrowRight className="size-4" />}
         label={`Move ${item.title} to ${next?.title ?? 'next'}`}
         disabled={!next}
         onClick={() => next && onMove(next.id)}
+        className="max-sm:size-11"
       />
+      {/* Phone only: the card menu is the way to move to any lane, since a drag across lanes is hard on touch. */}
+      <span className="hidden max-sm:block">
+        <IconButton
+          icon={<EllipsisVertical className="size-4" />}
+          label={t('Data.Kanban.Card.Menu.Label', { title: item.title })}
+          onClick={(e) => onOpenMenu(e.currentTarget)}
+          className="max-sm:size-11"
+        />
+      </span>
     </li>
   );
 }
@@ -143,6 +168,32 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
     const cards = Array.from(root.current?.querySelectorAll<HTMLElement>('[data-card-id]') ?? []);
     cards.find((n) => n.dataset.cardId === id)?.focus();
   });
+
+  // Phone lanes: which lane the snap strip shows, kept in step with the scroll position.
+  const [lane, setLane] = useState(0);
+  const onLaneScroll = () => {
+    const el = root.current;
+    if (!el) return;
+    const offsets = Array.from(el.children, (n) => (n as HTMLElement).offsetLeft);
+    setLane(nearestLane(offsets, el.scrollLeft));
+  };
+  const goLane = (i: number) => {
+    const el = root.current;
+    const node = el?.children[i] as HTMLElement | undefined;
+    if (!el || !node) return;
+    setLane(i);
+    el.scrollTo({ left: node.offsetLeft, behavior: 'smooth' });
+  };
+  const openMenu = (id: string, el: HTMLElement) => {
+    setMenuFor(id);
+    const r = el.getBoundingClientRect();
+    menu.props.onContextMenu?.({
+      preventDefault: () => {},
+      currentTarget: el,
+      clientX: r.left,
+      clientY: r.bottom,
+    } as unknown as MouseEvent<HTMLElement>);
+  };
 
   const move = (id: string, to: string, before?: string) =>
     onChange(moveCard(items, id, to, before));
@@ -265,6 +316,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
               onKeyMove={(key) => moveKeyed(it.id, key)}
               menu={menu.props}
               onMenuTarget={() => setMenuFor(it.id)}
+              onOpenMenu={(el) => openMenu(it.id, el)}
             />
           ))}
           {!lists[col?.id ?? '']?.length && (
@@ -279,9 +331,40 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
 
   return (
     <>
+      {/* Phone only: one lane at a time, with a tab strip that jumps to a lane and follows the scroll. */}
+      <div
+        role="tablist"
+        aria-label={t('Data.Kanban.Columns.Label')}
+        className="hidden gap-1 overflow-x-auto pb-2 max-sm:flex"
+      >
+        {columns.map((c, i) => {
+          const Icon = c.icon ?? Columns3;
+          const selected = i === lane;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => goLane(i)}
+              className={cx(
+                'inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-apds-sm border px-3 text-sm whitespace-nowrap',
+                selected ? 'border-acc bg-acc/15 text-acc' : 'border-line hover:border-acc',
+              )}
+            >
+              <Icon className="size-4" aria-hidden />
+              {c.title}
+              <span className="rounded-full bg-fg/10 px-1.5 text-xs">
+                {lists[c.id]?.length ?? 0}
+              </span>
+            </button>
+          );
+        })}
+      </div>
       <div
         ref={root}
-        className="grid auto-cols-[minmax(16rem,1fr)] grid-flow-col gap-3 overflow-x-auto text-fg"
+        onScroll={onLaneScroll}
+        className="relative grid auto-cols-[minmax(16rem,1fr)] grid-flow-col gap-3 overflow-x-auto text-fg max-sm:snap-x max-sm:snap-mandatory max-sm:auto-cols-[85vw]"
       >
         {columns.map((c, ci) => (
           <section
@@ -301,7 +384,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
               setOver(null);
             }}
             className={cx(
-              'rounded-apds border bg-panel p-2 transition-colors',
+              'rounded-apds border bg-panel p-2 transition-colors max-sm:snap-start',
               over === c.id ? 'border-acc' : 'border-line',
             )}
           >
@@ -324,6 +407,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
                   onKeyMove={(key) => moveKeyed(it.id, key)}
                   menu={menu.props}
                   onMenuTarget={() => setMenuFor(it.id)}
+                  onOpenMenu={(el) => openMenu(it.id, el)}
                 />
               ))}
             </ul>

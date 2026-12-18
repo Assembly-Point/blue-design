@@ -137,6 +137,15 @@ export function itemsByDay(items: readonly BoardItem[]): Map<string, BoardItem[]
   return map;
 }
 
+/** Index of the lane whose left edge is nearest to the scroll position (phone snap strip). */
+export function nearestLane(offsets: readonly number[], scrollLeft: number): number {
+  let best = 0;
+  offsets.forEach((o, i) => {
+    if (Math.abs(o - scrollLeft) < Math.abs((offsets[best] ?? 0) - scrollLeft)) best = i;
+  });
+  return best;
+}
+
 export type MoveKey = 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown';
 
 /**

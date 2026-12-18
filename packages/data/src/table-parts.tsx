@@ -22,7 +22,13 @@ import {
   RotateCcw,
   Search,
 } from 'lucide-react';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import {
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { dataMsg, useDataT } from './catalog';
 import type { Column, SortState } from './table-model';
 import type { DataTableState } from './use-data-table';
@@ -116,12 +122,14 @@ export function IconButton({
   onClick,
   pressed,
   disabled,
+  className,
 }: {
   icon: ReactNode;
   label: string;
-  onClick: () => void;
+  onClick: (e: ReactMouseEvent<HTMLButtonElement>) => void;
   pressed?: boolean;
   disabled?: boolean;
+  className?: string;
 }) {
   return (
     <button
@@ -136,6 +144,7 @@ export function IconButton({
         'text-fg transition-colors hover:border-acc hover:text-acc focus-visible:outline-2 focus-visible:outline-acc',
         'disabled:cursor-not-allowed disabled:opacity-40',
         pressed && 'border-acc text-acc',
+        className,
       )}
     >
       {icon}

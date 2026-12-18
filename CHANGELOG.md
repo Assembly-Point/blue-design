@@ -6,6 +6,8 @@
   fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.
 - Side menu labels take their width from the row, so a label can no longer collapse to nothing next to its icon on some phones.
   fr: Les libellés du menu latéral prennent leur largeur de la ligne : un libellé ne peut plus disparaître à côté de son icône sur certains téléphones.
+- The kanban board on a phone shows one lane at a time: swipe between lanes with snap scrolling, a tab strip with each lane's icon, name and count jumps to a lane, and a card menu button moves a card to any lane. Buttons are 44 px tall.
+  fr: Sur téléphone, le tableau Kanban affiche une colonne à la fois : on glisse d'une colonne à l'autre avec un défilement qui s'accroche, une barre d'onglets (icône, nom et nombre) saute à une colonne, et un bouton de menu de carte déplace la carte vers n'importe quelle colonne. Les boutons font 44 px de haut.
 
 - The image viewer has a floating toolbar: previous and next with a counter, zoom in, zoom out, fit, actual size, rotate, info, slideshow, download, and detection layer checkboxes with counts. Every button has an icon and a shortcut in its tooltip.
   fr: La visionneuse d’image a une barre d’outils flottante : image précédente et suivante avec un compteur, agrandir, réduire, ajuster, taille réelle, pivoter, informations, diaporama, télécharger, et des cases de détection avec leur nombre. Chaque bouton a une icône et son raccourci dans l’info-bulle.

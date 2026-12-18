@@ -9,6 +9,7 @@ import {
   monthGrid,
   moveByKey,
   moveCard,
+  nearestLane,
   parseIso,
   weekDays,
 } from './board-model';
@@ -106,5 +107,18 @@ describe('board model', () => {
     const done = moveByKey(board, cols, '4', 'ArrowRight');
     expect(order(done)).toEqual(['1', '2', '3', '4']);
     expect(done?.find((i) => i.id === '4')?.column).toBe('done');
+  });
+});
+
+describe('nearestLane', () => {
+  // Lanes at 85vw of a 390 px phone (331.5 px) plus a 12 px gap: left edges 0, 343.5, 687.
+  const offsets = [0, 343.5, 687];
+  it('reports the lane under the scroll position', () => {
+    expect(nearestLane(offsets, 0)).toBe(0);
+    expect(nearestLane(offsets, 300)).toBe(1);
+    expect(nearestLane(offsets, 1000)).toBe(2);
+  });
+  it('falls back to the first lane when there are none', () => {
+    expect(nearestLane([], 120)).toBe(0);
   });
 });
