@@ -260,7 +260,7 @@ export function Wizard({
         </div>
       ) : null}
 
-      <footer className="flex flex-wrap items-center justify-between gap-3">
+      <footer className="flex items-center justify-between gap-2">
         <Button
           variant="ghost"
           icon={<X className="size-4" />}
@@ -269,7 +269,7 @@ export function Wizard({
         >
           {t('Ui.Wizard.Cancel.Action')}
         </Button>
-        <div className="flex flex-wrap items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2">
           <Button
             variant="secondary"
             icon={<ArrowLeft className="size-4" />}
