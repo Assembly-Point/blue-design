@@ -18,7 +18,8 @@ const rowStyle = (active: boolean, danger?: boolean, disabled?: boolean): CSSPro
   alignItems: 'center',
   gap: 10,
   width: '100%',
-  minHeight: 36,
+  // 36 px compact rows with a mouse; responsive.css sets --ap-menu-row to 44 px on touch and phones.
+  minHeight: 'var(--ap-menu-row, 36px)',
   padding: '0 10px',
   border: 0,
   borderRadius: 6,
@@ -153,7 +154,15 @@ export function MenuList({ items, onClose, onBack, autoFocus = true, label, styl
       aria-label={label}
       tabIndex={-1}
       onKeyDown={onKey}
-      style={{ ...panelStyle, padding: 4, minWidth: 220, maxWidth: 'min(320px, 94vw)', ...style }}
+      style={{
+        ...panelStyle,
+        padding: 4,
+        minWidth: 220,
+        maxWidth: 'min(320px, 94vw)',
+        maxHeight: 'calc(100dvh - 24px)',
+        overflowY: 'auto',
+        ...style,
+      }}
     >
       {items.map((it, i) => (
         <div key={it.id} style={{ position: 'relative' }}>
