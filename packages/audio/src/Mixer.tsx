@@ -47,7 +47,7 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
 
   return (
     <div className={cn('flex w-full flex-col gap-3', className)}>
-      <div className="flex flex-wrap items-start gap-3">
+      <div className="grid grid-cols-[repeat(auto-fill,6rem)] gap-x-3 gap-y-2">
         {(['main', 'sfx', 'music', 'narrator'] as MixerChannel[]).map((ch) => (
           <Strip key={ch} engine={engine} channel={ch} lang={lang} />
         ))}

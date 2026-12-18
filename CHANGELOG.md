@@ -1,5 +1,8 @@
 # Changelog
 
+- Mixer: the Main strip is now as tall as the other strips and its mute button lines up with theirs; all strips share one grid.
+  fr: Mélangeur : la voie Principal a maintenant la même hauteur que les autres et son bouton muet est aligné avec les leurs ; toutes les voies partagent une même grille.
+
 - The chess page highlights only the moves the rules allow for a selected piece.
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
 

@@ -29,6 +29,7 @@ export const EFFECT_KEY: Record<'reverb' | 'echo', MsgKey> = {
 
 export const vertical = { writingMode: 'vertical-lr', direction: 'rtl' } as const;
 
+/** Every strip spans the same 7 rows of the mixer grid (name, fader, level, route, send A, send B, mute), so a strip with fewer controls keeps its empty cells and the mute buttons line up. */
 export function Strip({
   engine,
   channel,
@@ -42,12 +43,12 @@ export function Strip({
   const c = s[channel];
   const label = t(CHANNEL_KEY[channel], lang);
   return (
-    <div className="flex w-24 flex-col items-center gap-2 rounded-blue-design-sm border border-line bg-bg p-2">
-      <span className="flex items-center gap-1 text-xs font-medium">
+    <div className="row-span-7 grid w-24 grid-cols-1 grid-rows-subgrid justify-items-center gap-y-2 rounded-blue-design-sm border border-line bg-bg p-2">
+      <span className="row-start-1 flex items-center gap-1 text-xs font-medium">
         {ICONS[channel]}
         {label}
       </span>
-      <div className="flex h-36 items-stretch gap-2">
+      <div className="row-start-2 flex h-36 items-stretch gap-2">
         <input
           type="range"
           min={0}
@@ -61,7 +62,9 @@ export function Strip({
         />
         <Meter engine={engine} channel={channel} title={t('Audio.Mixer.PeakReset.Tooltip', lang)} />
       </div>
-      <span className="text-xs text-mute tabular-nums">{Math.round(c.volume * 100)}%</span>
+      <span className="row-start-3 text-xs text-mute tabular-nums">
+        {Math.round(c.volume * 100)}%
+      </span>
       {channel !== 'main' && (
         <>
           <button
@@ -70,7 +73,7 @@ export function Strip({
             title={t('Audio.Mixer.RouteMain.Tooltip', lang)}
             onClick={() => engine.update({ [channel]: { toMain: !c.toMain } })}
             className={cn(
-              'flex w-full cursor-pointer items-center justify-center gap-1 rounded-blue-design-sm border px-1 py-0.5 text-[11px] transition-colors',
+              'row-start-4 flex w-full cursor-pointer items-center justify-center gap-1 rounded-blue-design-sm border px-1 py-0.5 text-[11px] transition-colors',
               c.toMain
                 ? 'border-acc bg-acc-solid text-acc-fg'
                 : 'border-line bg-bg text-mute hover:text-fg',
@@ -80,7 +83,13 @@ export function Strip({
             {t('Audio.Mixer.Main.Label', lang)}
           </button>
           {([0, 1] as const).map((i) => (
-            <label key={i} className="flex w-full flex-col text-[10px] text-mute">
+            <label
+              key={i}
+              className={cn(
+                'flex w-full flex-col text-[10px] text-mute',
+                i ? 'row-start-6' : 'row-start-5',
+              )}
+            >
               <span className="flex justify-between">
                 <span>
                   {t('Audio.Mixer.Send.Label', lang)} {i ? 'B' : 'A'}
@@ -111,6 +120,7 @@ export function Strip({
         aria-label={`${label}: ${t(c.muted ? 'Audio.Mixer.Unmute.Label' : 'Audio.Mixer.Mute.Label', lang)}`}
         aria-pressed={c.muted}
         data-sfx="toggleOn"
+        className="row-start-7"
         onClick={() => engine.update({ [channel]: { muted: !c.muted } })}
       />
     </div>

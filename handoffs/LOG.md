@@ -43,3 +43,4 @@
   2026-12-18 claude: phone switch was a 44px circle (min-size rule hit role=switch, plus pearl rim); pill kept, 44px hit area via ::before: packages/ui/src/responsive.css, Switch.tsx, packages/shell/src/shell.css, CHANGELOG.md
   2026-12-18 claude: phone footer links (status, commit) had text at the top of their 44px box, off the dot/icon; inline-flex items-center: packages/ui/src/Footer.tsx, CHANGELOG.md
 - 2026-12-18 claude: side panel label spans now use flex-1 so their width does not depend on measuring their own text (packages/ui/src/SidePanel.tsx, CHANGELOG.md). The blank drawer labels on iPhone were never reproduced, so confirm on the phone after deploy; if they still go blank, send a screenshot taken right after the language change.
+2026-12-18 claude: mixer strips share one 7-row subgrid so Main matches the others in height and the mute buttons align; packages/audio/src/{Mixer,MixerParts}.tsx, CHANGELOG.md
