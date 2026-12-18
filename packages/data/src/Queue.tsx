@@ -15,7 +15,7 @@
  */
 import { ArrowDown, ArrowUp, Check, Clock, Play, X } from 'lucide-react';
 import { type DragEvent, type ReactNode, useState } from 'react';
-import { useDataT } from './catalog';
+import { type DataMsgKey, useDataT } from './catalog';
 import {
   cancelQueueItem,
   moveQueueItem,
@@ -50,7 +50,7 @@ const statusTone: Record<QueueStatus, string> = {
 
 const cx = (...p: Array<string | false | null | undefined>) => p.filter(Boolean).join(' ');
 
-const statusLabelKey: Record<QueueStatus, string> = {
+const statusLabelKey: Record<QueueStatus, DataMsgKey> = {
   waiting: 'Data.Queue.Status.Waiting',
   running: 'Data.Queue.Status.Running',
   done: 'Data.Queue.Status.Done',
