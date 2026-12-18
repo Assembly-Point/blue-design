@@ -1,13 +1,60 @@
 import { describe, expect, it } from 'vitest';
 import {
+  addMonths,
   type BoardItem,
   cardsByColumn,
   isoDate,
   itemsByDay,
+  keyboardTargetDate,
   monthGrid,
   moveCard,
+  parseIso,
   weekDays,
 } from './board-model';
+
+const move = (from: string, key: string, mode: 'month' | 'week' = 'month', today = '2026-12-17') =>
+  keyboardTargetDate(parseIso(from), key, mode, parseIso(today));
+
+/** ISO day that a calendar key moves to; fails the test when the key is not a calendar key. */
+function iso(from: string, key: string, mode: 'month' | 'week' = 'month', today = '2026-12-17') {
+  const d = move(from, key, mode, today);
+  if (!d) throw new Error(`no calendar target for ${key}`);
+  return isoDate(d);
+}
+
+describe('calendar keyboard targets', () => {
+  it('moves one day left and right, one week up and down', () => {
+    expect(iso('2026-12-17', 'ArrowRight')).toBe('2026-12-18');
+    expect(iso('2026-12-17', 'ArrowLeft')).toBe('2026-12-16');
+    expect(iso('2026-12-17', 'ArrowDown')).toBe('2026-12-24');
+    expect(iso('2026-12-17', 'ArrowUp')).toBe('2026-12-10');
+  });
+  it('wraps across month and year edges', () => {
+    expect(iso('2026-12-31', 'ArrowRight')).toBe('2027-01-01');
+    expect(iso('2027-01-01', 'ArrowLeft')).toBe('2026-12-31');
+    expect(iso('2026-12-28', 'ArrowDown')).toBe('2027-01-04');
+  });
+  it('pages by month, clamping the day to the target month', () => {
+    expect(iso('2026-01-31', 'PageDown')).toBe('2026-02-28');
+    expect(iso('2026-03-31', 'PageUp')).toBe('2026-02-28');
+    expect(iso('2026-12-17', 'PageDown')).toBe('2027-01-17');
+  });
+  it('handles the leap day in a leap year and not in a common year', () => {
+    expect(iso('2028-03-31', 'PageUp')).toBe('2028-02-29');
+    expect(iso('2027-03-31', 'PageUp')).toBe('2027-02-28');
+    expect(iso('2028-02-29', 'ArrowRight')).toBe('2028-03-01');
+    expect(isoDate(addMonths(parseIso('2028-02-29'), 12))).toBe('2029-02-28');
+  });
+  it('pages by week in week mode', () => {
+    expect(iso('2026-12-17', 'PageDown', 'week')).toBe('2026-12-24');
+    expect(iso('2026-12-17', 'PageUp', 'week')).toBe('2026-12-10');
+  });
+  it('goes to today on Home and ignores other keys', () => {
+    expect(iso('2026-05-02', 'Home', 'month', '2026-12-17')).toBe('2026-12-17');
+    expect(move('2026-12-17', 'Enter')).toBeNull();
+    expect(move('2026-12-17', 'a')).toBeNull();
+  });
+});
 
 const items: BoardItem[] = [
   { id: '1', title: 'a', column: 'todo', date: '2026-12-17' },
