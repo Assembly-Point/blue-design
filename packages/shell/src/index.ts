@@ -54,7 +54,7 @@ export { AppShell, type AppShellProps, Widget } from './Layout';
 export { BuildBanner, BuildCi } from './LiveBuild';
 export { resizePanel, sizeForWidth, type TabDef, visibleTabs } from './layout-math';
 export { effectiveGain, loadMixer, type MixerState, saveMixer } from './mixer';
-export { DockTabs, MobileNav, type NavItem, type TabItem, Tabs } from './Nav';
+export { DockTabs, MobileNav, type NavBadge, type NavItem, type TabItem, Tabs } from './Nav';
 export { NewBuildBanner } from './NewBuildBanner';
 export { type NotFoundRoute, SmartNotFound, suggestRoutes } from './NotFound';
 export { Btn, Row } from './parts';
