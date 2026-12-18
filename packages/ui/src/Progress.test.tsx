@@ -1,4 +1,4 @@
-import { I18nProvider } from '@apds/i18n/core';
+import { I18nProvider } from '@blue-design/i18n/core';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
