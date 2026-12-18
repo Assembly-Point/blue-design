@@ -45,3 +45,12 @@ export function buildRegistry(modules: Record<string, unknown>): RegisteredVaria
 export const componentsOf = (variants: RegisteredVariant[]): string[] => [
   ...new Set(variants.map((v) => v.component)),
 ];
+
+/**
+ * The URL segment of one variant's preview page: its id, or `<layer>-<id>` when another package
+ * uses the same id (for example `demo`), so every preview page has its own address.
+ */
+export function previewId(v: RegisteredVariant, list: RegisteredVariant[]): string {
+  const clashes = list.filter((x) => x.id === v.id).length > 1;
+  return clashes ? `${v.component}-${v.id}`.replace(/[^a-z0-9]+/gi, '-').toLowerCase() : v.id;
+}

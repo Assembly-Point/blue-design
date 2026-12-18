@@ -9,6 +9,7 @@
  */
 import { Dialog } from '@blue-design/ui';
 import {
+  Check,
   CheckSquare,
   Copy,
   Download,
@@ -18,6 +19,7 @@ import {
   Trash2,
   Undo2,
   Upload,
+  X,
 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
@@ -183,9 +185,10 @@ export function NodeFileMenu({
         footer={
           <button
             type="button"
-            className="apc-focus rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] px-3 py-1.5 text-sm"
+            className="apc-focus inline-flex items-center gap-2 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] px-3 py-1.5 text-sm"
             onClick={() => setError(null)}
           >
+            <X size={14} aria-hidden />
             {t('Charts.NodeEditor.File.Replace.Cancel')}
           </button>
         }
@@ -202,19 +205,21 @@ export function NodeFileMenu({
           <>
             <button
               type="button"
-              className="apc-focus rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] px-3 py-1.5 text-sm"
+              className="apc-focus inline-flex items-center gap-2 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] px-3 py-1.5 text-sm"
               onClick={() => setPending(null)}
             >
+              <X size={14} aria-hidden />
               {t('Charts.NodeEditor.File.Replace.Cancel')}
             </button>
             <button
               type="button"
-              className="apc-focus rounded-[var(--ap-radius-md)] bg-[var(--ap-accent)] px-3 py-1.5 text-sm text-[var(--ap-bg)]"
+              className="apc-focus inline-flex items-center gap-2 rounded-[var(--ap-radius-md)] bg-[var(--ap-accent)] px-3 py-1.5 text-sm text-[var(--ap-bg)]"
               onClick={() => {
                 if (pending) onReplace(pending);
                 setPending(null);
               }}
             >
+              <Check size={14} aria-hidden />
               {t('Charts.NodeEditor.File.Replace.Confirm')}
             </button>
           </>

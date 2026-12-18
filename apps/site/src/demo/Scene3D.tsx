@@ -1,4 +1,5 @@
 import { variants } from '@blue-design/three';
+import { Box } from 'lucide-react';
 import { useState } from 'react';
 
 const initial = () => new URLSearchParams(window.location.search).get('v');
@@ -26,12 +27,13 @@ export default function Scene3D() {
             type="button"
             aria-pressed={v.id === id}
             onClick={() => pick(v.id)}
-            className={`rounded-blue-design border px-3 py-1 text-sm ${
+            className={`inline-flex items-center gap-1.5 rounded-blue-design border px-3 py-1 text-sm ${
               v.id === id
                 ? 'border-acc-solid bg-acc-solid text-acc-fg'
                 : 'border-line bg-panel text-fg'
             }`}
           >
+            <Box size={14} aria-hidden />
             {v.component} · {v.name}
           </button>
         ))}

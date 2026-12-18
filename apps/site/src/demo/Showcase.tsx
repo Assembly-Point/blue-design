@@ -28,7 +28,13 @@ import { FuzzyDemo, ScrollbarDemo, ShareCardDemo, UndoDemo } from './FeatureDemo
 import { FilesDemo } from './FilesDemo';
 import { DataDialogsDemo, DebugLogDemo, KbdHighlightDemo, LegendDemo } from './PackageDemos';
 import { PromptDemo } from './PromptDemo';
-import { CopyDemo, ListeningOrbDemo, SliderSwitchDemo, VvdIconDemo } from './UiBasicsDemo';
+import {
+  ColorPickerDemo,
+  CopyDemo,
+  ListeningOrbDemo,
+  SliderSwitchDemo,
+  VvdIconDemo,
+} from './UiBasicsDemo';
 
 const Spinner3D = lazy(() => import('./Spinner3D'));
 
@@ -143,6 +149,10 @@ export function Showcase() {
 
       <Section title={t('Demo.Showcase.SliderSwitch.Title')}>
         <SliderSwitchDemo />
+      </Section>
+
+      <Section title={t('Demo.Showcase.ColorPicker.Title')}>
+        <ColorPickerDemo />
       </Section>
 
       <Section title={t('Demo.Showcase.ListeningOrb.Title')}>

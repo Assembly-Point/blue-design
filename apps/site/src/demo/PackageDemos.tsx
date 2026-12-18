@@ -11,7 +11,7 @@ import { Legend, type LegendItem, MarkerGlyph } from '@blue-design/charts';
 import { fuzzyMatch, HighlightText, Kbd } from '@blue-design/commands';
 import { appLog, DebugLog, DeleteAllDialog, ExportAllDialog } from '@blue-design/shell';
 import { Button, Input } from '@blue-design/ui';
-import { Download, Trash2 } from 'lucide-react';
+import { Download, Info, OctagonAlert, Trash2, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -83,14 +83,21 @@ export function DebugLogDemo() {
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button onClick={() => appLog.add('info', 'demo', t('Demo.Package.Log.Info.Entry'))}>
+        <Button
+          icon={<Info size={14} aria-hidden />}
+          onClick={() => appLog.add('info', 'demo', t('Demo.Package.Log.Info.Entry'))}
+        >
           {t('Demo.Package.Log.Info.Action')}
         </Button>
-        <Button onClick={() => appLog.add('warn', 'demo', t('Demo.Package.Log.Warn.Entry'))}>
+        <Button
+          icon={<TriangleAlert size={14} aria-hidden />}
+          onClick={() => appLog.add('warn', 'demo', t('Demo.Package.Log.Warn.Entry'))}
+        >
           {t('Demo.Package.Log.Warn.Action')}
         </Button>
         <Button
           variant="danger"
+          icon={<OctagonAlert size={14} aria-hidden />}
           onClick={() => appLog.add('error', 'demo', t('Demo.Package.Log.Error.Entry'))}
         >
           {t('Demo.Package.Log.Error.Action')}

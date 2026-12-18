@@ -11,7 +11,7 @@
  */
 import { Button, cn, Switch } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
-import { Award, Download, FileText, Info, Palette } from 'lucide-react';
+import { ArrowLeft, Award, Download, FileText, Info, Palette } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { renderSvgToPng, saveBlob } from './brandPng';
 import { useVersion } from './data';
@@ -225,7 +225,11 @@ export function Licenses() {
       <p className="m-0 mb-4 text-mute">{t('Site.About.Licenses.Third.Description')}</p>
       <LicensesList />
       <div className="mt-6">
-        <Button variant="ghost" onClick={() => window.history.back()}>
+        <Button
+          variant="ghost"
+          icon={<ArrowLeft size={14} aria-hidden />}
+          onClick={() => window.history.back()}
+        >
           {t('Site.Back.Action')}
         </Button>
       </div>

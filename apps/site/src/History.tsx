@@ -28,6 +28,7 @@ import {
 } from '@blue-design/systems/history';
 import { Button } from '@blue-design/ui';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
+import { GitCompare, RotateCcw, X } from 'lucide-react';
 import { useState } from 'react';
 import { restoreProfile } from './demo/profileStore';
 import { useSiteT } from './i18n';
@@ -179,11 +180,16 @@ export function History() {
               <span className="ml-auto flex gap-2">
                 <Button
                   variant="ghost"
+                  icon={<GitCompare size={14} aria-hidden />}
                   onClick={() => setSearch(a ? { b: entry.id } : { a: entry.id })}
                 >
                   {t('Site.History.Compare.Action')}
                 </Button>
-                <Button variant="ghost" onClick={() => restore(entry)}>
+                <Button
+                  variant="ghost"
+                  icon={<RotateCcw size={14} aria-hidden />}
+                  onClick={() => restore(entry)}
+                >
                   {t('Site.History.Restore.Action')}
                 </Button>
               </span>
@@ -196,7 +202,11 @@ export function History() {
         <section className="mt-8" aria-label={t('Site.History.Compare.Title')}>
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold">{t('Site.History.Compare.Title')}</h2>
-            <Button variant="ghost" onClick={() => setSearch({ a: undefined, b: undefined })}>
+            <Button
+              variant="ghost"
+              icon={<X size={14} aria-hidden />}
+              onClick={() => setSearch({ a: undefined, b: undefined })}
+            >
               {t('Site.History.Compare.Clear.Action')}
             </Button>
           </div>

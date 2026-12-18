@@ -6,12 +6,17 @@
 
 - The Pause/Resume button in background jobs keeps its width when toggled, and Gantt task names wrap instead of being cut off.
   fr: Le bouton Mettre en pause/Reprendre des tâches en arrière-plan garde la même largeur, et les noms de tâches du diagramme de Gantt passent à la ligne au lieu d'être coupés.
+- Every catalog variant has its own preview page (/design/demo/variant/<id>/) and the index at /design/demo/variants/ lists them by package with a search; a variant that cannot render shows a note instead of blanking the page.
+  fr: Chaque variante du catalogue a sa propre page d’aperçu (/design/demo/variant/<id>/) et l’index /design/demo/variants/ les liste par paquet avec une recherche; une variante qui ne peut pas s’afficher montre une note au lieu de vider la page.
+
 - Every slider now has an icon, and long labels (like "Réverbération") wrap instead of overlapping the slider; on phones the slider track stays thin.
   fr: Chaque curseur a maintenant une icône, et les longs libellés (comme « Réverbération ») passent à la ligne au lieu de chevaucher le curseur; sur téléphone, la piste du curseur reste fine.
 - Mini charts (sparklines) show the value on hover, touch or keyboard: a vertical line, a dot on the line and the number.
   fr: Les mini-graphiques affichent la valeur au survol, au toucher ou au clavier : une ligne verticale, un point sur la courbe et le nombre.
 - Hovering a slice of a donut chart dims the other legend entries, and hovering a legend entry highlights its slice.
   fr: Survoler une part d’un graphique en anneau estompe les autres entrées de la légende, et survoler une entrée de la légende met sa part en valeur.
+- Every labelled button now carries an icon: the Issues and GitHub filter chips, dialog actions, the Settings pickers (style, size, animations, density, units), the audio mixer, graphics and 3D quality pickers and more. A check keeps new buttons from shipping without one.
+  fr: Chaque bouton avec une étiquette porte maintenant une icône : les filtres des démos Issues et GitHub, les actions des fenêtres, les choix des réglages (style, taille, animations, densité, unités), le mélangeur audio, la qualité graphique et 3D, et plus encore. Une vérification empêche d'ajouter un bouton sans icône.
 - Skeleton placeholders for grids of tiles, forms and detail pages are ready for views that load those shapes.
   fr: Des squelettes de chargement pour les grilles de vignettes, les formulaires et les pages de détail sont disponibles pour les vues qui chargent ces mises en page.
 - The particles page shows a warning banner at the top when your device asks for reduced motion, since the effects will not render properly there.
@@ -25,6 +30,9 @@
   fr: Les curseurs de volume et les boutons muet affichent un haut-parleur qui suit le niveau, de muet à trois lignes de son.
 - Audio page: every sound (open, close, success, error, bounce, notify:success) is now a pad in the Table de sons, and the pads are square.
   fr: Page Audio : tous les sons (open, close, success, error, bounce, notify:success) sont maintenant des tampons dans la Table de sons, et les tampons sont carrés.
+- The colour picker gains an eyedropper (where the browser supports it) and a row of recent colours, kept per picker.
+  fr: Le sélecteur de couleur ajoute une pipette (là où le navigateur la prend en charge) et une rangée de couleurs récentes, gardée par sélecteur.
+
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
 - Buttons, tabs and menu triggers keep their label and icon on one line instead of wrapping.
@@ -36,6 +44,8 @@
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
 - The timeline groups tasks into collapsible sections, sorts them by start, end or title, filters by text and colour, and indents subtasks under their parent.
   fr: L’échéancier regroupe les tâches en sections repliables, les trie par début, fin ou titre, les filtre par texte et couleur, et indente les sous-tâches sous leur parent.
+- The Automations page is redesigned like Blue List's: a header with the active count, Rules and Run log tabs, starting templates that open the new rule dialog filled in, and rule cards that show the trigger and the action as nodes.
+  fr: La page Automatisations est refaite à la manière de Blue List : en-tête avec le nombre de règles actives, onglets Règles et Journal, modèles de départ qui ouvrent la fenêtre de nouvelle règle déjà remplie, et cartes de règle qui montrent le déclencheur et l’action sous forme de nœuds.
 
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.

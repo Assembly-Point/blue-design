@@ -12,7 +12,7 @@
  * Gotcha: the compact variant keeps the same advisor, so phones get the same protection.
  */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
-import { Undo2, Zap } from 'lucide-react';
+import { ListFilter, Undo2, Zap, ZoomOut } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type Advice, QualityAdvisor } from './advisor';
 import { useT } from './catalog';
@@ -161,9 +161,10 @@ function Flame({ frame }: { frame: FrameRecord | undefined }) {
       {zoomed && (
         <button
           type="button"
-          className="apc-focus mt-1 rounded px-1 text-xs text-[var(--ap-accent)]"
+          className="apc-focus mt-1 inline-flex items-center gap-1 rounded px-1 text-xs text-[var(--ap-accent)]"
           onClick={() => setFocus([0, 1])}
         >
+          <ZoomOut size={12} aria-hidden />
           {t('Charts.Perf.ResetZoom.Action')}
         </button>
       )}
@@ -310,9 +311,10 @@ export function PerfPanel({
         {pick !== null && (
           <button
             type="button"
-            className="apc-focus ml-2 rounded px-1 text-[var(--ap-accent)]"
+            className="apc-focus ml-2 inline-flex items-center gap-1 rounded px-1 text-[var(--ap-accent)]"
             onClick={() => setPick(null)}
           >
+            <ListFilter size={12} aria-hidden />
             {t('Charts.Perf.ShowSlowest.Action')}
           </button>
         )}

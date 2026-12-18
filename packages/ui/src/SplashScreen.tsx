@@ -11,6 +11,7 @@
  * and `onRetry` are all given. Colours come from the --ap-* tokens, so every skin and light/dark
  * mode works.
  */
+import { RotateCw } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from './cn';
 import './SplashScreen.css';
@@ -126,6 +127,7 @@ export function SplashScreen({
         <p className="ap-splash-hint">
           {slowLabel}{' '}
           <button type="button" className="ap-splash-retry" onClick={onRetry}>
+            <RotateCw size={12} aria-hidden />
             {retryLabel}
           </button>
         </p>

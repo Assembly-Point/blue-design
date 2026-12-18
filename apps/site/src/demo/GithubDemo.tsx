@@ -1,5 +1,13 @@
 import { Button, cn } from '@blue-design/ui';
-import { ChevronRight, File, Folder, GitPullRequest } from 'lucide-react';
+import {
+  ChevronRight,
+  CircleCheck,
+  File,
+  Folder,
+  GitMerge,
+  GitPullRequest,
+  List,
+} from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 import { buildTree, type TreeEntry } from './workModel';
@@ -97,6 +105,13 @@ function TreeNode({
   );
 }
 
+const FILTER_ICONS = {
+  all: List,
+  open: GitPullRequest,
+  merged: GitMerge,
+  closed: CircleCheck,
+} as const;
+
 const FILTER_KEYS = {
   all: 'Demo.Github.Filter.All.Action',
   open: 'Demo.Github.Filter.Open.Action',
@@ -156,16 +171,20 @@ export function GithubDemo() {
             aria-label={t('Demo.Github.Filter.Label')}
             className="flex flex-wrap gap-1"
           >
-            {STATE_FILTERS.map((f) => (
-              <Button
-                key={f}
-                variant={filter === f ? 'primary' : 'ghost'}
-                aria-pressed={filter === f}
-                onClick={() => setFilter(f)}
-              >
-                {t(FILTER_KEYS[f])}
-              </Button>
-            ))}
+            {STATE_FILTERS.map((f) => {
+              const FilterIcon = FILTER_ICONS[f];
+              return (
+                <Button
+                  key={f}
+                  variant={filter === f ? 'primary' : 'ghost'}
+                  icon={<FilterIcon size={14} aria-hidden />}
+                  aria-pressed={filter === f}
+                  onClick={() => setFilter(f)}
+                >
+                  {t(FILTER_KEYS[f])}
+                </Button>
+              );
+            })}
           </div>
           {pulls.length === 0 ? (
             <p className="py-8 text-center opacity-70">{t('Demo.Github.Pulls.Empty')}</p>

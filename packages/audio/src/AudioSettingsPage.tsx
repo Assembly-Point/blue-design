@@ -8,7 +8,7 @@
  */
 
 import { Button, cn, Slider, VolumeIcon } from '@blue-design/ui';
-import { Music, Volume2, VolumeX } from 'lucide-react';
+import { Music, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { detectLang, type Lang, type MsgKey, t } from './catalog';
 import type { AudioEngine } from './engine';
@@ -67,18 +67,21 @@ export function AudioSettingsPage({ engine = getAudio(), lang = detectLang(), cl
                   aria-pressed={ch.muted}
                   aria-label={`${muteLabel}: ${label}`}
                   title={muteLabel}
+                  icon={
+                    ch.muted ? (
+                      <VolumeX className="size-4" aria-hidden />
+                    ) : (
+                      <Volume2 className="size-4" aria-hidden />
+                    )
+                  }
                   onClick={() => setChannel(bus, { muted: !ch.muted })}
                 >
-                  {ch.muted ? (
-                    <VolumeX className="size-4" aria-hidden />
-                  ) : (
-                    <Volume2 className="size-4" aria-hidden />
-                  )}
                   {muteLabel}
                 </Button>
                 <Button
                   type="button"
                   disabled={ch.muted}
+                  icon={<Play className="size-4" aria-hidden />}
                   aria-label={`${t('Audio.Settings.Preview.Action', lang)}: ${label}`}
                   title={t('Audio.Settings.Preview.Action', lang)}
                   onClick={() => engine.play('click', { bus })}
@@ -89,6 +92,7 @@ export function AudioSettingsPage({ engine = getAudio(), lang = detectLang(), cl
                   type="button"
                   aria-label={`${t('Audio.Settings.Reset.Action', lang)}: ${label}`}
                   title={t('Audio.Settings.Reset.Action', lang)}
+                  icon={<RotateCcw className="size-4" aria-hidden />}
                   onClick={() => setChannel(bus, DEFAULT_SETTINGS[bus])}
                 >
                   {t('Audio.Settings.Reset.Action', lang)}

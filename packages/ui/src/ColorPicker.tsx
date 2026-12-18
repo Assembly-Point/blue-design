@@ -13,10 +13,20 @@
  * stays open. A press outside the popover closes it too.
  */
 import { Palette, Pipette } from 'lucide-react';
-import { type KeyboardEvent, type PointerEvent, useEffect, useId, useRef, useState } from 'react';
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react';
 import { useUiT } from './catalog';
 import { cn } from './cn';
 import { type Hsv, hexToHsv, hsvToHex, normaliseHex, PALETTE_SUGGESTIONS } from './colorMaths';
+import { loadRecentColours, recordRecentColour, saveRecentColours } from './colorRecents';
+import { eyeDropperAvailable, pickScreenColour } from './eyeDropper';
 import { Input } from './Input';
 import { Slider } from './Slider';
 
@@ -30,6 +40,8 @@ export interface ColorPickerProps {
   suggestions?: string[];
   disabled?: boolean;
   className?: string;
+  /** Keeps this picker's recent colours in storage under this id. Without it, recents last for the session. */
+  id?: string;
 }
 
 const KEY_STEP = 0.02;
@@ -43,12 +55,19 @@ export function ColorPicker({
   suggestions = PALETTE_SUGGESTIONS,
   disabled,
   className,
+  id: recentsId,
 }: ColorPickerProps) {
   const t = useUiT();
   const [open, setOpen] = useState(false);
   const [hsv, setHsv] = useState<Hsv>(() => hexToHsv(value));
   const [draft, setDraft] = useState(value);
   const [hexError, setHexError] = useState(false);
+  const [recents, setRecents] = useState<string[]>(() =>
+    recentsId ? loadRecentColours(recentsId) : [],
+  );
+  // The colour the user is working on, and whether this opening changed it (only then is it recent).
+  const lastHex = useRef(value);
+  const picked = useRef(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const area = useRef<HTMLDivElement>(null);
@@ -59,20 +78,38 @@ export function ColorPicker({
     if (open) return;
     setHsv(hexToHsv(value));
     setDraft(value);
+    lastHex.current = value;
   }, [value, open]);
+
+  // Closing (Escape, the close path, a press outside) keeps the colour the user settled on.
+  const settle = useCallback(() => {
+    if (!picked.current) return;
+    picked.current = false;
+    const hex = lastHex.current;
+    setRecents((list) => {
+      const next = recordRecentColour(list, hex);
+      if (recentsId) saveRecentColours(recentsId, next);
+      return next;
+    });
+  }, [recentsId]);
+
+  const dismiss = useCallback(() => {
+    setOpen(false);
+    settle();
+  }, [settle]);
 
   // A press outside the picker closes it. Captured so it runs before the page's own handlers.
   useEffect(() => {
     if (!open) return;
     const away = (event: globalThis.PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
+      if (!root.current?.contains(event.target as Node)) dismiss();
     };
     document.addEventListener('pointerdown', away, true);
     return () => document.removeEventListener('pointerdown', away, true);
-  }, [open]);
+  }, [open, dismiss]);
 
   const close = () => {
-    setOpen(false);
+    dismiss();
     trigger.current?.focus();
   };
 
@@ -81,7 +118,14 @@ export function ColorPicker({
     const hex = hsvToHex(next);
     setDraft(hex);
     setHexError(false);
+    picked.current = true;
+    lastHex.current = hex;
     onChange(hex);
+  };
+
+  const pickFromScreen = async () => {
+    const hex = await pickScreenColour();
+    if (hex) commit(hexToHsv(hex));
   };
 
   const pickFromPointer = (event: PointerEvent<HTMLDivElement>) => {
@@ -117,6 +161,8 @@ export function ColorPicker({
     if (!hex) return;
     setHsv(hexToHsv(hex));
     setHexError(false);
+    picked.current = true;
+    lastHex.current = hex;
     onChange(hex);
   };
 
@@ -133,6 +179,7 @@ export function ColorPicker({
 
   const hue = Math.round(hsv.h);
   const current = hsvToHex(hsv);
+  const canPickFromScreen = eyeDropperAvailable();
 
   return (
     <div ref={root} className={cn('relative inline-block', className)}>
@@ -144,7 +191,7 @@ export function ColorPicker({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => (open ? dismiss() : setOpen(true))}
         className="inline-flex size-9 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span
@@ -210,7 +257,6 @@ export function ColorPicker({
               value={draft}
               maxLength={7}
               spellCheck={false}
-              icon={<Pipette className="size-4" aria-hidden />}
               error={hexError ? t('Ui.ColorPicker.Hex.Error') : undefined}
               onChange={(e) => onHexChange(e.currentTarget.value)}
               onBlur={onHexBlur}
@@ -219,6 +265,17 @@ export function ColorPicker({
               }}
               className="min-w-0 flex-1"
             />
+            {canPickFromScreen && (
+              <button
+                type="button"
+                title={t('Ui.ColorPicker.Eyedropper.Label')}
+                aria-label={t('Ui.ColorPicker.Eyedropper.Label')}
+                onClick={() => void pickFromScreen()}
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc"
+              >
+                <Pipette className="size-4" aria-hidden />
+              </button>
+            )}
           </div>
           <fieldset className="flex flex-col gap-1.5 border-0 p-0">
             <legend className="text-sm font-medium text-fg">
@@ -226,24 +283,63 @@ export function ColorPicker({
             </legend>
             <div className="flex flex-wrap gap-1.5">
               {[...new Set(suggestions)].map((hex) => (
-                <button
+                <ColourSwatch
                   key={hex}
-                  type="button"
-                  aria-label={t('Ui.ColorPicker.Swatch.Label', { hex })}
-                  title={hex}
-                  onClick={() => commit(hexToHsv(hex))}
-                  className={cn(
-                    'size-6 rounded-blue-design-sm border transition-colors hover:border-mute focus-visible:border-acc',
-                    hex === current ? 'border-acc' : 'border-line',
-                  )}
-                  style={{ background: hex }}
+                  hex={hex}
+                  selected={hex === current}
+                  label={t('Ui.ColorPicker.Swatch.Label', { hex })}
+                  onPick={() => commit(hexToHsv(hex))}
                 />
               ))}
             </div>
           </fieldset>
+          {recents.length > 0 && (
+            <fieldset className="flex flex-col gap-1.5 border-0 p-0">
+              <legend className="text-sm font-medium text-fg">
+                {t('Ui.ColorPicker.Recent.Label')}
+              </legend>
+              <div className="flex flex-wrap gap-1.5">
+                {recents.map((hex) => (
+                  <ColourSwatch
+                    key={hex}
+                    hex={hex}
+                    selected={hex === current}
+                    label={t('Ui.ColorPicker.Swatch.Label', { hex })}
+                    onPick={() => commit(hexToHsv(hex))}
+                  />
+                ))}
+              </div>
+            </fieldset>
+          )}
         </div>
       )}
     </div>
+  );
+}
+
+function ColourSwatch({
+  hex,
+  selected,
+  label,
+  onPick,
+}: {
+  hex: string;
+  selected: boolean;
+  label: string;
+  onPick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={hex}
+      onClick={onPick}
+      className={cn(
+        'size-6 rounded-blue-design-sm border transition-colors hover:border-mute focus-visible:border-acc',
+        selected ? 'border-acc' : 'border-line',
+      )}
+      style={{ background: hex }}
+    />
   );
 }
 

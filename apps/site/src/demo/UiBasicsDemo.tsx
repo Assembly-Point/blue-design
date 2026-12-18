@@ -8,6 +8,7 @@
 import {
   Badge,
   Button,
+  ColorPicker,
   Input,
   LineTabs,
   ListeningOrb,
@@ -144,6 +145,21 @@ export function CopyDemo() {
             ? t('Demo.Ui.Copy.Failed.Action')
             : t('Demo.Ui.Copy.Copy.Action')}
       </Button>
+    </div>
+  );
+}
+
+export function ColorPickerDemo() {
+  const t = useDemosT();
+  const [colour, setColour] = useState('#7cf2c4');
+  return (
+    <div className="flex w-full max-w-md flex-col gap-4">
+      <ColorPicker
+        id="demo-text-colour"
+        label={t('Demo.Ui.ColorPicker.Label')}
+        value={colour}
+        onChange={setColour}
+      />
     </div>
   );
 }

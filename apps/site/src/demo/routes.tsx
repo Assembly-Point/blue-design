@@ -18,6 +18,18 @@ export function demoRoutes(root: AnyRoute) {
   return [
     createRoute({ getParentRoute: () => root, path: '/demo', component: Showcase }),
     createRoute({ getParentRoute: () => root, path: '/demo/sync', component: SyncDemo }),
+    lazy(
+      '/demo/variants',
+      lazyRouteComponent(() =>
+        import('./VariantPreview').then((m) => ({ default: m.VariantIndexPage })),
+      ),
+    ),
+    lazy(
+      '/demo/variant/$id',
+      lazyRouteComponent(() =>
+        import('./VariantPreview').then((m) => ({ default: m.VariantPreviewPage })),
+      ),
+    ),
     createRoute({ getParentRoute: () => root, path: '/demo/assistant', component: Assistant }),
     createRoute({
       getParentRoute: () => root,
