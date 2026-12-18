@@ -12,7 +12,7 @@
  * accessible name comes from the page's <html lang> when closeLabel is not given.
  */
 import { X } from 'lucide-react';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type KeyboardEvent, type ReactNode, useEffect, useRef } from 'react';
 import { Button } from './Button';
 import { cn } from './cn';
 
@@ -26,6 +26,10 @@ export interface DialogProps {
   className?: string;
   /** Accessible name of the close button. Defaults to French or English from the page's `lang`. */
   closeLabel?: string;
+  /** Wider popup for content such as an enlarged image. */
+  wide?: boolean;
+  /** Keys pressed anywhere inside the popup, including its header and footer buttons. */
+  onKeyDown?: (event: KeyboardEvent<HTMLDialogElement>) => void;
 }
 
 /** The ui package cannot import @apds/i18n (it depends on ui), so the default follows `<html lang>`. */
@@ -43,6 +47,8 @@ export function Dialog({
   footer,
   className,
   closeLabel,
+  wide = false,
+  onKeyDown,
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const pressedOnBackdrop = useRef(false);
@@ -60,7 +66,6 @@ export function Dialog({
   }, [open]);
 
   return (
-    // biome-ignore lint/a11y/useKeyWithClickEvents: Escape already closes the native dialog
     <dialog
       ref={ref}
       aria-label={title}
@@ -72,6 +77,7 @@ export function Dialog({
         }
         onClose();
       }}
+      onKeyDown={onKeyDown}
       onPointerDown={(e) => {
         pressedOnBackdrop.current = e.target === ref.current;
       }}
@@ -83,7 +89,8 @@ export function Dialog({
         if (startedOutside && e.target === ref.current) onClose();
       }}
       className={cn(
-        'm-auto w-[min(32rem,92vw)] rounded-apds p-0 text-fg',
+        'm-auto rounded-apds p-0 text-fg',
+        wide ? 'w-[min(64rem,96vw)]' : 'w-[min(32rem,92vw)]',
         'apds-dialog apds-glass-surface',
         className,
       )}
