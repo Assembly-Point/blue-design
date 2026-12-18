@@ -1,5 +1,8 @@
 # Changelog
 
+- The design side menu groups the building blocks as Components, adds a Screens group for the visual builder, and keeps the wiki and guides apart under Documentation. Each package on the Components page has a Documentation popup.
+  fr: Le menu latéral du design regroupe les briques sous Briques, ajoute un groupe Écrans pour l’éditeur visuel, et garde le wiki et les guides à part sous Documentation. Chaque paquet de la page Composants a une fenêtre de documentation.
+
 - The picking list's sync errors and the speed slider (on the mouse page and the tokens showcase) now read in French on French pages: « Le serveur a répondu 404 », « Vitesse » instead of « Speed ».
   fr: Les erreurs de synchronisation de la liste de cueillette et le curseur de vitesse (page souris et vitrine des jetons) s’affichent maintenant en français sur les pages françaises : « Le serveur a répondu 404 », « Vitesse » au lieu de « Speed ».
 

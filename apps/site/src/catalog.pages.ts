@@ -62,6 +62,9 @@ export const pagesMessages = registerCatalog(
       'Site.Gallery.Pkg.Systems.What':
         'Profil, sauvegardes (locale, nuage, Drive), accueil, automatisations, assistant, carte',
       'Site.Gallery.Demo.Action': 'Lancer dans la démo',
+      'Site.Gallery.Doc.Action': 'Documentation',
+      'Site.Gallery.Doc.Usage.Label': 'Importer',
+      'Site.Gallery.Doc.Done.Action': 'Terminé',
       'Site.Gallery.Index.Title': 'Composants par paquet',
       'Site.Gallery.Section.InApp.Title': 'Dans Bleuet',
       'Site.Gallery.Section.SeeInApp.Action': 'Voir dans l’application',
@@ -287,6 +290,9 @@ export const pagesMessages = registerCatalog(
       'Site.Gallery.Pkg.Systems.What':
         'Profile, saves (local, cloud, Drive), onboarding, automations, assistant, map',
       'Site.Gallery.Demo.Action': 'Run it in the demo',
+      'Site.Gallery.Doc.Action': 'Documentation',
+      'Site.Gallery.Doc.Usage.Label': 'Import',
+      'Site.Gallery.Doc.Done.Action': 'Done',
       'Site.Gallery.Index.Title': 'Components by package',
       'Site.Gallery.Section.InApp.Title': 'In Bleuet',
       'Site.Gallery.Section.SeeInApp.Action': 'See it in the app',
