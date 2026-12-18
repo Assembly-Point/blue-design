@@ -1,5 +1,5 @@
 /**
- * SettingsRoute.tsx: mounts the shell Settings window at /settings (section in ?settings=).
+ * SettingsRoute.tsx: mounts the shell Settings window at /settings (section in ?settings=), the grower's settings.
  *
  * Context: the demo is where every shell feature is shown, so its Settings window carries the
  * app-specific sections: profile (ProfileSettings), audio (AudioSettingsPage) and security
@@ -17,7 +17,8 @@ import {
 import { defaultPreferences } from '@blue-design/systems';
 import { useTheme } from '@blue-design/tokens';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
-import { useDemosT } from './catalog.demos';
+import { useFieldT } from './catalog.field';
+import { resetFarm } from './farmPrefs';
 import { ProfileSettings, toThemeMode } from './ProfileSettings';
 import { resetProfilePreferences } from './profileStore';
 import { ShortcutSettings } from './ShortcutSettings';
@@ -28,16 +29,16 @@ declare const __BLUE_DESIGN_BUILD_TIME__: string | undefined;
 const RESETTABLE: readonly SectionId[] = ['profile'];
 
 export function SettingsRoute() {
-  const t = useDemosT();
+  const t = useFieldT();
   const navigate = useNavigate();
   const { locale, setLocale } = useLocale();
   const theme = useTheme();
   const about = {
-    name: 'Blue Design',
+    name: 'Bleuet',
     version: typeof __BLUE_DESIGN_VERSION__ === 'string' ? __BLUE_DESIGN_VERSION__ : '',
     builtAt:
       typeof __BLUE_DESIGN_BUILD_TIME__ === 'string' ? __BLUE_DESIGN_BUILD_TIME__ : undefined,
-    links: [{ label: t('Demo.Settings.About.Site.Label'), href: 'https://alderoberge.com/design' }],
+    links: [{ label: t('Demo.Grower.About.Site.Label'), href: 'https://alderoberge.com/design' }],
   };
   const searchStr = useRouterState({ select: (s) => s.location.searchStr });
   const section = sectionFromSearch(searchStr) ?? 'appearance';
@@ -50,6 +51,7 @@ export function SettingsRoute() {
   const onReset = (s: SectionId) => {
     if (s !== 'profile') return;
     resetProfilePreferences();
+    resetFarm();
     setLocale(defaultPreferences.language);
     theme.setMode(toThemeMode(defaultPreferences.theme));
   };
@@ -62,7 +64,7 @@ export function SettingsRoute() {
       lang={lang}
       onLang={setLocale}
       about={about}
-      shortcuts={[{ action: t('Demo.Settings.Shortcuts.Palette.Label'), keys: 'Ctrl+K' }]}
+      shortcuts={[{ action: t('Demo.Grower.Shortcuts.Palette.Label'), keys: 'Ctrl+K' }]}
       wipe={{ databases: ['apds'], localKeyPrefixes: ['apds:'] }}
       extra={{
         profile: <ProfileSettings />,

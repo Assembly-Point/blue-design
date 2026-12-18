@@ -1,0 +1,93 @@
+/**
+ * playMedia.i18n.ts: the strings of the leaf scanner, the harvest album (lightbox and viewer) and the recipe book.
+ * French is the source.
+ *
+ * Where it lives: apps/site/src/demo. Used by CameraDemo.tsx, LightboxDemo.tsx, ImageViewerDemo.tsx and PagerDemo.tsx.
+ * Gotcha: keep both languages on the same keys. Pie, pest and photo names come from farm/domain.ts and
+ * farmPhotos.ts, which carry their own fr and en text.
+ */
+import { createI18n, defineMessages } from '@blue-design/i18n';
+
+export const playMediaMessages = defineMessages(
+  {
+    'Play.Camera.Title': 'Scanneur de feuilles',
+    'Play.Camera.Live.Title': 'Photographier une feuille',
+    'Play.Camera.Sample.Action': 'Scanner une feuille d’exemple',
+    'Play.Camera.Scanning.Label': 'Analyse de la feuille en cours',
+    'Play.Camera.Empty':
+      'Aucune feuille scannée pour l’instant. Prenez une photo ou scannez l’exemple.',
+    'Play.Camera.Result.Title': 'Diagnostic',
+    'Play.Camera.Healthy.Title': 'Feuille saine',
+    'Play.Camera.Confidence': '{n}\u00A0% de confiance',
+    'Play.Camera.Severity.none': 'Aucun risque',
+    'Play.Camera.Severity.low': 'Risque faible',
+    'Play.Camera.Severity.medium': 'Risque moyen',
+    'Play.Camera.Severity.high': 'Risque élevé',
+    'Play.Camera.Advice.Title': 'Quoi faire',
+    'Play.Camera.Estimate': 'Estimation du scanneur, à confirmer dans le champ.',
+    'Play.Camera.History.Title': 'Feuilles scannées aujourd’hui',
+    'Play.Camera.Scan.Label': 'Feuille {n}',
+    'Play.Camera.Photo.Alt': 'Feuille photographiée {n}',
+    'Play.Album.Title': 'Album de la récolte',
+    'Play.Album.Open.Action': 'Agrandir\u00A0: {title}',
+    'Play.Album.Count': '{n} photos',
+    'Play.Viewer.Title': 'Visionneuse de la récolte',
+    'Play.Viewer.Label': 'Photos de la récolte',
+    'Play.Viewer.Layer.Berries': 'Baies repérées',
+    'Play.Viewer.Layer.Bees': 'Abeilles',
+    'Play.Viewer.Layer.Spots': 'Taches suspectes',
+    'Play.Recipes.Title': 'Livre de recettes',
+    'Play.Recipes.Berries': 'Bleuets',
+    'Play.Recipes.Bake': 'Cuisson',
+    'Play.Recipes.Temp': 'Four',
+    'Play.Recipes.Cost': 'Coût',
+    'Play.Recipes.Price': 'Prix',
+    'Play.Recipes.Margin': 'Marge',
+    'Play.Recipes.Steps.Title': 'Préparation',
+    'Play.Recipes.Baked': '{n} cuites cette saison',
+    'Play.Recipes.Rating': 'Note\u00A0: {n} sur 5',
+    'Play.Recipes.Biscuit': 'Approuvé par Biscuit, qui en trouve toujours un par terre.',
+    'Play.Recipes.Photo.Alt': 'Tarte aux bleuets',
+  },
+  {
+    'Play.Camera.Title': 'Leaf scanner',
+    'Play.Camera.Live.Title': 'Photograph a leaf',
+    'Play.Camera.Sample.Action': 'Scan a sample leaf',
+    'Play.Camera.Scanning.Label': 'Analysing the leaf',
+    'Play.Camera.Empty': 'No leaf scanned yet. Take a photo or scan the sample.',
+    'Play.Camera.Result.Title': 'Diagnosis',
+    'Play.Camera.Healthy.Title': 'Healthy leaf',
+    'Play.Camera.Confidence': '{n}% confidence',
+    'Play.Camera.Severity.none': 'No risk',
+    'Play.Camera.Severity.low': 'Low risk',
+    'Play.Camera.Severity.medium': 'Medium risk',
+    'Play.Camera.Severity.high': 'High risk',
+    'Play.Camera.Advice.Title': 'What to do',
+    'Play.Camera.Estimate': 'Scanner estimate, to be confirmed in the field.',
+    'Play.Camera.History.Title': 'Leaves scanned today',
+    'Play.Camera.Scan.Label': 'Leaf {n}',
+    'Play.Camera.Photo.Alt': 'Photographed leaf {n}',
+    'Play.Album.Title': 'Harvest album',
+    'Play.Album.Open.Action': 'Enlarge: {title}',
+    'Play.Album.Count': '{n} photos',
+    'Play.Viewer.Title': 'Harvest viewer',
+    'Play.Viewer.Label': 'Harvest photos',
+    'Play.Viewer.Layer.Berries': 'Berries spotted',
+    'Play.Viewer.Layer.Bees': 'Bees',
+    'Play.Viewer.Layer.Spots': 'Suspect spots',
+    'Play.Recipes.Title': 'Recipe book',
+    'Play.Recipes.Berries': 'Berries',
+    'Play.Recipes.Bake': 'Baking',
+    'Play.Recipes.Temp': 'Oven',
+    'Play.Recipes.Cost': 'Cost',
+    'Play.Recipes.Price': 'Price',
+    'Play.Recipes.Margin': 'Margin',
+    'Play.Recipes.Steps.Title': 'Method',
+    'Play.Recipes.Baked': '{n} baked this season',
+    'Play.Recipes.Rating': 'Rating: {n} out of 5',
+    'Play.Recipes.Biscuit': 'Approved by Biscuit, who always finds one on the floor.',
+    'Play.Recipes.Photo.Alt': 'Blueberry pie',
+  },
+);
+
+export const { useT: usePlayMediaT } = createI18n(playMediaMessages);

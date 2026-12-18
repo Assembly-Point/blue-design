@@ -152,8 +152,8 @@ export function Queue({ items, onChange, onRetry, state = 'ready' }: QueueProps)
         className="flex flex-col gap-1 rounded-blue-design-sm border border-line bg-bg p-2 text-sm"
         aria-label={`${items.indexOf(item) + 1}. ${item.title}`}
       >
-        <div className="flex items-center gap-2">
-          <span className="min-w-0 flex-1 truncate text-fg">{item.title}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="min-w-[min(100%,10rem)] flex-1 break-words text-fg">{item.title}</span>
           <StatusBadge status={item.status} />
           {item.status === 'failed' && onRetry && (
             <IconButton

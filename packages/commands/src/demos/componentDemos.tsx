@@ -15,6 +15,7 @@ import {
   Copy,
   FilePlus,
   FolderOpen,
+  Keyboard,
   Languages,
   Moon,
   Palette,
@@ -242,11 +243,13 @@ export function DemoPalette({ variant }: { variant: PaletteVariantId }) {
 export function DemoShortcuts({ kind }: { kind: 'rebind' | 'cheat' }) {
   const { registry, map } = useDemo();
   const [open, setOpen] = useCheatSheetKey();
+  const t = useCommandsT();
   if (kind === 'rebind') return <RebindPanel registry={registry} map={map} />;
   return (
     <div style={{ display: 'grid', gap: 8, justifyItems: 'start' }}>
       <button type="button" style={btnStyle} onClick={() => setOpen(true)}>
-        ? Shortcuts
+        <Keyboard size={14} aria-hidden />
+        {t('Commands.Shortcuts.Title')}
       </button>
       <CheatSheet registry={registry} map={map} open={open} onClose={() => setOpen(false)} />
     </div>

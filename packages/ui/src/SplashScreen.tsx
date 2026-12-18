@@ -11,8 +11,10 @@
  * and `onRetry` are all given. Colours come from the --ap-* tokens, so every skin and light/dark
  * mode works.
  */
+import { RotateCw } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from './cn';
+import { SplashMark3D } from './SplashMark3D';
 import './SplashScreen.css';
 
 export type SplashStepState = 'pending' | 'running' | 'done' | 'error';
@@ -26,7 +28,7 @@ export interface SplashStep {
 export interface SplashScreenProps {
   /** Brand line, for example "CARD STUDIO". Passed in so the app sets its own name. */
   title: ReactNode;
-  /** Logo shown above the title. Optional. */
+  /** Logo shown above the title. Leave out to show the animated Card Studio mark. */
   logo?: ReactNode;
   /** The current line, for example "Opening your booklets…". Also the bar's accessible name. */
   status: string;
@@ -92,7 +94,9 @@ export function SplashScreen({
           <div className="ap-splash-logo" aria-hidden="true">
             {logo}
           </div>
-        ) : null}
+        ) : (
+          <SplashMark3D />
+        )}
         <p className="ap-splash-title">{title}</p>
         <p className="ap-splash-status">{status}</p>
 
@@ -126,6 +130,7 @@ export function SplashScreen({
         <p className="ap-splash-hint">
           {slowLabel}{' '}
           <button type="button" className="ap-splash-retry" onClick={onRetry}>
+            <RotateCw size={12} aria-hidden />
             {retryLabel}
           </button>
         </p>

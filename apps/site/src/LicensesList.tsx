@@ -14,6 +14,7 @@ import { SkeletonTable } from '@blue-design/ui';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { useState } from 'react';
+import { useProjectT } from './catalog.project';
 import { useSiteT } from './i18n';
 
 type Pkg = { name: string; version: string; license: string; description: string };
@@ -56,6 +57,7 @@ function writeSortToUrl(sort: SortState | null) {
 
 export function LicensesList() {
   const t = useSiteT();
+  const farm = useProjectT();
   const [sort, setSort] = useState<SortState | null>(sortFromUrl);
   const q = useQuery({
     queryKey: ['licenses'],
@@ -83,6 +85,7 @@ export function LicensesList() {
 
   return (
     <div className="flex flex-col gap-2">
+      <p className="m-0 text-sm text-mute">{farm('Site.Farm.Licenses.Lead')}</p>
       <p className="m-0 text-sm text-mute">
         {t('Site.About.Licenses.Count', { n: packages.length })} ·{' '}
         {t('Site.About.Licenses.Generated', { date: new Date(generated).toLocaleString() })}

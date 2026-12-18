@@ -26,6 +26,8 @@ for (const app of ['site', 'builder']) {
 }
 
 // The component catalogue is generated from the specs in @blue-design/specs (never hand-written).
+// The variant ids come from the same catalogue, so every variant gets a preview page (demo/variant/<id>).
+let variantIds = [];
 {
   const vite = await createServer({
     server: { middlewareMode: true },
@@ -34,6 +36,11 @@ for (const app of ['site', 'builder']) {
   });
   const { componentsManifest } = await vite.ssrLoadModule('/packages/specs/src/manifest.ts');
   writeFileSync('dist/design/components.json', JSON.stringify(componentsManifest, null, 2));
+  const { collectVariants, previewId } = await vite.ssrLoadModule(
+    '/packages/variants/src/index.ts',
+  );
+  const all = collectVariants();
+  variantIds = all.map((v) => previewId(v, all));
   await vite.close();
 }
 
@@ -53,6 +60,16 @@ for (const [base, routes] of Object.entries(ROUTES)) {
     mkdirSync(`dist${base}/${r}`, { recursive: true });
     copyFileSync(index, `dist${base}/${r}/index.html`);
   }
+}
+
+// One preview page per catalog variant: the host has no rewrite rules, so each id needs its own folder.
+for (const id of new Set(variantIds)) {
+  if (!/^[a-z0-9-]+$/i.test(id)) {
+    console.warn(`[build] skipped variant preview with unsafe id: ${id}`);
+    continue;
+  }
+  mkdirSync(`dist/design/demo/variant/${id}`, { recursive: true });
+  copyFileSync('dist/design/index.html', `dist/design/demo/variant/${id}/index.html`);
 }
 
 // Each page gets its own og:/twitter: tags and share card (share-pages.mjs), after the page files exist.

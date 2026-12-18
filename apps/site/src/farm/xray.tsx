@@ -11,7 +11,9 @@
  * Components page so the link finds it.
  */
 import { registerKey } from '@blue-design/core/storage';
-import { type ReactNode, useSyncExternalStore } from 'react';
+import { useRouter } from '@tanstack/react-router';
+import { type MouseEvent, type ReactNode, useSyncExternalStore } from 'react';
+import { docHref, docPage, slugOf } from './lensScan';
 
 /** Registered so "export all" and "delete all" find it; subscribe also fires for other tabs. */
 const lens = registerKey<boolean>({
@@ -43,9 +45,29 @@ export function useXray(): [boolean, (on?: boolean) => void] {
   return [on, (next) => setXray(next ?? !lens.get())];
 }
 
+/** Flips the lens; used by the X shortcut, which has no component to read the state from. */
+export const toggleXray = (): void => setXray(!lens.get());
+
 /** The documentation page of a component: the Components page, anchored on its name. */
-export const componentDocHref = (name: string): string =>
-  `/design/components#${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+export const componentDocHref = docHref;
+
+/**
+ * A link to a component's documentation. A plain click navigates in place so the page does not reload;
+ * a modified click or a missing router keeps the real link.
+ */
+export function useDocLink(name: string, after?: () => void) {
+  const router = useRouter({ warn: false });
+  return {
+    href: docHref(name),
+    onClick: (e: MouseEvent<HTMLAnchorElement>) => {
+      if (!router || e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      void router.navigate({ to: docPage(name), hash: slugOf(name) });
+      after?.();
+    },
+  };
+}
 
 interface DsProps {
   /** Exact component name as listed on the Components page, for example "DataTable" or "Kanban". */
@@ -56,9 +78,10 @@ interface DsProps {
 
 /** A frame around one design-system component. Invisible until the lens is on. */
 export function Ds({ name, children, className }: DsProps) {
+  const link = useDocLink(name);
   return (
     <div data-ds={name} className={`ds-frame ${className ?? ''}`}>
-      <a className="ds-chip" href={componentDocHref(name)}>
+      <a className="ds-chip" {...link} tabIndex={-1}>
         {name}
       </a>
       {children}

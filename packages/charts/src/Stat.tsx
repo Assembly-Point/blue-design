@@ -183,6 +183,7 @@ export function StatTile({
   delta,
   deltaGoodWhen = 'up',
   trend,
+  note,
 }: {
   label: string;
   value: string | number;
@@ -191,13 +192,16 @@ export function StatTile({
   delta?: number;
   deltaGoodWhen?: 'up' | 'down';
   trend?: number[];
+  /** A short line under the value, for a detail that is not a trend (for example "4 in progress"). */
+  note?: string;
 }) {
   const t = useT();
   const good = delta === undefined ? null : delta >= 0 === (deltaGoodWhen === 'up');
   return (
     <div className="flex min-w-[8rem] flex-col gap-1 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3">
       <span className="text-xs text-[var(--ap-text-muted)]">{label}</span>
-      <div className="flex items-end justify-between gap-2">
+      {/* flex-wrap: in a narrow cell the sparkline drops under the value instead of overflowing. */}
+      <div className="flex flex-wrap items-end justify-between gap-x-2 gap-y-1.5">
         <span className="text-2xl font-semibold leading-none tabular-nums text-[var(--ap-text)]">
           {value}
           {unit && (
@@ -206,6 +210,7 @@ export function StatTile({
         </span>
         {trend && <Sparkline values={trend} />}
       </div>
+      {note && <span className="text-xs text-[var(--ap-text-muted)]">{note}</span>}
       {delta !== undefined && (
         <span
           className="text-xs tabular-nums"

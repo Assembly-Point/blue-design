@@ -9,7 +9,17 @@
  * Gotcha: every route here must exist in router.tsx, and every label key must exist in both
  * languages in i18n.ts. A route added to the router should be added here too.
  */
-import { BookOpen, FlaskConical, Info, type LucideIcon, Newspaper, Settings } from 'lucide-react';
+import {
+  BookOpen,
+  FlaskConical,
+  Info,
+  LayoutDashboard,
+  type LucideIcon,
+  Newspaper,
+  Settings,
+} from 'lucide-react';
+import { DEMO_PAGES } from './demoPages';
+import { type NavItemKey, navText } from './navItems.i18n';
 
 export interface PageEntry {
   to: string;
@@ -118,4 +128,29 @@ export function pageEntries(t: (key: never) => string): PageEntry[] {
       .filter(Boolean),
     icon: d.icon,
   }));
+}
+
+const words = (text: string): string[] =>
+  text
+    .split(',')
+    .map((k) => k.trim())
+    .filter(Boolean);
+
+/** The farm pages (dashboard first), with search words in both languages so a French or English word finds them. */
+export function farmEntries(lang: 'fr' | 'en'): PageEntry[] {
+  const key = (k: string) => k as NavItemKey;
+  return [
+    {
+      to: '/',
+      label: navText(lang, 'Nav.Dashboard.Label'),
+      keywords: words(navText(lang, 'Nav.Dashboard.Keywords')),
+      icon: LayoutDashboard,
+    },
+    ...DEMO_PAGES.map((p) => ({
+      to: p.to,
+      label: navText(lang, p.key),
+      keywords: words(navText(lang, key(p.key.replace('.Label', '.Keywords')))),
+      icon: p.Icon,
+    })),
+  ];
 }

@@ -1,0 +1,12 @@
+{
+  "apps/builder/src/Canvas.tsx": 1,
+  "apps/site/src/About.tsx": 1,
+  "apps/site/src/demo/DocsDemo.tsx": 1,
+  "apps/site/src/demo/SyncDemo.tsx": 1,
+  "packages/data/src/Gantt.tsx": 1,
+  "packages/data/src/MindMap.tsx": 1,
+  "packages/data/src/SheetTable.tsx": 1,
+  "packages/data/src/table-parts.tsx": 1,
+  "packages/three/src/Viewport3D.tsx": 1,
+  "packages/ui/src/Breadcrumbs.tsx": 1
+}

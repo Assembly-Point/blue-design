@@ -20,8 +20,8 @@ import { recordChange } from '@blue-design/systems/history';
 import { useSyncExternalStore } from 'react';
 import { setShortcutProfile } from '../shortcutStore';
 
-/** Shown before anyone edits the profile. A brand, so it reads the same in fr and en. */
-const FALLBACK: Profile = { name: 'Blue Design', color: '#2f81f7' };
+/** Shown before anyone edits the profile: the grower of Ferme Bleuet. A first name, so it reads the same in fr and en. */
+const FALLBACK: Profile = { name: 'Marie-Ève', color: '#3b4f9e' };
 
 const store = localAdapter();
 let state: ProfileData = loadProfile(store, FALLBACK);

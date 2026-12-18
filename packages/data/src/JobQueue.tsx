@@ -46,6 +46,27 @@ const statusKey: Record<
 const buttonClass =
   'inline-flex cursor-pointer items-center gap-1 rounded-blue-design-sm border border-line px-3 py-1.5 text-sm text-fg transition-colors hover:border-acc hover:text-acc focus-visible:outline-2 focus-visible:outline-acc';
 
+/**
+ * Every label sits in the same grid cell; only the active one is visible. The cell is as wide as
+ * the widest label, so a toggle that swaps labels keeps its size. Inactive labels are hidden from
+ * screen readers too, so the button name is the active label alone.
+ */
+function StackedLabel({ labels, active }: { labels: string[]; active: number }) {
+  return (
+    <span className="inline-grid">
+      {labels.map((label, i) => (
+        <span
+          key={label}
+          className={`col-start-1 row-start-1 ${i === active ? '' : 'invisible'}`}
+          aria-hidden={i === active ? undefined : true}
+        >
+          {label}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function JobQueue({
   items,
   onChange,
@@ -76,17 +97,23 @@ export function JobQueue({
           {t(statusKey[status])}
         </p>
         <div className="flex flex-wrap gap-2">
-          {paused ? (
-            <button type="button" className={buttonClass} onClick={onResume}>
+          {/* One button for both states: its width is the wider label, so toggling never moves the row. */}
+          <button
+            type="button"
+            className={buttonClass}
+            onClick={paused ? onResume : onPause}
+            disabled={!paused && finished}
+          >
+            {paused ? (
               <Play size={16} aria-hidden="true" />
-              {t('Data.JobQueue.Resume.Action')}
-            </button>
-          ) : (
-            <button type="button" className={buttonClass} onClick={onPause} disabled={finished}>
+            ) : (
               <Pause size={16} aria-hidden="true" />
-              {t('Data.JobQueue.Pause.Action')}
-            </button>
-          )}
+            )}
+            <StackedLabel
+              labels={[t('Data.JobQueue.Pause.Action'), t('Data.JobQueue.Resume.Action')]}
+              active={paused ? 1 : 0}
+            />
+          </button>
           <button type="button" className={buttonClass} onClick={onStop} disabled={finished}>
             <Square size={16} aria-hidden="true" />
             {t('Data.JobQueue.Stop.Action')}
@@ -94,7 +121,7 @@ export function JobQueue({
         </div>
       </header>
 
-      <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2">
         {stats.map((stat) => (
           <div
             key={stat.key}

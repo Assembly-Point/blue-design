@@ -1,4 +1,4 @@
-import { CornerDownLeft, Mic, Search, Sparkles, X } from 'lucide-react';
+import { CornerDownLeft, Layers, Mic, Search, Sparkles, X } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Kbd } from './ContextMenu';
 import { highlightRuns } from './fuzzy';
@@ -147,6 +147,7 @@ export function Chips({ pal, p, lang }: { pal: PaletteState; p: PaletteProps; la
       {p.scopes?.length ? (
         <>
           <button type="button" style={chip(pal.scope === null)} onClick={() => pal.setScope(null)}>
+            <Layers size={12} aria-hidden />
             {msg('Commands.Palette.All.Label', lang)}
           </button>
           {p.scopes.map((s) => (
@@ -156,6 +157,7 @@ export function Chips({ pal, p, lang }: { pal: PaletteState; p: PaletteProps; la
               style={chip(pal.scope === s)}
               onClick={() => pal.setScope(s)}
             >
+              <Layers size={12} aria-hidden />
               {s}
             </button>
           ))}

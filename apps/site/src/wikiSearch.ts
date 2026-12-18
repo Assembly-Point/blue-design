@@ -21,7 +21,7 @@ export function searchTopics(topics: DocTopic[], query: string, lang: Lang): Doc
   if (words.length === 0) return topics;
   return topics.filter((topic) => {
     const haystack = normalizeSearchText(
-      [topic.title[lang], topic.summary[lang], ...topic.body[lang]].join(' '),
+      [topic.title[lang], topic.subtitle[lang], topic.summary[lang], ...topic.body[lang]].join(' '),
     );
     return words.every((word) => haystack.includes(word));
   });

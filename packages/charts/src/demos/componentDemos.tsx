@@ -4,13 +4,14 @@
  * Context: the chart kit of @blue-design/charts is documented on the wiki and the demo app, and those
  * pages need real-looking, repeatable examples. This file supplies them, so a screenshot or a
  * test always shows the same numbers.
- * What it implements: a seeded random generator (rng) and fixed sample data (series, bars, grids,
- * a graph, frames for the perf panel), plus one small component per chart (XYDemo, BarsDemo,
- * DonutDemo, HeatDemo, StatsDemo, PerfDemo, QualityDemo, EditorDemo, ForceDemo). variants.ts lists
- * these demos as the named variants of each component.
- * Gotcha: because the data is seeded, changing rng or the sample numbers changes every screenshot.
+ * What it implements: a seeded random generator (rng) and fixed sample data about the Ferme Bleuet blueberry
+ * farm (kilos picked per hour, pies baked per weekday, kilos per buyer, a picking heat grid, field yields, an
+ * irrigation graph), plus one small component per chart (XYDemo, BarsDemo, DonutDemo, HeatDemo, StatsDemo,
+ * PerfDemo, QualityDemo, EditorDemo, ForceDemo). variants.ts lists these demos as the named variants.
+ * Gotcha: because the data is seeded, changing rng or the sample numbers changes every screenshot. The
+ * package cannot import the site's farm data, so names here repeat the farm's field and buyer names on purpose.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BarChart } from '../BarChart';
 import { useT } from '../catalog';
 import { Donut } from '../Donut';
@@ -38,48 +39,59 @@ export function rng(seed: number) {
   };
 }
 
+/** Kilos picked per hour in three fields: nothing at night, a morning peak, a lull at noon. */
 export function demoSeries(): XYData {
   const r = rng(7);
-  const xs = Array.from({ length: 48 }, (_, i) => i);
-  const mk = (base: number, amp: number) =>
-    xs.map((i) => Math.round(base + amp * Math.sin(i / 5) + r() * amp * 0.6));
+  const xs = Array.from({ length: 24 }, (_, i) => i);
+  const pick = (peak: number) =>
+    xs.map((h) => {
+      const x = (h - 5) / 14;
+      if (x <= 0 || x >= 1) return 0;
+      const lull = h === 12 || h === 13 ? 0.6 : 1;
+      return Math.round(peak * Math.sin(x * Math.PI) * lull * (0.85 + r() * 0.3));
+    });
   return {
     title: '', // the title is translated by XYDemo
     xs,
     xLabel: (x) => `${String(Math.round(x) % 24).padStart(2, '0')}:00`,
     series: [
-      { id: 'web', name: 'Web', values: mk(120, 40) }, // i18n-ignore
-      { id: 'app', name: 'App', values: mk(80, 30) }, // i18n-ignore
-      { id: 'api', name: 'API', values: mk(40, 20) }, // i18n-ignore
+      { id: 'ruisseau', name: 'Champ du Ruisseau', values: pick(180) }, // i18n-ignore
+      { id: 'butte', name: 'Butte à Gilles', values: pick(120) }, // i18n-ignore
+      { id: 'outardes', name: 'Rang des Outardes', values: pick(70) }, // i18n-ignore
     ],
   };
 }
 
-export const demoBars: Datum[] = [
-  'Mon', // i18n-ignore
-  'Tue', // i18n-ignore
-  'Wed', // i18n-ignore
-  'Thu', // i18n-ignore
-  'Fri', // i18n-ignore
-  'Sat', // i18n-ignore
-  'Sun', // i18n-ignore
-].map((l, i) => ({
-  id: l,
-  label: l,
-  value: [420, 510, 480, 620, 700, 380, 260][i] ?? 0,
-}));
+/** Pies baked per weekday, Monday first: the market on Saturday is the big day. */
+const PIES_PER_DAY = [38, 52, 47, 64, 71, 118, 96];
+const DAY_KEYS = [
+  'Charts.Heatmap.Day.Mon',
+  'Charts.Heatmap.Day.Tue',
+  'Charts.Heatmap.Day.Wed',
+  'Charts.Heatmap.Day.Thu',
+  'Charts.Heatmap.Day.Fri',
+  'Charts.Heatmap.Day.Sat',
+  'Charts.Heatmap.Day.Sun',
+] as const;
+
+/** Kilos per week sold to each buyer. Names are the farm's own buyers, not translated. */
 export const demoShare: Datum[] = [
-  { id: 'a', label: 'Direct', value: 48 }, // i18n-ignore
-  { id: 'b', label: 'Search', value: 31 }, // i18n-ignore
-  { id: 'c', label: 'Social', value: 14 }, // i18n-ignore
-  { id: 'd', label: 'Other', value: 7 }, // i18n-ignore
+  { id: 'coop', label: 'Coopérative du Lac', value: 900 }, // i18n-ignore
+  { id: 'marguerite', label: 'Confitures Marguerite', value: 300 }, // i18n-ignore
+  { id: 'marche', label: 'Marché de Saint-Félicien', value: 220 }, // i18n-ignore
+  { id: 'auberge', label: 'Auberge du Fjord', value: 45 }, // i18n-ignore
 ];
+
+/** Kilos picked by day of week and hour: pickers are out from 5 to 19, strongest in the morning. */
 export function demoGrid(): number[][] {
   const r = rng(3);
   return Array.from({ length: 7 }, (_, d) =>
     Array.from({ length: 24 }, (_, h) => {
-      const work = d < 5 && h >= 8 && h <= 18 ? 1 : 0.15;
-      return Math.round(r() * 20 * work + (h === 12 ? 8 * work : 0));
+      const x = (h - 5) / 14;
+      if (x <= 0 || x >= 1) return 0;
+      const morning = 1.15 - x * 0.6;
+      const crew = d >= 5 ? 0.6 : 1;
+      return Math.round(60 * Math.sin(x * Math.PI) * morning * crew * (0.6 + r() * 0.8));
     }),
   );
 }
@@ -91,7 +103,11 @@ export function XYDemo({ kind }: { kind: XYKind }) {
 }
 export function BarsDemo() {
   const t = useT();
-  return <BarChart title={t('Charts.Demo.Bars.Title')} data={demoBars} />;
+  const data = useMemo<Datum[]>(
+    () => DAY_KEYS.map((k, i) => ({ id: k, label: t(k), value: PIES_PER_DAY[i] ?? 0 })),
+    [t],
+  );
+  return <BarChart title={t('Charts.Demo.Bars.Title')} data={data} />;
 }
 export const DonutDemo = ({ half }: { half?: boolean }) => {
   const t = useT();
@@ -110,12 +126,12 @@ export function HeatDemo({ variant }: { variant: 'cells' | 'dots' }) {
   );
 }
 
-/** Sample outlines only (four plain boxes, not real borders). Real maps load outlines from a repo file. */
+/** Sample outlines only (four plain boxes standing for four fields, not real borders). */
 const demoRegions: MapRegion[] = [
-  { id: 'north', name: 'North', value: 42, rings: [box(-80, 50, -70, 55)] }, // i18n-ignore
-  { id: 'east', name: 'East', value: 17, rings: [box(-70, 45, -60, 50)] }, // i18n-ignore
-  { id: 'west', name: 'West', value: 96, rings: [box(-80, 40, -70, 45)] }, // i18n-ignore
-  { id: 'south', name: 'South', value: 63, rings: [box(-70, 40, -60, 45)] }, // i18n-ignore
+  { id: 'ruisseau', name: 'Champ du Ruisseau', value: 96, rings: [box(-80, 50, -70, 55)] }, // i18n-ignore
+  { id: 'gilles', name: 'Butte à Gilles', value: 63, rings: [box(-70, 45, -60, 50)] }, // i18n-ignore
+  { id: 'ouest', name: 'Le Grand Ouest', value: 82, rings: [box(-80, 40, -70, 45)] }, // i18n-ignore
+  { id: 'nord', name: 'Pointe Nord', value: 42, rings: [box(-70, 40, -60, 45)] }, // i18n-ignore
 ];
 function box(w: number, s: number, e: number, n: number): [number, number][] {
   return [
@@ -138,21 +154,21 @@ export function StatsDemo({ meters }: { meters?: boolean }) {
     return (
       <div className="flex max-w-sm flex-col gap-3">
         <Meter
-          label={t('Charts.Demo.Meters.Cpu.Label')}
+          label={t('Charts.Demo.Meters.Water.Label')}
           value={42}
           warn={70}
           bad={90}
           format={(v) => `${v}%`}
         />
         <Meter
-          label={t('Charts.Demo.Meters.Memory.Label')}
+          label={t('Charts.Demo.Meters.ColdRoom.Label')}
           value={78}
           warn={70}
           bad={90}
           format={(v) => `${v}%`}
         />
         <Meter
-          label={t('Charts.Demo.Meters.Disk.Label')}
+          label={t('Charts.Demo.Meters.Breaker.Label')}
           value={94}
           warn={70}
           bad={90}
@@ -163,14 +179,15 @@ export function StatsDemo({ meters }: { meters?: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <StatTile
-        label={t('Charts.Demo.Stats.Users.Label')}
-        value="1,284"
+        label={t('Charts.Demo.Stats.Picked.Label')}
+        value={t('Charts.Demo.Stats.Picked.Value')}
+        unit="kg"
         delta={6.4}
         trend={trend}
       />
       <StatTile
-        label={t('Charts.Demo.Stats.Errors.Label')}
-        value="0.8"
+        label={t('Charts.Demo.Stats.Waste.Label')}
+        value={t('Charts.Demo.Stats.Waste.Value')}
         unit="%"
         delta={12.1}
         deltaGoodWhen="down"
@@ -239,107 +256,160 @@ export function QualityDemo({ variant }: { variant: 'full' | 'simple' }) {
   );
 }
 
-export const demoGraph: Graph = {
-  nodes: [
-    {
-      id: 'src',
-      label: 'Load photos', // i18n-ignore
-      kind: 'source',
-      x: 0,
-      y: 40,
-      inputs: [],
-      outputs: ['files'],
-    },
-    {
-      id: 'meta',
-      label: 'Read metadata', // i18n-ignore
-      kind: 'process',
-      x: 230,
-      y: 0,
-      inputs: ['files'],
-      outputs: ['exif', 'files'],
-    },
-    {
-      id: 'geo',
-      label: 'Geocode', // i18n-ignore
-      kind: 'process',
-      x: 470,
-      y: 0,
-      inputs: ['exif'],
-      outputs: ['places'],
-    },
-    {
-      id: 'thumb',
-      label: 'Thumbnails', // i18n-ignore
-      kind: 'process',
-      x: 230,
-      y: 140,
-      inputs: ['files'],
-      outputs: ['images'],
-    },
-    {
-      id: 'out',
-      label: 'Write library', // i18n-ignore
-      kind: 'output',
-      x: 710,
-      y: 70,
-      inputs: ['places', 'images'],
-      outputs: [],
-    },
-  ],
-  edges: [
-    { id: 'e1', from: { node: 'src', pin: 0 }, to: { node: 'meta', pin: 0 } },
-    { id: 'e2', from: { node: 'meta', pin: 0 }, to: { node: 'geo', pin: 0 } },
-    { id: 'e3', from: { node: 'src', pin: 0 }, to: { node: 'thumb', pin: 0 } },
-    { id: 'e4', from: { node: 'geo', pin: 0 }, to: { node: 'out', pin: 0 } },
-    { id: 'e5', from: { node: 'thumb', pin: 0 }, to: { node: 'out', pin: 1 } },
-  ],
-};
+/** The irrigation decision as a node graph: read the soil probes and the rain forecast, decide, open the pump. */
+function useDemoGraph(): Graph {
+  const t = useT();
+  return useMemo(
+    () => ({
+      nodes: [
+        {
+          id: 'probes',
+          label: t('Charts.Demo.Editor.Probes.Label'),
+          kind: 'source',
+          x: 0,
+          y: 0,
+          inputs: [],
+          outputs: ['soil'], // i18n-ignore
+          outTypes: ['list'], // i18n-ignore
+        },
+        {
+          id: 'rain',
+          label: t('Charts.Demo.Editor.Rain.Label'),
+          kind: 'source',
+          x: 0,
+          y: 140,
+          inputs: [],
+          outputs: ['mm'], // i18n-ignore
+          outTypes: ['number'], // i18n-ignore
+        },
+        {
+          id: 'avg',
+          label: t('Charts.Demo.Editor.Average.Label'),
+          kind: 'process',
+          x: 240,
+          y: 0,
+          inputs: ['soil'], // i18n-ignore
+          outputs: ['moisture'], // i18n-ignore
+          inTypes: ['list'], // i18n-ignore
+          outTypes: ['number'], // i18n-ignore
+        },
+        {
+          id: 'decide',
+          label: t('Charts.Demo.Editor.Decide.Label'),
+          kind: 'process',
+          x: 480,
+          y: 70,
+          inputs: ['moisture', 'rain'], // i18n-ignore
+          outputs: ['verdict'], // i18n-ignore
+          inTypes: ['number', 'number'], // i18n-ignore
+          outTypes: ['text'], // i18n-ignore
+        },
+        {
+          id: 'pump',
+          label: t('Charts.Demo.Editor.Pump.Label'),
+          kind: 'output',
+          x: 720,
+          y: 70,
+          inputs: ['verdict'], // i18n-ignore
+          outputs: [],
+          inTypes: ['text'], // i18n-ignore
+        },
+      ],
+      edges: [
+        { id: 'e1', from: { node: 'probes', pin: 0 }, to: { node: 'avg', pin: 0 } },
+        { id: 'e2', from: { node: 'avg', pin: 0 }, to: { node: 'decide', pin: 0 } },
+        { id: 'e3', from: { node: 'rain', pin: 0 }, to: { node: 'decide', pin: 1 } },
+        { id: 'e4', from: { node: 'decide', pin: 0 }, to: { node: 'pump', pin: 0 } },
+      ],
+    }),
+    [t],
+  );
+}
 
-// App names are brands and sample data: not translated.
-const names = [
-  'Hexalt', // i18n-ignore
-  'Calendar', // i18n-ignore
-  'Assembly', // i18n-ignore
-  'Chess', // i18n-ignore
-  'Lexique', // i18n-ignore
-  'Storage', // i18n-ignore
-  'Blue List', // i18n-ignore
-  'Press', // i18n-ignore
-  'Maps', // i18n-ignore
-  'Mixer', // i18n-ignore
-];
-const forceNodes = names.map((label, i) => ({ id: label, label, group: i % 4 }));
-const forceLinks = [
-  ['Hexalt', 'Assembly'], // i18n-ignore
-  ['Calendar', 'Assembly'], // i18n-ignore
-  ['Chess', 'Assembly'], // i18n-ignore
-  ['Lexique', 'Assembly'], // i18n-ignore
-  ['Storage', 'Blue List'], // i18n-ignore
-  ['Storage', 'Press'], // i18n-ignore
-  ['Maps', 'Calendar'], // i18n-ignore
-  ['Mixer', 'Hexalt'], // i18n-ignore
-  ['Blue List', 'Assembly'], // i18n-ignore
-  ['Press', 'Lexique'], // i18n-ignore
-].map(([source, target]) => ({ source: source ?? '', target: target ?? '' }));
+/** The farm's irrigation and harvest network: creek, pumps, fields and the packing shed. */
+function useForceData() {
+  const t = useT();
+  return useMemo(() => {
+    const names: Array<[string, string, number]> = [
+      ['creek', t('Charts.Demo.Force.Creek.Label'), 0],
+      ['p1', t('Charts.Demo.Force.PumpOne.Label'), 1],
+      ['p2', t('Charts.Demo.Force.PumpTwo.Label'), 1],
+      ['p3', t('Charts.Demo.Force.PumpThree.Label'), 1],
+      ['ruisseau', 'Champ du Ruisseau', 2], // i18n-ignore
+      ['butte', 'Butte à Gilles', 2], // i18n-ignore
+      ['ouest', 'Le Grand Ouest', 2], // i18n-ignore
+      ['nord', 'Pointe Nord', 2], // i18n-ignore
+      ['shed', t('Charts.Demo.Force.Shed.Label'), 3],
+      ['ovens', t('Charts.Demo.Force.Ovens.Label'), 3],
+    ];
+    const nodes = names.map(([id, label, group]) => ({ id: label, label, group, key: id }));
+    const idOf = (key: string) => nodes.find((n) => n.key === key)?.id ?? key;
+    const links = [
+      ['creek', 'p1'],
+      ['creek', 'p2'],
+      ['creek', 'p3'],
+      ['p1', 'ruisseau'],
+      ['p1', 'butte'],
+      ['p2', 'nord'],
+      ['p3', 'ouest'],
+      ['ruisseau', 'shed'],
+      ['butte', 'shed'],
+      ['ouest', 'shed'],
+      ['nord', 'shed'],
+      ['shed', 'ovens'],
+    ].map(([source, target]) => ({ source: idOf(source ?? ''), target: idOf(target ?? '') }));
+    return { nodes: nodes.map(({ id, label, group }) => ({ id, label, group })), links };
+  }, [t]);
+}
 
 export function ForceDemo({ view }: { view: 'graph' | 'list' }) {
   const t = useT();
+  const { nodes, links } = useForceData();
   return (
     <ForceGraph
       title={t('Charts.Demo.Force.Title')}
-      nodes={forceNodes}
-      links={forceLinks}
+      nodes={nodes}
+      links={links}
       defaultView={view}
     />
   );
 }
-const demoLibrary: LibraryItem[] = [
-  { kind: 'source', label: 'Source', category: 'Input', inputs: [], outputs: ['out'] },
-  { kind: 'process', label: 'Filter', category: 'Transform', inputs: ['in'], outputs: ['out'] },
-  { kind: 'process', label: 'Merge', category: 'Transform', inputs: ['a', 'b'], outputs: ['out'] },
-  { kind: 'output', label: 'Export', category: 'Output', inputs: ['in'], outputs: [] },
-];
-export const EditorDemo = ({ tone }: { tone: 'calm' | 'colored' }) => (
-  <NodeEditor initial={demoGraph} tone={tone} library={demoLibrary} />
-);
+
+export function EditorDemo({ tone }: { tone: 'calm' | 'colored' }) {
+  const t = useT();
+  const graph = useDemoGraph();
+  const library = useMemo<LibraryItem[]>(
+    () => [
+      {
+        kind: 'source',
+        label: t('Charts.Demo.Editor.Library.Probe.Label'),
+        category: t('Charts.Demo.Editor.Library.Input.Label'),
+        inputs: [],
+        outputs: ['out'], // i18n-ignore
+      },
+      {
+        kind: 'process',
+        label: t('Charts.Demo.Editor.Library.Threshold.Label'),
+        category: t('Charts.Demo.Editor.Library.Transform.Label'),
+        inputs: ['in'], // i18n-ignore
+        outputs: ['out'], // i18n-ignore
+      },
+      {
+        kind: 'process',
+        label: t('Charts.Demo.Editor.Library.Merge.Label'),
+        category: t('Charts.Demo.Editor.Library.Transform.Label'),
+        inputs: ['a', 'b'], // i18n-ignore
+        outputs: ['out'], // i18n-ignore
+      },
+      {
+        kind: 'output',
+        label: t('Charts.Demo.Editor.Library.Valve.Label'),
+        category: t('Charts.Demo.Editor.Library.Output.Label'),
+        inputs: ['in'], // i18n-ignore
+        outputs: [],
+      },
+    ],
+    [t],
+  );
+  return <NodeEditor initial={graph} tone={tone} library={library} />;
+}

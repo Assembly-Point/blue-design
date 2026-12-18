@@ -129,7 +129,13 @@ export function variantToDef(pkg: string, v: VariantMeta): ComponentDef {
     layer: 'component',
     schema: z.object({}),
     defaults: {},
-    render: () => createElement('div', { 'data-variant': v.id }, safe()),
+    // A variant that renders nothing throws here, so the canvas shows its "could not render" note
+    // instead of an empty box.
+    render: () => {
+      const node = v.render();
+      if (node === null || node === undefined) throw new Error(`variant ${v.id} rendered nothing`);
+      return createElement('div', { 'data-variant': v.id }, node);
+    },
     toHtml: () =>
       `<div data-variant="${esc(v.id)}">${renderToStaticMarkup(createElement('div', null, safe()))}</div>`,
   };

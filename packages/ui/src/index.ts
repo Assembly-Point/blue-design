@@ -52,6 +52,7 @@ export { Lightbox, type LightboxProps } from './Lightbox';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
 export { LoadingView, type LoadingViewProps } from './LoadingView';
 export { type LoadPhase, type LoadState, resolveLoadPhase, useLastValue } from './loadPhase';
+export { MoveList, type MoveListProps, type MoveListTook } from './MoveList';
 export { Outline, type OutlineProps } from './Outline';
 export { Pager, type PagerProps } from './Pager';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
@@ -76,7 +77,12 @@ export {
 export * from './progress-eta';
 export { ripple, sparkleBurst } from './ripple';
 export { Shimmer, type ShimmerProps } from './Shimmer';
-export { SidePanel, type SidePanelNode, type SidePanelProps } from './SidePanel';
+export {
+  SidePanel,
+  type SidePanelLinkProps,
+  type SidePanelNode,
+  type SidePanelProps,
+} from './SidePanel';
 export { Skeleton, type SkeletonGroupProps, type SkeletonProps } from './Skeleton';
 export { SkeletonGallery } from './SkeletonGallery';
 export {
@@ -117,6 +123,7 @@ export {
 } from './SplashScreen';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { Switch, type SwitchProps } from './Switch';
+export { activeLeafId } from './sidePanelState';
 export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';
 export { Textarea, type TextareaProps } from './Textarea';
 export { ThemeToggle } from './ThemeToggle';

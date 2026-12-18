@@ -14,6 +14,7 @@ import { ChevronRight, ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { usePagesT } from './catalog.pages';
 import { type RoadmapItem, type RoadmapStatus, roadmapTitle, useRoadmap } from './data';
+import { useFarmOpsT } from './farm/catalog.farmOps';
 import { useSiteT } from './i18n';
 import { useLang } from './useLang';
 
@@ -42,6 +43,13 @@ const COLOR = {
   later: 'text-mute',
 } as const;
 const FILL = { done: 'bg-ok', doing: 'bg-acc' } as const;
+/** Roadmap statuses told as the life of a bush, with the same words as the roadmap board (Roadmap.tsx). */
+const STATE_KEY = {
+  done: 'Site.FarmOps.Systems.Done.State',
+  doing: 'Site.FarmOps.Systems.Doing.State',
+  next: 'Site.FarmOps.Systems.Next.State',
+  later: 'Site.FarmOps.Systems.Later.State',
+} as const;
 
 interface Counts {
   total: number;
@@ -73,6 +81,7 @@ function statusOf(n: Counts, roadmap: RoadmapStatus): RoadmapStatus {
 }
 
 function Bar({ n, label }: { n: Counts; label: string }) {
+  const farm = useFarmOpsT();
   const w = (x: number) => `${n.total ? (x / n.total) * 100 : 0}%`;
   return (
     <div
@@ -81,7 +90,11 @@ function Bar({ n, label }: { n: Counts; label: string }) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={pct(n)}
-      aria-valuetext={`${n.done} done, ${n.doing} in progress, of ${n.total}`}
+      aria-valuetext={farm('Site.FarmOps.Systems.Bar.Description', {
+        done: n.done,
+        doing: n.doing,
+        total: n.total,
+      })}
       className="flex h-2 min-w-20 flex-1 overflow-hidden rounded-full bg-line"
     >
       <div className={`${FILL.done} transition-[width]`} style={{ width: w(n.done) }} />
@@ -110,6 +123,7 @@ function Row({
 }) {
   const n = count(task, fallback);
   const lang = useLang();
+  const farm = useFarmOpsT();
   const title = roadmapTitle(task, lang);
   const pad = { paddingLeft: `${depth * 1.25}rem` };
   if (!task.c?.length) {
@@ -120,7 +134,7 @@ function Row({
         style={pad}
       >
         <span className="w-4 shrink-0" />
-        <span className={`mt-px w-14 shrink-0 text-xs ${COLOR[s]}`}>{s}</span>
+        <span className={`mt-px w-20 shrink-0 text-xs ${COLOR[s]}`}>{farm(STATE_KEY[s])}</span>
         <span className="min-w-0 flex-1">{title}</span>
       </li>
     );
@@ -179,6 +193,7 @@ function initialOpen(): Set<string> {
 export function SystemsProgress() {
   const t = usePagesT();
   const site = useSiteT();
+  const farm = useFarmOpsT();
   const { data, isPending, isError } = useRoadmap();
   const [open, setOpen] = useState(initialOpen);
 
@@ -239,9 +254,11 @@ export function SystemsProgress() {
     <>
       <div className="mb-6 rounded-blue-design border border-line bg-panel p-4">
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-          <strong className="text-lg">{t('Site.Systems.Overall.Title', { pct: pct(all) })}</strong>
+          <strong className="text-lg">
+            {farm('Site.FarmOps.Systems.Overall.Title', { pct: pct(all) })}
+          </strong>
           <span className="text-sm text-mute">
-            {t('Site.Systems.Counts.Description', {
+            {farm('Site.FarmOps.Systems.Counts.Description', {
               done: all.done,
               doing: all.doing,
               todo: all.total - all.done - all.doing,

@@ -58,6 +58,29 @@ const tablePrefs = registerKey<Partial<ColumnPrefs> | null>({
   prefix: true,
 });
 
+/** One entry per table id: `apds.tablefilters.<id>`. The facet filters stay after a reload. */
+const tableFilters = registerKey<Record<string, string>>({
+  key: 'apds.tablefilters.',
+  version: 1,
+  label: 'Table filters',
+  fallback: {},
+  format: 'json',
+  prefix: true,
+});
+
+function loadFilters<T>(id: string, cols: readonly Column<T>[]): Record<string, string> {
+  try {
+    const stored = tableFilters.at(id).get() ?? {};
+    return Object.fromEntries(
+      Object.entries(stored).filter(
+        ([cid, v]) => typeof v === 'string' && cols.some((c) => c.id === cid),
+      ),
+    );
+  } catch {
+    return {};
+  }
+}
+
 function loadPrefs<T>(id: string, cols: readonly Column<T>[]): ColumnPrefs {
   try {
     return reconcilePrefs(cols, tablePrefs.at(id).get());
@@ -78,7 +101,10 @@ export function useDataTable<T>(props: DataTableProps<T>) {
   );
   const [sort, setSort] = useState<SortState | null>(initial.sort);
   const [query, setQuery] = useState(initial.query);
-  const [filters, setFilters] = useState<Record<string, string>>(initial.filters);
+  // A link with filters wins; otherwise the filters the user left on this table come back.
+  const [filters, setFilters] = useState<Record<string, string>>(() =>
+    Object.keys(initial.filters).length ? initial.filters : loadFilters(id, columns),
+  );
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
   const [groupId, setGroupId] = useState<string>(groupModes[0]?.id ?? 'fixed');
   const groupMode = groupModes.find((m) => m.id === groupId);
@@ -88,6 +114,10 @@ export function useDataTable<T>(props: DataTableProps<T>) {
     // Quota or private mode: the layout stays for this session only.
     tablePrefs.at(id).set(prefs);
   }, [id, prefs]);
+
+  useEffect(() => {
+    tableFilters.at(id).set(filters);
+  }, [id, filters]);
 
   useEffect(() => {
     if (!urlSync) return;
@@ -152,6 +182,7 @@ export function useDataTable<T>(props: DataTableProps<T>) {
     (cid: string, v: string) => setFilters((f) => ({ ...f, [cid]: v })),
     [],
   );
+  const clearFilters = useCallback(() => setFilters({}), []);
   const widthOf = (c: Column<T>) => prefs.widths[c.id] ?? c.width ?? 160;
 
   return {
@@ -170,6 +201,8 @@ export function useDataTable<T>(props: DataTableProps<T>) {
     toggleSort,
     setQuery,
     setFilter,
+    clearFilters,
+    allRows: rows,
     toggleGroup,
     toggleHidden,
     reorder,

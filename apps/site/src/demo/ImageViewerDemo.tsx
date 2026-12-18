@@ -1,44 +1,50 @@
+/**
+ * ImageViewerDemo.tsx: the harvest viewer, the full ImageViewer on the eight farm photos.
+ *
+ * Where it lives: apps/site/src/demo, route /demo/image-viewer.
+ * What it does: next and previous, slideshow, zoom, rotate and three detection layers (berries spotted,
+ * bees, suspect spots) on the harvest album. A caption under the viewer names the photo on screen.
+ * Gotcha: the counts on the layers are demo numbers for the whole album, not detections per photo.
+ */
+
 import { ImageViewer, type ViewerImage } from '@blue-design/data';
+import { useLocale } from '@blue-design/i18n';
 import { useState } from 'react';
-import { useSiteT } from '../i18n';
+import { L } from '../farm/domain';
+import { Ds } from '../farm/xray';
+import { PHOTOS, photoUrl } from './farmPhotos';
+import { usePlayMediaT } from './playMedia.i18n';
 
-const PALETTE = ['#16202a', '#24303d', '#1c2b26', '#2b2436', '#2d2a1c', '#1a2433'];
-const ACCENTS = ['#7CF2C4', '#F2B872', '#9EC9FF', '#F29EC9'];
-
-/** Sample photos as SVG data URLs: no network, sharp at any zoom, and the same every time. */
-function samplePhoto(n: number): ViewerImage {
-  const bg = PALETTE[n % PALETTE.length];
-  const accent = ACCENTS[n % ACCENTS.length];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="${bg}"/><g fill="none" stroke="${accent}" stroke-width="8"><rect x="${120 + (n % 5) * 20}" y="${110 + (n % 4) * 25}" width="260" height="300" rx="18"/><circle cx="560" cy="300" r="${70 + (n % 3) * 15}"/></g><text x="40" y="560" fill="${accent}" font-size="48" font-family="sans-serif">${n + 1}</text></svg>`;
-  return {
-    src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
-    alt: `Photo ${n + 1}`,
-  };
-}
-
-const PHOTOS = Array.from({ length: 24 }, (_, n) => samplePhoto(n));
-
-/** Viewer with 24 sample photos and three detection layers, to check the toolbar and the toggles. */
+/** Viewer with the eight harvest photos and three detection layers, to check the toolbar and the toggles. */
 export function ImageViewerDemo() {
-  const t = useSiteT();
-  const [index, setIndex] = useState(2);
-  const [enabled, setEnabled] = useState<string[]>(['faces', 'ocr']);
+  const t = usePlayMediaT();
+  const { locale } = useLocale();
+  const [index, setIndex] = useState(0);
+  const [enabled, setEnabled] = useState<string[]>(['berries']);
+  const current = PHOTOS[index];
+  const images: ViewerImage[] = PHOTOS.map((p) => ({
+    src: photoUrl(p.file),
+    alt: L(p.alt, locale),
+  }));
   return (
     <div className="flex w-full max-w-5xl flex-col gap-5">
-      <h1 className="m-0 text-3xl font-bold">{t('Site.Demo.Page.ImageViewer.Title')}</h1>
-      <p className="m-0 text-sm text-mute">{t('Site.Demo.ImageViewer.Intro')}</p>
-      <ImageViewer
-        images={PHOTOS}
-        index={index}
-        onIndexChange={setIndex}
-        enabledLayers={enabled}
-        onEnabledLayersChange={setEnabled}
-        layers={[
-          { id: 'faces', label: t('Site.Demo.ImageViewer.Layer.Faces'), count: 5 },
-          { id: 'objects', label: t('Site.Demo.ImageViewer.Layer.Objects'), count: 1 },
-          { id: 'ocr', label: t('Site.Demo.ImageViewer.Layer.Ocr'), count: 1 },
-        ]}
-      />
+      <h1 className="m-0 text-3xl font-bold">{t('Play.Viewer.Title')}</h1>
+      <Ds name="ImageViewer">
+        <ImageViewer
+          label={t('Play.Viewer.Label')}
+          images={images}
+          index={index}
+          onIndexChange={setIndex}
+          enabledLayers={enabled}
+          onEnabledLayersChange={setEnabled}
+          layers={[
+            { id: 'berries', label: t('Play.Viewer.Layer.Berries'), count: 112 },
+            { id: 'bees', label: t('Play.Viewer.Layer.Bees'), count: 2 },
+            { id: 'spots', label: t('Play.Viewer.Layer.Spots'), count: 6 },
+          ]}
+        />
+      </Ds>
+      {current && <p className="m-0 text-sm text-mute">{L(current.caption, locale)}</p>}
     </div>
   );
 }

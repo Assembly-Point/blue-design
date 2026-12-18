@@ -13,6 +13,16 @@
  */
 import { Badge, Button, Switch } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
+import {
+  Bug,
+  Copy,
+  Info,
+  List,
+  OctagonAlert,
+  ScrollText,
+  Trash2,
+  TriangleAlert,
+} from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';
 import { consoleBuffer, entriesToText, LOG_LEVELS, type LogLevel } from './debugLog';
 import { setShowIds, useLabs } from './labs';
@@ -21,6 +31,15 @@ import { useLabsT } from './labs.i18n';
 const H2 = ({ children }: { children: string }) => (
   <h2 className="mb-2 mt-7 text-xl font-semibold">{children}</h2>
 );
+
+const LEVEL_ICONS = {
+  all: List,
+  log: ScrollText,
+  info: Info,
+  warn: TriangleAlert,
+  error: OctagonAlert,
+  debug: Bug,
+} as const;
 
 const PANEL = 'rounded-blue-design border border-line bg-panel p-4';
 
@@ -88,7 +107,11 @@ export function DeveloperToolsPage() {
           {JSON.stringify(state, null, 2)}
         </pre>
         <div className="mt-3">
-          <Button variant="ghost" onClick={() => copy(JSON.stringify(state, null, 2))}>
+          <Button
+            variant="ghost"
+            icon={<Copy size={14} aria-hidden />}
+            onClick={() => copy(JSON.stringify(state, null, 2))}
+          >
             {t('labs.debug.copy')}
           </Button>
         </div>
@@ -100,22 +123,34 @@ export function DeveloperToolsPage() {
           {labs.flags['log-levels'] === true && (
             <>
               <Badge tone="warn">{t('labs.exp.badge')}</Badge>
-              {(['all', ...LOG_LEVELS] as const).map((lv) => (
-                <Button
-                  key={lv}
-                  variant={level === lv ? 'primary' : 'ghost'}
-                  onClick={() => setLevel(lv)}
-                >
-                  {lv === 'all' ? t('labs.log.all') : lv}
-                </Button>
-              ))}
+              {(['all', ...LOG_LEVELS] as const).map((lv) => {
+                const LevelIcon = LEVEL_ICONS[lv];
+                return (
+                  <Button
+                    key={lv}
+                    variant={level === lv ? 'primary' : 'ghost'}
+                    icon={<LevelIcon size={14} aria-hidden />}
+                    onClick={() => setLevel(lv)}
+                  >
+                    {lv === 'all' ? t('labs.log.all') : lv}
+                  </Button>
+                );
+              })}
             </>
           )}
           <span className="mr-auto" />
-          <Button variant="ghost" onClick={() => copy(entriesToText(shown))}>
+          <Button
+            variant="ghost"
+            icon={<Copy size={14} aria-hidden />}
+            onClick={() => copy(entriesToText(shown))}
+          >
             {t('labs.log.copy')}
           </Button>
-          <Button variant="ghost" onClick={() => consoleBuffer.clear()}>
+          <Button
+            variant="ghost"
+            icon={<Trash2 size={14} aria-hidden />}
+            onClick={() => consoleBuffer.clear()}
+          >
             {t('labs.log.clear')}
           </Button>
         </div>

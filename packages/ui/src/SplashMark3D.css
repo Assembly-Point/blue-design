@@ -1,0 +1,142 @@
+/*
+ * SplashMark3D.css: the Card Studio mark's 3D geometry, from Card Studio's start-up splash.
+ *
+ * Geometry, in px of the card's own plane (y points from the spine toward the reader, z up):
+ * panels are 112 wide and 64 deep, the spine runs along x through the origin; the step is 52 wide
+ * and 28 deep. Hinges are zero-size boxes, so their transform origin is the hinge line itself.
+ * The three keyframe lists use the same stops and easing, so the back panel and the top of the
+ * step always turn by exact opposites and the step never tears from the card.
+ */
+.ap-mark3d {
+  width: 240px;
+  height: 190px;
+  position: relative;
+  perspective: 760px;
+  /* A soft shadow lifts the paper off the surface; it sits on the flat layer, so 3D is not flattened. */
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.28));
+}
+
+.ap-mark3d-card {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-30deg) scale3d(1.45, 1.45, 1.45);
+  animation: ap-mark3d-sway 6.4s ease-in-out infinite alternate;
+}
+
+.ap-mark3d-card div {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.ap-mark3d-hinge {
+  width: 0;
+  height: 0;
+}
+
+.ap-mark3d-face {
+  backface-visibility: hidden;
+}
+
+.ap-mark3d-face svg {
+  display: block;
+  overflow: visible;
+}
+
+.ap-mark3d-floor {
+  left: -56px;
+  top: 0;
+}
+
+.ap-mark3d-back-hinge {
+  left: 0;
+  top: 0;
+  transform: rotateX(-90deg);
+  animation: ap-mark3d-back 1.5s cubic-bezier(0.3, 0.1, 0.2, 1) 0.15s both;
+}
+
+.ap-mark3d-back,
+.ap-mark3d-cover {
+  left: -56px;
+  top: -64px;
+}
+
+/* The inside of the step, seen through its open sides. */
+.ap-mark3d-shade {
+  width: 52px;
+  height: 28px;
+  left: -26px;
+  background: #5b6876;
+  transform: translateZ(-1px);
+}
+
+.ap-mark3d-floor-shade {
+  top: 0;
+}
+
+.ap-mark3d-back-shade {
+  top: -28px;
+}
+
+/* The outside of the card, seen only when it is shut. */
+.ap-mark3d-cover {
+  transform: rotateY(180deg);
+}
+
+.ap-mark3d-top-hinge {
+  left: 0;
+  top: -28px;
+  transform: rotateX(90deg);
+  animation: ap-mark3d-top 1.5s cubic-bezier(0.3, 0.1, 0.2, 1) 0.15s both;
+}
+
+.ap-mark3d-top,
+.ap-mark3d-front {
+  left: -26px;
+  top: 0;
+}
+
+.ap-mark3d-front-hinge {
+  left: 0;
+  top: 28px;
+  transform: rotateX(-90deg);
+  animation: ap-mark3d-back 1.5s cubic-bezier(0.3, 0.1, 0.2, 1) 0.15s both;
+}
+
+/* Starts shut and folds open once, then stays open. */
+@keyframes ap-mark3d-back {
+  from {
+    transform: rotateX(-178deg);
+  }
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes ap-mark3d-top {
+  from {
+    transform: rotateX(178deg);
+  }
+  to {
+    transform: rotateX(90deg);
+  }
+}
+
+@keyframes ap-mark3d-sway {
+  from {
+    transform: rotateX(58deg) rotateZ(-38deg) scale3d(1.45, 1.45, 1.45);
+  }
+  to {
+    transform: rotateX(54deg) rotateZ(-22deg) scale3d(1.45, 1.45, 1.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-mark3d-card,
+  .ap-mark3d-hinge {
+    animation: none;
+  }
+}

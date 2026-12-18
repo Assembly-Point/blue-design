@@ -20,6 +20,7 @@ import { DataTable } from '../DataTable';
 import { createWorld, defineEntity, flatten, useQuery } from '../entity';
 import { fieldsFromSchema, type SectionSpec } from '../fields';
 import { Inspector } from '../Inspector';
+import { isDirty, stepItem } from '../inspector-model';
 import { JobQueue } from '../JobQueue';
 import { Kanban } from '../Kanban';
 import type { QueueItem } from '../queue-model';
@@ -187,6 +188,9 @@ export function InspectorDemo({ variant }: { variant: 'docked' | 'floating' }) {
       fields: fieldsFromSchema(Task.components.Look),
     },
   ];
+  const [saved, setSaved] = useState(values);
+  const [rating, setRating] = useState(3);
+  const [item, setItem] = useState(0);
   return (
     <div className="flex h-96 justify-end bg-bg/50">
       <Inspector
@@ -195,6 +199,15 @@ export function InspectorDemo({ variant }: { variant: 'docked' | 'floating' }) {
         sections={sections}
         values={values}
         onChange={(s, k, v) => setValues((o) => ({ ...o, [s]: { ...o[s], [k]: v } }))}
+        rating={{ value: rating, onChange: setRating }}
+        actions={{
+          dirty: isDirty(saved, values),
+          onSave: () => setSaved(values),
+          onRevert: () => setValues(saved),
+          onPrev: () => setItem((i) => stepItem(i, 3, -1)),
+          onNext: () => setItem((i) => stepItem(i, 3, 1)),
+          position: { index: item, count: 3 },
+        }}
       />
     </div>
   );
@@ -307,7 +320,7 @@ export function CardGridDemo({ n = 12 }: { n?: number }) {
   const label = useDataT();
   const columns = useMemo(() => taskColumns(label), [label]);
   const t = useTaskWorld(n);
-  const [picked, setPicked] = useState<string[]>([]);
+  const [, setPicked] = useState<string[]>([]);
   return (
     <CardGrid
       id="demo-cards"

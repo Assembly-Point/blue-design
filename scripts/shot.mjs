@@ -50,11 +50,11 @@ const waitText = opt('wait-text', '');
 const waitGone = opt('wait-gone', '');
 if (waitText)
   await page
-    .waitForFunction((t) => document.body.innerText.includes(t), waitText, { timeout: limit })
+    .waitForFunction((t) => document.body.textContent.includes(t), waitText, { timeout: limit })
     .catch(() => errors.push(`wait-text timed out: ${waitText}`));
 if (waitGone)
   await page
-    .waitForFunction((t) => !document.body.innerText.includes(t), waitGone, { timeout: limit })
+    .waitForFunction((t) => !document.body.textContent.includes(t), waitGone, { timeout: limit })
     .catch(() => errors.push(`wait-gone timed out: ${waitGone}`));
 for (const sel of clicks)
   await page.click(sel, { timeout: 5000 }).catch(() => errors.push(`click failed: ${sel}`));

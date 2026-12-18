@@ -10,10 +10,11 @@
  * Gotcha: the lookalikes are approximations for comparison, not copies of the other library.
  */
 import { Button, Dialog, Dropdown, Input, Slider, VolumeIcon } from '@blue-design/ui';
-import { Copy, Pencil, Plus, Save, Trash2 } from 'lucide-react';
+import { CloudSun, Copy, Droplets, Pencil, Scissors, Sprout, Trash2, Wheat, X } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useLiveT } from './catalog.live';
 import { Pair as BasePair } from './demos/Pair';
+import { Ds } from './farm/xray';
 import './shadcn-look.css';
 
 function Pair({
@@ -108,12 +109,7 @@ function ShDialog() {
           >
             {t('Site.Live.Dialog.Cancel.Action')}
           </button>
-          <button
-            type="button"
-            className="sh-btn"
-            data-v="destructive"
-            onClick={() => ref.current?.close()}
-          >
+          <button type="button" className="sh-btn" onClick={() => ref.current?.close()}>
             {t('Site.Live.Dialog.Delete.Action')}
           </button>
         </div>
@@ -135,20 +131,22 @@ export function LiveDemos() {
       <Pair
         title={t('Site.Live.Button.Title')}
         blueDesign={
-          <div className="flex flex-wrap gap-2">
-            <Button variant="primary" icon={<Save className="size-4" />}>
-              {t('Site.Live.Button.Save.Action')}
-            </Button>
-            <Button variant="secondary" icon={<Copy className="size-4" />}>
-              {t('Site.Live.Button.Copy.Action')}
-            </Button>
-            <Button variant="ghost" icon={<Pencil className="size-4" />}>
-              {t('Site.Live.Button.Edit.Action')}
-            </Button>
-            <Button variant="danger" icon={<Trash2 className="size-4" />}>
-              {t('Site.Live.Button.Delete.Action')}
-            </Button>
-          </div>
+          <Ds name="Button">
+            <div className="flex flex-wrap gap-2">
+              <Button variant="primary" icon={<Droplets className="size-4" />}>
+                {t('Site.Live.Button.Save.Action')}
+              </Button>
+              <Button variant="secondary" icon={<CloudSun className="size-4" />}>
+                {t('Site.Live.Button.Copy.Action')}
+              </Button>
+              <Button variant="ghost" icon={<Scissors className="size-4" />}>
+                {t('Site.Live.Button.Edit.Action')}
+              </Button>
+              <Button variant="danger" icon={<Trash2 className="size-4" />}>
+                {t('Site.Live.Button.Delete.Action')}
+              </Button>
+            </div>
+          </Ds>
         }
         shadcn={
           <div className="flex flex-wrap gap-2">
@@ -171,11 +169,13 @@ export function LiveDemos() {
       <Pair
         title={t('Site.Live.TextField.Title')}
         blueDesign={
-          <Input
-            label={t('Site.Live.TextField.Label')}
-            placeholder={t('Site.Live.TextField.Placeholder')}
-            icon={<Pencil className="size-4" />}
-          />
+          <Ds name="Input">
+            <Input
+              label={t('Site.Live.TextField.Label')}
+              placeholder={t('Site.Live.TextField.Placeholder')}
+              icon={<Pencil className="size-4" />}
+            />
+          </Ds>
         }
         shadcn={
           <div>
@@ -194,31 +194,33 @@ export function LiveDemos() {
       <Pair
         title={t('Site.Live.Menu.Title')}
         blueDesign={
-          <Dropdown
-            label={t('Site.Live.Menu.Action')}
-            icon={<Plus className="size-4" />}
-            items={[
-              {
-                id: 'edit',
-                label: t('Site.Live.Menu.Edit.Label'),
-                icon: <Pencil className="size-4" />,
-                onSelect: () => {},
-              },
-              {
-                id: 'dup',
-                label: t('Site.Live.Menu.Duplicate.Label'),
-                icon: <Copy className="size-4" />,
-                onSelect: () => {},
-              },
-              {
-                id: 'del',
-                label: t('Site.Live.Menu.Delete.Label'),
-                icon: <Trash2 className="size-4" />,
-                danger: true,
-                onSelect: () => {},
-              },
-            ]}
-          />
+          <Ds name="Dropdown">
+            <Dropdown
+              label={t('Site.Live.Menu.Action')}
+              icon={<Sprout className="size-4" />}
+              items={[
+                {
+                  id: 'edit',
+                  label: t('Site.Live.Menu.Edit.Label'),
+                  icon: <Pencil className="size-4" />,
+                  onSelect: () => {},
+                },
+                {
+                  id: 'dup',
+                  label: t('Site.Live.Menu.Duplicate.Label'),
+                  icon: <Copy className="size-4" />,
+                  onSelect: () => {},
+                },
+                {
+                  id: 'del',
+                  label: t('Site.Live.Menu.Delete.Label'),
+                  icon: <Trash2 className="size-4" />,
+                  danger: true,
+                  onSelect: () => {},
+                },
+              ]}
+            />
+          </Ds>
         }
         shadcn={<ShMenu />}
       />
@@ -226,8 +228,8 @@ export function LiveDemos() {
       <Pair
         title={t('Site.Live.Popup.Title')}
         blueDesign={
-          <>
-            <Button icon={<Trash2 className="size-4" />} onClick={() => setOpen(true)}>
+          <Ds name="Dialog">
+            <Button icon={<Wheat className="size-4" />} onClick={() => setOpen(true)}>
               {t('Site.Live.Popup.Open.Action')}
             </Button>
             <Dialog
@@ -236,12 +238,12 @@ export function LiveDemos() {
               title={t('Site.Live.Dialog.Title')}
               footer={
                 <>
-                  <Button onClick={() => setOpen(false)}>
+                  <Button icon={<X size={14} aria-hidden />} onClick={() => setOpen(false)}>
                     {t('Site.Live.Dialog.Cancel.Action')}
                   </Button>
                   <Button
-                    variant="danger"
-                    icon={<Trash2 className="size-4" />}
+                    variant="primary"
+                    icon={<Wheat className="size-4" />}
                     onClick={() => setOpen(false)}
                   >
                     {t('Site.Live.Dialog.Delete.Action')}
@@ -251,7 +253,7 @@ export function LiveDemos() {
             >
               <p className="m-0">{t('Site.Live.Dialog.Description')}</p>
             </Dialog>
-          </>
+          </Ds>
         }
         shadcn={<ShDialog />}
       />
@@ -259,13 +261,15 @@ export function LiveDemos() {
       <Pair
         title={t('Site.Live.Slider.Title')}
         blueDesign={
-          <Slider
-            icon={<VolumeIcon value={a} />}
-            label={t('Site.Live.Slider.Label')}
-            value={a}
-            onChange={setA}
-            format={(v) => `${v} %`}
-          />
+          <Ds name="Slider">
+            <Slider
+              icon={<VolumeIcon value={a} />}
+              label={t('Site.Live.Slider.Label')}
+              value={a}
+              onChange={setA}
+              format={(v) => `${v} %`}
+            />
+          </Ds>
         }
         shadcn={
           <div>

@@ -48,6 +48,14 @@ export const PaletteIcon = icon(
     <circle cx="15.5" cy="8.5" r="1" />
   </>,
 );
+export const RadioOffIcon = icon(<circle cx="12" cy="12" r="9" />);
+export const RadioOnIcon = icon(
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="4" fill="currentColor" />
+  </>,
+);
+export const ResetIcon = icon(<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />);
 export const CheckIcon = icon(<path d="M5 12l5 5L20 7" />);
 export const TextSizeIcon = icon(<path d="M4 20l5-14 5 14M6 15h6M16 20l3-8 3 8M17 18h4" />);
 export const RulerIcon = icon(<path d="M3 17L17 3l4 4L7 21zM8 12l2 2M11 9l2 2M14 6l2 2" />);

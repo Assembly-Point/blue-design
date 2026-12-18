@@ -51,21 +51,27 @@ describe('caretOnEdgeLine', () => {
   });
 });
 
+/** A recall step that must exist: fails the test with a clear message instead of a non-null assertion. */
+const found = <T>(value: T | null | undefined): T => {
+  if (value == null) throw new Error('expected a recalled prompt');
+  return value;
+};
+
 describe('recall walk', () => {
   it('Up from the first line recalls the newest prompt, then older ones, and stops at the oldest', () => {
     const one = previousPrompt(PROMPTS, IDLE_RECALL, 'draft');
     expect(one?.text).toBe('third');
-    const two = previousPrompt(PROMPTS, one!.state, 'third');
+    const two = previousPrompt(PROMPTS, found(one).state, 'third');
     expect(two?.text).toBe('second');
-    const three = previousPrompt(PROMPTS, two!.state, 'second');
+    const three = previousPrompt(PROMPTS, found(two).state, 'second');
     expect(three?.text).toBe('first');
-    const stuck = previousPrompt(PROMPTS, three!.state, 'first');
+    const stuck = previousPrompt(PROMPTS, found(three).state, 'first');
     expect(stuck?.text).toBe('first');
   });
 
   it('Down walks forward and finally restores the unsent draft', () => {
     const up = previousPrompt(PROMPTS, IDLE_RECALL, 'my draft');
-    const back = nextPrompt(PROMPTS, up!.state);
+    const back = nextPrompt(PROMPTS, found(up).state);
     expect(back).toEqual({ state: IDLE_RECALL, text: 'my draft' });
   });
 

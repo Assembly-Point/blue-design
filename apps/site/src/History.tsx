@@ -8,8 +8,8 @@
  * What it does: timeline newest first, filters for person, type and day range, and the state of
  * those filters and the two compared versions lives in the URL, so a link restores the view.
  * Restoring appends a "restore" entry and announces it with an Undo action.
- * Gotcha: the store is append-only; a restore never rewrites history. Nothing is seeded, so an
- * empty timeline is the honest state until app changes are recorded with recordChange.
+ * Gotcha: the store is append-only; a restore never rewrites history. While the store is empty the page shows
+ * the sample changes to the farm settings (farm/opsData.ts); they are saved only if one is restored.
  */
 
 import { announce } from '@blue-design/feedback';
@@ -28,9 +28,13 @@ import {
 } from '@blue-design/systems/history';
 import { Button } from '@blue-design/ui';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
+import { GitCompare, RotateCcw, X } from 'lucide-react';
 import { useState } from 'react';
 import { restoreProfile } from './demo/profileStore';
+import { useFarmOpsT } from './farm/catalog.farmOps';
+import { farmHistorySeed } from './farm/opsData';
 import { useSiteT } from './i18n';
+import { useLang } from './useLang';
 
 const WHO_DEVICE = 'device';
 
@@ -63,12 +67,20 @@ const TYPE_KEYS = {
   settings: 'Site.History.Type.Settings',
 } as const;
 
+/** Stored history, or the farm's sample settings changes while nothing has been recorded. */
+const initialList = (): HistoryEntry[] => {
+  const stored = loadHistory();
+  return stored.length ? stored : farmHistorySeed();
+};
+
 export function History() {
+  const farm = useFarmOpsT();
+  const lang = useLang();
   const t = useSiteT();
   const raw = useRouterState({ select: (s) => s.location.search });
   const navigate = useNavigate();
   const search = readSearch(raw);
-  const [list, setList] = useState<HistoryEntry[]>(() => loadHistory());
+  const [list, setList] = useState<HistoryEntry[]>(initialList);
 
   const setSearch = (patch: Search) =>
     navigate({
@@ -110,14 +122,19 @@ export function History() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl p-4">
-      <h1 className="text-2xl font-semibold">{t('Site.History.Title')}</h1>
+    <section>
+      <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">
+        {farm('Site.FarmOps.History.Title')}
+      </h1>
 
-      <form className="mt-4 flex flex-wrap items-end gap-3" aria-label={t('Site.History.Title')}>
+      <form
+        className="mt-4 flex flex-wrap items-end gap-3"
+        aria-label={farm('Site.FarmOps.History.Title')}
+      >
         <label className="flex flex-col text-sm">
           {t('Site.History.Filter.Who.Label')}
           <select
-            className="rounded border px-2 py-1"
+            className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-fg"
             value={search.who ?? ''}
             onChange={(e) => setSearch({ who: e.target.value || undefined })}
           >
@@ -132,7 +149,7 @@ export function History() {
         <label className="flex flex-col text-sm">
           {t('Site.History.Filter.Type.Label')}
           <select
-            className="rounded border px-2 py-1"
+            className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-fg"
             value={search.type ?? ''}
             onChange={(e) => setSearch({ type: e.target.value || undefined })}
           >
@@ -148,7 +165,7 @@ export function History() {
           {t('Site.History.Filter.From.Label')}
           <input
             type="date"
-            className="rounded border px-2 py-1"
+            className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-fg"
             value={search.from ?? ''}
             onChange={(e) => setSearch({ from: e.target.value || undefined })}
           />
@@ -157,7 +174,7 @@ export function History() {
           {t('Site.History.Filter.To.Label')}
           <input
             type="date"
-            className="rounded border px-2 py-1"
+            className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-fg"
             value={search.to ?? ''}
             onChange={(e) => setSearch({ to: e.target.value || undefined })}
           />
@@ -165,13 +182,19 @@ export function History() {
       </form>
 
       {visible.length === 0 ? (
-        <p className="mt-6 text-mute">{t('Site.History.Empty')}</p>
+        <p className="mt-6 text-mute">{farm('Site.FarmOps.History.Empty')}</p>
       ) : (
         <ol className="mt-6 space-y-2">
           {visible.map((entry) => (
-            <li key={entry.id} className="flex flex-wrap items-center gap-2 rounded border p-3">
+            <li
+              key={entry.id}
+              className="flex flex-wrap items-center gap-2 rounded-blue-design-sm border border-line p-3"
+            >
               <time className="text-sm" dateTime={new Date(entry.at).toISOString()}>
-                {new Date(entry.at).toLocaleString()}
+                {new Date(entry.at).toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA', {
+                  dateStyle: 'medium',
+                  timeStyle: 'short',
+                })}
               </time>
               <span className="text-sm">{whoLabel(entry.who)}</span>
               <span className="text-sm">{t(TYPE_KEYS[entry.type])}</span>
@@ -179,11 +202,16 @@ export function History() {
               <span className="ml-auto flex gap-2">
                 <Button
                   variant="ghost"
+                  icon={<GitCompare size={14} aria-hidden />}
                   onClick={() => setSearch(a ? { b: entry.id } : { a: entry.id })}
                 >
                   {t('Site.History.Compare.Action')}
                 </Button>
-                <Button variant="ghost" onClick={() => restore(entry)}>
+                <Button
+                  variant="ghost"
+                  icon={<RotateCcw size={14} aria-hidden />}
+                  onClick={() => restore(entry)}
+                >
                   {t('Site.History.Restore.Action')}
                 </Button>
               </span>
@@ -196,7 +224,11 @@ export function History() {
         <section className="mt-8" aria-label={t('Site.History.Compare.Title')}>
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold">{t('Site.History.Compare.Title')}</h2>
-            <Button variant="ghost" onClick={() => setSearch({ a: undefined, b: undefined })}>
+            <Button
+              variant="ghost"
+              icon={<X size={14} aria-hidden />}
+              onClick={() => setSearch({ a: undefined, b: undefined })}
+            >
               {t('Site.History.Compare.Clear.Action')}
             </Button>
           </div>
@@ -222,6 +254,6 @@ export function History() {
           ) : null}
         </section>
       )}
-    </main>
+    </section>
   );
 }

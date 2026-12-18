@@ -23,7 +23,14 @@ import {
 import { Check, PartyPopper, Sparkles, Wand2 } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
 import { useLandingT } from './catalog.landing';
+import { useProjectT } from './catalog.project';
+import { FARM_FIRST, PARTICLE_TEXT } from './farm/particleLabels';
+import { Ds } from './farm/xray';
 import { MotionRequiredBanner } from './MotionRequiredBanner';
+import { useLang } from './useLang';
+
+/** The farm's weekly effects first, then the rest of the system's presets in their own order. */
+const ORDER = [...FARM_FIRST, ...PARTICLE_PRESETS.filter((id) => !FARM_FIRST.includes(id))];
 
 const H2 = ({ children }: { children: ReactNode }) => (
   <h2 className="mt-9 mb-1 text-xl font-semibold">{children}</h2>
@@ -31,51 +38,57 @@ const H2 = ({ children }: { children: ReactNode }) => (
 
 export function ParticlesPage() {
   const t = useLandingT();
-  const [preset, setPreset] = useState<ParticlePreset>('confetti');
-  const [ambient, setAmbient] = useState(false);
+  const farm = useProjectT();
+  const lang = useLang();
+  const [preset, setPreset] = useState<ParticlePreset>('dust');
+  const [ambient, setAmbient] = useState(true);
   const [intensity, setIntensity] = useState(1);
   const [done, setDone] = useState(false);
   const local = useRef<ParticlesHandle>(null);
   const def = PARTICLE_DEFS[preset];
+  const text = PARTICLE_TEXT[preset];
 
   return (
     <>
       <MotionRequiredBanner />
       <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">
-        {t('Site.Particles.Title')}
+        {farm('Site.Farm.Particles.Title')}
       </h1>
       <p className="m-0 mb-6 max-w-[48rem] text-[1.0625rem] text-mute">
-        {t('Site.Particles.Lead')}
+        {farm('Site.Farm.Particles.Lead')}
       </p>
 
       <div className="flex flex-wrap gap-2">
-        {PARTICLE_PRESETS.map((id) => (
+        {ORDER.map((id) => (
           <Button
             key={id}
             pearl={preset === id}
+            icon={<Sparkles size={14} aria-hidden />}
             aria-pressed={preset === id}
             onClick={() => setPreset(id)}
           >
-            {PARTICLE_DEFS[id].label}
+            {PARTICLE_TEXT[id].label[lang]}
           </Button>
         ))}
       </div>
 
-      <H2>{def.label}</H2>
-      <p className="m-0 mb-3 text-sm text-mute">{def.use}</p>
+      <H2>{text.label[lang]}</H2>
+      <p className="m-0 mb-3 max-w-[48rem] text-sm text-mute">{text.use[lang]}</p>
       <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
-        <div
-          className="relative h-72 cursor-crosshair overflow-hidden rounded-blue-design bg-[#14112e]"
-          onPointerDown={(e) => local.current?.burst(e.clientX, e.clientY)}
-        >
-          <Particles
-            ref={local}
-            preset={preset}
-            active={ambient}
-            follow={preset === 'stardust'}
-            intensity={intensity}
-          />
-        </div>
+        <Ds name="Particles">
+          <div
+            className="relative h-72 cursor-crosshair overflow-hidden rounded-blue-design bg-[#14112e]"
+            onPointerDown={(e) => local.current?.burst(e.clientX, e.clientY)}
+          >
+            <Particles
+              ref={local}
+              preset={preset}
+              active={ambient}
+              follow={preset === 'stardust'}
+              intensity={intensity}
+            />
+          </div>
+        </Ds>
         <div className="flex flex-wrap items-center gap-3">
           <Button
             pearl={ambient}
@@ -98,17 +111,19 @@ export function ParticlesPage() {
           >
             {done ? t('Site.Particles.Screen.Done') : t('Site.Particles.Screen.Action')}
           </Button>
-          <Slider
-            className="min-w-48 flex-1"
-            icon={<Sparkles className="size-4" />}
-            label={t('Site.Particles.Amount')}
-            value={intensity}
-            min={0.4}
-            max={2}
-            step={0.1}
-            format={(v) => `×${v.toFixed(1)}`}
-            onChange={setIntensity}
-          />
+          <Ds name="Slider" className="min-w-48 flex-1">
+            <Slider
+              className="w-full"
+              icon={<Sparkles className="size-4" />}
+              label={t('Site.Particles.Amount')}
+              value={intensity}
+              min={0.4}
+              max={2}
+              step={0.1}
+              format={(v) => `×${v.toFixed(1)}`}
+              onChange={setIntensity}
+            />
+          </Ds>
         </div>
       </div>
     </>
