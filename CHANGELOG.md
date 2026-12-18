@@ -6,6 +6,8 @@
 - The webcam input shows "Saved camera (not found)" when the camera you chose before is gone, says so in a hint, and falls back to the default camera.
   fr: L'entrée caméra affiche « Caméra enregistrée (introuvable) » lorsque la caméra choisie auparavant n'est plus là, l'indique dans un court message, et utilise la caméra par défaut.
 
+- The Comparisons page demos (Ant Design, Chakra UI, MUI and shadcn/ui lookalikes) read fully in French; library names and competitors' own variant labels stay in English.
+  fr: Les démonstrations de la page Comparaisons (imitations d’Ant Design, Chakra UI, MUI et shadcn/ui) se lisent entièrement en français ; les noms des bibliothèques et les libellés de variantes des concurrents restent en anglais.
 - The assistant's star now lines up with the text in its input, and the microphone and send icons are larger.
   fr: L'étoile de l'assistant est maintenant alignée avec le texte de son champ, et les icônes du microphone et de l'envoi sont plus grandes.
 - New splash screen component (`SplashScreen`) from Card Studio, with a list of loading steps and their state, a progress bar, and a retry hint when the app starts slowly.

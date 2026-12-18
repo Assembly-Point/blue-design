@@ -14,6 +14,7 @@ import { Check, Copy, Pencil, Plus } from 'lucide-react';
 import { useState } from 'react';
 import './antd-look.css';
 import { Chakra } from './Chakra';
+import { useComparisonT } from './catalog.comparisons';
 import { ApdsModal, LookMenu, LookModal, LookSwitch } from './LookParts';
 import { Pair as BasePair } from './Pair';
 
@@ -30,15 +31,14 @@ function A({
 }
 
 export function Antd() {
+  const t = useComparisonT();
   const [on, setOn] = useState(true);
   return (
     <>
       <h2 className="mb-1 mt-9 text-xl font-semibold">Ant Design and Chakra UI</h2>
-      <p className="m-0 mb-4 text-sm text-mute">
-        Default looks recreated with plain CSS: not the real packages.
-      </p>
+      <p className="m-0 mb-4 text-sm text-mute">{t('Site.Comparisons.Look.Note')}</p>
       <A
-        title="Button"
+        title={t('Site.Comparisons.Demo.Button.Title')}
         apds={
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" icon={<Plus className="size-4" />}>
@@ -77,54 +77,68 @@ export function Antd() {
         }
       />
       <A
-        title="Input"
+        title={t('Site.Comparisons.Demo.Input.Title')}
         apds={
           <Input
-            label="Username"
-            placeholder="Enter username"
+            label={t('Site.Comparisons.Demo.Input.Username.Label')}
+            placeholder={t('Site.Comparisons.Demo.Input.Username.Placeholder')}
             icon={<Pencil className="size-4" />}
           />
         }
         other={
           <div>
             <label className="antd-label" htmlFor="antd-user">
-              Username
+              {t('Site.Comparisons.Demo.Input.Username.Label')}
             </label>
-            <input id="antd-user" className="antd-input" placeholder="Enter username" />
+            <input
+              id="antd-user"
+              className="antd-input"
+              placeholder={t('Site.Comparisons.Demo.Input.Username.Placeholder')}
+            />
           </div>
         }
       />
       <A
-        title="Dropdown menu"
+        title={t('Site.Comparisons.Demo.DropdownMenu.Title')}
         apds={
           <Dropdown
-            label="Actions"
-            items={['Edit', 'Duplicate', 'Delete'].map((l) => ({
-              id: l,
-              label: l,
-              onSelect: () => {},
-            }))}
+            label={t('Site.Comparisons.Demo.Actions.Label')}
+            items={[
+              { id: 'edit', label: t('Site.Comparisons.Demo.Item.Edit.Label') },
+              { id: 'duplicate', label: t('Site.Comparisons.Demo.Item.Duplicate.Label') },
+              { id: 'delete', label: t('Site.Comparisons.Demo.Item.Delete.Label') },
+            ].map((item) => ({ ...item, onSelect: () => {} }))}
           />
         }
-        other={<LookMenu p="antd" label="Actions" items={['Edit', 'Duplicate', 'Delete']} />}
+        other={
+          <LookMenu
+            p="antd"
+            label={t('Site.Comparisons.Demo.Actions.Label')}
+            items={[
+              t('Site.Comparisons.Demo.Item.Edit.Label'),
+              t('Site.Comparisons.Demo.Item.Duplicate.Label'),
+              t('Site.Comparisons.Demo.Item.Delete.Label'),
+            ]}
+          />
+        }
       />
       <A
-        title="Modal"
+        title={t('Site.Comparisons.Demo.Modal.Title')}
         apds={<ApdsModal />}
         other={
           <LookModal
             p="antd"
             root="antd"
-            title="Delete project?"
-            body="This cannot be undone."
-            cancel="Cancel"
+            title={t('Site.Comparisons.Demo.Modal.Heading')}
+            body={t('Site.Comparisons.Demo.Modal.Body')}
+            cancel={t('Site.Comparisons.Demo.Modal.Cancel.Action')}
             confirm="OK"
-            open="Open modal"
+            open={t('Site.Comparisons.Demo.Modal.Open.Action')}
           />
         }
       />
       <A
-        title="Switch and tag"
+        title={t('Site.Comparisons.Demo.Switch.Title')}
         apds={
           <div className="flex items-center gap-3">
             <Button
@@ -133,17 +147,17 @@ export function Antd() {
               aria-pressed={on}
               onClick={() => setOn(!on)}
             >
-              {on ? 'On' : 'Off'}
+              {on ? t('Site.Comparisons.Demo.On.Label') : t('Site.Comparisons.Demo.Off.Label')}
             </Button>
             <span className="rounded border border-acc/40 bg-acc/10 px-2 text-xs text-acc">
-              Success
+              {t('Site.Comparisons.Demo.Success.Label')}
             </span>
           </div>
         }
         other={
           <div className="flex items-center gap-4">
-            <LookSwitch p="antd" label="Notifications" />
-            <span className="antd-tag">Success</span>
+            <LookSwitch p="antd" label={t('Site.Comparisons.Demo.Notifications.Label')} />
+            <span className="antd-tag">{t('Site.Comparisons.Demo.Success.Label')}</span>
           </div>
         }
       />
