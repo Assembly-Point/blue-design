@@ -1,5 +1,7 @@
 # Changelog
 
+- Mini charts (sparklines) show the value on hover, touch or keyboard: a vertical line, a dot on the line and the number.
+  fr: Les mini-graphiques affichent la valeur au survol, au toucher ou au clavier : une ligne verticale, un point sur la courbe et le nombre.
 - Hovering a slice of a donut chart dims the other legend entries, and hovering a legend entry highlights its slice.
   fr: Survoler une part d’un graphique en anneau estompe les autres entrées de la légende, et survoler une entrée de la légende met sa part en valeur.
 - The new page picker offers a Card Studio page: a template list, a preview, and width, height, depth and angle fields in millimetres.
