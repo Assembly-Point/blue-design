@@ -1,5 +1,7 @@
 # Changelog
 
+- The Gantt's right-edge fade on phones now updates when zoom, filters or collapsed sections change the timeline width, so it shows only while columns are actually hidden.
+  fr: Sur téléphone, le dégradé du bord droit du Gantt se met à jour quand le zoom, les filtres ou les sections repliées changent la largeur de la frise, et n’apparaît que lorsque des colonnes sont masquées.
 - On phones the node graph toolbar wraps onto more lines instead of running off the screen: Undo and Redo stay reachable, every toolbar button is 44 px tall, and the workflow name field grows with the screen (its full name shows in a tooltip).
   fr: Sur téléphone, la barre d’outils du graphe de nœuds passe à la ligne au lieu de déborder : Annuler et Rétablir restent accessibles, chaque bouton fait 44 px de haut, et le champ du nom du flux s’élargit (son nom complet s’affiche dans une info-bulle).
 - The node graph's bottom panel can be resized, its problems jump to the node they are about (selected and centred), and its tabs are 44 px tall on phones.
