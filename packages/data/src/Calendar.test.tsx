@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { BoardItem } from './board-model';
 import { Calendar } from './Calendar';
@@ -65,6 +65,64 @@ describe('Calendar moves', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
     fireEvent.pointerUp(chip(), { pointerId: 1, clientX: 80, clientY: 10 });
     expect(onMove).not.toHaveBeenCalled();
+  });
+
+  it('a touch that moves before the long press is a scroll: nothing moves', () => {
+    vi.useFakeTimers();
+    const onMove = vi.fn();
+    hitDay('2026-12-03');
+    render(<Calendar items={items} initial="2026-12-01" onMove={onMove} />);
+    fireEvent.pointerDown(chip(), {
+      button: 0,
+      pointerId: 1,
+      pointerType: 'touch',
+      clientX: 10,
+      clientY: 10,
+    });
+    fireEvent.pointerMove(chip(), { pointerId: 1, clientX: 10, clientY: 60 });
+    act(() => vi.advanceTimersByTime(400));
+    fireEvent.pointerMove(chip(), { pointerId: 1, clientX: 80, clientY: 60 });
+    fireEvent.pointerUp(chip(), { pointerId: 1, clientX: 80, clientY: 60 });
+    expect(onMove).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it('a touch held for the long press arms the drag and drops on another day', () => {
+    vi.useFakeTimers();
+    const onMove = vi.fn();
+    hitDay('2026-12-03');
+    render(<Calendar items={items} initial="2026-12-01" onMove={onMove} />);
+    fireEvent.pointerDown(chip(), {
+      button: 0,
+      pointerId: 1,
+      pointerType: 'touch',
+      clientX: 10,
+      clientY: 10,
+    });
+    act(() => vi.advanceTimersByTime(350));
+    fireEvent.pointerMove(chip(), { pointerId: 1, clientX: 80, clientY: 10 });
+    fireEvent.pointerUp(chip(), { pointerId: 1, clientX: 80, clientY: 10 });
+    expect(onMove).toHaveBeenCalledWith('a', '2026-12-03');
+    vi.useRealTimers();
+  });
+
+  it('the page keeps scrolling under a touch until the drag is armed', () => {
+    vi.useFakeTimers();
+    const onMove = vi.fn();
+    render(<Calendar items={items} initial="2026-12-01" onMove={onMove} />);
+    fireEvent.pointerDown(chip(), {
+      button: 0,
+      pointerId: 1,
+      pointerType: 'touch',
+      clientX: 10,
+      clientY: 10,
+    });
+    const before = fireEvent.touchMove(window, { cancelable: true });
+    act(() => vi.advanceTimersByTime(350));
+    const after = fireEvent.touchMove(window, { cancelable: true });
+    expect(before).toBe(true);
+    expect(after).toBe(false);
+    vi.useRealTimers();
   });
 
   it('a click without a drag still opens the item', () => {
