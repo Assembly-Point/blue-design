@@ -1,4 +1,4 @@
-# Deploys on every push to main. Runs on the self-hosted Windows runner, where wrangler is already signed in.
+# Deploys on every push to main. Lint, typecheck, tests and the token and i18n gates already ran on the pull request (ci.yml) and run again on main in parallel, so Deploy does not repeat them. Runs on the self-hosted Windows runner, where wrangler is already signed in.
 name: Deploy
 on:
   push:
@@ -17,7 +17,6 @@ jobs:
       # The persistent Windows runner keeps CRLF files from older checkouts; Biome wants LF.
       - run: git config core.autocrlf false && git rm -rq --cached . && git reset -q --hard
       - run: npm ci
-      - run: npm run check
       - run: node scripts/build.mjs
       - run: npm run test:report
       # Stamp the build so /design/api/build (the CI pill and the new-build notice) knows what is live.
