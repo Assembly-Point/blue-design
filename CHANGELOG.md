@@ -1,4 +1,6 @@
 # Changelog
+- Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
+  fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
 
 - Appearance has two new choices, Animations (follow the system or reduced) and Density (comfortable or compact). Both are remembered on this device.
   fr: L’apparence propose deux nouveaux choix, Animations (selon le système ou réduites) et Densité (confortable ou compacte). Ils sont gardés sur cet appareil.
