@@ -1,5 +1,4 @@
 # Changelog
-﻿# Changelog
 
 - The footer no longer covers the bottom of pages on phones: the last content scrolls fully above it and the bottom bar.
   fr: Le pied de page ne couvre plus le bas des pages sur téléphone : le dernier contenu défile entièrement au-dessus du pied de page et de la barre du bas.
