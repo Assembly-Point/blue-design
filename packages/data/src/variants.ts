@@ -14,6 +14,7 @@ import {
   CalendarDemo,
   CardGridDemo,
   InspectorDemo,
+  JobQueueDemo,
   KanbanDemo,
   LedgerDemo,
   TreeDemo,
@@ -62,6 +63,13 @@ export const variants: VariantMeta[] = [
     name: 'Lanes',
     note: 'Side-by-side columns, drag and drop, plus move buttons for keyboard users.',
     render: () => createElement(KanbanDemo, { variant: 'lanes' }),
+  },
+  {
+    id: 'job-queue-panel',
+    component: 'JobQueue',
+    name: 'Panel',
+    note: 'Status line, four stat tiles, progress with percent and rate, pause, resume and stop with icons, and retry on failed jobs.',
+    render: () => createElement(JobQueueDemo),
   },
   {
     id: 'calendar-month-week',

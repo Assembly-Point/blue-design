@@ -19,7 +19,9 @@ import { DataTable } from '../DataTable';
 import { createWorld, defineEntity, flatten, useQuery } from '../entity';
 import { fieldsFromSchema, type SectionSpec } from '../fields';
 import { Inspector } from '../Inspector';
+import { JobQueue } from '../JobQueue';
 import { Kanban } from '../Kanban';
+import type { QueueItem } from '../queue-model';
 import { Tree } from '../Tree';
 import type { Column } from '../table-model';
 import type { TreeNode } from '../tree-model';
@@ -213,6 +215,38 @@ export function KanbanDemo({ variant }: { variant: 'lanes' | 'tabs' }) {
 export function CalendarDemo() {
   const b = useBoardItems();
   return <Calendar items={b.items} initial="2026-12-17" />;
+}
+
+const seedJobs: QueueItem[] = [
+  { id: 'j1', title: 'Importer 2025-12-04', status: 'done' },
+  { id: 'j2', title: 'Vignettes IMG_2041', status: 'running', progress: 0.4 },
+  { id: 'j3', title: 'Visages IMG_2042', status: 'waiting' },
+  { id: 'j4', title: 'Export vidéo 0412', status: 'failed' },
+  { id: 'j5', title: 'OCR facture 17', status: 'waiting' },
+];
+export function JobQueueDemo() {
+  const [items, setItems] = useState<QueueItem[]>(seedJobs);
+  const [paused, setPaused] = useState(false);
+  const retry = (id: string) =>
+    setItems((list) => list.map((job) => (job.id === id ? { ...job, status: 'waiting' } : job)));
+  const stop = () => {
+    setPaused(true);
+    setItems((list) =>
+      list.map((job) => (job.status === 'running' ? { ...job, status: 'failed' } : job)),
+    );
+  };
+  return (
+    <JobQueue
+      items={items}
+      onChange={setItems}
+      paused={paused}
+      onPause={() => setPaused(true)}
+      onResume={() => setPaused(false)}
+      onStop={stop}
+      onRetry={retry}
+      rate={12.5}
+    />
+  );
 }
 
 export function CardGridDemo({ n = 12 }: { n?: number }) {

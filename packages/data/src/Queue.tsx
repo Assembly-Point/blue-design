@@ -13,7 +13,7 @@
  * Gotcha: the component never edits its own data. Every change is sent through onChange as a new
  * list, and the app must store it, or the queue will snap back to the old order.
  */
-import { ArrowDown, ArrowUp, Check, Clock, Play, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, Clock, Play, RotateCcw, X } from 'lucide-react';
 import { type DragEvent, type ReactNode, useState } from 'react';
 import { type DataMsgKey, useDataT } from './catalog';
 import {
@@ -30,6 +30,8 @@ export type QueueState = 'ready' | 'loading' | 'error';
 export interface QueueProps {
   items: QueueItem[];
   onChange: (items: QueueItem[]) => void;
+  /** When given, every failed item shows a retry button that calls it with the item id. */
+  onRetry?: (id: string) => void;
   /** ready shows the list, loading and error show their own text instead. */
   state?: QueueState;
 }
@@ -88,7 +90,7 @@ function Section({
   );
 }
 
-export function Queue({ items, onChange, state = 'ready' }: QueueProps) {
+export function Queue({ items, onChange, onRetry, state = 'ready' }: QueueProps) {
   const t = useDataT();
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
@@ -153,6 +155,13 @@ export function Queue({ items, onChange, state = 'ready' }: QueueProps) {
         <div className="flex items-center gap-2">
           <span className="min-w-0 flex-1 truncate text-fg">{item.title}</span>
           <StatusBadge status={item.status} />
+          {item.status === 'failed' && onRetry && (
+            <IconButton
+              icon={<RotateCcw size={16} aria-hidden="true" />}
+              label={t('Data.Queue.Retry.Action')}
+              onClick={() => onRetry(item.id)}
+            />
+          )}
           {isWaiting && (
             <>
               <IconButton
