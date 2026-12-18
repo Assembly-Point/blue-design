@@ -1,4 +1,5 @@
 # Changelog
+
 - The new Wizard component guides people through numbered steps: a step bar (done steps are clickable), a progress bar, inline validation that blocks Next, Back, Skip and Finish with icons, Enter to go on, Escape to confirm before cancelling, and a step count on phones. A 4 step example is on the Wizard demo page.
   fr: Le nouveau composant d’assistant guide les personnes par étapes numérotées : une barre d’étapes (les étapes faites sont cliquables), une barre de progression, une validation sous le champ qui bloque Suivant, Précédent, Passer et Terminer avec leurs icônes, Entrée pour continuer, Échap pour confirmer avant d’annuler, et le nombre d’étapes sur téléphone. Un exemple en 4 étapes est sur la page de démo.
 
