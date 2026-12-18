@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { CardGrid, type CardGridProps } from './CardGrid';
@@ -83,5 +83,47 @@ describe('CardGrid group similar', () => {
     });
     expect(container.querySelector('button[aria-expanded]')).toBeNull();
     expect(screen.getByText('Hotel')).toBeTruthy();
+  });
+});
+
+describe('CardGrid selection', () => {
+  /** The cards, not the sort select's options: cards carry data-card-id. */
+  const cards = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll<HTMLElement>('[data-card-id]'));
+  const selectedIds = (container: HTMLElement) =>
+    cards(container)
+      .filter((el) => el.getAttribute('aria-selected') === 'true')
+      .map((el) => el.dataset.cardId);
+
+  it('ctrl-click adds cards to the selection, one by one', () => {
+    const { container } = setup({ selectable: true });
+    const [parc, hotel] = cards(container);
+    fireEvent.click(parc as HTMLElement, { ctrlKey: true });
+    fireEvent.click(hotel as HTMLElement, { ctrlKey: true });
+    expect(selectedIds(container)).toEqual(['a', 'b']);
+  });
+
+  it('shift-click selects the range from the anchor', () => {
+    const { container } = setup({ selectable: true });
+    const list = cards(container);
+    fireEvent.click(list[0] as HTMLElement);
+    fireEvent.click(list[2] as HTMLElement, { shiftKey: true });
+    expect(selectedIds(container)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('Escape clears the selection', () => {
+    const { container } = setup({ selectable: true });
+    const list = cards(container);
+    fireEvent.click(list[0] as HTMLElement, { ctrlKey: true });
+    fireEvent.click(list[1] as HTMLElement, { ctrlKey: true });
+    fireEvent.keyDown(list[1] as HTMLElement, { key: 'Escape' });
+    expect(selectedIds(container)).toEqual([]);
+  });
+
+  it('the clear button empties the selection', () => {
+    const { container } = setup({ selectable: true });
+    fireEvent.click(cards(container)[0] as HTMLElement);
+    fireEvent.click(screen.getByRole('button', { name: /sélection|selection/ }));
+    expect(selectedIds(container)).toEqual([]);
   });
 });

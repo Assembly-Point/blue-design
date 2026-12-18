@@ -75,3 +75,15 @@ describe('table filters', () => {
     expect(names(applyFilters(rows, cols, back.filters))).toEqual(['Ana', 'Di']);
   });
 });
+
+describe('facet opt-out', () => {
+  it('keeps a column with facet false out of the pickers even when it has few values', () => {
+    const rows: R[] = [
+      { name: 'a', city: 'x', note: 'p' },
+      { name: 'b', city: 'y', note: 'q' },
+    ];
+    const title: Column<R> = { id: 'name', header: 'Name', accessor: (r) => r.name, facet: false };
+    const city: Column<R> = { id: 'city', header: 'City', accessor: (r) => r.city };
+    expect(facetColumns(rows, [title, city]).map((c) => c.id)).toEqual(['city']);
+  });
+});

@@ -23,6 +23,7 @@ import {
   LayoutGrid,
   Rows3,
   Search,
+  X,
 } from 'lucide-react';
 import {
   type KeyboardEvent,
@@ -33,6 +34,7 @@ import {
   useState,
 } from 'react';
 import { useDataT } from './catalog';
+import { FacetBar } from './FacetBar';
 import {
   EMPTY_SELECTION,
   type GridKey,
@@ -182,6 +184,9 @@ export function CardGrid<T>(props: CardGridProps<T>) {
     } else if (key === ' ' || (key === 'Enter' && (e.ctrlKey || e.metaKey))) {
       e.preventDefault();
       update(toggleFocused(sel, ordered));
+    } else if (key === 'Escape' && sel.selected.length > 0) {
+      e.preventDefault();
+      update(EMPTY_SELECTION);
     } else if (key === 'Enter' && sel.focus !== null && onOpen) {
       const row = table.processed.find((r) => rowId(r) === sel.focus);
       if (row) onOpen(row);
@@ -317,6 +322,14 @@ export function CardGrid<T>(props: CardGridProps<T>) {
               </span>
             </span>
           )}
+          {selectable && selectedCount > 0 && (
+            <IconButton
+              icon={<X className="size-4" />}
+              label={t('Data.Cards.Selected.Clear')}
+              onClick={() => update(EMPTY_SELECTION)}
+              className="max-sm:size-11"
+            />
+          )}
         </div>
         <div className="contents sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:pb-3">
           <p
@@ -354,6 +367,7 @@ export function CardGrid<T>(props: CardGridProps<T>) {
           </div>
         </div>
       </div>
+      <FacetBar table={table} />
       {groups ? (
         // biome-ignore lint/a11y/noStaticElementInteractions: roving keyboard list spans the grouped sections
         <div
