@@ -34,6 +34,9 @@
   fr: Le site redevient Blue Design et s’organise autour des composants : le menu se divise en Système de design, Écrans et Référence, chaque titre de page nomme le composant ou le motif présenté, et la bleuetière ne reste que comme données d’exemple. La page d’accueil présente le flux de conception (styles, éléments, composants, écrans) avec des composants en direct qui s’expliquent eux-mêmes.
 ## 2026-12-18
 
+- Calendar event chips use 12 px text (was 11 px) and wrap to two lines instead of cutting the title with an ellipsis; the full title shows in a tooltip. Month cells grow to fit.
+  fr: Les événements du calendrier utilisent un texte de 12 px (au lieu de 11 px) et passent à deux lignes au lieu de couper le titre avec des points de suspension ; le titre complet s’affiche dans une info-bulle. Les cases du mois s’agrandissent pour les contenir.
+
 - The Gantt can show a live schedule: running tasks come first, only the most recent finished rows stay visible with a « Show N more » button, and rows keep their place while they start or end.
   fr: Le Gantt peut afficher un horaire en direct : les tâches en cours passent en premier, seules les tâches terminées les plus récentes restent visibles avec un bouton « Afficher N de plus », et les lignes gardent leur place quand elles commencent ou se terminent.
 - The job pipeline shows its rate in photos per minute under the stages, with the watched folder card and its scan interval beside it.
