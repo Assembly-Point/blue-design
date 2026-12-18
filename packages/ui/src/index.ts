@@ -32,6 +32,7 @@ export {
   type LanguageSwitcherProps,
   type SwitcherVariant,
 } from './LanguageSwitcher';
+export { Lightbox, type LightboxProps } from './Lightbox';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
 export { Outline, type OutlineProps } from './Outline';
 export { Pager, type PagerProps } from './Pager';
@@ -82,3 +83,4 @@ export { ThemeToggle } from './ThemeToggle';
 export { useFlip } from './useFlip';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';
 export { Webcam, type WebcamProps } from './Webcam';
+export * from './zoom-model';
