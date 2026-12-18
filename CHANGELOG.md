@@ -64,6 +64,9 @@
 
 ## 2026-12-17
 
+- Calendar: arrows, PageUp and PageDown, Home and Enter move and open items, a visible focus ring, and a dialog with the item title and date. Demo added to the Data page.
+  fr: Calendrier : flèches, PageUp et PageDown, Début et Entrée pour naviguer et ouvrir un élément, anneau de focus visible, et une boîte de dialogue avec le titre et la date. Démo ajoutée à la page Données.
+
 - Screen readers and contrast: the charts, the navigation tabs, the search button, the GitHub demo file tree and the builder footer are now labelled and readable, checked by axe on every page, in light and dark, on phone and desktop.
   fr: Lecteurs d’écran et contraste : les graphiques, les onglets de navigation, le bouton de recherche, l’arbre de fichiers de la démo GitHub et le pied de page du bâtisseur sont maintenant étiquetés et lisibles, vérifiés avec axe sur chaque page, en clair et en sombre, sur téléphone et ordinateur.
 - The node editor now selects several nodes: Shift-click or Shift-drag a box, Ctrl+A selects all, Ctrl+C, Ctrl+V and Ctrl+D copy, paste and duplicate, Delete removes the selection. A shortcut line under the toolbar lists them.

@@ -1,5 +1,7 @@
 import { localAdapter, registerKey } from '@apds/core/storage';
 import {
+  type BoardItem,
+  Calendar,
   CardGrid,
   type Column,
   DataTable,
@@ -10,6 +12,7 @@ import {
   Queue,
   type QueueItem,
 } from '@apds/data';
+import { useLocale } from '@apds/i18n';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -48,6 +51,7 @@ const TASK_OWNERS = ['Alex', 'Sam', 'Noor', 'Wren'];
 
 export function DataDemo() {
   const t = useDemosT();
+  const { locale } = useLocale();
 
   const tasks = useMemo(
     () => [
@@ -183,6 +187,17 @@ export function DataDemo() {
     [t],
   );
 
+  const calendarItems = useMemo<BoardItem[]>(
+    () =>
+      tasks.map((task) => ({
+        id: task.id,
+        title: task.title,
+        date: task.start,
+        tone: task.tone,
+      })),
+    [tasks],
+  );
+
   const photoColumns = useMemo<Column<PhotoRow>[]>(
     () => [
       { id: 'title', header: t('Demo.Data.Photos.Col.Title'), accessor: (r) => r.title },
@@ -217,6 +232,10 @@ export function DataDemo() {
             empty: t('Demo.Data.Timeline.Empty'),
           }}
         />
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Calendar.Title')}</h2>
+        <Calendar items={calendarItems} initial="2026-12-17" locale={locale} />
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Queue.Title')}</h2>
