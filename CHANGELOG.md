@@ -1,5 +1,7 @@
 # Changelog
 
+- New splash screen component (`SplashScreen`) from Card Studio, with a list of loading steps and their state, a progress bar, and a retry hint when the app starts slowly.
+  fr: Nouveau composant d’écran de démarrage (`SplashScreen`) venu de Card Studio, avec la liste des étapes de chargement et leur état, une barre de progression, et un bouton de reprise si le démarrage est lent.
 - 3D demos have display layer buttons: textures, X-ray, wireframe, scene, lights, shadows and ambient occlusion.
   fr: Les démos 3D ont des boutons de couches d’affichage : textures, rayons X, fil de fer, scène, lumières, ombres et occlusion ambiante.
 
