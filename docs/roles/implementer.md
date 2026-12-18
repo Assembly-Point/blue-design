@@ -11,3 +11,6 @@ You build one small APDS improvement. Read `docs/LOOP.md` in `C:\Users\demersa\D
 7. File the merge: `taskq new --kind ship --app <area> --priority 1 --budget 20 --title "merge <slug>" --body "PR <url>, branch agent/<slug>, worktree C:\Users\demersa\Documents\GitHub\apds-<slug>"`.
 8. `taskq done <id> --pr <url> --retro "..."`: what you would do differently, plus `WISH:` lines (tools or docs that would have saved time).
 9. Never push `main`, never `git add -A`, never reset/stash/force-push. Stuck 10 minutes: `taskq fail <id> --reason "..."` and stop. Final reply: three lines.
+
+## Proof gate (added by the orchestrator, 2026-12-18)
+Three PRs in a row (queue panel, group-by, label preview) shipped with "no visual proof" because the component had no demo route. That is not done. Before you file the ship task: the component renders with realistic sample data on a route you can name (add it to an existing demo page or to `scripts/routes.mjs`), you took PNGs at 1280 and 390, light and dark, and you looked at them. Interactions (keyboard, menu, drag) are shown with `shot.mjs` flags (`--key`, `--contextmenu`, `--hover`, `--click-text`, `--eval`). If you cannot get proof after 10 minutes, `taskq fail` with the reason; do not file a ship task.
