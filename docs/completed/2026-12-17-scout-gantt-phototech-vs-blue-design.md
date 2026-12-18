@@ -1,8 +1,8 @@
 ---
-id: 2026-12-17-scout-gantt-phototech-vs-apds
+id: 2026-12-17-scout-gantt-phototech-vs-blue-design
 kind: scout
 app: gantt
-title: Gantt: phototech vs APDS
+title: Gantt: phototech vs Blue Design
 priority: 1
 budget_min: 40
 attempts: 0
@@ -16,13 +16,13 @@ pr:
 completed: 2026-12-17T23:10:24.864Z
 ---
 
-Reference: vvd-photo-metadata Gantt (find it: grep -ril gantt src/vvd_photo/web/static). APDS: packages/data/src/Gantt.tsx, gantt-model.ts, demo apps/site/src/demo/DataDemo.tsx. Compare zoom, drag/resize bars, dependencies, groups, today line, milestones, keyboard, touch, large data, themes.
+Reference: vvd-photo-metadata Gantt (find it: grep -ril gantt src/vvd_photo/web/static). Blue Design: packages/data/src/Gantt.tsx, gantt-model.ts, demo apps/site/src/demo/DataDemo.tsx. Compare zoom, drag/resize bars, dependencies, groups, today line, milestones, keyboard, touch, large data, themes.
 
 ## Log
 
 - 23:10 5 implement tasks filed; writing retro
-- 23:09 APDS shots taken (demo gallery + data route); phototech port 7777 not yet up
-- 23:08 read phototech live pipeline gantt (app.js 5698) + APDS Gantt.tsx/gantt-model.ts; launched phototech launch.bat; shooting APDS demo
+- 23:09 Blue Design shots taken (demo gallery + data route); phototech port 7777 not yet up
+- 23:08 read phototech live pipeline gantt (app.js 5698) + Blue Design Gantt.tsx/gantt-model.ts; launched phototech launch.bat; shooting Blue Design demo
 - 23:07 started: locating reference gantt
 ## Retro
 

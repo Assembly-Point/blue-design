@@ -20,7 +20,7 @@ Reference: `C:\Users\demersa\Documents\GitHub\blue-list\components\gantt\gantt-u
 
 Capability: zoom levels (day, week, month) selected by a segmented control, and ctrl plus wheel zoom that eases between levels. A today marker column with a subtle highlight, and weekends shaded.
 
-APDS files to change: `packages/data/src/Gantt.tsx` (replace fixed `dayWidth` default with a `zoom` prop and an internal zoom state), `packages/data/src/gantt-model.ts` (pure `pxPerDay(zoom)` and `todayIndex(range)`), tests in `gantt-model.test.ts`.
+Blue Design files to change: `packages/data/src/Gantt.tsx` (replace fixed `dayWidth` default with a `zoom` prop and an internal zoom state), `packages/data/src/gantt-model.ts` (pure `pxPerDay(zoom)` and `todayIndex(range)`), tests in `gantt-model.test.ts`.
 
 Acceptance:
 - Unit tests: pxPerDay is monotonic across zoom levels; todayIndex is -1 when today is outside the range.

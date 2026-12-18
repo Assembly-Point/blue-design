@@ -18,7 +18,7 @@ completed: 2026-12-18T00:22:37.892Z
 
 Gap: the paged viewer needs a toolbar: first, previous, next, last, "Page n of N", and an EN/FR switch. Reference: Hexalt-1 src\components\print\RulesV2Toolbar.tsx and RulesV2LocaleToggle.tsx.
 
-APDS to change: the Pager from task 1 (packages/ui/src/Pager.tsx) plus a toolbar part, and the existing LanguageSwitcher in packages/ui/src/LanguageSwitcher.tsx. Strings go in the i18n catalog (packages/i18n or the component's catalog.ts), never hardcoded.
+Blue Design to change: the Pager from task 1 (packages/ui/src/Pager.tsx) plus a toolbar part, and the existing LanguageSwitcher in packages/ui/src/LanguageSwitcher.tsx. Strings go in the i18n catalog (packages/i18n or the component's catalog.ts), never hardcoded.
 
 Acceptance: a test asserts the label text for page 3 of 12 in fr and en (rendered text for given data, not that a button exists). Each button has an icon (non-negotiable). The current page is in the URL as ?page=N (URL state rule). Screenshot at 390 px and 1280 px under tmp/.
 Depends on task 1 landing first.

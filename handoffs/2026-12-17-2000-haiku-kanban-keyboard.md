@@ -5,13 +5,13 @@ Asked: parity task kanban-keyboard (Blue List gap): arrow-key move, right-click 
 Plan
 - [x] moveByKey in board-model.ts, test in board-model.test.ts
 - [x] Kanban.tsx: key move with focus kept, ContextMenu, delete Dialog
-- [x] catalog fr/en keys, @apds/commands dependency in packages/data
+- [x] catalog fr/en keys, @blue-design/commands dependency in packages/data
 - [x] Kanban section on /demo/data (no new route needed)
 - [x] tsc, biome, check.mjs, build, screenshots 1280 and 390 light and dark
 - [ ] PR, ship task
 
 Decisions
-- Reused FloatingMenu and useContextMenu from @apds/commands, not a fork.
+- Reused FloatingMenu and useContextMenu from @blue-design/commands, not a fork.
 - Phone (390) lanes scroll sideways; the tabs layout is task kanban-phone-layout, not this one.
 - Right-click menu and keyboard move were not screenshotted in action (time budget).
 

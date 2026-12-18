@@ -30,4 +30,4 @@ fr: Le diagramme de Gantt affiche une règle de dates au-dessus des barres (une 
 
 ## Retro
 
-Duration: about 35 min; Verified how: vitest packages/data (65 pass), tsc, biome; Wasted time on: npm ci and build (~5 min each), screenshot stuck on onboarding; Faster next time: shot.mjs should set apds.onboarding.v1 in localStorage; Perfect? no; Follow-up: visual check at 1280 and 390.
+Duration: about 35 min; Verified how: vitest packages/data (65 pass), tsc, biome; Wasted time on: npm ci and build (~5 min each), screenshot stuck on onboarding; Faster next time: shot.mjs should set ap.onboarding.v1 in localStorage; Perfect? no; Follow-up: visual check at 1280 and 390.

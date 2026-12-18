@@ -41,7 +41,7 @@ export interface PanelState {
 export const PANEL_LIMITS = { min: 180, max: 440, default: 256, rail: 72 } as const;
 
 const panelKey = registerKey<Partial<PanelState> | null>({
-  key: 'apds.sidepanel.v1.',
+  key: 'ap.sidepanel.v1.',
   version: 1,
   label: 'Side panel layout',
   fallback: null,

@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/33
 completed: 2026-12-17T23:32:22.542Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/33, branch agent/gantt-drag, worktree C:\Users\demersa\Documents\GitHub\apds-gantt-drag
+PR https://github.com/Assembly-Point/apds/pull/33, branch agent/gantt-drag, worktree C:\Users\demersa\Documents\GitHub\blue-design-gantt-drag
 
 ## Log
 

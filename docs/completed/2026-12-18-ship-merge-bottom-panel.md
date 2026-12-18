@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/74
 completed: 2026-12-18T01:15:59.952Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/74, branch agent/bottom-panel, worktree C:\Users\demersa\Documents\GitHub\apds-bottom-panel
+PR https://github.com/Assembly-Point/apds/pull/74, branch agent/bottom-panel, worktree C:\Users\demersa\Documents\GitHub\blue-design-bottom-panel
 
 ## Log
 

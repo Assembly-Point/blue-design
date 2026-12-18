@@ -32,7 +32,7 @@ export function StudioFloor({ y = 0, radius = 12, kind = 'floor', repeat = 6 }: 
     repeat,
   );
   return (
-    <group position={[0, y, 0]} userData={{ apdsKeep: true }}>
+    <group position={[0, y, 0]} userData={{ blueDesignKeep: true }}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[radius, 64]} />
         <meshStandardMaterial

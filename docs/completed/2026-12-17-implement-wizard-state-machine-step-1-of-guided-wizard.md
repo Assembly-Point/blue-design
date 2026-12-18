@@ -16,15 +16,15 @@ pr: https://github.com/Assembly-Point/apds/pull/37
 completed: 2026-12-17T23:25:35.139Z
 ---
 
-# Guided step wizard for APDS (data model first)
+# Guided step wizard for Blue Design (data model first)
 
-Gap: APDS has no step-by-step wizard component. Folding's `wizard.ts` (449 lines) and `wizardgallery.ts` (246) guide a new user from a blank sheet to a finished model, with a gallery of starting points and a status line.
+Gap: Blue Design has no step-by-step wizard component. Folding's `wizard.ts` (449 lines) and `wizardgallery.ts` (246) guide a new user from a blank sheet to a finished model, with a gallery of starting points and a status line.
 
 Reference: `C:\Users\demersa\Documents\GitHub\Folding\v6\src\ui\wizard.ts`, `wizard-status.ts`, `wizardgallery.ts`, `wizard-fields.ts`.
 
 This is a series. This task is step 1 only: the pure state machine.
 
-APDS target: `packages/ui/src/wizardState.ts` and `wizardState.test.ts`.
+Blue Design target: `packages/ui/src/wizardState.ts` and `wizardState.test.ts`.
 
 Acceptance:
 1. next, back, skip, and jump to a completed step work. Jumping forward past an unanswered required step is refused.

@@ -12,7 +12,7 @@ import seed from '../../../../site/roadmap.json';
 import { randomToken } from './crypto';
 import type { SystemEnv } from './env';
 
-export const VOTER_COOKIE = 'apds_voter';
+export const VOTER_COOKIE = 'blue_design_voter';
 export const VOTER_ID = /^[A-Za-z0-9_-]{32}$/;
 export const MAX_VOTES_PER_VOTER = 40;
 export type RoadmapStatusValue = 'todo' | 'doing' | 'done';

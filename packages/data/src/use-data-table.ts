@@ -48,9 +48,9 @@ export interface DataTableProps<T> {
   emptyText?: string;
 }
 
-/** One entry per table id: `apds.table.<id>`. */
+/** One entry per table id: `ap.table.<id>`. */
 const tablePrefs = registerKey<Partial<ColumnPrefs> | null>({
-  key: 'apds.table.',
+  key: 'ap.table.',
   version: 1,
   label: 'Table column layout',
   fallback: null,

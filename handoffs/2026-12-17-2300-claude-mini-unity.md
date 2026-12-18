@@ -2,7 +2,7 @@
 
 ## Asked
 
-Alex (voice request): a "Mini Unity" demo in APDS, reusing Card Studio's 3D scene, hierarchy and inspector. Play starts physics, boxes move and collide, selection works from the scene and from the hierarchy, and the hierarchy and inspector should be reusable components.
+Alex (voice request): a "Mini Unity" demo in Blue Design, reusing Card Studio's 3D scene, hierarchy and inspector. Play starts physics, boxes move and collide, selection works from the scene and from the hierarchy, and the hierarchy and inspector should be reusable components.
 
 ## Plan
 
@@ -21,7 +21,7 @@ Alex (voice request): a "Mini Unity" demo in APDS, reusing Card Studio's 3D scen
 - Card Studio is not in this session's repo scope (only Assembly-Point/apds), so the demo is built fresh. Its logic was not reused.
 - No physics library was added. A small box solver keeps the demo dependency-free and testable.
 - Stop restores the scene from before Play, like Unity: edits made while playing are dropped.
-- The existing @apds/data Inspector is reused as the inspector component. Hierarchy is new.
+- The existing @blue-design/data Inspector is reused as the inspector component. Hierarchy is new.
 
 ## Files touched
 

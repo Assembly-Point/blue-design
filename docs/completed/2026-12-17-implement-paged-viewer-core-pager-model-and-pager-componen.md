@@ -16,11 +16,11 @@ pr: https://github.com/Assembly-Point/apds/pull/50
 completed: 2026-12-17T23:49:40.947Z
 ---
 
-Gap: APDS has no paged document or booklet viewer. Hexalt /rules is the reference (paged, keyboard, page n of N).
+Gap: Blue Design has no paged document or booklet viewer. Hexalt /rules is the reference (paged, keyboard, page n of N).
 
 Reference to port from: C:\Users\demersa\Documents\GitHub\Hexalt-1\src\components\print\RulesV2Client.tsx (state and keyboard), RulesV2Toolbar.tsx (page nav).
 
-APDS to change: new module packages/ui/src/Pager.tsx (or a new small package if ui is too big) plus packages/ui/src/catalog.ts entry. Keep each file under 400 lines.
+Blue Design to change: new module packages/ui/src/Pager.tsx (or a new small package if ui is too big) plus packages/ui/src/catalog.ts entry. Keep each file under 400 lines.
 
 Steps:
 1. Pure model first: packages/ui/src/pager-model.ts with tests in pager-model.test.ts. Functions: clampPage(n, total), next, prev, first, last. Tests assert returned values only.

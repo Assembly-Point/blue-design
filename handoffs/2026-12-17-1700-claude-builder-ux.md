@@ -15,7 +15,7 @@ Connect the builder to the app; then use it and fix what is bad: drops land in t
 
 ## Decisions
 
-- Layers reuse Tree (variant layers) from @apds/data; a flat list is rebuilt into the page tree and committed, so undo covers it.
+- Layers reuse Tree (variant layers) from @blue-design/data; a flat list is rebuilt into the page tree and committed, so undo covers it.
 - The builder imports the shared theme and maps its short token names onto it.
 
 ## Files touched

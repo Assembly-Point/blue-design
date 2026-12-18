@@ -39,7 +39,7 @@ export interface Project {
   version: 1;
   name: string;
   theme: 'light' | 'dark';
-  skin: 'apds' | 'paper' | 'mono';
+  skin: 'blue-design' | 'paper' | 'mono';
   root: BNode[];
 }
 
@@ -61,7 +61,7 @@ export const ProjectSchema: z.ZodType<Project> = z.object({
   version: z.literal(1),
   name: z.string().default('Untitled'),
   theme: z.enum(['light', 'dark']).default('dark'),
-  skin: z.enum(['apds', 'paper', 'mono']).default('apds'),
+  skin: z.enum(['blue-design', 'paper', 'mono']).default('blue-design'),
   root: z.array(NodeSchema).default([]),
 }) as z.ZodType<Project>;
 
@@ -85,7 +85,7 @@ export const emptyProject = (): Project => ({
   version: 1,
   name: 'Untitled',
   theme: 'dark',
-  skin: 'apds',
+  skin: 'blue-design',
   root: [],
 });
 

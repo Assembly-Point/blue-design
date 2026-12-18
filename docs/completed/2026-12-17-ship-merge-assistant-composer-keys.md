@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/40
 completed: 2026-12-17T23:46:03.163Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/40, branch agent/assistant-composer-keys, worktree C:\Users\demersa\Documents\GitHub\apds-assistant-composer-keys
+PR https://github.com/Assembly-Point/apds/pull/40, branch agent/assistant-composer-keys, worktree C:\Users\demersa\Documents\GitHub\blue-design-assistant-composer-keys
 
 ## Log
 

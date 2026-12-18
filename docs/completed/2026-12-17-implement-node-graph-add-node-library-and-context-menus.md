@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/56
 completed: 2026-12-18T00:03:13.365Z
 ---
 
-Series 3/5 for the APDS NodeEditor: add-node library and context menus.
+Series 3/5 for the Blue Design NodeEditor: add-node library and context menus.
 
 Gap: no way to add a node from the editor and no right-click menus. Reference: autosubs-studio.js (libraryItems, addNode, canvasMenu, nodeMenu, edgeMenu, socketMenu, showMenu, insertOnEdge, replaceNode).
 

@@ -8,9 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { Queue } from './taskq-lib.mjs';
 
 // One live queue for every agent: the docs/ folder of the permanent orchestrator worktree
-// (sibling of the main checkout, named apds-parity). Override with APDS_QUEUE.
+// (sibling of the main checkout, named apds-parity). Override with BLUE_DESIGN_QUEUE.
 function queueRoot() {
-  if (process.env.APDS_QUEUE) return process.env.APDS_QUEUE;
+  if (process.env.BLUE_DESIGN_QUEUE) return process.env.BLUE_DESIGN_QUEUE;
   const here = path.dirname(fileURLToPath(import.meta.url));
   const common = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], {
     cwd: here,

@@ -4,7 +4,7 @@
  * Where it lives: apps/builder/src. Opened by the Toolbar and by the Ctrl+Shift+P shortcut in App.tsx.
  * Problem: the canvas is an editor view, not the final page. A designer wants to see the real
  * result, at full size, while still editing in the builder.
- * What it does: opens a named popup (apds-builder-preview) and paints the page into it with
+ * What it does: opens a named popup (blue-design-builder-preview) and paints the page into it with
  * exportHtml. It subscribes to the store, so every edit repaints the popup. Opening it again
  * refocuses the same window rather than creating a second one.
  * Gotcha: browsers block popups that are not opened by a user click, so openPreview returns false
@@ -33,7 +33,7 @@ function paint(p: Project) {
 /** Opens (or refocuses) the live preview popup and keeps it in step with the project. */
 export function openPreview(): boolean {
   if (!popup || popup.closed) {
-    popup = window.open('', 'apds-builder-preview', 'width=1100,height=800');
+    popup = window.open('', 'blue-design-builder-preview', 'width=1100,height=800');
     if (!popup) return false;
   }
   popup.focus();

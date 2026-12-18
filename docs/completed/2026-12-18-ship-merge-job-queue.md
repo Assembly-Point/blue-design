@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/77
 completed: 2026-12-18T01:16:49.636Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/77, branch agent/job-queue, worktree C:/Users/demersa/Documents/GitHub/apds-job-queue. Route: /design/builder, palette entry Panel, variant job-queue-panel. Visual proof not done.
+PR https://github.com/Assembly-Point/apds/pull/77, branch agent/job-queue, worktree C:/Users/demersa/Documents/GitHub/blue-design-job-queue. Route: /design/builder, palette entry Panel, variant job-queue-panel. Visual proof not done.
 
 
 ## HOLD (orchestrator)

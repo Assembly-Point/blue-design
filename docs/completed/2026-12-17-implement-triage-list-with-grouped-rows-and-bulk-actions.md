@@ -16,8 +16,8 @@ pr: https://github.com/Assembly-Point/apds/pull/79
 completed: 2026-12-18T01:06:02.302Z
 ---
 
-Goal: add a grouped triage list to APDS (`packages/data`): rows grouped by a key, each group has a count pill and a per-group action button, plus select-all and shift-click range select.
-Reference: autobots `ui/views/stats.js` and the Overview "Needs attention" block (`ui/views/` overview file). Screenshot: tmp/parity/2026-12-17-scout-autobots-dashboard-vs-apds/ref-home.png.
+Goal: add a grouped triage list to Blue Design (`packages/data`): rows grouped by a key, each group has a count pill and a per-group action button, plus select-all and shift-click range select.
+Reference: autobots `ui/views/stats.js` and the Overview "Needs attention" block (`ui/views/` overview file). Screenshot: tmp/parity/2026-12-17-scout-autobots-dashboard-vs-blue-design/ref-home.png.
 Files to change: packages/data/src/ (new file TriageList.tsx, one component, under 400 lines), export it from packages/data/src/index.ts, add a catalog entry in packages/data/src/catalog.ts.
 Acceptance: unit test (Vitest) that shift-click selects the range and select-all selects all visible rows; group count pill matches the row count; no em dashes; biome clean.
 
@@ -37,7 +37,7 @@ Acceptance: unit test (Vitest) that shift-click selects the range and select-all
 - 00:57 TriageList + test + catalog written; running vitest
 - 00:56 reading grid-selection reuse
 - 00:55 read DataTable, catalog
-- 00:55 worktree created at apds-triage-list
+- 00:55 worktree created at blue-design-triage-list
 ## Retro
 
 Built TriageList on existing grid-selection rules; the time budget was tight (30 min) and the demo route and visual proof took most of it. Would decide the demo route in the brief up front. WISH: a taskq show-route hint or a shot.mjs --scroll-to selector (it needs the aria-label, not the id) would save a retry. WISH: a note that CLAUDE.md wants PNGs sent to the user, with a tool for that.

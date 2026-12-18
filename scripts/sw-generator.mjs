@@ -21,7 +21,7 @@ export function listPrecacheAssets(files) {
 /** Cache name from the build sha, so each deploy gets its own cache and old ones are dropped on activate. */
 export function cacheNameFor(sha) {
   const safe = String(sha || 'dev').replace(/[^A-Za-z0-9._-]/g, '');
-  return `apds-shell-${safe || 'dev'}`;
+  return `blue-design-shell-${safe || 'dev'}`;
 }
 
 /** Returns the source of sw.js for the given precache list and cache name. */
@@ -40,7 +40,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('apds-shell-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('blue-design-shell-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

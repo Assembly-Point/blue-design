@@ -158,10 +158,10 @@ describe('persistence and cross-tab sync', () => {
   it('writes a versioned key and still reads the old bare array', () => {
     const st = mem();
     createNotificationStore({ storage: st }).notify({ title: 'A' });
-    expect(JSON.parse(st.data.get('apds.inbox.v2') ?? '{}').v).toBe(2);
+    expect(JSON.parse(st.data.get('ap.inbox.v2') ?? '{}').v).toBe(2);
     const old = mem();
     old.setItem(
-      'apds.inbox',
+      'ap.inbox',
       JSON.stringify([{ id: 'x', level: 'info', title: 'Old', at: 1, count: 1, read: true }]),
     );
     expect(

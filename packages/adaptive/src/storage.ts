@@ -10,7 +10,7 @@
 import { registerKey } from '@blue-design/core/storage';
 import { DEFAULT_EFFECTS, EFFECT_KEYS, type EffectToggles, MODES, type PerfPref } from './types';
 
-export const STORAGE_KEY = 'apds.adaptive';
+export const STORAGE_KEY = 'ap.adaptive';
 export const STORAGE_VERSION = 1;
 
 // Written by serializeStored (its own envelope), so the registry only needs to know it exists.

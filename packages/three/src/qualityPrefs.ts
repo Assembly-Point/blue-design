@@ -21,7 +21,7 @@ import {
   TIERS,
 } from './quality';
 
-export const PREFS_KEY = 'apds.three.quality';
+export const PREFS_KEY = 'ap.three.quality';
 export const PREFS_VERSION = 1;
 
 // Written by serializePrefs (its own versioned text), read by parseStored; the registry makes it exportable.

@@ -1,6 +1,6 @@
 # Comparison: Gantt (phototech vs Blue Design)
 
-Task: 2026-12-17-scout-gantt-phototech-vs-apds. Scout: scout-5. Date: 2026-12-17.
+Task: 2026-12-17-scout-gantt-phototech-vs-blue-design. Scout: scout-5. Date: 2026-12-17.
 
 ## What the reference is
 
@@ -17,7 +17,7 @@ Reference was NOT shot live: `launch.bat` was started at about 23:10 and port 77
 - `packages/data/src/Gantt.tsx`: one row per task, day columns at fixed `dayWidth` (24 px), bar filled to `progress`, four tones (acc, ok, warn, bad), sticky 180 px label button, `role="img"` bar with percent in aria-label, empty label. Horizontal scroll.
 - `packages/data/src/gantt-model.ts`: `ganttRange`, `ganttBars`, `daysBetween`. Tested in `gantt-model.test.ts`.
 - Demo: `apps/site/src/demo/DataDemo.tsx` line 69 onward (3 tasks). Route `/design/demo/data`.
-- Screenshots: `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\parity\2026-12-17-scout-gantt-phototech-vs-apds\apds-gantt.png` (1280 px), `apds-gantt-m.png` (390 px), `apds-demo-data.png` (demo gallery, welcome dialog covers the page).
+- Screenshots: `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\parity\2026-12-17-scout-gantt-phototech-vs-blue-design\blue-design-gantt.png` (1280 px), `blue-design-gantt-m.png` (390 px), `blue-design-demo-data.png` (demo gallery, welcome dialog covers the page).
 
 ## Table
 
@@ -45,7 +45,7 @@ Blue Design Gantt is not yet at parity for the reference's day-one behaviour: a 
 ## Files
 
 - phototech: `vvd-photo-metadata/src/vvd_photo/web/static/app.js` (5698-5910), `style.css` (5909+)
-- Blue Design: `apds/packages/data/src/Gantt.tsx`, `gantt-model.ts`, `gantt-model.test.ts`, `apps/site/src/demo/DataDemo.tsx`
+- Blue Design: `packages/data/src/Gantt.tsx`, `gantt-model.ts`, `gantt-model.test.ts`, `apps/site/src/demo/DataDemo.tsx`
 
 ## Implement tasks filed
 

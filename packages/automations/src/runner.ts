@@ -34,7 +34,7 @@ export interface Runner {
   testRun(ruleId: string): LogEntry | undefined;
 }
 
-export const AUTOMATION_KEY_PREFIX = 'apds.automations';
+export const AUTOMATION_KEY_PREFIX = 'ap.automations';
 
 let seq = 0;
 const newId = (now: number) => `${now.toString(36)}-${(seq++).toString(36)}`;

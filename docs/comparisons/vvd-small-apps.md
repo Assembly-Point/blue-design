@@ -1,10 +1,10 @@
 # Comparison: vvd-calendrier and vvd-smart-dashboard vs Blue Design
 
-Scout: scout-14, task 2026-12-17-scout-vvd-small-apps-vs-apds. Method: read reference source and READMEs; screenshots of the live reference (villevd.ca/calendrier) and the live Blue Design components page. The vvd apps were NOT launched (launch-app.mjs has no entry for them, and vvd-calendrier needs wrangler plus local D1). Dashboard was compared from README and file list only, no screenshot. Treat its rows as provisional.
+Scout: scout-14, task 2026-12-17-scout-vvd-small-apps-vs-blue-design. Method: read reference source and READMEs; screenshots of the live reference (villevd.ca/calendrier) and the live Blue Design components page. The vvd apps were NOT launched (launch-app.mjs has no entry for them, and vvd-calendrier needs wrangler plus local D1). Dashboard was compared from README and file list only, no screenshot. Treat its rows as provisional.
 
 Screenshots:
-- Reference: `tmp/parity/2026-12-17-scout-vvd-small-apps-vs-apds/ref-calendrier.png` (feed view, live)
-- Blue Design: `tmp/parity/2026-12-17-scout-vvd-small-apps-vs-apds/apds-components.png` (components page; the page logged one 401 console error)
+- Reference: `tmp/parity/2026-12-17-scout-vvd-small-apps-vs-blue-design/ref-calendrier.png` (feed view, live)
+- Blue Design: `tmp/parity/2026-12-17-scout-vvd-small-apps-vs-blue-design/blue-design-components.png` (components page; the page logged one 401 console error)
 
 ## vvd-calendrier (public/calendar.js, public/calendar.css, public/graph.js, public/sheet-view.js)
 

@@ -76,4 +76,4 @@ Date: 2026-12-17.
 7. 404 labels and Vetos: fixed (English labels, header; Demo, Builder, Vetos kept because they are real routes).
 8. Queued item stays pending after Online: not reproduced (watchOnline flushes on reconnect; QA 04 saw it sync in about 3 s). Deferred.
 9. 3D slow first load: deferred (lazy chunk; size now follows the container).
-10. Theme differs between pages: not reproduced (shared apds:theme key, other testers share the origin).
+10. Theme differs between pages: not reproduced (shared ap:theme key, other testers share the origin).

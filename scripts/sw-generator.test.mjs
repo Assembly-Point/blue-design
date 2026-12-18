@@ -25,20 +25,20 @@ describe('listPrecacheAssets', () => {
 
 describe('cacheNameFor', () => {
   it('names the cache after the build sha and strips unsafe characters', () => {
-    expect(cacheNameFor('a1b2c3d')).toBe('apds-shell-a1b2c3d');
-    expect(cacheNameFor('a/b c')).toBe('apds-shell-abc');
-    expect(cacheNameFor('')).toBe('apds-shell-dev');
+    expect(cacheNameFor('a1b2c3d')).toBe('blue-design-shell-a1b2c3d');
+    expect(cacheNameFor('a/b c')).toBe('blue-design-shell-abc');
+    expect(cacheNameFor('')).toBe('blue-design-shell-dev');
   });
 });
 
 describe('buildServiceWorker', () => {
   const src = buildServiceWorker({
     assets: ['/design/', '/design/index.html'],
-    cacheName: 'apds-shell-x',
+    cacheName: 'blue-design-shell-x',
   });
 
   it('embeds the cache name and precache list', () => {
-    expect(src).toContain('const CACHE = "apds-shell-x";');
+    expect(src).toContain('const CACHE = "blue-design-shell-x";');
     expect(src).toContain('const SHELL = ["/design/","/design/index.html"];');
   });
 

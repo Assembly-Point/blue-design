@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/57
 completed: 2026-12-18T00:28:14.597Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/57, branch agent/photo-grid-cards, worktree C:/Users/demersa/Documents/GitHub/apds-photo-grid-cards
+PR https://github.com/Assembly-Point/apds/pull/57, branch agent/photo-grid-cards, worktree C:/Users/demersa/Documents/GitHub/blue-design-photo-grid-cards
 
 ## Log
 

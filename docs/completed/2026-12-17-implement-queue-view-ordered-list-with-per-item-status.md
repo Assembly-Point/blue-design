@@ -16,10 +16,10 @@ pr: https://github.com/Assembly-Point/apds/pull/55
 completed: 2026-12-18T00:02:54.945Z
 ---
 
-# Queue view: ordered work list with per-item status (APDS)
+# Queue view: ordered work list with per-item status (Blue Design)
 
 Reference: vvd-photo-metadata `src/vvd_photo/web/static/app.js` queue tab (pipeline items with status, `pipelineHasOpenSpan`, waiting and finished splits, lines 5990 to 6012).
-Gap: APDS has no queue component. The Gantt in `packages/data/src/Gantt.tsx` is planning, not a live queue.
+Gap: Blue Design has no queue component. The Gantt in `packages/data/src/Gantt.tsx` is planning, not a live queue.
 
 Do: add `packages/data/src/Queue.tsx` (list of items with status badge, progress, reorder by drag, cancel action with confirm, and waiting or finished sections). Model in `packages/data/src/queue-model.ts`, tests in `queue-model.test.ts`.
 

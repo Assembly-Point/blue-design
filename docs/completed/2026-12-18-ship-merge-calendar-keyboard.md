@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/81
 completed: 2026-12-18T01:33:09.834Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/81, branch agent/calendar-keyboard, worktree C:\Users\demersa\Documents\GitHub\apds-calendar-impl35. Route /design/demo/data (Calendar section). Proof in tmp/parity/calendar-impl35.
+PR https://github.com/Assembly-Point/apds/pull/81, branch agent/calendar-keyboard, worktree C:\Users\demersa\Documents\GitHub\blue-design-calendar-impl35. Route /design/demo/data (Calendar section). Proof in tmp/parity/calendar-impl35.
 
 ## Log
 

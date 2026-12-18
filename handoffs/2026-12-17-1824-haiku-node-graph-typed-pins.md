@@ -2,7 +2,7 @@
 
 ## Asked
 
-Parity loop task 1/5 for the APDS NodeEditor (gap vs vvd-photo-metadata Auto Subs studio): add typed pins, groups and validation to the pure graph model. Task id 2026-12-17-implement-node-graph-typed-pins-groups-validation-model.
+Parity loop task 1/5 for the Blue Design NodeEditor (gap vs vvd-photo-metadata Auto Subs studio): add typed pins, groups and validation to the pure graph model. Task id 2026-12-17-implement-node-graph-typed-pins-groups-validation-model.
 
 ## Plan
 

@@ -12,7 +12,7 @@
  */
 import { localAdapter, type StorageAdapter } from '@blue-design/core/storage';
 
-export const HISTORY_KEY = 'apds:history:v1';
+export const HISTORY_KEY = 'ap:history:v1';
 export const HISTORY_TYPES = ['settings', 'content', 'restore'] as const;
 export type HistoryType = (typeof HISTORY_TYPES)[number];
 

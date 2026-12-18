@@ -29,7 +29,7 @@ export type ImportErrorCode = 'json' | 'graph' | 'name';
 export type ImportResult =
   { ok: true; workflow: Workflow } | { ok: false; errors: ImportErrorCode[] };
 
-export const WORKFLOW_STORAGE_KEY = 'apds.graph.workflows';
+export const WORKFLOW_STORAGE_KEY = 'ap.graph.workflows';
 
 const KINDS = ['source', 'process', 'output'];
 

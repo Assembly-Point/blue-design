@@ -5,7 +5,7 @@ Task: 2026-12-18-scout-re-scout-node-editor-live-design-demo-graph-vs-a (scout-1
 Screenshots in `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\parity\2026-12-18-scout-re-scout-node-editor-live-design-demo-graph-vs-a\`:
 
 - ref: `ref-autosubs-1280-light.png`, `ref-autosubs-1280-dark.png`, `ref-autosubs-390-light.png` (nav menu open at 390), `ref-autosubs-390-dark.png`
-- Blue Design: `apds-1280-light.png`, `apds-1280-dark.png`, `apds-390-light.png`, `apds-390-dark.png`
+- Blue Design: `blue-design-1280-light.png`, `blue-design-1280-dark.png`, `blue-design-390-light.png`, `blue-design-390-dark.png`
 
 Reference route: `http://127.0.0.1:7777/autosubs` (Video et audio > Sous-titres auto, group "media" in `vvd-photo-metadata/src/vvd_photo/web/static/index.html`, studio in `autosubs-studio.js`).
 Blue Design route: `https://alderoberge.com/design/demo/graph` (sample in `packages/charts/src/demos/componentDemos.tsx:278`, component `packages/charts/src/NodeEditor.tsx` 394 lines, `NodeMinimap.tsx`, `graphModel.ts`, `zoom.ts`).

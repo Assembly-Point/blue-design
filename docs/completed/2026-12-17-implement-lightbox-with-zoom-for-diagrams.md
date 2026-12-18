@@ -18,7 +18,7 @@ completed: 2026-12-18T01:15:55.836Z
 
 Gap: no diagram lightbox. Hexalt opens rules diagrams full-screen with pinch zoom and Escape to close. Reference: Hexalt-1 src\components\print\RulesDiagrams.tsx and src\app\rules\rules-diagram-lightbox.css.
 
-APDS to change: new packages/ui/src/Lightbox.tsx built on the existing Dialog (packages/ui/src/Dialog.tsx), with its footer prop for the close action (close button far from the right edge, primary action last). Backdrop uses the useBackdrop slider.
+Blue Design to change: new packages/ui/src/Lightbox.tsx built on the existing Dialog (packages/ui/src/Dialog.tsx), with its footer prop for the close action (close button far from the right edge, primary action last). Backdrop uses the useBackdrop slider.
 
 Steps:
 1. Zoom model with tests first (packages/ui/src/zoom-model.ts): clamp 0.25 to 5, step, reset on double-click.

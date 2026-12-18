@@ -9,7 +9,7 @@ describe('splitMath', () => {
   });
 
   it('versions the storage key per split id', () => {
-    expect(splitKey('urls')).toBe('apds.split.v1.urls');
+    expect(splitKey('urls')).toBe('ap.split.v1.urls');
   });
 
   it('steps by 2 points, or 10 with Shift, and stays inside the limits', () => {

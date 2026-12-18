@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/56
 completed: 2026-12-18T00:20:36.623Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/56, branch agent/node-graph-menus, worktree C:\Users\demersa\Documents\GitHub\apds-node-graph-menus. Route to screenshot: component gallery, Nodes variant (not located yet).
+PR https://github.com/Assembly-Point/apds/pull/56, branch agent/node-graph-menus, worktree C:\Users\demersa\Documents\GitHub\blue-design-node-graph-menus. Route to screenshot: component gallery, Nodes variant (not located yet).
 
 ## Log
 

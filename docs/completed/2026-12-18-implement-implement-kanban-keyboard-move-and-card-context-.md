@@ -18,13 +18,13 @@ completed: 2026-12-18T00:57:56.894Z
 
 # Implement: Kanban keyboard move and card context menu
 
-Gap (high): Blue List kanban lets you move a card between columns by drag, by keyboard and from a right-click menu. APDS `packages/data/src/Kanban.tsx` (185 lines) has none of the keyboard or menu paths.
+Gap (high): Blue List kanban lets you move a card between columns by drag, by keyboard and from a right-click menu. Blue Design `packages/data/src/Kanban.tsx` (185 lines) has none of the keyboard or menu paths.
 
 Reference to port from (read only):
 - `C:\Users\demersa\Documents\GitHub\blue-list\components\kanban\kanban-ui-move.js` (keydown move)
 - `C:\Users\demersa\Documents\GitHub\blue-list\components\kanban\kanban-ui-smart.js` (contextmenu, keydown)
 
-APDS files to change: `packages/data/src/Kanban.tsx`, its test file next to it, and the existing `ContextMenu` from `packages/commands/src/ContextMenu.tsx` (reuse, do not fork).
+Blue Design files to change: `packages/data/src/Kanban.tsx`, its test file next to it, and the existing `ContextMenu` from `packages/commands/src/ContextMenu.tsx` (reuse, do not fork).
 
 Acceptance:
 1. Focused card: Arrow Left/Right moves it to the adjacent column, Arrow Up/Down moves it within the column; focus follows the card. Test asserts the resulting column order for given data (not the markup).

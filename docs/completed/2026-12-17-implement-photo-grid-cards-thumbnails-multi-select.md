@@ -17,7 +17,7 @@ completed: 2026-12-18T00:12:39.512Z
 ---
 
 # Photo grid cards (thumbnails, multi-select, status dot)
-Reference: `ref-galerie.png` (phototech Galerie), `app.js` grid code. APDS: `packages/data/src/CardGrid.tsx` (80 lines).
+Reference: `ref-galerie.png` (phototech Galerie), `app.js` grid code. Blue Design: `packages/data/src/CardGrid.tsx` (80 lines).
 Goal: CardGrid shows an image thumbnail, title, caption line, duration or count badge, status dot, and supports multi-select (click, Ctrl/Shift click, Ctrl+A) with a selection count.
 Files: packages/data/src/CardGrid.tsx, a new packages/data/src/card-selection.ts (pure model), tests next to them.
 Acceptance: unit test for select, range select and toggle returns the right ids (no DOM); demo page /design/demo/data shows the grid with thumbnails; screenshot at 390 px and 1280 px in tmp/.

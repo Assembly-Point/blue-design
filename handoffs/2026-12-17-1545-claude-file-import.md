@@ -14,7 +14,7 @@ Drag and drop, import files, etc. as reusable logic: full page or one area, file
 
 ## Decisions
 
-- Lives in packages/ui/src/files, exported from @apds/ui.
+- Lives in packages/ui/src/files, exported from @blue-design/ui.
 - Link mode never reads or converts the file (object URL only). Conversion failure keeps the original and sets convertError.
 - No default labels in FileDropZone: callers pass translated text.
 

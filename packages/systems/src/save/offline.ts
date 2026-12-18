@@ -10,13 +10,13 @@
  * flush() re-sends everything still pending and returns how many were confirmed, so the app can call it
  * when the connection returns.
  * Gotcha: the pending index and the documents live in the same storage as the other saves, under the
- * apds:pending: prefix, so clearing that prefix also clears the queue.
+ * ap:pending: prefix, so clearing that prefix also clears the queue.
  */
 import type { KeyValueStore } from './adapters';
 import type { SaveDoc, SaveTarget } from './types';
 
-const PENDING_PREFIX = 'apds:pending:';
-const INDEX_KEY = 'apds:pending:index';
+const PENDING_PREFIX = 'ap:pending:';
+const INDEX_KEY = 'ap:pending:index';
 
 function readIndex(store: KeyValueStore): string[] {
   const raw = store.getItem(INDEX_KEY);

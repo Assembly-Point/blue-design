@@ -10,7 +10,7 @@
  */
 
 import { registerKey } from '@blue-design/core/storage';
-export const RECENT_KEY = 'apds:palette-recent';
+export const RECENT_KEY = 'ap:palette-recent';
 export const RECENT_MAX = 8;
 
 const recentKey = registerKey<unknown>({

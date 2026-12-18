@@ -12,7 +12,7 @@ Flag in the URL, toggle top right: mark the app semi stable and do not hot reloa
 
 ## Decisions
 
-- `?stable=1` / `?stable=0` in the URL wins; otherwise last choice kept in localStorage (`apds-stable`), because the router drops query params on navigation.
+- `?stable=1` / `?stable=0` in the URL wins; otherwise last choice kept in localStorage (`blue-design-stable`), because the router drops query params on navigation.
 - Implemented by wrapping the HMR WebSocket (subprotocol `vite-hmr`): update, full-reload, prune, error and the reconnect-reload are held while stable. Applies live, no reload needed to toggle.
 - Pill is vanilla DOM in a shadow root injected by the plugin, so no app code or CSS is touched.
 - Going Live with changes waiting reloads once; with a broken build waiting it does not (use Refresh).

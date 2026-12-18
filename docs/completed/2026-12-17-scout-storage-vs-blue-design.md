@@ -1,8 +1,8 @@
 ---
-id: 2026-12-17-scout-storage-vs-apds
+id: 2026-12-17-scout-storage-vs-blue-design
 kind: scout
 app: storage
-title: Storage vs APDS
+title: Storage vs Blue Design
 priority: 2
 budget_min: 40
 attempts: 0
@@ -16,12 +16,12 @@ pr:
 completed: 2026-12-17T23:27:14.260Z
 ---
 
-Reference: storage (launch.bat, 8731). Inventory tables, labels, print agent UI. Compare with APDS.
+Reference: storage (launch.bat, 8731). Inventory tables, labels, print agent UI. Compare with Blue Design.
 
 ## Log
 
 - 23:27 comparison + 3 tasks filed
-- 23:26 APDS demo shots done, writing comparison
+- 23:26 Blue Design demo shots done, writing comparison
 - 23:26 storage at /storage/ shots ok
 - 23:25 ref home 1280/390/dark shot
 - 23:25 storage launch attempted

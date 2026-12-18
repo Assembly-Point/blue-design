@@ -66,7 +66,7 @@ export function ProgressDemo() {
         <LanguageSwitcher variant="toggle" />
       </div>
 
-      <section className="flex flex-col gap-3 rounded-apds border border-line p-5">
+      <section className="flex flex-col gap-3 rounded-blue-design border border-line p-5">
         <Progress
           label={t('Site.Demo.Progress.Run.Label')}
           value={value}

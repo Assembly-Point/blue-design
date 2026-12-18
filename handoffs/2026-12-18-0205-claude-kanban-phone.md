@@ -1,6 +1,6 @@
 # Kanban phone layout (snap lanes, tab strip, card menu)
 
-Asked: parity task kanban-phone (APDS Kanban at 390 px like Blue List). Worktree agent/kanban-phone, agent impl-48.
+Asked: parity task kanban-phone (Blue Design Kanban at 390 px like Blue List). Worktree agent/kanban-phone, agent impl-48.
 
 ## Plan
 - [x] nearestLane helper + test (board-model.ts)

@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/82
 completed: 2026-12-18T01:31:39.707Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/82, branch agent/compact-icon-only, worktree C:\Users\demersa\Documents\GitHub\apds-compact-icon-only. Route /design/demo/graph. Also covers node-graph-phone-canvas-renders-empty-at-390px. Proof PNGs in that worktree tmp/after-*.png.
+PR https://github.com/Assembly-Point/apds/pull/82, branch agent/compact-icon-only, worktree C:\Users\demersa\Documents\GitHub\blue-design-compact-icon-only. Route /design/demo/graph. Also covers node-graph-phone-canvas-renders-empty-at-390px. Proof PNGs in that worktree tmp/after-*.png.
 
 ## Log
 

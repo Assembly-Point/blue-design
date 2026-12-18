@@ -1,8 +1,8 @@
 ---
-id: 2026-12-17-scout-chess-vs-apds
+id: 2026-12-17-scout-chess-vs-blue-design
 kind: scout
 app: chess
-title: Chess vs APDS
+title: Chess vs Blue Design
 priority: 3
 budget_min: 40
 attempts: 1
@@ -16,14 +16,14 @@ pr:
 completed: 2026-12-18T00:10:33.062Z
 ---
 
-Reference: Chess (start-chess.bat, 5187). Board, camera, tabs. Compare with APDS.
+Reference: Chess (start-chess.bat, 5187). Board, camera, tabs. Compare with Blue Design.
 
 ## Log
 
 - 00:10 comparison written, 3 implement tasks filed; stopping chess
-- 00:09 APDS demo shots taken; writing comparison
-- 00:09 APDS components shot ok; grepping webcam/board/tabs sources
-- 00:09 ref shots: home, World, More (Log/Assistant partial). now APDS side
+- 00:09 Blue Design demo shots taken; writing comparison
+- 00:09 Blue Design components shot ok; grepping webcam/board/tabs sources
+- 00:09 ref shots: home, World, More (Log/Assistant partial). now Blue Design side
 - 00:07 home shot ok (AudioContext dialog is headless artifact); capturing tabs
 - 00:07 home shot was splash only; retry with longer wait
 - 00:06 home shot done; reading Chess source structure
@@ -35,4 +35,4 @@ Reference: Chess (start-chess.bat, 5187). Board, camera, tabs. Compare with APDS
 - 23:59 claimed; reading Chess README and launch-app.mjs
 ## Retro
 
-Did: launched Chess via launch-app.mjs (up in 62s, no npm install needed), 3 screenshots + APDS components/demo, comparison docs/comparisons/chess.md, 3 implement tasks. Not done: ref Log and Assistant tabs (shot.mjs --click-text misses tabs), phone and dark captures, vvd-misc. Would do differently: use --wait 12000 from the start (splash hides the UI at 1s), and make a per-tab script instead of click-text. Boot dialog AudioContext closed is a headless artifact or a real boot error, not verified. WISH: shot.mjs --tabs-by-role option (click by role tab + name) and a --wait-for selector flag
+Did: launched Chess via launch-app.mjs (up in 62s, no npm install needed), 3 screenshots + Blue Design components/demo, comparison docs/comparisons/chess.md, 3 implement tasks. Not done: ref Log and Assistant tabs (shot.mjs --click-text misses tabs), phone and dark captures, vvd-misc. Would do differently: use --wait 12000 from the start (splash hides the UI at 1s), and make a per-tab script instead of click-text. Boot dialog AudioContext closed is a headless artifact or a real boot error, not verified. WISH: shot.mjs --tabs-by-role option (click by role tab + name) and a --wait-for selector flag

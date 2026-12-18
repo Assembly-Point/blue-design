@@ -20,7 +20,7 @@ Asked: finish partials "App shell: New version available banner" and "App shell:
 
 - packages/shell/src/build-live.ts, build-live.test.ts, NewBuildBanner.tsx, LiveBuild.tsx, index.ts
 - apps/site/src/Layout.tsx, apps/demo/src/Layout.tsx, apps/builder/src/App.tsx, apps/builder/src/Toolbar.tsx
-- apps/demo/package.json, apps/builder/package.json (dependency @apds/shell; lockfile needs npm install)
+- apps/demo/package.json, apps/builder/package.json (dependency @blue-design/shell; lockfile needs npm install)
 - CHANGELOG.md
 
 ## Retro

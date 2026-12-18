@@ -16,7 +16,7 @@ pr:
 completed: 2026-12-18T01:04:51.697Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/71, branch agent/node-editor-chrome, worktree C:\Users\demersa\Documents\GitHub\apds-node-editor-chrome
+PR https://github.com/Assembly-Point/apds/pull/71, branch agent/node-editor-chrome, worktree C:\Users\demersa\Documents\GitHub\blue-design-node-editor-chrome
 
 ## Log
 

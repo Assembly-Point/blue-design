@@ -1,6 +1,6 @@
 # Blue Design verification report
 
-Verifier: claude, 2026-12-17. Snapshot: `origin/main` at `97aac6e` plus my format fix `2c24e02`, built and tested in worktree `apds-verify` (junctioned `node_modules`, own `@blue-design` links). Live site checked through the in-app browser (curl is blocked by a Cloudflare challenge). Live `version.json` was `99d0d04` (built 22:23Z), so **the live site is behind `main`** (see G1).
+Verifier: claude, 2026-12-17. Snapshot: `origin/main` at `97aac6e` plus my format fix `2c24e02`, built and tested in worktree `blue-design-verify` (junctioned `node_modules`, own `@blue-design` links). Live site checked through the in-app browser (curl is blocked by a Cloudflare challenge). Live `version.json` was `99d0d04` (built 22:23Z), so **the live site is behind `main`** (see G1).
 
 Verdict words: Done = seen working or proven by a test that asserts the outcome; Partial = exists but incomplete or not wired into the live pages; Missing; Not checked = I could not exercise it.
 

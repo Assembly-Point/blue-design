@@ -16,10 +16,10 @@ pr: https://github.com/Assembly-Point/apds/pull/46
 completed: 2026-12-17T23:43:36.517Z
 ---
 
-# Photo grid with multi-select and keyboard (APDS)
+# Photo grid with multi-select and keyboard (Blue Design)
 
 Reference: vvd-photo-metadata `src/vvd_photo/web/static/app.js` (tree list and thumbnail list, lines 9829 to 10120) and `style.css`.
-Gap: APDS has no thumbnail grid component. `packages/data/src/CardGrid.tsx` is the nearest.
+Gap: Blue Design has no thumbnail grid component. `packages/data/src/CardGrid.tsx` is the nearest.
 
 Do: extend `packages/data/src/CardGrid.tsx` with an optional selection mode: click, shift-click range, ctrl-click toggle, arrow-key focus, Enter to open, and a selection count in `TableToolbar`. Pure selection logic goes in a new `packages/data/src/grid-selection.ts` with tests in `grid-selection.test.ts`.
 

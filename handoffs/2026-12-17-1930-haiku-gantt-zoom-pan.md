@@ -4,7 +4,7 @@ Agent: impl-20 (haiku). Branch: agent/gantt-zoom-pan.
 
 ## Asked
 
-Gantt in @apds/data: wheel and pinch zoom anchored on the pointer, drag pan from empty space, zoom in / zoom out / fit buttons, as in vvd-calendrier.
+Gantt in @blue-design/data: wheel and pinch zoom anchored on the pointer, drag pan from empty space, zoom in / zoom out / fit buttons, as in vvd-calendrier.
 
 ## Plan
 

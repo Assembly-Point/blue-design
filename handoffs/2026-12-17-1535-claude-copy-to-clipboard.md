@@ -6,13 +6,13 @@ Add "Copy to clipboard" logic to the app that can be reused.
 
 ## Plan
 
-- [x] `copyText` (async API, execCommand fallback) and `useCopy` hook in @apds/ui
+- [x] `copyText` (async API, execCommand fallback) and `useCopy` hook in @blue-design/ui
 - [x] Test copyText
 - [x] Switch Vetos Summary and shell DebugLog to it
 
 ## Decisions
 
-- Lives in packages/ui (shell and vetos already depend on it). packages/feedback ErrorBlock has its own copy and no @apds/ui dependency: left as is.
+- Lives in packages/ui (shell and vetos already depend on it). packages/feedback ErrorBlock has its own copy and no @blue-design/ui dependency: left as is.
 - No changelog line: developer helper, nothing new visible.
 
 ## Files touched

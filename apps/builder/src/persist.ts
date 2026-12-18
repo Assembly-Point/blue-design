@@ -5,7 +5,7 @@
  * Problem: a designer can spend an hour on a page. A reload or a crash must not lose it, and
  * this must work offline, with no server.
  * What it does: stores the project as one JSON string under the key "current" in the browser's
- * IndexedDB (database apds-builder). loadProject reads it back and runs it through parseProject,
+ * IndexedDB (database blue-design-builder). loadProject reads it back and runs it through parseProject,
  * so a corrupt or old save is rejected rather than loaded.
  * Gotcha: the save is per browser profile, not per account. A page built on one computer does not
  * follow the designer to another one; use Export JSON to move it.
@@ -13,7 +13,7 @@
 import { registerDatabase } from '@blue-design/core/storage';
 import { type Project, parseProject } from './model';
 
-const DB = 'apds-builder';
+const DB = 'blue-design-builder';
 const STORE = 'projects';
 const KEY = 'current';
 

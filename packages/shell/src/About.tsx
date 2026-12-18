@@ -142,11 +142,11 @@ export interface Notice {
 /** Licenses page: the Blue Design licence, then third-party notices. */
 export function Licenses({
   notices,
-  apdsLicense,
+  blueDesignLicense,
 }: {
   notices: readonly Notice[];
   /** SPDX id from the repo LICENSE file. Not guessed here. */
-  apdsLicense?: string;
+  blueDesignLicense?: string;
 }) {
   const t = useT();
   return (
@@ -156,7 +156,7 @@ export function Licenses({
         {t('Menu.Settings.About.Licenses.Title')}
       </h3>
       <Row icon={<Scale size={16} />} label={t('Menu.Settings.About.Licenses.BlueDesign.Label')}>
-        <strong>{apdsLicense ?? t('Menu.Settings.About.Licenses.Unset')}</strong>
+        <strong>{blueDesignLicense ?? t('Menu.Settings.About.Licenses.Unset')}</strong>
       </Row>
       <h4 className="aps-h">{t('Menu.Settings.About.Licenses.ThirdParty.Title')}</h4>
       {notices.map((n) => (

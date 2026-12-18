@@ -2,7 +2,7 @@
 
 ## Asked
 
-Alex (via the APDS project): make the app feel fast. Skeleton loading instead of blank screens, keep content during refreshes, presets for page, list, card, table, text and avatar, a gallery page, EN and FR strings. Check vvd-photo-metadata and storage for how they do it (not reachable from this session: GitHub access here is limited to assembly-point/apds).
+Alex (via the Blue Design project): make the app feel fast. Skeleton loading instead of blank screens, keep content during refreshes, presets for page, list, card, table, text and avatar, a gallery page, EN and FR strings. Check vvd-photo-metadata and storage for how they do it (not reachable from this session: GitHub access here is limited to assembly-point/apds).
 
 ## Plan
 

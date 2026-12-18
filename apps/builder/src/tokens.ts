@@ -3,7 +3,7 @@
  *
  * Where it lives: apps/builder/src. The Canvas, the live preview and the exported HTML all read
  * from here, so a page looks the same in all three places.
- * Problem: a designer picks a theme (light or dark) and a skin (apds, paper, mono), and every
+ * Problem: a designer picks a theme (light or dark) and a skin (blue-design, paper, mono), and every
  * element must follow. Keeping one copy of each colour stops the three outputs drifting apart.
  * What it does: PALETTES holds the values for each skin and theme. tokenVars() returns them as CSS
  * variables for the Canvas, tokenStylesheet() writes a full stylesheet for an export, and
@@ -12,13 +12,13 @@
  * from packages/ui, so do not style the builder UI from here.
  */
 export type Theme = 'light' | 'dark';
-export type Skin = 'apds' | 'paper' | 'mono';
-export const SKINS: Skin[] = ['apds', 'paper', 'mono'];
+export type Skin = 'blue-design' | 'paper' | 'mono';
+export const SKINS: Skin[] = ['blue-design', 'paper', 'mono'];
 
 type Palette = Record<string, string>;
 
 const PALETTES: Record<Skin, Record<Theme, Palette>> = {
-  apds: {
+  'blue-design': {
     dark: {
       bg: '#0d1117',
       panel: '#151b23',

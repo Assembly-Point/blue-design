@@ -23,7 +23,7 @@ Real gaps: builder and vetos had no og image/url/twitter meta; no matrix; 404 no
 
 - [x] Requirement matrix in `site/roadmap.json` (package, demoRoute, testFile, or exempt) + gate in `scripts/check-requirements.mjs`
 - [x] og/twitter meta on every app (builder, vetos fixed) and scrollbar-token check, in the same gate
-- [x] Smart 404 in `@apds/shell` (SmartNotFound, suggestRoutes + test); sign-in button, session hooks and Security page already existed
+- [x] Smart 404 in `@blue-design/shell` (SmartNotFound, suggestRoutes + test); sign-in button, session hooks and Security page already existed
 - [x] Unfinished items stay "next/later" in the roadmap; no inert control added
 ## Done when
 

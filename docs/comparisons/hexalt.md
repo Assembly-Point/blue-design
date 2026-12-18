@@ -1,8 +1,8 @@
-# Hexalt vs Blue Design (scout 2026-12-17-scout-hexalt-vs-apds)
+# Hexalt vs Blue Design (scout 2026-12-17-scout-hexalt-vs-blue-design)
 
 Reference: `C:\Users\demersa\Documents\GitHub\Hexalt-1` (Next.js, port 3000, up during scout). The /rules manual is the strongest reusable piece: a paged rules booklet, not a game UI (the /play 3D table is WebGL and timed out in headless shots, so it is not compared).
 
-Screenshots: `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\parity\2026-12-17-scout-hexalt-vs-apds\` (ref-home.png, ref-home-m.png, ref-home-dark.png, apds-home.png, apds-home-m.png). ref-play.png missing: /play timed out.
+Screenshots: `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\parity\2026-12-17-scout-hexalt-vs-blue-design\` (ref-home.png, ref-home-m.png, ref-home-dark.png, blue-design-home.png, blue-design-home-m.png). ref-play.png missing: /play timed out.
 
 Reference shows a 404 on a resource on every page load (harmless, but noted). The Blue Design mobile shot hit `ERR_INSUFFICIENT_RESOURCES` and "Failed to fetch" on load: Blue Design live site is not stable under headless mobile load.
 

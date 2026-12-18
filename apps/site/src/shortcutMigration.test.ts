@@ -10,13 +10,13 @@ import {
 afterEach(() => setDefaultAdapter(undefined));
 
 describe('shortcut storage migration', () => {
-  it('moves the old apds:shortcuts map into the default profile key, once', () => {
+  it('moves the old ap:shortcuts map into the default profile key, once', () => {
     const store = memoryAdapter({ 'apds:shortcuts': JSON.stringify({ palette: 'Ctrl+J' }) });
     setDefaultAdapter(store);
     migrateLegacyShortcuts();
     expect(getShortcut('palette')).toBe('Ctrl+J');
     expect(store.getItem('apds:shortcuts')).toBeNull();
-    expect(JSON.parse(store.getItem('apds:shortcuts:default') ?? '{}').bindings).toEqual({
+    expect(JSON.parse(store.getItem('ap:shortcuts:default') ?? '{}').bindings).toEqual({
       palette: 'Ctrl+J',
     });
 
@@ -30,11 +30,11 @@ describe('shortcut storage migration', () => {
     const current = JSON.stringify({ updatedAt: 9, bindings: { palette: 'Ctrl+B' } });
     const store = memoryAdapter({
       'apds:shortcuts': JSON.stringify({ palette: 'Ctrl+J' }),
-      'apds:shortcuts:default': current,
+      'ap:shortcuts:default': current,
     });
     setDefaultAdapter(store);
     migrateLegacyShortcuts();
-    expect(store.getItem('apds:shortcuts:default')).toBe(current);
+    expect(store.getItem('ap:shortcuts:default')).toBe(current);
     expect(store.getItem('apds:shortcuts')).toBeNull();
   });
 

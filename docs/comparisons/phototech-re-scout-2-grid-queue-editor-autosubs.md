@@ -11,7 +11,7 @@ Folder: `tmp/parity/2026-12-17-scout-phototech-live-re-scout-grid-queue-editor-a
 - `ref-editor.png`: reconnect dialog "Orville met plus de temps que prevu a repondre" with last server activity and GPU/VRAM/CPU/RAM bars (a real state, not a mock).
 - `ref-autosubs.png`: Auto Subs node editor (Sous-titres standard, 12 noeuds, minimap, Lancer, Problemes 1, Execution, Logs, Revue humaine, A verifier, AI workflow assistant).
 - `ref-avance.png`: Avance submenu.
-- Blue Design: `apds-data.png`, `apds-data-phone.png` (https://alderoberge.com/design/demo/data, Timeline with Day/Week/Month and date ruler, mind map, document editor). The demo prints 401 on one resource.
+- Blue Design: `blue-design-data.png`, `blue-design-data-phone.png` (https://alderoberge.com/design/demo/data, Timeline with Day/Week/Month and date ruler, mind map, document editor). The demo prints 401 on one resource.
 
 ## Reference code (vvd-photo-metadata, read only)
 - `src/vvd_photo/web/static/index.html` lines 228 to 264: nav tabs. `tab-queue` is the Taches item under Avance.

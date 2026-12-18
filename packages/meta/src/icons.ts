@@ -15,7 +15,7 @@
 
 export const ICON_BASE = '/design';
 
-/** Brand colours of the mark: the blue of apds-mark.svg and the mint accent. */
+/** Brand colours of the mark: the blue of blue-design-mark.svg and the mint accent. */
 export const ICON_COLORS = { disc: '#1d3f9a', dot: '#7CF2C4', mono: '#1d3f9a' } as const;
 
 export type IconKind = 'tab' | 'square' | 'maskable' | 'mono';

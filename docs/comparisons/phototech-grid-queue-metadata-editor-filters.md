@@ -3,7 +3,7 @@ Task: 2026-12-17-scout-phototech-grid-queue-metadata-editor-filters. Scout: scou
 
 ## Status of the evidence
 - Reference live: http://127.0.0.1:7777/ answers (UP), but the app stays on its boot screen ("Téléchargement de la voix", 2 % of 262.9 Mo). Tab buttons (`[data-tab="tab-search|review|queue"]`) are not clickable from the boot state, and every full-page or 30 s screenshot timed out. Only `ref-home.png` (boot screen), `ref-home-dark.png` and `ref-home-phone.png` exist in `tmp/parity/2026-12-17-scout-phototech-grid-queue-metadata-editor-filters/`. The grid, queue, editor and filter screens were NOT seen live. Re-scout needs the voice download finished or skipped before these screens are shot.
-- Blue Design live: https://alderoberge.com/design/demo/data renders. Screenshots `apds-data.png`, `apds-data-phone.png`, `apds-data-dark.png` in the same folder. The page shows 401 console errors (demo data resource), not fatal.
+- Blue Design live: https://alderoberge.com/design/demo/data renders. Screenshots `blue-design-data.png`, `blue-design-data-phone.png`, `blue-design-data-dark.png` in the same folder. The page shows 401 console errors (demo data resource), not fatal.
 - Code evidence is from the reference source (read only).
 
 ## Reference (vvd-photo-metadata, `src/vvd_photo/web/static/`)
@@ -16,7 +16,7 @@ Task: 2026-12-17-scout-phototech-grid-queue-metadata-editor-filters. Scout: scou
 
 ## Blue Design (packages/data, packages/ui)
 - `packages/data/src/DataTable.tsx` (145 lines): `TableToolbar`, sticky `thead`, `SortHeader` per column, `aria-sort`, resize via `table.resize`, drag reorder via `table.reorder`, `useVirtual` row windowing (`ROW_H` 36), empty state text.
-- `packages/data/src/table-parts.tsx` (340 lines): `SortHeader` (pointer resize, drag payload `text/apds-col`), `ColumnMenu` to show, hide and reorder, `SearchBox`, `IconButton`.
+- `packages/data/src/table-parts.tsx` (340 lines): `SortHeader` (pointer resize, drag payload `text/blue-design-col`), `ColumnMenu` to show, hide and reorder, `SearchBox`, `IconButton`.
 - `packages/data/src/use-data-table.ts` (173 lines): table state (sort, prefs, order, resize).
 - `packages/data/src/Gantt.tsx`, `CardGrid.tsx`, `Tree.tsx`, `Inspector.tsx`, `Kanban.tsx`, `SheetTable.tsx` also exist. There is no photo grid, queue view or metadata editor component. No image/face region component.
 - Demo `apps/site/src/demo/DataDemo.tsx`, route `/design/demo/data`: a 3-row Gantt (no date ruler, no today marker), a 3-node mind map, and an empty document editor.

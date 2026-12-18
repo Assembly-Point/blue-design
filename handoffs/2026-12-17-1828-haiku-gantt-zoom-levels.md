@@ -39,4 +39,4 @@ WISH: a single `taskq` or helper that runs npm ci and reports completion to the 
 
 ## Log
 
-- 1828 worktree ../apds-gantt-zoom-levels created on agent/gantt-zoom-levels
+- 1828 worktree ../blue-design-gantt-zoom-levels created on agent/gantt-zoom-levels

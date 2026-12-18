@@ -61,7 +61,7 @@ export function useBackToClose(open: boolean, onClose: () => void): void {
   close.current = onClose;
   useEffect(() => {
     if (!open) return;
-    const marker = { apdsOverlay: Math.random() };
+    const marker = { blueDesignOverlay: Math.random() };
     history.pushState(marker, '');
     let poppedByBack = false;
     const onPop = () => {
@@ -71,7 +71,8 @@ export function useBackToClose(open: boolean, onClose: () => void): void {
     window.addEventListener('popstate', onPop);
     return () => {
       window.removeEventListener('popstate', onPop);
-      if (!poppedByBack && history.state?.apdsOverlay === marker.apdsOverlay) history.back();
+      if (!poppedByBack && history.state?.blueDesignOverlay === marker.blueDesignOverlay)
+        history.back();
     };
   }, [open]);
 }

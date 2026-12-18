@@ -10,11 +10,11 @@ Direct `localStorage` in `commands/shortcuts.ts`, `commands/variants.ts`, `data/
 
 ## Plan
 
-- [x] Move `loadVersioned/saveVersioned/removeKey` into `@apds/core` as `storage` with an adapter interface (localStorage, IndexedDB, memory for tests) (21d75e5, 44969be; shell re-exports)
+- [x] Move `loadVersioned/saveVersioned/removeKey` into `@blue-design/core` as `storage` with an adapter interface (localStorage, IndexedDB, memory for tests) (21d75e5, 44969be; shell re-exports)
 - [x] Every key registered through `registerKey({ key, version, schema (Zod), migrate, exportable, label })`; no raw `localStorage` anywhere (add a Biome/lint rule or check script) (6ce274f, 133db7b, 65911bd, 44969be, 5c13d06: `scripts/check-storage.mjs` in `npm run check`)
 - [x] Export-all and delete-all in `shell/data-ops.ts` iterate the registry, so new keys are covered automatically (44969be, test `data-ops.registry.test.ts`)
 - [x] Handle quota errors, private mode, and cross-tab updates (`storage` event) in one place (21d75e5: `adapters.ts`, `events.ts`)
-- [~] Use IndexedDB for anything large (documents, history); keep localStorage for small prefs only (registry and `idbKeyValue()` exist, builder database registered; nothing yet moved off localStorage: the offline sync copy `apds:<name>` and `apds:save:` documents still live there, tracked in OPEN)
+- [~] Use IndexedDB for anything large (documents, history); keep localStorage for small prefs only (registry and `idbKeyValue()` exist, builder database registered; nothing yet moved off localStorage: the offline sync copy `ap:<name>` and `ap:save:` documents still live there, tracked in OPEN)
 ## Done when
 
 `grep -rn "localStorage\." packages apps` returns only the adapter; test proves export/delete cover a newly registered key.

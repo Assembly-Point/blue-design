@@ -15,7 +15,7 @@ French mode (?lang=fr) still shows English in the Comparisons demos and apps/sit
 
 ## Decisions
 
-- Kept English on purpose: Ant/Chakra/shadcn variant names (Primary, Default, Dashed, Text, Solid, Outline, Ghost, Secondary, Danger, Destructive), "OK" in the Ant modal, library names in headings, "APDS", "MUI (Material UI)".
+- Kept English on purpose: Ant/Chakra/shadcn variant names (Primary, Default, Dashed, Text, Solid, Outline, Ghost, Secondary, Danger, Destructive), "OK" in the Ant modal, library names in headings, "Blue Design", "MUI (Material UI)".
 - Sample data kept in code: customer names (Acme Inc...), plan names (Team, Enterprise, Starter), file names. Weekdays, months, traffic sources, roles are translated.
 - Dynamic keys typed with ComparisonKey (catalog.comparisons.ts) so t() stays checked at compile time.
 - Confirm sheet word is localized (supprimer / delete): typed confirmation matches the language.

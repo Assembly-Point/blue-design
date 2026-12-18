@@ -63,7 +63,7 @@ export function SettingsRoute() {
       onLang={setLocale}
       about={about}
       shortcuts={[{ action: t('Demo.Settings.Shortcuts.Palette.Label'), keys: 'Ctrl+K' }]}
-      wipe={{ databases: ['apds'], localKeyPrefixes: ['apds:'] }}
+      wipe={{ databases: ['blue-design'], localKeyPrefixes: ['ap:'] }}
       extra={{
         profile: <ProfileSettings />,
         shortcuts: <ShortcutSettings />,

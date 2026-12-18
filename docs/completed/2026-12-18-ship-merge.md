@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/72
 completed: 2026-12-18T01:09:54.981Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/72, branch agent/usable-canvas-on-phones, worktree C:\Users\demersa\Documents\GitHub\apds-usable-canvas-on-phones (node editor usable canvas at 390 px). Route /design/demo/graph.
+PR https://github.com/Assembly-Point/apds/pull/72, branch agent/usable-canvas-on-phones, worktree C:\Users\demersa\Documents\GitHub\blue-design-usable-canvas-on-phones (node editor usable canvas at 390 px). Route /design/demo/graph.
 
 ## Log
 

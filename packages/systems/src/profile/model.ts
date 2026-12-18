@@ -75,7 +75,7 @@ export interface ProfileData {
   preferences: Preferences;
 }
 
-export const PROFILE_KEY = 'apds:profile';
+export const PROFILE_KEY = 'ap:profile';
 const KEY = PROFILE_KEY;
 
 export function loadProfile(store: KeyValueStore, fallback: Profile): ProfileData {

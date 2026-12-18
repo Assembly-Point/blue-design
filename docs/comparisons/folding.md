@@ -1,15 +1,15 @@
 # Folding (Card Studio, v6) vs Blue Design
 
-Scouted by scout-2 on 2026-12-17, task `2026-12-17-scout-folding-vs-apds`.
+Scouted by scout-2 on 2026-12-17, task `2026-12-17-scout-folding-vs-blue-design`.
 Reference: `C:\Users\demersa\Documents\GitHub\Folding\v6` (dev on 5173, build v6.2615).
 Blue Design: https://alderoberge.com/design/ and `/design/demo`, source `packages/*`.
 
 ## Screenshots
-- Reference light: `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\parity\2026-12-17-scout-folding-vs-apds\ref-home.png`
+- Reference light: `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\parity\2026-12-17-scout-folding-vs-blue-design\ref-home.png`
 - Reference mobile: `...\ref-home-mobile.png`
 - Reference dark: `...\ref-home-dark.png`
-- Blue Design components demo: `...\apds-demo.png`
-- Blue Design demo mobile: `...\apds-demo-mobile.png`
+- Blue Design components demo: `...\blue-design-demo.png`
+- Blue Design demo mobile: `...\blue-design-demo-mobile.png`
 
 Observed on Folding: 3D card viewport with a build toolbar (Boîte, Extruder, Porte, Découpe), a hierarchy panel, an inspector with sliders and number fields, a chat/assistant tab, a "Nouveautés" dialog with a full changelog, an undo/redo pair, a bottom timeline with fold slider. Console errors: 0.
 

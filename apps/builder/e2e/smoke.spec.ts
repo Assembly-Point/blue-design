@@ -14,7 +14,7 @@ import { expect, test } from '@playwright/test';
 
 test('drag a button onto the canvas and export it as HTML', async ({ page }) => {
   await page.goto('/design/builder/');
-  await page.evaluate(() => indexedDB.deleteDatabase('apds-builder'));
+  await page.evaluate(() => indexedDB.deleteDatabase('blue-design-builder'));
   await page.reload();
 
   await page.getByTestId('palette-button').dragTo(page.getByTestId('canvas'), {

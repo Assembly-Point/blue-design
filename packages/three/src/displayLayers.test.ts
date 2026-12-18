@@ -37,7 +37,7 @@ describe('display layers', () => {
 
   it('keeps backdrop objects and their children through layer switches', () => {
     const backdrop = new Group();
-    backdrop.userData = { apdsKeep: true };
+    backdrop.userData = { blueDesignKeep: true };
     const floorMesh = new Mesh();
     backdrop.add(floorMesh);
     const model = new Mesh();

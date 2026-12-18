@@ -1,6 +1,6 @@
 # Chess (Chess XP) vs Blue Design
 
-Scout: scout-13, task 2026-12-17-scout-chess-vs-apds. Reference: `C:\Users\demersa\Documents\GitHub\Chess`, launched with `node scripts\launch-app.mjs chess` (vite dev, 5187, stopped after the scout). Screenshots: `tmp\parity\2026-12-17-scout-chess-vs-apds\`.
+Scout: scout-13, task 2026-12-17-scout-chess-vs-blue-design. Reference: `C:\Users\demersa\Documents\GitHub\Chess`, launched with `node scripts\launch-app.mjs chess` (vite dev, 5187, stopped after the scout). Screenshots: `tmp\parity\2026-12-17-scout-chess-vs-blue-design\`.
 
 Coverage: ref home (Game tab with a modal error), ref World and More tabs at 1280 wide. Not done: ref Log and Assistant tabs (click-text missed in shot.mjs), phone width, dark mode, empty vs loaded states, settings. Blue Design: components catalog, demo page at 1280 (not the webcam or tabs section), no phone or dark check. This is a partial scout.
 
@@ -25,8 +25,8 @@ Note: the headless browser raises `AudioContext is closed` on the Chess home, sh
 
 ## Screenshots
 
-- Reference: `tmp\parity\2026-12-17-scout-chess-vs-apds\ref-home.png` (AudioContext dialog over the Game tab), `ref-tab-World.png`, `ref-tab-More.png` (Performance and Settings menu).
-- Blue Design: `tmp\parity\2026-12-17-scout-chess-vs-apds\apds-components.png`, `apds-demo.png` (components demo, not the chess-like widgets).
+- Reference: `tmp\parity\2026-12-17-scout-chess-vs-blue-design\ref-home.png` (AudioContext dialog over the Game tab), `ref-tab-World.png`, `ref-tab-More.png` (Performance and Settings menu).
+- Blue Design: `tmp\parity\2026-12-17-scout-chess-vs-blue-design\blue-design-components.png`, `blue-design-demo.png` (components demo, not the chess-like widgets).
 
 ## File paths
 

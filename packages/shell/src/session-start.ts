@@ -7,7 +7,7 @@
  */
 import { sessionAdapter } from '@blue-design/core/storage';
 
-const STARTED_KEY = 'apds.shell.started';
+const STARTED_KEY = 'ap.shell.started';
 
 /** True when this tab has already shown the app once in this session. */
 export function isWarmStart(): boolean {

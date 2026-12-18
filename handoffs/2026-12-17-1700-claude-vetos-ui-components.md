@@ -1,4 +1,4 @@
-# Vetos uses @apds/ui, resizable side panel, Ctrl+K, changelog
+# Vetos uses @blue-design/ui, resizable side panel, Ctrl+K, changelog
 
 ## Asked
 
@@ -6,8 +6,8 @@ Make vetos use the design system UI components; resizable left panel; working Ct
 
 ## Plan
 
-- [x] Button (tabs, chips, side items, search) and SplitPane (side panel, id vetos-side) from @apds/ui
-- [x] Ctrl+K: SpotlightPalette from @apds/commands, own state, window capture so the palette variants in the gallery do not open too
+- [x] Button (tabs, chips, side items, search) and SplitPane (side panel, id vetos-side) from @blue-design/ui
+- [x] Ctrl+K: SpotlightPalette from @blue-design/commands, own state, window capture so the palette variants in the gallery do not open too
 - [x] Changelog view (?view=changelog) renders CHANGELOG.md in the chosen language
 
 ## Decisions

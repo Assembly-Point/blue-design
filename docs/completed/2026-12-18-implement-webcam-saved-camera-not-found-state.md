@@ -18,9 +18,9 @@ completed: 2026-12-18T00:18:45.654Z
 
 # Webcam: saved camera not found state
 
-Reference: Chess XP input panel shows "Saved camera (not found)" in the device field when the remembered camera is gone, and "Starting the camera..." while it starts. Screenshot: tmp\parity\2026-12-17-scout-chess-vs-apds\ref-tab-More.png.
+Reference: Chess XP input panel shows "Saved camera (not found)" in the device field when the remembered camera is gone, and "Starting the camera..." while it starts. Screenshot: tmp\parity\2026-12-17-scout-chess-vs-blue-design\ref-tab-More.png.
 
-APDS: `packages/ui/src/Webcam.tsx` (157 lines). Lists devices and starts with the chosen `deviceId`; no state for a saved device that is missing.
+Blue Design: `packages/ui/src/Webcam.tsx` (157 lines). Lists devices and starts with the chosen `deviceId`; no state for a saved device that is missing.
 
 Do:
 1. In `packages/ui/src/Webcam.tsx`, when a remembered `deviceId` is not in the device list, show the select with a labelled "not found" option and a hint line, and fall back to the default camera on start. Add an i18n key pair (fr and en) in the existing Ui.Webcam.* block.

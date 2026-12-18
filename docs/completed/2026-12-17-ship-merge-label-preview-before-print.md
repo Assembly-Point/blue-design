@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/52
 completed: 2026-12-18T00:09:02.247Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/52, branch agent/label-preview-before-print, worktree C:\Users\demersa\Documents\GitHub\apds-label-preview-before-print. Route: none (LabelPreview is in the systems variants gallery list, no demo route yet; screenshot not taken).
+PR https://github.com/Assembly-Point/apds/pull/52, branch agent/label-preview-before-print, worktree C:\Users\demersa\Documents\GitHub\blue-design-label-preview-before-print. Route: none (LabelPreview is in the systems variants gallery list, no demo route yet; screenshot not taken).
 
 ## Log
 

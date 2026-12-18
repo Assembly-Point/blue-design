@@ -16,7 +16,7 @@ pr:
 completed: 2026-12-17T23:42:07.637Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/37, branch agent/wizard-state, worktree C:\Users\demersa\Documents\GitHub\apds-wizard-state
+PR https://github.com/Assembly-Point/apds/pull/37, branch agent/wizard-state, worktree C:\Users\demersa\Documents\GitHub\blue-design-wizard-state
 
 ## Log
 

@@ -14,7 +14,7 @@
 
 import { localAdapter, registerKey } from '@blue-design/core/storage';
 
-export const TIMESCALE_KEY = 'apds:timescale';
+export const TIMESCALE_KEY = 'ap:timescale';
 registerKey({
   key: TIMESCALE_KEY,
   version: 1,

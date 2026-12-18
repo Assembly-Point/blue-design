@@ -1,6 +1,6 @@
 /** Pure helpers for SplitPane: size clamping, storage key and keyboard steps. */
 
-export const splitKey = (id: string) => `apds.split.v1.${id}`;
+export const splitKey = (id: string) => `ap.split.v1.${id}`;
 
 export const clampSize = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 

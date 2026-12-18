@@ -1,8 +1,8 @@
 ---
-id: 2026-12-17-scout-blue-list-whole-app-vs-apds
+id: 2026-12-17-scout-blue-list-whole-app-vs-blue-design
 kind: scout
 app: blue-list
-title: Blue List: whole app vs APDS
+title: Blue List: whole app vs Blue Design
 priority: 1
 budget_min: 40
 attempts: 0
@@ -16,7 +16,7 @@ pr:
 completed: 2026-12-17T23:14:12.950Z
 ---
 
-Reference: blue-list (launch.bat, https://localhost:8443). Compare lists, drag and drop, assistant, backup, automations, settings, sync, mobile. Map each Blue List screen to the APDS component that would replace it.
+Reference: blue-list (launch.bat, https://localhost:8443). Compare lists, drag and drop, assistant, backup, automations, settings, sync, mobile. Map each Blue List screen to the Blue Design component that would replace it.
 
 ## Log
 

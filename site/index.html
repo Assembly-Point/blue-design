@@ -55,15 +55,15 @@ h2{margin:36px 0 10px;font-size:20px}
 const I={circle:'<circle cx="8" cy="8" r="6" fill="currentColor"/>',square:'<rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor"/>',tri:'<path d="M8 2l6.5 12h-13z" fill="currentColor"/>',home:'<path d="M8 1l7 6h-2v7H3V7H1z" fill="currentColor"/>',list:'<path d="M2 3h12v2H2zm0 4h12v2H2zm0 4h8v2H2z" fill="currentColor"/>',pulse:'<path d="M1 8h3l2-5 3 10 2-5h4" fill="none" stroke="currentColor" stroke-width="1.6"/>',heart:'<path d="M8 14S1 9.5 1 5.5A3.5 3.5 0 018 4a3.5 3.5 0 017 1.5C15 9.5 8 14 8 14z" fill="currentColor"/>'};
 const T={en:{philosophy:'Philosophy',elements:'Elements',components:'Components',systems:'Systems',roadmap:'Roadmap',status:'Status',wiki:'Wiki'},fr:{philosophy:'Philosophie',elements:'Éléments',components:'Composants',systems:'Systèmes',roadmap:'Feuille de route',status:'État',wiki:'Wiki'}};
 const NAV=[['philosophy','heart'],['elements','circle'],['components','square'],['systems','tri'],['-'],['roadmap','list'],['status','pulse']];
-let lang=localStorage.apdsLang||(navigator.language||'en').slice(0,2)==='fr'?'fr':'en';if(localStorage.apdsLang)lang=localStorage.apdsLang;
-const root=document.documentElement;root.dataset.theme=localStorage.apdsTheme||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');
+let lang=localStorage.blueDesignLang||(navigator.language||'en').slice(0,2)==='fr'?'fr':'en';if(localStorage.blueDesignLang)lang=localStorage.blueDesignLang;
+const root=document.documentElement;root.dataset.theme=localStorage.blueDesignTheme||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');
 const $=s=>document.querySelector(s);
 const ic=n=>`<svg viewBox="0 0 16 16">${I[n]}</svg>`;
 const L=(en,fr)=>lang==='fr'?fr:en;
 const page=()=>location.hash.slice(1)||'philosophy';
 function nav(){const p=page();$('#nav').innerHTML=`<div class="brand"><i></i>Blue Design</div>`+NAV.map(([k,i])=>k==='-'?'<small>'+L('Project','Projet')+'</small>':`<a href="#${k}" class="${p===k?'on':''}">${ic(i)}${T[lang][k]}</a>`).join('')+`<div class="tools"><button id="th">◐ ${L('Theme','Thème')}</button><button id="lg">${lang==='fr'?'EN':'FR'}</button></div>`;
-$('#th').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.apdsTheme=root.dataset.theme};
-$('#lg').onclick=()=>{lang=lang==='fr'?'en':'fr';localStorage.apdsLang=lang;render()};
+$('#th').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.blueDesignTheme=root.dataset.theme};
+$('#lg').onclick=()=>{lang=lang==='fr'?'en':'fr';localStorage.blueDesignLang=lang;render()};
 document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'))}
 const card=(s,h,p)=>`<div class="card"><div class="shape ${s}">${s==='txt'?'Aa':''}</div><h3>${h}</h3><p>${p}</p></div>`;
 const P={

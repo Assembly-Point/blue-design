@@ -16,13 +16,13 @@ pr: https://github.com/Assembly-Point/apds/pull/31
 completed: 2026-12-17T23:17:59.349Z
 ---
 
-# Colour picker component for APDS (port from Folding)
+# Colour picker component for Blue Design (port from Folding)
 
-Gap: APDS has no colour picker. Folding users edit every colour through a popover (see docs/comparisons/folding.md).
+Gap: Blue Design has no colour picker. Folding users edit every colour through a popover (see docs/comparisons/folding.md).
 
 Reference to port from: `C:\Users\demersa\Documents\GitHub\Folding\v6\src\ui\colorpicker-popover.ts` and `colorpicker-maths.ts` (HSV/hex maths, normaliseHex, palette suggestions, recent colours per key, Escape closes only the picker).
 
-APDS target:
+Blue Design target:
 - `packages/ui/src/ColorPicker.tsx` (new, small file) and `packages/ui/src/colorMaths.ts` (pure maths).
 - Export from `packages/ui/src/index.ts` and add a demo entry in `packages/ui/src/catalog.ts`.
 - Use the existing `Input`, `Slider`, `Popover` style from `packages/ui`. No new dependency.

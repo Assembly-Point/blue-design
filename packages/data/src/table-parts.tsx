@@ -76,10 +76,10 @@ export function SortHeader<T>({
         active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : sortable ? 'none' : undefined
       }
       draggable={draggable}
-      onDragStart={(e) => e.dataTransfer.setData('text/apds-col', col.id)}
+      onDragStart={(e) => e.dataTransfer.setData('text/blue-design-col', col.id)}
       onDragOver={(e) => draggable && e.preventDefault()}
       onDrop={(e) => {
-        const from = e.dataTransfer.getData('text/apds-col');
+        const from = e.dataTransfer.getData('text/blue-design-col');
         if (from && from !== col.id) onDropOn?.(from);
       }}
       style={{ width, minWidth: width, position: 'relative' }}

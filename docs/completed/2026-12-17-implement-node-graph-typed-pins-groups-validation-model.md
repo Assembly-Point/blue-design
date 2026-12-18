@@ -16,9 +16,9 @@ pr: https://github.com/Assembly-Point/apds/pull/36
 completed: 2026-12-17T23:25:28.144Z
 ---
 
-Series 1/5 for the APDS NodeEditor (parity with Auto Subs studio).
+Series 1/5 for the Blue Design NodeEditor (parity with Auto Subs studio).
 
-Gap: APDS graph model has no typed pins, no groups, no validation issues. Reference: vvd-photo-metadata src/vvd_photo/web/static/autosubs-studio.js (portDef, wireError, canConnect, validateNow, issuePorts, groupSelection, groupRect).
+Gap: Blue Design graph model has no typed pins, no groups, no validation issues. Reference: vvd-photo-metadata src/vvd_photo/web/static/autosubs-studio.js (portDef, wireError, canConnect, validateNow, issuePorts, groupSelection, groupRect).
 
 Do: extend packages/charts/src/graphModel.ts (pure, no DOM) with
 - pin types (string id) and a connect check that returns a reason when the types do not match (reuse wouldCycle and connect),

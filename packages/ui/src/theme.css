@@ -1,33 +1,10 @@
 /* Blue Design theme for Tailwind apps. Import after tailwindcss: @import "@blue-design/ui/theme.css";
    The colours, radii, motion and fonts live in @blue-design/tokens (--ap-*); this file only maps them to
-   Tailwind classes (bg-panel, text-mute, border-line, text-acc ...) and keeps the deprecated aliases. */
+   Tailwind classes (bg-panel, text-mute, border-line, text-acc ...). */
 @import "@blue-design/tokens/tokens.css";
 @import "@blue-design/tokens/skins.css";
 @import "./spinners.css";
 @import "./skeleton.css";
-
-/* apds-alias:start
-   DEPRECATED: the --apds-* names are aliases of --ap-* and will be removed on 2027-03-01.
-   Do not use them in new code; scripts/check-tokens.mjs fails on any use outside this block. */
-:root {
-  --apds-bg: var(--ap-bg);
-  --apds-panel: var(--ap-surface);
-  --apds-line: var(--ap-border);
-  --apds-fg: var(--ap-text);
-  --apds-mute: var(--ap-text-muted);
-  --apds-acc: var(--ap-accent);
-  --apds-acc-fg: var(--ap-accent-text);
-  --apds-acc-solid: var(--ap-accent-solid);
-  --apds-ok: var(--ap-ok);
-  --apds-warn: var(--ap-warn);
-  --apds-bad: var(--ap-danger);
-  --apds-radius: var(--ap-radius-md);
-  --apds-radius-sm: var(--ap-radius-sm);
-  --apds-ease: var(--ap-ease);
-  --apds-fast: var(--ap-dur-fast);
-  --apds-normal: var(--ap-dur);
-}
-/* apds-alias:end */
 
 @theme inline {
   --color-bg: var(--ap-bg);

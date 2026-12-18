@@ -64,7 +64,7 @@ export function WizardDemo() {
       </div>
       <p className="m-0 text-sm text-mute">{t('Site.Demo.Wizard.Intro')}</p>
       {finished ? (
-        <div className="flex flex-col gap-3 rounded-apds border border-line p-6">
+        <div className="flex flex-col gap-3 rounded-blue-design border border-line p-6">
           <p className="m-0 flex items-center gap-2 font-semibold">
             <Check className="size-4 text-acc" aria-hidden="true" />
             {t('Site.Demo.Wizard.Done')}

@@ -2,7 +2,7 @@
  * shortcutStore.ts: keyboard shortcuts the person can rebind, saved in the browser.
  *
  * Context: each action has a default binding ("Ctrl+K"); a saved binding wins, and reset removes it.
- * Saved under the apds: prefix, so Settings > Data wipes it with the rest.
+ * Saved under the ap: prefix, so Settings > Data wipes it with the rest.
  * Gotcha: matchesShortcut reads the store at call time, so a global listener never re-subscribes.
  * Ctrl and Cmd are the same key here (Cmd+K on a Mac), so one binding works on every system.
  */
@@ -14,7 +14,7 @@ export type ShortcutAction = 'palette';
 export const SHORTCUT_DEFAULTS: Record<ShortcutAction, string> = { palette: 'Ctrl+K' };
 export const SHORTCUT_ACTIONS = Object.keys(SHORTCUT_DEFAULTS) as ShortcutAction[];
 
-const KEY_PREFIX = 'apds:shortcuts:';
+const KEY_PREFIX = 'ap:shortcuts:';
 const MODIFIER_KEYS = new Set(['Control', 'Shift', 'Alt', 'Meta']);
 
 type Saved = Partial<Record<ShortcutAction, string>>;
@@ -47,7 +47,7 @@ const LEGACY_KEY = 'apds:shortcuts';
 const DEFAULT_PROFILE = 'default';
 
 /**
- * Moves the pre-profile map (one key, apds:shortcuts) into the default profile's key, once.
+ * Moves the pre-profile map (one key, ap:shortcuts) into the default profile's key, once.
  * Old data has no change time, so it counts as a local change (updatedAt 1) and syncs out.
  * The legacy key is removed either way, so a second run does nothing.
  */

@@ -6,8 +6,8 @@
 
 ## Plan
 
-- [x] `.apds-glass-surface` shared glass look; Dialog and Dropdown use it
-- [x] Pearl focus halo in magic.css (unlayered, wins over Tailwind outlines); Input wrapper `.apds-field`
+- [x] `.blue-design-glass-surface` shared glass look; Dialog and Dropdown use it
+- [x] Pearl focus halo in magic.css (unlayered, wins over Tailwind outlines); Input wrapper `.blue-design-field`
 - [x] Magic page demo and "Built" status
 
 ## Decisions

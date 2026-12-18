@@ -18,7 +18,7 @@ completed: 2026-12-18T00:55:56.414Z
 
 # Gantt phone layout (390 px)
 
-Gap: at 390 px the APDS Gantt (`packages/data/src/Gantt.tsx`, LABEL_W 180, fixed dayWidth 24) crops the timeline with no scroll cue, and the ruler and bars run past the edge. Live: https://alderoberge.com/design/demo/data at 390 wide. Screenshot: docs/comparisons/gantt-rescout.md (apds-390-light.png).
+Gap: at 390 px the Blue Design Gantt (`packages/data/src/Gantt.tsx`, LABEL_W 180, fixed dayWidth 24) crops the timeline with no scroll cue, and the ruler and bars run past the edge. Live: https://alderoberge.com/design/demo/data at 390 wide. Screenshot: docs/comparisons/gantt-rescout.md (blue-design-390-light.png).
 
 Change ONLY packages/data/src/Gantt.tsx (+ gantt-model.ts if needed):
 - below 600 px: each task row stacks its title above its bar (row height 44 px, touch-friendly), so no horizontal scroll is needed for the label.

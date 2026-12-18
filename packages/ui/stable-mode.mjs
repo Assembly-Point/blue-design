@@ -6,7 +6,7 @@
 
 // biome-ignore lint/complexity/noUselessStringRaw: keeps the injected script's backslashes literal
 const CLIENT = String.raw`(() => {
-  const KEY = 'apds-stable';
+  const KEY = 'blue-design-stable';
   const read = () => {
     const q = new URLSearchParams(location.search).get('stable');
     if (q === '1' || q === '0') return q === '1';
@@ -58,7 +58,7 @@ const CLIENT = String.raw`(() => {
 
   const mount = () => {
     const host = document.createElement('div');
-    host.id = 'apds-stable-mode';
+    host.id = 'blue-design-stable-mode';
     host.style.cssText = 'position:fixed;top:8px;right:8px;z-index:2147483000;';
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' +
@@ -97,7 +97,7 @@ const CLIENT = String.raw`(() => {
 
 export function stableMode() {
   return {
-    name: 'apds-stable-mode',
+    name: 'blue-design-stable-mode',
     apply: 'serve',
     transformIndexHtml() {
       return [{ tag: 'script', children: CLIENT, injectTo: 'head-prepend' }];

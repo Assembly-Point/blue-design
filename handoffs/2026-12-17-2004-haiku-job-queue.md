@@ -1,6 +1,6 @@
 # Job queue panel: stats, pause, stop, retry
 ## Asked
-Task 2026-12-17-implement-job-queue-panel-stats-pause-stop-retry (impl-31). Reuse Queue from @apds/data.
+Task 2026-12-17-implement-job-queue-panel-stats-pause-stop-retry (impl-31). Reuse Queue from @blue-design/data.
 
 ## Plan
 - [x] job-model.ts (counts, percent, status priority, rate) + tests

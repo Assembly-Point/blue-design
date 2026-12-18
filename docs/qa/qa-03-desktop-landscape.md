@@ -16,7 +16,7 @@ judgement of layout was made. No code was edited, nothing deployed.
 2. **medium, small** - Theme flipped to light with no click on the toggle.
    Page: /design/ then /design/demo/. Steps: load /design/ (dark), open the
    Ctrl+K palette, type "dark", press Escape, then go to /design/demo/.
-   Expected: theme stays dark. Saw: localStorage `apds:theme` = light and the
+   Expected: theme stays dark. Saw: localStorage `ap:theme` = light and the
    toggle read "Switch to dark theme". Could not reproduce the exact trigger.
    Suspect the typed text reached a page shortcut. Clicking the toggle works
    and persists (dark, rgb(13,17,23)).

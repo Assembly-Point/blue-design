@@ -29,5 +29,5 @@ Glass style blurs the panels behind it (see CHANGELOG.md).
 ## Retro
 
 - Verified how: build, generated CSS contains backdrop-blur-[var(--ap-blur)], computed backdrop-filter is blur(18px) with adaptive blur forced on, screenshots light and dark.
-- Wasted time on: headless browser auto-selects economy mode, which turns blur off. Force it with localStorage apds.adaptive.
+- Wasted time on: headless browser auto-selects economy mode, which turns blur off. Force it with localStorage ap.adaptive.
 - Perfect? yes

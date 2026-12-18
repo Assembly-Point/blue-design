@@ -16,7 +16,7 @@ pr:
 completed: 2026-12-18T01:31:37.789Z
 ---
 
-Route /design/demo/lightbox. PR #80 https://github.com/Assembly-Point/apds/pull/80, branch agent/lightbox-zoom, worktree C:\Users\demersa\Documents\GitHub\apds-lightbox-zoom
+Route /design/demo/lightbox. PR #80 https://github.com/Assembly-Point/apds/pull/80, branch agent/lightbox-zoom, worktree C:\Users\demersa\Documents\GitHub\blue-design-lightbox-zoom
 
 ## Log
 

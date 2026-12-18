@@ -133,7 +133,7 @@ export interface ShortcutMap {
   version(): number;
 }
 
-const STORE_KEY = 'apds.shortcuts.v1';
+const STORE_KEY = 'ap.shortcuts.v1';
 
 registerKey({
   key: STORE_KEY,
@@ -219,7 +219,11 @@ export function installShortcuts(
 ): () => void {
   const onKey = (ev: Event) => {
     const e = ev as KeyboardEvent;
-    if (e.defaultPrevented || e.isComposing || (e as { __apdsRecording?: boolean }).__apdsRecording)
+    if (
+      e.defaultPrevented ||
+      e.isComposing ||
+      (e as { __blueDesignRecording?: boolean }).__blueDesignRecording
+    )
       return;
     const combo = eventToCombo(e);
     if (!combo) return;

@@ -1,10 +1,10 @@
 # Node workflow editor: Auto Subs (vvd-photo-metadata) vs Blue Design
 
-Scout: scout-3. Task: 2026-12-17-scout-node-workflow-editor-auto-subs-vs-apds.
+Scout: scout-3. Task: 2026-12-17-scout-node-workflow-editor-auto-subs-vs-blue-design.
 Status: partial. The reference app did not launch (see Blockers). Comparison is source-level for the reference, and source plus a live look at the components page for Blue Design.
 
 ## Screenshots
-- Blue Design components page (desktop, dark, phone): `tmp/parity/2026-12-17-scout-node-workflow-editor-auto-subs-vs-apds/apds-components.png`, `apds-components-dark.png`, `apds-components-390.png`
+- Blue Design components page (desktop, dark, phone): `tmp/parity/2026-12-17-scout-node-workflow-editor-auto-subs-vs-blue-design/blue-design-components.png`, `blue-design-components-dark.png`, `blue-design-components-390.png`
 - Blue Design node editor: the `#nodes-calm` anchor did not scroll to the editor; a welcome tour dialog covers the page. No node editor screenshot yet.
 - Reference: `ref-photo-home.png` in the same folder is a connection-refused page, not the app. No reference screenshot.
 

@@ -2,7 +2,7 @@
 
 ## Asked
 
-Run Haiku agents overnight that use Blue List, phototech (Gantt, Auto Subs node editor) and the other apps, compare them with APDS, file handoffs, and fix every gap until APDS is an upgrade. Sonnet orchestrates, deadman switch on every task, folders pending/working/completed, retros feed new tools.
+Run Haiku agents overnight that use Blue List, phototech (Gantt, Auto Subs node editor) and the other apps, compare them with Blue Design, file handoffs, and fix every gap until Blue Design is an upgrade. Sonnet orchestrates, deadman switch on every task, folders pending/working/completed, retros feed new tools.
 
 ## Plan
 

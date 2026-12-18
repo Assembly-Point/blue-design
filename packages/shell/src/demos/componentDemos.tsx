@@ -142,7 +142,7 @@ export function DemoSettings({ variant }: { variant: SettingsProps['variant'] })
         onLang={setLang}
         about={aboutInfo(t)}
         shortcuts={[{ action: 'Palette', keys: 'Ctrl+K' }]}
-        wipe={{ databases: ['apds'], localKeyPrefixes: ['ap.'] }}
+        wipe={{ databases: ['blue-design'], localKeyPrefixes: ['ap.'] }}
       />
     </I18nProvider>
   );

@@ -9,7 +9,7 @@
  * Finish marks the flow done and returns to the home page. The gate sends a visitor to the flow at most
  * once per browser session, so leaving it half way does not trap them.
  * Gotcha: language and theme are written by the shared LanguageSwitcher and ThemePicker, not here.
- * The done flag is per browser (localStorage key apds.onboarding.v1), not per account.
+ * The done flag is per browser (localStorage key ap.onboarding.v1), not per account.
  */
 import { localAdapter, sessionAdapter } from '@blue-design/core/storage';
 import { useLocale } from '@blue-design/i18n';
@@ -21,9 +21,9 @@ import { useEffect, useState } from 'react';
 import { useSiteT } from './i18n';
 import { isOnboardingPath, nextStep, ONBOARDING_PATHS, previousStep } from './onboardingPath';
 
-const KEY = 'apds.onboarding.v1';
-const EVENT = 'apds:onboarding';
-const SHOWN_KEY = 'apds.onboarding.shown';
+const KEY = 'ap.onboarding.v1';
+const EVENT = 'ap:onboarding';
+const SHOWN_KEY = 'ap.onboarding.shown';
 
 interface Progress {
   done: boolean;

@@ -16,7 +16,7 @@ pr:
 completed: 2026-12-18T01:01:49.215Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/68, branch agent/node-cards, worktree C:\Users\demersa\Documents\GitHub\apds-node-cards
+PR https://github.com/Assembly-Point/apds/pull/68, branch agent/node-cards, worktree C:\Users\demersa\Documents\GitHub\blue-design-node-cards
 
 ## Orchestrator decision (Alex is away; decided so you do not stop)
 Resolve the two exclusive behaviours like this, then continue the merge:

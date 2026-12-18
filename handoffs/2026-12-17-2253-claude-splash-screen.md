@@ -9,14 +9,14 @@ Alex (voice, 2026-12-17): create a new component called the splash screen, reusi
 - [x] Find the Card Studio splash (repo Assembly-Point/Cards, `src/index.html`)
 - [x] Port it to `packages/ui/src/SplashScreen.tsx` and `SplashScreen.css`, colours from `--ap-*` tokens
 - [x] Steps prop shows real loading steps (Card Studio's own splash has none; its steps live in the desktop launcher)
-- [x] Export from `@apds/ui`, add to the ui card on the Components gallery
+- [x] Export from `@blue-design/ui`, add to the ui card on the Components gallery
 - [x] Tests for outcomes (steps, progress value, retry callback)
 - [ ] Look at it rendered (light and dark, phone and desktop width)
 
 ## Decisions
 
 - Card Studio's splash is a static shell (sweep bar, fixed "Opening your booklets…" line). It shows no steps. The steps in Card Studio come from its launcher (`src/launcher/run.ps1`), so `steps` is a new prop, not a copy.
-- Colours use APDS tokens instead of Card Studio's hard-coded hex values, so every skin and light/dark mode works.
+- Colours use Blue Design tokens instead of Card Studio's hard-coded hex values, so every skin and light/dark mode works.
 - Every visible string comes in as a prop; the component ships no French or English text of its own.
 
 ## Files touched

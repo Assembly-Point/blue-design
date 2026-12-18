@@ -16,7 +16,7 @@ pr:
 completed: 2026-12-18T00:52:43.302Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/67, branch agent/node-graph-workflows, worktree C:\Users\demersa\Documents\GitHub\apds-node-graph-workflows. Stacked on PR #58 (agent/graph-demo): merge #58 first or rebase onto main after it lands.
+PR https://github.com/Assembly-Point/apds/pull/67, branch agent/node-graph-workflows, worktree C:\Users\demersa\Documents\GitHub\blue-design-node-graph-workflows. Stacked on PR #58 (agent/graph-demo): merge #58 first or rebase onto main after it lands.
 
 ## Log
 

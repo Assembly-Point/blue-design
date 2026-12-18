@@ -7,7 +7,7 @@
  */
 
 export type SignInStatus = 'ok' | 'denied' | 'failed';
-export const SIGNIN_MESSAGE_SOURCE = 'apds-signin';
+export const SIGNIN_MESSAGE_SOURCE = 'blue-design-signin';
 
 export function popupResultPage(origin: string, status: SignInStatus): string {
   // JSON.stringify keeps the values as JS literals; "<" is escaped so no value can close the script tag.

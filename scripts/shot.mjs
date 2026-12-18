@@ -27,7 +27,7 @@ const ctx = await browser.newContext({
 // Seed localStorage before any script runs. Blue Design onboarding is skipped by default; add more with
 // --init key=value (repeatable), e.g. --init tp-onboarded=1 for Blue List. --tour keeps Blue Design onboarding.
 const seeds = args.flatMap((a, i) => (a === '--init' ? [args[i + 1]] : []));
-if (!args.includes('--tour')) seeds.push('apds.onboarding.v1={"step":0,"done":true}');
+if (!args.includes('--tour')) seeds.push('ap.onboarding.v1={"step":0,"done":true}');
 await ctx.addInitScript((list) => {
   for (const s of list) {
     const i = s.indexOf('=');

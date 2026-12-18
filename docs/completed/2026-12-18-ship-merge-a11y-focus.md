@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/83
 completed: 2026-12-18T01:40:39.404Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/83, branch agent/a11y-focus, worktree C:\Users\demersa\Documents\GitHub\apds-a11y-focus. Routes shown: /design/demo/data/ (Button). Node card, Gantt bar, kanban card, calendar day not shown in PNG yet.
+PR https://github.com/Assembly-Point/apds/pull/83, branch agent/a11y-focus, worktree C:\Users\demersa\Documents\GitHub\blue-design-a11y-focus. Routes shown: /design/demo/data/ (Button). Node card, Gantt bar, kanban card, calendar day not shown in PNG yet.
 
 ## Log
 

@@ -2,7 +2,7 @@
 
 ## Asked
 
-Alex (voice): the comparison page only compares APDS with shadcn, with MUI at the bottom. Show all the libraries, in scrollable panes, or let him turn each one on or off so he can see all the components.
+Alex (voice): the comparison page only compares Blue Design with shadcn, with MUI at the bottom. Show all the libraries, in scrollable panes, or let him turn each one on or off so he can see all the components.
 
 ## Plan
 

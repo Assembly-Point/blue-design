@@ -85,7 +85,7 @@ export async function getBuild(env: SystemEnv, f: Fetcher = fetch, now = Date.no
         signal: AbortSignal.timeout(6000),
         headers: {
           Accept: 'application/vnd.github+json',
-          'User-Agent': 'apds-worker',
+          'User-Agent': 'blue-design-worker',
           ...(env.GITHUB_TOKEN ? { Authorization: `Bearer ${env.GITHUB_TOKEN}` } : {}),
         },
       });

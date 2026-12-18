@@ -6,7 +6,7 @@ Parity task `2026-12-17-implement-photo-grid-cards-thumbnails-multi-select` (pho
 
 ## Plan
 
-- [x] Worktree `apds-photo-grid-cards` on `agent/photo-grid-cards`, npm ci
+- [x] Worktree `blue-design-photo-grid-cards` on `agent/photo-grid-cards`, npm ci
 - [x] CardGrid: `media`, `badge`, `status` props (selection already existed)
 - [x] Demo section on /design/demo/data with four sample photos
 - [x] Tailwind `@source` for packages/data (classes were never generated)

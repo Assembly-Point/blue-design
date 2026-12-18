@@ -14,7 +14,7 @@ const DOC_ID = 'demo-items';
 const AUTOSAVE_MS = 800;
 
 /** This device's copy lives in IndexedDB, so large lists do not hit the localStorage quota. */
-const idbTarget = createIdbTarget(idbKeyValue('apds-demo-saves', 'docs'));
+const idbTarget = createIdbTarget(idbKeyValue('blue-design-demo-saves', 'docs'));
 
 /** The document every backup target stores: a snapshot of the list. */
 function snapshot(): string {

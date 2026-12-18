@@ -144,7 +144,7 @@ Many agents and Alex work here at once. Standing rules, on top of sections 1 and
 - Never destroy work (no reset --hard, checkout --, restore, clean, stash, force-push). Only exception: rebase your own `agent/*` branch onto `origin/main` and `--force-with-lease` it. Never stage with `git add -A` or `.`.
 - Conflicts: resolve each file on its merits, keep both intents, regenerate lockfiles, never take one whole side; if two behaviours exclude each other, stop and list both for Alex.
 - Own paths only: each agent owns named folders; read others' files, do not edit them without re-reading first.
-- Always work in `git worktree add ..apds-<slug> -b agent/<slug> origin/main`; merge by PR, then remove the worktree.
+- Always work in `git worktree add ..blue-design-<slug> -b agent/<slug> origin/main`; merge by PR, then remove the worktree.
 - One handoff file per task in `handoffs/` (`YYYY-MM-DD-HHMM-<agent>-<slug>.md`); the monitor agent writes `*-review-*` handoffs: fix them, tick the boxes, mark them Done.
 - Before every push run `npx biome check --write` on the files you changed: Deploy runs `npm run check`, and one unformatted file blocks the whole site.
 - Append-only: CHANGELOG.md, handoffs/LOG.md, OPEN.md, MEMORY.md (merge=union).

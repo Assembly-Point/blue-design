@@ -13,7 +13,7 @@ Add an 'Assistant' page demo with a nice shimmering magic input box just like vv
 ## Decisions
 
 - Reused MagicOutline as is; canned replies, no model behind it.
-- Textarea uses apds-bare so only the magic outline shows on focus.
+- Textarea uses blue-design-bare so only the magic outline shows on focus.
 
 ## Files touched
 

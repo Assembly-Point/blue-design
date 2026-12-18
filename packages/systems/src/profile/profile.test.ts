@@ -43,7 +43,7 @@ describe('profile model', () => {
     const s = mem();
     saveProfile(s, updatePreferences(base, { language: 'en' }));
     expect(loadProfile(s, base.profile).preferences.language).toBe('en');
-    s.setItem('apds:profile', '{broken');
+    s.setItem('ap:profile', '{broken');
     expect(loadProfile(s, base.profile)).toEqual(base);
   });
 });

@@ -2,7 +2,7 @@
 
 ## Asked
 
-Series 3/5 of the parity loop: add a node from the editor and right-click menus on the APDS NodeEditor (task 2026-12-17-implement-node-graph-add-node-library-and-context-menus).
+Series 3/5 of the parity loop: add a node from the editor and right-click menus on the Blue Design NodeEditor (task 2026-12-17-implement-node-graph-add-node-library-and-context-menus).
 
 ## Plan
 

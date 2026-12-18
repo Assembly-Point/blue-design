@@ -1,8 +1,8 @@
-# Audit APDS against shadcn/ui and MUI
+# Audit Blue Design against shadcn/ui and MUI
 
 ## Asked
 
-Alex: make sure APDS is on par with UI component libraries like shadcn/ui and MUI. Audit the component set, accessibility, theming, docs and API against both, produce a gap list, then implement the highest-value missing pieces. Avoid the landing page, onboarding, glass theme and audio page (other threads).
+Alex: make sure Blue Design is on par with UI component libraries like shadcn/ui and MUI. Audit the component set, accessibility, theming, docs and API against both, produce a gap list, then implement the highest-value missing pieces. Avoid the landing page, onboarding, glass theme and audio page (other threads).
 
 ## Plan
 

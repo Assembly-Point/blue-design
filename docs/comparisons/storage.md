@@ -2,7 +2,7 @@
 
 Scope limit: the Storage inventory is behind Google sign-in. Read-only, we could only reach the logged-out screen (`/storage/`, 401 on data calls). Inventory rows, labels, print and scan were compared from source, not by use. Re-scout with an authorised test account to confirm the interaction rows.
 
-Screenshots: `tmp/parity/2026-12-17-scout-storage-vs-apds/` (ref-home.png, ref-phone.png, ref-dark.png, apds-home.png, apds-demo-table.png, apds-demo-phone.png).
+Screenshots: `tmp/parity/2026-12-17-scout-storage-vs-blue-design/` (ref-home.png, ref-phone.png, ref-dark.png, blue-design-home.png, blue-design-demo-table.png, blue-design-demo-phone.png).
 
 ## Capability table
 

@@ -16,7 +16,7 @@ pr:
 completed: 2026-12-18T01:20:32.025Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/75, branch agent/gantt-phone-layout, worktree C:\Users\demersa\Documents\GitHub\apds-gantt-phone-layout
+PR https://github.com/Assembly-Point/apds/pull/75, branch agent/gantt-phone-layout, worktree C:\Users\demersa\Documents\GitHub\blue-design-gantt-phone-layout
 
 ## Log
 

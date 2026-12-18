@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/55
 completed: 2026-12-18T00:17:43.660Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/55, branch agent/queue-view, worktree C:\Users\demersa\Documents\GitHub\apds-queue-view. Visual proof: demo route /design/demo/data (Queue section, empty, loading, error).
+PR https://github.com/Assembly-Point/apds/pull/55, branch agent/queue-view, worktree C:\Users\demersa\Documents\GitHub\blue-design-queue-view. Visual proof: demo route /design/demo/data (Queue section, empty, loading, error).
 
 ## Log
 

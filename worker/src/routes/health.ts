@@ -33,6 +33,9 @@ health.openapi(
         .then(() => true)
         .catch(() => false),
     ]);
-    return c.json({ ok: dbOk && kvOk, service: 'apds', time: Date.now(), db: dbOk, kv: kvOk }, 200);
+    return c.json(
+      { ok: dbOk && kvOk, service: 'blue-design', time: Date.now(), db: dbOk, kv: kvOk },
+      200,
+    );
   },
 );

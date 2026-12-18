@@ -30,4 +30,4 @@ The battery economy window opens full screen on phones, with a close button, and
 
 ## Retro
 
-Duration: short; Verified how: tsc, vitest (adaptive, i18n), Playwright screenshots on the Vite dev server (phone and desktop, dark and light), X and Escape close; Wasted time on: the dev-only stable-mode overlay covering the top-right button; Faster next time: remove #apds-stable-mode in screenshot scripts; Perfect? yes; Follow-up: French "Fermer" is simple, no native check needed.
+Duration: short; Verified how: tsc, vitest (adaptive, i18n), Playwright screenshots on the Vite dev server (phone and desktop, dark and light), X and Escape close; Wasted time on: the dev-only stable-mode overlay covering the top-right button; Faster next time: remove #blue-design-stable-mode in screenshot scripts; Perfect? yes; Follow-up: French "Fermer" is simple, no native check needed.

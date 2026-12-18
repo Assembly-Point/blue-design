@@ -104,7 +104,7 @@ export function DebugLogDemo() {
 const SOURCES = [
   { name: 'sample', read: () => ({ hello: 'world', at: new Date().toISOString() }) },
 ];
-const TARGETS = { databases: [], localKeyPrefixes: ['apds-demo-throwaway-'] } as const;
+const TARGETS = { databases: [], localKeyPrefixes: ['blue-design-demo-throwaway-'] } as const;
 
 export function DataDialogsDemo() {
   const t = useDemosT();

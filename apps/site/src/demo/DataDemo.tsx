@@ -22,7 +22,7 @@ import { useDemosT } from './catalog.demos';
 
 // Timeline, work queue, mind map and rich-text document, each saved or laid out from plain data.
 
-const DOC_KEY = 'apds:demo:document';
+const DOC_KEY = 'ap:demo:document';
 registerKey({ key: DOC_KEY, version: 1, label: 'Demo documents', fallback: null, format: 'json' });
 
 const base = import.meta.env.BASE_URL;

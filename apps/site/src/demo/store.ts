@@ -4,7 +4,7 @@ import { currentLocale, translate } from '@blue-design/i18n/core';
 import { useStore } from 'zustand';
 import { messages } from './catalog.demos';
 
-/** One offline-first list for the whole demo. Persisted on this device under apds:demo-items. */
+/** One offline-first list for the whole demo. Persisted on this device under ap:demo-items. */
 export const itemsStore = createItemSync({
   name: 'demo-items',
   onRejected: (message) =>

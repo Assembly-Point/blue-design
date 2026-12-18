@@ -21,7 +21,7 @@ import { httpDuration, httpRequests } from './telemetry/metrics';
 const provider = new BasicTracerProvider({
   spanProcessors: [new SimpleSpanProcessor(new ConsoleSpanExporter())],
 });
-const tracer = provider.getTracer('apds-worker');
+const tracer = provider.getTracer('blue-design-worker');
 
 /** Traces, one structured log line and request metrics for every API request. */
 export const tracing = (): MiddlewareHandler => async (c, next) => {

@@ -9,8 +9,8 @@ Scope: Gantt in depth, the rest mapped. Reference: `C:\Users\demersa\Documents\G
 - Blue Design: only the demo landing (`https://alderoberge.com/design/demo`) was captured. The Blue Design Gantt, Kanban and Calendar were not screenshotted; Blue Design side is from source.
 
 ## Screenshots
-Reference (`tmp/parity/2026-12-17-scout-blue-list-whole-app-vs-apds/`): `ref-index.png`, `ref-index-phone.png`, `ref-index-dark.png`, `ref-kanban.png`, `ref-kanban-desk.png` (blank, crash), `ref-kanban-phone.png`, `ref-kanban-dark.png`, `ref-gantt.png` (onboarding), `ref-gantt-phone.png`, `ref-gantt-dark.png` (empty skeleton), `ref-table-phone.png`, `ref-table-dark.png`, `ref-dashboard-desk.png`.
-Blue Design: `apds-demo.png` (components landing, shows a tour dialog and the spinners catalog).
+Reference (`tmp/parity/2026-12-17-scout-blue-list-whole-app-vs-blue-design/`): `ref-index.png`, `ref-index-phone.png`, `ref-index-dark.png`, `ref-kanban.png`, `ref-kanban-desk.png` (blank, crash), `ref-kanban-phone.png`, `ref-kanban-dark.png`, `ref-gantt.png` (onboarding), `ref-gantt-phone.png`, `ref-gantt-dark.png` (empty skeleton), `ref-table-phone.png`, `ref-table-dark.png`, `ref-dashboard-desk.png`.
+Blue Design: `blue-design-demo.png` (components landing, shows a tour dialog and the spinners catalog).
 
 ## Capability table
 | Capability | Reference (Blue List) | Blue Design | Gap |

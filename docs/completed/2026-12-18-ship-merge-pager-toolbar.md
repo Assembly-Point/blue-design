@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/63
 completed: 2026-12-18T00:33:24.241Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/63, branch agent/pager-toolbar, worktree C:\Users\demersa\Documents\GitHub\apds-pager-toolbar. Route: /design/demo/pager/ (1280 and 390, light and dark: tmp/pager-toolbar-*.png in worktree).
+PR https://github.com/Assembly-Point/apds/pull/63, branch agent/pager-toolbar, worktree C:\Users\demersa\Documents\GitHub\blue-design-pager-toolbar. Route: /design/demo/pager/ (1280 and 390, light and dark: tmp/pager-toolbar-*.png in worktree).
 
 ## Log
 

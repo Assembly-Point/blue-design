@@ -2,11 +2,11 @@
 
 ## Asked
 
-Add a /comparisons page to the design site comparing APDS with common design systems like shadcn.
+Add a /comparisons page to the design site comparing Blue Design with common design systems like shadcn.
 
 ## Plan
 
-- [x] Page apps/site/src/Comparisons.tsx (cards, feature matrix, when to pick, where APDS is behind)
+- [x] Page apps/site/src/Comparisons.tsx (cards, feature matrix, when to pick, where Blue Design is behind)
 - [x] Route, nav entry, build route list
 - [x] Build, look at it in the browser pane (dark, desktop)
 
@@ -22,8 +22,8 @@ Add a /comparisons page to the design site comparing APDS with common design sys
 
 ## Changelog line
 
-A new Comparisons page puts APDS next to shadcn/ui, MUI, Chakra UI and Ant Design.
-fr: Nouvelle page Comparaisons qui met APDS à côté de shadcn/ui, MUI, Chakra UI et Ant Design.
+A new Comparisons page puts Blue Design next to shadcn/ui, MUI, Chakra UI and Ant Design.
+fr: Nouvelle page Comparaisons qui met Blue Design à côté de shadcn/ui, MUI, Chakra UI et Ant Design.
 
 ## Retro
 

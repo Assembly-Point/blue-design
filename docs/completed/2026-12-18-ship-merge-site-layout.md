@@ -16,7 +16,7 @@ pr:
 completed: 2026-12-18T00:58:11.582Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/70, branch agent/site-layout, worktree C:\Users\demersa\Documents\GitHub\apds-site-layout
+PR https://github.com/Assembly-Point/apds/pull/70, branch agent/site-layout, worktree C:\Users\demersa\Documents\GitHub\blue-design-site-layout
 
 ## Log
 

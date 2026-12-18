@@ -1,6 +1,6 @@
 # Asked
 
-Icon-only buttons: make APDS look like the shadcn version (solid add, solid red delete).
+Icon-only buttons: make Blue Design look like the shadcn version (solid add, solid red delete).
 
 # Plan
 

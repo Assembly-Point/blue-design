@@ -9,14 +9,14 @@ Audio page: microphone section (loopback or input source, shown on the page, rou
 - [x] MicInput engine class (meter, loopback, own reverb, to master) + engine.masterInput()
 - [x] MicrophonePanel (device, level and waveform, loopback switch, level/reverb/room)
 - [x] Audio page section, /audio/microphone page, side panel folder Audio > Audio, Microphone
-- [x] Webcam component in @apds/ui, /demo/camera page
-- [x] @apds/core/media (openStream with timeout, listDevices), reused from Chess setup/devices.ts
+- [x] Webcam component in @blue-design/ui, /demo/camera page
+- [x] @blue-design/core/media (openStream with timeout, listDevices), reused from Chess setup/devices.ts
 
 ## Decisions
 
 - Loopback starts off (feedback); meter works with it off, so the mic is also a plain input source.
 - Mic has its own convolver, not send A, so its reverb does not depend on the mixer's send settings.
-- Webcam lives in @apds/ui and hands the MediaStream out via onStream.
+- Webcam lives in @blue-design/ui and hands the MediaStream out via onStream.
 
 ## Files touched
 

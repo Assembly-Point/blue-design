@@ -2,7 +2,7 @@
 
 ## Asked
 
-Alex (voice request, via the APDS project): show in the app, like app storage, the progress of a CI run while one is going, and know when a new version is coming in and surface it.
+Alex (voice request, via the Blue Design project): show in the app, like app storage, the progress of a CI run while one is going, and know when a new version is coming in and surface it.
 
 ## Plan
 

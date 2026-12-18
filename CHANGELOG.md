@@ -184,8 +184,8 @@
 - Photo gallery cards show a thumbnail, a duration or count badge in its corner and a status dot before the title; a card can be selected with click, Ctrl or Shift, and Ctrl+A selects all.
   fr: Les cartes de galerie affichent une miniature, un badge de durée ou de nombre dans un coin et un point d’état devant le titre; une carte se sélectionne au clic, avec Ctrl ou Maj, et Ctrl+A sélectionne tout.
 
-- New paged viewer (Pager) in @apds/ui: previous, next, first and last buttons, a page n of N counter, and arrow, PageUp/PageDown, Home and End keys. Shown on the new /demo/pager page.
-  fr: Nouveau visionneur paginé (Pager) dans @apds/ui : boutons page précédente, suivante, première et dernière, compteur page n sur N, et touches flèches, PageUp/PageDown, Début et Fin. Affiché sur la nouvelle page /demo/pager.
+- New paged viewer (Pager) in @blue-design/ui: previous, next, first and last buttons, a page n of N counter, and arrow, PageUp/PageDown, Home and End keys. Shown on the new /demo/pager page.
+  fr: Nouveau visionneur paginé (Pager) dans @blue-design/ui : boutons page précédente, suivante, première et dernière, compteur page n sur N, et touches flèches, PageUp/PageDown, Début et Fin. Affiché sur la nouvelle page /demo/pager.
 
 - The roadmap, its progress tree and its filter show French titles on French pages, and the component catalogue reads its states, accessibility notes and variant notes in French.
   fr: La feuille de route, son arbre d’avancement et son filtre affichent les titres en français sur les pages françaises, et le catalogue des composants lit ses états, ses notes d’accessibilité et ses notes de variantes en français.
@@ -228,8 +228,8 @@
   fr: Les boutons gardent leur taille quand leur texte change (Copier pour lâ€™IA devenant CopiÃ©) : le texte rÃ©trÃ©cit ou est coupÃ© au lieu de faire bouger les boutons autour.
 - The Gantt chart shows a date ruler above the bars (a date every 7 days) and a red line for today when today is in the range.
   fr: Le diagramme de Gantt affiche une rÃ¨gle de dates au-dessus des barres (une date toutes les 7 jours) et une ligne rouge pour aujourdâ€™hui lorsque la date est dans la plage.
-- APDS has a colour picker: a swatch that opens a panel with a saturation and brightness area, a hue slider, a hex field and suggested colours. Escape closes only the picker.
-  fr: APDS a maintenant un sÃ©lecteur de couleur : un Ã©chantillon qui ouvre un panneau avec une zone saturation et luminositÃ©, un curseur de teinte, un champ hexadÃ©cimal et des couleurs suggÃ©rÃ©es. Ã‰chap ferme seulement le sÃ©lecteur.
+- Blue Design has a colour picker: a swatch that opens a panel with a saturation and brightness area, a hue slider, a hex field and suggested colours. Escape closes only the picker.
+  fr: Blue Design a maintenant un sÃ©lecteur de couleur : un Ã©chantillon qui ouvre un panneau avec une zone saturation et luminositÃ©, un curseur de teinte, un champ hexadÃ©cimal et des couleurs suggÃ©rÃ©es. Ã‰chap ferme seulement le sÃ©lecteur.
 
 - Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
   fr: Lâ€™accueil est maintenant sa propre page (/onboarding, une page par Ã©tape) au lieu dâ€™une carte par-dessus chaque page, et chaque Ã©tape a un bouton PrÃ©cÃ©dent Ã  cÃ´tÃ© de Suivant.
@@ -367,8 +367,8 @@
   fr: La page Comparaisons compte une trentaine de dÃ©mos cÃ´te Ã  cÃ´te de plus : interrupteur, onglets, toast, alerte, confirmation, panneau, panneaux redimensionnables, tableau, graphiques, tuile de statistique, progression et carte thermique face Ã  shadcn/ui, et onglets, alerte, tableau et progression face Ã  MUI, Ant Design et Chakra UI.
 - Demo: four work-app examples at /design/demo/github (repo file tree and pull requests), /gmail (inbox with search and a reading pane), /sheets (spreadsheet grid with formulas) and /docs (document with a clickable outline).
   fr: DÃ©mo : quatre exemples dâ€™applications de travail Ã  /design/demo/github (arborescence du dÃ©pÃ´t et demandes de fusion), /gmail (boÃ®te de rÃ©ception avec recherche et volet de lecture), /sheets (grille de calcul avec formules) et /docs (document avec plan cliquable).
-- Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @apds/ui, used on the Offline list demo).
-  fr: Listes et tableaux : les lignes rÃ©organisÃ©es glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @apds/ui, utilisÃ© dans la dÃ©mo de liste hors ligne).
+- Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @blue-design/ui, used on the Offline list demo).
+  fr: Listes et tableaux : les lignes rÃ©organisÃ©es glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @blue-design/ui, utilisÃ© dans la dÃ©mo de liste hors ligne).
 - Mixer: route each channel to main and/or two effect sends (reverb, echo, each with its own EQ), edit a 5-band EQ by dragging dots over the live spectrum, meters hold their peak and sink slowly, and a spectrogram shows the output. The metronome no longer gets reverb.
   fr: MÃ©langeur : chaque canal peut aller au principal et/ou Ã  deux dÃ©parts dâ€™effets (rÃ©verbÃ©ration, Ã©cho, chacun avec son Ã©galiseur), Ã©galiseur Ã  5 bandes Ã  glisser sur le spectre en direct, indicateurs qui retiennent leur crÃªte puis redescendent doucement, et spectrogramme de la sortie. Le mÃ©tronome nâ€™a plus de rÃ©verbÃ©ration.
 - Wiki navigation labels (sidebar, menu, search, command palette and the 404 page guesses) now switch between French and English with the language switch; the Demo has the switch too.
@@ -383,8 +383,8 @@
   fr: Les liens partagÃ©s vers Builder et Vetos affichent maintenant une vraie carte (titre, description, image); le guide 404 Â« Vouliez-vous dire Â» est un composant partagÃ©, et chaque Ã©lÃ©ment Â« terminÃ© Â» de la feuille de route doit avoir un paquet, une route de dÃ©mo et un test.
 - The vetos gallery shows a "Sign in to save" link when you are not signed in as the owner, and keeps your decisions on this device until you are.
   fr: La galerie des vetos affiche Â« Se connecter pour enregistrer Â» quand vous n'Ãªtes pas connectÃ© comme propriÃ©taire, et garde vos dÃ©cisions sur cet appareil en attendant.
-- Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @apds/ui, used on the Offline list demo).
-  fr: Listes et tableaux : les lignes rÃ©organisÃ©es glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @apds/ui, utilisÃ© dans la dÃ©mo de liste hors ligne).
+- Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @blue-design/ui, used on the Offline list demo).
+  fr: Listes et tableaux : les lignes rÃ©organisÃ©es glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @blue-design/ui, utilisÃ© dans la dÃ©mo de liste hors ligne).
 - Mixer: route each channel to main and/or two effect sends (reverb, echo, each with its own EQ), edit a 5-band EQ by dragging dots over the live spectrum, meters hold their peak and sink slowly, and a spectrogram shows the output. The metronome no longer gets reverb.
   fr: MÃ©langeur : chaque canal peut aller au principal et/ou Ã  deux dÃ©parts dâ€™effets (rÃ©verbÃ©ration, Ã©cho, chacun avec son Ã©galiseur), Ã©galiseur Ã  5 bandes Ã  glisser sur le spectre en direct, indicateurs qui retiennent leur crÃªte puis redescendent doucement, et spectrogramme de la sortie. Le mÃ©tronome nâ€™a plus de rÃ©verbÃ©ration.
 - Wiki navigation labels (sidebar, menu, search, command palette and the 404 page guesses) now switch between French and English with the language switch; the Demo has the switch too.
@@ -490,10 +490,10 @@
   fr: Historique : filtrer la liste par nom dâ€™Ã©tape et par plage de dates (du et au).
 - Charts: a new 2D map shows regions shaded by value, with a table fallback and keyboard focus.
   fr: Graphiques : nouvelle carte 2D qui colore les rÃ©gions selon leur valeur, avec un tableau de secours et la navigation au clavier.
-- A new Comparisons page puts APDS next to shadcn/ui, MUI, Chakra UI and Ant Design, with what each is best at and where APDS is behind.
-  fr: Nouvelle page Comparaisons qui met APDS Ã  cÃ´tÃ© de shadcn/ui, MUI, Chakra UI et Ant Design, avec leurs forces et les retards dâ€™APDS.
-- The Comparisons page now shows live side-by-side demos (button, text field, menu, popup, slider) of APDS next to shadcn/ui's default look.
-  fr: La page Comparaisons montre maintenant des dÃ©mos cÃ´te Ã  cÃ´te (bouton, champ de texte, menu, fenÃªtre, curseur) dâ€™APDS et du style par dÃ©faut de shadcn/ui.
+- A new Comparisons page puts Blue Design next to shadcn/ui, MUI, Chakra UI and Ant Design, with what each is best at and where Blue Design is behind.
+  fr: Nouvelle page Comparaisons qui met Blue Design Ã  cÃ´tÃ© de shadcn/ui, MUI, Chakra UI et Ant Design, avec leurs forces et les retards de Blue Design.
+- The Comparisons page now shows live side-by-side demos (button, text field, menu, popup, slider) of Blue Design next to shadcn/ui's default look.
+  fr: La page Comparaisons montre maintenant des dÃ©mos cÃ´te Ã  cÃ´te (bouton, champ de texte, menu, fenÃªtre, curseur) de Blue Design et du style par dÃ©faut de shadcn/ui.
 - The Comparisons page adds more shadcn/ui demos and live side-by-side demos for MUI, Ant Design and Chakra UI.
   fr: La page Comparaisons ajoute des dÃ©mos shadcn/ui et des dÃ©mos cÃ´te Ã  cÃ´te pour MUI, Ant Design et Chakra UI.
 - Dark themes: buttons and selected options now use a darker fill so white text is easy to read.

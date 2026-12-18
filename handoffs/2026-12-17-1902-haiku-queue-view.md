@@ -4,7 +4,7 @@ Task: 2026-12-17-implement-queue-view-ordered-list-with-per-item-status (agent i
 
 ## Asked
 
-Queue component in @apds/data: ordered list with per-item status, reorder, cancel with confirm, waiting and finished sections. Empty, loading and error states with text.
+Queue component in @blue-design/data: ordered list with per-item status, reorder, cancel with confirm, waiting and finished sections. Empty, loading and error states with text.
 
 ## Plan
 

@@ -57,7 +57,7 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
   useEffect(() => {
     if (!rec) return;
     const on = (e: KeyboardEvent) => {
-      (e as { __apdsRecording?: boolean }).__apdsRecording = true;
+      (e as { __blueDesignRecording?: boolean }).__blueDesignRecording = true;
       e.preventDefault();
       e.stopPropagation();
       if (e.key === 'Escape') return setRec(null);

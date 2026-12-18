@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/67
 completed: 2026-12-18T00:33:14.098Z
 ---
 
-Series 5/5 for the APDS NodeEditor: named workflows, save/load, templates, persisted draft.
+Series 5/5 for the Blue Design NodeEditor: named workflows, save/load, templates, persisted draft.
 
 Gap: no workflow list and no saved graphs. Reference: autosubs-studio.js (loadWorkflows, setGraph, template, persistDraft, persistView, exportGraphFile).
 

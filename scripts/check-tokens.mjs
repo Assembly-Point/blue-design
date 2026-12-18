@@ -1,8 +1,7 @@
 /**
- * check-tokens.mjs: fails when a file uses an old token name or a hard-coded colour
+ * check-tokens.mjs: fails when a file uses a hard-coded colour
  * The design tokens are the single source of colour and spacing, so this script keeps the rest of the code from drifting away from them.
- * It flags any use of the deprecated --apds-* variables outside the alias block of packages/ui/src/theme.css.
- * It also flags hard-coded hex colours in package components, except the few places where the colour is the content (3D scenes, demo data).
+ * It flags hard-coded hex colours in package components, except the few places where the colour is the content (3D scenes, demo data).
  * SKIP lists the folders that are never scanned, such as node_modules, dist and tmp.
  * Run it through npm run check, so a colour slip is caught before the push.
  * When a new legitimate colour is needed, add its path to the allow list rather than disabling the check.
@@ -12,7 +11,6 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SKIP = new Set(['node_modules', 'dist', 'tmp', '.git', 'test-results']);
-const ALIAS_FILE = 'packages/ui/src/theme.css';
 // Hex colours are fine where the colour IS the content: 3D scenes, the rainbow canvas outline, demo data.
 const HEX_ALLOW = [
   /^packages\/three\/src\//,
@@ -33,13 +31,7 @@ for (const d of ['packages', 'apps', 'site', 'e2e']) walk(d);
 const problems = [];
 for (const f of files) {
   if (!/\.(ts|tsx|css|html|md)$/.test(f)) continue;
-  let text = readFileSync(f, 'utf8');
-  if (f === ALIAS_FILE) text = text.replace(/\/\* apds-alias:start[\s\S]*?apds-alias:end \*\//, '');
-  const lines = text.split('\n');
-  lines.forEach((line, i) => {
-    if (line.includes('--apds-'))
-      problems.push(`${f}:${i + 1}: --apds-* is deprecated, use --ap-*`);
-  });
+  const lines = readFileSync(f, 'utf8').split('\n');
   if (/^packages\/[^/]+\/src\/[^/]+\.tsx$/.test(f) && !HEX_ALLOW.some((r) => r.test(f))) {
     lines.forEach((line, i) => {
       if (/#[0-9a-fA-F]{3,8}\b/.test(line))
@@ -51,4 +43,4 @@ if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log('ok: tokens (no --apds-* outside aliases, no stray hex colours)');
+console.log('ok: tokens (no stray hex colours)');

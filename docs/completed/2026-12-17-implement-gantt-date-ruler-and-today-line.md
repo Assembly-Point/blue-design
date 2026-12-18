@@ -18,7 +18,7 @@ completed: 2026-12-17T23:16:55.704Z
 
 # Gantt: date ruler and now marker
 
-Gap (high): APDS Gantt (`packages/data/src/Gantt.tsx`) shows bars with no dates. Reference phototech ruler: `vvd-photo-metadata/src/vvd_photo/web/static/app.js` lines 5698-5910 (`initPipelineChart`), `style.css` line 5909+ (`.pipeline-tick`).
+Gap (high): Blue Design Gantt (`packages/data/src/Gantt.tsx`) shows bars with no dates. Reference phototech ruler: `vvd-photo-metadata/src/vvd_photo/web/static/app.js` lines 5698-5910 (`initPipelineChart`), `style.css` line 5909+ (`.pipeline-tick`).
 
 Do ONE thing: add a sticky header row of day/week ticks with date labels, and a today line, to Gantt.
 
@@ -40,4 +40,4 @@ Acceptance: `npx vitest run packages/data` passes; screenshot `https://alderober
 - 23:11 worktree created
 ## Retro
 
-Duration ~35 min. Would skip the full npm ci and build; test model first worked well. Visual check failed: shot.mjs lands on the onboarding overlay, so the demo route is unverified. WISH: shot.mjs should set localStorage apds.onboarding.v1=done (or accept --init-script) so demo pages screenshot without the tour. WISH: taskq should accept a --ship-pr flag that also files the ship task.
+Duration ~35 min. Would skip the full npm ci and build; test model first worked well. Visual check failed: shot.mjs lands on the onboarding overlay, so the demo route is unverified. WISH: shot.mjs should set localStorage ap.onboarding.v1=done (or accept --init-script) so demo pages screenshot without the tour. WISH: taskq should accept a --ship-pr flag that also files the ship task.

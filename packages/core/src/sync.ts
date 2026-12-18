@@ -125,7 +125,7 @@ export function createSyncStore<T extends Entity, C, U>(o: SyncOptions<T, C, U>)
 
   // zustand persist writes { state, version }; the registry makes the list exportable and deletable.
   registerKey({
-    key: `apds:${o.name}`,
+    key: `ap:${o.name}`,
     version: 1,
     label: `Offline copy: ${o.name}`,
     fallback: null,
@@ -262,7 +262,7 @@ export function createSyncStore<T extends Entity, C, U>(o: SyncOptions<T, C, U>)
         }
       },
       {
-        name: `apds:${o.name}`,
+        name: `ap:${o.name}`,
         storage: createJSONStorage(() => o.storage ?? localAdapter()),
         partialize: (s) => ({ items: s.items, confirmed: s.confirmed, outbox: s.outbox }),
         onRehydrateStorage: () => (state) => {

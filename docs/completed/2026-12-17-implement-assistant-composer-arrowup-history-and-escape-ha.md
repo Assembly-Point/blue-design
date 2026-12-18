@@ -22,7 +22,7 @@ Gap: `packages/systems/src/assistant/AssistantUI.tsx` (276 lines) has no ArrowUp
 
 Reference: `C:\Users\demersa\Documents\GitHub\Folding\v6\src\ui\chat-keys.ts` (155 lines): `caretOnEdgeLine`, `leaveOnEscape`, composer key context. Also `chat-composer.ts`.
 
-APDS target: keep the logic pure in a new file `packages/systems/src/assistant/composerKeys.ts`, wire it in `AssistantUI.tsx`.
+Blue Design target: keep the logic pure in a new file `packages/systems/src/assistant/composerKeys.ts`, wire it in `AssistantUI.tsx`.
 
 Acceptance:
 1. `composerKeys.test.ts`: ArrowUp on first line recalls the previous prompt, ArrowDown on last line walks forward and restores the draft, ArrowUp mid-text does nothing, Escape returns focus to the app and returns true to stop propagation.

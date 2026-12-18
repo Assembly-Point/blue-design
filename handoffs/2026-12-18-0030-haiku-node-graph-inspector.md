@@ -2,7 +2,7 @@
 
 ## Asked
 
-Series 4/5 of the APDS NodeEditor parity loop: inspector side panel, pin issue rings, per-node run status.
+Series 4/5 of the Blue Design NodeEditor parity loop: inspector side panel, pin issue rings, per-node run status.
 
 ## Plan
 
@@ -20,7 +20,7 @@ Series 4/5 of the APDS NodeEditor parity loop: inspector side panel, pin issue r
 
 ## Files touched
 
-packages/charts/src/{NodeEditor.tsx, NodeInspector.tsx, nodeStatus.ts, nodeStatus.test.ts, catalog.ts, index.ts}, packages/charts/package.json (adds @apds/ui), apps/site/src/demo/GraphDemo.tsx, CHANGELOG.md
+packages/charts/src/{NodeEditor.tsx, NodeInspector.tsx, nodeStatus.ts, nodeStatus.test.ts, catalog.ts, index.ts}, packages/charts/package.json (adds @blue-design/ui), apps/site/src/demo/GraphDemo.tsx, CHANGELOG.md
 
 ## Changelog line
 

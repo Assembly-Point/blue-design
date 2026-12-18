@@ -12,8 +12,8 @@ import { randomToken, signToken, verifyToken } from './crypto';
 import type { SystemEnv } from './env';
 import { type GoogleIdentity, isConfigured, isEmailAllowed } from './google';
 
-export const SESSION_COOKIE = 'apds_session';
-export const STATE_COOKIE = 'apds_oauth';
+export const SESSION_COOKIE = 'blue_design_session';
+export const STATE_COOKIE = 'blue_design_oauth';
 export const SESSION_DAYS = 30;
 export const MAX_ACCOUNTS = 5;
 const TOUCH_EVERY_MS = 5 * 60 * 1000;

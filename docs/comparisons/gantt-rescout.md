@@ -1,9 +1,9 @@
 # Gantt re-scout: live Blue Design vs Phototech pipeline chart
 
-Task: 2026-12-18-scout-re-scout-gantt-live-apds-vs-phototech-pipeline-c (scout-15). Read-only. Live Blue Design at https://alderoberge.com/design/demo/data. Reference: Phototech (vvd-photo-metadata, http://localhost:7777/, Queue tab, read-only, voice overlay waited out).
+Task: 2026-12-18-scout-re-scout-gantt-live-blue-design-vs-phototech-pipeline-c (scout-15). Read-only. Live Blue Design at https://alderoberge.com/design/demo/data. Reference: Phototech (vvd-photo-metadata, http://localhost:7777/, Queue tab, read-only, voice overlay waited out).
 
-Screenshots (`tmp/parity/2026-12-18-scout-re-scout-gantt-live-apds-vs-phototech-pipeline-c/`):
-- apds-1280-light.png, apds-1280-dark.png, apds-390-light.png
+Screenshots (`tmp/parity/2026-12-18-scout-re-scout-gantt-live-blue-design-vs-phototech-pipeline-c/`):
+- blue-design-1280-light.png, blue-design-1280-dark.png, blue-design-390-light.png
 - ref-phototech-1280-light.png, ref-phototech-1280-dark.png, ref-phototech-390-light.png
 
 Scope note: the Blue List Gantt was not scouted (blue-list down, not launched: memory limit, one app at a time). The Phototech Queue tab showed a paused import (1 365 pending), so the live pipeline chart body was collapsed/not visible in the captured frame; its behaviour below comes from code, not from the frame.

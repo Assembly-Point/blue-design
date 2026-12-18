@@ -19,7 +19,7 @@ export interface KeyValueStore {
 }
 
 /** Browser storage target (localStorage by default, any KeyValueStore in tests). */
-export function createLocalTarget(store: KeyValueStore, prefix = 'apds:save:'): SaveTarget {
+export function createLocalTarget(store: KeyValueStore, prefix = 'ap:save:'): SaveTarget {
   return {
     kind: 'local',
     label: 'This device',

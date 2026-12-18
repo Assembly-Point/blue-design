@@ -18,7 +18,7 @@ completed: 2026-12-17T23:57:39.598Z
 
 # Label preview before print
 Reference: storage `apps/web/src/features/inventory/LabelSnapshot.tsx` and `apps/web/src/features/print/PrintPage.tsx`.
-APDS: nothing equivalent found in the demo; check packages/systems for a print or label module first (rg "print" packages/systems/src).
+Blue Design: nothing equivalent found in the demo; check packages/systems for a print or label module first (rg "print" packages/systems/src).
 Change: if no label component exists, add a small one that renders a label preview at the printed size with a Print button (icon on the button) and an empty state.
 Acceptance: test that the preview renders the given text and size; screenshot in tmp/. Scope: preview only, no printer driver.
 

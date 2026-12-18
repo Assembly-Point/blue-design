@@ -38,13 +38,15 @@ export function ResultList({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    ref.current?.querySelector(`#apds-pal-${pal.active}`)?.scrollIntoView({ block: 'nearest' });
+    ref.current
+      ?.querySelector(`#blue-design-pal-${pal.active}`)
+      ?.scrollIntoView({ block: 'nearest' });
   }, [pal.active]);
   let last: string | undefined;
   return (
     <div
       ref={ref}
-      id="apds-pal-list"
+      id="blue-design-pal-list"
       role="listbox"
       style={{
         listStyle: 'none',
@@ -94,7 +96,7 @@ export function ResultList({
               </div>
             )}
             <div
-              id={`apds-pal-${i}`}
+              id={`blue-design-pal-${i}`}
               role="option"
               aria-selected={on}
               tabIndex={-1}
@@ -213,8 +215,8 @@ export function SearchField({ pal, p, lang }: { pal: PaletteState; p: PalettePro
         autoFocus
         role="combobox"
         aria-expanded
-        aria-controls="apds-pal-list"
-        aria-activedescendant={pal.shown.length ? `apds-pal-${pal.active}` : undefined}
+        aria-controls="blue-design-pal-list"
+        aria-activedescendant={pal.shown.length ? `blue-design-pal-${pal.active}` : undefined}
         aria-label={ph}
         placeholder={ph}
         value={pal.raw}

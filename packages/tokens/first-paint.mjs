@@ -21,7 +21,7 @@ async function firstPaintHtml() {
 
 export function firstPaint() {
   return {
-    name: 'apds-first-paint',
+    name: 'blue-design-first-paint',
     transformIndexHtml: {
       order: 'pre',
       handler: async (src) => src.replace('<!--first-paint-->', await firstPaintHtml()),

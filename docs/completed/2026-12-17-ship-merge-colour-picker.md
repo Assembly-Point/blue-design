@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/31
 completed: 2026-12-17T23:34:13.707Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/31, branch agent/colour-picker, worktree C:\Users\demersa\Documents\GitHub\apds-colour-picker. Checks green locally (vitest, tsc, biome). Visual check and demo entry NOT done: see handoffs/2026-12-17-1816-haiku-colour-picker.md. Merge after CI green, then watch Deploy.
+PR https://github.com/Assembly-Point/apds/pull/31, branch agent/colour-picker, worktree C:\Users\demersa\Documents\GitHub\blue-design-colour-picker. Checks green locally (vitest, tsc, biome). Visual check and demo entry NOT done: see handoffs/2026-12-17-1816-haiku-colour-picker.md. Merge after CI green, then watch Deploy.
 
 ## Log
 

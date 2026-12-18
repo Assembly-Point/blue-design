@@ -109,7 +109,7 @@ export function SheetPalette(p: PaletteProps) {
 
 export type PaletteVariantId = 'spotlight' | 'topbar' | 'sheet';
 
-const OPEN_EVENT = 'apds:open-palette';
+const OPEN_EVENT = 'ap:open-palette';
 
 /** Opens the palette from a button (phones have no Ctrl+K). Any mounted PaletteHost answers. */
 export function openCommandPalette(): void {

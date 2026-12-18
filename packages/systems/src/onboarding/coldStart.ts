@@ -1,7 +1,7 @@
 import type { OnboardingStore } from './progress';
 
-export const ONBOARDING_DONE_KEY = 'apds.onboarding.done';
-export const ONBOARDING_SESSION_KEY = 'apds.onboarding.shown';
+export const ONBOARDING_DONE_KEY = 'ap.onboarding.done';
+export const ONBOARDING_SESSION_KEY = 'ap.onboarding.shown';
 
 /**
  * Decide whether the flow opens on this load. It opens at most once per browser session

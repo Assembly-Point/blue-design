@@ -20,12 +20,12 @@ Reference: `C:\Users\demersa\Documents\GitHub\blue-list\components\gantt\gantt-u
 
 Capability: drag a Gantt bar to move its dates, and drag its start or end edge to resize, snapping to whole days. Keyboard: with the bar focused, Left and Right move it one day, Shift plus arrows resizes.
 
-APDS files to change: `packages/data/src/Gantt.tsx`, `packages/data/src/gantt-model.ts` (add pure functions `moveBar(task, days)` and `resizeBar(task, edge, days)` first, with tests in `gantt-model.test.ts`).
+Blue Design files to change: `packages/data/src/Gantt.tsx`, `packages/data/src/gantt-model.ts` (add pure functions `moveBar(task, days)` and `resizeBar(task, edge, days)` first, with tests in `gantt-model.test.ts`).
 
 Acceptance:
 - Unit tests: moving and resizing never produce end before start; a zero-day move is a no-op.
 - Props: `onChangeTask?: (task) => void` fires on drop, not on every pointermove.
-- Visual check: `node scripts/shot.mjs <demo url> tmp/parity/<id>/apds-drag.png --w 1280 --h 800` after dragging (use `--click`).
+- Visual check: `node scripts/shot.mjs <demo url> tmp/parity/<id>/blue-design-drag.png --w 1280 --h 800` after dragging (use `--click`).
 - Labels in fr and en through `useDataT` (Québec French).
 
 ## Log

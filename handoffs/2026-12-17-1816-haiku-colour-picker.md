@@ -4,7 +4,7 @@ Agent: impl-2 (haiku). Task: 2026-12-17-implement-colour-picker-component-port-f
 
 ## Asked
 
-APDS has no colour picker. Port Folding's popover (colorpicker-popover.ts, colorpicker-maths.ts) as a small APDS component.
+Blue Design has no colour picker. Port Folding's popover (colorpicker-popover.ts, colorpicker-maths.ts) as a small Blue Design component.
 
 ## Plan
 
@@ -19,7 +19,7 @@ APDS has no colour picker. Port Folding's popover (colorpicker-popover.ts, color
 
 - Reused Slider for the hue and Input for the hex field, no new dependency.
 - Recent colours and the Eyedropper from Folding are not ported (scope: area, hue, hex, suggestions).
-- Remove button from Folding is not ported (no list-entry use case in APDS yet).
+- Remove button from Folding is not ported (no list-entry use case in Blue Design yet).
 
 ## Files touched
 
@@ -38,7 +38,7 @@ APDS has no colour picker. Port Folding's popover (colorpicker-popover.ts, color
 
 ## Changelog line
 
-APDS has a colour picker (see CHANGELOG.md).
+Blue Design has a colour picker (see CHANGELOG.md).
 
 ## Retro
 

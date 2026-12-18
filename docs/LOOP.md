@@ -43,7 +43,7 @@ Each agent does ONE task, then reports and exits. The orchestrator spawns the ne
 ## Rules for every agent
 
 1. Reference apps are read-only (code and data: never save, edit, delete or import anything in them; autobots: only `run.bat keep`, plain `run.bat` kills the running instance): never edit, commit, or restart a repo other than Blue Design. Only stop processes you started yourself.
-2. Blue Design work: `git fetch origin`, then `git worktree add C:\Users\demersa\Documents\GitHub\apds-<slug> -b agent/<slug> origin/main` from the `apds` checkout. Never touch the dirty shared checkout. Never push `main`. Stage files by name. Land through a PR (see `CLAUDE.md`).
+2. Blue Design work: `git fetch origin`, then `git worktree add C:\Users\demersa\Documents\GitHub\blue-design-<slug> -b agent/<slug> origin/main` from the main checkout. Never touch the dirty shared checkout. Never push `main`. Stage files by name. Land through a PR (see `CLAUDE.md`).
 3. Run `npx biome check --write <your files>` before every push. Tests assert behaviour, not that a sentence exists.
 4. Québec French in UI strings (fr and en both), no em dashes anywhere, ASCII in `.ps1`.
 5. Screenshots: `node C:\Users\demersa\Documents\GitHub\apds-parity\scripts\shot.mjs <url> <out.png> [--dark] [--w N] [--click css]`. Do not use browser MCP tools (the panes are shared and will collide).

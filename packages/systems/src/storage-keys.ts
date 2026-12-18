@@ -17,7 +17,7 @@ registerKey({
   format: 'json',
 });
 registerKey({
-  key: 'apds:save:',
+  key: 'ap:save:',
   version: 1,
   label: 'Documents saved on this device',
   fallback: null,
@@ -32,7 +32,7 @@ registerKey({
   format: 'string',
 });
 registerKey({
-  key: 'apds.onboarding.step',
+  key: 'ap.onboarding.step',
   version: 1,
   label: 'Onboarding step reached',
   fallback: '',

@@ -69,7 +69,7 @@ Caveat: the pane scales the emulated viewport, so 0.5-scale screenshots were som
 2. Placeholder quote: fixed (muted dashed "Quote coming" slot).
 3. Delete outcome unclear: not reproduced as a bug (only the chosen id is removed; shared list was changed by other testers); Delete now has an Undo snackbar and a unit test.
 4. Three 404s on demo load: not reproduced locally (no failed requests with a fresh build).
-5. Theme differs between pages: not reproduced (shared apds:theme).
+5. Theme differs between pages: not reproduced (shared ap:theme).
 6. "Vetos" in 404: fixed (labelled list of real routes).
 7. Status dots without word: fixed (Working, Down or Checking next to each dot).
 8. No edit control: fixed (pencil and tap-to-edit, Enter saves, Escape cancels).

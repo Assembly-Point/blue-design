@@ -85,7 +85,7 @@ describe('data triggers', () => {
   it('ignores other keys and Blue Design automation keys', () => {
     const t = setup([data]);
     expect(t.runner.onDataChange('other.key')).toHaveLength(0);
-    expect(t.runner.onDataChange('apds.automations.log')).toHaveLength(0);
+    expect(t.runner.onDataChange('ap.automations.log')).toHaveLength(0);
   });
 
   it('records an error when the command is unavailable', () => {

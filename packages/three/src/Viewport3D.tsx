@@ -39,7 +39,7 @@ function FitBridge({ register }: { register: (fn: FitFn) => void }) {
 function Furniture({ grid }: { grid: boolean }) {
   const { tokens, quality } = useSceneEnv();
   return (
-    <group userData={{ apdsKeep: true }}>
+    <group userData={{ blueDesignKeep: true }}>
       {grid && (
         <Grid
           args={[20, 20]}

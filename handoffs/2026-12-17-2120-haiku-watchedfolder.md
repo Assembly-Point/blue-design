@@ -10,7 +10,7 @@ Parity task `2026-12-18-implement-watchedfolder-card-path-interval-scan-now` (im
 - [x] biome, check.mjs, check-layers, full tsc, vitest, build, PNG proof 1280 and 390, light and dark, running state
 
 ## Decisions
-- No `Select` exists in @apds/ui: the interval uses a native select styled like Inspector's control.
+- No `Select` exists in @blue-design/ui: the interval uses a native select styled like Inspector's control.
 - Path is shown read-only (middle-truncated) with Copy and Browse; no `onPathChange` (the app sets the path through Browse).
 - Extra props beyond the task body: `lastResult`, `scanning`, `progress`, `error`, because the running and error states need them.
 - The card never scans: all actions are callbacks.

@@ -22,7 +22,7 @@ export interface LabsState {
   showIds: boolean;
 }
 
-const STORAGE_KEY = 'apds.labs';
+const STORAGE_KEY = 'ap.labs';
 /** Taps on the version line that unlock developer mode, like the Android build number. */
 export const DEV_TAPS = 7;
 

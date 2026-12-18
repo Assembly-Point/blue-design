@@ -16,7 +16,7 @@ pr:
 completed: 2026-12-18T00:36:50.015Z
 ---
 
-APDS now has /design/demo/graph (typed pins, groups, multi-select, menus, inspector; more PRs landing). Open the Auto Subs editor in phototech (launch-app.mjs phototech, wait out the voice overlay, Video et audio > Sous-titres auto; read-only), screenshot both at 1280 and 390, light and dark, and list remaining gaps (visual polish, minimap, toolbar, bottom panel, AI assistant panel, run state, shortcuts, performance with 100 nodes) in docs/comparisons/node-rescout.md. File implement tasks only for gaps not already pending.
+Blue Design now has /design/demo/graph (typed pins, groups, multi-select, menus, inspector; more PRs landing). Open the Auto Subs editor in phototech (launch-app.mjs phototech, wait out the voice overlay, Video et audio > Sous-titres auto; read-only), screenshot both at 1280 and 390, light and dark, and list remaining gaps (visual polish, minimap, toolbar, bottom panel, AI assistant panel, run state, shortcuts, performance with 100 nodes) in docs/comparisons/node-rescout.md. File implement tasks only for gaps not already pending.
 
 ## Log
 
@@ -26,8 +26,8 @@ APDS now has /design/demo/graph (typed pins, groups, multi-select, menus, inspec
 - 00:33 phototech welcome dialog: Plus tard (not Terminer)
 - 00:32 phototech /autosubs needs onboarding Passer click
 - 00:32 phototech autosubs nav tried (media group > tab-autosubs)
-- 00:31 APDS graph shots 1280/390 light/dark done
-- 00:31 claimed; reading shot.mjs; screenshots APDS graph next
+- 00:31 Blue Design graph shots 1280/390 light/dark done
+- 00:31 claimed; reading shot.mjs; screenshots Blue Design graph next
 ## Retro
 
 Would check pending first and seed first-run localStorage flags before the first load; click-through dialogs in phototech were unreliable. Node-editor gaps: mobile canvas, inspector, file menu, auto-layout, assistant chips filed; run state, bottom tabs, node cards, chrome already pending. WISH: shot.mjs seed defaults for phototech first-run flags. WISH: taskq list pending --app filter.

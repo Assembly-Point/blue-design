@@ -128,7 +128,7 @@ export function createNotificationStore(opts: StoreOptions = {}): NotificationSt
   const {
     storage = null,
     watch = null,
-    storageKey = 'apds.inbox.v2',
+    storageKey = 'ap.inbox.v2',
     now = Date.now,
     limit = 50,
     dedupeMs = 5000,
@@ -234,14 +234,14 @@ export function browserStorage(): StorageLike | null {
 
 // Own envelope ({ v, items }), read by parseInbox; the registry makes it exportable and deletable.
 registerKey({
-  key: 'apds.inbox.v2',
+  key: 'ap.inbox.v2',
   version: 2,
   label: 'Notifications inbox',
   fallback: null,
   format: 'json',
 });
 registerKey({
-  key: 'apds.inbox',
+  key: 'ap.inbox',
   version: 1,
   label: 'Notifications inbox (older key)',
   fallback: null,
@@ -252,5 +252,5 @@ registerKey({
 /** Shared app-wide store, persisted in localStorage when available. */
 export const notifications = createNotificationStore({
   storage: browserStorage(),
-  watch: watchStorageKey('apds.inbox.v2'),
+  watch: watchStorageKey('ap.inbox.v2'),
 });

@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/78
 completed: 2026-12-18T01:26:11.044Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/78, branch agent/group-by, worktree C:\Users\demersa\Documents\GitHub\apds-group-by. Visual proof missing: LedgerDemo not mounted on any route.
+PR https://github.com/Assembly-Point/apds/pull/78, branch agent/group-by, worktree C:\Users\demersa\Documents\GitHub\blue-design-group-by. Visual proof missing: LedgerDemo not mounted on any route.
 
 
 ## HOLD (orchestrator)

@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/65
 completed: 2026-12-18T00:37:44.398Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/65, branch agent/gantt-focusable-bars, worktree C:\Users\demersa\Documents\GitHub\apds-gantt-focusable-bars. Route to view: /design/demo/data/ (Timeline). Screenshots in tmp/ of that worktree.
+PR https://github.com/Assembly-Point/apds/pull/65, branch agent/gantt-focusable-bars, worktree C:\Users\demersa\Documents\GitHub\blue-design-gantt-focusable-bars. Route to view: /design/demo/data/ (Timeline). Screenshots in tmp/ of that worktree.
 
 ## Log
 

@@ -6,7 +6,7 @@ Parity loop task (storage): label preview before print. Show the label at its pr
 
 ## Plan
 
-- [x] Read reference (storage LabelSnapshot / PrintPage); no label module in APDS
+- [x] Read reference (storage LabelSnapshot / PrintPage); no label module in Blue Design
 - [x] Add packages/systems/src/print (LabelPreview, messages catalog, variants, index)
 - [x] Test: rendered text, size in mm, empty state, print click, printing state
 - [x] biome, scripts/check.mjs, vitest
@@ -15,7 +15,7 @@ Parity loop task (storage): label preview before print. Show the label at its pr
 
 ## Decisions
 
-- Lives in @apds/systems (kit + catalog pattern), not packages/ui, because it is a print system.
+- Lives in @blue-design/systems (kit + catalog pattern), not packages/ui, because it is a print system.
 - Size in CSS mm so the preview matches the printed size.
 - Printing itself is out of scope: the app passes onPrint.
 

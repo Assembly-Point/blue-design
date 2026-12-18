@@ -76,7 +76,7 @@ export function effectiveShadows(layers: DisplayLayers, tierShadows: boolean): b
 }
 
 /** Marker in userData: the object and everything under it belongs to the backdrop or the fallback light. */
-export const KEEP_KEY = 'apdsKeep';
+export const KEEP_KEY = 'blueDesignKeep';
 
 /** True when the object, or one of its ancestors, is marked to be kept through every layer switch. */
 export function isKept(obj: Object3D): boolean {

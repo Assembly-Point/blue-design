@@ -38,7 +38,7 @@ describe('Palette', () => {
     expect(selected()).toBe(0);
     await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}');
     expect(selected()).toBe(2);
-    expect(input.getAttribute('aria-activedescendant')).toBe('apds-pal-2');
+    expect(input.getAttribute('aria-activedescendant')).toBe('blue-design-pal-2');
     await user.keyboard('{ArrowUp}{ArrowUp}{ArrowUp}');
     expect(selected()).toBe(0);
   });

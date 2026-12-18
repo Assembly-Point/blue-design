@@ -4,7 +4,7 @@ Task: implement 2026-12-17-implement-paged-viewer-core-pager-model-and-pager-com
 
 ## Asked
 
-Paged document viewer missing in APDS; Hexalt /rules is the reference (paged, keyboard, page n of N).
+Paged document viewer missing in Blue Design; Hexalt /rules is the reference (paged, keyboard, page n of N).
 
 ## Plan
 

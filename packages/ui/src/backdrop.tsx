@@ -58,7 +58,7 @@ function apply(blur: number, dim: number, chosen: boolean) {
 
 // zustand persist writes { state, version } under this name; the registry makes it exportable.
 registerKey({
-  key: 'apds.backdrop',
+  key: 'ap.backdrop',
   version: 1,
   label: 'Popup backdrop blur and darkness',
   fallback: null,
@@ -86,7 +86,7 @@ export const useBackdrop = create<BackdropState>()(
       },
     }),
     {
-      name: 'apds.backdrop',
+      name: 'ap.backdrop',
       version: 1,
       storage: createJSONStorage(() => ({
         getItem: (k) => localAdapter().getItem(k),

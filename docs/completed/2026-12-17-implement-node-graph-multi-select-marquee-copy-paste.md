@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/47
 completed: 2026-12-17T23:47:21.314Z
 ---
 
-Series 2/5 for the APDS NodeEditor: multi-select, marquee, copy/paste/duplicate.
+Series 2/5 for the Blue Design NodeEditor: multi-select, marquee, copy/paste/duplicate.
 
 Gap: NodeEditor.tsx has no selection state. Reference: autosubs-studio.js (shift 12 hits, marquee, copySelection, pasteClip, duplicateSelection, deleteSelection).
 

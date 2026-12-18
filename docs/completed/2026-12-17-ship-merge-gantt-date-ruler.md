@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/30
 completed: 2026-12-17T23:24:45.582Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/30, branch agent/gantt-date-ruler, worktree C:\Users\demersa\Documents\GitHub\apds-gantt-date-ruler
+PR https://github.com/Assembly-Point/apds/pull/30, branch agent/gantt-date-ruler, worktree C:\Users\demersa\Documents\GitHub\blue-design-gantt-date-ruler
 
 ## Log
 

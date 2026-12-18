@@ -16,12 +16,12 @@ pr: https://github.com/Assembly-Point/apds/pull/64
 completed: 2026-12-18T00:25:00.425Z
 ---
 
-Series 4/5 for the APDS NodeEditor: inspector side panel, validation badges, run status.
+Series 4/5 for the Blue Design NodeEditor: inspector side panel, validation badges, run status.
 
 Gap: NodeEditor shows nodes only. No inspector, no issue badges on pins, no per-node run state. Reference: autosubs-studio.js (renderRight, fieldHtml, portsHtml, renderIssueBadges, blinkBroken, applyStatus, failedNodes, renderBottom).
 
 Do:
-- Optional `inspector` slot: when a node is selected, NodeEditor renders (or calls `renderInspector(node)` for) a side panel, using SplitPane from @apds/ui so it is resizable and stacks on phones.
+- Optional `inspector` slot: when a node is selected, NodeEditor renders (or calls `renderInspector(node)` for) a side panel, using SplitPane from @blue-design/ui so it is resizable and stacks on phones.
 - Pins with an error from validateGraph (series 1) get a red ring and a tooltip with the message. Warnings get an amber ring.
 - Optional `status` prop: map nodeId -> "idle" | "running" | "done" | "failed" with a coloured header and a text label (not colour only).
 

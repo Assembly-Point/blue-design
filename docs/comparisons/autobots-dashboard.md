@@ -3,7 +3,7 @@
 Reference: autobots Overview at http://localhost:4790 (read-only, 191 open tasks, 66 projects). Code: `C:\Users\demersa\Documents\GitHub\autobots\ui\views\stats.js` (109 lines, SVG charts with no library), `ui\views\providers-overview.js`, `ui\views\activity.js`, `ui\components.js`.
 Blue Design: `packages/charts/src/Stat.tsx` (StatTile, Sparkline, Meter), `BarChart.tsx` (BarChart, BarList), `XYChart`, `DataTable`, `packages/shell/src/Layout.tsx`. Live https://alderoberge.com/design/ and /design/demo.
 
-Screenshots: `tmp/parity/2026-12-17-scout-autobots-dashboard-vs-apds/` (ref-home.png, ref-home-dark.png, ref-phone.png, ref-full.png, apds-home.png, apds-demo.png, apds-charts.png, apds-charts-dark.png).
+Screenshots: `tmp/parity/2026-12-17-scout-autobots-dashboard-vs-blue-design/` (ref-home.png, ref-home-dark.png, ref-phone.png, ref-full.png, blue-design-home.png, blue-design-demo.png, blue-design-charts.png, blue-design-charts-dark.png).
 Note: Blue Design charts demo could not be reached by --click-text (no "Charts" label on /design/demo); the dark Blue Design shot is not taken. Phone Blue Design dashboard not shot.
 
 | capability | reference (autobots) | Blue Design | gap |

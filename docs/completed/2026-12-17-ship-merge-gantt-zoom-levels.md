@@ -16,7 +16,7 @@ pr:
 completed: 2026-12-17T23:57:50.415Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/43, branch agent/gantt-zoom-levels, worktree C:\Users\demersa\Documents\GitHub\apds-gantt-zoom-levels
+PR https://github.com/Assembly-Point/apds/pull/43, branch agent/gantt-zoom-levels, worktree C:\Users\demersa\Documents\GitHub\blue-design-gantt-zoom-levels
 
 ## Log
 

@@ -77,7 +77,7 @@ export function ModeSwitch({ compact = false }: { compact?: boolean }) {
         <label key={p} className="blue-design-adp__btn" title={compact ? label(p) : undefined}>
           <input
             type="radio"
-            name="apds-perf-pref"
+            name="blue-design-perf-pref"
             className="blue-design-adp__sr"
             checked={s.pref === p}
             onChange={() => c.setPref(p)}

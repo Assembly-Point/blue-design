@@ -13,7 +13,7 @@ Left panel on /design/elements: resizable, collapsible, a component, collapsible
 ## Decisions
 
 - The panel is the site-wide nav (same on every page), not Elements-only.
-- State per id in localStorage `apds.sidepanel.v1.<id>`; collapse = 72 px icon rail; customize mode has drag, up/down and eye buttons.
+- State per id in localStorage `ap.sidepanel.v1.<id>`; collapse = 72 px icon rail; customize mode has drag, up/down and eye buttons.
 
 ## Files touched
 

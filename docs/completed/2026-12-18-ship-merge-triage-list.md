@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/79
 completed: 2026-12-18T01:41:18.950Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/79, branch agent/triage-list, worktree C:\Users\demersa\Documents\GitHub\apds-triage-list. Route to look at: /design/demo/data (section Tasks to triage).
+PR https://github.com/Assembly-Point/apds/pull/79, branch agent/triage-list, worktree C:\Users\demersa\Documents\GitHub\blue-design-triage-list. Route to look at: /design/demo/data (section Tasks to triage).
 
 ## Log
 

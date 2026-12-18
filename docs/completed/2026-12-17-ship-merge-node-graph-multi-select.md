@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/47
 completed: 2026-12-18T00:08:57.739Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/47, branch agent/node-graph-multi-select, worktree C:\Users\demersa\Documents\GitHub\apds-node-graph-multi-select
+PR https://github.com/Assembly-Point/apds/pull/47, branch agent/node-graph-multi-select, worktree C:\Users\demersa\Documents\GitHub\blue-design-node-graph-multi-select
 
 ## Log
 
@@ -26,4 +26,4 @@ PR https://github.com/Assembly-Point/apds/pull/47, branch agent/node-graph-multi
 - 23:56 PR47 biome fix
 ## Retro
 
-Live: PR47 squash-merged 00:05:50Z, Deploy success (run 50189158281, created 00:05:56Z, covers merge). Fixes: biome on CHANGELOG+handoff; pull_request CI did not retrigger after push, used workflow_dispatch on ci.yml; then rebase (CONFLICTING) clean, force-with-lease, CI green. Cleanup: git worktree remove failed after merge and left ../apds-node-graph-multi-select folder without .git; NOT forced or deleted, needs orchestrator. WISH: ship step should dispatch CI when pull_request run is missing; worktree removal helper that handles prunable leftovers; gh pr merge --delete-branch fails when main is checked out in a worktree.
+Live: PR47 squash-merged 00:05:50Z, Deploy success (run 50189158281, created 00:05:56Z, covers merge). Fixes: biome on CHANGELOG+handoff; pull_request CI did not retrigger after push, used workflow_dispatch on ci.yml; then rebase (CONFLICTING) clean, force-with-lease, CI green. Cleanup: git worktree remove failed after merge and left ../blue-design-node-graph-multi-select folder without .git; NOT forced or deleted, needs orchestrator. WISH: ship step should dispatch CI when pull_request run is missing; worktree removal helper that handles prunable leftovers; gh pr merge --delete-branch fails when main is checked out in a worktree.

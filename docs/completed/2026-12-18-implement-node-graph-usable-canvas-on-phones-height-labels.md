@@ -19,7 +19,7 @@ completed: 2026-12-18T00:47:48.385Z
 # Node graph: usable canvas on phones
 
 Gap (high): at 390 px the demo at /design/demo/graph (sample in packages/charts/src/demos/componentDemos.tsx:278) gives a canvas about 150 px tall. Fit view shows nodes as dots with no labels, and the bottom status bar overlaps the canvas. Reference: `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\parity\2026-12-18-scout-re-scout-node-editor-live-design-demo-graph-vs-a\ref-autosubs-390-light.png` (tabs sit below the canvas, canvas keeps its height).
-Screenshot of the gap: `...\apds-390-light.png` in the same folder.
+Screenshot of the gap: `...\blue-design-390-light.png` in the same folder.
 
 Files: packages/charts/src/NodeEditor.tsx, packages/charts/src/zoom.ts (fit and semantic zoom thresholds), apps/site demo page that wraps the graph.
 

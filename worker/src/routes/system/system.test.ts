@@ -113,7 +113,7 @@ describe('google sign-in', () => {
     const { cb, jar: j } = await signIn({ sub: 's1', email: 'a@x.test' });
     expect(cb.status).toBe(302);
     expect(cb.headers.get('location')).toBe('/design/account');
-    expect(cb.headers.getSetCookie().find((c) => c.startsWith('apds_session='))).toMatch(
+    expect(cb.headers.getSetCookie().find((c) => c.startsWith('blue_design_session='))).toMatch(
       /HttpOnly/i,
     );
     const me = (await (await call('/auth/me', {}, header(j))).json()) as {
@@ -147,7 +147,7 @@ describe('google sign-in', () => {
       { nonce: 'replayed' },
     );
     expect(cb.headers.get('location')).toBe('/design/?signin=failed');
-    expect(j.apds_session).toBeUndefined();
+    expect(j.blue_design_session).toBeUndefined();
   });
 
   it('rejects a tampered state value even with the right cookie', async () => {
@@ -177,7 +177,7 @@ describe('google sign-in', () => {
     env = await fakeEnv({ ALLOWED_EMAILS: 'ok@x.test' });
     const { cb } = await signIn({ sub: 's2', email: 'nope@x.test' });
     expect(cb.headers.get('location')).toBe('/design/?signin=denied');
-    expect(cb.headers.getSetCookie().some((c) => c.startsWith('apds_session='))).toBe(false);
+    expect(cb.headers.getSetCookie().some((c) => c.startsWith('blue_design_session='))).toBe(false);
   });
 });
 
@@ -298,7 +298,7 @@ describe('roadmap', () => {
     expect(list.voter).toBe('anonymous');
     expect(list.items.length).toBeGreaterThan(10);
     const j = jar(res);
-    expect(j.apds_voter).toBeTruthy();
+    expect(j.blue_design_voter).toBeTruthy();
     const target = list.items.find((i) => i.status !== 'done') as Item;
     const vote = async (init: RequestInit, cookie = header(j)) =>
       (await (await call(`/roadmap/${target.id}/vote`, init, cookie)).json()) as {

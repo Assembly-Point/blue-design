@@ -50,7 +50,7 @@ export function OnboardingFlow({
   onTheme,
   onFinish,
   store,
-  progressKey = 'apds.onboarding.step',
+  progressKey = 'ap.onboarding.step',
   doneKey,
 }: OnboardingFlowProps) {
   const steps = useMemo(() => onboardingSteps(lang), [lang]);

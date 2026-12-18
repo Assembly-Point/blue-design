@@ -20,7 +20,7 @@ import { defineConfig, type Plugin } from 'vite';
 
 // The roadmap lives in site/roadmap.json (single source). Build copies it; dev serves it from there.
 const roadmap = (): Plugin => ({
-  name: 'apds-roadmap-dev',
+  name: 'blue-design-roadmap-dev',
   configureServer(server) {
     server.middlewares.use('/design/roadmap.json', (_req, res) => {
       res.setHeader('content-type', 'application/json');
@@ -31,7 +31,7 @@ const roadmap = (): Plugin => ({
 
 // components.json is generated from @blue-design/specs; dev serves the same manifest the build writes.
 const components = (): Plugin => ({
-  name: 'apds-components-dev',
+  name: 'blue-design-components-dev',
   configureServer(server) {
     server.middlewares.use('/design/components.json', async (_req, res) => {
       const { componentsManifest } = await server.ssrLoadModule(

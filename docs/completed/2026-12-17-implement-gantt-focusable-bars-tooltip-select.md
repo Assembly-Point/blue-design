@@ -18,13 +18,13 @@ completed: 2026-12-18T00:30:09.930Z
 
 # Gantt: bar hover, focus and selection
 
-Gap (med): APDS bars are `div`s with only an aria-label. Only the row label is a button. Reference gives a hover tooltip and row-level selection (`app.js` 5698-5910, `onPipelineTooltipMove`, `hidePipelineTooltip`).
+Gap (med): Blue Design bars are `div`s with only an aria-label. Only the row label is a button. Reference gives a hover tooltip and row-level selection (`app.js` 5698-5910, `onPipelineTooltipMove`, `hidePipelineTooltip`).
 
 Do ONE thing: make each bar a focusable button that selects the task, and shows a tooltip with title, dates and percent on hover and focus.
 
 Steps:
 1. `Gantt.tsx`: bar becomes `<button type="button">`, calls `onSelectTask(id)`, `aria-label` = title, dates, percent.
-2. Tooltip: reuse the APDS tooltip primitive if one exists (search `packages/ui` for `Tooltip`); otherwise a small absolutely positioned element shown on `:hover` and `:focus-visible`. Hover changes colour only, never size (AGENTS.md section 11).
+2. Tooltip: reuse the Blue Design tooltip primitive if one exists (search `packages/ui` for `Tooltip`); otherwise a small absolutely positioned element shown on `:hover` and `:focus-visible`. Hover changes colour only, never size (AGENTS.md section 11).
 3. Test: `Gantt.test.tsx` renders, clicking a bar calls `onSelectTask` with its id (assert the outcome, not the sentence).
 
 Acceptance: test passes; screenshot after hovering a bar at 1280 px, and a keyboard Tab focus ring visible.

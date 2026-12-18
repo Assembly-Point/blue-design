@@ -16,7 +16,7 @@ pr: https://github.com/Assembly-Point/apds/pull/58
 completed: 2026-12-18T00:28:16.941Z
 ---
 
-PR https://github.com/Assembly-Point/apds/pull/58, branch agent/graph-demo, worktree C:\Users\demersa\Documents\GitHub\apds-graph-demo. Route: /design/demo/graph (screens in tmp/graph-*.png)
+PR https://github.com/Assembly-Point/apds/pull/58, branch agent/graph-demo, worktree C:\Users\demersa\Documents\GitHub\blue-design-graph-demo. Route: /design/demo/graph (screens in tmp/graph-*.png)
 
 ## Log
 

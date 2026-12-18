@@ -1,4 +1,4 @@
-# Demos for @apds/ui pieces without one
+# Demos for @blue-design/ui pieces without one
 
 ## Asked
 
@@ -6,7 +6,7 @@ Add a demo for everything that does not have one.
 
 ## Plan
 
-- [x] Inventory: @apds/ui exports not used in apps/demo: Slider, Switch, ListeningOrb, VvdIcon, useCopy/copyText, SidePanel
+- [x] Inventory: @blue-design/ui exports not used in apps/demo: Slider, Switch, ListeningOrb, VvdIcon, useCopy/copyText, SidePanel
 - [x] UiBasicsDemo.tsx: four Sections in the Showcase (Slider and Switch, Listening orb, VVD icons, Copy to clipboard)
 
 ## Decisions

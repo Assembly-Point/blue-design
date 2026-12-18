@@ -7,7 +7,7 @@
  *
  * What it gives you: <SplitPane id="urls-tree" start={...} end={...} defaultSize={30} />.
  * Drag the divider, use the arrow keys, or double-click to reset to the default. The size of
- * the start pane is kept on this device under apds.split.v1.<id>, so each id remembers
+ * the start pane is kept on this device under ap.split.v1.<id>, so each id remembers
  * its own layout across visits.
  *
  * Worth knowing: min and max (percent) clamp the start pane, and the size is saved only
@@ -37,7 +37,7 @@ export interface SplitPaneProps {
 
 /** One entry per split id, stored as the bare percent so older saved sizes keep working. */
 const splitKey = registerKey<number>({
-  key: 'apds.split.v1.',
+  key: 'ap.split.v1.',
   version: 1,
   label: 'Split pane sizes',
   fallback: 0,

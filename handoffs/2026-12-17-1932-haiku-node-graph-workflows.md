@@ -16,7 +16,7 @@ Parity queue task (node-editor, p1): named workflows with save/load, import/expo
 ## Decisions
 
 - Base: origin/agent/graph-demo (PR #58 still open).
-- Delete uses a two-step confirm button in the bar, not a Dialog (charts does not depend on @apds/ui).
+- Delete uses a two-step confirm button in the bar, not a Dialog (charts does not depend on @blue-design/ui).
 - WorkflowBar is exported, but NodeEditor does not render it yet (NodeEditor.tsx is touched by #56 and #64).
 - Storage goes through registerKey in the site demo, because scripts/check.mjs forbids raw localStorage in apps.
 

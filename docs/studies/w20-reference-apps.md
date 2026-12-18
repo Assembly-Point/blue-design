@@ -2,7 +2,7 @@
 
 Scope: web UI patterns a design system should copy. Read-only study. Only facts seen in fetched pages or search results are listed; anything else is marked UNVERIFIED.
 
-Repo note: the path `web` was named in the brief but no `web` repo exists under `Documents\GitHub`. This study is web research, so no repo files were read beyond `apds\AGENTS.md` (rules only).
+Repo note: the path `web` was named in the brief but no `web` repo exists under `Documents\GitHub`. This study is web research, so no repo files were read beyond `AGENTS.md` (rules only).
 
 ## 1) Inventory
 

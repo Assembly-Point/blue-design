@@ -6,7 +6,7 @@
 
 ## Plan
 
-- [x] Merge or close every open PR (apds: 83, 82, 79, 76 all merged; blue-list has none)
+- [x] Merge or close every open PR (ap: 83, 82, 79, 76 all merged; blue-list has none)
 - [x] Reword toast titles so each names its subject
 - [x] Footer: one short line on phones, details in the existing panel
 - [x] npm run check green, screenshot at 390 and 320 px

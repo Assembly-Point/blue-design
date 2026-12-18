@@ -181,7 +181,7 @@ export function sanitize(raw: unknown): AudioSettings {
   };
 }
 
-export const SETTINGS_KEY = 'apds-audio';
+export const SETTINGS_KEY = 'blue-design-audio';
 
 registerKey({
   key: SETTINGS_KEY,
