@@ -9,6 +9,7 @@
  * The point is the one-data-source idea: every demo reads the same entity model.
  * Gotcha: the demo data is seeded, so changing the seed or the sample names changes every screenshot.
  */
+import { CircleCheck, ListTodo, Loader } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import type { BoardItem } from '../board-model';
@@ -203,6 +204,7 @@ const KANBAN_KEYS = {
   doing: 'Data.Demo.Kanban.Doing.Label',
   done: 'Data.Demo.Kanban.Done.Label',
 } as const;
+const KANBAN_ICONS = { todo: ListTodo, doing: Loader, done: CircleCheck } as const;
 function useBoardItems() {
   const t = useTaskWorld(9);
   const [override, setOverride] = useState<BoardItem[] | null>(null);
@@ -221,7 +223,11 @@ function useBoardItems() {
 export function KanbanDemo({ variant }: { variant: 'lanes' | 'tabs' }) {
   const b = useBoardItems();
   const label = useDataT();
-  const kanbanColumns = statuses.map((s) => ({ id: s, title: label(KANBAN_KEYS[s]) }));
+  const kanbanColumns = statuses.map((s) => ({
+    id: s,
+    title: label(KANBAN_KEYS[s]),
+    icon: KANBAN_ICONS[s],
+  }));
   return <Kanban items={b.items} columns={kanbanColumns} onChange={b.setItems} variant={variant} />;
 }
 export function CalendarDemo() {

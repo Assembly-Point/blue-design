@@ -15,7 +15,7 @@ import {
   TriageList,
 } from '@blue-design/data';
 import { useLocale } from '@blue-design/i18n';
-import { RotateCcw, X } from 'lucide-react';
+import { CircleCheck, ListTodo, Loader, RotateCcw, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -121,9 +121,9 @@ export function DataDemo() {
   const [jobsPaused, setJobsPaused] = useState(false);
   const kanbanColumns = useMemo(
     () => [
-      { id: 'todo', title: t('Demo.Data.Kanban.Todo') },
-      { id: 'doing', title: t('Demo.Data.Kanban.Doing') },
-      { id: 'done', title: t('Demo.Data.Kanban.Done') },
+      { id: 'todo', title: t('Demo.Data.Kanban.Todo'), icon: ListTodo },
+      { id: 'doing', title: t('Demo.Data.Kanban.Doing'), icon: Loader },
+      { id: 'done', title: t('Demo.Data.Kanban.Done'), icon: CircleCheck },
     ],
     [t],
   );
