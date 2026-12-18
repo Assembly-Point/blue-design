@@ -316,6 +316,9 @@
   fr: L’application a maintenant une icône dans les onglets du navigateur, sur l’écran d’accueil de l’iPhone et d’Android, dans les tuiles Windows et dans les onglets épinglés de Safari; et la taille de l’interface descend jusqu’à 50 % (50, 60, 70, 80, 90, 100, 115, 130).
 - In the image lightbox you can drag the picture at any zoom, the wheel and pinch zoom toward the pointer, and double click zooms in on the spot.
   fr: Dans la visionneuse d’images, on peut déplacer l’image à tout niveau de zoom, la molette et le pincement zooment vers le pointeur, et le double-clic agrandit à l’endroit visé.
+- Keyboard focus shows a clear accent outline on every control, including in economy mode.
+  fr: Le focus au clavier affiche maintenant un contour d'accent net sur chaque contrôle, même en mode économie.
+
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
   fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.
 
