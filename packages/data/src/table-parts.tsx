@@ -25,6 +25,7 @@ import {
 import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
+  type Ref,
   useEffect,
   useRef,
   useState,
@@ -152,12 +153,21 @@ export function IconButton({
   );
 }
 
-export function SearchBox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+export function SearchBox({
+  value,
+  onChange,
+  inputRef,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  inputRef?: Ref<HTMLInputElement>;
+}) {
   const t = useDataT();
   return (
     <label className="flex min-w-0 flex-1 items-center gap-2 rounded-blue-design-sm border border-line bg-bg px-2.5 focus-within:border-acc">
       <Search className="size-4 shrink-0 text-mute" aria-hidden />
       <input
+        ref={inputRef}
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
