@@ -10,6 +10,8 @@
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
 - Buttons, tabs and menu triggers keep their label and icon on one line instead of wrapping.
   fr: Les boutons, onglets et déclencheurs de menu gardent leur libellé et leur icône sur une seule ligne au lieu de passer à la ligne.
+- Right-clicking anywhere in the app now opens a menu with the usual commands (copy, paste, open link, save image, print), grouped under small titles like in Card Studio. Shift + right-click still shows the browser menu.
+  fr: Un clic droit n’importe où dans l’application ouvre maintenant un menu avec les commandes habituelles (copier, coller, ouvrir le lien, enregistrer l’image, imprimer), regroupées sous de petits titres comme dans Card Studio. Maj + clic droit affiche toujours le menu du navigateur.
 
 - The chess page highlights only the moves the rules allow for a selected piece.
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
