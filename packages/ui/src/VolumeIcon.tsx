@@ -13,7 +13,7 @@
  * label); pass title if it stands alone.
  */
 import { VvdIcon } from './VvdIcon';
-import { volumeIconName } from './volumeIcon';
+import { volumeIconName } from './volumeLevel';
 
 export interface VolumeIconProps {
   value: number;
