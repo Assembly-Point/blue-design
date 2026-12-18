@@ -137,6 +137,7 @@ export const feedbackMessages = registerCatalog(
         '{n, plural, one {# modification attend} other {# modifications attendent}} la reconnexion.',
       'Feedback.Reconnect.Stats.Label': 'Ressources du serveur',
       'Feedback.Reconnect.Retry.Action': 'Réessayer maintenant',
+      'Feedback.Reconnect.Back.Title': 'Connexion au serveur rétablie',
     },
     {
       'Feedback.Bell.Title': 'Notifications',
@@ -250,6 +251,7 @@ export const feedbackMessages = registerCatalog(
         '{n, plural, one {# change} other {# changes}} waiting to sync.',
       'Feedback.Reconnect.Stats.Label': 'Server resources',
       'Feedback.Reconnect.Retry.Action': 'Retry now',
+      'Feedback.Reconnect.Back.Title': 'Connection to the server restored',
     },
   ),
 );
