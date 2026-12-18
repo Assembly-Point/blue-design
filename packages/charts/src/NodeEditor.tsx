@@ -51,6 +51,7 @@ import {
   wirePath,
 } from './graphModel';
 import { useResizeObserver } from './hooks';
+import { NodeFileMenu } from './NodeFileMenu';
 import { gridStyle } from './NodeGrid';
 import { NodeInspector } from './NodeInspector';
 import { AddNodePanel, ContextMenu, type MenuItem } from './NodeMenus';
@@ -412,6 +413,27 @@ export function NodeEditor({
 
   const canvas = (
     <div className="flex flex-col gap-1.5">
+      {!readOnly && (
+        <NodeFileMenu
+          graph={g}
+          hasSelection={sel.size > 0}
+          canUndo={hist.past.length > 0}
+          canRedo={hist.future.length > 0}
+          onUndo={doUndo}
+          onRedo={doRedo}
+          onSelectAll={() => {
+            setSel(new Set(g.nodes.map((n) => n.id)));
+            setSelEdge(null);
+          }}
+          onDuplicate={() => sel.size && paste(copySelection(g, sel), 24)}
+          onDelete={del}
+          onReplace={(next) => {
+            setSel(new Set());
+            setSelEdge(null);
+            change(next);
+          }}
+        />
+      )}
       <NodeToolbar
         {...{
           readOnly,
