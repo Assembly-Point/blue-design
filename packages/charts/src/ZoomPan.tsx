@@ -6,7 +6,8 @@
  * What it implements: ZoomPan listens for Ctrl or Cmd plus the wheel and for pinch to zoom, drags
  * to pan, and keys (plus, minus, arrows, zero) when focused. It reports the change through the
  * onZoom, onPan and onReset callbacks and leaves the actual maths to the chart.
- * Gotcha: a plain wheel is left alone on purpose, so the page keeps scrolling past the chart.
+ * Gotcha: by default a plain wheel is left alone so the page keeps scrolling past the chart. The
+ * node graph passes plainWheel, because a canvas is expected to zoom on the wheel like Miro does.
  * The optional onKey runs first and can claim a key by returning true.
  */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
@@ -31,6 +32,7 @@ export function ZoomPan({
   label,
   className,
   zoomed,
+  plainWheel,
   onKey,
   ...h
 }: ZoomPanHandlers & {
@@ -38,6 +40,8 @@ export function ZoomPan({
   label: string;
   className?: string;
   zoomed?: boolean;
+  /** A plain wheel zooms too (canvases like the node graph). Charts leave it off. */
+  plainWheel?: boolean;
   /** Runs first; return true when the key was handled. */
   onKey?: (e: KeyboardEvent) => boolean;
 }) {
@@ -53,7 +57,7 @@ export function ZoomPan({
     const node = el.current;
     if (!node) return;
     const onWheel = (e: WheelEvent) => {
-      if (!wheelZooms(e)) return;
+      if (!plainWheel && !wheelZooms(e)) return;
       e.preventDefault();
       const r = node.getBoundingClientRect();
       hRef.current.onZoom(
@@ -64,7 +68,7 @@ export function ZoomPan({
     };
     node.addEventListener('wheel', onWheel, { passive: false });
     return () => node.removeEventListener('wheel', onWheel);
-  }, []);
+  }, [plainWheel]);
 
   const rect = () => el.current?.getBoundingClientRect() ?? new DOMRect(0, 0, 1, 1);
   const down = (e: React.PointerEvent) => {

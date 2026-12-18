@@ -459,6 +459,7 @@ export function NodeEditor({
       <ZoomPan
         label={t('Charts.NodeEditor.Graph.Label')}
         zoomed
+        plainWheel
         className="overflow-hidden rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-bg)]"
         onZoom={(f, ax, ay) => setView((v) => zoomAt(v, ax * size.width, ay * height, f))}
         onPan={(dx, dy) =>

@@ -1,5 +1,7 @@
 # Changelog
 
+- The mouse wheel zooms in and out of the node graph; the page no longer scrolls while the pointer is over it.
+  fr: La molette de la souris zoome et dézoome dans le graphe de nœuds ; la page ne défile plus quand le pointeur est dessus.
 - Photo and card grids show a result count, a compact or comfortable density toggle, and a "Group similar" toggle that puts similar cards under one collapsible header with their count.
   fr: Les grilles de cartes affichent maintenant le nombre de résultats, un bouton de densité compact ou confortable, et « Grouper les similaires » qui regroupe les cartes semblables sous un en-tête repliable avec leur nombre.
 
