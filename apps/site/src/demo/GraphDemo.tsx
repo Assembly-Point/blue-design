@@ -149,6 +149,7 @@ export function GraphDemo() {
           key={currentId ?? 'none'}
           initial={base}
           tone="colored"
+          plainWheel
           height={height}
           inspector
           status={RUN_STATUS}

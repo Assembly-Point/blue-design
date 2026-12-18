@@ -93,6 +93,7 @@ export function NodeEditor({
   initial,
   tone = 'calm',
   readOnly = false,
+  plainWheel = false,
   height = 360,
   library = [],
   issues,
@@ -108,6 +109,8 @@ export function NodeEditor({
   initial: Graph;
   tone?: EditorTone;
   readOnly?: boolean;
+  /** The plain wheel zooms the graph instead of scrolling the page; Ctrl+wheel always zooms. */
+  plainWheel?: boolean;
   height?: number;
   /** Kinds the add-node popup offers. Empty means the add action is disabled. */
   library?: LibraryItem[];
@@ -459,6 +462,7 @@ export function NodeEditor({
       <ZoomPan
         label={t('Charts.NodeEditor.Graph.Label')}
         zoomed
+        plainWheel={plainWheel}
         className="overflow-hidden rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-bg)]"
         onZoom={(f, ax, ay) => setView((v) => zoomAt(v, ax * size.width, ay * height, f))}
         onPan={(dx, dy) =>

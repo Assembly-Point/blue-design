@@ -31,6 +31,7 @@ export function ZoomPan({
   label,
   className,
   zoomed,
+  plainWheel = false,
   onKey,
   ...h
 }: ZoomPanHandlers & {
@@ -38,6 +39,8 @@ export function ZoomPan({
   label: string;
   className?: string;
   zoomed?: boolean;
+  /** The plain wheel zooms too; only for a canvas that owns its whole area. */
+  plainWheel?: boolean;
   /** Runs first; return true when the key was handled. */
   onKey?: (e: KeyboardEvent) => boolean;
 }) {
@@ -53,7 +56,7 @@ export function ZoomPan({
     const node = el.current;
     if (!node) return;
     const onWheel = (e: WheelEvent) => {
-      if (!wheelZooms(e)) return;
+      if (!wheelZooms(e, plainWheel)) return;
       e.preventDefault();
       const r = node.getBoundingClientRect();
       hRef.current.onZoom(
@@ -64,7 +67,7 @@ export function ZoomPan({
     };
     node.addEventListener('wheel', onWheel, { passive: false });
     return () => node.removeEventListener('wheel', onWheel);
-  }, []);
+  }, [plainWheel]);
 
   const rect = () => el.current?.getBoundingClientRect() ?? new DOMRect(0, 0, 1, 1);
   const down = (e: React.PointerEvent) => {
