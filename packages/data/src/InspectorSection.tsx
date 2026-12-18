@@ -60,7 +60,7 @@ export function InspectorRating({
             onFocus={() => setHover(n)}
             onBlur={() => setHover(null)}
             onClick={() => onChange(n === value ? 0 : n)}
-            className="cursor-pointer border-0 bg-transparent p-0.5 focus-visible:outline-2 focus-visible:outline-acc"
+            className="flex cursor-pointer items-center justify-center border-0 bg-transparent p-0.5 focus-visible:outline-2 focus-visible:outline-acc max-md:size-11"
           >
             <Star aria-hidden className={on ? 'size-4 fill-acc text-acc' : 'size-4 text-mute'} />
           </button>
@@ -105,6 +105,7 @@ export function InspectorFooter({
             label={t('Data.Inspector.Previous.Label')}
             disabled={position.index <= 0}
             onClick={() => onPrev()}
+            className="max-md:size-11"
           />
           <span className="font-mono text-xs text-mute">
             {position.index + 1}/{position.count}
@@ -114,6 +115,7 @@ export function InspectorFooter({
             label={t('Data.Inspector.Next.Label')}
             disabled={stepItem(position.index, position.count, 1) === position.index}
             onClick={() => onNext()}
+            className="max-md:size-11"
           />
         </span>
       )}

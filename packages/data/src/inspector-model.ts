@@ -27,6 +27,15 @@ export function setAllSections(ids: readonly string[], isOpen: boolean): OpenSta
   return Object.fromEntries(ids.map((id) => [id, isOpen]));
 }
 
+/** Counts the keys of a section that hold a value (a checked box, or any text or number that is not empty). */
+export function countFilled(keys: readonly string[], values: Record<string, unknown>): number {
+  return keys.filter((key) => {
+    const value = values[key];
+    if (typeof value === 'boolean') return value;
+    return value !== undefined && value !== null && value !== '';
+  }).length;
+}
+
 /** Clamps a rating to a whole number from 0 to 5. */
 export function clampRating(value: number): number {
   if (!Number.isFinite(value)) return 0;

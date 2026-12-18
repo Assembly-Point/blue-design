@@ -199,6 +199,7 @@ export function InspectorDemo({ variant }: { variant: 'docked' | 'floating' }) {
         sections={sections}
         values={values}
         onChange={(s, k, v) => setValues((o) => ({ ...o, [s]: { ...o[s], [k]: v } }))}
+        onResetSection={(id) => setValues((o) => ({ ...o, [id]: saved[id] ?? {} }))}
         rating={{ value: rating, onChange: setRating }}
         actions={{
           dirty: isDirty(saved, values),

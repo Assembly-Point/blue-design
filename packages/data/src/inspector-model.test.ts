@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   clampRating,
+  countFilled,
   isDirty,
   isSectionOpen,
   ratingForKey,
@@ -63,5 +64,16 @@ describe('dirty check', () => {
     expect(isDirty({ title: 'a' }, { title: 'b' })).toBe(true);
     expect(isDirty({ title: 'a' }, { title: 'a', rating: 1 })).toBe(true);
     expect(isDirty({ title: 'a', rating: 1 }, { title: 'a' })).toBe(true);
+  });
+});
+
+describe('section count', () => {
+  it('counts only the keys that hold a value', () => {
+    const values = { title: 'Plan', estimate: 0, due: '', owner: null, pinned: true };
+    expect(countFilled(['title', 'estimate', 'due', 'owner', 'pinned', 'missing'], values)).toBe(3);
+  });
+
+  it('does not count an unchecked box', () => {
+    expect(countFilled(['pinned'], { pinned: false })).toBe(0);
   });
 });
