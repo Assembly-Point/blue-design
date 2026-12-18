@@ -39,6 +39,7 @@ export {
   readBuildInfo,
   useAppStatus,
 } from './Footer';
+export { type FooterJob, FooterJobs, jobSummary } from './FooterJobs';
 export * from './files';
 export type { StatusLevel, StatusResult } from './footerStatus';
 export { Glass } from './Glass';

@@ -8,7 +8,14 @@ import {
 import { ToastHost } from '@blue-design/feedback';
 import { useLocale } from '@blue-design/i18n';
 import { Meta, pageMeta } from '@blue-design/meta';
-import { BuildBanner, MobileNav, type NavItem, SwUpdateBanner } from '@blue-design/shell';
+import {
+  BuildBanner,
+  buildCiFetcher,
+  MobileNav,
+  type NavItem,
+  SwUpdateBanner,
+  useCiRun,
+} from '@blue-design/shell';
 import { BlueLightFilter } from '@blue-design/tokens';
 import { activeLeafId, Button, Dialog, Footer, ThemeToggle } from '@blue-design/ui';
 import { Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
@@ -25,6 +32,10 @@ import { type NavItemKey, navText } from './navItems.i18n';
 import { farmEntries, pageEntries } from './paletteEntries';
 import { SiteMenu } from './SiteMenu';
 import { matchesShortcut } from './shortcutStore';
+import { deployJobs } from './siteJobs';
+
+/** Module level so the deploy poll is one shared fetcher and does not restart on each render. */
+const deployFetcher = buildCiFetcher();
 
 /** Pages on the phone bottom bar, with a one word label that fits; every other page waits in the More sheet. */
 const MOBILE_PINNED: Record<string, NavItemKey> = {
@@ -51,6 +62,8 @@ export function Layout() {
     toDark: t('Site.Theme.ToDark.Action'),
   };
   const { locale } = useLocale();
+  const deploy = useCiRun(deployFetcher);
+  const jobs = deployJobs(deploy.run, deploy.past, deploy.now, t('Site.Jobs.Deploy.Label'));
 
   // Closes the drawer on each route change. The title and og/twitter tags come from <Meta> below.
   // biome-ignore lint/correctness/useExhaustiveDependencies: path is the trigger, not a value read
@@ -209,6 +222,7 @@ export function Layout() {
             commitUrl="https://github.com/Assembly-Point/apds/commit/"
             changelogHref="/design/changelog"
             statusHref="/design/status"
+            jobs={jobs}
           />
         </div>
       </div>

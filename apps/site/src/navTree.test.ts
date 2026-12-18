@@ -34,7 +34,7 @@ describe('navTree', () => {
     const tree = navTree(t(lang), lang);
 
     it(`has three calm groups, at most three levels deep (${lang})`, () => {
-      expect(tree.map((g) => g.id)).toEqual(['layers', 'farm', 'design']);
+      expect(tree.map((g) => g.id)).toEqual(['components', 'farm', 'design']);
       expect(tree.every((g) => g.heading)).toBe(true);
       // group, section, page
       expect(Math.max(...tree.map(depth))).toBe(3);

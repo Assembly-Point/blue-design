@@ -56,7 +56,8 @@ const LAZY: Record<string, () => Promise<{ default: React.ComponentType }>> = {
 export const LEGACY_REDIRECTS: Array<[string, string]> = [
   ...DEMO_PAGES.map((p): [string, string] => [legacyHref(p), p.to]),
   ...DEVICE_SLUGS.map((s): [string, string] => [`/demo/inputs/${s}`, `/app/devices/${s}`]),
-  ['/section/reference', '/section/help'],
+  ['/section/reference', '/section/docs'],
+  ['/section/help', '/section/docs'],
 ];
 
 export function demoRoutes(root: AnyRoute) {

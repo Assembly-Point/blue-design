@@ -2,6 +2,14 @@
 
 - The site is Blue Design again, organised around components: the menu is Design system, Screens and Reference, every page title names the component or pattern it shows, and the blueberry farm stays only as the sample data. The home page lists the design workflow (styles, elements, components, screens) with live components that explain themselves.
   fr: Le site redevient Blue Design et s’organise autour des composants : le menu se divise en Système de design, Écrans et Référence, chaque titre de page nomme le composant ou le motif présenté, et la bleuetière ne reste que comme données d’exemple. La page d’accueil présente le flux de conception (styles, éléments, composants, écrans) avec des composants en direct qui s’expliquent eux-mêmes.
+- The design side menu groups the building blocks as Components, adds a Screens group for the visual builder, and keeps the wiki and guides apart under Documentation. Each package on the Components page has a Documentation popup.
+  fr: Le menu latéral du design regroupe les briques sous Briques, ajoute un groupe Écrans pour l’éditeur visuel, et garde le wiki et les guides à part sous Documentation. Chaque paquet de la page Composants a une fenêtre de documentation.
+
+- The picking list's sync errors and the speed slider (on the mouse page and the tokens showcase) now read in French on French pages: « Le serveur a répondu 404 », « Vitesse » instead of « Speed ».
+  fr: Les erreurs de synchronisation de la liste de cueillette et le curseur de vitesse (page souris et vitrine des jetons) s’affichent maintenant en français sur les pages françaises : « Le serveur a répondu 404 », « Vitesse » au lieu de « Speed ».
+
+- The notifications panel opens next to the bell and stays fully on screen, including when the bell sits in the side menu.
+  fr: Le panneau des notifications s’ouvre à côté de la cloche et reste entièrement à l’écran, même quand la cloche est dans le menu latéral.
 - The row count in data tables reads "6 rows" in English and "6 lignes" in French (singular for one row, "Aucune ligne" for none) instead of staying in English.
   fr: Le compte de lignes des tableaux de données affiche « 6 lignes » en français (singulier pour une ligne, « Aucune ligne » pour aucune) au lieu de rester en anglais.
 - Gantt bars can hold stages (for example dough, bake, pack): each stage fills its share of the bar, labelled inside it, with a legend under the chart.
@@ -25,6 +33,8 @@
   fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
 ## 2026-12-18
 
+- While the site is being deployed, the footer shows a running-job pill with a progress bar; a click lists the jobs. The pill is hidden when nothing runs.
+  fr: Pendant la mise en ligne du site, le pied de page affiche une pastille de tâches avec une barre de progression; un clic liste les tâches. La pastille est absente quand rien ne tourne.
 - On a phone, a grouped table keeps each group's label and count in view when the table scrolls sideways.
   fr: Sur téléphone, un tableau groupé garde le nom de chaque groupe et son compte visibles quand le tableau défile latéralement.
 

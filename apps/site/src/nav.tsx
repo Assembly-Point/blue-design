@@ -85,8 +85,8 @@ export const SECTION_IDS = [
   'harvest',
   'office',
   'play',
-  'layers',
-  'help',
+  'components',
+  'docs',
   'project',
   'settings',
   'about',
@@ -120,7 +120,7 @@ export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanel
 
   // The design system comes first: the components are the product, the screens are examples built from them.
   const system: SidePanelNode = section(
-    'layers',
+    'components',
     n('Nav.Section.Layers.Label'),
     Blocks,
     [
@@ -161,17 +161,18 @@ export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanel
     n('Nav.Design.Group.Label'),
     BookOpen,
     [
-      section('help', n('Nav.Section.Help.Label'), GraduationCap, [
+      // Documentation is kept apart from the demos: how things work and how to use them.
+      section('docs', n('Nav.Section.Docs.Label'), GraduationCap, [
         nav('/wiki'),
         nav('/docs'),
         nav('/blog'),
-        nav('/urls'),
-        nav('/comparisons'),
       ]),
       section('project', tr('Site.Nav.Project.Label'), ListChecks, [
         nav('/roadmap'),
         nav('/status'),
         nav('/history'),
+        nav('/urls'),
+        nav('/comparisons'),
         page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
         page('/automations', tr('Site.Palette.Automations.Title'), Zap),
       ]),

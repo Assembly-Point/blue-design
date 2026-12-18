@@ -8,8 +8,12 @@
  * Gotcha: this list is by hand; add a card when a package gains a component, and point `demo` at a route that
  * exists in apps/site/src/demo/routes.tsx.
  */
-import { ExternalLink } from 'lucide-react';
+import { useLocale } from '@blue-design/i18n';
+import { Button, Dialog } from '@blue-design/ui';
+import { BookOpen, Check, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
 import { usePagesT } from './catalog.pages';
+import { COMPONENT_DOCS, type ComponentDoc } from './componentDocs';
 
 type PagesKey = Parameters<ReturnType<typeof usePagesT>>[0];
 
@@ -38,6 +42,9 @@ const PACKAGES: { pkg: string; what: PagesKey; demo: string }[] = [
 
 export function ComponentGallery() {
   const t = usePagesT();
+  const { locale } = useLocale();
+  const lang = locale === 'fr' ? 'fr' : 'en';
+  const [doc, setDoc] = useState<ComponentDoc | null>(null);
   return (
     <section aria-labelledby="packages-title">
       <h2 id="packages-title" className="mt-10 mb-2.5 text-xl font-semibold">
@@ -50,16 +57,55 @@ export function ComponentGallery() {
               <code>{p.pkg}</code>
             </h3>
             <p className="m-0 mb-3 text-sm text-mute">{t(p.what)}</p>
-            <a
-              className="inline-flex items-center gap-1.5 text-sm text-acc underline"
-              href={p.demo}
-            >
-              <ExternalLink className="size-4" aria-hidden />
-              {t('Site.Gallery.Demo.Action')}
-            </a>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                className="inline-flex items-center gap-1.5 text-sm text-acc underline"
+                href={p.demo}
+              >
+                <ExternalLink className="size-4" aria-hidden />
+                {t('Site.Gallery.Demo.Action')}
+              </a>
+              <button
+                type="button"
+                className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-sm text-acc underline"
+                onClick={() => setDoc(COMPONENT_DOCS.find((d) => d.pkg === p.pkg) ?? null)}
+              >
+                <BookOpen className="size-4" aria-hidden />
+                {t('Site.Gallery.Doc.Action')}
+              </button>
+            </div>
           </article>
         ))}
       </div>
+      <Dialog
+        open={doc !== null}
+        onClose={() => setDoc(null)}
+        title={doc?.pkg ?? ''}
+        footer={
+          <Button
+            variant="primary"
+            icon={<Check className="size-4" aria-hidden />}
+            onClick={() => setDoc(null)}
+          >
+            {t('Site.Gallery.Doc.Done.Action')}
+          </Button>
+        }
+      >
+        {doc && (
+          <div className="flex flex-col gap-3">
+            <p className="m-0 font-medium">{doc.summary[lang]}</p>
+            <p className="m-0 text-sm text-mute">{t('Site.Gallery.Doc.Usage.Label')}</p>
+            <pre className="m-0 whitespace-pre-wrap break-words rounded-blue-design-sm bg-fg/5 p-3 font-mono text-sm">
+              <code>{doc.usage}</code>
+            </pre>
+            {doc.body[lang].map((paragraph) => (
+              <p key={paragraph} className="m-0 text-mute">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        )}
+      </Dialog>
     </section>
   );
 }
