@@ -61,3 +61,10 @@ Each agent does ONE task, then reports and exits. The orchestrator spawns the ne
 6. Commit the queue snapshot (completed tasks, comparisons) from `apds-parity` by PR, small and often.
 7. Measure commit-to-deploy time (`gh run list`) and shorten it; log the numbers in `docs/WISHES.md`.
 8. Catastrophe only (production down and not fixable, data loss, repeated red `main`, runaway cost): email alderoberge@gmail.com with what happened and the exact state.
+
+## Rename note (2026-12-18)
+The project was renamed on `main`: root package `blue-design`, workspace scope `@blue-design/*` (was `@apds/*`), Tailwind radius `rounded-blue-design`. Folder names (`apds`, `apds-parity`, `apds-<slug>` worktrees) and the live URL (`/design`) are unchanged. Read `git log origin/main` and the package.json files before assuming an `@apds/...` import still exists; run `npm install` in a worktree if dependencies look stale after a rebase.
+
+## Route note (2026-12-18)
+
+The old live demos moved to the "Bleuet" farm pages under `/design/app/<name>` (e.g. data/Gantt: `/design/app/kitchen`, node graph: `/design/app/irrigation`, chess: `/design/app/chess`); `/design/demo/data`, `/design/demo/graph` and `/design/demo/chess-board` now 404 or redirect to `/design/app/operations`. Task bodies written earlier still name the old demo routes: find the real route with `git fetch; git show origin/main:scripts/routes.mjs` or `node scripts/demo-urls.mjs` in a fresh worktree, and for any component use `/design/demo/variant/<id>/` (still live). Say the real route in the ship task body.

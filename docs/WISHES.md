@@ -22,3 +22,4 @@ Orchestrator: build the cheapest first, then move the line to "Done" with the co
 - Open: a verify command that builds, serves on a free port, shoots 4 variants (1280/390 x light/dark) of a route and writes a contact sheet PNG in one call.
 
 ## Done
+- shipper: gh pr merge --delete-branch fails when main is checked out in another worktree; merge lands anyway; delete ref via git push origin --delete (added to shipper.md)
