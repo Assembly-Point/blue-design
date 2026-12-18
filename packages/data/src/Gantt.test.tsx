@@ -306,3 +306,16 @@ describe('Gantt section folding', () => {
     expect(screen.queryByRole('button', { name: 'Design' })).toBeNull();
   });
 });
+
+describe('Gantt live window', () => {
+  it('reveals a finished row through the show-more control', () => {
+    const live: GanttTask[] = [
+      { id: 'old', title: 'Old', start: '2020-01-01', end: '2020-01-05', progress: 1 },
+      { id: 'now', title: 'Now', start: '2020-01-01', end: '2999-01-01' },
+    ];
+    render(<Gantt tasks={live} labels={labels} finishedLimit={0} />);
+    expect(screen.queryByRole('button', { name: 'Old' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Afficher 1 de plus' }));
+    expect(screen.getByRole('button', { name: 'Old' })).toBeTruthy();
+  });
+});

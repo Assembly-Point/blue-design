@@ -43,8 +43,10 @@ import {
   useRef,
   useState,
 } from 'react';
+import { isoDate } from './board-model';
 import { useDataT } from './catalog';
 import { GanttFilters } from './GanttFilters';
+import { keepRowOrder, sortLiveRows, windowLiveRows } from './gantt-live';
 import {
   anchoredScrollLeft,
   type BarEdge,
@@ -97,6 +99,8 @@ export interface GanttProps {
   onChangeTask?: (task: GanttTask) => void;
   /** Draws the occupancy strip above the rows: how many tasks run on each day. Off by default. */
   showOccupancy?: boolean;
+  /** Live schedule: running and waiting rows always show, and only this many finished rows (the most recent). Off when unset. */
+  finishedLimit?: number;
 }
 
 /** A drag in progress: the task as it was, and as it would be if dropped now. */
@@ -210,6 +214,7 @@ export function Gantt({
   onSelectTask,
   onChangeTask,
   showOccupancy = false,
+  finishedLimit,
 }: GanttProps) {
   const t = useDataT();
   const labels = labelsProp ?? { title: t('Data.Gantt.Title'), empty: t('Data.Gantt.Empty') };
@@ -245,10 +250,26 @@ export function Gantt({
     () => (drag ? tasks.map((task) => (task.id === drag.id ? drag.task : task)) : tasks),
     [tasks, drag],
   );
+  // Live mode freezes the row order per filter and task list, so a row that starts or ends stays put.
+  const [finishedExtra, setFinishedExtra] = useState(0);
+  const liveOrder = useRef<{ key: string; ids: string[] }>({ key: '', ids: [] });
+  const todayIso = isoDate(new Date());
+  const listKey = [query, tone, sort, tasks.map((task) => task.id).join('\u0001')].join('\u0000');
+  const liveWindow = useMemo(() => {
+    if (finishedLimit === undefined) return null;
+    const prev = liveOrder.current.key === listKey ? liveOrder.current.ids : [];
+    const ordered = keepRowOrder(
+      prev,
+      sortLiveRows(filterTasks(shown, query, tone), todayIso, sort),
+    );
+    liveOrder.current = { key: listKey, ids: ordered.map((task) => task.id) };
+    return windowLiveRows(ordered, todayIso, finishedLimit + finishedExtra);
+  }, [shown, query, tone, sort, listKey, finishedLimit, finishedExtra, todayIso]);
   const visible = useMemo(
-    () => sortTasks(filterTasks(shown, query, tone), sort),
-    [shown, query, tone, sort],
+    () => liveWindow?.rows ?? sortTasks(filterTasks(shown, query, tone), sort),
+    [liveWindow, shown, query, tone, sort],
   );
+  const hiddenFinished = liveWindow?.hidden ?? 0;
   const range = useMemo(() => ganttRange(visible), [visible]);
   const filterRow =
     tasks.length > 0 ? (
@@ -857,6 +878,18 @@ export function Gantt({
             </li>
           ))}
         </ul>
+      )}
+      {hiddenFinished > 0 && (
+        <button
+          type="button"
+          onClick={() => setFinishedExtra((n) => n + Math.max(1, finishedLimit ?? 1))}
+          className="flex min-h-11 items-center gap-2 self-start rounded-blue-design border border-line px-3 text-sm text-fg hover:text-acc"
+        >
+          <ChevronDown className="size-4" aria-hidden="true" />
+          {t('Data.Gantt.Live.ShowMore', {
+            count: Math.min(hiddenFinished, Math.max(1, finishedLimit ?? 1)),
+          })}
+        </button>
       )}
     </section>
   );
