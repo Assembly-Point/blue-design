@@ -10,12 +10,17 @@
  * moveNode (before, after or inside), toggleFlag and toggleAll.
  * Gotcha: moveNode refuses to drop a node into its own descendants, which would create a cycle.
  */
+import type { ReactNode } from 'react';
 export interface TreeNode {
   id: string;
   parentId: string | null;
   label: string;
   hidden?: boolean;
   locked?: boolean;
+  /** An optional icon drawn before the label, to tell kinds of rows apart. */
+  icon?: ReactNode;
+  /** Optional muted text after the label, such as the kind of item behind a custom name. */
+  detail?: string;
 }
 
 export interface TreeRow {

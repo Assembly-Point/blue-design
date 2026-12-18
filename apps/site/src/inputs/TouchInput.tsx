@@ -87,7 +87,7 @@ export function TouchInput() {
               // biome-ignore lint/suspicious/noArrayIndexKey: positions change every frame
               key={i}
               aria-hidden
-              className="pointer-events-none absolute size-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-solid/40 ring-2 ring-accent-solid"
+              className="pointer-events-none absolute size-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-acc-solid/40 ring-2 ring-acc-solid"
               style={{ left: p.x, top: p.y }}
             />
           ))}

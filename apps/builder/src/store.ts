@@ -33,11 +33,41 @@ import { getComponent, resolveProps } from './registry';
 
 const LIMIT = 100;
 
+const walk = (ns: BNode[]): BNode[] => ns.flatMap((n) => [n, ...walk(n.children)]);
+
+/**
+ * The blocks an action applies to: the whole selection, or the primary block alone. A block nested
+ * inside another selected block rides along with its parent, so it is not acted on twice.
+ */
+function targets(root: BNode[], selection: string[], selected: string | null): string[] {
+  const ids = selection.length ? selection : selected ? [selected] : [];
+  const inside = new Set<string>();
+  for (const id of ids) {
+    const n = findNode(root, id);
+    if (n) for (const c of walk(n.children)) inside.add(c.id);
+  }
+  return ids.filter((id) => !inside.has(id) && !!findNode(root, id));
+}
+
+/** Shifts the free-placed blocks among ids by dx, dy, never past the page's left or top edge. */
+function offsetPos(root: BNode[], ids: string[], dx: number, dy: number): BNode[] {
+  return ids.reduce(
+    (r, id) =>
+      updateNode(r, id, (n) =>
+        n.pos ? { ...n, pos: { x: Math.max(0, n.pos.x + dx), y: Math.max(0, n.pos.y + dy) } } : n,
+      ),
+    root,
+  );
+}
+
 interface State {
   project: Project;
   past: Project[];
   future: Project[];
+  /** The primary block (the one the inspector edits). */
   selected: string | null;
+  /** Every selected block, the primary included; empty when nothing is selected. */
+  selection: string[];
   device: Device;
   clipboard: BNode | null;
   saved: 'idle' | 'saving' | 'saved' | 'error';
@@ -48,7 +78,16 @@ interface State {
   commit: (next: Project, coalesceKey?: string) => void;
   undo: () => void;
   redo: () => void;
-  select: (id: string | null) => void;
+  /** Selects one block. With keep, a block already in the selection keeps the whole group. */
+  select: (id: string | null, keep?: boolean) => void;
+  /** Shift or Ctrl click: adds the block to the selection, or removes it when it is already there. */
+  toggleSelect: (id: string) => void;
+  selectAll: () => void;
+  removeSelection: () => void;
+  duplicateSelection: () => void;
+  nudgeSelection: (dx: number, dy: number) => void;
+  /** Drags the selection so that the primary block lands on pos; the others keep their offset. */
+  moveSelection: (primaryId: string, pos: Pos) => void;
   setDevice: (d: Device) => void;
   load: (p: Project, resetHistory?: boolean) => void;
   setSaved: (s: State['saved']) => void;
@@ -85,6 +124,7 @@ export const useBuilder = create<State>()((set, get) => {
     past: [],
     future: [],
     selected: null,
+    selection: [],
     device: 'desktop',
     clipboard: null,
     saved: 'idle',
@@ -119,12 +159,68 @@ export const useBuilder = create<State>()((set, get) => {
       if (!next) return;
       set({ project: next, past: [...past, project], future: future.slice(1), lastCoalesce: null });
     },
-    select: (selected) => set({ selected }),
+    select: (selected, keep = false) =>
+      set(
+        keep && selected && get().selection.includes(selected)
+          ? { selected }
+          : { selected, selection: selected ? [selected] : [] },
+      ),
+    toggleSelect: (id) => {
+      const cur = get().selection;
+      if (cur.includes(id)) {
+        const next = cur.filter((x) => x !== id);
+        set({ selection: next, selected: next.at(-1) ?? null });
+      } else set({ selection: [...cur, id], selected: id });
+    },
+    selectAll: () => {
+      const ids = walk(get().project.root).map((n) => n.id);
+      set({ selection: ids, selected: ids[0] ?? null });
+    },
+    removeSelection: () => {
+      const { project, selection, selected } = get();
+      const ids = targets(project.root, selection, selected);
+      if (!ids.length) return;
+      edit((root) => ids.reduce((r, id) => removeNode(r, id), root));
+      set({ selected: null, selection: [] });
+      if (ids.length > 1) get().say(`Removed ${ids.length} blocks`);
+    },
+    duplicateSelection: () => {
+      const { project, selection, selected } = get();
+      let root = project.root;
+      const copies: string[] = [];
+      for (const id of targets(project.root, selection, selected)) {
+        const loc = locate(root, id);
+        if (!loc) continue;
+        const copy = cloneNode(loc.node);
+        if (copy.pos) copy.pos = { x: copy.pos.x + 16, y: copy.pos.y + 16 };
+        root = insertNode(root, loc.parent?.id ?? null, loc.index + 1, copy);
+        copies.push(copy.id);
+      }
+      if (!copies.length) return;
+      get().commit({ ...project, root });
+      set({ selected: copies.at(-1) ?? null, selection: copies });
+    },
+    nudgeSelection: (dx, dy) => {
+      const { project, selection, selected } = get();
+      const ids = targets(project.root, selection, selected);
+      if (!ids.length) return;
+      edit((root) => offsetPos(root, ids, dx, dy), `nudge:${ids.join(',')}`);
+    },
+    moveSelection: (primaryId, pos) => {
+      const { project, selection, selected } = get();
+      const primary = findNode(project.root, primaryId);
+      if (!primary?.pos) return;
+      const ids = targets(project.root, selection, selected);
+      const dx = pos.x - primary.pos.x;
+      const dy = pos.y - primary.pos.y;
+      edit((root) => offsetPos(root, ids, dx, dy), `group:${ids.join(',')}`);
+    },
     setDevice: (device) => set({ device }),
     load: (project, resetHistory = true) =>
       set({
         project,
         selected: null,
+        selection: [],
         ...(resetHistory ? { past: [], future: [], lastCoalesce: null } : {}),
       }),
     setSaved: (saved) => set({ saved }),
@@ -168,6 +264,7 @@ export const useBuilder = create<State>()((set, get) => {
     remove: (id) => {
       edit((root) => removeNode(root, id));
       if (get().selected === id) set({ selected: null });
+      set({ selection: get().selection.filter((x) => x !== id) });
     },
     duplicate: (id) => {
       const loc = locate(get().project.root, id);

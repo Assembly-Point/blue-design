@@ -152,17 +152,25 @@ describe('typed pins', () => {
   it('connects matching types and any on either side', () => {
     expect(connect(g, P('src'), P('mix'), 'e1').ok).toBe(true);
   });
-  it('refuses a mismatched type with a reason', () => {
+  it('refuses a mismatched type and names both types in the reason', () => {
     expect(connect(g, P('src'), P('txt'), 'e1')).toEqual({
       ok: false,
-      reason: 'Pin types do not match',
-      reasonKey: 'Charts.NodeEditor.Error.Type',
+      reason: 'audio cannot connect to text',
+      reasonKey: 'Charts.NodeEditor.Error.TypeNames',
+      params: { from: 'audio', to: 'text' },
     });
   });
   it('flags a mismatched wire that was loaded from data', () => {
     const bad: Graph = { ...g, edges: [{ id: 'x', from: P('src'), to: P('txt') }] };
     const issues = validateGraph(bad);
-    expect(issues[0]).toMatchObject({ code: 'type-mismatch', level: 'error', node: 'txt' });
+    expect(issues[0]).toMatchObject({
+      code: 'type-mismatch',
+      level: 'error',
+      node: 'txt',
+      message: 'audio cannot connect to text',
+      reasonKey: 'Charts.NodeEditor.Error.TypeNames',
+      params: { from: 'audio', to: 'text' },
+    });
   });
 });
 

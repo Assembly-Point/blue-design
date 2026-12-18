@@ -13,9 +13,10 @@ import {
   Queue,
   type QueueItem,
   TriageList,
+  WatchedFolder,
 } from '@blue-design/data';
 import { useLocale } from '@blue-design/i18n';
-import { CircleCheck, ListTodo, Loader, RotateCcw, X } from 'lucide-react';
+import { Activity, CircleCheck, ListTodo, Loader, RotateCcw, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -59,6 +60,40 @@ const TASK_STATUS_KEYS = {
   done: 'Demo.Data.Table.Status.Done',
 } as const;
 const TASK_OWNERS = ['Alex', 'Sam', 'Noor', 'Wren'];
+
+/** The watched-folder card with sample state; Scan now runs a simulated scan so the running state shows. */
+function WatchedFolderSample() {
+  const sample = 'C:\\Users\\demersa\\Pictures\\Imports\\2026-12-18';
+  const [path, setPath] = useState(sample);
+  const [intervalMinutes, setIntervalMinutes] = useState(60);
+  const [active, setActive] = useState(true);
+  const [scanning, setScanning] = useState(false);
+  const [lastScan, setLastScan] = useState<string | undefined>('2026-12-18 09:14');
+  const [lastResult, setLastResult] = useState<string | undefined>('12 nouvelles photos');
+  const scan = () => {
+    setScanning(true);
+    window.setTimeout(() => {
+      setScanning(false);
+      setLastScan('2026-12-18 09:30');
+      setLastResult('3 nouvelles photos');
+    }, 4000);
+  };
+  return (
+    <WatchedFolder
+      path={path}
+      onBrowse={() => setPath(sample)}
+      intervalMinutes={intervalMinutes}
+      onIntervalChange={setIntervalMinutes}
+      active={active}
+      onToggleActive={setActive}
+      onScanNow={scan}
+      lastScan={lastScan}
+      lastResult={lastResult}
+      scanning={scanning}
+      progress={scanning ? '120 sur 800 fichiers' : undefined}
+    />
+  );
+}
 
 export function DataDemo() {
   const t = useDemosT();
@@ -122,6 +157,7 @@ export function DataDemo() {
   ]);
   const [jobsPaused, setJobsPaused] = useState(false);
   const [groupSimilar, setGroupSimilar] = useState(false);
+  const [showOccupancy, setShowOccupancy] = useState(false);
   const kanbanColumns = useMemo(
     () => [
       { id: 'todo', title: t('Demo.Data.Kanban.Todo'), icon: ListTodo },
@@ -266,8 +302,20 @@ export function DataDemo() {
       <h1 className="text-2xl font-semibold text-fg">{t('Demo.Data.Title')}</h1>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Timeline.Title')}</h2>
+        <button
+          type="button"
+          aria-pressed={showOccupancy}
+          onClick={() => setShowOccupancy((on) => !on)}
+          className={`flex items-center gap-1 self-start rounded-blue-design border border-line px-2 py-1 text-xs ${
+            showOccupancy ? 'bg-acc/20 text-fg' : 'text-muted hover:text-fg'
+          }`}
+        >
+          <Activity className="size-4" aria-hidden="true" />
+          {t('Demo.Data.Timeline.Occupancy.Toggle')}
+        </button>
         <Gantt
           tasks={tasks}
+          showOccupancy={showOccupancy}
           labels={{
             title: t('Demo.Data.Timeline.Title'),
             empty: t('Demo.Data.Timeline.Empty'),
@@ -299,6 +347,9 @@ export function DataDemo() {
           <h2 className="text-sm font-medium text-fg">{t('Demo.Data.Queue.Error.Title')}</h2>
           <Queue items={[]} onChange={() => undefined} state="error" />
         </div>
+      </section>
+      <section className="flex flex-col gap-2">
+        <WatchedFolderSample />
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Jobs.Title')}</h2>

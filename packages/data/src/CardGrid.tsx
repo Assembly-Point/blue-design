@@ -22,8 +22,16 @@ import {
   Layers,
   LayoutGrid,
   Rows3,
+  Search,
 } from 'lucide-react';
-import { type KeyboardEvent, type MouseEvent, type ReactNode, useRef, useState } from 'react';
+import {
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { useDataT } from './catalog';
 import {
   EMPTY_SELECTION,
@@ -127,6 +135,13 @@ export function CardGrid<T>(props: CardGridProps<T>) {
   const [raw, setRaw] = useState<GridSelection>(EMPTY_SELECTION);
   const [density, setDensity] = useState<Density>('comfortable');
   const [collapsed, setCollapsed] = useState<ReadonlySet<string | null>>(new Set());
+  // On a phone the search is an icon until opened or until a query is set.
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchShown = searchOpen || table.query !== '';
+  const searchInput = useRef<HTMLInputElement | null>(null);
+  useEffect(() => {
+    if (searchOpen) searchInput.current?.focus();
+  }, [searchOpen]);
   const listRef = useRef<HTMLElement | null>(null);
   const setListRef = (el: HTMLElement | null) => {
     listRef.current = el;
@@ -244,69 +259,99 @@ export function CardGrid<T>(props: CardGridProps<T>) {
 
   return (
     <section aria-label={`${props.id} cards`} className="text-fg">
-      <div className="flex flex-wrap items-center gap-2 pb-3">
-        <SearchBox value={table.query} onChange={table.setQuery} />
-        <label className="flex items-center gap-1 text-xs text-mute">
-          {t('Data.Cards.Sort.Label')}
-          <select
-            value={table.sort?.col ?? ''}
-            onChange={(e) => e.target.value && table.toggleSort(e.target.value)}
-            className="rounded-blue-design-sm border border-line bg-bg px-2 py-1.5 text-sm text-fg"
-          >
-            <option value="">{t('Data.Cards.Sort.None')}</option>
-            {sortable.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.header}
-              </option>
-            ))}
-          </select>
-        </label>
-        <IconButton
-          icon={<Dir className="size-4" />}
-          label={
-            table.sort
-              ? t('Data.Cards.Sort.Reverse.Label', { dir: table.sort.dir })
-              : t('Data.Cards.Sort.Label')
-          }
-          disabled={!table.sort}
-          onClick={() => table.sort && table.toggleSort(table.sort.col)}
-        />
-        {selectable && (
-          <span className="ml-auto text-xs whitespace-nowrap text-mute" aria-live="polite">
-            {t('Data.Cards.Selected.Count', { count: selectedCount })}
-          </span>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center gap-2 pb-3">
-        <p className="m-0 text-sm font-medium whitespace-nowrap text-fg" aria-live="polite">
-          {resultLabel ?? t('Data.Cards.Results.Label', { count: table.processed.length })}
-        </p>
-        {toolbar}
-        <div className="ml-auto flex items-center gap-2">
-          {groupSimilar && (
-            <IconButton
-              icon={<Layers className="size-4" />}
-              label={t('Data.Cards.Group.Label')}
-              pressed={groupSimilar.active}
-              onClick={groupSimilar.onToggle}
-            />
-          )}
+      {/* Phone: one row, scrolled sideways as a last resort. From sm: two rows as before. */}
+      <div className="flex flex-nowrap items-center gap-1 overflow-x-auto pb-3 sm:block sm:gap-2 sm:overflow-visible sm:pb-0">
+        <div className="contents sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:pb-3">
           <IconButton
-            icon={
-              density === 'compact' ? (
-                <LayoutGrid className="size-4" />
-              ) : (
-                <Rows3 className="size-4" />
-              )
-            }
-            label={
-              density === 'compact'
-                ? t('Data.Cards.Density.Comfortable.Label')
-                : t('Data.Cards.Density.Compact.Label')
-            }
-            pressed={density === 'compact'}
-            onClick={() => setDensity((d) => (d === 'compact' ? 'comfortable' : 'compact'))}
+            icon={<Search className="size-4" />}
+            label={t('Data.Table.Search.Label')}
+            onClick={() => setSearchOpen(true)}
+            className={searchShown ? 'hidden' : 'sm:hidden'}
           />
+          <div
+            role="search"
+            className={`min-w-[12rem] flex-1 sm:min-w-0 ${searchShown ? 'flex' : 'hidden'} sm:flex`}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget) && table.query === '') {
+                setSearchOpen(false);
+              }
+            }}
+          >
+            <SearchBox value={table.query} onChange={table.setQuery} inputRef={searchInput} />
+          </div>
+          <label className="relative flex shrink-0 items-center gap-1 text-xs text-mute max-sm:size-11 max-sm:justify-center max-sm:rounded-blue-design-sm max-sm:border max-sm:border-line max-sm:text-fg max-sm:hover:border-acc">
+            <span className="hidden sm:inline">{t('Data.Cards.Sort.Label')}</span>
+            <ArrowUpDown className="pointer-events-none size-4 sm:hidden" aria-hidden />
+            <select
+              aria-label={t('Data.Cards.Sort.Label')}
+              value={table.sort?.col ?? ''}
+              onChange={(e) => e.target.value && table.toggleSort(e.target.value)}
+              className="max-sm:absolute max-sm:inset-0 max-sm:h-full max-sm:w-full max-sm:cursor-pointer max-sm:opacity-0 rounded-blue-design-sm border border-line bg-bg px-2 py-1.5 text-sm text-fg sm:static"
+            >
+              <option value="">{t('Data.Cards.Sort.None')}</option>
+              {sortable.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.header}
+                </option>
+              ))}
+            </select>
+          </label>
+          <IconButton
+            icon={<Dir className="size-4" />}
+            label={
+              table.sort
+                ? t('Data.Cards.Sort.Reverse.Label', { dir: table.sort.dir })
+                : t('Data.Cards.Sort.Label')
+            }
+            disabled={!table.sort}
+            onClick={() => table.sort && table.toggleSort(table.sort.col)}
+          />
+          {selectable && (
+            // On a phone the count is the bare number; the full sentence stays for screen readers.
+            <span className="ml-auto text-xs whitespace-nowrap text-mute" aria-live="polite">
+              <span className="max-sm:sr-only">
+                {t('Data.Cards.Selected.Count', { count: selectedCount })}
+              </span>
+              <span className="sm:hidden" aria-hidden>
+                {selectedCount}
+              </span>
+            </span>
+          )}
+        </div>
+        <div className="contents sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:pb-3">
+          <p
+            className="m-0 shrink-0 text-sm font-medium whitespace-nowrap text-fg"
+            aria-live="polite"
+          >
+            {resultLabel ?? t('Data.Cards.Results.Label', { count: table.processed.length })}
+          </p>
+          {toolbar}
+          <div className="ml-auto flex shrink-0 items-center gap-0 sm:gap-2">
+            {groupSimilar && (
+              <IconButton
+                icon={<Layers className="size-4" />}
+                label={t('Data.Cards.Group.Label')}
+                pressed={groupSimilar.active}
+                onClick={groupSimilar.onToggle}
+              />
+            )}
+            <IconButton
+              icon={
+                density === 'compact' ? (
+                  <LayoutGrid className="size-4" />
+                ) : (
+                  <Rows3 className="size-4" />
+                )
+              }
+              label={
+                density === 'compact'
+                  ? t('Data.Cards.Density.Comfortable.Label')
+                  : t('Data.Cards.Density.Compact.Label')
+              }
+              pressed={density === 'compact'}
+              onClick={() => setDensity((d) => (d === 'compact' ? 'comfortable' : 'compact'))}
+            />
+          </div>
         </div>
       </div>
       {groups ? (

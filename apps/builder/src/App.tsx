@@ -25,6 +25,7 @@ import { Palette } from './Palette';
 import { loadProject, saveProject } from './persist';
 import { openPreview } from './preview';
 import { useBuilder } from './store';
+import { TemplatePicker } from './TemplatePicker';
 import { Toolbar } from './Toolbar';
 import { tokenVars } from './tokens';
 
@@ -39,6 +40,7 @@ export const SHORTCUTS: [string, MsgKey][] = [
   ['Ctrl+C, Ctrl+X, Ctrl+V', 'Builder.Shortcuts.CopyPaste.Label'],
   ['Ctrl+G', 'Builder.Shortcuts.WrapStack.Label'],
   ['Ctrl+A', 'Builder.Shortcuts.SelectFirst.Label'],
+  ['Shift+click or Ctrl+click', 'Builder.Shortcuts.MultiSelect.Label'],
   ['Tab, Shift+Tab', 'Builder.Shortcuts.SelectNext.Label'],
   ['Arrow keys', 'Builder.Shortcuts.Nudge.Label'],
   ['Ctrl+wheel or pinch', 'Builder.Shortcuts.Zoom.Label'],
@@ -75,7 +77,7 @@ function useShortcuts(onHelp: () => void) {
       let handled = true;
       if (mod && k === 'z') (e.shiftKey ? st.redo : st.undo)();
       else if (mod && k === 'y') st.redo();
-      else if (mod && k === 'd' && sel) st.duplicate(sel);
+      else if (mod && k === 'd' && sel) st.duplicateSelection();
       else if (mod && k === 'c' && sel) st.copy(sel);
       else if (mod && (k === '=' || k === '+')) zoomEvent('in');
       else if (mod && (k === '-' || k === '_')) zoomEvent('out');
@@ -84,7 +86,7 @@ function useShortcuts(onHelp: () => void) {
       else if (mod && k === 'x' && sel) st.cut(sel);
       else if (mod && k === 'v') st.paste();
       else if (mod && k === 'g' && sel) st.wrapInStack(sel);
-      else if (mod && k === 'a') st.select(flat(st.project.root)[0]?.id ?? null);
+      else if (mod && k === 'a') st.selectAll();
       else if (k === 'tab' && !mod) {
         const ids = flat(st.project.root).map((n) => n.id);
         const at = sel ? ids.indexOf(sel) : -1;
@@ -93,15 +95,14 @@ function useShortcuts(onHelp: () => void) {
         else st.select(next ?? null);
       } else if (mod && k === 'e') downloadHtml(st.project);
       else if (mod && e.shiftKey && k === 'p') openPreview();
-      else if ((k === 'delete' || k === 'backspace') && sel) st.remove(sel);
+      else if ((k === 'delete' || k === 'backspace') && sel) st.removeSelection();
       else if (k === 'escape') st.select(null);
       else if (k === '?') onHelp();
       else if (k === '[' && sel) st.shift(sel, -1);
       else if (k === ']' && sel) st.shift(sel, 1);
       else if (sel && k.startsWith('arrow')) {
         const d = e.shiftKey ? 8 : 1;
-        st.nudge(
-          sel,
+        st.nudgeSelection(
           k === 'arrowleft' ? -d : k === 'arrowright' ? d : 0,
           k === 'arrowup' ? -d : k === 'arrowdown' ? d : 0,
         );
@@ -150,6 +151,7 @@ export function App() {
   const { project } = useBuilder();
   const [menu, setMenu] = useState<MenuState | null>(null);
   const [help, setHelp] = useState(false);
+  const [templates, setTemplates] = useState(false);
   const notice = useBuilder((s) => s.notice);
   const setNotice = useBuilder((s) => s.say);
   const t = useT();
@@ -171,7 +173,7 @@ export function App() {
       data-theme={project.theme}
       style={tokenVars(project.theme, project.skin)}
     >
-      <Toolbar onHelp={toggleHelp} onNotice={setNotice} />
+      <Toolbar onHelp={toggleHelp} onNotice={setNotice} onNewPage={() => setTemplates(true)} />
       <div className="ab-banner">
         <BuildBanner />
       </div>
@@ -223,6 +225,7 @@ export function App() {
         commitUrl="https://github.com/AldeRoberge/apds/commit/"
       />
       {menu && <ContextMenu menu={menu} onClose={closeMenu} />}
+      <TemplatePicker open={templates} onClose={() => setTemplates(false)} />
       {notice && (
         <div className="ab-notice" role="status">
           <Info size={14} aria-hidden /> {notice}

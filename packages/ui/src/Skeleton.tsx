@@ -33,7 +33,7 @@ export function Skeleton({
       aria-hidden="true"
       style={style}
       className={cn(
-        'block animate-pulse bg-[var(--ap-hover)] motion-reduce:animate-none',
+        'blue-design-skeleton block',
         round ? 'rounded-full' : 'rounded-blue-design-sm',
         className,
       )}

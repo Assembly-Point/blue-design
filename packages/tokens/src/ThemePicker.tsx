@@ -19,15 +19,27 @@ import { type MessageKey, useTokensT } from './catalog';
 import {
   AutoIcon,
   CheckIcon,
+  DensityIcon,
   FilterIcon,
   MoonIcon,
+  MotionIcon,
   PaletteIcon,
   RulerIcon,
   SunIcon,
   TextSizeIcon,
 } from './icons';
 import { useTheme, useUnits } from './react';
-import { MODES, type Mode, SCALES, SKINS, type Skin } from './theme';
+import {
+  DENSITIES,
+  type Density,
+  MODES,
+  MOTIONS,
+  type Mode,
+  type Motion,
+  SCALES,
+  SKINS,
+  type Skin,
+} from './theme';
 import { UNITS, type Units } from './units';
 
 export type PickerVariant = 'chips' | 'list' | 'swatches';
@@ -49,6 +61,16 @@ const MODE_KEY: Record<Mode, MessageKey> = {
   dark: 'Tokens.Theme.Mode.Dark.Label',
   auto: 'Tokens.Theme.Mode.Auto.Label',
 };
+const MOTION_KEY: Record<Motion, MessageKey> = {
+  system: 'Tokens.Theme.Motion.System',
+  reduce: 'Tokens.Theme.Motion.Reduce',
+};
+
+const DENSITY_KEY: Record<Density, MessageKey> = {
+  comfortable: 'Tokens.Theme.Density.Comfortable',
+  compact: 'Tokens.Theme.Density.Compact',
+};
+
 const UNIT_KEY: Record<Units, MessageKey> = {
   mm: 'Tokens.Theme.Units.Mm.Label',
   in: 'Tokens.Theme.Units.In.Label',
@@ -235,6 +257,26 @@ export function ThemePicker({
           options={SCALES.map((s) => ({ value: s, label: `${s}%` }))}
           value={theme.scale}
           onChange={(scale) => theme.set({ scale })}
+        />,
+      )}
+      {row(
+        tr('Tokens.Theme.Motion.Label'),
+        <MotionIcon />,
+        <Radios
+          label={tr('Tokens.Theme.Motion.Label')}
+          options={MOTIONS.map((m) => ({ value: m, label: tr(MOTION_KEY[m]) }))}
+          value={theme.motion}
+          onChange={(motion) => theme.set({ motion })}
+        />,
+      )}
+      {row(
+        tr('Tokens.Theme.Density.Label'),
+        <DensityIcon />,
+        <Radios
+          label={tr('Tokens.Theme.Density.Label')}
+          options={DENSITIES.map((d) => ({ value: d, label: tr(DENSITY_KEY[d]) }))}
+          value={theme.density}
+          onChange={(density) => theme.set({ density })}
         />,
       )}
       {row(

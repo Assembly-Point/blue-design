@@ -2,9 +2,47 @@
 
 - The side panel starts folded and splits into Components, Screens, Documentation and Project. Each package on the Components page has a Documentation popup.
   fr: Le panneau latéral démarre replié et se divise en Composants, Écrans, Documentation et Projet. Chaque paquet de la page Composants a une fenêtre de documentation.
+- Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
+  fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
+- The chess page highlights only the moves the rules allow for a selected piece.
+  fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
+
+- The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
+  fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.
+## 2026-12-17
+
+- The phone bottom bar shows count badges (for example 3 open items) and dots on its items, with a red alert variant; the More button shows a dot when a hidden item has one.
+  fr: La barre du bas des téléphones affiche des pastilles de compte (par exemple 3 éléments ouverts) et des points sur ses éléments, avec une variante d’alerte en rouge; le bouton Plus affiche un point quand un élément caché en a un.
+
+- The new page picker offers a chess page: an 8 by 8 board, game tabs and a side panel.
+  fr: Le choix de nouvelle page propose une page d’échecs : un plateau 8 × 8, des onglets de partie et un panneau latéral.
+
+- Pages that load data show a skeleton of their layout instead of a plain "Loading" line, and a refresh keeps the content on screen (dimmed, with the same rows). The motion stops for reduced motion.
+  fr: Les pages qui chargent des données affichent un squelette de leur mise en page au lieu d’une simple ligne « Chargement », et un rafraîchissement garde le contenu à l’écran (légèrement estompé). L’animation s’arrête si le mouvement réduit est activé.
+- Timeline charts can show an occupancy strip above the rows: how many tasks run on each day, with the peak and its day on hover and for screen readers.
+  fr: Les échéanciers peuvent afficher une bande d’occupation au-dessus des lignes : le nombre de tâches en cours chaque jour, avec le pic et son jour au survol et pour les lecteurs d’écran.
+
+- Appearance has two new choices, Animations (follow the system or reduced) and Density (comfortable or compact). Both are remembered on this device.
+  fr: L’apparence propose deux nouveaux choix, Animations (selon le système ou réduites) et Densité (confortable ou compacte). Ils sont gardés sur cet appareil.
+
+- New pages start from a picker: a blank page or a code hosting page (a list of repositories with search and buttons). Undo brings back the previous page.
+  fr: Les nouvelles pages démarrent depuis un choix : une page vierge ou une page d’hébergement de code (liste de dépôts avec recherche et boutons). Annuler rétablit la page précédente.
+- The new Wizard component guides people through numbered steps: a step bar (done steps are clickable), a progress bar, inline validation that blocks Next, Back, Skip and Finish with icons, Enter to go on, Escape to confirm before cancelling, and a step count on phones. A 4 step example is on the Wizard demo page.
+  fr: Le nouveau composant d’assistant guide les personnes par étapes numérotées : une barre d’étapes (les étapes faites sont cliquables), une barre de progression, une validation sous le champ qui bloque Suivant, Précédent, Passer et Terminer avec leurs icônes, Entrée pour continuer, Échap pour confirmer avant d’annuler, et le nombre d’étapes sur téléphone. Un exemple en 4 étapes est sur la page de démo.
+
+- The selection box in the builder follows its block when the content above it or inside it changes size, so it no longer sits on empty space.
+  fr: Le cadre de sélection du constructeur suit son bloc quand le contenu au-dessus ou à l’intérieur change de taille, au lieu de rester sur un espace vide.
+- An empty automations list says what to do next and offers a button to create the first rule, instead of a bare sentence.
+  fr: La liste d’automatisations vide indique quoi faire ensuite et propose un bouton pour créer la première règle, au lieu d’une simple phrase.
+
+- On a laptop or desktop the graph canvas fills the height left under the toolbar, with the dock under it (at least 480 px); phones keep their size.
+  fr: Sur ordinateur, le canevas du graphe remplit la hauteur restante sous la barre d’outils, avec le panneau du bas dessous (480 px minimum); les téléphones gardent leur taille.
+
 - Photo and card grids show a result count, a compact or comfortable density toggle, and a "Group similar" toggle that puts similar cards under one collapsible header with their count.
   fr: Les grilles de cartes affichent maintenant le nombre de résultats, un bouton de densité compact ou confortable, et « Grouper les similaires » qui regroupe les cartes semblables sous un en-tête repliable avec leur nombre.
 
+- On phones the graph canvas takes the full width, and the node inspector opens as a bottom sheet with an Inspect button (Escape or the close button closes it).
+  fr: Sur téléphone, le canevas du graphe prend toute la largeur, et le panneau de propriétés d’un nœud s’ouvre en feuille au bas de l’écran avec un bouton Inspecter (Échap ou le bouton fermer la ferme).
 - The battery economy window opens full screen on phones, with a close button, and on desktop it opens next to the button and stays on screen.
   fr: La fenêtre du mode économie (icône de batterie) s’ouvre en plein écran sur téléphone, avec un bouton pour fermer, et sur ordinateur elle s’ouvre à côté du bouton sans sortir de l’écran.
 - A light and dark switch now sits at the top right of every page on desktop, next to the one on phones.
@@ -16,6 +54,24 @@
 - The design system is now called Blue Design, everywhere in the wiki, demo, builder, link previews and docs.
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
+
+- Builder: Shift-click or Ctrl-click adds blocks to a selection, Ctrl+A selects all, and Delete, arrow keys, Ctrl+D and dragging act on the whole group. The layers panel shows each block's kind as an icon, and double-click renames a layer.
+  fr: Dans le Constructeur, Maj-clic ou Ctrl-clic ajoute des blocs à la sélection, Ctrl+A sélectionne tout, et Supprimer, les flèches, Ctrl+D et le glissement agissent sur tout le groupe. Le panneau des calques montre le type de chaque bloc par une icône, et un double-clic renomme un calque.
+- The licences table shows what each package does, and each column can be sorted (the sort stays in the link).
+  fr: Le tableau des licences présente ce que fait chaque paquet, et chaque colonne se trie (le tri reste dans le lien).
+- The mouse wheel zooms the graph demo, no Ctrl key needed; Ctrl+wheel and pinch still work.
+  fr: La molette de la souris zoome dans la démo de graphe, sans besoin de la touche Ctrl; Ctrl+molette et le pincement fonctionnent toujours.
+- On a phone the result bar of card lists (search, sort, count, group and density) is one row: search and sort are icons, and the row scrolls sideways only when it is too wide.
+  fr: Sur téléphone, la barre de résultats des listes en cartes (recherche, tri, compte, regroupement et densité) tient sur une seule ligne : la recherche et le tri sont des icônes, et la ligne ne défile de côté que si elle est trop large.
+
+- The keyboard demo lights every key you press, including the function row, the navigation keys, the Windows and menu keys, and the key above Tab, and held keys show their colour again.
+  fr: La démo du clavier allume chaque touche que vous pressez, y compris la rangée de fonctions, les touches de navigation, les touches Windows et menu, et la touche au-dessus de Tab, et les touches maintenues reprennent leur couleur.
+- Button labels are never cut any more: "Pause" no longer shows as "Pau...". A button keeps the width of its widest label and grows once when a longer label appears.
+  fr: Les étiquettes des boutons ne sont plus coupées : « Pause » ne s’affiche plus en « Pau... ». Un bouton garde la largeur de son étiquette la plus longue et s’élargit une seule fois quand une étiquette plus longue apparaît.
+- Long jobs show how many items are done ("4 of 29") and the time left ("about 14 s left"), smoothed so the estimate does not jump, in French and English; the bar can also show done and failed states.
+  fr: Les tâches longues affichent le nombre d'éléments faits (« 4 sur 29 ») et le temps restant (« environ 14 s restant »), lissé pour que l'estimation ne saute pas, en français et en anglais; la barre peut aussi montrer les états terminé et échec.
+- The watched-folder card shows the folder being watched (path cut in the middle, with copy and Browse), a check interval from 5 minutes to once a day, an Active or Paused pill, an enable switch, a Scan now button with a running state, the last scan, and any error.
+  fr: La carte « Dossier surveillé » montre le dossier surveillé (chemin tronqué au milieu, avec copie et Parcourir), la fréquence de vérification (de 5 minutes à une fois par jour), une pastille Actif ou En pause, un interrupteur d’activation, un bouton Scanner maintenant avec son état en cours, le dernier scan et toute erreur.
 
 - The node editor has a File menu (new, export as JSON or SVG, import JSON with a check and a confirm before replacing the graph) and an Edit menu (undo, redo, select all, duplicate, delete), with icons and keyboard navigation.
   fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.
