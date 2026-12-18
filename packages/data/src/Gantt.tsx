@@ -781,12 +781,8 @@ export function Gantt({
               const index = span.first + k;
               if (row.kind === 'section') {
                 return (
-                  <div
-                    key={`section-${row.name}`}
-                    role="row"
-                    aria-rowindex={index + 1}
-                    className="contents"
-                  >
+                  // Sticky needs room to slide: the header is as wide as the visible chart, inside a full-width row.
+                  <div key={`section-${row.name}`} role="row" aria-rowindex={index + 1}>
                     <button
                       type="button"
                       data-gantt-row=""
@@ -795,8 +791,8 @@ export function Gantt({
                       aria-expanded={row.open}
                       onClick={() => toggleGroup(row.name)}
                       onKeyDown={(e) => onSectionKey(e, row)}
-                      className="sticky left-0 flex w-full items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc"
-                      style={{ height: ROW }}
+                      className="sticky left-0 flex items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc"
+                      style={{ height: ROW, width: viewport || '100%' }}
                     >
                       {row.open ? (
                         <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
