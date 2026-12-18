@@ -191,3 +191,31 @@ describe('Gantt sections, sort and filter', () => {
     expect(screen.queryByRole('button', { name: 'Plan' })).toBeNull();
   });
 });
+
+describe('Gantt keyboard rows', () => {
+  it('moves focus down and back up to the bar of the neighbouring row', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const design = screen.getByRole('button', { name: /^Design, / });
+    design.focus();
+    fireEvent.keyDown(design, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: /^Build, / }));
+    fireEvent.keyDown(document.activeElement as HTMLElement, { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(design);
+  });
+
+  it('keeps focus on the title column when moving between rows', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const title = screen.getByRole('button', { name: 'Design' });
+    title.focus();
+    fireEvent.keyDown(title, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Build' }));
+  });
+
+  it('stays on the first row when ArrowUp has nowhere to go', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const design = screen.getByRole('button', { name: /^Design, / });
+    design.focus();
+    fireEvent.keyDown(design, { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(design);
+  });
+});
