@@ -1,5 +1,8 @@
 ﻿# Changelog
 
+- The footer no longer covers the bottom of pages on phones: the last content scrolls fully above it and the bottom bar.
+  fr: Le pied de page ne couvre plus le bas des pages sur téléphone : le dernier contenu défile entièrement au-dessus du pied de page et de la barre du bas.
+
 - Timeline bars are buttons: a click or Enter selects the task, and a tooltip shows its title, dates and progress on hover or keyboard focus.
   fr: Les barres de l’échéancier sont des boutons : un clic ou la touche Entrée sélectionne la tâche, et une info-bulle affiche son titre, ses dates et son avancement au survol ou au focus clavier.
 - Timeline (Gantt): zoom with the mouse wheel or a pinch around the pointer, zoom in, zoom out and Fit buttons, and drag empty space (or middle button) to pan.
