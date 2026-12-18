@@ -11,8 +11,8 @@
  */
 
 import type { MediaDevice } from '@blue-design/core/media';
-import { Button, Slider, Switch } from '@blue-design/ui';
-import { Headphones, Mic, MicOff, Volume2, Warehouse, Waves } from 'lucide-react';
+import { Button, Slider, Switch, VolumeIcon } from '@blue-design/ui';
+import { Headphones, Mic, MicOff, Warehouse, Waves } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { detectLang, type Lang, type MsgKey, t } from './catalog';
 import type { AudioEngine } from './engine';
@@ -161,7 +161,7 @@ export function MicrophonePanel({
         </div>
         {s.monitor && <p className="m-0 text-xs text-mute">{tr('Audio.Mic.Headphones.Hint')}</p>}
         <Slider
-          icon={<Volume2 className="size-4" />}
+          icon={<VolumeIcon value={Math.round(s.level * 100)} max={200} />}
           label={tr('Audio.Mic.Level.Label')}
           value={Math.round(s.level * 100)}
           min={0}

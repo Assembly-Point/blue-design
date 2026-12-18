@@ -8,8 +8,8 @@
  * and the shared Pair layout, Blue Design on the left and the lookalike on the right.
  * Gotcha: the MUI look is a stand-in written for this page. It is not MUI, so do not read it as MUI's behaviour.
  */
-import { Button, Dialog, Dropdown, Input, Slider } from '@blue-design/ui';
-import { Copy, Pencil, Save, Trash2, Volume2 } from 'lucide-react';
+import { Button, Dialog, Dropdown, Input, Slider, VolumeIcon } from '@blue-design/ui';
+import { Copy, Pencil, Save, Trash2 } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
 import { useComparisonT } from './catalog.comparisons';
 import './mui-look.css';
@@ -283,8 +283,8 @@ export function Mui() {
         title={t('Site.Comparisons.Demo.Slider.Plain.Title')}
         blueDesign={
           <Slider
-            icon={<Volume2 className="size-4" />}
             label={t('Site.Comparisons.Demo.Volume.Label')}
+            icon={<VolumeIcon value={a} />}
             value={a}
             onChange={setA}
             format={(v) => t('Site.Comparisons.Demo.Percent.Value', { n: v })}

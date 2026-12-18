@@ -81,6 +81,12 @@ export {
   type SkeletonAvatarProps,
   SkeletonCard,
   type SkeletonCardProps,
+  SkeletonDetail,
+  type SkeletonDetailProps,
+  SkeletonForm,
+  type SkeletonFormProps,
+  SkeletonGrid,
+  type SkeletonGridProps,
   SkeletonList,
   type SkeletonListProps,
   SkeletonPage,
@@ -112,7 +118,9 @@ export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } fro
 export { Textarea, type TextareaProps } from './Textarea';
 export { ThemeToggle } from './ThemeToggle';
 export { useFlip } from './useFlip';
+export { VolumeIcon, type VolumeIconProps } from './VolumeIcon';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';
+export { type VolumeIconName, volumeIconName } from './volumeIcon';
 export { Webcam, type WebcamProps } from './Webcam';
 export {
   Wizard,

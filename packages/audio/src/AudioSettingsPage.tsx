@@ -7,7 +7,7 @@
  * The full mixer with equaliser and beat sync lives in Mixer.tsx: this page is the simple version for most people.
  */
 
-import { Button, cn, Slider } from '@blue-design/ui';
+import { Button, cn, Slider, VolumeIcon } from '@blue-design/ui';
 import { Music, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { detectLang, type Lang, type MsgKey, t } from './catalog';
@@ -96,7 +96,7 @@ export function AudioSettingsPage({ engine = getAudio(), lang = detectLang(), cl
               </div>
             </div>
             <Slider
-              icon={<Volume2 className="size-4" />}
+              icon={<VolumeIcon value={ch.volume} min={0} max={1} muted={ch.muted} />}
               label={t('Audio.Settings.Volume.Label', lang)}
               value={ch.volume}
               min={0}
