@@ -36,11 +36,11 @@ export interface WatchedFolderProps {
 }
 
 const intervalKey = {
-  5: 'Data.Watched.Interval.5',
-  15: 'Data.Watched.Interval.15',
-  60: 'Data.Watched.Interval.60',
-  360: 'Data.Watched.Interval.360',
-  1440: 'Data.Watched.Interval.1440',
+  5: 'Data.Watched.Interval.Every5Min',
+  15: 'Data.Watched.Interval.Every15Min',
+  60: 'Data.Watched.Interval.Every1Hour',
+  360: 'Data.Watched.Interval.Every6Hours',
+  1440: 'Data.Watched.Interval.Daily',
 } as const;
 
 const pillClass = 'rounded-full px-2 py-0.5 text-xs font-medium';
@@ -133,7 +133,7 @@ export function WatchedFolder({
 
       <p className="text-xs text-muted">
         {lastScan
-          ? t('Data.Watched.LastScan', { time: lastScan })
+          ? t('Data.Watched.LastScan.Value', { time: lastScan })
           : t('Data.Watched.LastScan.None')}
         {lastResult && !scanning ? ` · ${lastResult}` : ''}
       </p>
