@@ -2,6 +2,8 @@
 
 - New pages start from a picker: a blank page or a code hosting page (a list of repositories with search and buttons). Undo brings back the previous page.
   fr: Les nouvelles pages démarrent depuis un choix : une page vierge ou une page d’hébergement de code (liste de dépôts avec recherche et boutons). Annuler rétablit la page précédente.
+- The selection box in the builder follows its block when the content above it or inside it changes size, so it no longer sits on empty space.
+  fr: Le cadre de sélection du constructeur suit son bloc quand le contenu au-dessus ou à l’intérieur change de taille, au lieu de rester sur un espace vide.
 
 - On a laptop or desktop the graph canvas fills the height left under the toolbar, with the dock under it (at least 480 px); phones keep their size.
   fr: Sur ordinateur, le canevas du graphe remplit la hauteur restante sous la barre d’outils, avec le panneau du bas dessous (480 px minimum); les téléphones gardent leur taille.
@@ -23,6 +25,8 @@
 
 - The keyboard demo lights every key you press, including the function row, the navigation keys, the Windows and menu keys, and the key above Tab, and held keys show their colour again.
   fr: La démo du clavier allume chaque touche que vous pressez, y compris la rangée de fonctions, les touches de navigation, les touches Windows et menu, et la touche au-dessus de Tab, et les touches maintenues reprennent leur couleur.
+- Button labels are never cut any more: "Pause" no longer shows as "Pau...". A button keeps the width of its widest label and grows once when a longer label appears.
+  fr: Les étiquettes des boutons ne sont plus coupées : « Pause » ne s’affiche plus en « Pau... ». Un bouton garde la largeur de son étiquette la plus longue et s’élargit une seule fois quand une étiquette plus longue apparaît.
 - The node editor has a File menu (new, export as JSON or SVG, import JSON with a check and a confirm before replacing the graph) and an Edit menu (undo, redo, select all, duplicate, delete), with icons and keyboard navigation.
   fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.
 - Side menu labels take their width from the row, so a label can no longer collapse to nothing next to its icon on some phones.
