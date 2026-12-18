@@ -1,21 +1,53 @@
-import { useEffect, useState } from 'react';
+import { type RefObject, useCallback, useEffect, useState } from 'react';
 
-/** Smallest canvas, in px, so a short window still shows a usable graph. */
-const MIN_CANVAS_PX = 420;
-/** Share of the viewport height the graph canvas takes; the dock sits under it and the page scrolls. */
-const CANVAS_VIEWPORT_SHARE = 0.6;
+/** Dock body never shorter than this, in px, so its tabs and rows stay readable. */
+export const MIN_DOCK_PX = 160;
+/** Dock tab strip and divider, in px: the dock pane is this much taller than its body. */
+export const DOCK_CHROME_PX = 56;
+/** Canvas share of the space above the footer, before the user drags the divider. */
+const CANVAS_SHARE = 0.6;
 
-/** Canvas height for a viewport: 60 percent of its height, never below MIN_CANVAS_PX. */
-export const canvasHeight = (viewportPx: number) =>
-  Math.max(MIN_CANVAS_PX, Math.round(viewportPx * CANVAS_VIEWPORT_SHARE));
+export interface GraphSplit {
+  /** Space above the footer that the graph gets, in px. */
+  total: number;
+  canvas: number;
+  dock: number;
+}
 
-/** Canvas height that follows the window height, so the canvas keeps its share on every screen. */
-export function useCanvasHeight() {
-  const [h, setH] = useState(() => canvasHeight(window.innerHeight));
+/** Canvas and dock panes for the space above the footer: canvas 60 percent, dock body at least MIN_DOCK_PX. */
+export function graphSplit(availablePx: number): GraphSplit {
+  const total = Math.max(availablePx, 2 * MIN_DOCK_PX);
+  const dock = Math.max(MIN_DOCK_PX + DOCK_CHROME_PX, Math.round(total * (1 - CANVAS_SHARE)));
+  return { total, canvas: total - dock, dock };
+}
+
+/**
+ * Space the graph can use: from its top down to the bottom of the page's main area, which ends above
+ * the footer (the footer sits in the column after main). Independent of how far the page is scrolled.
+ */
+function measureAvailable(el: HTMLElement): number {
+  const main = el.closest('main');
+  if (!main) return window.innerHeight;
+  const top = el.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop;
+  return main.clientHeight - top;
+}
+
+/** Graph split that follows the room above the footer, on window resize and when the page re-lays out. */
+export function useGraphSplit(ref: RefObject<HTMLElement | null>): GraphSplit {
+  const [split, setSplit] = useState(() => graphSplit(window.innerHeight - 320));
+  const measure = useCallback(() => {
+    if (ref.current) setSplit(graphSplit(measureAvailable(ref.current)));
+  }, [ref]);
   useEffect(() => {
-    const measure = () => setH(canvasHeight(window.innerHeight));
+    measure();
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, []);
-  return h;
+    const main = ref.current?.closest('main') ?? null;
+    const observer = main ? new ResizeObserver(measure) : null;
+    if (main && observer) observer.observe(main);
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
+  }, [measure, ref]);
+  return split;
 }
