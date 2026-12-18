@@ -2,7 +2,7 @@
  * crumbs.tsx: the trail above every wiki page, built from the same tree as the side panel.
  *
  * Where it lives: apps/site/src. Layout renders <SiteCrumbs> above the page outlet.
- * Problem: a page deep in the tree (Design, Layers, Elements) should show where it lives, with one
+ * Problem: a page deep in the tree (Components, Elements) should show where it lives, with one
  * click back to each place, without a second list of pages that could drift from the menus.
  * What it does: siteTrail walks the navTree to the page and returns the places above it, ending at the
  * page's parent because each page shows its own title. A page that is not in the tree (a blog post, the
