@@ -133,6 +133,7 @@ export const siteMessages = registerCatalog(
       'Site.Demo.Page.Graph.Title': 'Graphe',
       'Site.Demo.Graph.Intro':
         'Exemple de flux de travail. Les problèmes détectés sont listés sous le graphe.',
+      'Site.Demo.Graph.Run.Demo': 'Démo : aucun nœud n’est exécuté ici.',
       'Site.Demo.Graph.Issues.Title': 'Problèmes',
       'Site.Demo.Graph.Issues.None': 'Aucun problème.',
       'Site.Demo.Graph.Issue.TypeMismatch': 'relie un type incompatible à son entrée.',
@@ -435,6 +436,7 @@ export const siteMessages = registerCatalog(
       'Site.Demo.Page.Pager.Title': 'Pages',
       'Site.Demo.Page.Graph.Title': 'Graph',
       'Site.Demo.Graph.Intro': 'Sample workflow. Detected problems are listed under the graph.',
+      'Site.Demo.Graph.Run.Demo': 'Demo: no node runs here.',
       'Site.Demo.Graph.Issues.Title': 'Problems',
       'Site.Demo.Graph.Issues.None': 'No problems.',
       'Site.Demo.Graph.Issue.TypeMismatch': 'connects an incompatible type to its input.',

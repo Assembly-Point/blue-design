@@ -51,6 +51,7 @@ import {
   wirePath,
 } from './graphModel';
 import { useResizeObserver } from './hooks';
+import { gridStyle } from './NodeGrid';
 import { NodeInspector } from './NodeInspector';
 import { AddNodePanel, ContextMenu, type MenuItem } from './NodeMenus';
 import { HEAD_H, KIND_COLOR, Minimap } from './NodeMinimap';
@@ -97,6 +98,10 @@ export function NodeEditor({
   onChange,
   status,
   inspector = false,
+  onRun,
+  onRunNode,
+  onStop,
+  runStatus = '',
 }: {
   initial: Graph;
   tone?: EditorTone;
@@ -113,6 +118,12 @@ export function NodeEditor({
   status?: Record<string, NodeRunStatus>;
   /** Show a resizable side panel for the selected node. */
   inspector?: boolean;
+  /** Run controls show only for the handlers given. */
+  onRun?: () => void;
+  onRunNode?: () => void;
+  onStop?: () => void;
+  /** Already translated run state, shown in the toolbar when no edit message is up. */
+  runStatus?: string;
 }) {
   const t = useT();
   const [hist, setHist] = useState(() => history(initial));
@@ -401,10 +412,19 @@ export function NodeEditor({
   const canvas = (
     <div className="flex flex-col gap-1.5">
       <NodeToolbar
-        {...{ readOnly, onZoom: zoomBy, onFit: fit, onUndo: doUndo, onRedo: doRedo }}
+        {...{
+          readOnly,
+          onZoom: zoomBy,
+          onFit: fit,
+          onUndo: doUndo,
+          onRedo: doRedo,
+          onRun,
+          onRunNode,
+          onStop,
+        }}
         canUndo={hist.past.length > 0}
         canRedo={hist.future.length > 0}
-        status={pending ? t('Charts.NodeEditor.Status.Pending') : msg ? t(msg) : ''}
+        status={pending ? t('Charts.NodeEditor.Status.Pending') : msg ? t(msg) : runStatus}
       />
       {!readOnly && (
         <p className="text-xs text-[var(--ap-text-muted)]">
@@ -462,7 +482,7 @@ export function NodeEditor({
           return false;
         }}
       >
-        <div ref={ref} className="relative w-full" style={{ height }}>
+        <div ref={ref} className="relative w-full" style={{ height, ...gridStyle(view) }}>
           {size.width > 0 && (
             <svg
               className="apc-svg block select-none"

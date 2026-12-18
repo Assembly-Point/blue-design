@@ -4,8 +4,11 @@ import {
   Download,
   Maximize2,
   Pencil,
+  Play,
   Plus,
   Redo2,
+  Square,
+  StepForward,
   Trash2,
   Undo2,
   Upload,
@@ -13,12 +16,12 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useT } from './catalog';
 import type { ImportErrorCode, Workflow } from './workflowStore';
 
 const btn =
-  'apc-focus inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
+  'apc-focus inline-flex min-h-8 items-center gap-1.5 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] px-2.5 text-sm text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
 
 /** Callbacks for the workflow bar. The bar holds no data: the caller owns the store. */
 export interface WorkflowBarProps {
@@ -202,6 +205,9 @@ export function NodeToolbar({
   onRedo,
   onZoom,
   onFit,
+  onRun,
+  onRunNode,
+  onStop,
   status,
 }: {
   readOnly?: boolean;
@@ -211,63 +217,50 @@ export function NodeToolbar({
   onRedo: () => void;
   onZoom: (factor: number) => void;
   onFit: () => void;
+  /** Run controls render only when their handler is given: no dead buttons. */
+  onRun?: () => void;
+  onRunNode?: () => void;
+  onStop?: () => void;
   /** Already translated status line. */
   status: string;
 }) {
   const t = useT();
+  const button = (label: string, icon: ReactNode, onClick: () => void, disabled = false) => (
+    <button type="button" className={btn} disabled={disabled} onClick={onClick}>
+      <span aria-hidden="true" className="inline-flex">
+        {icon}
+      </span>
+      <span>{label}</span>
+    </button>
+  );
+  const hasRun = Boolean(onRun || onRunNode || onStop);
   return (
     <div
-      className="flex items-center gap-1"
+      className="flex flex-wrap items-center gap-1.5"
       role="toolbar"
       aria-label={t('Charts.NodeEditor.Toolbar.Label')}
     >
+      {onRun && button(t('Charts.NodeEditor.Toolbar.Run.Label'), <Play size={15} />, onRun)}
+      {onRunNode &&
+        button(t('Charts.NodeEditor.Toolbar.RunNode.Label'), <StepForward size={15} />, onRunNode)}
+      {onStop && button(t('Charts.NodeEditor.Toolbar.Stop.Label'), <Square size={15} />, onStop)}
+      {hasRun && !readOnly && (
+        <span aria-hidden="true" className="mx-1 h-5 w-px bg-[var(--ap-border)]" />
+      )}
       {!readOnly && (
         <>
-          <button
-            type="button"
-            className={btn}
-            aria-label={t('Charts.NodeEditor.Toolbar.Undo.Label')}
-            disabled={!canUndo}
-            onClick={onUndo}
-          >
-            <Undo2 size={15} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={btn}
-            aria-label={t('Charts.NodeEditor.Toolbar.Redo.Label')}
-            disabled={!canRedo}
-            onClick={onRedo}
-          >
-            <Redo2 size={15} aria-hidden="true" />
-          </button>
+          {button(t('Charts.NodeEditor.Toolbar.Undo.Label'), <Undo2 size={15} />, onUndo, !canUndo)}
+          {button(t('Charts.NodeEditor.Toolbar.Redo.Label'), <Redo2 size={15} />, onRedo, !canRedo)}
         </>
       )}
-      <button
-        type="button"
-        className={btn}
-        aria-label={t('Charts.NodeEditor.Toolbar.ZoomIn.Label')}
-        onClick={() => onZoom(1.25)}
-      >
-        <ZoomIn size={15} aria-hidden="true" />
-      </button>
-      <button
-        type="button"
-        className={btn}
-        aria-label={t('Charts.NodeEditor.Toolbar.ZoomOut.Label')}
-        onClick={() => onZoom(0.8)}
-      >
-        <ZoomOut size={15} aria-hidden="true" />
-      </button>
-      <button
-        type="button"
-        className={btn}
-        aria-label={t('Charts.NodeEditor.Toolbar.Fit.Label')}
-        onClick={onFit}
-      >
-        <Maximize2 size={15} aria-hidden="true" />
-      </button>
-      <span role="status" className="ml-2 text-xs text-[var(--ap-text-muted)]">
+      {button(t('Charts.NodeEditor.Toolbar.Fit.Label'), <Maximize2 size={15} />, onFit)}
+      {button(t('Charts.NodeEditor.Toolbar.ZoomIn.Label'), <ZoomIn size={15} />, () =>
+        onZoom(1.25),
+      )}
+      {button(t('Charts.NodeEditor.Toolbar.ZoomOut.Label'), <ZoomOut size={15} />, () =>
+        onZoom(0.8),
+      )}
+      <span role="status" className="ml-auto text-xs text-[var(--ap-text-muted)]">
         {status}
       </span>
     </div>

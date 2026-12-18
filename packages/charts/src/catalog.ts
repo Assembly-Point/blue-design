@@ -100,6 +100,9 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Toolbar.ZoomIn.Label': 'Zoom avant',
       'Charts.NodeEditor.Toolbar.ZoomOut.Label': 'Zoom arrière',
       'Charts.NodeEditor.Toolbar.Fit.Label': 'Ajuster à la vue',
+      'Charts.NodeEditor.Toolbar.Run.Label': 'Lancer',
+      'Charts.NodeEditor.Toolbar.RunNode.Label': 'Lancer le nœud',
+      'Charts.NodeEditor.Toolbar.Stop.Label': 'Arrêter',
       'Charts.NodeEditor.Shortcuts.Hint':
         'Maj-clic ou Maj-glisser : sélectionner · Ctrl+A : tout · Ctrl+C, Ctrl+V, Ctrl+D : copier, coller, dupliquer · Suppr : effacer',
       'Charts.NodeEditor.Add.Label': 'Ajouter un nœud',
@@ -319,6 +322,9 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Toolbar.ZoomIn.Label': 'Zoom in',
       'Charts.NodeEditor.Toolbar.ZoomOut.Label': 'Zoom out',
       'Charts.NodeEditor.Toolbar.Fit.Label': 'Fit to view',
+      'Charts.NodeEditor.Toolbar.Run.Label': 'Run',
+      'Charts.NodeEditor.Toolbar.RunNode.Label': 'Run node',
+      'Charts.NodeEditor.Toolbar.Stop.Label': 'Stop',
       'Charts.NodeEditor.Shortcuts.Hint':
         'Shift-click or Shift-drag: select · Ctrl+A: all · Ctrl+C, Ctrl+V, Ctrl+D: copy, paste, duplicate · Delete: remove',
       'Charts.NodeEditor.Add.Label': 'Add node',
