@@ -45,6 +45,7 @@ export function SortHeader<T>({
   onResize,
   draggable,
   onDropOn,
+  pinned,
 }: {
   col: Column<T>;
   sort: SortState | null;
@@ -53,6 +54,8 @@ export function SortHeader<T>({
   onResize?: (w: number) => void;
   draggable?: boolean;
   onDropOn?: (fromId: string) => void;
+  /** The first column stays visible while the table scrolls sideways on phones. */
+  pinned?: boolean;
 }) {
   const active = sort?.col === col.id;
   const sortable = col.sortable !== false;
@@ -83,7 +86,10 @@ export function SortHeader<T>({
         if (from && from !== col.id) onDropOn?.(from);
       }}
       style={{ width, minWidth: width, position: 'relative' }}
-      className="border-b border-line bg-panel px-3 py-2 text-left text-xs font-semibold select-none"
+      className={cx(
+        'border-b border-line bg-panel px-3 py-2 text-left text-xs font-semibold select-none',
+        pinned && 'sticky left-0 z-20',
+      )}
     >
       {sortable ? (
         <button

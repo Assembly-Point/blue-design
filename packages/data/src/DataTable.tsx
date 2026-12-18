@@ -94,7 +94,10 @@ export function DataTable<T>(props: DataTableProps<T>) {
         // biome-ignore lint/a11y/noNoninteractiveTabindex: scroll region must be keyboard reachable
         tabIndex={0}
       >
-        <table className="w-full border-collapse text-sm" style={{ tableLayout: 'fixed' }}>
+        <table
+          className="w-full border-collapse text-sm"
+          style={{ tableLayout: 'fixed', minWidth: span * 120 }}
+        >
           <thead className="sticky top-0 z-10">
             <tr>
               {table.visible.map((c) => (
@@ -106,6 +109,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
                   width={table.widthOf(c)}
                   onResize={(w) => table.resize(c.id, w)}
                   draggable
+                  pinned={c.id === table.visible[0]?.id}
                   onDropOn={(from) => table.reorder(from, table.prefs.order.indexOf(c.id))}
                 />
               ))}
@@ -137,7 +141,10 @@ export function DataTable<T>(props: DataTableProps<T>) {
                   data-index={win.start + i}
                 >
                   {table.visible.map((c) => (
-                    <td key={c.id} className="truncate px-3 py-1.5">
+                    <td
+                      key={c.id}
+                      className={`truncate px-3 py-1.5 ${c.id === table.visible[0]?.id ? 'sticky left-0 bg-bg' : ''}`}
+                    >
                       <EditableCell
                         editable={!!c.editable && !!onEdit}
                         value={String(c.accessor(item.row) ?? '')}
