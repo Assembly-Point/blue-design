@@ -42,10 +42,14 @@ export function compareValues(a: unknown, b: unknown): number {
   return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
 }
 
-/** First click sorts ascending, every further click reverses; another column starts ascending. */
-export function nextSort(current: SortState | null, col: string): SortState {
-  if (current?.col === col) return { col, dir: current.dir === 'asc' ? 'desc' : 'asc' };
-  return { col, dir: 'asc' };
+/**
+ * First click sorts ascending, second reverses, third clears the sort (the usual table behaviour).
+ * Another column always starts ascending.
+ */
+export function nextSort(current: SortState | null, col: string): SortState | null {
+  if (current?.col !== col) return { col, dir: 'asc' };
+  if (current.dir === 'asc') return { col, dir: 'desc' };
+  return null;
 }
 
 export function sortRows<T>(

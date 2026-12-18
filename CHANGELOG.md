@@ -1,5 +1,7 @@
 # Changelog
 
+- A third click on a table column heading now clears the sort, so the table returns to its original order. The first click still sorts ascending and the second descending.
+  fr: Un troisième clic sur l’en-tête d’une colonne de tableau retire maintenant le tri, et le tableau revient à son ordre d’origine. Le premier clic trie en ordre croissant et le deuxième en ordre décroissant.
 - The Gantt's right-edge fade on phones now updates when zoom, filters or collapsed sections change the timeline width, so it shows only while columns are actually hidden.
   fr: Sur téléphone, le dégradé du bord droit du Gantt se met à jour quand le zoom, les filtres ou les sections repliées changent la largeur de la frise, et n’apparaît que lorsque des colonnes sont masquées.
 - On phones the node graph toolbar wraps onto more lines instead of running off the screen: Undo and Redo stay reachable, every toolbar button is 44 px tall, and the workflow name field grows with the screen (its full name shows in a tooltip).

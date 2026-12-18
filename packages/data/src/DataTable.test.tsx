@@ -43,7 +43,7 @@ describe('DataTable sort header', () => {
     expect(names()).toEqual(['Charlie30', 'Alice25', 'Bob41']);
   });
 
-  it('goes neutral, ascending, then reverses on each click, and exposes each state in aria-sort', async () => {
+  it('goes ascending, then descending, then clears on each click, and exposes each state in aria-sort', async () => {
     const user = userEvent.setup();
     const head = setup();
     const button = within(head).getByRole('button', { name: 'Name' });
@@ -54,7 +54,8 @@ describe('DataTable sort header', () => {
     expect(head.getAttribute('aria-sort')).toBe('descending');
     expect(names()).toEqual(['Charlie30', 'Bob41', 'Alice25']);
     await user.click(button);
-    expect(head.getAttribute('aria-sort')).toBe('ascending');
+    expect(head.getAttribute('aria-sort')).toBe('none');
+    expect(names()).toEqual(['Charlie30', 'Alice25', 'Bob41']);
   });
 
   it('sorting another column resets the first to neutral', async () => {
