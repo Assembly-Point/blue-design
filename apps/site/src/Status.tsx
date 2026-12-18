@@ -1,17 +1,20 @@
 /**
- * Status.tsx: the public /status page, showing whether the site and the services it uses are up.
+ * Status.tsx: the public /status page, showing whether the farm's equipment and the Bleuet software are up.
  *
  * Where it lives: apps/site/src, the /status route.
- * Problem: when something breaks, people need to see at once whether it is Blue Design or a third party
- * (Google, Cloudflare, GitHub), without asking in a chat.
- * What it does: shows a row for the site (health and version, from data.ts) and then the
- * third-party services as the Worker reports them (ServiceStatus).
- * Gotcha: a row that is still loading is shown as pending, not as ok. The page never claims
- * something is healthy before it has checked.
+ * Problem: when something breaks, people need to see at once whether it is a pump, the oven or the software,
+ * and whether the cause is Blue Design or a third party (Google, Cloudflare, GitHub), without asking in a chat.
+ * What it does: shows the software rows first (the site with its version, then the API, database and cache as
+ * the Worker reports them), then the farm equipment (EquipmentStatus), then the third-party services and the
+ * incidents of the season.
+ * Gotcha: a software row that is still loading is shown as pending, not as ok. The page never claims
+ * something is healthy before it has checked. The equipment is a sample (farm/opsData.ts).
  */
 import { cn } from '@blue-design/ui';
 import { usePagesT } from './catalog.pages';
 import { useHealth, useVersion } from './data';
+import { useFarmOpsT } from './farm/catalog.farmOps';
+import { EquipmentStatus } from './farm/EquipmentStatus';
 import { IncidentHistory } from './IncidentHistory';
 import { useSiteT } from './i18n';
 import { ServiceStatus } from './ServiceStatus';
@@ -55,6 +58,7 @@ function Row({
 
 export function Status() {
   const t = usePagesT();
+  const farm = useFarmOpsT();
   const site = useSiteT();
   const health = useHealth();
   const version = useVersion();
@@ -65,7 +69,10 @@ export function Status() {
       <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">
         {site('Site.Page.Status.Title')}
       </h1>
-      <p className="m-0 mb-7 text-[1.0625rem] text-mute">{t('Site.Status.Description')}</p>
+      <p className="m-0 mb-7 text-[1.0625rem] text-mute">
+        {farm('Site.FarmOps.Status.Description')}
+      </p>
+      <h2 className="mt-0 mb-1 text-xl font-semibold">{farm('Site.FarmOps.Software.Title')}</h2>
       <Row
         ok={!!v}
         pending={version.isPending}
@@ -87,6 +94,7 @@ export function Status() {
       />
       <Row ok={h?.db} pending={health.isPending} name={t('Site.Status.Database.Label')} />
       <Row ok={h?.kv} pending={health.isPending} name={t('Site.Status.Cache.Label')} />
+      <EquipmentStatus />
       <ServiceStatus />
       <IncidentHistory />
     </>

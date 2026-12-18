@@ -22,7 +22,9 @@ body {
   line-height: 1.55;
 }
 
-/* Design lens (apps/site/src/farm/xray.tsx): outlines every <Ds> frame and shows its component name. */
+/* Design lens (apps/site/src/farm/xray.tsx): outlines every <Ds> frame and shows its component name.
+   Colour changes only on hover, never size or position. Nested frames put their chip on the left so two
+   chips never sit on top of each other. */
 .ds-frame {
   position: relative;
 }
@@ -34,17 +36,39 @@ html[data-xray] .ds-frame {
   outline-offset: 3px;
   border-radius: var(--ap-radius-sm);
 }
+html[data-xray] .ds-frame:hover {
+  outline-color: var(--ap-accent-solid);
+}
 html[data-xray] .ds-chip {
   position: absolute;
   top: -11px;
   right: 6px;
   z-index: 5;
   display: inline-block;
-  padding: 0 6px;
+  max-width: calc(100% - 12px);
+  overflow: hidden;
+  padding: 0 7px;
   border-radius: 999px;
   background: var(--ap-accent-solid);
   color: var(--ap-accent-text);
   font: 600 10px / 16px var(--ap-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
   text-decoration: none;
   pointer-events: auto;
+}
+html[data-xray] .ds-chip:hover {
+  filter: brightness(1.25);
+}
+html[data-xray] .ds-frame .ds-frame > .ds-chip {
+  right: auto;
+  left: 6px;
+}
+html[data-xray] .ds-frame .ds-frame .ds-frame > .ds-chip {
+  right: 6px;
+  left: auto;
+}
+/* A documented component: the section the lens links to lands below the sticky header. */
+.ds-doc {
+  scroll-margin-top: 5rem;
 }

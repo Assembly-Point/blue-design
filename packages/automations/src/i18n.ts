@@ -7,8 +7,8 @@ export type AutoLang = 'fr' | 'en';
 const MESSAGES: Record<string, { fr: string; en: string }> = {
   'Automations.Page.Title': { fr: 'Automatisations', en: 'Automations' },
   'Automations.Page.Intro': {
-    fr: 'Déclenchez une commande ou une notification selon un horaire ou un changement de données.',
-    en: 'Run a command or send a notification on a schedule or when data changes.',
+    fr: 'Les corvées de la ferme qui roulent seules : arroser, alerter du gel, avertir quand les baies sont mûres. Selon un horaire ou un changement de données.',
+    en: 'The farm chores that run themselves: water, warn of frost, say when the berries are ripe. On a schedule or when data changes.',
   },
   'Automations.Rules.Empty': {
     fr: 'Aucune règle pour l’instant. Créez la première pour l’exécuter selon un horaire.',

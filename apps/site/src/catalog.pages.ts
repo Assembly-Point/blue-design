@@ -44,17 +44,75 @@ export const pagesMessages = registerCatalog(
         'À chaque temps pendant que la musique ou le métronome joue : beat, bar et beatInBar.',
       'Site.Audio.Event.Custom.Text':
         'engine.map("your:event", "sound") joue n’importe quel son pour n’importe quel événement.',
-      'Site.Gallery.Controls.Title': 'Plus de contrôles, en direct',
-      'Site.Gallery.Switch.Label': 'Interrupteur',
-      'Site.Gallery.Slider.Label': 'Curseur',
-      'Site.Gallery.Popup.Open.Action': 'Ouvrir une fenêtre',
-      'Site.Gallery.Popup.Title': 'Une fenêtre',
-      'Site.Gallery.Popup.Description': 'L’action principale est la dernière, à droite.',
-      'Site.Gallery.Popup.Cancel.Action': 'Annuler',
       'Site.Gallery.Packages.Title': 'Où vit chaque composant',
       'Site.Gallery.Ui.What':
-        'Bouton, liste déroulante, champ, interrupteur, curseur, fenêtre, panneau latéral, panneaux redimensionnables, fil d’Ariane, barre de progression, écran de démarrage avec étapes, verre, zone de dépôt de fichiers',
+        'Bouton, liste déroulante, champ, case, interrupteur, curseur, alerte, badge, progression, squelette, fenêtre, onglets, pagination, assistant, panneau latéral, panneaux redimensionnables, fil d’Ariane, sélecteur de couleur, visionneuse, caméra, particules',
+      'Site.Gallery.Pkg.Data.What':
+        'Tableau avec tri et recherche, chiffrier, cartes, tri rapide, files de tâches, arbre, inspecteur, calendrier, Gantt, carte mentale, tableau kanban, documents',
+      'Site.Gallery.Pkg.Charts.What':
+        'Barres, lignes et aires, anneau, carte de chaleur, tuiles de chiffres, jauge, carte 2D, graphe de forces, éditeur de nœuds, panneau de performance',
+      'Site.Gallery.Pkg.Commands.What':
+        'Palette Ctrl+K avec recherche floue et mode IA, menus du clic droit, annuler et rétablir, raccourcis',
+      'Site.Gallery.Pkg.Feedback.What':
+        'Messages avec Annuler, cloche et boîte de réception, états d’attente, rapport d’erreur, permission des notifications',
+      'Site.Gallery.Pkg.Three.What':
+        'Scène 3D, carte extrudée, animations d’attente, niveaux de qualité qui suivent le mode économie',
+      'Site.Gallery.Pkg.Shell.What':
+        'En-tête et navigation, fenêtre des réglages, écran de démarrage, bannière de nouvelle version, pastille CI, console de débogage',
+      'Site.Gallery.Pkg.Systems.What':
+        'Profil, sauvegardes (locale, nuage, Drive), accueil, automatisations, assistant, carte',
       'Site.Gallery.Demo.Action': 'Lancer dans la démo',
+      'Site.Gallery.Index.Title': 'Composants par paquet',
+      'Site.Gallery.Section.InApp.Title': 'Dans Bleuet',
+      'Site.Gallery.Section.SeeInApp.Action': 'Voir dans l’application',
+      'Site.Gallery.Section.Loading.Label': 'Chargement de la démo de {name}',
+      'Site.Gallery.Group.Ui.Title': 'Interface',
+      'Site.Gallery.Group.Ui.Description':
+        'Les contrôles de tous les jours : actions, champs, messages, fenêtres, navigation et médias.',
+      'Site.Gallery.Group.Data.Title': 'Données',
+      'Site.Gallery.Group.Data.Description':
+        'Tableaux, tableaux de bord de tâches, calendriers, arbres et éditeurs qui lisent tous la même source de données.',
+      'Site.Gallery.Group.Charts.Title': 'Graphiques',
+      'Site.Gallery.Group.Charts.Description':
+        'Chaque graphique a son tableau de données équivalent et se lit au clavier et au lecteur d’écran.',
+      'Site.Gallery.Group.Commands.Title': 'Commandes',
+      'Site.Gallery.Group.Commands.Description':
+        'Chercher, ouvrir un menu, appeler une action : tout passe par la même liste de commandes.',
+      'Site.Gallery.Group.Feedback.Title': 'Retours',
+      'Site.Gallery.Group.Feedback.Description':
+        'Dire ce qui se passe : messages, confirmations, erreurs, hors ligne.',
+      'Site.Gallery.Group.Three.Title': '3D',
+      'Site.Gallery.Group.Three.Description':
+        'La même scène sur un ordinateur puissant ou un vieux téléphone, grâce aux niveaux de qualité.',
+      'Site.Gallery.Group.Shell.Title': 'Coque',
+      'Site.Gallery.Group.Shell.Description':
+        'L’en-tête, les réglages et les bannières de chaque application.',
+      'Site.Components.Lead':
+        'Chaque composant du système, décrit à gauche et au travail à droite dans Bleuet, l’outil de la Ferme Bleuet qui est fait avec lui. Allumez la loupe du design (touche X) pour voir chacun d’eux sur toutes les pages.',
+      'Site.Elements.Lead':
+        'Le point est la seule chose qui existe. Tout le reste en est façonné : ici, une baie, une caisse, un avertissement de gel, un mot et une icône.',
+      'Site.Elements.Shapes.Title': 'Les formes de base',
+      'Site.Elements.Circle.Title': 'Cercle : la baie',
+      'Site.Elements.Circle.Description':
+        'La première forme : un point qui mûrit du vert au bleu profond.',
+      'Site.Elements.Square.Title': 'Carré : la caisse',
+      'Site.Elements.Square.Description':
+        'Le contenu : une caisse de bleuets, un champ, une carte.',
+      'Site.Elements.Triangle.Title': 'Triangle : l’avertissement',
+      'Site.Elements.Triangle.Description':
+        'Une direction ou une alerte : le gel arrive, le prix monte.',
+      'Site.Elements.Text.Title': 'Texte : le nom',
+      'Site.Elements.Text.Description':
+        'Les mots d’une variété, d’un champ, d’une étiquette de caisse.',
+      'Site.Elements.Text.Sample': 'Duke',
+      'Site.Elements.Icon.Title': 'Icône : le geste',
+      'Site.Elements.Icon.Description':
+        'Arroser, cueillir, planter, surveiller : un dessin par geste.',
+      'Site.Elements.Ripeness.Green': 'Verte',
+      'Site.Elements.Ripeness.Pink': 'Presque mûre',
+      'Site.Elements.Ripeness.Blue': 'Mûre',
+      'Site.Elements.Catalogue.Title': 'Éléments du catalogue, avec le contenu de la ferme',
+      'Site.Elements.Origin.Label': 'Élément du système',
       'Site.Roadmap.Updated.Description': 'Mise à jour : {date}',
       'Site.Roadmap.Load.Error': 'La feuille de route ne s’est pas chargée.',
       'Site.Roadmap.Filter.All.Label': 'Tout',
@@ -211,17 +269,71 @@ export const pagesMessages = registerCatalog(
         'Every beat while music or the metronome runs: beat, bar and beatInBar.',
       'Site.Audio.Event.Custom.Text':
         'engine.map("your:event", "sound") plays any sound for any event.',
-      'Site.Gallery.Controls.Title': 'More controls, live',
-      'Site.Gallery.Switch.Label': 'Switch',
-      'Site.Gallery.Slider.Label': 'Slider',
-      'Site.Gallery.Popup.Open.Action': 'Open a popup',
-      'Site.Gallery.Popup.Title': 'A popup',
-      'Site.Gallery.Popup.Description': 'The primary action is last, on the right.',
-      'Site.Gallery.Popup.Cancel.Action': 'Cancel',
       'Site.Gallery.Packages.Title': 'Where each component lives',
-      'Site.Gallery.Demo.Action': 'Run it in the demo',
       'Site.Gallery.Ui.What':
-        'Button, Dropdown, Input, Switch, Slider, Dialog, SidePanel, SplitPane, Breadcrumbs, Spinner, Splash screen with loading steps, Glass, file drop zone',
+        'Button, dropdown, input, checkbox, switch, slider, alert, badge, progress, skeleton, dialog, tabs, pager, wizard, side panel, resizable panes, breadcrumbs, colour picker, viewer, camera, particles',
+      'Site.Gallery.Pkg.Data.What':
+        'Table with sort and search, spreadsheet, cards, triage, task queues, tree, inspector, calendar, Gantt, mind map, kanban board, documents',
+      'Site.Gallery.Pkg.Charts.What':
+        'Bar, line and area charts, donut, heatmap, stat tiles, meter, 2D map, force graph, node editor, performance panel',
+      'Site.Gallery.Pkg.Commands.What':
+        'Ctrl+K palette with fuzzy search and AI mode, right-click menus, undo and redo, shortcuts',
+      'Site.Gallery.Pkg.Feedback.What':
+        'Toasts with undo, bell and inbox, async states, error reports, push permission',
+      'Site.Gallery.Pkg.Three.What':
+        '3D scene, map extrusion, spinners, quality tiers that follow economy mode',
+      'Site.Gallery.Pkg.Shell.What':
+        'Header and navigation, settings window, splash, new version banner, CI pill, debug console',
+      'Site.Gallery.Pkg.Systems.What':
+        'Profile, saves (local, cloud, Drive), onboarding, automations, assistant, map',
+      'Site.Gallery.Demo.Action': 'Run it in the demo',
+      'Site.Gallery.Index.Title': 'Components by package',
+      'Site.Gallery.Section.InApp.Title': 'In Bleuet',
+      'Site.Gallery.Section.SeeInApp.Action': 'See it in the app',
+      'Site.Gallery.Section.Loading.Label': 'Loading the {name} demo',
+      'Site.Gallery.Group.Ui.Title': 'Interface',
+      'Site.Gallery.Group.Ui.Description':
+        'The everyday controls: actions, fields, messages, popups, navigation and media.',
+      'Site.Gallery.Group.Data.Title': 'Data',
+      'Site.Gallery.Group.Data.Description':
+        'Tables, task boards, calendars, trees and editors that all read the same data source.',
+      'Site.Gallery.Group.Charts.Title': 'Charts',
+      'Site.Gallery.Group.Charts.Description':
+        'Every chart has an equivalent data table and works with a keyboard and a screen reader.',
+      'Site.Gallery.Group.Commands.Title': 'Commands',
+      'Site.Gallery.Group.Commands.Description':
+        'Search, open a menu, call an action: everything goes through one list of commands.',
+      'Site.Gallery.Group.Feedback.Title': 'Feedback',
+      'Site.Gallery.Group.Feedback.Description':
+        'Say what is happening: messages, confirmations, errors, offline.',
+      'Site.Gallery.Group.Three.Title': '3D',
+      'Site.Gallery.Group.Three.Description':
+        'The same scene on a strong computer or an old phone, thanks to quality tiers.',
+      'Site.Gallery.Group.Shell.Title': 'Shell',
+      'Site.Gallery.Group.Shell.Description': 'The header, settings and banners of every app.',
+      'Site.Components.Lead':
+        'Every component of the system, described on the left and at work on the right inside Bleuet, the Ferme Bleuet tool that is built with it. Turn on the design lens (key X) to see each one on every page.',
+      'Site.Elements.Lead':
+        'The point is the only thing that exists. Everything else is shaped from it: here, a berry, a crate, a frost warning, a word and an icon.',
+      'Site.Elements.Shapes.Title': 'The basic shapes',
+      'Site.Elements.Circle.Title': 'Circle: the berry',
+      'Site.Elements.Circle.Description':
+        'The first shape: a point that ripens from green to deep blue.',
+      'Site.Elements.Square.Title': 'Square: the crate',
+      'Site.Elements.Square.Description': 'The content: a crate of blueberries, a field, a card.',
+      'Site.Elements.Triangle.Title': 'Triangle: the warning',
+      'Site.Elements.Triangle.Description':
+        'A direction or an alert: frost is coming, the price is rising.',
+      'Site.Elements.Text.Title': 'Text: the name',
+      'Site.Elements.Text.Description': 'The words of a variety, a field, a crate label.',
+      'Site.Elements.Text.Sample': 'Duke',
+      'Site.Elements.Icon.Title': 'Icon: the gesture',
+      'Site.Elements.Icon.Description': 'Water, pick, plant, watch: one drawing per gesture.',
+      'Site.Elements.Ripeness.Green': 'Green',
+      'Site.Elements.Ripeness.Pink': 'Nearly ripe',
+      'Site.Elements.Ripeness.Blue': 'Ripe',
+      'Site.Elements.Catalogue.Title': 'Catalogue elements, with the farm’s own content',
+      'Site.Elements.Origin.Label': 'System element',
       'Site.Roadmap.Updated.Description': 'Updated {date}',
       'Site.Roadmap.Load.Error': 'The roadmap did not load.',
       'Site.Roadmap.Filter.All.Label': 'All',

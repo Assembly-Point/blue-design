@@ -1,5 +1,6 @@
 /**
- * ProfileSettings.tsx: the "profile" section of the Settings window (name, colour, preferences).
+ * ProfileSettings.tsx: the "profile" section of the Settings window: the grower (name, colour), the farm
+ * (name, weight unit, harvest alerts) and the preferences (language, theme, density).
  *
  * Context: the section is mounted by SettingsRoute as app content. Changes apply at once: a
  * language or theme choice changes the page, not on the next visit. Undo sits above the card.
@@ -12,6 +13,8 @@ import { type Preferences, PreferencesForm, ProfileCard } from '@blue-design/sys
 import { useTheme } from '@blue-design/tokens';
 import { Button } from '@blue-design/ui';
 import { Undo2 } from 'lucide-react';
+import { Ds } from '../farm/xray';
+import { FarmSettingsCard } from './FarmSettingsCard';
 import {
   editProfile,
   setPreferences,
@@ -48,8 +51,13 @@ export function ProfileSettings() {
           </Button>
         </div>
       )}
-      <ProfileCard profile={data.profile} onEdit={editProfile} lang={lang} />
-      <PreferencesForm value={data.preferences} onChange={onPreferences} lang={lang} />
+      <Ds name="ProfileCard">
+        <ProfileCard profile={data.profile} onEdit={editProfile} lang={lang} />
+      </Ds>
+      <FarmSettingsCard />
+      <Ds name="PreferencesForm">
+        <PreferencesForm value={data.preferences} onChange={onPreferences} lang={lang} />
+      </Ds>
     </div>
   );
 }

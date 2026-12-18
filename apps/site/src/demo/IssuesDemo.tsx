@@ -1,118 +1,156 @@
-import { Button, cn } from '@blue-design/ui';
-import { Circle, CircleCheck, CircleDot, List, Search } from 'lucide-react';
+import { Badge, Button, Input } from '@blue-design/ui';
+import { Bug, Circle, CircleCheck, CircleDot, List, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { useDemosT } from './catalog.demos';
+import { Ds } from '../farm/xray';
+import { useLang } from '../useLang';
+import { useCommsT } from './catalog.comms';
+import {
+  advance,
+  fieldNameOf,
+  filterIssues,
+  PEST_ISSUES,
+  PEST_STATUSES,
+  type PestStatus,
+  pestOf,
+  sortIssues,
+} from './pestIssues';
 
-// Linear-like issue list: status filter, fuzzy-ish search, keyboard-friendly rows.
+// Pests and diseases tracker: a sighting is a ticket with a severity, a field and a status.
+// Pressing the status icon moves the ticket one step: reported, treating, resolved.
 
-type Status = 'todo' | 'doing' | 'done';
+const STATUS_ICON = { reported: Circle, treating: CircleDot, resolved: CircleCheck } as const;
 
-interface Issue {
-  id: string;
-  title: string;
-  status: Status;
-}
-
-const ISSUES: Issue[] = [
-  { id: 'APD-101', title: 'Vérifier les tokens du thème sombre', status: 'doing' },
-  { id: 'APD-102', title: 'Ajouter les scrollbars thématisées', status: 'todo' },
-  { id: 'APD-103', title: 'Corriger le focus du menu contextuel', status: 'done' },
-  { id: 'APD-104', title: 'Mode économie sur appareils faibles', status: 'todo' },
-  { id: 'APD-105', title: 'Aperçu de lien Messenger', status: 'doing' },
-];
-
-const STATUS_ICON: Record<Status, typeof Circle> = {
-  todo: Circle,
-  doing: CircleDot,
-  done: CircleCheck,
-};
-
-const FILTERS = ['all', 'todo', 'doing', 'done'] as const;
-type Filter = (typeof FILTERS)[number];
-
-const FILTER_ICONS = { all: List, todo: Circle, doing: CircleDot, done: CircleCheck } as const;
+const FILTER_ICONS = {
+  all: List,
+  reported: Circle,
+  treating: CircleDot,
+  resolved: CircleCheck,
+} as const;
 
 const FILTER_KEYS = {
-  all: 'Demo.Issues.Filter.All.Action',
-  todo: 'Demo.Issues.Filter.Todo.Action',
-  doing: 'Demo.Issues.Filter.Doing.Action',
-  done: 'Demo.Issues.Filter.Done.Action',
+  all: 'Demo.Pests.Filter.All.Action',
+  reported: 'Demo.Pests.Filter.Reported.Action',
+  treating: 'Demo.Pests.Filter.Treating.Action',
+  resolved: 'Demo.Pests.Filter.Resolved.Action',
 } as const;
 
 const STATUS_KEYS = {
-  todo: 'Demo.Issues.Status.Todo.Label',
-  doing: 'Demo.Issues.Status.Doing.Label',
-  done: 'Demo.Issues.Status.Done.Label',
+  reported: 'Demo.Pests.Status.Reported.Label',
+  treating: 'Demo.Pests.Status.Treating.Label',
+  resolved: 'Demo.Pests.Status.Resolved.Label',
 } as const;
 
+const SEVERITY_KEYS = {
+  high: 'Demo.Pests.Severity.High.Label',
+  medium: 'Demo.Pests.Severity.Medium.Label',
+  low: 'Demo.Pests.Severity.Low.Label',
+} as const;
+
+const SEVERITY_TONE = { high: 'bad', medium: 'warn', low: 'neutral' } as const;
+
 export function IssuesDemo() {
-  const t = useDemosT();
-  const [filter, setFilter] = useState<Filter>('all');
+  const t = useCommsT();
+  const lang = useLang();
+  const [statuses, setStatuses] = useState<Record<string, PestStatus>>({});
+  const [filter, setFilter] = useState<PestStatus | 'all'>('all');
   const [query, setQuery] = useState('');
 
-  const rows = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return ISSUES.filter(
-      (issue) =>
-        (filter === 'all' || issue.status === filter) &&
-        (q === '' || `${issue.id} ${issue.title}`.toLowerCase().includes(q)),
-    );
-  }, [filter, query]);
+  const issues = useMemo(
+    () => sortIssues(PEST_ISSUES.map((i) => ({ ...i, status: statuses[i.id] ?? i.status }))),
+    [statuses],
+  );
+  const rows = useMemo(
+    () => filterIssues(issues, filter, query, lang),
+    [issues, filter, query, lang],
+  );
 
   return (
     <section className="mx-auto flex max-w-3xl flex-col gap-4 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">{t('Demo.Issues.Title')}</h1>
-        <span className="text-sm opacity-70">{t('Demo.Issues.Count', { count: rows.length })}</span>
+        <h1 className="m-0 text-xl font-semibold">{t('Demo.Pests.Title')}</h1>
+        <span className="text-sm text-mute" role="status">
+          {t('Demo.Pests.Count', { count: rows.length })}
+        </span>
       </header>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-0 flex-1">
-          <Search
-            aria-hidden
-            className="absolute top-1/2 left-2 size-4 -translate-y-1/2 opacity-60"
-          />
-          <input
+      <div className="flex flex-wrap items-end gap-2">
+        <Ds name="Input" className="min-w-0 flex-1">
+          <Input
             type="search"
-            aria-label={t('Demo.Issues.Search.Label')}
-            placeholder={t('Demo.Issues.Search.Placeholder')}
+            label={t('Demo.Pests.Search.Label')}
+            placeholder={t('Demo.Pests.Search.Placeholder')}
+            icon={<Search aria-hidden className="size-4" />}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-md border border-current/20 bg-transparent py-1.5 pr-3 pl-8 text-sm"
           />
-        </div>
-        <div role="group" className="flex gap-1">
-          {FILTERS.map((f) => {
-            const FilterIcon = FILTER_ICONS[f];
-            return (
-              <Button
-                key={f}
-                variant={filter === f ? 'primary' : 'ghost'}
-                icon={<FilterIcon size={14} aria-hidden />}
-                aria-pressed={filter === f}
-                onClick={() => setFilter(f)}
-              >
-                {t(FILTER_KEYS[f])}
-              </Button>
-            );
-          })}
-        </div>
+        </Ds>
+        <Ds name="Button">
+          <div
+            role="group"
+            aria-label={t('Demo.Pests.Filter.Label')}
+            className="flex flex-wrap gap-1"
+          >
+            {(['all', ...PEST_STATUSES] as const).map((f) => {
+              const FilterIcon = FILTER_ICONS[f];
+              return (
+                <Button
+                  key={f}
+                  variant={filter === f ? 'primary' : 'ghost'}
+                  icon={<FilterIcon aria-hidden className="size-4" />}
+                  aria-pressed={filter === f}
+                  onClick={() => setFilter(f)}
+                >
+                  {t(FILTER_KEYS[f])}
+                </Button>
+              );
+            })}
+          </div>
+        </Ds>
       </div>
 
       {rows.length === 0 ? (
-        <p className="py-8 text-center opacity-70">{t('Demo.Issues.Empty')}</p>
+        <p className="py-8 text-center text-mute">{t('Demo.Pests.Empty')}</p>
       ) : (
-        <ul className="divide-y divide-current/10 rounded-lg border border-current/10">
+        <ul className="m-0 list-none divide-y divide-line overflow-hidden rounded-blue-design border border-line p-0">
           {rows.map((issue) => {
+            const pest = pestOf(issue);
             const Icon = STATUS_ICON[issue.status];
+            const next = advance(issue.status);
+            const done = issue.status === 'resolved';
             return (
-              <li
-                key={issue.id}
-                className={cn('flex items-center gap-3 px-3 py-2 hover:bg-current/5')}
-              >
-                <Icon aria-label={t(STATUS_KEYS[issue.status])} className="size-4 shrink-0" />
-                <span className="font-mono text-xs opacity-70">{issue.id}</span>
-                <span className="min-w-0 flex-1 truncate">{issue.title}</span>
+              <li key={issue.id} className="flex items-start gap-3 px-3 py-2 hover:bg-acc/10">
+                <Button
+                  variant="ghost"
+                  className="mt-0.5 shrink-0 px-1.5"
+                  disabled={done}
+                  aria-label={
+                    done
+                      ? t('Demo.Pests.Done.Label', { id: issue.id })
+                      : t('Demo.Pests.Advance.Action', {
+                          id: issue.id,
+                          status: t(STATUS_KEYS[next]),
+                        })
+                  }
+                  icon={<Icon aria-hidden className={done ? 'size-4 text-ok' : 'size-4'} />}
+                  onClick={() => setStatuses((prev) => ({ ...prev, [issue.id]: next }))}
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <Bug aria-hidden className="size-4 shrink-0 text-mute" />
+                    <span className="text-sm font-medium">{pest?.name[lang]}</span>
+                    {pest && (
+                      <Badge tone={SEVERITY_TONE[pest.severity]}>
+                        {t(SEVERITY_KEYS[pest.severity])}
+                      </Badge>
+                    )}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-mute">
+                    {fieldNameOf(issue)} · {issue.note[lang]}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-mute">
+                    <code className="font-mono">{issue.id}</code> · {t(STATUS_KEYS[issue.status])}
+                  </span>
+                </span>
               </li>
             );
           })}

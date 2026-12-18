@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3cf"/><stop offset="1" stop-color="#d9c4a1"/></linearGradient>
+    <radialGradient id="berry" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#8a98e0"/><stop offset="0.45" stop-color="#3f4fa3"/><stop offset="1" stop-color="#1a2159"/></radialGradient>
+    <radialGradient id="fill" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#3a3f8f"/><stop offset="1" stop-color="#22285f"/></radialGradient>
+    <linearGradient id="crust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9c27a"/><stop offset="1" stop-color="#b9843c"/></linearGradient>
+    
+  </defs>
+  <rect width="480" height="270" fill="url(#bg)"/>
+  <path d="M0 215 L480 195 L480 270 L0 270 Z" fill="#c9ae85" opacity="0.5"/>
+
+  <ellipse cx="240" cy="190" rx="150" ry="22" fill="#000" opacity="0.14"/>
+  <path d="M100 195 A140 130 0 0 1 380 195 Z" fill="url(#crust)" stroke="#a87a35" stroke-width="3"/>
+  <path d="M104 195 A136 126 0 0 1 376 195" fill="none" stroke="#f0d08c" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M112 178 l0 12 M116 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/><path d="M123 178 l0 12 M127 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/><path d="M134 178 l0 12 M138 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/><path d="M145 178 l0 12 M149 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/><path d="M156 178 l0 12 M160 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/><path d="M167 178 l0 12 M171 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/><path d="M178 178 l0 12 M182 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/><path d="M189 178 l0 12 M193 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/><path d="M200 178 l0 12 M204 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/><path d="M211 178 l0 12 M215 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/><path d="M222 178 l0 12 M226 178 l0 12" stroke="#a87a35" stroke-width="2" stroke-linecap="round"/>
+  <g fill="none" stroke="#a87a35" stroke-width="4" stroke-linecap="round"><path d="M215 120 L235 140"/><path d="M245 105 L265 125"/><path d="M275 130 L295 150"/></g>
+  <circle cx="240" cy="165" r="9" fill="url(#berry)"/><circle cx="212" cy="172" r="7" fill="url(#berry)"/><circle cx="268" cy="172" r="7" fill="url(#berry)"/>
+</svg>

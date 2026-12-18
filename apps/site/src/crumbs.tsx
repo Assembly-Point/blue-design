@@ -20,6 +20,8 @@ const clean = (path: string): string => {
 /** The places above the page at `path`, outermost first, as breadcrumbs. */
 export function siteTrail(tree: readonly SidePanelNode[], path: string): Crumb[] {
   const here = clean(path);
+  // The dashboard is the front door: no trail above it.
+  if (here === '/') return [];
   const toCrumbs = (nodes: SidePanelNode[]): Crumb[] =>
     nodes.map((n) => ({ id: n.id, label: n.label, href: n.href, icon: n.icon }));
   const exact = findTrail(tree, (n) => n.href === here);

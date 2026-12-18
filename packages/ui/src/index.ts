@@ -77,7 +77,12 @@ export {
 export * from './progress-eta';
 export { ripple, sparkleBurst } from './ripple';
 export { Shimmer, type ShimmerProps } from './Shimmer';
-export { SidePanel, type SidePanelNode, type SidePanelProps } from './SidePanel';
+export {
+  SidePanel,
+  type SidePanelLinkProps,
+  type SidePanelNode,
+  type SidePanelProps,
+} from './SidePanel';
 export { Skeleton, type SkeletonGroupProps, type SkeletonProps } from './Skeleton';
 export { SkeletonGallery } from './SkeletonGallery';
 export {
@@ -118,6 +123,7 @@ export {
 } from './SplashScreen';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { Switch, type SwitchProps } from './Switch';
+export { activeLeafId } from './sidePanelState';
 export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';
 export { Textarea, type TextareaProps } from './Textarea';
 export { ThemeToggle } from './ThemeToggle';

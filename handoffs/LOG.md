@@ -54,3 +54,4 @@
 2026-12-18 claude: useReducedMotion lives only in packages/ui now; packages/three imports it from there (one source of truth, check-exports flagged the duplicate); packages/three/{package.json,src/hooks.ts,src/Scene.tsx}, package-lock.json
 2026-12-18 impl-68: tests for packages/commands domActions and useHistory, commands functions coverage 52.75 to 59.13 so the CI gate passes again; packages/commands/src/domActions.test.tsx, packages/commands/src/useHistory.test.tsx, handoffs/LOG.md
 2026-12-18 claude: fixed the 7 Biome lint warnings that failed CI lint on main (noUnusedVariables, noNonNullAssertion, useDomNodeTextContent); packages/data/src/demos/componentDemos.tsx, packages/systems/src/assistant/composerKeys.test.ts, scripts/shot.mjs, handoffs/LOG.md
+2026-12-18 claude: Bleuet revamp (menu, farm pages, 3D berries, pie tables, docs), see handoffs/2026-12-18-0446-claude-bleuet-revamp.md

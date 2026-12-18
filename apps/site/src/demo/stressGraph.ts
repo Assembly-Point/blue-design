@@ -1,8 +1,9 @@
 /**
  * stressGraph.ts: a generated node graph for the pan and zoom stress test on the graph demo page.
  *
- * Where it lives: apps/site/src/demo, picked in GraphDemo.tsx ('Stress sample' select).
- * Problem: the 12-node sample hides what the editor costs when it is large.
+ * Where it lives: apps/site/src/demo, picked in GraphDemo.tsx ('Orchard size' select).
+ * Problem: the 9-node sample hides what the editor costs when it is large. A bigger orchard is the farm
+ * grown to 100 or 500 rows, each row a node, wired from the well toward the packing house.
  * What it does: builds `count` nodes in a grid (columns of rows, sources on the left, outputs on the
  * right) and wires each node to earlier columns only, so the graph is always acyclic. The same
  * seed always gives the same graph, so timings and screenshots compare between runs.
@@ -31,7 +32,7 @@ const ROW_GAP = 110;
  * one wire from an earlier node, and about a third get a second wire, so 100 nodes carry about 130
  * wires.
  */
-export function stressGraph(count: number, seed = 1): Graph {
+export function stressGraph(count: number, seed = 1, prefix = 'Row'): Graph {
   const cols = Math.max(1, Math.ceil(Math.sqrt(count)));
   const rows = Math.max(1, Math.ceil(count / cols));
   const rand = seededRandom(seed);
@@ -44,7 +45,7 @@ export function stressGraph(count: number, seed = 1): Graph {
     const isOutput = col === cols - 1;
     nodes.push({
       id: `n${i}`,
-      label: `Node ${String(i + 1).padStart(3, '0')}`,
+      label: `${prefix} ${String(i + 1).padStart(3, '0')}`,
       kind: isSource ? 'source' : isOutput ? 'output' : 'process',
       x: col * COL_GAP,
       y: row * ROW_GAP,

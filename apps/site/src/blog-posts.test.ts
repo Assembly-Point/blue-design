@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { postText, SITE_POSTS, type SitePost, toFeedPost } from './blog-posts';
+import { BLOG_TAGS, postText, SITE_POSTS, type SitePost, toFeedPost } from './blog-posts';
+import { num, SEASON } from './blog-stats';
 
 const post = (over: Partial<SitePost> = {}): SitePost => ({
   slug: 'a-post',
@@ -24,6 +25,42 @@ describe('SITE_POSTS', () => {
         expect(p.text[lang].body.length).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('the Bleuet posts', () => {
+  const all = SITE_POSTS.flatMap((p) =>
+    (['fr', 'en'] as const).flatMap((l) => [p.text[l].title, p.text[l].summary, ...p.text[l].body]),
+  );
+
+  it('read like a real product: at least five posts, newest first', () => {
+    expect(SITE_POSTS.length).toBeGreaterThanOrEqual(5);
+    const dates = SITE_POSTS.map((p) => p.date);
+    expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  it('have the same paragraphs in French and English and only known tags', () => {
+    for (const p of SITE_POSTS) {
+      expect(p.text.fr.body.length).toBe(p.text.en.body.length);
+      expect(p.tags?.length ?? 0).toBeGreaterThan(0);
+      for (const tag of p.tags ?? []) expect(BLOG_TAGS).toContain(tag);
+    }
+  });
+
+  it('never use an em dash', () => {
+    for (const text of all) expect(text).not.toContain('—');
+  });
+
+  it('quote the season numbers computed from the farm data', () => {
+    const harvest = SITE_POSTS.find((p) => p.slug === 'harvest-2026');
+    expect(harvest?.text.en.summary).toContain(num(SEASON.estimatedKg, 'en'));
+    expect(harvest?.text.fr.summary).toContain(num(SEASON.estimatedKg, 'fr'));
+  });
+
+  it('keep Biscuit the dog in the QA post and the release notes', () => {
+    const qa = SITE_POSTS.find((p) => p.slug === 'why-our-dog-is-our-qa');
+    expect(qa?.text.en.body.join(' ')).toContain('Biscuit');
+    expect(qa?.tags).toContain('dogfooding');
   });
 });
 

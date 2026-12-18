@@ -12,6 +12,7 @@
  */
 import { cn } from '@blue-design/ui';
 import { Check, Minus, X } from 'lucide-react';
+import { useProjectT } from './catalog.project';
 import { useWikiT, type WikiKey } from './catalog.wiki';
 import { Antd } from './demos/Antd';
 import { MoreComponents } from './demos/MoreComponents';
@@ -141,15 +142,14 @@ export function Comparisons() {
 
 function ComparisonsBody() {
   const t = useWikiT();
+  const farm = useProjectT();
   const site = useSiteT();
   return (
     <>
       <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">
         {site('Site.Page.Comparisons.Title')}
       </h1>
-      <p className="m-0 mb-7 text-[1.0625rem] text-mute">
-        {t('Site.Comparisons.Hero.Description')}
-      </p>
+      <p className="m-0 mb-7 text-[1.0625rem] text-mute">{farm('Site.Farm.Comparisons.Lead')}</p>
 
       <div className="mb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {SYSTEMS.map((s) => (

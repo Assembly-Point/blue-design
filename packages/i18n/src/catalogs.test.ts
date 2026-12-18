@@ -9,6 +9,7 @@ import '../../../apps/site/src/i18n';
 import '../../../apps/site/src/catalog.live';
 import '../../../apps/site/src/catalog.landing';
 import '../../../apps/site/src/catalog.pages';
+import '../../../apps/site/src/catalog.handbook';
 import '../../../apps/site/src/catalog.wiki';
 import '../../adaptive/src/catalog';
 import '../../audio/src/catalog';
@@ -49,6 +50,7 @@ const ROOTS: Record<string, string | string[]> = {
   'site.live': 'Site',
   'site.landing': 'Site',
   'site.pages': 'Site',
+  'site.handbook': 'Site',
   'site.wiki': 'Site',
   'systems.assistant': 'Assistant',
   'systems.automations': 'Automations',
@@ -80,6 +82,7 @@ const EXPECTED = [
   'shell',
   'site',
   'site.comparisonDemos',
+  'site.handbook',
   'site.landing',
   'site.live',
   'site.pages',

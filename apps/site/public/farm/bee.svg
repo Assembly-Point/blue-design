@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+<title>A bee visiting a blueberry blossom</title>
+<defs>
+<radialGradient id="ripe" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#a6b3ee"/><stop offset="0.3" stop-color="#4a5bb0"/><stop offset="1" stop-color="#1b2257"/></radialGradient>
+<radialGradient id="turning" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#e9a9bf"/><stop offset="0.5" stop-color="#9a4a7c"/><stop offset="1" stop-color="#4b2a66"/></radialGradient>
+<radialGradient id="green" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#dcefae"/><stop offset="1" stop-color="#6a9a45"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63a95c"/><stop offset="1" stop-color="#2d683a"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f4"/><stop offset="1" stop-color="#f6efd2"/></linearGradient>
+<path id="crown" d="M0 -9 L5 -2 L13 -5 L8 2 L12 10 L3 6 L0 14 L-3 6 L-12 10 L-8 2 L-13 -5 L-5 -2 Z" fill="#12183a" opacity="0.85"/>
+<path id="leafShape" d="M0 0 C40 -48 120 -52 160 0 C120 52 40 48 0 0 Z" fill="url(#leaf)"/>
+</defs>
+<rect width="800" height="600" fill="url(#sky)"/>
+<path d="M0 470 C200 430 360 460 520 440 S720 430 800 450 V600 H0 Z" fill="#8cbf78"/>
+<path d="M120 600 Q150 420 200 300" stroke="#4a8a48" stroke-width="10" fill="none"/>
+<g transform="translate(140 520) rotate(-70) scale(0.55)"><use href="#leafShape"/><path d="M0 0 L150 0" stroke="#2d683a" stroke-width="3" opacity="0.45"/></g><g transform="translate(150 450) rotate(200) scale(0.5)"><use href="#leafShape"/><path d="M0 0 L150 0" stroke="#2d683a" stroke-width="3" opacity="0.45"/></g>
+<g transform="translate(220 270) scale(1.6)"><ellipse cx="0" cy="-50" rx="26" ry="46" fill="#fff6f2" stroke="#f1c9c4" stroke-width="3" transform="rotate(0)"/><ellipse cx="0" cy="-50" rx="26" ry="46" fill="#fff6f2" stroke="#f1c9c4" stroke-width="3" transform="rotate(72)"/><ellipse cx="0" cy="-50" rx="26" ry="46" fill="#fff6f2" stroke="#f1c9c4" stroke-width="3" transform="rotate(144)"/><ellipse cx="0" cy="-50" rx="26" ry="46" fill="#fff6f2" stroke="#f1c9c4" stroke-width="3" transform="rotate(216)"/><ellipse cx="0" cy="-50" rx="26" ry="46" fill="#fff6f2" stroke="#f1c9c4" stroke-width="3" transform="rotate(288)"/><circle r="16" fill="#f0b74a"/></g>
+<g transform="translate(540 220) scale(0.9)"><ellipse cx="0" cy="-50" rx="26" ry="46" fill="#fff6f2" stroke="#f1c9c4" stroke-width="3" transform="rotate(0)"/><ellipse cx="0" cy="-50" rx="26" ry="46" fill="#fff6f2" stroke="#f1c9c4" stroke-width="3" transform="rotate(72)"/><ellipse cx="0" cy="-50" rx="26" ry="46" fill="#fff6f2" stroke="#f1c9c4" stroke-width="3" transform="rotate(144)"/><ellipse cx="0" cy="-50" rx="26" ry="46" fill="#fff6f2" stroke="#f1c9c4" stroke-width="3" transform="rotate(216)"/><ellipse cx="0" cy="-50" rx="26" ry="46" fill="#fff6f2" stroke="#f1c9c4" stroke-width="3" transform="rotate(288)"/><circle r="16" fill="#f0b74a"/></g>
+<path d="M610 330 Q700 380 690 480" stroke="#4a8a48" stroke-width="8" fill="none"/>
+<g transform="translate(430 330)">
+  <path d="M0 0 C10 -45 55 -62 70 -34 C60 -6 25 0 0 0 Z" fill="#dff1ff" stroke="#9cc3e3" stroke-width="2" opacity="0.9"/>
+  <path d="M-8 -4 C-40 -50 -85 -52 -92 -24 C-80 0 -40 2 -8 -4 Z" fill="#dff1ff" stroke="#9cc3e3" stroke-width="2" opacity="0.9"/>
+  <ellipse cx="0" cy="22" rx="62" ry="40" fill="#f4c23a"/>
+  <g fill="#2a2231"><rect x="-26" y="-18" width="16" height="80" rx="8" transform="rotate(6)"/><rect x="2" y="-18" width="16" height="80" rx="8" transform="rotate(6)"/><rect x="28" y="-12" width="14" height="66" rx="7" transform="rotate(6)"/></g>
+  <circle cx="-70" cy="14" r="26" fill="#2a2231"/>
+  <circle cx="-78" cy="8" r="7" fill="#fff"/>
+  <path d="M-84 -8 Q-100 -34 -118 -34" stroke="#2a2231" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M62 24 L88 30" stroke="#2a2231" stroke-width="5" stroke-linecap="round"/>
+</g>
+<path d="M300 250 Q360 230 410 320" stroke="#fff" stroke-width="3" stroke-dasharray="3 9" fill="none" stroke-linecap="round" opacity="0.7"/>
+<circle cx="110" cy="570" r="22" fill="url(#ripe)"/><use href="#crown" transform="translate(110 559) scale(0.367)"/><ellipse cx="102.3" cy="561.64" rx="6.6" ry="3.74" fill="#fff" opacity="0.3" transform="rotate(-35 102.3 561.64)"/><circle cx="160" cy="580" r="18" fill="url(#turning)"/><use href="#crown" transform="translate(160 571) scale(0.300)"/><ellipse cx="153.7" cy="573.16" rx="5.3999999999999995" ry="3.06" fill="#fff" opacity="0.3" transform="rotate(-35 153.7 573.16)"/>
+</svg>
