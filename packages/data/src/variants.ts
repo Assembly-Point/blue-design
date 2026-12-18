@@ -21,6 +21,7 @@ import {
   TreeDemo,
   WatchedFolderDemo,
 } from './demos/componentDemos';
+import { GanttStressDemo } from './demos/ganttStress';
 
 export interface VariantMeta {
   id: string;
@@ -86,6 +87,13 @@ export const variants: VariantMeta[] = [
     name: 'Card',
     note: 'Folder path with middle truncation and copy, interval select, active pill, enable switch, Scan now with a running state, last scan and error.',
     render: () => createElement(WatchedFolderDemo),
+  },
+  {
+    id: 'gantt-stress-500',
+    component: 'Gantt',
+    name: '500 tasks',
+    note: 'Five hundred tasks in ten sections; only the rows near the viewport are drawn, with the ruler pinned.',
+    render: () => createElement(GanttStressDemo),
   },
   {
     id: 'calendar-month-week',
