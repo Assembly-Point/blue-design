@@ -18,9 +18,14 @@ export type RoadmapStatus = 'done' | 'doing' | 'next' | 'later';
 export interface RoadmapItem {
   g: string;
   t: string;
+  /** French title, shown on the French pages. Falls back to `t`. */
+  fr?: string;
   s: RoadmapStatus;
   src?: string;
 }
+/** The title in the reader language: the French one when the page is French and the item has one. */
+export const roadmapTitle = (item: { t: string; fr?: string }, lang: string): string =>
+  lang === 'fr' && item.fr ? item.fr : item.t;
 export interface Roadmap {
   updated: string;
   items: RoadmapItem[];

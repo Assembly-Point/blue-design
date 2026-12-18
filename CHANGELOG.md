@@ -2,6 +2,13 @@
 
 - New splash screen component (`SplashScreen`) from Card Studio, with a list of loading steps and their state, a progress bar, and a retry hint when the app starts slowly.
   fr: Nouveau composant d’écran de démarrage (`SplashScreen`) venu de Card Studio, avec la liste des étapes de chargement et leur état, une barre de progression, et un bouton de reprise si le démarrage est lent.
+- 3D demos have display layer buttons: textures, X-ray, wireframe, scene, lights, shadows and ambient occlusion.
+  fr: Les démos 3D ont des boutons de couches d’affichage : textures, rayons X, fil de fer, scène, lumières, ombres et occlusion ambiante.
+
+- Five new looks (Arctic, Sable, Violet, Rosé and Forêt), and every colour of the look can now be changed in Appearance, for light and dark mode separately.
+  fr: Cinq nouveaux styles (Arctique, Sable, Violet, Rosé et Forêt), et chaque couleur du style se règle maintenant dans Apparence, pour le mode clair et le mode sombre séparément.
+- On a phone the site has a bottom bar (Elements, Components, Roadmap, Wiki and More), popups rise as bottom sheets, and buttons, links, switches and checkboxes are at least 44 px to tap.
+  fr: Sur téléphone, le site a maintenant une barre du bas (Éléments, Composants, Feuille de route, Wiki et Plus), les fenêtres montent du bas de l’écran, et les boutons, liens, interrupteurs et cases font au moins 44 px pour le toucher.
 - French: the URL structure page (/urls) now reads fully in French: every node description, the rules and the tree labels come from the catalog.
   fr: La page Structure des URL (/urls) se lit maintenant entièrement en français : chaque description de nœud, les règles et les libellés de l’arbre viennent du catalogue.
 - Each page now has its own link preview (title, description, address, 1200 x 630 card and an installable web manifest), so a pasted link shows the right card. Philosophy, Systems and Vetos references are removed.
@@ -9,6 +16,11 @@
 
 ## 2026-12-17
 
+- The roadmap, its progress tree and its filter show French titles on French pages, and the component catalogue reads its states, accessibility notes and variant notes in French.
+  fr: La feuille de route, son arbre d’avancement et son filtre affichent les titres en français sur les pages françaises, et le catalogue des composants lit ses états, ses notes d’accessibilité et ses notes de variantes en français.
+
+- French: the Audio page describes the sound buses and events in French (names of code events stay as they are).
+  fr: La page Audio décrit maintenant en français les bus et les événements sonores (les noms d’événements du code restent tels quels).
 - The footer now floats over the bottom of every page with a details panel (version, build time, commit, connection and each health check) and clickable version and status. Pages no longer scroll into empty space sideways, and the component catalogue no longer stretches past the screen.
   fr: Le pied de page flotte maintenant en bas de chaque page avec un panneau de détails (version, date de compilation, révision, connexion et chaque vérification) et des éléments cliquables. Les pages ne défilent plus vers un espace vide sur le côté, et le catalogue des composants ne dépasse plus l'écran.
 - French: the Shell and feedback labels Today, Just now and Delete confirmations use typographic apostrophes and Québec spacing; the page titles of the home page, Tests, Brand, Credits and Licenses are now in French.
@@ -20,6 +32,8 @@
 - The assistant message box recalls your previous messages with the Up and Down arrows, and Escape hands the keyboard back to the app.
   fr: La zone de message de l’assistant rappelle vos messages précédents avec les flèches Haut et Bas, et Échap rend le clavier à l’application.
 
+- Timeline: zoom by day, week or month from the buttons or with ctrl plus the mouse wheel, the zoom stays in the link, and today's column is highlighted.
+  fr: Échéancier : zoom par jour, semaine ou mois avec les boutons ou Ctrl plus la molette, le zoom reste dans le lien, et la colonne d’aujourd’hui est mise en évidence.
 - The Appearance settings now show the selected option clearly: each choice sits on a track, and the chosen one is a solid green pill, in every skin, light and dark.
   fr: Les réglages d’apparence montrent maintenant clairement l’option choisie : chaque choix repose sur une piste, et celui qui est retenu est une pastille verte pleine, dans chaque style, en clair et en sombre.
 - Guided wizard: the step logic (next, back, skip, jump to a finished step, reset, progress) is in place and tested; the screens come next.
