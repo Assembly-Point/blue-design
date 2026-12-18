@@ -99,7 +99,7 @@ export function History() {
     setList(next);
     announce({
       level: 'success',
-      title: t('Site.History.Restored.Title'),
+      title: t('Site.History.Restored.Title', { subject: entry.subject }),
       source: 'history',
       action: {
         label: t('Site.History.Undo.Action'),

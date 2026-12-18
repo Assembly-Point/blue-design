@@ -50,7 +50,7 @@ export const adaptiveMessages = registerCatalog(
       'Adaptive.Panel.Undo.Action': 'Annuler',
       'Adaptive.Toast.Undo.Action': 'Annuler',
       'Adaptive.Panel.Undo.Switched.Title': 'Passé en mode',
-      'Adaptive.Toast.Switched.Title': 'Passé en mode',
+      'Adaptive.Toast.Switched.Title': 'Performance : passage au mode {v}',
       'Adaptive.Panel.Simulate.Label': 'Simuler un appareil faible',
       'Adaptive.Panel.Simulate.Weak.Action': 'Appareil faible',
       'Adaptive.Panel.Simulate.Normal.Action': 'Appareil normal',
@@ -121,7 +121,7 @@ export const adaptiveMessages = registerCatalog(
       'Adaptive.Panel.Undo.Action': 'Undo',
       'Adaptive.Toast.Undo.Action': 'Undo',
       'Adaptive.Panel.Undo.Switched.Title': 'Switched to',
-      'Adaptive.Toast.Switched.Title': 'Switched to',
+      'Adaptive.Toast.Switched.Title': 'Performance switched to {v}',
       'Adaptive.Panel.Simulate.Label': 'Simulate a weak device',
       'Adaptive.Panel.Simulate.Weak.Action': 'Weak device',
       'Adaptive.Panel.Simulate.Normal.Action': 'Normal device',
@@ -217,7 +217,11 @@ export function switchedText(
   lang: Lang = currentLocale(),
 ): { title: string; label: string } {
   return {
-    title: `${msg('Adaptive.Toast.Switched.Title', lang)} ${msg(`Adaptive.Toast.Mode.${pascal(c.to)}.Title` as MsgKey, lang).toLowerCase()}`,
+    title: msg(
+      'Adaptive.Toast.Switched.Title',
+      lang,
+      msg(`Adaptive.Toast.Mode.${pascal(c.to)}.Title` as MsgKey, lang).toLowerCase(),
+    ),
     label: msg('Adaptive.Toast.Undo.Action', lang),
   };
 }

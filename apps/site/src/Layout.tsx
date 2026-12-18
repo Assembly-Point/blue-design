@@ -153,9 +153,9 @@ export function Layout() {
           aria-controls="site-nav"
           onClick={() => setOpen((o) => !o)}
         />
-        <span className="flex items-center gap-2.5 font-semibold">
-          <i className="block size-4.5 rounded-full bg-acc" />
-          Blue Design{/* i18n-ignore: brand name */}
+        <span className="flex items-center gap-2.5 whitespace-nowrap font-semibold">
+          <i className="block size-4.5 shrink-0 rounded-full bg-acc" />
+          <span className="max-[420px]:sr-only">Blue Design{/* i18n-ignore: brand name */}</span>
         </span>
         <span className="ml-auto flex items-center gap-1">
           <Button
