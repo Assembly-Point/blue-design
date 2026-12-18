@@ -164,6 +164,8 @@ export const chartsMessages = registerCatalog(
 
       'Charts.Zoom.Hint.Label':
         '{label}. Ctrl et molette pour zoomer, flèches pour déplacer, 0 pour réinitialiser.',
+      'Charts.Zoom.HintPlain.Label':
+        '{label}. Molette pour zoomer, flèches pour déplacer, 0 pour réinitialiser.',
 
       'Charts.ForceGraph.View.Label': 'Affichage',
       'Charts.ForceGraph.Graph.Label': 'Graphe',
@@ -412,6 +414,7 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Status.Added': 'Node added',
 
       'Charts.Zoom.Hint.Label': '{label}. Ctrl and wheel to zoom, arrows to pan, 0 to reset.',
+      'Charts.Zoom.HintPlain.Label': '{label}. Wheel to zoom, arrows to pan, 0 to reset.',
 
       'Charts.ForceGraph.View.Label': 'View',
       'Charts.ForceGraph.Graph.Label': 'Graph',
