@@ -40,6 +40,12 @@ export function demoRoutes(root: AnyRoute) {
       lazyRouteComponent(() => import('./LightboxDemo').then((m) => ({ default: m.LightboxDemo }))),
     ),
     lazy(
+      '/demo/image-viewer',
+      lazyRouteComponent(() =>
+        import('./ImageViewerDemo').then((m) => ({ default: m.ImageViewerDemo })),
+      ),
+    ),
+    lazy(
       '/demo/audio',
       lazyRouteComponent(() => import('./AudioDemo')),
     ),
