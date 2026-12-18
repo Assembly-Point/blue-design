@@ -40,6 +40,8 @@
 - The language button no longer shrinks or cuts its label ("E...") after you switch language.
   fr: Le bouton de langue ne rétrécit plus et ne coupe plus son texte (« E… ») après un changement de langue.
 
+- In the image lightbox you can drag the picture at any zoom, the wheel and pinch zoom toward the pointer, and double click zooms in on the spot.
+  fr: Dans la visionneuse d’images, on peut déplacer l’image à tout niveau de zoom, la molette et le pincement zooment vers le pointeur, et le double-clic agrandit à l’endroit visé.
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
   fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.
 
