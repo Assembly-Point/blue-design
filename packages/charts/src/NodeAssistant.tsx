@@ -48,6 +48,8 @@ export function NodeAssistant({ chips }: NodeAssistantProps) {
             setHint(false);
           }}
           placeholder={t('Charts.NodeEditor.Assistant.Prompt')}
+          // On phones the on-screen keyboard covers the bottom of the sheet: bring the box into view.
+          onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'center' })}
           className="min-h-11 min-w-0 flex-1 rounded-md border border-line bg-[var(--ap-bg)] px-3 text-[var(--ap-text)]"
         />
         <button
