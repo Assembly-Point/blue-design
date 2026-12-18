@@ -10,7 +10,7 @@
  * model from quality.ts and shows the resolved tier with the reason it was chosen.
  * Gotcha: the reset control is hidden while the prefs are already at their defaults (isDefaultPrefs).
  */
-import { RotateCcw } from 'lucide-react';
+import { Circle, CircleDot, RotateCcw } from 'lucide-react';
 import { useId } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
 import {
@@ -63,12 +63,13 @@ function Segmented<T extends string | number | boolean>({
               role="radio"
               aria-checked={on}
               onClick={() => onChange(o.value)}
-              className="apc-focus rounded-[6px] px-2 py-1 text-xs"
+              className="apc-focus inline-flex items-center gap-1 rounded-[6px] px-2 py-1 text-xs"
               style={{
                 background: on ? 'var(--ap-accent-solid)' : 'transparent',
                 color: on ? 'var(--ap-accent-text)' : 'var(--ap-text)',
               }}
             >
+              {on ? <CircleDot size={12} aria-hidden /> : <Circle size={12} aria-hidden />}
               {o.label}
             </button>
           );

@@ -3,6 +3,8 @@ import {
   Activity,
   ArrowRightToLine,
   AudioLines,
+  Circle,
+  CircleDot,
   Mic,
   Music,
   Timer,
@@ -156,9 +158,11 @@ export function Seg<T extends string>({
           onClick={() => onChange(o.id)}
           className={cn(
             'cursor-pointer border-0 px-2.5 py-1 text-xs transition-colors',
+            'inline-flex items-center gap-1',
             value === o.id ? 'bg-acc-solid text-acc-fg' : 'bg-bg text-fg hover:bg-fg/10',
           )}
         >
+          {value === o.id ? <CircleDot size={12} aria-hidden /> : <Circle size={12} aria-hidden />}
           {o.label}
         </button>
       ))}

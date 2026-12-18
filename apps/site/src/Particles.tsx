@@ -53,6 +53,7 @@ export function ParticlesPage() {
           <Button
             key={id}
             pearl={preset === id}
+            icon={<Sparkles size={14} aria-hidden />}
             aria-pressed={preset === id}
             onClick={() => setPreset(id)}
           >

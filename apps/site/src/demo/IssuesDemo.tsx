@@ -1,5 +1,5 @@
 import { Button, cn } from '@blue-design/ui';
-import { Circle, CircleCheck, CircleDot, Search } from 'lucide-react';
+import { Circle, CircleCheck, CircleDot, List, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -29,6 +29,8 @@ const STATUS_ICON: Record<Status, typeof Circle> = {
 
 const FILTERS = ['all', 'todo', 'doing', 'done'] as const;
 type Filter = (typeof FILTERS)[number];
+
+const FILTER_ICONS = { all: List, todo: Circle, doing: CircleDot, done: CircleCheck } as const;
 
 const FILTER_KEYS = {
   all: 'Demo.Issues.Filter.All.Action',
@@ -80,16 +82,20 @@ export function IssuesDemo() {
           />
         </div>
         <div role="group" className="flex gap-1">
-          {FILTERS.map((f) => (
-            <Button
-              key={f}
-              variant={filter === f ? 'primary' : 'ghost'}
-              aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
-            >
-              {t(FILTER_KEYS[f])}
-            </Button>
-          ))}
+          {FILTERS.map((f) => {
+            const FilterIcon = FILTER_ICONS[f];
+            return (
+              <Button
+                key={f}
+                variant={filter === f ? 'primary' : 'ghost'}
+                icon={<FilterIcon size={14} aria-hidden />}
+                aria-pressed={filter === f}
+                onClick={() => setFilter(f)}
+              >
+                {t(FILTER_KEYS[f])}
+              </Button>
+            );
+          })}
         </div>
       </div>
 

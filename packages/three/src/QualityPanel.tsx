@@ -12,6 +12,7 @@
  * Text: every label comes from catalog.ts (French and English, read with useT), so it follows the
  * page language. Keep new labels in the catalog, in both languages.
  */
+import { Circle, CircleDot, Gauge, RotateCcw, Undo2 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { TIER_KEY, useT } from './catalog';
 import { useQuality } from './hooks';
@@ -64,6 +65,7 @@ function Seg<V extends string | number>({
                 color: sel ? 'var(--ap-bg)' : 'inherit',
               }}
             >
+              {sel ? <CircleDot size={12} aria-hidden /> : <Circle size={12} aria-hidden />}{' '}
               {o.text}
             </button>
           );
@@ -119,6 +121,7 @@ export function QualityPanel({ defaultOpen = false }: { defaultOpen?: boolean })
           marginLeft: 'auto',
         }}
       >
+        <Gauge size={14} aria-hidden style={{ marginRight: 6, verticalAlign: '-2px' }} />
         {t('Three.Quality.Panel.Summary.Label', { tier: t(TIER_KEY[q.tier]) })}
       </button>
       {open && (
@@ -185,6 +188,7 @@ export function QualityPanel({ defaultOpen = false }: { defaultOpen?: boolean })
             }
             style={{ ...box, padding: '4px 8px', minHeight: 28, cursor: 'pointer' }}
           >
+            <RotateCcw size={14} aria-hidden />
             {t('Three.Quality.Reset.Action')}
           </button>
         </div>
@@ -226,6 +230,7 @@ export function QualityToast(): ReactNode {
           color: 'var(--ap-accent)',
         }}
       >
+        <Undo2 size={14} aria-hidden />
         {t('Three.Quality.Undo.Action')}
       </button>
     </div>

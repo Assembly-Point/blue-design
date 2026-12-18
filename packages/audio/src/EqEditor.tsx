@@ -7,6 +7,7 @@
  */
 
 import { cn } from '@blue-design/ui';
+import { SlidersHorizontal } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { type Lang, t } from './catalog';
 import type { AudioEngine } from './engine';
@@ -280,6 +281,7 @@ export function EqEditor({
               onClick={() => onChange(applyPreset(bands, gains))}
               className="cursor-pointer rounded-blue-design-sm border border-line bg-bg px-2 py-0.5 text-xs hover:border-acc hover:text-acc"
             >
+              <SlidersHorizontal size={12} aria-hidden />
               {name}
             </button>
           ))}

@@ -24,6 +24,8 @@ import {
   MoonIcon,
   MotionIcon,
   PaletteIcon,
+  RadioOffIcon,
+  RadioOnIcon,
   RulerIcon,
   StrengthIcon,
   SunIcon,
@@ -123,7 +125,7 @@ function Radios<V extends string | number>(props: {
               className={`${control} ${selected}`}
               onClick={() => onChange(o.value)}
             >
-              {o.icon}
+              {o.icon ?? (on ? <RadioOnIcon /> : <RadioOffIcon />)}
               {o.label}
               {on ? (
                 <span className="ml-auto">
@@ -141,7 +143,7 @@ function Radios<V extends string | number>(props: {
             className={segment}
             onClick={() => onChange(o.value)}
           >
-            {o.icon}
+            {o.icon ?? (on ? <RadioOnIcon /> : <RadioOffIcon />)}
             {o.label}
           </button>
         );

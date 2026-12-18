@@ -12,7 +12,7 @@
  * Gotcha: the "?" key opens the cheat sheet only when focus is not in a text field (isEditable),
  * so typing a question mark in a form never opens it.
  */
-import { Keyboard, RotateCcw, Trash2, X } from 'lucide-react';
+import { ArrowLeftRight, Keyboard, RotateCcw, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Kbd } from './ContextMenu';
 import { type Lang, msg, useLang } from './i18n';
@@ -117,6 +117,7 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
               setClash(null);
             }}
           >
+            <ArrowLeftRight size={16} aria-hidden />
             {msg('Commands.Shortcuts.Swap.Action', lang)}
           </button>
           <button type="button" style={btnStyle} onClick={() => setClash(null)}>
