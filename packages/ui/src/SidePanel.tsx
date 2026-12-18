@@ -126,7 +126,8 @@ export function SidePanel({
     const inner = (
       <>
         {n.icon}
-        {!rail && <span className="min-w-0 truncate">{n.label}</span>}
+        {/* flex-1: the label's width comes from the row, never from measuring its own text, so a stale measure cannot collapse it. */}
+        {!rail && <span className="min-w-0 flex-1 truncate">{n.label}</span>}
       </>
     );
     if (renderLink) return renderLink(n, { className: cls, children: inner });
