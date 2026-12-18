@@ -24,7 +24,9 @@ export default defineConfig({
   plugins: [react()],
   test: {
     // Repo-wide scans and barrel imports are slow on the busy self-hosted runner; 5 s flaked Deploy.
+    // Per-test overrides still win; set them only where a test truly needs more.
     testTimeout: 30_000,
+    hookTimeout: 30_000,
     projects: [
       { extends: true, test: { name: 'node', environment: 'node', include: nodeTests } },
       {
