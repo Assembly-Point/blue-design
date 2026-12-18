@@ -118,7 +118,9 @@ export function ZoomPan({
     <div
       ref={el}
       role="group"
-      aria-label={t('Charts.Zoom.Hint.Label', { label })}
+      aria-label={t(plainWheel ? 'Charts.Zoom.HintPlain.Label' : 'Charts.Zoom.Hint.Label', {
+        label,
+      })}
       tabIndex={0}
       className={`apc-focus ${className ?? ''}`}
       style={{ touchAction: zoomed ? 'none' : 'pan-y', cursor: zoomed ? 'grab' : undefined }}
