@@ -34,7 +34,7 @@ import {
 import { useRef } from 'react';
 import { type MsgKey, useT } from './catalog';
 import { downloadHtml, downloadJson, importJson } from './export';
-import { type Device, emptyProject } from './model';
+import type { Device } from './model';
 import { openPreview } from './preview';
 import { useBuilder } from './store';
 import { SKINS } from './tokens';
@@ -61,9 +61,10 @@ const FORMAT_HTML = 'HTML'; // i18n-ignore
 interface Props {
   onHelp: () => void;
   onNotice: (msg: string) => void;
+  onNewPage: () => void;
 }
 
-export function Toolbar({ onHelp, onNotice }: Props) {
+export function Toolbar({ onHelp, onNotice, onNewPage }: Props) {
   const { project, device, setDevice, undo, redo, past, future, meta, saved, load } = useBuilder();
   const file = useRef<HTMLInputElement>(null);
   const t = useT();
@@ -166,12 +167,7 @@ export function Toolbar({ onHelp, onNotice }: Props) {
           type="button"
           aria-label={t('Builder.Toolbar.NewPage.Label')}
           title={t('Builder.Toolbar.NewPage.Tooltip')}
-          onClick={() => {
-            if (window.confirm(t('Builder.Toolbar.NewPage.Confirm'))) {
-              useBuilder.getState().commit(emptyProject());
-              useBuilder.getState().select(null);
-            }
-          }}
+          onClick={onNewPage}
         >
           <FilePlus2 size={16} aria-hidden />
         </button>
