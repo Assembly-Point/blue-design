@@ -1,4 +1,6 @@
 # Changelog
+- Every catalog variant has its own preview page (/design/demo/variant/<id>/) and the index at /design/demo/variants/ lists them by package with a search; a variant that cannot render shows a note instead of blanking the page.
+  fr: Chaque variante du catalogue a sa propre page d’aperçu (/design/demo/variant/<id>/) et l’index /design/demo/variants/ les liste par paquet avec une recherche; une variante qui ne peut pas s’afficher montre une note au lieu de vider la page.
 
 ## 2026-12-18
 

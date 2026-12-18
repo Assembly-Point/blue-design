@@ -54,6 +54,8 @@ export const ROUTES = {
     // The live demos are part of the same app.
     'demo',
     'demo/sync',
+    // Every catalog variant is previewable at demo/variant/<id>; build.mjs writes those folders from the catalog.
+    'demo/variants',
     'demo/assistant',
     'demo/settings',
     'demo/audio',
