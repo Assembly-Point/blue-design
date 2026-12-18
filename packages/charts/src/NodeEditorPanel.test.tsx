@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { Graph, ValidationIssue } from './graphModel';
 import { NodeEditorPanel } from './NodeEditorPanel';
@@ -120,5 +121,23 @@ describe('NodeEditorPanel', () => {
     expect(screen.getByRole('tab', { name: 'Journaux' }).getAttribute('aria-selected')).toBe(
       'true',
     );
+  });
+});
+
+describe('NodeEditorPanel phone sheet (stateful)', () => {
+  function Harness() {
+    const [open, setOpen] = useState(false);
+    return (
+      <NodeEditorPanel graph={graph} issues={issues} sheet={{ open, onOpenChange: setOpen }} />
+    );
+  }
+
+  it('a tab click opens the body, a second click on the same tab collapses it', () => {
+    render(<Harness />);
+    expect(screen.queryByRole('tabpanel')).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: /Problèmes|Problems/ }));
+    expect(screen.getByRole('tabpanel').textContent).toContain('boucle');
+    fireEvent.click(screen.getByRole('tab', { name: /Problèmes|Problems/ }));
+    expect(screen.queryByRole('tabpanel')).toBeNull();
   });
 });

@@ -9,7 +9,7 @@
  */
 import { type LineTabItem, LineTabs, tabId, tabPanelId } from '@blue-design/ui';
 import { Undo2, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
 import { type GNode, type Graph, topoOrder, type ValidationIssue } from './graphModel';
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
@@ -86,6 +86,12 @@ export function NodeEditorPanel({
     onTabChange?.(next);
     if (sheet) sheet.onOpenChange(!(sheet.open && next === tab));
   };
+  const sectionRef = useRef<HTMLElement>(null);
+  // Phones: the sheet grows upward from the strip, so bring the strip to the middle of the screen.
+  const sheetOpen = sheet?.open;
+  useEffect(() => {
+    if (sheetOpen) sectionRef.current?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+  }, [sheetOpen]);
   const order = useMemo(() => runOrder(graph), [graph]);
   const maxMs = Math.max(1, ...Object.values(durations));
   const nameOf = (id?: string) => graph.nodes.find((n) => n.id === id)?.label ?? '';
@@ -109,6 +115,7 @@ export function NodeEditorPanel({
 
   return (
     <section
+      ref={sectionRef}
       className="relative flex min-h-0 flex-col border-t border-line text-sm"
       aria-label={t('Charts.NodeEditor.Panel.Label')}
     >
@@ -139,7 +146,7 @@ export function NodeEditorPanel({
           aria-labelledby={tabId(tab)}
           className={
             sheet
-              ? 'absolute inset-x-0 bottom-full z-10 max-h-[50vh] overflow-y-auto border-t border-line bg-[var(--ap-bg)] p-3 shadow-lg'
+              ? 'absolute inset-x-0 bottom-full z-10 h-[50vh] overflow-y-auto border-t border-line bg-[var(--ap-bg)] p-3 shadow-lg'
               : 'max-h-60 overflow-y-auto p-3'
           }
         >
