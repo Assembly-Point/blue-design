@@ -9,7 +9,7 @@ Findings marked **checked** were re-verified by me against the source after the 
 | Area | JS files read in full | Not read |
 |---|---|---|
 | components/shared (127 files) | 86 of 86 JS (38 in a to h, 48 in i to z), plus the `parts.json` files | `trello-theme.css` (about 5,700 of 6,293 lines), 3 other CSS partly |
-| components/agent (assistant, 58) | first half 18 of 18 after redo; second half **pending** | most of `agent-ui.css` |
+| components/agent (assistant, 58) | 41 of 41 JS (18 in the first half, 23 in the second, after a redo of both) | most of `agent-ui.css` |
 | components/priority (37) | 33 of 33 | `priority-ui.css` beyond line 200 (10,551 lines): visual rules not studied |
 | table, kanban, gantt, mindmap, calendar, keep, journey | 50 of 50 | 8 CSS files partly, `gantt-table-look.css` not at all |
 | docs (22 JS) | 22 of 22 | `docs-ui.css` beyond line 150 |
@@ -67,7 +67,9 @@ Sizes: S under half a day, M about a day, L more. "Pure" means a tested function
 30. **Fader for any 0 to 100 control** (`completion-ui-completion.js:625-651`) and edge-triggered celebration with tier milestones (fires on the transition, not every render); celebration overlay API with a reduced-motion bailout.
 31. **Elastic time axis** that stretches short blocks to a minimum height (`today-model.js:304-360`).
 
-### C. Assistant (see also the pending second half)
+### C. Assistant
+
+Missing in Blue Design today (readers' comparison): tool actions, undo, memory, proactive offers, the pointing affordance. Present: streaming chat with a Worker-held key, and the "?" palette mode.
 
 32. **Access modes enforced in code** as a pure `allowedActions(mode, actions)`, not only in the prompt (`assistant-chat-composer.js:15-19`).
 33. **Action layer with receipts**: structured failures (code, cause, hint), a per-action recap, a guard that flags prose claiming a change when no action ran (`agent-dream-action.js:537-542, 589-756`), dropped actions reported to the model with the 5 action cap so it can resend (`normalizeActionsWithMeta`), deterministic no-op and recent-change filters before applying.
@@ -75,15 +77,20 @@ Sizes: S under half a day, M about a day, L more. "Pure" means a tested function
 35. **Provider diagnostics** in stages (config, reach and CORS, auth, round trip, JSON mode) and a Markdown export of every API call with the key stripped (`agent-actions.js:496-960`); show real usage from the API (cost, fill percent, cached tokens).
 36. **Memory write gate**: only durable facts reach long-term memory (`agent-memory.js:791`).
 37. **Arrow Up recalls and edits the last message**, editing truncates later turns (`agent-ui-turn.js:63-139`); multi-select chip send with a cancelable 5 s "C'est tout ?" countdown.
+38. **Live step panel** per action (pending, running, done, failed) for batch or bulk AI work (`agent-ui-suggestion.js:14-114`).
+39. **Test before save** on connect, so a refused credential never replaces a working one (`agent-ui-lane.js:102-115`).
+40. **Fill-in-the-blank suggestion templates** with hole selection, Tab to accept and live chip filtering (`memory-ui.js:62-507`), a fit for the palette "?" mode.
+41. **Proactive suggestions** gated by a fingerprint diff, debounce, cooldown and a 10 minute dismissal (`agent-ui-listen.js:697-779`).
+42. **Queue-fold** messages sent while busy, and always report dropped or overflow actions (`agent-ui-play.js:14-54`).
 
 ### D. Larger or later (M to L)
 
-38. Orthogonal A* wire routing with curve-crossing check and parallel-wire spreading (`graph-route.js`), for `NodeEditor` wires (L).
-39. Offline-first three-way sync with base snapshot, conflict copy and one queued pass (`keep-model.js:306`, `keep-sync.js:53-207`); check `entity-sync.ts` first (M).
-40. Per-account Durable Object with short TTL caches for boot (`work/api.js:29-57`) (M).
-41. Stale-deploy guard: on a missing chunk reply no-store and reload once (`worker/index.js:79-87`); sealed hook tokens with constant-time compare (`automations/crypto.js:9, 40-42`) (S).
-42. Outlook ICS export without any OAuth app (`outlook-ics.js:87-164`) (M).
-43. Weather as a pure model (WMO code map, advice sentence, stale-while-revalidate) (M); tab autocomplete with confidence tiers and ghost text (M); idempotent demo seeding that records created ids for undo (M).
+43. Orthogonal A* wire routing with curve-crossing check and parallel-wire spreading (`graph-route.js`), for `NodeEditor` wires (L).
+44. Offline-first three-way sync with base snapshot, conflict copy and one queued pass (`keep-model.js:306`, `keep-sync.js:53-207`); check `entity-sync.ts` first (M).
+45. Per-account Durable Object with short TTL caches for boot (`work/api.js:29-57`) (M).
+46. Stale-deploy guard: on a missing chunk reply no-store and reload once (`worker/index.js:79-87`); sealed hook tokens with constant-time compare (`automations/crypto.js:9, 40-42`) (S).
+47. Outlook ICS export without any OAuth app (`outlook-ics.js:87-164`) (M).
+48. Weather as a pure model (WMO code map, advice sentence, stale-while-revalidate) (M); tab autocomplete with confidence tiers and ghost text (M); idempotent demo seeding that records created ids for undo (M).
 
 ## 4) Bugs in Blue List itself
 
