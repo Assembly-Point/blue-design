@@ -35,9 +35,25 @@ function navItems(t: ShellT): NavItem[] {
       icon: <BarChart3 size={20} />,
       pinned: true,
     },
-    { id: 'team', label: t('Shell.Demo.Nav.Team.Label'), icon: <Users size={20} />, pinned: true },
-    { id: 'docs', label: t('Shell.Demo.Nav.Docs.Label'), icon: <FileText size={20} /> },
-    { id: 'set', label: t('Shell.Demo.Nav.Settings.Label'), icon: <Cog size={20} /> },
+    {
+      id: 'team',
+      label: t('Shell.Demo.Nav.Team.Label'),
+      icon: <Users size={20} />,
+      pinned: true,
+      badge: { count: 3 },
+    },
+    {
+      id: 'docs',
+      label: t('Shell.Demo.Nav.Docs.Label'),
+      icon: <FileText size={20} />,
+      badge: { dot: true },
+    },
+    {
+      id: 'set',
+      label: t('Shell.Demo.Nav.Settings.Label'),
+      icon: <Cog size={20} />,
+      badge: { count: 2, alert: true },
+    },
   ];
 }
 

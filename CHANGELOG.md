@@ -2,9 +2,15 @@
 
 - The new page picker offers a Card Studio page: a template list, a preview, and width, height, depth and angle fields in millimetres.
   fr: Le choix de nouvelle page propose une page Card Studio : une liste de modèles, un aperçu et des champs de largeur, hauteur, profondeur et angle en millimètres.
+- The chess page highlights only the moves the rules allow for a selected piece.
+  fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
 
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.
+## 2026-12-17
+
+- The phone bottom bar shows count badges (for example 3 open items) and dots on its items, with a red alert variant; the More button shows a dot when a hidden item has one.
+  fr: La barre du bas des téléphones affiche des pastilles de compte (par exemple 3 éléments ouverts) et des points sur ses éléments, avec une variante d’alerte en rouge; le bouton Plus affiche un point quand un élément caché en a un.
 
 - The new page picker offers a chess page: an 8 by 8 board, game tabs and a side panel.
   fr: Le choix de nouvelle page propose une page d’échecs : un plateau 8 × 8, des onglets de partie et un panneau latéral.
@@ -62,6 +68,8 @@
   fr: Les étiquettes des boutons ne sont plus coupées : « Pause » ne s’affiche plus en « Pau... ». Un bouton garde la largeur de son étiquette la plus longue et s’élargit une seule fois quand une étiquette plus longue apparaît.
 - Long jobs show how many items are done ("4 of 29") and the time left ("about 14 s left"), smoothed so the estimate does not jump, in French and English; the bar can also show done and failed states.
   fr: Les tâches longues affichent le nombre d'éléments faits (« 4 sur 29 ») et le temps restant (« environ 14 s restant »), lissé pour que l'estimation ne saute pas, en français et en anglais; la barre peut aussi montrer les états terminé et échec.
+- The watched-folder card shows the folder being watched (path cut in the middle, with copy and Browse), a check interval from 5 minutes to once a day, an Active or Paused pill, an enable switch, a Scan now button with a running state, the last scan, and any error.
+  fr: La carte « Dossier surveillé » montre le dossier surveillé (chemin tronqué au milieu, avec copie et Parcourir), la fréquence de vérification (de 5 minutes à une fois par jour), une pastille Actif ou En pause, un interrupteur d’activation, un bouton Scanner maintenant avec son état en cours, le dernier scan et toute erreur.
 
 - The node editor has a File menu (new, export as JSON or SVG, import JSON with a check and a confirm before replacing the graph) and an Edit menu (undo, redo, select all, duplicate, delete), with icons and keyboard navigation.
   fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.

@@ -26,6 +26,7 @@ import type { QueueItem } from '../queue-model';
 import { Tree } from '../Tree';
 import type { Column } from '../table-model';
 import type { TreeNode } from '../tree-model';
+import { WatchedFolder } from '../WatchedFolder';
 
 /** One entity type feeds every demo: the point of the entity-component model. */
 export const Task = defineEntity('task', {
@@ -264,6 +265,40 @@ export function JobQueueDemo() {
       onStop={stop}
       onRetry={retry}
       rate={12.5}
+    />
+  );
+}
+
+/** The watched-folder card with sample state; the scan is simulated so Scan now shows its running state. */
+export function WatchedFolderDemo({ emptyPath = false }: { emptyPath?: boolean }) {
+  const sample = 'C:\\Users\\demersa\\Pictures\\Imports\\2026-12-18';
+  const [path, setPath] = useState(emptyPath ? '' : sample);
+  const [intervalMinutes, setIntervalMinutes] = useState(60);
+  const [active, setActive] = useState(true);
+  const [scanning, setScanning] = useState(false);
+  const [lastScan, setLastScan] = useState<string | undefined>('2026-12-18 09:14');
+  const [lastResult, setLastResult] = useState<string | undefined>('12 nouvelles photos');
+  const scan = () => {
+    setScanning(true);
+    window.setTimeout(() => {
+      setScanning(false);
+      setLastScan('2026-12-18 09:30');
+      setLastResult('3 nouvelles photos');
+    }, 4000);
+  };
+  return (
+    <WatchedFolder
+      path={path}
+      onBrowse={() => setPath(sample)}
+      intervalMinutes={intervalMinutes}
+      onIntervalChange={setIntervalMinutes}
+      active={active}
+      onToggleActive={setActive}
+      onScanNow={scan}
+      lastScan={lastScan}
+      lastResult={lastResult}
+      scanning={scanning}
+      progress={scanning ? '120 sur 800 fichiers' : undefined}
     />
   );
 }

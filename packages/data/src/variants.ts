@@ -18,6 +18,7 @@ import {
   KanbanDemo,
   LedgerDemo,
   TreeDemo,
+  WatchedFolderDemo,
 } from './demos/componentDemos';
 
 export interface VariantMeta {
@@ -70,6 +71,13 @@ export const variants: VariantMeta[] = [
     name: 'Panel',
     note: 'Status line, four stat tiles, progress with percent and rate, pause, resume and stop with icons, and retry on failed jobs.',
     render: () => createElement(JobQueueDemo),
+  },
+  {
+    id: 'watched-folder-card',
+    component: 'WatchedFolder',
+    name: 'Card',
+    note: 'Folder path with middle truncation and copy, interval select, active pill, enable switch, Scan now with a running state, last scan and error.',
+    render: () => createElement(WatchedFolderDemo),
   },
   {
     id: 'calendar-month-week',
