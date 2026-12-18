@@ -11,15 +11,17 @@
 import { Button, Input, Slider, Spinner } from '@apds/ui';
 import { Check, Loader2, Mail, Plus, Search, Trash2, Volume2 } from 'lucide-react';
 import { useState } from 'react';
+import { useComparisonT } from './catalog.comparisons';
 import { Pair } from './Pair';
 
 const NAME = 'shadcn/ui';
 const THEME = 'sh';
 
 function Variants() {
+  const t = useComparisonT();
   return (
     <Pair
-      title="Button variants"
+      title={t('Site.Comparisons.Demo.Variants.Title')}
       name={NAME}
       themeClass={THEME}
       apds={
@@ -59,27 +61,31 @@ function Variants() {
 }
 
 function IconOnly() {
+  const t = useComparisonT();
+  const add = t('Site.Comparisons.Demo.Icon.Add.Label');
+  const search = t('Site.Comparisons.Demo.Icon.Search.Label');
+  const remove = t('Site.Comparisons.Demo.Icon.Delete.Label');
   return (
     <Pair
-      title="Icon-only buttons"
+      title={t('Site.Comparisons.Demo.IconOnly.Title')}
       name={NAME}
       themeClass={THEME}
       apds={
         <div className="flex gap-2">
-          <Button variant="primary" aria-label="Add" icon={<Plus className="size-4" />} />
-          <Button variant="ghost" aria-label="Search" icon={<Search className="size-4" />} />
-          <Button variant="danger" aria-label="Delete" icon={<Trash2 className="size-4" />} />
+          <Button variant="primary" aria-label={add} icon={<Plus className="size-4" />} />
+          <Button variant="ghost" aria-label={search} icon={<Search className="size-4" />} />
+          <Button variant="danger" aria-label={remove} icon={<Trash2 className="size-4" />} />
         </div>
       }
       other={
         <div className="flex gap-2">
-          <button type="button" className="sh-btn sh-icon" aria-label="Add">
+          <button type="button" className="sh-btn sh-icon" aria-label={add}>
             <Plus className="size-4" />
           </button>
-          <button type="button" className="sh-btn sh-icon" data-v="ghost" aria-label="Search">
+          <button type="button" className="sh-btn sh-icon" data-v="ghost" aria-label={search}>
             <Search className="size-4" />
           </button>
-          <button type="button" className="sh-btn sh-icon" data-v="destructive" aria-label="Delete">
+          <button type="button" className="sh-btn sh-icon" data-v="destructive" aria-label={remove}>
             <Trash2 className="size-4" />
           </button>
         </div>
@@ -89,19 +95,23 @@ function IconOnly() {
 }
 
 function LoadingButton() {
+  const t = useComparisonT();
   const [busy, setBusy] = useState(false);
   const run = () => {
     setBusy(true);
     setTimeout(() => setBusy(false), 1800);
   };
+  const label = busy
+    ? t('Site.Comparisons.Demo.Loading.Sending.Label')
+    : t('Site.Comparisons.Demo.Loading.Send.Label');
   return (
     <Pair
-      title="Loading button"
+      title={t('Site.Comparisons.Demo.Loading.Button.Title')}
       name={NAME}
       themeClass={THEME}
       apds={
         <Button variant="primary" icon={<Mail className="size-4" />} loading={busy} onClick={run}>
-          {busy ? 'Sending' : 'Send email'}
+          {label}
         </Button>
       }
       other={
@@ -111,7 +121,7 @@ function LoadingButton() {
           ) : (
             <Mail className="size-4" aria-hidden />
           )}
-          {busy ? 'Sending' : 'Send email'}
+          {label}
         </button>
       }
     />
@@ -119,21 +129,23 @@ function LoadingButton() {
 }
 
 function Spinners() {
+  const t = useComparisonT();
+  const loading = t('Site.Comparisons.Demo.Loading.Label');
   return (
     <Pair
-      title="Spinner"
+      title={t('Site.Comparisons.Demo.Spinner.Title')}
       name={NAME}
       themeClass={THEME}
       apds={
         <div className="flex items-center gap-4">
-          <Spinner kind="ring" size={32} label="Loading" />
-          <Spinner kind="dots" size={32} label="Loading" />
-          <Spinner kind="bars" size={32} tone="accent" label="Loading" />
+          <Spinner kind="ring" size={32} label={loading} />
+          <Spinner kind="dots" size={32} label={loading} />
+          <Spinner kind="bars" size={32} tone="accent" label={loading} />
         </div>
       }
       other={
         <div className="flex items-center gap-4">
-          <Loader2 className="sh-spin size-8" role="img" aria-label="Loading" />
+          <Loader2 className="sh-spin size-8" role="img" aria-label={loading} />
         </div>
       }
     />
@@ -141,26 +153,28 @@ function Spinners() {
 }
 
 function InputError() {
+  const t = useComparisonT();
   const [v, setV] = useState('alex@');
   const bad = !/^\S+@\S+\.\S+$/.test(v);
+  const message = t('Site.Comparisons.Demo.InputError.Message');
   return (
     <Pair
-      title="Input with validation error"
+      title={t('Site.Comparisons.Demo.InputError.Title')}
       name={NAME}
       themeClass={THEME}
       apds={
         <Input
-          label="Email"
+          label={t('Site.Comparisons.Demo.Input.Email.Label')}
           icon={<Mail className="size-4" />}
           value={v}
           onChange={(e) => setV(e.target.value)}
-          error={bad ? 'Enter a valid email address.' : undefined}
+          error={bad ? message : undefined}
         />
       }
       other={
         <div>
           <label className="sh-label" htmlFor="sh-more-email">
-            Email
+            {t('Site.Comparisons.Demo.Input.Email.Label')}
           </label>
           <input
             id="sh-more-email"
@@ -173,7 +187,7 @@ function InputError() {
           />
           {bad && (
             <p id="sh-more-email-err" className="sh-err">
-              Enter a valid email address.
+              {message}
             </p>
           )}
         </div>
@@ -183,29 +197,31 @@ function InputError() {
 }
 
 function SliderRow() {
+  const t = useComparisonT();
   const [v, setV] = useState(40);
+  const volume = t('Site.Comparisons.Demo.Volume.Label');
   return (
     <Pair
-      title="Slider with live value"
+      title={t('Site.Comparisons.Demo.Slider.Title')}
       name={NAME}
       themeClass={THEME}
       apds={
         <Slider
-          label="Volume"
+          label={volume}
           icon={<Volume2 className="size-4" />}
           value={v}
           onChange={setV}
-          format={(n) => `${n} %`}
+          format={(n) => t('Site.Comparisons.Demo.Percent.Value', { n })}
         />
       }
       other={
         <div>
           <div className="sh-row">
             <label className="sh-label" htmlFor="sh-more-vol">
-              Volume
+              {volume}
             </label>
             <output htmlFor="sh-more-vol" className="sh-mute">
-              {v} %
+              {t('Site.Comparisons.Demo.Percent.Value', { n: v })}
             </output>
           </div>
           <input
@@ -224,29 +240,42 @@ function SliderRow() {
 }
 
 function Disabled() {
+  const t = useComparisonT();
   return (
     <Pair
-      title="Disabled controls"
+      title={t('Site.Comparisons.Demo.Disabled.Title')}
       name={NAME}
       themeClass={THEME}
       apds={
         <div className="flex flex-wrap items-end gap-2">
           <Button variant="primary" icon={<Check className="size-4" />} disabled>
-            Save
+            {t('Site.Comparisons.Demo.Save.Action')}
           </Button>
-          <Input label="Name" value="Locked" readOnly disabled className="min-w-40" />
+          <Input
+            label={t('Site.Comparisons.Demo.Name.Label')}
+            value={t('Site.Comparisons.Demo.Locked.Value')}
+            readOnly
+            disabled
+            className="min-w-40"
+          />
         </div>
       }
       other={
         <div className="flex flex-wrap items-end gap-2">
           <button type="button" className="sh-btn sh-gap" disabled>
-            Save
+            {t('Site.Comparisons.Demo.Save.Action')}
           </button>
           <div>
             <label className="sh-label" htmlFor="sh-more-dis">
-              Name
+              {t('Site.Comparisons.Demo.Name.Label')}
             </label>
-            <input id="sh-more-dis" className="sh-input" value="Locked" readOnly disabled />
+            <input
+              id="sh-more-dis"
+              className="sh-input"
+              value={t('Site.Comparisons.Demo.Locked.Value')}
+              readOnly
+              disabled
+            />
           </div>
         </div>
       }

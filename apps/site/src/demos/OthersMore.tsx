@@ -6,6 +6,7 @@ import { type KeyboardEvent, useState } from 'react';
 import './antd-look.css';
 import './chakra-look.css';
 import './mui-look.css';
+import { type ComparisonKey, useComparisonT } from './catalog.comparisons';
 import { Pair } from './Pair';
 
 const SYSTEMS = [
@@ -14,31 +15,40 @@ const SYSTEMS = [
   { name: 'Chakra UI', cls: 'chakra', p: 'chakra-x' },
 ] as const;
 
+/** Tab ids and labels are message keys: the text is looked up at render time. */
 const TABS = [
-  { id: 'overview', label: 'Overview', body: 'Project summary and recent activity.' },
-  { id: 'team', label: 'Team', body: 'Four members, two pending invitations.' },
-  { id: 'settings', label: 'Settings', body: 'Notifications, billing and access.' },
-];
+  {
+    id: 'overview',
+    label: 'Site.Comparisons.Demo.Tabs.Overview.Label',
+    body: 'Site.Comparisons.Demo.Tabs.Overview.Body',
+  },
+  {
+    id: 'team',
+    label: 'Site.Comparisons.Demo.Tabs.Team.Label',
+    body: 'Site.Comparisons.Demo.Tabs.Team.Body',
+  },
+  {
+    id: 'settings',
+    label: 'Site.Comparisons.Demo.Tabs.Settings.Label',
+    body: 'Site.Comparisons.Demo.Tabs.Settings.Body',
+  },
+] as const;
 const ICONS = [
   <Bell key="b" size={16} />,
   <Users key="u" size={16} />,
   <Settings key="s" size={16} />,
 ];
 
-const COLS = [
-  { key: 'name', label: 'Name' },
-  { key: 'role', label: 'Role' },
-  { key: 'seats', label: 'Seats', numeric: true },
-];
-const ROWS = [
-  { name: 'Ada', role: 'Admin', seats: 12 },
-  { name: 'Grace', role: 'Editor', seats: 8 },
-  { name: 'Linus', role: 'Viewer', seats: 3 },
+const ROWS: { name: string; role: ComparisonKey; seats: number }[] = [
+  { name: 'Ada', role: 'Site.Comparisons.Demo.Role.Admin', seats: 12 },
+  { name: 'Grace', role: 'Site.Comparisons.Demo.Role.Editor', seats: 8 },
+  { name: 'Linus', role: 'Site.Comparisons.Demo.Role.Viewer', seats: 3 },
 ];
 
 function LookTabs({ p, label }: { p: string; label: string }) {
-  const [id, setId] = useState('overview');
-  const order = TABS.map((t) => t.id);
+  const t = useComparisonT();
+  const [id, setId] = useState<string>('overview');
+  const order: string[] = TABS.map((tab) => tab.id);
   const onKey = (e: KeyboardEvent) => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!d) return;
@@ -48,18 +58,18 @@ function LookTabs({ p, label }: { p: string; label: string }) {
   return (
     <div>
       <div className={`${p}-tabs`} role="tablist" aria-label={label} onKeyDown={onKey}>
-        {TABS.map((t) => (
+        {TABS.map((tab) => (
           <button
-            key={t.id}
+            key={tab.id}
             type="button"
             role="tab"
-            id={`${p}-${t.id}`}
-            aria-selected={id === t.id}
+            id={`${p}-${tab.id}`}
+            aria-selected={id === tab.id}
             aria-controls={`${p}-panel`}
-            tabIndex={id === t.id ? 0 : -1}
-            onClick={() => setId(t.id)}
+            tabIndex={id === tab.id ? 0 : -1}
+            onClick={() => setId(tab.id)}
           >
-            {t.label}
+            {t(tab.label)}
           </button>
         ))}
       </div>
@@ -69,41 +79,47 @@ function LookTabs({ p, label }: { p: string; label: string }) {
         id={`${p}-panel`}
         aria-labelledby={`${p}-${id}`}
       >
-        {TABS.find((t) => t.id === id)?.body}
+        {t(TABS.find((tab) => tab.id === id)?.body ?? TABS[0].body)}
       </div>
     </div>
   );
 }
 
 function LookAlert({ p }: { p: string }) {
+  const t = useComparisonT();
   const [open, setOpen] = useState(true);
   if (!open) {
     return (
       <button type="button" className="underline" onClick={() => setOpen(true)}>
-        Show alert again
+        {t('Site.Comparisons.Demo.Alert.Again.Action')}
       </button>
     );
   }
   return (
     <div className={`${p}-alert`} role="alert">
-      <span>Could not save changes: network unreachable.</span>
-      <button type="button" aria-label="Dismiss alert" onClick={() => setOpen(false)}>
-        Close
+      <span>{t('Site.Comparisons.Demo.Alert.Message')}</span>
+      <button
+        type="button"
+        aria-label={t('Site.Comparisons.Demo.Alert.Dismiss.Label')}
+        onClick={() => setOpen(false)}
+      >
+        {t('Site.Comparisons.Demo.Alert.Close.Action')}
       </button>
     </div>
   );
 }
 
 function LookTable({ p }: { p: string }) {
+  const t = useComparisonT();
   return (
     <table className={`${p}-table`}>
-      <caption className="sr-only">Team members</caption>
+      <caption className="sr-only">{t('Site.Comparisons.Demo.Team.Caption')}</caption>
       <thead>
         <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Role</th>
+          <th scope="col">{t('Site.Comparisons.Demo.Column.Name.Label')}</th>
+          <th scope="col">{t('Site.Comparisons.Demo.Column.Role.Label')}</th>
           <th scope="col" data-n>
-            Seats
+            {t('Site.Comparisons.Demo.Column.Seats.Label')}
           </th>
         </tr>
       </thead>
@@ -111,7 +127,7 @@ function LookTable({ p }: { p: string }) {
         {ROWS.map((r) => (
           <tr key={r.name}>
             <td>{r.name}</td>
-            <td>{r.role}</td>
+            <td>{t(r.role)}</td>
             <td data-n>{r.seats}</td>
           </tr>
         ))}
@@ -121,12 +137,13 @@ function LookTable({ p }: { p: string }) {
 }
 
 function LookBar({ p }: { p: string }) {
+  const t = useComparisonT();
   const [v, setV] = useState(64);
   return (
     <div>
       <div className={`${p}-bar-label`}>
-        <span id={`${p}-bar`}>Storage</span>
-        <span>{v} %</span>
+        <span id={`${p}-bar`}>{t('Site.Comparisons.Demo.Storage.Label')}</span>
+        <span>{t('Site.Comparisons.Demo.Percent.Value', { n: v })}</span>
       </div>
       <div
         className={`${p}-bar`}
@@ -140,7 +157,7 @@ function LookBar({ p }: { p: string }) {
       </div>
       <input
         type="range"
-        aria-label="Set storage used"
+        aria-label={t('Site.Comparisons.Demo.Storage.Set.Label')}
         className="mt-3 w-full"
         value={v}
         onChange={(e) => setV(Number(e.target.value))}
@@ -150,54 +167,76 @@ function LookBar({ p }: { p: string }) {
 }
 
 function ApdsTabs() {
-  const [id, setId] = useState('overview');
+  const t = useComparisonT();
+  const [id, setId] = useState<string>('overview');
   return (
     <div>
       <Tabs
-        label="Project sections"
+        label={t('Site.Comparisons.Demo.Tabs.Sections.Label')}
         active={id}
         onSelect={setId}
-        tabs={TABS.map((t, i) => ({ id: t.id, label: t.label, icon: ICONS[i] }))}
+        tabs={TABS.map((tab, i) => ({ id: tab.id, label: t(tab.label), icon: ICONS[i] }))}
       />
-      <p className="mt-3 text-sm">{TABS.find((t) => t.id === id)?.body}</p>
+      <p className="mt-3 text-sm">{t(TABS.find((tab) => tab.id === id)?.body ?? TABS[0].body)}</p>
     </div>
   );
 }
 
 export function OthersMore() {
+  const t = useComparisonT();
+  const columns = [
+    { key: 'name', label: t('Site.Comparisons.Demo.Column.Name.Label') },
+    { key: 'role', label: t('Site.Comparisons.Demo.Column.Role.Label') },
+    { key: 'seats', label: t('Site.Comparisons.Demo.Column.Seats.Label'), numeric: true },
+  ];
+  const rows = ROWS.map((r) => ({ ...r, role: t(r.role) }));
   return (
     <div>
-      <h2 className="mb-3 mt-10 text-xl font-semibold">
-        More comparisons: MUI, Ant Design and Chakra UI
-      </h2>
+      <h2 className="mb-3 mt-10 text-xl font-semibold">{t('Site.Comparisons.More.Heading')}</h2>
       {SYSTEMS.map((s) => (
         <div key={s.cls}>
           <Pair
-            title={`Tabs (${s.name})`}
+            title={t('Site.Comparisons.Demo.Tabs.Title', { name: s.name })}
             name={s.name}
             themeClass={s.cls}
             apds={<ApdsTabs />}
-            other={<LookTabs p={s.p} label={`${s.name} sections`} />}
+            other={
+              <LookTabs p={s.p} label={t('Site.Comparisons.Demo.Tabs.Label', { name: s.name })} />
+            }
           />
           <Pair
-            title={`Alert (${s.name})`}
+            title={t('Site.Comparisons.Demo.Alert.Title', { name: s.name })}
             name={s.name}
             themeClass={s.cls}
-            apds={<ErrorBlock error={new Error('Could not save changes: network unreachable.')} />}
+            apds={<ErrorBlock error={new Error(t('Site.Comparisons.Demo.Alert.Message'))} />}
             other={<LookAlert p={s.p} />}
           />
           <Pair
-            title={`Table (${s.name})`}
+            title={t('Site.Comparisons.Demo.Table.Title', { name: s.name })}
             name={s.name}
             themeClass={s.cls}
-            apds={<DataTable caption="Team members" columns={COLS} rows={ROWS} />}
+            apds={
+              <DataTable
+                caption={t('Site.Comparisons.Demo.Team.Caption')}
+                columns={columns}
+                rows={rows}
+              />
+            }
             other={<LookTable p={s.p} />}
           />
           <Pair
-            title={`Progress (${s.name})`}
+            title={t('Site.Comparisons.Demo.Progress.Title', { name: s.name })}
             name={s.name}
             themeClass={s.cls}
-            apds={<Meter label="Storage" value={64} warn={75} bad={90} format={(v) => `${v} %`} />}
+            apds={
+              <Meter
+                label={t('Site.Comparisons.Demo.Storage.Label')}
+                value={64}
+                warn={75}
+                bad={90}
+                format={(v) => t('Site.Comparisons.Demo.Percent.Value', { n: v })}
+              />
+            }
             other={<LookBar p={s.p} />}
           />
         </div>

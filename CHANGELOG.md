@@ -1,5 +1,7 @@
 # Changelog
 
+- The Comparisons page demos (Ant Design, Chakra UI, MUI and shadcn/ui lookalikes) read fully in French; library names and competitors' own variant labels stay in English.
+  fr: Les démonstrations de la page Comparaisons (imitations d’Ant Design, Chakra UI, MUI et shadcn/ui) se lisent entièrement en français ; les noms des bibliothèques et les libellés de variantes des concurrents restent en anglais.
 - Five new looks (Arctic, Sable, Violet, Rosé and Forêt), and every colour of the look can now be changed in Appearance, for light and dark mode separately.
   fr: Cinq nouveaux styles (Arctique, Sable, Violet, Rosé et Forêt), et chaque couleur du style se règle maintenant dans Apparence, pour le mode clair et le mode sombre séparément.
 - On a phone the site has a bottom bar (Elements, Components, Roadmap, Wiki and More), popups rise as bottom sheets, and buttons, links, switches and checkboxes are at least 44 px to tap.

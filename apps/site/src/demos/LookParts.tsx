@@ -13,6 +13,7 @@
 import { Button, Dialog } from '@apds/ui';
 import { Check, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { useComparisonT } from './catalog.comparisons';
 
 /** Lookalike menu and modal shared by the Ant Design and Chakra demos; `p` is the CSS prefix. */
 export function LookMenu({ p, label, items }: { p: string; label: string; items: string[] }) {
@@ -124,6 +125,7 @@ export function LookSwitch({ p, label }: { p: string; label: string }) {
 
 /** The real APDS dialog, same content as the lookalike modals. */
 export function ApdsModal() {
+  const t = useComparisonT();
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -132,12 +134,12 @@ export function ApdsModal() {
         icon={<Trash2 className="size-4" />}
         onClick={() => setOpen(true)}
       >
-        Open modal
+        {t('Site.Comparisons.Demo.Modal.Open.Action')}
       </Button>
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        title="Delete project?"
+        title={t('Site.Comparisons.Demo.Modal.Heading')}
         footer={
           <>
             <Button
@@ -145,19 +147,19 @@ export function ApdsModal() {
               icon={<Check className="size-4" />}
               onClick={() => setOpen(false)}
             >
-              Cancel
+              {t('Site.Comparisons.Demo.Modal.Cancel.Action')}
             </Button>
             <Button
               variant="danger"
               icon={<Trash2 className="size-4" />}
               onClick={() => setOpen(false)}
             >
-              Delete
+              {t('Site.Comparisons.Demo.Modal.Delete.Action')}
             </Button>
           </>
         }
       >
-        This cannot be undone.
+        {t('Site.Comparisons.Demo.Modal.Body')}
       </Dialog>
     </>
   );
