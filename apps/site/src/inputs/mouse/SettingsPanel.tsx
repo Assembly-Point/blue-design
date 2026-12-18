@@ -8,7 +8,7 @@
  * Gotcha: it is memoised, so the canvas can report the pointer on every frame without redrawing it.
  */
 import { Button, Checkbox, Slider } from '@blue-design/ui';
-import { RotateCcw } from 'lucide-react';
+import { RotateCcw, Wand2 } from 'lucide-react';
 import { memo, type ReactNode, useId } from 'react';
 import { useMouseT } from './i18n';
 import {
@@ -122,7 +122,12 @@ export const SettingsPanel = memo(function SettingsPanel({
     <div role="group" aria-label={m('Mouse.Settings.Label')} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         {PRESET_IDS.map((id) => (
-          <Button key={id} variant="secondary" onClick={() => onPreset(id)}>
+          <Button
+            key={id}
+            variant="secondary"
+            icon={<Wand2 className="size-4" aria-hidden />}
+            onClick={() => onPreset(id)}
+          >
             {m(PRESET_KEYS[id])}
           </Button>
         ))}

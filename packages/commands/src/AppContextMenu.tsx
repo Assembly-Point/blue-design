@@ -9,11 +9,13 @@
  * the app registered for that kind in `marks`), then link, image and page commands. Rows are
  * grouped under small titles and drawn by FloatingMenu, so it clamps to the screen and restores
  * focus.
- * Gotcha: Shift + right-click and anything inside data-native-menu keep the browser's own menu,
+ * Gotcha: inside a modal <dialog> the menu is drawn in that dialog (the top layer hides anything else).
+ * Shift + right-click and anything inside data-native-menu keep the browser's own menu,
  * so people can still reach "Inspect" and spell-check suggestions. Touch has no long-press here,
  * because it fights text selection: phones use the sheet and three-dot menus.
  */
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { type AppMenuActions, appMenu } from './appMenu';
 import { FloatingMenu } from './ContextMenu';
 import { actionsFor, type ContextMark, classify } from './domActions';
@@ -34,6 +36,8 @@ interface Open {
   items: MenuItem[];
   title: string;
   opener: HTMLElement | null;
+  /** The open modal dialog that holds the click, if any. */
+  root: HTMLElement | null;
 }
 
 /** True when this right-click should keep the browser's own menu. */
@@ -80,7 +84,8 @@ export function AppContextMenu({ marks, lang: forced }: AppContextMenuProps) {
           items = appMenu(target.hit, actionsFor(target.field), l);
         }
         event.preventDefault();
-        setMenu({ x: event.clientX, y: event.clientY, items, title, opener });
+        const root = el?.closest<HTMLElement>('dialog[open]') ?? null;
+        setMenu({ x: event.clientX, y: event.clientY, items, title, opener, root });
       } catch {
         // If building the menu fails, the browser's own menu is better than none.
       }
@@ -89,7 +94,7 @@ export function AppContextMenu({ marks, lang: forced }: AppContextMenuProps) {
     return () => window.removeEventListener('contextmenu', onContextMenu);
   }, []);
 
-  return (
+  const floating = (
     <FloatingMenu
       open={menu !== null}
       x={menu?.x ?? 0}
@@ -100,4 +105,7 @@ export function AppContextMenu({ marks, lang: forced }: AppContextMenuProps) {
       onClose={() => setMenu(null)}
     />
   );
+  // A modal <dialog> sits in the top layer, above any z-index and with the page inert behind it, so a
+  // menu drawn beside it would be hidden and unclickable: draw it inside the dialog instead.
+  return menu?.root ? createPortal(floating, menu.root) : floating;
 }
