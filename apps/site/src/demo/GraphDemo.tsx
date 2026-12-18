@@ -3,6 +3,7 @@ import {
   type Graph,
   type GraphWorkflow,
   type ImportErrorCode,
+  NodeAssistant,
   NodeEditor,
   NodeEditorPanel,
   type NodeRunStatus,
@@ -15,6 +16,7 @@ import {
 } from '@blue-design/charts';
 import { registerKey } from '@blue-design/core/storage';
 import { SplitPane } from '@blue-design/ui';
+import { AlertTriangle, History } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { Ds } from '../farm/xray';
 import {
@@ -48,7 +50,7 @@ const RUN_STATUS: Record<string, NodeRunStatus> = {
 };
 const RUN_MS: Record<string, number> = { pump: 420, orders: 12, filter: 1310 };
 
-const DOCK_TABS: PanelTab[] = ['problems', 'execution', 'logs', 'history'];
+const DOCK_TABS: PanelTab[] = ['problems', 'execution', 'logs', 'history', 'assistant'];
 
 /** The dock tab named in the URL (`?dock=history`), so a link reopens the same tab. */
 function dockFromUrl(): PanelTab {
@@ -175,6 +177,24 @@ export function GraphDemo() {
         past={past}
         onRestore={(index) => setRestore((r) => ({ index, nonce: (r?.nonce ?? 0) + 1 }))}
         onFocusNode={(id) => setFocus((f) => ({ id, nonce: (f?.nonce ?? 0) + 1 }))}
+        assistant={
+          <NodeAssistant
+            chips={[
+              {
+                id: 'problems',
+                icon: AlertTriangle,
+                labelKey: 'Charts.NodeEditor.Assistant.Chip.Problems',
+                onRun: () => changeDock('problems'),
+              },
+              {
+                id: 'history',
+                icon: History,
+                labelKey: 'Charts.NodeEditor.Assistant.Chip.History',
+                onRun: () => changeDock('history'),
+              },
+            ]}
+          />
+        }
         sheet={
           sheetMode
             ? { open: dockOpen, onOpenChange: setDockOpen, maxPx: split.total - STRIP_PX }

@@ -23,6 +23,7 @@ export { type Size, useDprCanvas, useResizeObserver } from './hooks';
 export { Map2D } from './Map2D';
 export { type MapRegion, type ProjectedRegion, projectRegions } from './map2dModel';
 export { type ChartMotion, useChartMotion } from './motion';
+export { type AssistantChip, NodeAssistant } from './NodeAssistant';
 export { type EditorTone, NodeEditor } from './NodeEditor';
 export {
   NodeEditorPanel,

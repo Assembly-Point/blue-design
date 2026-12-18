@@ -20,6 +20,11 @@ html {
    Switches are left out: a 44 px minimum would turn the track into a circle. They keep their drawn
    size and reach 44 px with an invisible hit area (see Switch.tsx and .aps-switch). */
 @media (pointer: coarse), (max-width: 767px) {
+  :root {
+    /* Menu rows (MenuList, Dropdown) read this: 36 px compact with a mouse, 44 px on touch. */
+    --ap-menu-row: 44px;
+  }
+
   :where(
     button:not([role="switch"]),
     [role="button"],
