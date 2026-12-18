@@ -1,0 +1,299 @@
+/*
+ * SplashScreen.css: styles for SplashScreen.tsx, from Card Studio's splash.
+ * Colours are the --ap-* tokens so every skin and light/dark mode follows the theme.
+ */
+.ap-splash {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ap-bg);
+  color: var(--ap-text);
+  font-family: var(--ap-font);
+}
+
+.ap-splash--contained {
+  position: relative;
+  inset: auto;
+  min-height: 420px;
+  border-radius: var(--ap-radius-md);
+}
+
+.ap-splash-blob {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.3;
+  animation: ap-splash-float 14s ease-in-out infinite alternate;
+}
+
+.ap-splash-blob--a {
+  left: -10vmax;
+  top: -12vmax;
+  background: var(--ap-accent-solid);
+}
+
+.ap-splash-blob--b {
+  right: -14vmax;
+  bottom: -16vmax;
+  background: var(--ap-accent);
+  animation-delay: -5s;
+}
+
+.ap-splash-blob--c {
+  left: 35%;
+  top: 40%;
+  width: 30vmax;
+  height: 30vmax;
+  background: var(--ap-warn);
+  opacity: 0.18;
+  animation-delay: -9s;
+}
+
+@keyframes ap-splash-float {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(4vw, 3vh) scale(1.08);
+  }
+}
+
+/* The skeleton sits behind the card, blurred, so the layout it stands for is hinted at. */
+.ap-splash-sketch {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.ap-splash-skeleton {
+  width: min(1000px, 92%);
+  padding: 40px;
+  display: grid;
+  gap: 12px;
+}
+
+.ap-splash-sk-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.ap-splash-sk {
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ap-text) 5%, transparent) 0%,
+    color-mix(in srgb, var(--ap-accent) 22%, transparent) 50%,
+    color-mix(in srgb, var(--ap-text) 5%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: ap-splash-shimmer 1.6s ease-in-out infinite;
+}
+
+.ap-splash-sk-bar {
+  height: 14px;
+  width: 40%;
+}
+
+.ap-splash-sk-tile {
+  height: 84px;
+}
+
+.ap-splash-sk-line {
+  height: 10px;
+  width: 70%;
+}
+
+@keyframes ap-splash-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.ap-splash-card {
+  position: relative;
+  width: min(560px, 88%);
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  padding: 40px 36px 34px;
+  border: var(--ap-border-width) solid var(--ap-border);
+  border-radius: 18px;
+  background: var(--ap-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.25);
+  animation: ap-splash-in 0.6s ease-out both;
+}
+
+@keyframes ap-splash-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ap-splash-logo {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--ap-accent-text);
+  border: var(--ap-border-width) solid var(--ap-border);
+  background: var(--ap-surface);
+}
+
+.ap-splash-title {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+}
+
+.ap-splash-status {
+  margin: -16px 0 0;
+  font-size: 12px;
+  color: var(--ap-text-muted);
+}
+
+.ap-splash-steps {
+  width: 100%;
+  margin: -6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.ap-splash-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ap-text-muted);
+}
+
+.ap-splash-step[data-state="running"],
+.ap-splash-step[data-state="done"] {
+  color: var(--ap-text);
+}
+
+.ap-splash-step[data-state="error"] {
+  color: var(--ap-danger);
+}
+
+.ap-splash-mark {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--ap-text-muted);
+}
+
+.ap-splash-step[data-state="running"] .ap-splash-mark {
+  border-color: var(--ap-accent-solid);
+  border-top-color: transparent;
+  animation: ap-splash-spin 0.9s linear infinite;
+}
+
+.ap-splash-step[data-state="done"] .ap-splash-mark {
+  background: var(--ap-ok);
+  border-color: var(--ap-ok);
+}
+
+.ap-splash-step[data-state="error"] .ap-splash-mark {
+  background: var(--ap-danger);
+  border-color: var(--ap-danger);
+}
+
+@keyframes ap-splash-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ap-splash-progress {
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ap-text) 8%, transparent);
+}
+
+.ap-splash-bar {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ap-accent-solid);
+  transition: width 0.3s ease;
+}
+
+.ap-splash-bar--indeterminate {
+  width: 35%;
+  animation: ap-splash-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes ap-splash-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* Appears only if the app has not mounted after 8 seconds. */
+.ap-splash-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ap-text-muted);
+  opacity: 0;
+  animation: ap-splash-hint 0s 8s forwards;
+}
+
+.ap-splash-retry {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes ap-splash-hint {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-splash-blob,
+  .ap-splash-card,
+  .ap-splash-sk,
+  .ap-splash-bar--indeterminate,
+  .ap-splash-step[data-state="running"] .ap-splash-mark {
+    animation: none;
+  }
+}

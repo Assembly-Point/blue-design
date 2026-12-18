@@ -17,5 +17,6 @@ export * from './automations';
 export * from './kit';
 export * from './map';
 export * from './onboarding';
+export * from './print';
 export * from './profile';
 export * from './save';

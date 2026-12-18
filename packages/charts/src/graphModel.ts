@@ -335,3 +335,71 @@ export function topoOrder(g: Graph): string[] | null {
   }
   return out.length === g.nodes.length ? out : null;
 }
+
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Rectangle from two opposite corners, whichever way the drag went. */
+export const rectFromCorners = (x0: number, y0: number, x1: number, y1: number): Rect => ({
+  x: Math.min(x0, x1),
+  y: Math.min(y0, y1),
+  w: Math.abs(x1 - x0),
+  h: Math.abs(y1 - y0),
+});
+
+/** Ids of the nodes that touch the marquee rectangle (a node box overlapping it at all). */
+export function selectInRect(nodes: GNode[], r: Rect): Set<string> {
+  const out = new Set<string>();
+  for (const n of nodes) {
+    const h = nodeHeight(n);
+    if (n.x <= r.x + r.w && n.x + NODE_W >= r.x && n.y <= r.y + r.h && n.y + h >= r.y)
+      out.add(n.id);
+  }
+  return out;
+}
+
+/**
+ * Copy of the selected nodes plus the wires that join two selected nodes. Wires leaving the
+ * selection are not copied.
+ */
+export function copySelection(g: Graph, ids: Set<string>): Graph {
+  return {
+    nodes: g.nodes.filter((n) => ids.has(n.id)),
+    edges: g.edges.filter((e) => ids.has(e.from.node) && ids.has(e.to.node)),
+  };
+}
+
+/**
+ * Adds a clipboard subgraph to `g` with every node and wire given a new id (via `mkId`) and
+ * shifted by (dx, dy). Wires that point at a node outside the clipboard are dropped.
+ * Returns the new graph and the ids of the pasted nodes, so the caller can select them.
+ */
+export function pasteGraph(
+  g: Graph,
+  clip: Graph,
+  dx: number,
+  dy: number,
+  mkId: (kind: 'node' | 'edge', index: number) => string,
+): { graph: Graph; ids: string[] } {
+  const remap = new Map<string, string>();
+  const nodes = clip.nodes.map((n, i) => {
+    const id = mkId('node', i);
+    remap.set(n.id, id);
+    return { ...n, id, x: n.x + dx, y: n.y + dy };
+  });
+  const edges = clip.edges
+    .filter((e) => remap.has(e.from.node) && remap.has(e.to.node))
+    .map((e, i) => ({
+      id: mkId('edge', i),
+      from: { node: remap.get(e.from.node) as string, pin: e.from.pin },
+      to: { node: remap.get(e.to.node) as string, pin: e.to.pin },
+    }));
+  return {
+    graph: { nodes: [...g.nodes, ...nodes], edges: [...g.edges, ...edges] },
+    ids: nodes.map((n) => n.id),
+  };
+}

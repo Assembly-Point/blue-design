@@ -11,7 +11,13 @@
  * refreshes ten times a second while playing, to keep the inspector values current.
  */
 import { Hierarchy, type HierarchyRow, Inspector } from '@apds/data';
-import { clonePhysicsBodies, PhysicsBodies, PickerProvider, Scene } from '@apds/three';
+import {
+  clonePhysicsBodies,
+  PhysicsBodies,
+  PickerProvider,
+  Scene,
+  useDisplayLayers,
+} from '@apds/three';
 import { Button, SplitPane } from '@apds/ui';
 import { OrbitControls } from '@react-three/drei';
 import { Box, Layers, Play, Square } from 'lucide-react';
@@ -63,6 +69,7 @@ export default function MiniUnityDemo() {
   }));
   const [playing, setPlaying] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [layers, , setLayers] = useDisplayLayers();
   const [, setTick] = useState(0);
   const refresh = () => setTick((n) => n + 1);
 
@@ -145,12 +152,16 @@ export default function MiniUnityDemo() {
                     className="absolute inset-0"
                     camera={{ position: [10, 7.5, 12], fov: 40 }}
                     label={t('Site.MiniUnity.Scene.Label')}
+                    displayLayers
+                    layers={layers}
+                    onLayersChange={setLayers}
                   >
                     <PickerProvider selected={selectedId} onChange={setSelectedId}>
                       <PhysicsBodies
                         bodies={sim.live}
                         playing={playing}
                         colors={colors}
+                        backdropIds={['floor']}
                         selectedId={selectedId}
                       />
                     </PickerProvider>

@@ -34,6 +34,7 @@ export {
 } from './LanguageSwitcher';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
 export { Outline, type OutlineProps } from './Outline';
+export { Pager, type PagerProps } from './Pager';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
 export { Progress, type ProgressProps } from './Progress';
 export {
@@ -43,6 +44,7 @@ export {
   type PromptProps,
   type PromptTone,
 } from './Prompt';
+export * from './pager-model';
 export { particles } from './particleApi';
 export { setParticleQuality } from './particleEngine';
 export { PARTICLE_PRESETS, type ParticlePreset, PRESETS as PARTICLE_DEFS } from './particlePresets';
@@ -66,6 +68,12 @@ export {
   type SpinnerTone,
 } from './Spinner';
 export { SpinnerGallery } from './SpinnerGallery';
+export {
+  SplashScreen,
+  type SplashScreenProps,
+  type SplashStep,
+  type SplashStepState,
+} from './SplashScreen';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { Switch, type SwitchProps } from './Switch';
 export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';

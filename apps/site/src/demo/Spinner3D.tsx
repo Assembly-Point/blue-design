@@ -25,7 +25,11 @@ function Knot() {
 export default function Spinner3D() {
   const t = useShowcaseT();
   return (
-    <Scene label={t('Demo.Showcase.Spinner3D.Label')} camera={{ position: [0, 1.6, 4.5], fov: 45 }}>
+    <Scene
+      displayLayers
+      label={t('Demo.Showcase.Spinner3D.Label')}
+      camera={{ position: [0, 1.6, 4.5], fov: 45 }}
+    >
       <StudioFloor y={-1.2} radius={8} kind="floor" />
       <Knot />
       <OrbitControls enableZoom={false} />
