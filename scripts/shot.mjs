@@ -1,5 +1,5 @@
 // Headless screenshot: node scripts/shot.mjs <url> <out.png> [--w 1280] [--h 800] [--dark] [--full] [--wait 800] [--click css] [--click-text "label"] [--init key=value] [--tour]
-// Prints the page title, console errors and the path written, so one call is a full smoke test. --wait-text "X" --wait-gone "X" --timeout ms
+// Prints the page title, console errors and the path written, so one call is a full smoke test. --wait-text "X" --wait-gone "X" --timeout ms --focus css --key K --contextmenu css --hover css --eval js --scroll-bottom
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
@@ -64,6 +64,28 @@ for (const t of args.flatMap((a, i) => (a === '--click-text' ? [args[i + 1]] : [
     .first()
     .click({ timeout: 5000 })
     .catch(() => errors.push(`click-text failed: ${t}`));
+// More interactions, run in this order after the clicks: --focus css, --key "ArrowRight" (repeatable),
+// --contextmenu css, --hover css, --eval "js", --scroll-bottom (scrolls the page and every scrollable area).
+const all = (name) => args.flatMap((a, i) => (a === `--${name}` ? [args[i + 1]] : []));
+for (const sel of all('focus'))
+  await page.focus(sel, { timeout: 5000 }).catch(() => errors.push(`focus failed: ${sel}`));
+for (const k of all('key'))
+  await page.keyboard.press(k).catch(() => errors.push(`key failed: ${k}`));
+for (const sel of all('contextmenu'))
+  await page
+    .click(sel, { button: 'right', timeout: 5000 })
+    .catch(() => errors.push(`contextmenu failed: ${sel}`));
+for (const sel of all('hover'))
+  await page.hover(sel, { timeout: 5000 }).catch(() => errors.push(`hover failed: ${sel}`));
+for (const js of all('eval'))
+  await page.evaluate(js).catch((e) => errors.push(`eval failed: ${String(e).slice(0, 100)}`));
+if (args.includes('--scroll-bottom'))
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll('*')) {
+      if (el.scrollHeight > el.clientHeight + 20) el.scrollTop = el.scrollHeight;
+    }
+    window.scrollTo(0, document.body.scrollHeight);
+  });
 await page.waitForTimeout(Number(opt('wait', 800)));
 await page.screenshot({ path: out, fullPage: args.includes('--full') });
 console.log(
