@@ -28,7 +28,10 @@ const out = [];
 out.push(`## Handoffs read: ${files.length}, with a filled Retro: ${retros.length}`);
 
 // Silent gaps hide lessons: name every handoff the digest could not learn from.
-const missing = parsed.filter((r) => !r.retro).map((r) => r.file);
+// verify-* and review-* handoffs are audits, not tasks, so they carry no Retro.
+const missing = parsed
+  .filter((r) => !r.retro && !/-(verify|review)-/.test(r.file))
+  .map((r) => r.file);
 out.push('\n## Handoffs with no Retro section (fill it in or the lesson is lost)');
 out.push(missing.length ? missing.map((f) => `- ${f}`).join('\n') : '- none');
 
