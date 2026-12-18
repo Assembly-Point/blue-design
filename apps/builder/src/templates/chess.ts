@@ -4,11 +4,12 @@
  * Where it lives: apps/builder/src/templates, offered by index.ts.
  * Problem: a designer who wants a chess page would otherwise place 64 squares and a side panel by
  * hand, one at a time.
- * What it does: returns a Project of existing elements only (box, stack, grid, square, text,
- * button, icon). The board is an 8 by 8 grid of square elements, alternating tones, so every cell
- * is editable and exports to plain HTML with no new component.
- * Gotcha: the board is drawn with squares, not pieces, so it shows the layout and no game. The
- * text is translated when the page is built, so the picker passes its translator.
+ * What it does: returns a Project of existing elements only (box, stack, grid, text, button,
+ * icon). The board is an 8 by 8 grid of boxes with the starting pieces as Unicode glyphs, so every
+ * cell is editable and exports to plain HTML with no new component.
+ * Gotcha: there is no game logic. Pieces can be moved in the builder, but the page does not check
+ * rules, so drag-to-move in play is a follow-up. The text is translated when the page is built, so
+ * the picker passes its translator.
  */
 import type { MsgKey } from '../catalog';
 import { type BNode, emptyProject, makeNode, type Project } from '../model';
@@ -29,13 +30,61 @@ const text = (t: Translate, key: MsgKey, props: Record<string, unknown> = {}): B
 
 const CELL = 48;
 
-/** An 8 by 8 board, cells alternate between the two tones, starting with a light cell top left. */
+/** Starting position, rank 8 (black back rank) first. Letters: white upper case, black lower case. */
+const START = [
+  'rnbqkbnr',
+  'pppppppp',
+  '........',
+  '........',
+  '........',
+  '........',
+  'PPPPPPPP',
+  'RNBQKBNR',
+];
+
+/** Unicode chess glyphs, so the pieces need no image or new component. */
+const GLYPH: Record<string, string> = {
+  K: '♔',
+  Q: '♕',
+  R: '♖',
+  B: '♗',
+  N: '♘',
+  P: '♙',
+  k: '♚',
+  q: '♛',
+  r: '♜',
+  b: '♝',
+  n: '♞',
+  p: '♟',
+};
+
+/** The two squares of the last move (e2 to e4), shown in the accent colour. */
+const LIT = new Set(['6-4', '4-4']);
+
+/**
+ * An 8 by 8 board of boxes. Each cell is a box with a fixed width; dark cells use the panel colour,
+ * light cells the page colour, and cells in LIT use the accent. A piece is a glyph in a text child.
+ * Moving a piece is a layout edit in the builder, not a game move: the page does not check rules.
+ */
 function board(): BNode {
   const cells: BNode[] = [];
   for (let row = 0; row < 8; row++) {
     for (let col = 0; col < 8; col++) {
-      const light = (row + col) % 2 === 0;
-      cells.push(makeNode('square', { size: CELL, tone: light ? 'fg' : 'mute' }));
+      const dark = (row + col) % 2 === 1;
+      const piece = START[row]?.[col] ?? '.';
+      const glyph = GLYPH[piece];
+      const cell = box(
+        {
+          as: 'div',
+          padding: 0,
+          radius: 0,
+          background: LIT.has(`${row}-${col}`) ? 'acc' : dark ? 'panel' : 'none',
+          border: false,
+          width: `${CELL}px`,
+        },
+        glyph ? [makeNode('text', { text: glyph, as: 'span', size: 'xxl', align: 'center' })] : [],
+      );
+      cells.push(cell);
     }
   }
   return {

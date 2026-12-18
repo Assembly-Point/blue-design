@@ -52,6 +52,10 @@ const builderMessages = registerCatalog(
       'Builder.Templates.CodeHosting.Repo.Two.Note': 'Bibliothèque de composants',
       'Builder.Templates.CodeHosting.Repo.Three.Note': 'Notes de cours',
       'Builder.Templates.CodeHosting.Footer': 'Exemple : remplacez ces dépôts par les vôtres.',
+      'Builder.Templates.CodeHosting.Files.Title': 'Fichiers',
+      'Builder.Templates.CodeHosting.Readme.Title': 'Présentation',
+      'Builder.Templates.CodeHosting.Readme.Body':
+        'Ce dépôt contient le site, les composants et les notes du projet. Décrivez ici son but et la façon de le lancer.',
       'Builder.Templates.Chess.Name': 'Échecs',
       'Builder.Templates.Chess.Note': 'Plateau 8 × 8, onglets de partie et panneau latéral.',
       'Builder.Templates.Chess.Header': 'Échecs en ligne',
@@ -192,6 +196,10 @@ const builderMessages = registerCatalog(
       'Builder.Templates.CodeHosting.Repo.Two.Note': 'Component library',
       'Builder.Templates.CodeHosting.Repo.Three.Note': 'Course notes',
       'Builder.Templates.CodeHosting.Footer': 'Example: replace these repositories with yours.',
+      'Builder.Templates.CodeHosting.Files.Title': 'Files',
+      'Builder.Templates.CodeHosting.Readme.Title': 'About',
+      'Builder.Templates.CodeHosting.Readme.Body':
+        'This repository holds the site, the components and the project notes. Describe here what it is for and how to run it.',
       'Builder.Templates.Chess.Name': 'Chess',
       'Builder.Templates.Chess.Note': 'An 8 × 8 board, game tabs and a side panel.',
       'Builder.Templates.Chess.Header': 'Online chess',
