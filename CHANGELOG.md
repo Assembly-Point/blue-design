@@ -408,6 +408,8 @@
   fr: Le pied de page flotte maintenant en bas de chaque page avec un panneau de dÃ©tails (version, date de compilation, rÃ©vision, connexion et chaque vÃ©rification) et des Ã©lÃ©ments cliquables. Les pages ne dÃ©filent plus vers un espace vide sur le cÃ´tÃ©, et le catalogue des composants ne dÃ©passe plus l'Ã©cran.
 - French: the Shell and feedback labels Today, Just now and Delete confirmations use typographic apostrophes and QuÃ©bec spacing; the page titles of the home page, Tests, Brand, Credits and Licenses are now in French.
   fr: Le franÃ§ais : les libellÃ©s Aujourdâ€™hui, Ã€ lâ€™instant et les confirmations de suppression ont les apostrophes typographiques et lâ€™espacement quÃ©bÃ©cois ; les titres de la page dâ€™accueil, Tests, Marque, CrÃ©dits et Licences sont maintenant en franÃ§ais.
+- French: the Shell and feedback labels Today, Just now and Delete confirmations use typographic apostrophes and Québec spacing; the page titles of the home page, Tests, Brand, Credits and Licenses are now in French.
+  fr: Le français : les libellés Aujourd’hui, À l’instant et les confirmations de suppression ont les apostrophes typographiques et l’espacement québécois ; les titres de la page d’accueil, Tests, Marque, Crédits et Licences sont maintenant en français.
 - New Inputs page in the demo: a live keyboard, mouse and trackpad, touch and pinch, pen pressure, gamepad, clipboard and device sensors, with the camera and microphone linked.
   fr: Nouvelle page EntrÃ©es dans la dÃ©mo : clavier, souris et pavÃ© tactile, tactile et pincement, pression du stylet, manette, presse-papiers et capteurs de lâ€™appareil, avec la camÃ©ra et le micro reliÃ©s.
 ## 2026-12-17
