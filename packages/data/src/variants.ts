@@ -14,6 +14,7 @@ import {
   CalendarDemo,
   CardGridDemo,
   InspectorDemo,
+  JobPipelineDemo,
   JobQueueDemo,
   KanbanDemo,
   LedgerDemo,
@@ -64,6 +65,13 @@ export const variants: VariantMeta[] = [
     name: 'Lanes',
     note: 'Side-by-side columns, drag and drop, plus move buttons for keyboard users.',
     render: () => createElement(KanbanDemo, { variant: 'lanes' }),
+  },
+  {
+    id: 'job-pipeline-stages',
+    component: 'JobPipeline',
+    name: 'Stages',
+    note: 'One row per job, one segment per stage with its state in text and icon, and Pause, Resume and Stop with icons.',
+    render: () => createElement(JobPipelineDemo),
   },
   {
     id: 'job-queue-panel',

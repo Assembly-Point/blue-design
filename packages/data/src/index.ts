@@ -75,6 +75,7 @@ export {
   wrapIndex,
   zoomStep,
 } from './image-view-model';
+export { JobPipeline, type JobPipelineProps } from './JobPipeline';
 export { JobQueue, type JobQueueProps } from './JobQueue';
 export {
   type JobCounts,
@@ -87,6 +88,17 @@ export {
 export { Kanban, type KanbanColumn, type KanbanProps } from './Kanban';
 export { MindMap, type MindMapLabels, type MindMapProps } from './MindMap';
 export { layoutMindMap, type MindNode, type MindPlaced } from './mindmap-model';
+export {
+  canRun,
+  type PipelineJob,
+  type PipelineStage,
+  pipelineStageCounts,
+  type RunAction,
+  type RunState,
+  runTransition,
+  type StageCounts,
+  type StageState,
+} from './pipeline-model';
 export { Queue, type QueueProps, type QueueState } from './Queue';
 export {
   cancelQueueItem,

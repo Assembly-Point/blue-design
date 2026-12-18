@@ -21,8 +21,10 @@ import { createWorld, defineEntity, flatten, useQuery } from '../entity';
 import { fieldsFromSchema, type SectionSpec } from '../fields';
 import { Inspector } from '../Inspector';
 import { isDirty, stepItem } from '../inspector-model';
+import { JobPipeline } from '../JobPipeline';
 import { JobQueue } from '../JobQueue';
 import { Kanban } from '../Kanban';
+import { type PipelineJob, type RunState, runTransition, type StageState } from '../pipeline-model';
 import type { QueueItem } from '../queue-model';
 import { Tree } from '../Tree';
 import type { Column } from '../table-model';
@@ -279,6 +281,57 @@ export function JobQueueDemo() {
       onStop={stop}
       onRetry={retry}
       rate={12.5}
+    />
+  );
+}
+
+const pipelineStages = ['Import', 'Resize', 'Tag', 'Export'];
+const pipelineSeed: PipelineJob[] = [
+  ['2026-12-18 IMG_4411', 'done', 'done', 'running', 'queued'],
+  ['2026-12-18 IMG_4412', 'done', 'running', 'queued', 'queued'],
+  ['2026-12-18 IMG_4413', 'done', 'done', 'done', 'failed'],
+  ['2026-12-18 IMG_4414', 'queued', 'queued', 'queued', 'queued'],
+].map(([title, ...states], i) => ({
+  id: `job-${i + 1}`,
+  title: title as string,
+  stages: pipelineStages.map((label, j) => ({
+    id: `job-${i + 1}-${j}`,
+    label,
+    state: states[j] as StageState,
+  })),
+}));
+
+/** Pause, resume and stop move the run through runTransition; a stop fails the stages still going. */
+export function JobPipelineDemo() {
+  const [jobs, setJobs] = useState<PipelineJob[]>(pipelineSeed);
+  const [run, setRun] = useState<RunState>('running');
+  const move = (action: 'pause' | 'resume' | 'stop') => {
+    const next = runTransition(run, action);
+    setRun(next);
+    // A pause holds the running stage, a resume starts it again, and a stop fails the stages still going.
+    const from: StageState = next === 'paused' ? 'running' : 'paused';
+    const to: StageState = next === 'paused' ? 'paused' : 'running';
+    setJobs((list) =>
+      list.map((job) => ({
+        ...job,
+        stages: job.stages.map((stage) => {
+          if (action === 'stop') {
+            return stage.state === 'running' || stage.state === 'paused'
+              ? { ...stage, state: 'failed' as StageState }
+              : stage;
+          }
+          return stage.state === from ? { ...stage, state: to } : stage;
+        }),
+      })),
+    );
+  };
+  return (
+    <JobPipeline
+      jobs={jobs}
+      run={run}
+      onPause={() => move('pause')}
+      onResume={() => move('resume')}
+      onStop={() => move('stop')}
     />
   );
 }
