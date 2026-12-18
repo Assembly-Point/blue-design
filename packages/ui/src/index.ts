@@ -49,7 +49,7 @@ export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOr
 export { Outline, type OutlineProps } from './Outline';
 export { Pager, type PagerProps } from './Pager';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
-export { Progress, type ProgressProps } from './Progress';
+export { Progress, type ProgressProps, type ProgressStatus } from './Progress';
 export {
   PROMPT_CHOICES,
   Prompt,
@@ -67,6 +67,7 @@ export {
   type Prediction,
   type PredictionOptions,
 } from './prediction';
+export * from './progress-eta';
 export { ripple, sparkleBurst } from './ripple';
 export { Shimmer, type ShimmerProps } from './Shimmer';
 export { SidePanel, type SidePanelNode, type SidePanelProps } from './SidePanel';
