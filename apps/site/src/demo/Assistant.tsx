@@ -48,9 +48,7 @@ export function Assistant() {
       {unavailable && (
         <section role="status" className="rounded-apds border border-line bg-panel p-4">
           <strong className="block">{copy['Assistant.Unavailable.Title']}</strong>
-          <p className="m-0 mt-1 text-sm text-mute">
-            {copy['Assistant.Unavailable.Description']}
-          </p>
+          <p className="m-0 mt-1 text-sm text-mute">{copy['Assistant.Unavailable.Description']}</p>
         </section>
       )}
 

@@ -79,6 +79,11 @@ export function resetProfilePreferences(): void {
   commit(resetPreferences(state));
 }
 
+/** The live profile data, for an undo saved across a reload. */
+export function getProfileData(): ProfileData {
+  return state;
+}
+
 /** Undo the last change. Only one step is kept. */
 export function undoProfile(): void {
   if (!before) return;

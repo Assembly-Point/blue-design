@@ -81,6 +81,7 @@ export {
   type ToastStore,
   toasts,
 } from './toasts';
+export { restoreUndos } from './undoRestore';
 export {
   createUndoStore,
   type JsonValue,

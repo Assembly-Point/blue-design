@@ -34,7 +34,9 @@ export function Transcript({
   const avatar = useStore(assistant.store, (s) => s.persona.avatar);
   const end = useRef<HTMLDivElement>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: scroll on every message change
-  useEffect(() => end.current?.scrollIntoView?.({ block: 'end' }), [messages]);
+  useEffect(() => {
+    end.current?.scrollIntoView?.({ block: 'end' });
+  }, [messages]);
   if (messages.length === 0)
     return <p style={{ color: tk('mute'), margin: 0 }}>{t('Assistant.Transcript.Empty')}</p>;
   return (

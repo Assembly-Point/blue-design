@@ -16,7 +16,7 @@ import {
 } from '@apds/systems';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type Autosave, createAutosave } from './autosave';
-import { exportSnapshotBlob, snapshotOf } from './saveSnapshot';
+import { exportSnapshotBlob, parseSnapshot, snapshotOf } from './saveSnapshot';
 import { itemsStore } from './store';
 
 const DOC_ID = 'demo-items';
@@ -46,6 +46,22 @@ const driveAuth = createDriveAuth({
   loadGoogle: loadGis,
 });
 
+/** The real Drive calls, shared by the save target and the "Open from Drive" list. */
+const driveApi = createGoogleDriveApi({ token: () => driveAuth.requireToken() });
+
+type Item = ReturnType<typeof itemsStore.getState>['items'][string];
+
+/**
+ * Loads a Drive file into the list. parseSnapshot throws on a bad file, so nothing is loaded; the
+ * returned function puts the previous list back for the Undo button.
+ */
+function openFromDrive(data: string): () => void {
+  const previous = itemsStore.getState().items;
+  const items = parseSnapshot<Item>(data);
+  itemsStore.setState({ items });
+  return () => itemsStore.setState({ items: previous });
+}
+
 /** The document every backup target stores: a snapshot of the list. */
 function snapshot(): string {
   return snapshotOf(itemsStore.getState().items);
@@ -73,7 +89,7 @@ export function SaveBackup() {
           ...(driveAuth.configured
             ? [
                 createDriveTarget({
-                  api: createGoogleDriveApi({ token: () => driveAuth.requireToken() }),
+                  api: driveApi,
                   hasAccess: () => driveAuth.token() !== null,
                 }),
               ]
@@ -153,7 +169,14 @@ export function SaveBackup() {
 
   return (
     <>
-      <DriveConnect auth={driveAuth} lang={lang} onSignedIn={() => void backup()} />
+      <DriveConnect
+        auth={driveAuth}
+        lang={lang}
+        onSignedIn={() => void backup()}
+        api={driveApi}
+        onSave={backup}
+        onOpen={openFromDrive}
+      />
       <BackupPanel
         manager={manager}
         lang={lang}

@@ -5,7 +5,7 @@
  * Context: the bindings live in shortcutStore.ts and are read by the global listeners, so a change
  * applies at once. Esc cancels a recording, so Esc itself cannot be bound.
  */
-import { toasts } from '@apds/feedback';
+import { type JsonValue, toasts } from '@apds/feedback';
 import { Button } from '@apds/ui';
 import { Keyboard, RotateCcw, Undo2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -13,6 +13,7 @@ import { useShortcutT } from '../shortcutI18n';
 import {
   bindingFromEvent,
   getShortcut,
+  getStoredBindings,
   isShortcutCustom,
   resetShortcut,
   SHORTCUT_ACTIONS,
@@ -22,11 +23,19 @@ import {
   useCanUndoShortcutReset,
   useShortcuts,
 } from '../shortcutStore';
+import { UNDO_SHORTCUT_BINDINGS } from '../undoHandlers';
 
 /** Resets now and offers Undo in a toast; Undo puts back the bindings from before the reset. */
 function resetWithUndo(title: string, undoLabel: string, action?: ShortcutAction): void {
+  // The snapshot is saved, so Undo still works after a reload (handler UNDO_SHORTCUT_BINDINGS).
+  const snapshot = JSON.parse(JSON.stringify(getStoredBindings())) as JsonValue;
   resetShortcut(action);
-  toasts.undoable({ title, label: undoLabel, onUndo: undoShortcutReset });
+  toasts.undoable({
+    title,
+    label: undoLabel,
+    onUndo: undoShortcutReset,
+    persist: { name: UNDO_SHORTCUT_BINDINGS, payload: snapshot },
+  });
 }
 
 export function ShortcutSettings() {

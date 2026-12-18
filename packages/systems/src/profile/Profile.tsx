@@ -13,7 +13,23 @@
  * the preferences are stored.
  */
 import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
-import { Bell, Check, Globe, LogOut, Moon, Pencil, Rows3, Sun, SunMoon, Zap } from 'lucide-react';
+import {
+  Bell,
+  Check,
+  Globe,
+  Inbox,
+  LogOut,
+  Moon,
+  Palette,
+  Pencil,
+  Rows3,
+  Ruler,
+  Sun,
+  SunMoon,
+  Type,
+  Volume2,
+  Zap,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Btn, card, type Lang, tk } from '../kit';
 import { initials, type Preferences, type Profile } from './model';
@@ -36,6 +52,14 @@ export const profileMessages = registerCatalog(
       'Profile.Density.Comfortable': 'Confortable',
       'Profile.Density.Compact': 'Compacte',
       'Profile.ReduceMotion.Label': 'Réduire les animations',
+      'Profile.Units.Label': 'Unités',
+      'Profile.Units.Metric': 'Métriques',
+      'Profile.Units.Imperial': 'Impériales',
+      'Profile.Scale.Label': 'Taille du texte',
+      'Profile.Skin.Label': 'Thème visuel',
+      'Profile.Notify.Toasts': 'Bulles à l’écran',
+      'Profile.Notify.Inbox': 'Boîte de réception',
+      'Profile.Notify.Sounds': 'Sons',
       'Profile.Notifications.Label': 'Notifications',
       'Profile.Saved.Status': 'Enregistré',
       'Profile.Color.Label': 'Couleur de l’avatar',
@@ -62,6 +86,14 @@ export const profileMessages = registerCatalog(
       'Profile.Density.Comfortable': 'Comfortable',
       'Profile.Density.Compact': 'Compact',
       'Profile.ReduceMotion.Label': 'Reduce motion',
+      'Profile.Units.Label': 'Units',
+      'Profile.Units.Metric': 'Metric',
+      'Profile.Units.Imperial': 'Imperial',
+      'Profile.Scale.Label': 'Text size',
+      'Profile.Skin.Label': 'Visual theme',
+      'Profile.Notify.Toasts': 'On-screen toasts',
+      'Profile.Notify.Inbox': 'Inbox',
+      'Profile.Notify.Sounds': 'Sounds',
       'Profile.Notifications.Label': 'Notifications',
       'Profile.Saved.Status': 'Saved',
       'Profile.Color.Label': 'Avatar colour',
@@ -280,6 +312,10 @@ export interface PreferencesFormProps {
   value: Preferences;
   onChange: (patch: Partial<Preferences>) => void;
   lang?: Lang;
+  /** Skins the app offers (the app owns the theme; this form only shows the choice). */
+  skins?: readonly { value: string; label: string }[];
+  skin?: string;
+  onSkin?: (skin: string) => void;
 }
 
 function Row({
@@ -325,7 +361,14 @@ function Row({
 }
 
 /** Applies each choice immediately; there is no save button to forget. */
-export function PreferencesForm({ value, onChange, lang = 'fr' }: PreferencesFormProps) {
+export function PreferencesForm({
+  value,
+  onChange,
+  lang = 'fr',
+  skins,
+  skin,
+  onSkin,
+}: PreferencesFormProps) {
   const t = useT(lang);
   return (
     <section style={{ ...card, display: 'grid', gap: 10 }}>
@@ -393,13 +436,70 @@ export function PreferencesForm({ value, onChange, lang = 'fr' }: PreferencesFor
           {t('Profile.ReduceMotion.Label')}
         </Btn>
       </Row>
+      <Row icon={<Ruler size={16} />} label={t('Profile.Units.Label')}>
+        <Btn
+          pressed={value.units === 'metric'}
+          icon={<Ruler size={14} />}
+          onClick={() => onChange({ units: 'metric' })}
+        >
+          {t('Profile.Units.Metric')}
+        </Btn>
+        <Btn
+          pressed={value.units === 'imperial'}
+          icon={<Ruler size={14} />}
+          onClick={() => onChange({ units: 'imperial' })}
+        >
+          {t('Profile.Units.Imperial')}
+        </Btn>
+      </Row>
+      <Row icon={<Type size={16} />} label={t('Profile.Scale.Label')}>
+        <input
+          type="range"
+          min={90}
+          max={120}
+          step={1}
+          value={value.scale}
+          aria-label={t('Profile.Scale.Label')}
+          aria-valuetext={`${value.scale} %`}
+          onChange={(e) => onChange({ scale: Number(e.target.value) })}
+        />
+        <span style={{ fontSize: 13, color: tk('mute') }}>{value.scale} %</span>
+      </Row>
+      {skins && onSkin && (
+        <Row icon={<Palette size={16} />} label={t('Profile.Skin.Label')}>
+          {skins.map((s) => (
+            <Btn
+              key={s.value}
+              pressed={skin === s.value}
+              icon={<Palette size={14} />}
+              onClick={() => onSkin(s.value)}
+            >
+              {s.label}
+            </Btn>
+          ))}
+        </Row>
+      )}
       <Row icon={<Bell size={16} />} label={t('Profile.Notifications.Label')}>
         <Btn
-          pressed={value.notifications}
+          pressed={value.notifyToasts}
           icon={<Bell size={14} />}
-          onClick={() => onChange({ notifications: !value.notifications })}
+          onClick={() => onChange({ notifyToasts: !value.notifyToasts })}
         >
-          {t('Profile.Notifications.Label')}
+          {t('Profile.Notify.Toasts')}
+        </Btn>
+        <Btn
+          pressed={value.notifyInbox}
+          icon={<Inbox size={14} />}
+          onClick={() => onChange({ notifyInbox: !value.notifyInbox })}
+        >
+          {t('Profile.Notify.Inbox')}
+        </Btn>
+        <Btn
+          pressed={value.notifySounds}
+          icon={<Volume2 size={14} />}
+          onClick={() => onChange({ notifySounds: !value.notifySounds })}
+        >
+          {t('Profile.Notify.Sounds')}
         </Btn>
       </Row>
     </section>

@@ -38,6 +38,11 @@ export function createLog(cap = 500) {
       entries = [];
       emit();
     },
+    /** Puts back a log saved before clear() (Undo). */
+    restore(saved: readonly LogEntry[]) {
+      entries = saved.slice(-cap);
+      emit();
+    },
     subscribe(fn: () => void) {
       subs.add(fn);
       return () => void subs.delete(fn);

@@ -8,6 +8,8 @@
  * change or clear. A history with a reply still streaming is not saved until the reply ends.
  * Gotcha: an empty history removes the saved key, so "clear" really clears what is kept after a reload.
  */
+
+import type { StorageAdapter } from '@apds/core/storage';
 import {
   type AssistantController,
   type AssistantProvider,
@@ -19,7 +21,6 @@ import {
   saveHistory,
   savePersona,
 } from '@apds/systems';
-import type { StorageAdapter } from '@apds/core/storage';
 
 export const SITE_APP_ID = 'site';
 

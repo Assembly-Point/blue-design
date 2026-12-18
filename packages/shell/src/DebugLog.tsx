@@ -9,6 +9,8 @@
  * as one text block, with the context the app passes in, ready to paste into an assistant.
  * Gotcha: the log keeps only the most recent lines (500 by default), so older lines drop off.
  */
+
+import { toasts } from '@apds/feedback';
 import { useCopy } from '@apds/ui';
 import { Check, ClipboardCopy, Trash2 } from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';
@@ -53,7 +55,15 @@ export function DebugLog({ context = {} }: { context?: Record<string, string> })
         <Btn
           icon={<Trash2 size={16} />}
           label={t('Shell.DebugLog.Clear.Action')}
-          onClick={() => appLog.clear()}
+          onClick={() => {
+            const saved = appLog.all();
+            appLog.clear();
+            toasts.undoable({
+              title: t('Shell.DebugLog.Clear.Action'),
+              label: t('Shell.Undo.Action'),
+              onUndo: () => appLog.restore(saved),
+            });
+          }}
         />
       </div>
       <pre className="aps-log" aria-live="polite">

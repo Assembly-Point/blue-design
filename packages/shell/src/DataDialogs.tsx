@@ -145,9 +145,7 @@ export function DeleteAllDialog({
     <Dialog open={open} onClose={onClose} title={t('Menu.Settings.Data.Delete.Title')}>
       <div className="aps" style={{ display: 'grid', gap: 12 }}>
         <p style={{ margin: 0 }}>{t('Menu.Settings.Data.Delete.Description')}</p>
-        {deleteCloud && (
-          <p style={{ margin: 0 }}>{t('Menu.Settings.Data.Delete.Cloud.Label')}</p>
-        )}
+        {deleteCloud && <p style={{ margin: 0 }}>{t('Menu.Settings.Data.Delete.Cloud.Label')}</p>}
         <div style={{ margin: 0 }}>
           <p style={{ margin: '0 0 4px' }}>{t('Menu.Settings.Data.Delete.WillRemove')}</p>
           <ul className="aps-mute" style={{ margin: 0, paddingInlineStart: 20 }}>

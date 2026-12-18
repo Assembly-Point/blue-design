@@ -24,6 +24,8 @@ interface Props {
   registry: CommandRegistry;
   map: ShortcutMap;
   lang?: Lang;
+  /** Called after Reset all with an Undo; the host shows it (commands cannot import feedback). */
+  onUndoable?: (o: { title: string; onUndo: () => void }) => void;
 }
 
 function useVersion(map: ShortcutMap, registry: CommandRegistry) {
@@ -48,8 +50,17 @@ const groupByScope = (registry: CommandRegistry) => {
 };
 
 /** Rebind panel: click a row, press the new combo, resolve conflicts, reset to defaults. */
-export function RebindPanel({ registry, map, lang: forced }: Props) {
+export function RebindPanel({ registry, map, lang: forced, onUndoable }: Props) {
   const lang = useLang(forced);
+  /** Reset all, then offer Undo through the host (toasts). The host decides how to show it. */
+  const resetAll = () => {
+    const saved = map.snapshot();
+    map.reset();
+    onUndoable?.({
+      title: msg('Commands.Shortcuts.Reset.Action', lang),
+      onUndo: () => map.restore(saved),
+    });
+  };
   useVersion(map, registry);
   const [rec, setRec] = useState<string | null>(null);
   const [clash, setClash] = useState<{ id: string; combo: string; other: string } | null>(null);
@@ -86,7 +97,7 @@ export function RebindPanel({ registry, map, lang: forced }: Props) {
         <h2 style={{ ...font, margin: 0, fontSize: 16, flex: 1 }}>
           {msg('Commands.Shortcuts.Title', lang)}
         </h2>
-        <button type="button" style={btnStyle} onClick={() => map.reset()}>
+        <button type="button" style={btnStyle} onClick={resetAll}>
           <RotateCcw size={16} aria-hidden />
           {msg('Commands.Shortcuts.Reset.Action', lang)}
         </button>

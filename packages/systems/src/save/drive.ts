@@ -28,6 +28,8 @@ export interface DriveApi {
   create(name: string, body: string, props: Record<string, string>): Promise<DriveFile>;
   update(id: string, body: string, props: Record<string, string>): Promise<DriveFile>;
   read(id: string): Promise<string>;
+  /** The app's own JSON files, newest first. Optional so fakes without listing still type-check. */
+  listFiles?(): Promise<DriveFile[]>;
   revisions?(id: string): Promise<RemoteRevision[]>;
 }
 

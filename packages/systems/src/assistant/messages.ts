@@ -37,10 +37,10 @@ export const assistantMessages = defineMessages(
     'Assistant.Voice.Disable.Action': 'Désactiver',
     'Assistant.Voice.Loading': 'Préparation de la voix',
     'Assistant.Voice.Unsupported.Error': 'La voix n’est pas disponible dans ce navigateur',
-  'Assistant.History.Clear.Label': 'Effacer la conversation',
-  'Assistant.Unavailable.Title': 'L’assistant n’est pas activé sur ce serveur',
-  'Assistant.Unavailable.Description':
-   'Aucune clé d’accès n’est configurée. Vous pouvez rédiger, mais les réponses arriveront quand le service sera branché.',
+    'Assistant.History.Clear.Label': 'Effacer la conversation',
+    'Assistant.Unavailable.Title': 'L’assistant n’est pas activé sur ce serveur',
+    'Assistant.Unavailable.Description':
+      'Aucune clé d’accès n’est configurée. Vous pouvez rédiger, mais les réponses arriveront quand le service sera branché.',
   },
   {
     'Assistant.Panel.Title': 'Assistant',
@@ -78,10 +78,10 @@ export const assistantMessages = defineMessages(
     'Assistant.Voice.Disable.Action': 'Turn off',
     'Assistant.Voice.Loading': 'Preparing voice',
     'Assistant.Voice.Unsupported.Error': 'Voice is not available in this browser',
-  'Assistant.History.Clear.Label': 'Clear conversation',
-  'Assistant.Unavailable.Title': 'The assistant is not enabled on this server',
-  'Assistant.Unavailable.Description':
-   'No access key is configured. You can still draft messages; replies will work once the service is connected.',
+    'Assistant.History.Clear.Label': 'Clear conversation',
+    'Assistant.Unavailable.Title': 'The assistant is not enabled on this server',
+    'Assistant.Unavailable.Description':
+      'No access key is configured. You can still draft messages; replies will work once the service is connected.',
   },
 );
 

@@ -14,7 +14,7 @@
  * handler has been registered again (the app does that at startup, before the person can click).
  * An entry whose handler is not registered stays in the list, so it is not lost by mistake.
  */
-import type { StorageLike } from './store';
+import { browserStorage, type StorageLike } from './store';
 
 export type JsonValue = string | number | boolean | null | JsonValue[] | { [k: string]: JsonValue };
 
@@ -132,3 +132,6 @@ export function createUndoStore(options: UndoStoreOptions): UndoStore {
     },
   };
 }
+
+/** App-wide undo stack, saved in localStorage (same storage as the inbox). */
+export const undoStore: UndoStore = createUndoStore({ storage: browserStorage() });

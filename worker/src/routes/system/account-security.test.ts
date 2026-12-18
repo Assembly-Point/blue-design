@@ -67,7 +67,7 @@ describe('sign-in history', () => {
       nowMs: 2_000,
     });
     const body = (await (await call('/account/sign-ins', {}, cookie)).json()) as {
-      signIns: { device: string; isNewDevice: boolean; at: number }[];
+      signIns: { id: string; device: string; isNewDevice: boolean; at: number }[];
       alert: boolean;
       alertId: string | null;
     };

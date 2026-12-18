@@ -128,6 +128,9 @@ export interface ShortcutMap {
   /** Rebinds. Empty string unbinds. Returns the conflicting command id when it clashes (not applied unless swap). */
   set(id: string, combo: string, opts?: { swap?: boolean }): { ok: boolean; conflict?: string };
   reset(id?: string): void;
+  /** Copy of the user's overrides, to undo a reset with restore(). */
+  snapshot(): Record<string, string>;
+  restore(overrides: Record<string, string>): void;
   isCustom(id: string): boolean;
   subscribe(fn: () => void): () => void;
   version(): number;
@@ -190,6 +193,11 @@ export function createShortcutMap(
     reset(id) {
       if (id) delete overrides[id];
       else overrides = {};
+      commit();
+    },
+    snapshot: () => ({ ...overrides }),
+    restore(saved) {
+      overrides = { ...saved };
       commit();
     },
     isCustom: (id) => id in overrides,

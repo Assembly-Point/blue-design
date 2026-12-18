@@ -125,9 +125,10 @@
 }
 
 /* UI scale: rem-based sizes follow the root font size */
+/* --ap-text-scale (1 = 100 %) is set by the profile's text size; the data-scale steps override it. */
 :root,
 :root[data-scale="100"] {
-  font-size: 100%;
+  font-size: calc(100% * var(--ap-text-scale, 1));
 }
 
 :root[data-scale="90"] {

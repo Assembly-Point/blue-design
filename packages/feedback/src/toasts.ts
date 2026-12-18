@@ -13,6 +13,7 @@
  * and check when a toast expires without waiting.
  */
 import type { Level } from './store';
+import { type JsonValue, undoStore } from './undoStore';
 
 export interface ToastAction {
   label: string;
@@ -58,6 +59,8 @@ export interface ToastStore {
     onCommit?: () => void;
     ms?: number;
     label?: string;
+    /** Keeps the undo across a reload: the handler name must be registered with registerUndoHandler. */
+    persist?: { name: string; payload: JsonValue };
   }): string;
   dismiss(id: string): void;
   /** Removes every toast at once, without running their onExpire. */
@@ -78,6 +81,7 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
   let seq = 0;
   const subs = new Set<() => void>();
   const timers = new Map<string, ReturnType<typeof setTimeout>>();
+  const dropOnDismiss = new Map<string, () => void>();
   const expire = new Map<string, () => void>();
   const left = new Map<string, number>();
   const started = new Map<string, number>();
@@ -151,20 +155,41 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
       else if (ms > 0) left.set(id, ms);
       return id;
     },
-    undoable({ title, onUndo, onCommit, ms = 6000, label = 'Undo' }) {
-      return store.show({
+    undoable({ title, onUndo, onCommit, ms = 6000, label = 'Undo', persist }) {
+      const entryId = persist
+        ? undoStore.push({ label: title, handler: persist.name, payload: persist.payload })
+        : undefined;
+      const drop = () => {
+        if (entryId) undoStore.remove(entryId);
+      };
+      const id = store.show({
         title,
         ms,
-        action: { label, run: onUndo },
-        onExpire: onCommit,
+        action: {
+          label,
+          run: () => {
+            drop();
+            onUndo();
+          },
+        },
+        onExpire: () => {
+          drop();
+          onCommit?.();
+        },
       });
+      if (entryId) dropOnDismiss.set(id, drop);
+      return id;
     },
     dismiss(id) {
+      dropOnDismiss.get(id)?.();
+      dropOnDismiss.delete(id);
       forget(id);
       if (items.some((x) => x.id === id)) set(items.filter((x) => x.id !== id));
     },
     dismissAll() {
       for (const x of items) forget(x.id);
+      for (const drop of dropOnDismiss.values()) drop();
+      dropOnDismiss.clear();
       set([]);
     },
     pause() {

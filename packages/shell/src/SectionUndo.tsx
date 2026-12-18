@@ -74,6 +74,7 @@ export function SectionUndo({ children }: { children: ReactNode }) {
 
   return (
     <div
+      role="group"
       style={{ display: 'contents' }}
       onPointerDownCapture={begin}
       onKeyDownCapture={begin}

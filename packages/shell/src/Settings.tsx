@@ -33,13 +33,13 @@ import {
 } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useMemo, useRef, useState } from 'react';
 import { About, type AboutProps } from './About';
-import { SectionUndo } from './SectionUndo';
 import { type MsgKey, useT } from './catalog';
 import { DeleteAllDialog, ExportAllDialog } from './DataDialogs';
 import { DebugLog } from './DebugLog';
 import type { DataSource, WipeTargets } from './data-ops';
 import { useFlags } from './flags';
 import { Btn, Row, Switch } from './parts';
+import { SectionUndo } from './SectionUndo';
 import {
   availableSections,
   nextIndex,
@@ -288,7 +288,15 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
 }
 
 /** Sections whose changes are live settings: each change gets an Undo toast. Data (wipe), security and profile (own undo) are not wrapped. */
-const UNDOABLE: readonly SectionId[] = ['appearance', 'performance', 'language', 'shortcuts', 'experimental', 'debug', 'audio'];
+const UNDOABLE: readonly SectionId[] = [
+  'appearance',
+  'performance',
+  'language',
+  'shortcuts',
+  'experimental',
+  'debug',
+  'audio',
+];
 
 function SectionBody({ id, p }: { id: SectionId; p: SettingsProps }) {
   if (!UNDOABLE.includes(id)) return <Section id={id} p={p} />;

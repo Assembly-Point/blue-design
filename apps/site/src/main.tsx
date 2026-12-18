@@ -27,6 +27,7 @@ import { installConsoleBuffer } from './debugLog';
 import { router } from './router';
 import { startShowIds } from './showIds';
 import { registerServiceWorker } from './sw-register';
+import { startUndoRestore } from './undoHandlers';
 import { ShortcutSyncMount } from './useShortcutSync';
 import './styles.css';
 
@@ -34,6 +35,7 @@ installConsoleBuffer(console);
 startShowIds();
 startAdaptive();
 startAutomations();
+startUndoRestore();
 connectAdaptiveToFeedback();
 connectAdaptiveToParticles(setParticleQuality);
 registerServiceWorker(setUpdateWaiting);

@@ -42,7 +42,10 @@ afterEach(() => cleanup());
 
 describe('live assistant demo', () => {
   it('streams a sent message into the store', async () => {
-    const a = createSiteAssistant({ provider: createFakeProvider({ delayMs: 0 }), adapter: memoryAdapter() });
+    const a = createSiteAssistant({
+      provider: createFakeProvider({ delayMs: 0 }),
+      adapter: memoryAdapter(),
+    });
     await a.send('bonjour');
     const [user, reply] = a.store.getState().messages;
     expect(user?.text).toBe('bonjour');
@@ -51,7 +54,10 @@ describe('live assistant demo', () => {
   });
 
   it('stop aborts the reply in flight and keeps the partial text without an error', async () => {
-    const a = createSiteAssistant({ provider: createFakeProvider({ delayMs: 5 }), adapter: memoryAdapter() });
+    const a = createSiteAssistant({
+      provider: createFakeProvider({ delayMs: 5 }),
+      adapter: memoryAdapter(),
+    });
     const pending = a.send('une longue question');
     setTimeout(() => a.stop(), 15);
     await pending;

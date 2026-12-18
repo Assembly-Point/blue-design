@@ -11,6 +11,7 @@
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { Scalar } from '@scalar/hono-api-reference';
 import type { Env } from './env';
+import { requestLog } from './lib/logs/requestLog';
 import { cors, csrf, securityHeaders } from './lib/security';
 import { tracing } from './otel';
 import { aiRouter } from './routes/ai';
@@ -19,6 +20,7 @@ import { docs } from './routes/docs';
 import { files } from './routes/files';
 import { health } from './routes/health';
 import { items } from './routes/items';
+import { logs } from './routes/logs';
 import { push } from './routes/push';
 import { systemRoutes } from './routes/system';
 
@@ -30,7 +32,9 @@ app.use('*', securityHeaders);
 app.use('*', tracing());
 app.use('*', cors);
 app.use('*', csrf);
+app.use('*', requestLog);
 app.route('/', health);
+app.route('/', logs);
 app.route('/', assistantChat);
 app.route('/', aiRouter);
 app.route('/items', items);

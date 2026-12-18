@@ -58,4 +58,25 @@ describe('Google Drive API port', () => {
     const { fetcher } = fakeFetch([{ status: 500, text: 'boom' }]);
     await expect(api(fetcher).read('f1')).rejects.toThrow('500');
   });
+
+  it('lists the app JSON files newest first, 20 at a time', async () => {
+    const { calls, fetcher } = fakeFetch([
+      { json: { files: [{ id: 'a', name: 'a.json', modifiedTime: 't' }] } },
+    ]);
+    const files = await api(fetcher).listFiles?.();
+    expect(files).toEqual([{ id: 'a', name: 'a.json', modifiedTime: 't' }]);
+    const url = decodeURIComponent(calls[0]?.url ?? '');
+    expect(url).toContain("mimeType = 'application/json' and trashed = false");
+    expect(url).toContain("appProperties has { key='apds' and value='1' }");
+    expect(url).toContain('pageSize=20');
+    expect(url).toContain('orderBy=modifiedTime desc');
+  });
+
+  it('marks created files with the apds app property', async () => {
+    const { calls, fetcher } = fakeFetch([{ json: { id: 'n', name: 'doc' } }]);
+    await api(fetcher).create('doc', '[]', { docId: 'd1' });
+    const body = String(calls[0]?.init?.body);
+    expect(body).toContain('"apds":"1"');
+    expect(body).toContain('"docId":"d1"');
+  });
 });

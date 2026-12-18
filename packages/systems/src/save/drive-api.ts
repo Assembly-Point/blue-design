@@ -58,7 +58,10 @@ export function createGoogleDriveApi(opts: GoogleDriveApiOptions): DriveApi {
       return data.files[0] ?? null;
     },
     async create(name, body, props) {
-      const m = multipart({ name, mimeType: 'application/json', appProperties: props }, body);
+      const m = multipart(
+        { name, mimeType: 'application/json', appProperties: { ...props, apds: '1' } },
+        body,
+      );
       const url = `${UPLOAD}/files?uploadType=multipart&fields=id,name,modifiedTime,appProperties`;
       return json<DriveFile>(
         await f(url, {
@@ -78,6 +81,12 @@ export function createGoogleDriveApi(opts: GoogleDriveApiOptions): DriveApi {
           body: m.body,
         }),
       );
+    },
+    async listFiles() {
+      const q = `mimeType = 'application/json' and trashed = false and appProperties has { key='apds' and value='1' }`;
+      const url = `${BASE}/files?spaces=drive&pageSize=20&orderBy=modifiedTime desc&q=${encodeURIComponent(q)}&fields=files(id,name,modifiedTime)`;
+      const data = await json<{ files: DriveFile[] }>(await f(url, { headers: auth() }));
+      return data.files;
     },
     async read(id) {
       const res = await f(`${BASE}/files/${encodeURIComponent(id)}?alt=media`, { headers: auth() });

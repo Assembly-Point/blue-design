@@ -56,7 +56,9 @@ function loadWorker() {
   const sandbox = {
     self: {
       location: { origin: 'https://alderoberge.com' },
-      addEventListener: (type, fn) => void (handlers[type] = fn),
+      addEventListener: (type, fn) => {
+        handlers[type] = fn;
+      },
       registration: { showNotification: vi.fn(async () => undefined) },
       clients: {
         matchAll: vi.fn(async () => []),
