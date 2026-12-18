@@ -20,6 +20,7 @@ import {
   InlineConfirmDemo,
   OfflineDemo,
   PushDemo,
+  ReconnectDemo,
   SheetDemo,
   ToastDemo,
 } from './demos/componentDemos';
@@ -88,6 +89,13 @@ export const variants: VariantMeta[] = [
     name: 'Offline strip',
     note: 'Full-width strip with pending change count.',
     render: () => h(OfflineDemo, { variant: 'strip' }),
+  },
+  {
+    id: 'reconnect-dialog',
+    component: 'ReconnectDialog',
+    name: 'Reconnect dialog',
+    note: 'Spinner, last server activity, queued changes and resource bars with threshold colours.',
+    render: () => h(ReconnectDemo),
   },
   {
     id: 'push-permission',

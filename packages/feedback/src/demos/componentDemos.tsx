@@ -1,4 +1,4 @@
-import { Bell, Copy, Plus, Shuffle, Trash2 } from 'lucide-react';
+import { Bell, Copy, Plug, Plus, Shuffle, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { AsyncButton } from '../AsyncButton';
 import { NotificationBell } from '../Bell';
@@ -9,6 +9,7 @@ import { OfflineStrip } from '../Offline';
 import { PushPrompt } from '../PushPrompt';
 import { PushToggle } from '../PushToggle';
 import { createPendingQueue } from '../queue';
+import { ReconnectDialog } from '../ReconnectDialog';
 import { Sheet } from '../Sheet';
 import { createNotificationStore } from '../store';
 import { ToastHost, type ToastVariant } from '../ToastHost';
@@ -207,6 +208,43 @@ export function OfflineDemo({ variant }: { variant: 'strip' | 'pill' }) {
     <div className="space-y-2">
       <p className="text-sm">{t('Feedback.Demo.Offline.Description')}</p>
       <OfflineStrip queue={queue} variant={variant} />
+    </div>
+  );
+}
+
+const demoStats = [
+  { id: 'gpu', label: 'GPU', value: '62 %', percent: 62 },
+  { id: 'vram', label: 'VRAM', value: '9,1 / 16 Go', percent: 57 },
+  { id: 'temp', label: 'Temp.', value: '74 °C', percent: 74 },
+  { id: 'cpu', label: 'CPU', value: '38 %', percent: 38 },
+  { id: 'ram', label: 'RAM', value: '21 / 32 Go', percent: 66 },
+];
+
+/** Reconnect dialog open on load, with the last server activity two minutes ago. */
+export function ReconnectDemo() {
+  const t = useFeedbackT();
+  const [open, setOpen] = useState(true);
+  const [now] = useState(() => Date.now());
+  const lastActivityAt = useMemo(() => now - 120_000, [now]);
+  return (
+    <div className="space-y-2">
+      <Btn
+        tone="plain"
+        icon={<Plug className="size-4" aria-hidden />}
+        onClick={() => setOpen(true)}
+      >
+        {t('Feedback.Demo.Reconnect.Open.Action')}
+      </Btn>
+      <ReconnectDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        onRetry={() => setOpen(false)}
+        nextRetryMs={4_000}
+        lastActivityAt={lastActivityAt}
+        now={now}
+        queueCount={2}
+        stats={demoStats}
+      />
     </div>
   );
 }

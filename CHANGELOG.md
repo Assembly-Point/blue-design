@@ -1,5 +1,8 @@
 # Changelog
 
+- Server reconnect popup: a spinner shows the next try, when the server last answered, how many changes wait to sync, and resource bars that turn amber and red at 70 and 90 %.
+  fr: Fenêtre de reconnexion au serveur : un indicateur de chargement annonce la prochaine tentative, l’heure de la dernière réponse du serveur, le nombre de modifications en attente, et des barres de ressources passent à l’ambre puis au rouge à 70 et 90 %.
+
 - The Gantt's right-edge fade on phones now updates when zoom, filters or collapsed sections change the timeline width, so it shows only while columns are actually hidden.
   fr: Sur téléphone, le dégradé du bord droit du Gantt se met à jour quand le zoom, les filtres ou les sections repliées changent la largeur de la frise, et n’apparaît que lorsque des colonnes sont masquées.
 - On phones the node graph toolbar wraps onto more lines instead of running off the screen: Undo and Redo stay reachable, every toolbar button is 44 px tall, and the workflow name field grows with the screen (its full name shows in a tooltip).
