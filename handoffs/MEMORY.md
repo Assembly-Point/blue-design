@@ -12,4 +12,5 @@
 - git: repo had pull.ff=only, so GitHub Desktop pull failed on diverged main; removed it, pull.rebase=false (merge). If it returns: git config --unset-all pull.ff
 - 2026-12-18 claude: run `npm ci` first in a fresh cloud session; `npx biome` before it fetches a wrong package.
 - 2026-12-18 claude: before writing a parser or test for a file format, read two real files and the template first (I saw `Perfect? no;` and still wrote the test with a colon). Edit with Edit/Write, never python or heredocs (AGENTS.md section 9).
+- 2026-12-18 claude: to screenshot the site locally, run vite with root apps/site and set localStorage apds.onboarding.v1 to {"done":true}, or every route redirects to /onboarding.
 - 2026-12-18 claude: never name two files in one folder that differ only by case (VolumeIcon.tsx vs volumeIcon.ts): the Windows runner resolves the wrong one and Deploy fails with MISSING_EXPORT while Linux builds fine. Name logic files differently (volumeLevel.ts).

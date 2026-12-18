@@ -18,4 +18,5 @@ This section replaces every "push to `main`" rule in AGENTS.md (section 3, "Work
 7. Small PRs, one task each: a PR per working piece, not one big PR at the end.
 8. Append-only files (CHANGELOG.md, handoffs/LOG.md, OPEN.md, MEMORY.md) keep merge=union, so rebases do not conflict on them.
 
+- **Always open the PR and merge it, without asking** (Alex, 2026-12-18): when a task is done and checked, open the pull request and merge it yourself once CI is green. Do not stop at a pushed branch and ask "open a PR?". Cloud sessions use `gh api` (REST) for this, since `gh pr` is refused there. The only reasons to stop are a red CI or a red `main`, as in step 5.
 - `npm run sync` is for syncing a branch with `main` only; never use it to push `main`.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18
+
+- Every slider now has an icon, and long labels (like "Réverbération") wrap instead of overlapping the slider; on phones the slider track stays thin.
+  fr: Chaque curseur a maintenant une icône, et les longs libellés (comme « Réverbération ») passent à la ligne au lieu de chevaucher le curseur; sur téléphone, la piste du curseur reste fine.
 - Mini charts (sparklines) show the value on hover, touch or keyboard: a vertical line, a dot on the line and the number.
   fr: Les mini-graphiques affichent la valeur au survol, au toucher ou au clavier : une ligne verticale, un point sur la courbe et le nombre.
 - Hovering a slice of a donut chart dims the other legend entries, and hovering a legend entry highlights its slice.

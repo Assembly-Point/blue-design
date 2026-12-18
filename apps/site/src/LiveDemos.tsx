@@ -9,7 +9,7 @@
  * Pair.tsx, so the layout and the labels stay consistent.
  * Gotcha: the lookalikes are approximations for comparison, not copies of the other library.
  */
-import { Button, Dialog, Dropdown, Input, Slider } from '@blue-design/ui';
+import { Button, Dialog, Dropdown, Input, Slider, VolumeIcon } from '@blue-design/ui';
 import { Copy, Pencil, Plus, Save, Trash2 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useLiveT } from './catalog.live';
@@ -260,6 +260,7 @@ export function LiveDemos() {
         title={t('Site.Live.Slider.Title')}
         blueDesign={
           <Slider
+            icon={<VolumeIcon value={a} />}
             label={t('Site.Live.Slider.Label')}
             value={a}
             onChange={setA}
