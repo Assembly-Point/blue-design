@@ -237,6 +237,14 @@ html.ap-theme-fade[data-skin] *::after {
   --ap-space-6: 1.5rem;
 }
 
+/* SearchBox draws its own clear button, so hide the browser's duplicate one there only.
+   Other search fields have no clear button of their own and keep the native one. */
+input[type="search"][data-search-box]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 /* Scrollbars: standards first (Firefox, Chrome 121+), WebKit pseudo-elements as the detailed layer */
 * {
   scrollbar-width: var(--ap-scrollbar-width);

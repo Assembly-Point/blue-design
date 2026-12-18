@@ -15,6 +15,8 @@
  * Gotcha: because the state comes from the same hook, the search box and sort are shared with
  * the table, and the URL and saved preferences keep working unchanged.
  */
+
+import { SearchBox } from '@blue-design/commands';
 import {
   ArrowDown,
   ArrowUp,
@@ -50,7 +52,7 @@ import {
   selectEverything,
   toggleFocused,
 } from './grid-selection';
-import { cellContent, IconButton, SearchBox } from './table-parts';
+import { cellContent, IconButton } from './table-parts';
 import { type DataTableProps, useDataTable } from './use-data-table';
 
 export interface CardGridProps<T> extends DataTableProps<T> {
@@ -322,7 +324,13 @@ export function CardGrid<T>(props: CardGridProps<T>) {
               }
             }}
           >
-            <SearchBox value={table.query} onChange={table.setQuery} inputRef={searchInput} />
+            <SearchBox
+              value={table.query}
+              onChange={table.setQuery}
+              inputRef={searchInput}
+              placeholder={t('Data.Table.Search.Placeholder')}
+              label={t('Data.Table.Search.Label')}
+            />
           </div>
           <label className="relative flex shrink-0 items-center gap-1 text-xs text-mute max-sm:size-11 max-sm:justify-center max-sm:rounded-blue-design-sm max-sm:border max-sm:border-line max-sm:text-fg max-sm:hover:border-acc">
             <span className="hidden sm:inline">{t('Data.Cards.Sort.Label')}</span>
