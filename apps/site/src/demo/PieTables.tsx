@@ -7,7 +7,7 @@
  * What it does: sort, search, group, column picker and inline edit come from DataTable itself. Prices and
  * quantities are editable, and margins, totals and "still to collect" follow the edits.
  */
-import { type Column, DataTable } from '@blue-design/data';
+import { type Column, DataTable, type TableView, ViewTabs } from '@blue-design/data';
 import { useLocale } from '@blue-design/i18n';
 import { useMemo, useState } from 'react';
 import { L, type Lang } from '../farm/domain';
@@ -121,6 +121,13 @@ function RecipeTable({ lang }: { lang: Lang }) {
     ],
     [t, lang],
   );
+  const views = useMemo<TableView<PieRow>[]>(
+    () => [
+      { id: 'all', label: t('Demo.Data.Views.All'), keep: () => true },
+      { id: 'low-margin', label: t('Demo.Data.Views.LowMargin'), keep: (r) => r.marginPct < 70 },
+    ],
+    [t],
+  );
   const onEdit = (row: PieRow, columnId: string, value: string) => {
     const n = parseAmount(value);
     if (n === null || (columnId !== 'cost' && columnId !== 'price')) return;
@@ -128,17 +135,21 @@ function RecipeTable({ lang }: { lang: Lang }) {
   };
   return (
     <FarmSection id="recipes" title={t('Demo.Data.Recipes.Title')}>
-      <Ds name="DataTable">
-        <DataTable
-          id="bleuet-recipes"
-          rows={rows}
-          columns={columns}
-          rowId={(r) => r.id}
-          onEdit={onEdit}
-          urlSync
-          height={300}
-        />
-      </Ds>
+      <ViewTabs views={views} rows={rows} label={t('Demo.Data.Views.Label')}>
+        {(viewRows) => (
+          <Ds name="DataTable">
+            <DataTable
+              id="bleuet-recipes"
+              rows={viewRows}
+              columns={columns}
+              rowId={(r) => r.id}
+              onEdit={onEdit}
+              urlSync
+              height={300}
+            />
+          </Ds>
+        )}
+      </ViewTabs>
       <dl
         aria-label={t('Demo.Data.Totals.Title')}
         className="m-0 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"
