@@ -4,6 +4,8 @@
   fr: Les barres de l’échéancier sont des boutons : un clic ou la touche Entrée sélectionne la tâche, et une info-bulle affiche son titre, ses dates et son avancement au survol ou au focus clavier.
 - Timeline (Gantt): zoom with the mouse wheel or a pinch around the pointer, zoom in, zoom out and Fit buttons, and drag empty space (or middle button) to pan.
   fr: Échéancier : zoom à la molette ou au pincement autour du pointeur, boutons Zoomer, Dézoomer et Tout afficher, et glisser dans l’espace vide (ou bouton du milieu) pour se déplacer.
+- Node graphs: named workflows in a toolbar (pick, new, duplicate, rename, delete with a confirm step, export and import as JSON), kept in this browser.
+  fr: Graphes de nœuds : flux de travail nommés dans une barre d'outils (choisir, nouveau, dupliquer, renommer, supprimer avec confirmation, exporter et importer en JSON), conservés dans ce navigateur.
 
 - Node graphs: right-click for actions (add, duplicate, delete, insert on a wire, disconnect a pin), and a searchable add-node panel (double-click the canvas or press /).
   fr: Graphes de nœuds : clic droit pour les actions (ajouter, dupliquer, supprimer, insérer sur un fil, détacher une broche), et un panneau de recherche pour ajouter un nœud (double-clic sur le canevas ou touche /).
