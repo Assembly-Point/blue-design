@@ -17,6 +17,7 @@ import {
   redo,
   removeNodes,
   selectInRect,
+  TITLE_K,
   topoOrder,
   undo,
   ungroup,
@@ -96,6 +97,32 @@ describe('graph helpers', () => {
     expect(detailAt(0.3)).toBe('dot');
     expect(detailAt(0.8)).toBe('title');
     expect(detailAt(1.5)).toBe('full');
+  });
+  it('fits a small graph at title zoom or closer on a phone', () => {
+    const small = Array.from({ length: 6 }, (_, i) => ({
+      id: `n${i}`,
+      label: `Node ${i}`,
+      kind: 'process' as const,
+      x: (i % 3) * 300,
+      y: Math.floor(i / 3) * 160,
+      inputs: ['in'],
+      outputs: ['out'],
+    }));
+    const k = fitView(small, 390, 500).k;
+    expect(k).toBeGreaterThanOrEqual(TITLE_K);
+    expect(detailAt(k)).not.toBe('dot');
+  });
+  it('fits a large graph to the viewport, dots included', () => {
+    const big = Array.from({ length: 100 }, (_, i) => ({
+      id: `n${i}`,
+      label: `Node ${i}`,
+      kind: 'process' as const,
+      x: (i % 10) * 400,
+      y: Math.floor(i / 10) * 300,
+      inputs: ['in'],
+      outputs: ['out'],
+    }));
+    expect(detailAt(fitView(big, 390, 500).k)).toBe('dot');
   });
 });
 

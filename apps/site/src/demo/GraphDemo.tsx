@@ -12,6 +12,7 @@ import {
 import { registerKey } from '@apds/core/storage';
 import { useMemo, useState } from 'react';
 import { useSiteT } from '../i18n';
+import { useCanvasHeight } from './canvasHeight';
 import { type SampleKey, sampleGraph } from './graphSample';
 
 /** Raw JSON text of every saved workflow, registered so export-all and delete-all cover it. */
@@ -56,6 +57,7 @@ export function GraphDemo() {
   const fallbackName = () => t('Site.Demo.Page.Graph.Title');
   const [ran, setRan] = useState(false);
   const markRun = () => setRan(true);
+  const height = useCanvasHeight();
   const nameOf = (id?: string) => {
     const node = graph.nodes.find((n) => n.id === id);
     return node ? node.label : '';
@@ -125,7 +127,7 @@ export function GraphDemo() {
         key={currentId ?? 'none'}
         initial={base}
         tone="colored"
-        height={420}
+        height={height}
         inspector
         status={{ load: 'done', dedupe: 'failed', exif: 'running' }}
         onChange={(g) => {
