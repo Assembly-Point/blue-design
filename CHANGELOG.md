@@ -1,5 +1,8 @@
 # Changelog
 
+- The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
+  fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.
+
 - The new page picker offers a chess page: an 8 by 8 board, game tabs and a side panel.
   fr: Le choix de nouvelle page propose une page d’échecs : un plateau 8 × 8, des onglets de partie et un panneau latéral.
 

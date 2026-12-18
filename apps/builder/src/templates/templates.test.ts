@@ -18,12 +18,16 @@ describe('page templates', () => {
     expect(TEMPLATES.map((t) => t.id)).toEqual(['blank', 'code-hosting', 'chess']);
   });
 
-  it('draws the chess board as 64 squares in an 8 by 8 grid', () => {
+  it('draws the chess board as 64 cells in an 8 by 8 grid, with 32 starting pieces', () => {
     const board = all(build('chess').root).find((n) => n.type === 'grid');
     expect(board?.props.columns).toBe(8);
-    const squares = board?.children ?? [];
-    expect(squares).toHaveLength(64);
-    expect(squares.every((c) => c.type === 'square')).toBe(true);
+    const cells = board?.children ?? [];
+    expect(cells).toHaveLength(64);
+    expect(cells.every((c) => c.type === 'box')).toBe(true);
+    const pieces = cells.flatMap((c) => c.children.map((x) => x.props.text));
+    expect(pieces).toHaveLength(32);
+    expect(pieces[0]).toBe('♜');
+    expect(pieces.at(-1)).toBe('♖');
   });
 
   for (const tpl of TEMPLATES) {
