@@ -1,4 +1,4 @@
-import { Button, ChessBoard, type ChessMove } from '@blue-design/ui';
+import { Button, ChessBoard, type ChessMove, MoveList } from '@blue-design/ui';
 import { ArrowUpDown } from 'lucide-react';
 import { useState } from 'react';
 import { useSiteT } from '../i18n';
@@ -27,6 +27,9 @@ const SAMPLES: SamplePosition[] = [
   },
 ];
 
+// The Italian game line from the sample board, in standard algebraic notation.
+const MOVES = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'];
+
 /** The read-only chess board with three sample positions and a flip control. */
 export function ChessBoardDemo() {
   const t = useSiteT();
@@ -53,6 +56,14 @@ export function ChessBoardDemo() {
           </section>
         ))}
       </div>
+      <section className="flex max-w-sm flex-col gap-3">
+        <h2 className="m-0 text-base font-semibold">{t('Site.Demo.Chess.Moves.Title')}</h2>
+        <MoveList
+          moves={MOVES}
+          tookBy={{ white: [], black: [] }}
+          status={t('Site.Demo.Chess.Status.Label')}
+        />
+      </section>
     </div>
   );
 }
