@@ -23,6 +23,7 @@ import {
   defaultPrefs,
   encodeTableUrl,
   filterRows,
+  type GroupMode,
   moveColumn,
   nextSort,
   reconcilePrefs,
@@ -37,6 +38,8 @@ export interface DataTableProps<T> {
   columns: readonly Column<T>[];
   rowId: (row: T) => string;
   groupBy?: (row: T) => string;
+  /** Groupings the user can pick from the toolbar. The first one is the default; "none" is always offered. */
+  groupModes?: readonly GroupMode<T>[];
   onEdit?: (row: T, columnId: string, value: string) => void;
   /** Mirror sort, search and filters into the page URL. Default true. */
   urlSync?: boolean;
@@ -64,7 +67,7 @@ function loadPrefs<T>(id: string, cols: readonly Column<T>[]): ColumnPrefs {
 }
 
 export function useDataTable<T>(props: DataTableProps<T>) {
-  const { id, rows, columns, groupBy, urlSync = true } = props;
+  const { id, rows, columns, groupBy: fixedGroupBy, groupModes = [], urlSync = true } = props;
   const [prefs, setPrefs] = useState(() => loadPrefs(id, columns));
   const initial = useMemo(
     () =>
@@ -77,6 +80,9 @@ export function useDataTable<T>(props: DataTableProps<T>) {
   const [query, setQuery] = useState(initial.query);
   const [filters, setFilters] = useState<Record<string, string>>(initial.filters);
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
+  const [groupId, setGroupId] = useState<string>(groupModes[0]?.id ?? 'fixed');
+  const groupMode = groupModes.find((m) => m.id === groupId);
+  const groupBy = groupMode?.key ?? (groupId === 'none' ? undefined : fixedGroupBy);
 
   useEffect(() => {
     // Quota or private mode: the layout stays for this session only.
@@ -111,8 +117,8 @@ export function useDataTable<T>(props: DataTableProps<T>) {
     [rows, columns, query, filters, sort],
   );
   const display = useMemo(
-    () => buildDisplay(processed, groupBy, collapsed),
-    [processed, groupBy, collapsed],
+    () => buildDisplay(processed, groupBy, collapsed, groupMode?.order),
+    [processed, groupBy, collapsed, groupMode?.order],
   );
 
   const toggleSort = useCallback((col: string) => setSort((s) => nextSort(s, col)), []);
@@ -158,6 +164,9 @@ export function useDataTable<T>(props: DataTableProps<T>) {
     query,
     filters,
     collapsed,
+    groupModes,
+    groupId,
+    setGroupId,
     toggleSort,
     setQuery,
     setFilter,
