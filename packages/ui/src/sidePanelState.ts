@@ -30,8 +30,10 @@ export interface PanelState {
   /** Width in px. */
   width: number;
   collapsed: boolean;
-  /** Ids of sections folded shut. */
+  /** Ids of sections folded shut (panels that start open). */
   closed: string[];
+  /** Ids of sections unfolded (panels that start folded, see `defaultClosed`). */
+  opened: string[];
   /** Ids hidden by the person. */
   hidden: string[];
   /** Sibling order, keyed by parent id ('' for the root). */
@@ -52,6 +54,7 @@ const EMPTY: PanelState = {
   width: PANEL_LIMITS.default,
   collapsed: false,
   closed: [],
+  opened: [],
   hidden: [],
   order: {},
 };
@@ -66,6 +69,7 @@ function load(id: string): PanelState {
       width: clampWidth(Number(raw.width) || PANEL_LIMITS.default),
       collapsed: !!raw.collapsed,
       closed: Array.isArray(raw.closed) ? raw.closed : [],
+      opened: Array.isArray(raw.opened) ? raw.opened : [],
       hidden: Array.isArray(raw.hidden) ? raw.hidden : [],
       order: raw.order && typeof raw.order === 'object' ? raw.order : {},
     };

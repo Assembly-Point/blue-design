@@ -37,7 +37,7 @@ import { Status } from './Status';
 import { Tests } from './TestsPage';
 import { Urls } from './Urls';
 
-const SECTION_IDS = ['design', 'layers', 'reference', 'project', 'help', 'settings'];
+const SECTION_IDS = ['components', 'screens', 'docs', 'project'];
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });
 

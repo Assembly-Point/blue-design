@@ -4,9 +4,11 @@
  * Where it lives: apps/site/src. Read by Layout (menus), NotFound (guesses) and the command palette.
  * Problem: the same pages appear in several menus. If each menu kept its own list, they would drift
  * apart and some pages would go missing from one of them.
- * What it does: NAV is the flat list of pages with their labels and paths. navTree builds the nested
- * sections and sub-sections for the side panel from that same list, translating each label.
+ * What it does: NAV is the flat list of pages with their labels and paths. navTree builds the side
+ * panel from that same list: Components (small things), Screens (big demos), Docs (wiki and guides,
+ * kept apart) and Project (the rest). Every section starts folded.
  * Gotcha: add a page to NAV, not to a menu. Every menu then picks it up, including the 404 page.
+ * Section ids are listed in router.tsx (SECTION_IDS): add a new top section there too.
  */
 import type { SidePanelNode } from '@blue-design/ui';
 import {
@@ -16,12 +18,12 @@ import {
   Code2,
   FlaskConical,
   FolderTree,
-  Heart,
   History as HistoryIcon,
   Info,
   LayoutTemplate,
   ListChecks,
   Mic,
+  Monitor,
   Newspaper,
   Palette,
   Scale,
@@ -66,7 +68,7 @@ const leaf = (t: (key: string) => string, to: (typeof NAV)[number]['to']): SideP
   };
 };
 
-/** The side panel: sections and sub sections over the same pages as NAV. */
+/** The side panel: four sections over the same pages as NAV, plus the demo pages. */
 export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanelNode[] {
   const tr = t as unknown as (key: string) => string;
   const leafT = (to: (typeof NAV)[number]['to']) => leaf(tr, to);
@@ -90,31 +92,29 @@ export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanel
     icon: <Icon className="size-4 shrink-0" aria-hidden />,
   });
   return [
-    folder('design', tr('Site.Nav.Design.Label'), Sparkles, [
-      folder('layers', tr('Site.Nav.Layers.Label'), Heart, [
-        leafT('/elements'),
-        leafT('/components'),
-      ]),
+    // Small things: the elements and components a builder reaches for.
+    folder('components', tr('Site.Nav.Components.Label'), Square, [
+      leafT('/elements'),
+      leafT('/components'),
       leafT('/particles'),
       folder('audio', tr('Site.Page.Audio.Title'), Volume2, [
         leafT('/audio'),
         leafT('/audio/microphone'),
       ]),
+    ]),
+    // Big demos: each one is a whole screen of the framework working together.
+    folder('screens', tr('Site.Nav.Screens.Label'), Monitor, [
       // A separate app: the side panel links it with a plain anchor (see Layout renderLink).
       page('/design/builder/', tr('Site.Nav.Builder.Label'), LayoutTemplate),
+      ...DEMO_PAGES.filter((p) => p.slug).map((p) => ({
+        id: `demo:${p.slug}`,
+        label: tr(p.key),
+        href: demoHref(p),
+        icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
+      })),
     ]),
-    folder('reference', tr('Site.Nav.Reference.Label'), FolderTree, [
-      leafT('/urls'),
-      leafT('/comparisons'),
-    ]),
-    folder('project', tr('Site.Nav.Project.Label'), ListChecks, [
-      leafT('/roadmap'),
-      leafT('/status'),
-      leafT('/history'),
-      page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
-      page('/automations', tr('Site.Palette.Automations.Title'), Zap),
-    ]),
-    folder('help', tr('Site.Nav.Help.Label'), BookOpen, [
+    // Documentation, kept apart from the demos: the wiki explains how things work and how to use them.
+    folder('docs', tr('Site.Nav.Docs.Label'), BookOpen, [
       {
         // Wiki keeps its own page (href) and unfolds into one entry per wiki topic.
         ...leafT('/wiki'),
@@ -127,6 +127,16 @@ export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanel
       },
       leafT('/docs'),
       leafT('/blog'),
+    ]),
+    // The project around the framework: status, planning, references and settings.
+    folder('project', tr('Site.Nav.Project.Label'), ListChecks, [
+      leafT('/roadmap'),
+      leafT('/status'),
+      leafT('/history'),
+      leafT('/urls'),
+      leafT('/comparisons'),
+      page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
+      page('/automations', tr('Site.Palette.Automations.Title'), Zap),
       {
         ...folder('about', tr('Site.Page.About.Title'), Info, [
           page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
@@ -140,19 +150,5 @@ export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanel
         page('/settings/audio', tr('Site.Palette.Audio.Title'), Volume2),
       ]),
     ]),
-    {
-      ...folder(
-        'demo',
-        tr('Site.Demo.Label'),
-        FlaskConical,
-        DEMO_PAGES.filter((p) => p.slug).map((p) => ({
-          id: `demo:${p.slug || 'components'}`,
-          label: tr(p.key),
-          href: demoHref(p),
-          icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
-        })),
-      ),
-      href: '/demo',
-    },
   ];
 }

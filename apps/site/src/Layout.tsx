@@ -190,6 +190,7 @@ export function Layout() {
         navId="site-nav"
         navRef={drawer}
         ariaLabel={t('Site.Menu.Label')}
+        defaultClosed
         nodes={tree}
         labels={{
           collapse: t('Site.Panel.Collapse.Label'),

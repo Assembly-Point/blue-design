@@ -66,6 +66,8 @@ export interface SidePanelProps {
   navRef?: Ref<HTMLElement>;
   /** Extra classes for the phone drawer (position, slide); desktop sizing is built in. */
   className?: string;
+  /** Sections start folded until the person opens them. Default: they start open. */
+  defaultClosed?: boolean;
 }
 
 const useWide = () => {
@@ -104,6 +106,7 @@ export function SidePanel({
   navId,
   navRef,
   className,
+  defaultClosed = false,
 }: SidePanelProps) {
   const L = { ...EN, ...labels };
   const { state, patch, reset } = usePanelState(id);
@@ -116,10 +119,13 @@ export function SidePanel({
 
   const setOrder = (parent: string, ids: string[]) =>
     patch((s) => ({ order: { ...s.order, [parent]: ids } }));
-  const toggle = (list: 'closed' | 'hidden', nid: string) =>
+  const toggle = (list: 'closed' | 'opened' | 'hidden', nid: string) =>
     patch((s) => ({
       [list]: s[list].includes(nid) ? s[list].filter((x) => x !== nid) : [...s[list], nid],
     }));
+  const isOpen = (nid: string) =>
+    defaultClosed ? state.opened.includes(nid) : !state.closed.includes(nid);
+  const toggleSection = (nid: string) => toggle(defaultClosed ? 'opened' : 'closed', nid);
 
   const leaf = (n: SidePanelNode, extra = '', bare = false) => {
     const cls = cn(bare ? rowBare : row, extra);
@@ -185,7 +191,7 @@ export function SidePanel({
     return shown.map((n) => {
       const isHidden = state.hidden.includes(n.id);
       const section = !!n.children;
-      const open = !state.closed.includes(n.id);
+      const open = isOpen(n.id);
       const wrap = cn(
         'flex min-w-0 items-center gap-0.5 rounded-blue-design-sm transition-colors',
         isHidden && 'opacity-50',
@@ -235,7 +241,7 @@ export function SidePanel({
                     className="min-w-0 flex-1"
                     role="presentation"
                     onClickCapture={() => {
-                      if (!open) toggle('closed', n.id);
+                      if (!open) toggleSection(n.id);
                     }}
                   >
                     {leaf(n, depth === 0 && !rail ? 'font-semibold' : '', !rail)}
@@ -246,7 +252,7 @@ export function SidePanel({
                       className={cn(tool, 'size-7')}
                       aria-expanded={open}
                       aria-label={n.label}
-                      onClick={() => toggle('closed', n.id)}
+                      onClick={() => toggleSection(n.id)}
                     >
                       {open ? (
                         <ChevronDown className="size-4" aria-hidden />
@@ -268,11 +274,9 @@ export function SidePanel({
                   )}
                   onClick={() => {
                     if (rail) {
-                      patch((s) => ({
-                        collapsed: false,
-                        closed: s.closed.filter((x) => x !== n.id),
-                      }));
-                    } else toggle('closed', n.id);
+                      patch({ collapsed: false });
+                      if (!open) toggleSection(n.id);
+                    } else toggleSection(n.id);
                   }}
                 >
                   {n.icon}

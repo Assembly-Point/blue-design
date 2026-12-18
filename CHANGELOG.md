@@ -1,5 +1,7 @@
 # Changelog
 
+- The side panel starts folded and splits into Components, Screens, Documentation and Project. Each package on the Components page has a Documentation popup.
+  fr: Le panneau latéral démarre replié et se divise en Composants, Écrans, Documentation et Projet. Chaque paquet de la page Composants a une fenêtre de documentation.
 - Photo and card grids show a result count, a compact or comfortable density toggle, and a "Group similar" toggle that puts similar cards under one collapsible header with their count.
   fr: Les grilles de cartes affichent maintenant le nombre de résultats, un bouton de densité compact ou confortable, et « Grouper les similaires » qui regroupe les cartes semblables sous un en-tête repliable avec leur nombre.
 
