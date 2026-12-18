@@ -3,52 +3,47 @@
  *
  * Where it lives: apps/site/src, loaded by index.html. The site is the front door of APDS: the
  * wiki, the roadmap, the status page and the design system's documentation all start here.
- * Problem: the wiki must start every shared service in a fixed order (adaptive performance,
- * feedback, particles, translations, data fetching, routing) so the first page is right.
- * What it does: starts the adaptive module, connects it to feedback and particles, provides the
- * translations (I18nProvider) and the query client, then mounts the router.
- * Gotcha: keep the adaptive services before the first render, so the first frame already uses the right quality.
+ * Problem: the app bundle is large, and a blank page while it downloads looks broken.
+ * What it does: paints the SplashScreen at once with the loading steps, then loads boot.tsx (every
+ * service and the router) and lets it replace the splash. If the chunk fails to load, the splash
+ * shows the failure and a reload button.
+ * Gotcha: import nothing heavy here. Anything imported statically is in the bundle that must load
+ * before the splash can paint; the app goes in boot.tsx.
  */
 import '@apds/adaptive/adaptive.css';
-import {
-  connectAdaptiveToFeedback,
-  connectAdaptiveToParticles,
-  startAdaptive,
-} from '@apds/adaptive';
-import { startAutomations } from '@apds/automations';
-import { I18nProvider } from '@apds/i18n';
-import { setUpdateWaiting } from '@apds/shell';
-import { setParticleQuality } from '@apds/ui';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RouterProvider } from '@tanstack/react-router';
-import { StrictMode } from 'react';
+import { detectBrowserLocale, translate } from '@apds/i18n';
+import { SplashScreen } from '@apds/ui';
 import { createRoot } from 'react-dom/client';
-import { installConsoleBuffer } from './debugLog';
-import { router } from './router';
-import { startShowIds } from './showIds';
-import { registerServiceWorker } from './sw-register';
-import { ShortcutSyncMount } from './useShortcutSync';
+import { bootMessages } from './boot.i18n';
+import { type BootPhase, bootSteps } from './bootSteps';
 import './styles.css';
 
-installConsoleBuffer(console);
-startShowIds();
-startAdaptive();
-startAutomations();
-connectAdaptiveToFeedback();
-connectAdaptiveToParticles(setParticleQuality);
-registerServiceWorker(setUpdateWaiting);
-const queryClient = new QueryClient();
+const el = document.getElementById('root');
+if (el) {
+  const root = createRoot(el);
+  const locale = detectBrowserLocale();
+  const t = (key: keyof typeof bootMessages.fr) => translate(bootMessages, locale, key);
+  const show = (phase: BootPhase) =>
+    root.render(
+      <SplashScreen
+        className="site-boot"
+        title="APDS"
+        status={phase === 'failed' ? t('Site.Boot.Failed.Status') : t('Site.Boot.Status')}
+        steps={bootSteps(phase, { code: t('Site.Boot.Code.Step'), page: t('Site.Boot.Page.Step') })}
+        slowLabel={t('Site.Boot.Slow.Text')}
+        retryLabel={t('Site.Boot.Reload.Action')}
+        onRetry={() => window.location.reload()}
+      />,
+    );
 
-const root = document.getElementById('root');
-if (root) {
-  createRoot(root).render(
-    <StrictMode>
-      <I18nProvider>
-        <QueryClientProvider client={queryClient}>
-          <ShortcutSyncMount />
-          <RouterProvider router={router} />
-        </QueryClientProvider>
-      </I18nProvider>
-    </StrictMode>,
-  );
+  show('code');
+  import('./boot')
+    .then(({ startApp }) => {
+      show('page');
+      startApp(root);
+    })
+    .catch((error: unknown) => {
+      console.error(error);
+      show('failed');
+    });
 }

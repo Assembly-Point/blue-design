@@ -15,3 +15,14 @@ body {
   font-size: 0.9375rem;
   line-height: 1.55;
 }
+
+/* The boot splash fades in after a short wait, so a fast load never flashes a loader. */
+.site-boot {
+  animation: site-boot-in 0.25s ease 0.2s both;
+}
+
+@keyframes site-boot-in {
+  from {
+    opacity: 0;
+  }
+}

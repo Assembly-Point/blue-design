@@ -1,5 +1,8 @@
 # Changelog
 
+- The site shows the splash screen while it loads, with the loading steps and a reload button if the start fails.
+  fr: Le site affiche l’écran de démarrage pendant son chargement, avec les étapes et un bouton de rechargement si le démarrage échoue.
+
 - On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.
   fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.
 
