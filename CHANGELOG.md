@@ -1,8 +1,13 @@
 # Changelog
 
+- On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.
+  fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.
+
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
   fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.
 
+- Data tables get a "Group by" picker (none, or any grouping the app offers): pick a grouping and the rows regroup at once, dates newest first.
+  fr: Les tableaux de données ont un sélecteur « Regrouper par » (aucun regroupement, ou tout regroupement proposé par l’application) : le choix regroupe aussitôt les lignes, les dates les plus récentes en premier.
 - Enlarged images open in a lightbox with zoom: mouse wheel, double click, pinch and drag, + - 0 and arrow keys, Escape to close.
   fr: Les images agrandies s’ouvrent dans une visionneuse avec zoom : molette, double-clic, pincement et glissement, touches + - 0 et flèches, Échap pour fermer.
 - The footer no longer covers the bottom of pages on phones: the last content scrolls fully above it and the bottom bar.
@@ -63,6 +68,9 @@
   fr: Chaque page a maintenant son propre aperÃ§u de lien (titre, description, adresse, carte 1200 x 630 et manifeste web installable), pour qu'un lien collÃ© affiche la bonne carte. Les rÃ©fÃ©rences Ã  Philosophie, SystÃ¨mes et Vetos sont retirÃ©es.
 
 ## 2026-12-17
+
+- Calendar: arrows, PageUp and PageDown, Home and Enter move and open items, a visible focus ring, and a dialog with the item title and date. Demo added to the Data page.
+  fr: Calendrier : flèches, PageUp et PageDown, Début et Entrée pour naviguer et ouvrir un élément, anneau de focus visible, et une boîte de dialogue avec le titre et la date. Démo ajoutée à la page Données.
 
 - Screen readers and contrast: the charts, the navigation tabs, the search button, the GitHub demo file tree and the builder footer are now labelled and readable, checked by axe on every page, in light and dark, on phone and desktop.
   fr: Lecteurs d’écran et contraste : les graphiques, les onglets de navigation, le bouton de recherche, l’arbre de fichiers de la démo GitHub et le pied de page du bâtisseur sont maintenant étiquetés et lisibles, vérifiés avec axe sur chaque page, en clair et en sombre, sur téléphone et ordinateur.

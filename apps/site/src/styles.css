@@ -8,6 +8,7 @@
 @source "../../../packages/audio/src";
 @source "../../../packages/tokens/src";
 @source "../../../packages/data/src";
+@source "../../../packages/charts/src";
 
 body {
   margin: 0;

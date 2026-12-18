@@ -93,6 +93,39 @@ export function monthGrid(year: number, month: number, weekStart = 1): Date[][] 
   return weeks;
 }
 
+/** Add months, keeping the day of month and clamping it to the last day of the target month. */
+export function addMonths(d: Date, n: number): Date {
+  const first = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const lastDay = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  return new Date(first.getFullYear(), first.getMonth(), Math.min(d.getDate(), lastDay));
+}
+
+const ARROW_DAYS: Record<string, number> = {
+  ArrowLeft: -1,
+  ArrowRight: 1,
+  ArrowUp: -7,
+  ArrowDown: 7,
+};
+
+/**
+ * Date that focus moves to for a calendar key, or null when the key is not a calendar key.
+ * Arrows move one day (left/right) or one week (up/down). PageUp/PageDown move one month in month
+ * mode and one week in week mode. Home goes to today.
+ */
+export function keyboardTargetDate(
+  current: Date,
+  key: string,
+  mode: 'month' | 'week',
+  today: Date,
+): Date | null {
+  const days = ARROW_DAYS[key];
+  if (days !== undefined) return addDays(current, days);
+  if (key === 'PageUp') return mode === 'month' ? addMonths(current, -1) : addDays(current, -7);
+  if (key === 'PageDown') return mode === 'month' ? addMonths(current, 1) : addDays(current, 7);
+  if (key === 'Home') return new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return null;
+}
+
 export function itemsByDay(items: readonly BoardItem[]): Map<string, BoardItem[]> {
   const map = new Map<string, BoardItem[]>();
   for (const it of items) {

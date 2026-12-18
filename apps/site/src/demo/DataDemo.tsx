@@ -1,8 +1,10 @@
 import { localAdapter, registerKey } from '@apds/core/storage';
 import {
   type BoardItem,
+  Calendar,
   CardGrid,
   type Column,
+  DataTable,
   Documents,
   Gantt,
   JobQueue,
@@ -11,6 +13,7 @@ import {
   Queue,
   type QueueItem,
 } from '@apds/data';
+import { useLocale } from '@apds/i18n';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -31,8 +34,25 @@ interface PhotoRow {
 }
 
 /** Sample data for the timeline, the mind map, the photo cards and one autosaved document. */
+type TaskStatus = 'todo' | 'doing' | 'done';
+interface TaskRow {
+  id: string;
+  title: string;
+  status: TaskStatus;
+  owner: string;
+  estimate: number;
+}
+const TASK_STATUSES: TaskStatus[] = ['todo', 'doing', 'done'];
+const TASK_STATUS_KEYS = {
+  todo: 'Demo.Data.Table.Status.Todo',
+  doing: 'Demo.Data.Table.Status.Doing',
+  done: 'Demo.Data.Table.Status.Done',
+} as const;
+const TASK_OWNERS = ['Alex', 'Sam', 'Noor', 'Wren'];
+
 export function DataDemo() {
   const t = useDemosT();
+  const { locale } = useLocale();
 
   const tasks = useMemo(
     () => [
@@ -94,6 +114,45 @@ export function DataDemo() {
     { id: 'export', title: t('Demo.Data.Queue.Item.Export'), column: 'done', tone: 'bad' },
     { id: 'index', title: t('Demo.Data.Queue.Item.Index'), column: 'todo' },
   ]);
+  const tableRows = useMemo<TaskRow[]>(
+    () =>
+      Array.from({ length: 36 }, (_, i) => ({
+        id: `task-${i + 1}`,
+        title: t('Demo.Data.Table.Row.Title', { n: i + 1 }),
+        status: TASK_STATUSES[i % 3] ?? 'todo',
+        owner: TASK_OWNERS[i % TASK_OWNERS.length] ?? 'Alex',
+        estimate: ((i * 7) % 13) + 1,
+      })),
+    [t],
+  );
+  const tableColumns = useMemo<Column<TaskRow>[]>(
+    () => [
+      { id: 'title', header: t('Demo.Data.Table.Col.Task'), accessor: (r) => r.title },
+      {
+        id: 'status',
+        header: t('Demo.Data.Table.Col.Status'),
+        accessor: (r) => t(TASK_STATUS_KEYS[r.status]),
+      },
+      { id: 'owner', header: t('Demo.Data.Table.Col.Owner'), accessor: (r) => r.owner },
+      {
+        id: 'estimate',
+        header: t('Demo.Data.Table.Col.Estimate'),
+        accessor: (r) => String(r.estimate),
+      },
+    ],
+    [t],
+  );
+  const tableGroups = useMemo(
+    () => [
+      {
+        id: 'status',
+        label: t('Demo.Data.Table.Col.Status'),
+        key: (r: TaskRow) => t(TASK_STATUS_KEYS[r.status]),
+      },
+      { id: 'owner', label: t('Demo.Data.Table.Col.Owner'), key: (r: TaskRow) => r.owner },
+    ],
+    [t],
+  );
 
   const nodes = useMemo(
     () => [
@@ -144,6 +203,17 @@ export function DataDemo() {
     [t],
   );
 
+  const calendarItems = useMemo<BoardItem[]>(
+    () =>
+      tasks.map((task) => ({
+        id: task.id,
+        title: task.title,
+        date: task.start,
+        tone: task.tone,
+      })),
+    [tasks],
+  );
+
   const photoColumns = useMemo<Column<PhotoRow>[]>(
     () => [
       { id: 'title', header: t('Demo.Data.Photos.Col.Title'), accessor: (r) => r.title },
@@ -178,6 +248,10 @@ export function DataDemo() {
             empty: t('Demo.Data.Timeline.Empty'),
           }}
         />
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Calendar.Title')}</h2>
+        <Calendar items={calendarItems} initial="2026-12-17" locale={locale} />
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Queue.Title')}</h2>
@@ -221,6 +295,18 @@ export function DataDemo() {
             )
           }
           rate={12.5}
+        />
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Table.Title')}</h2>
+        <DataTable
+          id="demo-group-by"
+          rows={tableRows}
+          columns={tableColumns}
+          rowId={(r) => r.id}
+          groupModes={tableGroups}
+          urlSync={false}
+          height={320}
         />
       </section>
       <section className="flex flex-col gap-2">
