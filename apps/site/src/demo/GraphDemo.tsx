@@ -14,7 +14,7 @@ import {
 } from '@blue-design/charts';
 import { registerKey } from '@blue-design/core/storage';
 import { SplitPane } from '@blue-design/ui';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Ds } from '../farm/xray';
 import { useCanvasHeight } from './canvasHeight';
 import { useFieldT } from './catalog.field';
@@ -42,9 +42,7 @@ const RUN_STATUS: Record<string, NodeRunStatus> = {
 const RUN_MS: Record<string, number> = { pump: 420, orders: 12, filter: 1310 };
 
 /** Dock height under the canvas, in px, before the user drags the divider. */
-const DOCK_PX = 300;
-/** Smallest canvas under the dock split, in px. */
-const MIN_CANVAS_PX = 240;
+const DOCK_PX = 220;
 
 const DOCK_TABS: PanelTab[] = ['problems', 'execution', 'logs', 'history'];
 
@@ -118,9 +116,8 @@ export function GraphDemo() {
     [stress, t],
   );
   const markRun = () => setRan(true);
-  const cardRef = useRef<HTMLDivElement>(null);
-  // The canvas gets what is left of the screen after the dock, so the dock stays in view.
-  const height = Math.max(MIN_CANVAS_PX, useCanvasHeight(cardRef) - DOCK_PX);
+  // The canvas keeps 60 percent of the window height; the dock sits under it.
+  const height = useCanvasHeight();
   return (
     <div className="flex max-w-5xl flex-col gap-5">
       <h1 className="m-0 text-3xl font-bold">{t('Demo.Orchard.Title')}</h1>
@@ -198,10 +195,7 @@ export function GraphDemo() {
           ))}
         </select>
       </label>
-      <div
-        ref={cardRef}
-        className="flex flex-col overflow-hidden rounded-blue-design border border-line"
-      >
+      <div className="flex flex-col overflow-hidden rounded-blue-design border border-line">
         <div style={{ height: height + DOCK_PX }}>
           <SplitPane
             id="graph-dock"
