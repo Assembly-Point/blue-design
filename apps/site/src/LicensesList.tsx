@@ -10,6 +10,7 @@
  * DataTable, whose rows are a fixed 36 px and would crop them. The sort itself reuses sortRows.
  */
 import { type Column, type SortState, sortRows } from '@blue-design/data';
+import { SkeletonTable } from '@blue-design/ui';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { useState } from 'react';
@@ -66,7 +67,8 @@ export function LicensesList() {
     retry: false,
   });
 
-  if (q.isPending) return <p className="text-mute">{t('Site.About.Licenses.Loading')}</p>;
+  if (q.isPending)
+    return <SkeletonTable rows={6} columns={3} label={t('Site.About.Licenses.Loading')} />;
   if (q.isError || !q.data) return <p className="text-mute">{t('Site.About.Licenses.Missing')}</p>;
 
   const { packages, generated } = q.data;
