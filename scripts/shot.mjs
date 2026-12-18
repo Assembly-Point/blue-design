@@ -106,7 +106,12 @@ if (args.includes('--scroll-bottom'))
 // --el "css": screenshot only that element (after --scroll-to), padded by nothing.
 for (const target of all('scroll-to')) {
   const byText = page.getByText(target, { exact: false }).first();
-  const loc = (await page.locator(target).count().catch(() => 0)) ? page.locator(target).first() : byText;
+  const loc = (await page
+    .locator(target)
+    .count()
+    .catch(() => 0))
+    ? page.locator(target).first()
+    : byText;
   await loc
     .scrollIntoViewIfNeeded({ timeout: 5000 })
     .catch(() => errors.push(`scroll-to failed: ${target}`));

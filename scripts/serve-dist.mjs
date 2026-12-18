@@ -1,8 +1,9 @@
 // Static server for a built APDS dist: node scripts/serve-dist.mjs <dist dir> <port>
 // Serves files, directory index.html, and falls back to /design/index.html (SPA) for unknown paths.
 // Replaces `npx serve dist`, which lists directories and fails under background exec.
-import { createServer } from 'node:http';
+
 import { existsSync, readFileSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
 import path from 'node:path';
 
 const [dir = 'dist', port = '5400'] = process.argv.slice(2);
