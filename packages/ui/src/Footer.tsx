@@ -56,10 +56,10 @@ const LABELS: Record<Lang, Record<FooterKey, string>> = {
     connection: 'Connection',
   },
   fr: {
-    ok: 'Tout fonctionne',
-    degraded: 'Fonctionne en partie',
-    down: 'Ne répond pas',
-    offline: 'Vous êtes hors ligne',
+    ok: 'Tout fonctionne',
+    degraded: 'Fonctionne en partie',
+    down: 'Ne répond pas',
+    offline: 'Vous êtes hors ligne',
     checking: 'Vérification',
     version: 'Version',
     built: 'Compilé',
@@ -69,7 +69,7 @@ const LABELS: Record<Lang, Record<FooterKey, string>> = {
     hide: 'Masquer les détails',
     checks: 'Vérifications',
     partOk: 'Fonctionne',
-    partDown: 'En panne',
+    partDown: 'En panne',
     connection: 'Connexion',
   },
 };
