@@ -209,8 +209,11 @@ export function NodeToolbar({
   onRunNode,
   onStop,
   status,
+  leading,
 }: {
   readOnly?: boolean;
+  /** Menu triggers (File, Edit) that share this one row, before the run and history buttons. */
+  leading?: ReactNode;
   canUndo: boolean;
   canRedo: boolean;
   onUndo: () => void;
@@ -247,6 +250,8 @@ export function NodeToolbar({
       role="toolbar"
       aria-label={t('Charts.NodeEditor.Toolbar.Label')}
     >
+      {leading}
+      {leading && <span aria-hidden="true" className="mx-1 h-5 w-px bg-[var(--ap-border)]" />}
       {onRun && button(t('Charts.NodeEditor.Toolbar.Run.Label'), <Play size={15} />, onRun)}
       {onRunNode &&
         button(t('Charts.NodeEditor.Toolbar.RunNode.Label'), <StepForward size={15} />, onRunNode)}

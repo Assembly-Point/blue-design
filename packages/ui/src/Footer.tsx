@@ -346,7 +346,7 @@ export function Footer({
         <Chip icon={<GitCommitHorizontal size={13} />} title={t.commit} className="max-sm:hidden">
           {commitUrl ? (
             <a
-              className="font-mono hover:text-[var(--ap-accent)]"
+              className="inline-flex items-center font-mono hover:text-[var(--ap-accent)]"
               href={`${commitUrl}${sha}`}
               target="_blank"
               rel="noreferrer noopener"
@@ -370,10 +370,10 @@ export function Footer({
         />
         {statusHref ? (
           <a
-            className="truncate hover:text-[var(--ap-accent)] max-sm:min-h-0! max-sm:leading-6"
+            className="inline-flex min-w-0 items-center hover:text-[var(--ap-accent)] max-sm:min-h-0!"
             href={statusHref}
           >
-            {statusText}
+            <span className="truncate max-sm:leading-6">{statusText}</span>
           </a>
         ) : (
           <span className="truncate max-sm:leading-6">{statusText}</span>
@@ -381,7 +381,11 @@ export function Footer({
       </span>
       <span className="ml-auto flex shrink-0 flex-nowrap items-center gap-x-4 gap-y-2 sm:flex-wrap">
         {links?.map((l) => (
-          <a key={l.href} className="hover:text-[var(--ap-accent)] max-sm:hidden" href={l.href}>
+          <a
+            key={l.href}
+            className="inline-flex items-center hover:text-[var(--ap-accent)] max-sm:hidden"
+            href={l.href}
+          >
             {l.label}
           </a>
         ))}

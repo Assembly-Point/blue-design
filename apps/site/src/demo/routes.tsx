@@ -32,6 +32,12 @@ export function demoRoutes(root: AnyRoute) {
       lazyRouteComponent(() => import('./CameraDemo').then((m) => ({ default: m.CameraDemo }))),
     ),
     lazy(
+      '/demo/chess-board',
+      lazyRouteComponent(() =>
+        import('./ChessBoardDemo').then((m) => ({ default: m.ChessBoardDemo })),
+      ),
+    ),
+    lazy(
       '/demo/pager',
       lazyRouteComponent(() => import('./PagerDemo').then((m) => ({ default: m.PagerDemo }))),
     ),
