@@ -10,10 +10,14 @@
   fr: Le choix de nouvelle page propose une page Card Studio : une liste de modèles, un aperçu et des champs de largeur, hauteur, profondeur et angle en millimètres.
 - The volume sliders and mute buttons show a speaker that follows the level, from muted to three sound lines.
   fr: Les curseurs de volume et les boutons muet affichent un haut-parleur qui suit le niveau, de muet à trois lignes de son.
+- Audio page: every sound (open, close, success, error, bounce, notify:success) is now a pad in the Table de sons, and the pads are square.
+  fr: Page Audio : tous les sons (open, close, success, error, bounce, notify:success) sont maintenant des tampons dans la Table de sons, et les tampons sont carrés.
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
 - Buttons, tabs and menu triggers keep their label and icon on one line instead of wrapping.
   fr: Les boutons, onglets et déclencheurs de menu gardent leur libellé et leur icône sur une seule ligne au lieu de passer à la ligne.
+- Right-clicking anywhere in the app now opens a menu with the usual commands (copy, paste, open link, save image, print), grouped under small titles like in Card Studio. Shift + right-click still shows the browser menu.
+  fr: Un clic droit n’importe où dans l’application ouvre maintenant un menu avec les commandes habituelles (copier, coller, ouvrir le lien, enregistrer l’image, imprimer), regroupées sous de petits titres comme dans Card Studio. Maj + clic droit affiche toujours le menu du navigateur.
 
 - The chess page highlights only the moves the rules allow for a selected piece.
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
