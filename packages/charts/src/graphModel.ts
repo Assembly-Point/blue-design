@@ -60,6 +60,13 @@ export const typesMatch = (out: string, input: string) =>
   out === input || out === 'any' || input === 'any';
 
 export const NODE_W = 150;
+/** Title start inside a card, right inset, and average glyph advance, in screen px at 12 px. */
+const TITLE_X = 30;
+const TITLE_INSET = 8;
+const TITLE_CHAR_PX = 6.5;
+/** Card width in graph units: at least NODE_W, wide enough for the whole label at the fit zoom (TITLE_K). */
+export const nodeWidth = (label: string) =>
+  Math.max(NODE_W, Math.ceil(TITLE_X + TITLE_INSET + (label.length * TITLE_CHAR_PX) / TITLE_K));
 export const HEAD = 26;
 const ROW = 18;
 /** Body strip under the pins: preview text on top, status badge below. */
@@ -70,7 +77,10 @@ export const nodeHeight = (n: GNode) =>
 
 /** World position of a pin's connection point. */
 export function pinPos(n: GNode, side: 'in' | 'out', pin: number) {
-  return { x: n.x + (side === 'out' ? NODE_W : 0), y: n.y + HEAD + pin * ROW + ROW / 2 };
+  return {
+    x: n.x + (side === 'out' ? nodeWidth(n.label) : 0),
+    y: n.y + HEAD + pin * ROW + ROW / 2,
+  };
 }
 
 /** True when adding an edge from `fromNode` to `toNode` would close a loop. */
@@ -303,7 +313,7 @@ export function bounds(nodes: GNode[]) {
   if (nodes.length === 0) return { x: 0, y: 0, w: 1, h: 1 };
   const x0 = Math.min(...nodes.map((n) => n.x));
   const y0 = Math.min(...nodes.map((n) => n.y));
-  const x1 = Math.max(...nodes.map((n) => n.x + NODE_W));
+  const x1 = Math.max(...nodes.map((n) => n.x + nodeWidth(n.label)));
   const y1 = Math.max(...nodes.map((n) => n.y + nodeHeight(n)));
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
@@ -375,7 +385,7 @@ export function selectInRect(nodes: GNode[], r: Rect): Set<string> {
   const out = new Set<string>();
   for (const n of nodes) {
     const h = nodeHeight(n);
-    if (n.x <= r.x + r.w && n.x + NODE_W >= r.x && n.y <= r.y + r.h && n.y + h >= r.y)
+    if (n.x <= r.x + r.w && n.x + nodeWidth(n.label) >= r.x && n.y <= r.y + r.h && n.y + h >= r.y)
       out.add(n.id);
   }
   return out;
