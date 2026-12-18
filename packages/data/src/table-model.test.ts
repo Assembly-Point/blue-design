@@ -50,6 +50,25 @@ describe('table model', () => {
     const d = buildDisplay(rows, (r) => r.g, new Set(['x']));
     expect(d.map((i) => i.kind)).toEqual(['group', 'group', 'row']);
   });
+  it('returns a flat list when no grouping is chosen', () => {
+    const d = buildDisplay(rows, undefined, new Set());
+    expect(d.every((i) => i.kind === 'row')).toBe(true);
+    expect(d).toHaveLength(rows.length);
+  });
+  it('orders date group headers newest first when asked', () => {
+    const dated = [
+      { n: 'a', v: 1, g: '2026-01-02' },
+      { n: 'b', v: 2, g: '2026-03-09' },
+      { n: 'c', v: 3, g: '2025-12-31' },
+    ];
+    const keys = (order?: 'asc' | 'desc') =>
+      buildDisplay(dated, (r) => r.g, new Set(), order)
+        .filter((i) => i.kind === 'group')
+        .map((i) => i.key);
+    expect(keys('desc')).toEqual(['2026-03-09', '2026-01-02', '2025-12-31']);
+    expect(keys('asc')).toEqual(['2025-12-31', '2026-01-02', '2026-03-09']);
+    expect(keys()).toEqual(['2026-01-02', '2026-03-09', '2025-12-31']);
+  });
   it('windows 10k rows', () => {
     const w = virtualWindow(5000, 400, 40, 10000, 2);
     expect(w.end - w.start).toBeLessThan(20);
