@@ -12,6 +12,7 @@ import { useMemo, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
 import { type GNode, type Graph, topoOrder, type ValidationIssue } from './graphModel';
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
+import { refusalText } from './nodeStyle';
 
 export type PanelTab = 'problems' | 'execution' | 'logs';
 
@@ -110,7 +111,7 @@ export function NodeEditorPanel({
                 >
                   {i.level === 'error' ? '✕ ' : '! '}
                   {nameOf(i.node) && <strong>{nameOf(i.node)}: </strong>}
-                  {t(issueLabelKey(i.code))}
+                  {i.params ? refusalText(i.params, t) : t(issueLabelKey(i.code))}
                 </li>
               ))}
             </ul>

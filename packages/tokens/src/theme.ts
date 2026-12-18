@@ -35,10 +35,19 @@ export type Mode = (typeof MODES)[number];
 export const SCALES = [50, 60, 70, 80, 90, 100, 115, 130] as const;
 export type Scale = (typeof SCALES)[number];
 
+/** 'system' follows the OS reduced-motion setting; 'reduce' turns the motion off in this app. */
+export const MOTIONS = ['system', 'reduce'] as const;
+export type Motion = (typeof MOTIONS)[number];
+
+export const DENSITIES = ['comfortable', 'compact'] as const;
+export type Density = (typeof DENSITIES)[number];
+
 export interface ThemeState {
   skin: Skin;
   mode: Mode;
   scale: Scale;
+  motion: Motion;
+  density: Density;
   blue: BlueFilter;
   /** The person's own colours, per mode (see customColors.ts). */
   custom: CustomColors;
@@ -53,6 +62,8 @@ export const DEFAULT_THEME: ThemeState = {
   skin: 'default',
   mode: 'auto',
   scale: 100,
+  motion: 'system',
+  density: 'comfortable',
   blue: DEFAULT_FILTER,
   custom: NO_CUSTOM_COLORS,
 };
@@ -84,6 +95,8 @@ export function normalizeTheme(raw: unknown): ThemeState {
     skin: pick(SKINS, r.skin, DEFAULT_THEME.skin),
     mode: pick(MODES, r.mode, DEFAULT_THEME.mode),
     scale: pick(SCALES, r.scale, DEFAULT_THEME.scale),
+    motion: pick(MOTIONS, r.motion, DEFAULT_THEME.motion),
+    density: pick(DENSITIES, r.density, DEFAULT_THEME.density),
     blue: normalizeFilter(r.blue),
     custom: normalizeCustom(r.custom),
   };
@@ -111,12 +124,20 @@ function fadeTheme(target: ThemeTarget): void {
   setTimeout(() => target.classList?.remove(FADE_CLASS), FADE_MS);
 }
 
-/** Writes data-skin, data-mode (absent for auto, so the OS decides) and data-scale. */
+/**
+ * Writes data-skin, data-mode (absent for auto, so the OS decides), data-scale, and the motion and
+ * density choices. Motion and density are absent at their defaults, so the CSS only has to answer
+ * the non-default case.
+ */
 export function applyTheme(target: ThemeTarget, state: ThemeState): void {
   target.setAttribute('data-skin', state.skin);
   if (state.mode === 'auto') target.removeAttribute('data-mode');
   else target.setAttribute('data-mode', state.mode);
   target.setAttribute('data-scale', String(state.scale));
+  if (state.motion === 'reduce') target.setAttribute('data-motion', 'reduce');
+  else target.removeAttribute('data-motion');
+  if (state.density === 'compact') target.setAttribute('data-density', 'compact');
+  else target.removeAttribute('data-density');
 }
 
 export interface KeyValueStorage {

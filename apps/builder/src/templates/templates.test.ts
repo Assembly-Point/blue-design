@@ -14,8 +14,20 @@ const build = (id: string) => {
 };
 
 describe('page templates', () => {
-  it('lists a blank page first, then the code hosting page', () => {
-    expect(TEMPLATES.map((t) => t.id)).toEqual(['blank', 'code-hosting']);
+  it('lists a blank page first, then the code hosting and chess pages', () => {
+    expect(TEMPLATES.map((t) => t.id)).toEqual(['blank', 'code-hosting', 'chess']);
+  });
+
+  it('draws the chess board as 64 cells in an 8 by 8 grid, with 32 starting pieces', () => {
+    const board = all(build('chess').root).find((n) => n.type === 'grid');
+    expect(board?.props.columns).toBe(8);
+    const cells = board?.children ?? [];
+    expect(cells).toHaveLength(64);
+    expect(cells.every((c) => c.type === 'box')).toBe(true);
+    const pieces = cells.flatMap((c) => c.children.map((x) => x.props.text));
+    expect(pieces).toHaveLength(32);
+    expect(pieces[0]).toBe('♜');
+    expect(pieces.at(-1)).toBe('♖');
   });
 
   for (const tpl of TEMPLATES) {

@@ -6,11 +6,41 @@ import {
   ganttTicks,
   ganttTodayOffset,
   moveBar,
+  occupancy,
   parseGanttZoom,
   pxPerDay,
   resizeBar,
   todayIndex,
 } from './gantt-model';
+
+describe('occupancy', () => {
+  const bar = (id: string, offset: number, span: number) => ({
+    id,
+    title: id,
+    offset,
+    span,
+    progress: 0,
+    tone: 'acc' as const,
+  });
+
+  it('counts two overlapping bars as 2 in the overlap and 1 outside it', () => {
+    // a covers columns 0-3, b covers columns 2-5 (overlap: 2 and 3).
+    const counts = occupancy([bar('a', 0, 4), bar('b', 2, 4)], 6);
+    expect(counts).toEqual([1, 1, 2, 2, 1, 1]);
+  });
+
+  it('is all zeros with no bars', () => {
+    expect(occupancy([], 3)).toEqual([0, 0, 0]);
+  });
+
+  it('ignores columns past the range end', () => {
+    expect(occupancy([bar('a', 1, 10)], 3)).toEqual([0, 1, 1]);
+  });
+
+  it('is empty for a zero-column range', () => {
+    expect(occupancy([bar('a', 0, 2)], 0)).toEqual([]);
+  });
+});
 
 const tasks: GanttTask[] = [
   { id: 'a', title: 'Design', start: '2026-01-05', end: '2026-01-09', progress: 0.5 },

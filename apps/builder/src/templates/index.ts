@@ -15,6 +15,7 @@
  */
 import type { MsgKey } from '../catalog';
 import { emptyProject, type Project } from '../model';
+import { chessTemplate } from './chess';
 import { codeHostingTemplate } from './code-hosting';
 
 export type Translate = (key: MsgKey) => string;
@@ -38,5 +39,11 @@ export const TEMPLATES: PageTemplate[] = [
     name: 'Builder.Templates.CodeHosting.Name',
     note: 'Builder.Templates.CodeHosting.Note',
     build: codeHostingTemplate,
+  },
+  {
+    id: 'chess',
+    name: 'Builder.Templates.Chess.Name',
+    note: 'Builder.Templates.Chess.Note',
+    build: chessTemplate,
   },
 ];

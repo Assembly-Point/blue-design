@@ -49,7 +49,19 @@ let Z = 1;
 /** Room around the page, in screen pixels, so it can be panned well past its edges. */
 const PAD = 160;
 
-const DragCtx = createContext<{ id: string; pos: Pos } | null>(null);
+/** The block being dragged. ids lists the whole group when several free blocks move together. */
+interface Dragging {
+  id: string;
+  pos: Pos;
+  delta?: Pos;
+  ids?: string[];
+}
+
+const DragCtx = createContext<Dragging | null>(null);
+
+/** Two lists of rects are the same when every rect matches, so the overlays do not re-render needlessly. */
+const sameRects = (a: Rect[], b: Rect[]) =>
+  a.length === b.length && a.every((r, i) => sameRect(r, b[i] ?? null));
 
 function BrokenNote({ type }: { type: string }) {
   const t = useT();
@@ -74,7 +86,14 @@ function NodeView({ node }: { node: BNode }) {
   const t = useT();
   if (node.hidden) return null;
   const def = getComponent(node.type);
-  const pos = drag?.id === node.id ? drag.pos : node.pos;
+  // A block dragged along with its group follows the primary block's offset.
+  const offset = drag?.ids?.includes(node.id) && drag.id !== node.id ? drag.delta : undefined;
+  const pos =
+    drag?.id === node.id
+      ? drag.pos
+      : offset && node.pos
+        ? { x: node.pos.x + offset.x, y: node.pos.y + offset.y }
+        : node.pos;
   const kids = node.children.map((c) => <NodeView key={c.id} node={c} />);
   const content = def ? (
     <Boundary type={node.type}>
@@ -119,15 +138,18 @@ interface Props {
 }
 
 export function Canvas({ onContextMenu }: Props) {
-  const { project, device, selected, select } = useBuilder();
+  const { project, device, selected, selection, select } = useBuilder();
   const t = useT();
   const frameRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [selRect, setSelRect] = useState<Rect | null>(null);
+  /** Outlines of the selected blocks other than the primary one. */
+  const [groupRects, setGroupRects] = useState<Rect[]>([]);
   const [hoverRect, setHoverRect] = useState<Rect | null>(null);
   const [drop, setDrop] = useState<Drop | null>(null);
   const [, setTick] = useState(0);
-  const [dragging, setDragging] = useState<{ id: string; pos: Pos } | null>(null);
+  const [dragging, setDragging] = useState<Dragging | null>(null);
+  const multi = selection.length > 1;
 
   const zoom = useBuilder((s) => s.zoom);
   Z = zoom;
@@ -296,7 +318,12 @@ export function Canvas({ onContextMenu }: Props) {
       };
       const s = measure(selected);
       const h = hover && hover !== selected ? measure(hover) : null;
+      const others = selection
+        .filter((id) => id !== selected)
+        .map(measure)
+        .filter((r): r is Rect => !!r);
       setSelRect((prev) => (sameRect(prev, s) ? prev : s));
+      setGroupRects((prev) => (sameRects(prev, others) ? prev : others));
       setHoverRect((prev) => (sameRect(prev, h) ? prev : h));
     };
     measureRef.current();
@@ -437,12 +464,20 @@ export function Canvas({ onContextMenu }: Props) {
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) return;
     const id = idAt(e.target);
-    select(id);
+    if (e.shiftKey || e.ctrlKey || e.metaKey) {
+      if (id) useBuilder.getState().toggleSelect(id);
+      return;
+    }
+    // Pressing a block that is already part of a group keeps the group, so the whole group can be dragged.
+    select(id, true);
     if (!id) return;
     const loc = locate(useBuilder.getState().project.root, id);
     if (!loc || loc.node.locked) return;
     const w = wrapperOf(id);
     if (!w) return;
+    const sel = useBuilder.getState().selection;
+    const group = sel.length > 1 && sel.includes(id) ? sel : null;
+    const origin = loc.node.pos;
     const rect = relRect(boxEl(w), frame());
     const startX = e.clientX;
     const startY = e.clientY;
@@ -473,7 +508,9 @@ export function Canvas({ onContextMenu }: Props) {
         d.pos = { x: s.x, y: s.y };
         d.guides = s.guides;
         d.box = { x: s.x, y: s.y, w: rect.w, h: rect.h };
-        setDragging({ id, pos: d.pos });
+        const delta =
+          origin && d.pos ? { x: d.pos.x - origin.x, y: d.pos.y - origin.y } : undefined;
+        setDragging(group && delta ? { id, pos: d.pos, delta, ids: group } : { id, pos: d.pos });
       } else setDragging(null);
       last = d;
       setDrop(d);
@@ -485,7 +522,8 @@ export function Canvas({ onContextMenu }: Props) {
       setDragging(null);
       if (active && last) {
         const st = useBuilder.getState();
-        st.move(id, last.parentId, last.index, last.pos);
+        if (group && origin && last.parentId === null && last.pos) st.moveSelection(id, last.pos);
+        else st.move(id, last.parentId, last.index, last.pos);
       }
     };
     window.addEventListener('pointermove', move);
@@ -537,7 +575,7 @@ export function Canvas({ onContextMenu }: Props) {
               onContextMenu={(e) => {
                 e.preventDefault();
                 const id = idAt(e.target);
-                select(id);
+                select(id, true);
                 onContextMenu(id, e.clientX, e.clientY);
               }}
               onDragOver={onPaletteOver}
@@ -553,11 +591,15 @@ export function Canvas({ onContextMenu }: Props) {
               {project.root.length === 0 && !drop && (
                 <div className="ab-empty">{t('Builder.Canvas.Page.Empty')}</div>
               )}
-              {selRect && selected && <SelectionBar id={selected} rect={selRect} />}
-              {selRect && selected && <ResizeHandles id={selected} rect={selRect} />}
+              {selRect && selected && !multi && <SelectionBar id={selected} rect={selRect} />}
+              {selRect && selected && !multi && <ResizeHandles id={selected} rect={selRect} />}
               <div className="ab-overlay" aria-hidden>
                 {hoverRect && <Box r={hoverRect} cls="ab-hover" />}
                 {selRect && <Box r={selRect} cls="ab-selected" />}
+                {groupRects.map((r, i) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: the rects are positional and rebuilt on every measure
+                  <Box key={i} r={r} cls="ab-selected" />
+                ))}
                 {drop?.box && <Box r={drop.box} cls={drop.parentId ? 'ab-dropbox' : 'ab-ghost'} />}
                 {drop?.line && <Box r={drop.line} cls="ab-dropline" />}
                 {drop?.guides.map((g) => (

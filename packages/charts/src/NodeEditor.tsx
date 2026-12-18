@@ -60,8 +60,9 @@ import { HEAD_H, KIND_COLOR, Minimap } from './NodeMinimap';
 import { NodeSheet, useNarrow } from './NodeSheet';
 import { NodeToolbar } from './NodeToolbar';
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
-import { typeColor } from './nodeStyle';
+import { pinShapePath, refusalText, typeColor, typeName, typeShape } from './nodeStyle';
 import { nodeTitle, titleFontSize } from './nodeTitle';
+import { RefusalPill } from './RefusalPill';
 import { ZoomPan } from './ZoomPan';
 import { type View, zoomAt } from './zoom';
 
@@ -152,6 +153,13 @@ export function NodeEditor({
   const [pending, setPending] = useState<PinRef | null>(null);
   /** Last action message, kept as a catalog key so it follows the language. */
   const [msg, setMsg] = useState<ChartsMsgKey | null>(null);
+  /** A refused wire: its reason is drawn next to the pin it was dropped on, then fades. */
+  const [refusal, setRefusal] = useState<{ node: string; pin: number; text: string } | null>(null);
+  useEffect(() => {
+    if (!refusal) return;
+    const id = window.setTimeout(() => setRefusal(null), 6000);
+    return () => window.clearTimeout(id);
+  }, [refusal]);
   const [drag, setDrag] = useState<{ id: string; dx: number; dy: number; g0: Graph } | null>(null);
   const [wireTo, setWireTo] = useState<{ x: number; y: number } | null>(null);
   const fitted = useRef(false);
@@ -196,6 +204,19 @@ export function NodeEditor({
   }
   const ringOf = (i: ValidationIssue | undefined) =>
     i ? (i.level === 'error' ? 'var(--ap-danger)' : 'var(--ap-warn)') : undefined;
+  /** The reason a pin or wire is flagged: the type names for a mismatch, else the issue label. */
+  const issueText = (i: ValidationIssue | undefined) =>
+    !i ? '' : i.params ? refusalText(i.params, t) : t(issueLabelKey(i.code));
+  /** Data types used by the pins of this graph, for the legend (colour plus shape). */
+  const typesInUse = useMemo(() => {
+    const set = new Set<string>();
+    for (const n of g.nodes) {
+      for (const i of n.inputs.keys()) set.add(pinType(n, 'in', i));
+      for (const i of n.outputs.keys()) set.add(pinType(n, 'out', i));
+    }
+    set.delete('any');
+    return [...set].sort();
+  }, [g]);
   const selNode = sel.size === 1 ? byId.get([...sel][0] ?? '') : undefined;
   const narrow = useNarrow();
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -211,7 +232,10 @@ export function NodeEditor({
     const r = connect(g, from, to, `e${Date.now().toString(36)}`);
     if (r.ok) {
       change(r.graph);
+      setRefusal(null);
       setMsg('Charts.NodeEditor.Status.Connected');
+    } else if (r.params) {
+      setRefusal({ node: to.node, pin: to.pin, text: refusalText(r.params, t) });
     } else setMsg(r.reasonKey);
     setPending(null);
     setWireTo(null);
@@ -520,6 +544,21 @@ export function NodeEditor({
           return false;
         }}
       >
+        {typesInUse.length > 0 && (
+          <ul
+            aria-label={t('Charts.NodeEditor.Legend.Label')}
+            className="m-0 mb-2 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-xs text-[var(--ap-text-muted)]"
+          >
+            {typesInUse.map((ty) => (
+              <li key={ty} className="flex items-center gap-1.5">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d={pinShapePath(typeShape(ty), 6, 6, 5)} fill={typeColor(ty)} />
+                </svg>
+                <span>{typeName(ty, t)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         <div ref={ref} className="relative w-full" style={{ height, ...gridStyle(view) }}>
           {size.width > 0 && (
             <svg
@@ -636,6 +675,13 @@ export function NodeEditor({
                     </g>
                   );
                 })}
+                {refusal && nodeById(refusal.node) && (
+                  <RefusalPill
+                    at={pinPos(nodeById(refusal.node) as GNode, 'in', refusal.pin)}
+                    text={refusal.text}
+                    k={view.k}
+                  />
+                )}
                 {pending && wireTo && nodeById(pending.node) && (
                   <path
                     d={wirePath(
@@ -794,11 +840,14 @@ export function NodeEditor({
                         </text>
                       ))}
                       {n.inputs.map((p, i) => (
-                        <circle
+                        <path
                           key={`ip${p}`}
-                          cx={0}
-                          cy={HEAD_H + i * 18 + 9}
-                          r={6}
+                          d={pinShapePath(
+                            typeShape(pinType(n, 'in', i)),
+                            0,
+                            HEAD_H + i * 18 + 9,
+                            6,
+                          )}
                           fill={pending ? 'var(--ap-accent)' : typeColor(pinType(n, 'in', i))}
                           stroke={ringOf(pinIssue.get(`${n.id}:in:${i}`)) ?? 'var(--ap-bg)'}
                           strokeWidth={pinIssue.has(`${n.id}:in:${i}`) ? 3 : 1.5}
@@ -823,22 +872,19 @@ export function NodeEditor({
                           }}
                         >
                           {pinIssue.has(`${n.id}:in:${i}`) && (
-                            <title>
-                              {t(
-                                issueLabelKey(
-                                  pinIssue.get(`${n.id}:in:${i}`)?.code ?? 'isolated-node',
-                                ),
-                              )}
-                            </title>
+                            <title>{issueText(pinIssue.get(`${n.id}:in:${i}`))}</title>
                           )}
-                        </circle>
+                        </path>
                       ))}
                       {n.outputs.map((p, i) => (
-                        <circle
+                        <path
                           key={`op${p}`}
-                          cx={cardW}
-                          cy={HEAD_H + i * 18 + 9}
-                          r={6}
+                          d={pinShapePath(
+                            typeShape(pinType(n, 'out', i)),
+                            cardW,
+                            HEAD_H + i * 18 + 9,
+                            6,
+                          )}
                           fill={
                             pending?.node === n.id && pending.pin === i
                               ? 'var(--ap-accent)'

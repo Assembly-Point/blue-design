@@ -14,6 +14,20 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
 });
 
+describe('Gantt occupancy strip', () => {
+  it('is hidden by default', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    expect(screen.queryByRole('img', { name: /2026-01-08/ })).toBeNull();
+  });
+
+  it('summarises the peak and its day when enabled', () => {
+    render(<Gantt tasks={tasks} labels={labels} showOccupancy />);
+    // The two bars overlap on 2026-01-08 and 2026-01-09, so the peak is 2, first on the 8th.
+    const strip = screen.getByRole('img', { name: /2.*2026-01-08/ });
+    expect(strip).toBeTruthy();
+  });
+});
+
 describe('Gantt zoom', () => {
   it('restores the zoom from the URL and writes it back on change', async () => {
     window.history.replaceState(null, '', '/?zoom=month');
