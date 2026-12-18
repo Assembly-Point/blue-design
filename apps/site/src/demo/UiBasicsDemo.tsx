@@ -17,7 +17,7 @@ import {
   VVD_ICON_NAMES,
   VvdIcon,
 } from '@blue-design/ui';
-import { Check, ClipboardCopy, Mic, MicOff } from 'lucide-react';
+import { Check, ClipboardCopy, Mic, MicOff, Volume2 } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -29,6 +29,7 @@ export function SliderSwitchDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       <Slider
+        icon={<Volume2 className="size-4" />}
         label={t('Demo.Ui.Slider.Volume.Label')}
         value={volume}
         onChange={setVolume}

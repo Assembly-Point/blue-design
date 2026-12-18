@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18
+
+- Every slider now has an icon, and long labels (like "Réverbération") wrap instead of overlapping the slider; on phones the slider track stays thin.
+  fr: Chaque curseur a maintenant une icône, et les longs libellés (comme « Réverbération ») passent à la ligne au lieu de chevaucher le curseur; sur téléphone, la piste du curseur reste fine.
+
 - The chess page highlights only the moves the rules allow for a selected piece.
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
 

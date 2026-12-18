@@ -9,7 +9,7 @@
  * Gotcha: the MUI look is a stand-in written for this page. It is not MUI, so do not read it as MUI's behaviour.
  */
 import { Button, Dialog, Dropdown, Input, Slider } from '@blue-design/ui';
-import { Copy, Pencil, Save, Trash2 } from 'lucide-react';
+import { Copy, Pencil, Save, Trash2, Volume2 } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
 import { useComparisonT } from './catalog.comparisons';
 import './mui-look.css';
@@ -283,6 +283,7 @@ export function Mui() {
         title={t('Site.Comparisons.Demo.Slider.Plain.Title')}
         blueDesign={
           <Slider
+            icon={<Volume2 className="size-4" />}
             label={t('Site.Comparisons.Demo.Volume.Label')}
             value={a}
             onChange={setA}

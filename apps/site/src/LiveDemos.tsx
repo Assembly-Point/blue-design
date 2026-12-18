@@ -10,7 +10,7 @@
  * Gotcha: the lookalikes are approximations for comparison, not copies of the other library.
  */
 import { Button, Dialog, Dropdown, Input, Slider } from '@blue-design/ui';
-import { Copy, Pencil, Plus, Save, Trash2 } from 'lucide-react';
+import { Copy, Pencil, Plus, Save, Trash2, Volume2 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useLiveT } from './catalog.live';
 import { Pair as BasePair } from './demos/Pair';
@@ -260,6 +260,7 @@ export function LiveDemos() {
         title={t('Site.Live.Slider.Title')}
         blueDesign={
           <Slider
+            icon={<Volume2 className="size-4" />}
             label={t('Site.Live.Slider.Label')}
             value={a}
             onChange={setA}

@@ -96,6 +96,7 @@ export function AudioSettingsPage({ engine = getAudio(), lang = detectLang(), cl
               </div>
             </div>
             <Slider
+              icon={<Volume2 className="size-4" />}
               label={t('Audio.Settings.Volume.Label', lang)}
               value={ch.volume}
               min={0}

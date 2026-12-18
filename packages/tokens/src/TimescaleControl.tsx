@@ -1,4 +1,5 @@
 import { type ReactNode, useSyncExternalStore } from 'react';
+import { MotionIcon } from './icons';
 import { clampTimescale, getTimescale, setTimescale, subscribeTimescale } from './timescale';
 
 /** The global scale as a React value. */
@@ -28,8 +29,11 @@ export function TimeScale({
 export function TimescaleControl({ label = 'Speed' }: { label?: string }) {
   const [scale, set] = useTimescale();
   return (
-    <label className="inline-flex items-center gap-2 text-[length:var(--ap-text-sm)] text-[var(--ap-text)]">
-      <span>{label}</span>
+    <label className="inline-flex min-w-0 items-center gap-2 text-[length:var(--ap-text-sm)] text-[var(--ap-text)]">
+      <span className="shrink-0 text-[var(--ap-text-muted)]">
+        <MotionIcon />
+      </span>
+      <span className="min-w-0 break-words">{label}</span>
       <input
         type="range"
         min={0.1}

@@ -52,6 +52,9 @@ export const CheckIcon = icon(<path d="M5 12l5 5L20 7" />);
 export const TextSizeIcon = icon(<path d="M4 20l5-14 5 14M6 15h6M16 20l3-8 3 8M17 18h4" />);
 export const RulerIcon = icon(<path d="M3 17L17 3l4 4L7 21zM8 12l2 2M11 9l2 2M14 6l2 2" />);
 export const MotionIcon = icon(<path d="M3 12h4l2-6 4 12 2-6h6" />);
+export const StrengthIcon = icon(
+  <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />,
+);
 export const DensityIcon = icon(<path d="M4 6h16M4 12h16M4 18h16" />);
 export const FilterIcon = icon(
   <>

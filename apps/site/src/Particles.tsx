@@ -18,8 +18,9 @@ import {
   Particles,
   type ParticlesHandle,
   particles,
+  Slider,
 } from '@blue-design/ui';
-import { Check, PartyPopper, Wand2 } from 'lucide-react';
+import { Check, PartyPopper, Sparkles, Wand2 } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
 import { useLandingT } from './catalog.landing';
 
@@ -95,18 +96,17 @@ export function ParticlesPage() {
           >
             {done ? t('Site.Particles.Screen.Done') : t('Site.Particles.Screen.Action')}
           </Button>
-          <label className="flex min-w-48 flex-1 items-center gap-2 text-sm text-mute">
-            {t('Site.Particles.Amount')}
-            <input
-              type="range"
-              min={0.4}
-              max={2}
-              step={0.1}
-              value={intensity}
-              onChange={(e) => setIntensity(Number(e.target.value))}
-              className="flex-1"
-            />
-          </label>
+          <Slider
+            className="min-w-48 flex-1"
+            icon={<Sparkles className="size-4" />}
+            label={t('Site.Particles.Amount')}
+            value={intensity}
+            min={0.4}
+            max={2}
+            step={0.1}
+            format={(v) => `×${v.toFixed(1)}`}
+            onChange={setIntensity}
+          />
         </div>
       </div>
     </>
