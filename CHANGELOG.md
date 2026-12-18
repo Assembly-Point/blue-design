@@ -1,11 +1,12 @@
 # Changelog
-- Every catalog variant has its own preview page (/design/demo/variant/<id>/) and the index at /design/demo/variants/ lists them by package with a search; a variant that cannot render shows a note instead of blanking the page.
-  fr: Chaque variante du catalogue a sa propre page d’aperçu (/design/demo/variant/<id>/) et l’index /design/demo/variants/ les liste par paquet avec une recherche; une variante qui ne peut pas s’afficher montre une note au lieu de vider la page.
 
 ## 2026-12-18
 
 - The Pause/Resume button in background jobs keeps its width when toggled, and Gantt task names wrap instead of being cut off.
   fr: Le bouton Mettre en pause/Reprendre des tâches en arrière-plan garde la même largeur, et les noms de tâches du diagramme de Gantt passent à la ligne au lieu d'être coupés.
+- Every catalog variant has its own preview page (/design/demo/variant/<id>/) and the index at /design/demo/variants/ lists them by package with a search; a variant that cannot render shows a note instead of blanking the page.
+  fr: Chaque variante du catalogue a sa propre page d’aperçu (/design/demo/variant/<id>/) et l’index /design/demo/variants/ les liste par paquet avec une recherche; une variante qui ne peut pas s’afficher montre une note au lieu de vider la page.
+
 - Every slider now has an icon, and long labels (like "Réverbération") wrap instead of overlapping the slider; on phones the slider track stays thin.
   fr: Chaque curseur a maintenant une icône, et les longs libellés (comme « Réverbération ») passent à la ligne au lieu de chevaucher le curseur; sur téléphone, la piste du curseur reste fine.
 - Mini charts (sparklines) show the value on hover, touch or keyboard: a vertical line, a dot on the line and the number.

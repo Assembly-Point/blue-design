@@ -10,6 +10,7 @@
  * folder per variant id, because the host has no rewrite rules.
  */
 
+import { useTheme } from '@blue-design/tokens';
 import { collectVariants, type RegisteredVariant } from '@blue-design/variants';
 import { Link, useParams } from '@tanstack/react-router';
 import {
@@ -157,7 +158,12 @@ export function VariantPreviewPage() {
   const { id = '' } = useParams({ strict: false });
   const variant = useMemo(() => findVariant(collectVariants(), id), [id]);
   const initial = previewStateFrom(window.location.search);
-  const [mode, setMode] = useState<PreviewMode>(initial.mode);
+  const { resolvedMode } = useTheme();
+  // No ?mode= in the link: start on the site's own light or dark theme.
+  const hasModeParam = new URLSearchParams(window.location.search).has('mode');
+  const [mode, setMode] = useState<PreviewMode>(
+    hasModeParam ? initial.mode : resolvedMode === 'dark' ? 'dark' : 'light',
+  );
   const [width, setWidth] = useState<PreviewWidth>(initial.width);
 
   const pickMode = (next: PreviewMode) => {
