@@ -85,11 +85,15 @@ export class Queue {
   }
 
   /** Highest priority (1 = most urgent), oldest first. */
-  claim(kind, agent, now = new Date(), app = '') {
+  claim(kind, agent, now = new Date(), app = '', idPart = '') {
+    // One task at a time per agent name: finish (done/fail) before claiming the next.
+    const busy = this.ids('working').find((id) => this.read('working', id).meta.agent === agent);
+    if (busy) return { busy };
     const candidates = this.ids('pending')
       .map((id) => ({ id, ...this.read('pending', id) }))
       .filter((t) => (kind === 'any' || t.meta.kind === kind) && t.meta.blocked !== 'true')
       .filter((t) => !app || t.meta.app === app)
+      .filter((t) => !idPart || t.id.includes(idPart))
       .sort(
         (a, b) => a.meta.priority - b.meta.priority || a.meta.created.localeCompare(b.meta.created),
       );

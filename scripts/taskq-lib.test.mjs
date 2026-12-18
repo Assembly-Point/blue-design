@@ -17,6 +17,16 @@ describe('taskq', () => {
     expect(q.claim('implement', 'c')).toBeNull();
   });
 
+  it('refuses a second claim while the agent still holds a task', () => {
+    const q = fresh();
+    q.create({ kind: 'implement', title: 'one' });
+    q.create({ kind: 'implement', title: 'two' });
+    const first = q.claim('implement', 'a');
+    expect(q.claim('implement', 'a')).toEqual({ busy: first.id });
+    q.finish(first.id, { retro: 'ok' });
+    expect(q.claim('implement', 'a')?.meta.title).toBe('two');
+  });
+
   it('reaps stale and late tasks, retires after three attempts', () => {
     const q = fresh();
     const id = q.create({ kind: 'implement', title: 'stuck' });
