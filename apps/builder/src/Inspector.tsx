@@ -10,11 +10,12 @@
  * Gotcha: a field is only as good as the schema. Add a Zod type to a component and the Inspector
  * picks it up with no UI code. The skin and theme pickers live in Toolbar, not here.
  */
-import { Copy, Move, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { Breadcrumbs } from '@blue-design/ui';
+import { Copy, FileText, Move, SlidersHorizontal, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ZodType } from 'zod';
 import { useT } from './catalog';
-import { findNode } from './model';
+import { findNode, pathTo } from './model';
 import { type ComponentDef, getComponent, resolveProps } from './registry';
 import { useBuilder } from './store';
 import { SKINS } from './tokens';
@@ -136,7 +137,8 @@ function FieldRow({
 }
 
 export function Inspector() {
-  const { project, selected, setProps, setPos, patchNode, remove, duplicate, meta } = useBuilder();
+  const { project, selected, select, setProps, setPos, patchNode, remove, duplicate, meta } =
+    useBuilder();
   const node = selected ? findNode(project.root, selected) : undefined;
   const def = node ? getComponent(node.type) : undefined;
   const t = useT();
@@ -198,6 +200,21 @@ export function Inspector() {
         </button>
       </header>
       <div className="ab-scroll ab-form" data-testid="inspector">
+        <Breadcrumbs
+          items={[
+            {
+              id: 'page',
+              label: t('Builder.Inspector.Page.Title'),
+              icon: <FileText size={14} />,
+              onSelect: () => select(null),
+            },
+            ...pathTo(project.root, node.id).map((n) => ({
+              id: n.id,
+              label: n.name || getComponent(n.type)?.name || n.type,
+              onSelect: () => select(n.id),
+            })),
+          ]}
+        />
         <div className="ab-field">
           <label htmlFor="n-name">{t('Builder.Inspector.LayerName.Label')}</label>
           <input

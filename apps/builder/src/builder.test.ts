@@ -9,6 +9,7 @@ import {
   makeNode,
   moveNode,
   type Project,
+  pathTo,
   removeNode,
   shiftNode,
 } from './model';
@@ -78,6 +79,13 @@ describe('tree operations', () => {
     expect(root[0]?.children.map((n) => n.id)).toEqual([c.id, b.id]);
     expect(moveNode(root, a.id, b.id, 0)).toBe(root);
     expect(removeNode(root, a.id)).toEqual([]);
+  });
+
+  it('gives the path from the top of the page down to a node, for the inspector trail', () => {
+    const root = insertNode(insertNode([], null, 0, a), a.id, 0, b);
+    expect(pathTo(root, b.id).map((n) => n.id)).toEqual([a.id, b.id]);
+    expect(pathTo(root, a.id).map((n) => n.id)).toEqual([a.id]);
+    expect(pathTo(root, 'missing')).toEqual([]);
   });
 });
 

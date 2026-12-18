@@ -130,6 +130,16 @@ export function locate(
   return undefined;
 }
 
+/** The nodes from the top of the page down to `id`, both ends included. Empty when the id is not in the tree. */
+export function pathTo(list: BNode[], id: string): BNode[] {
+  for (const n of list) {
+    if (n.id === id) return [n];
+    const below = pathTo(n.children, id);
+    if (below.length) return [n, ...below];
+  }
+  return [];
+}
+
 export const contains = (n: BNode, id: string): boolean =>
   n.id === id || n.children.some((c) => contains(c, id));
 
