@@ -79,7 +79,7 @@ export function WorkflowBar({
       </label>
       <input
         id="apc-workflow-name"
-        className="apc-focus h-11 min-w-28 flex-1 basis-32 rounded border border-[var(--ap-border)] sm:h-7 sm:w-40 sm:flex-none bg-transparent px-2 text-sm sm:text-xs text-[var(--ap-text)]"
+        className="apc-focus h-11 min-w-0 basis-full rounded border border-[var(--ap-border)] sm:h-7 sm:w-40 sm:basis-auto sm:flex-none bg-transparent px-2 text-sm sm:text-xs text-[var(--ap-text)]"
         title={name}
         value={name}
         onChange={(e) => setName(e.target.value)}
