@@ -4,6 +4,7 @@ import {
   type Column,
   Documents,
   Gantt,
+  JobQueue,
   MindMap,
   Queue,
   type QueueItem,
@@ -66,6 +67,16 @@ export function DataDemo() {
     { id: 'export', title: t('Demo.Data.Queue.Item.Export'), status: 'failed' },
     { id: 'index', title: t('Demo.Data.Queue.Item.Index'), status: 'waiting' },
   ]);
+
+  const [jobs, setJobs] = useState<QueueItem[]>(() => [
+    { id: 'import', title: t('Demo.Data.Queue.Item.Import'), status: 'done' },
+    { id: 'thumbs', title: t('Demo.Data.Jobs.Item.Thumbs'), status: 'done' },
+    { id: 'resize', title: t('Demo.Data.Queue.Item.Resize'), status: 'running', progress: 0.4 },
+    { id: 'tag', title: t('Demo.Data.Queue.Item.Tag'), status: 'waiting' },
+    { id: 'export', title: t('Demo.Data.Queue.Item.Export'), status: 'failed' },
+    { id: 'index', title: t('Demo.Data.Queue.Item.Index'), status: 'waiting' },
+  ]);
+  const [jobsPaused, setJobsPaused] = useState(false);
 
   const nodes = useMemo(
     () => [
@@ -168,6 +179,28 @@ export function DataDemo() {
           <h2 className="text-sm font-medium text-fg">{t('Demo.Data.Queue.Error.Title')}</h2>
           <Queue items={[]} onChange={() => undefined} state="error" />
         </div>
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Jobs.Title')}</h2>
+        <JobQueue
+          items={jobs}
+          onChange={setJobs}
+          paused={jobsPaused}
+          onPause={() => setJobsPaused(true)}
+          onResume={() => setJobsPaused(false)}
+          onStop={() => {
+            setJobsPaused(true);
+            setJobs((list) =>
+              list.map((job) => (job.status === 'running' ? { ...job, status: 'failed' } : job)),
+            );
+          }}
+          onRetry={(id) =>
+            setJobs((list) =>
+              list.map((job) => (job.id === id ? { ...job, status: 'waiting' } : job)),
+            )
+          }
+          rate={12.5}
+        />
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Map.Title')}</h2>

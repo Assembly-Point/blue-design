@@ -1,5 +1,8 @@
 # Changelog
 
+- The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
+  fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.
+
 - The footer no longer covers the bottom of pages on phones: the last content scrolls fully above it and the bottom bar.
   fr: Le pied de page ne couvre plus le bas des pages sur téléphone : le dernier contenu défile entièrement au-dessus du pied de page et de la barre du bas.
 - On phones the timeline puts each task's name above its bar, and a soft edge shows when more of the timeline is off-screen to the side.

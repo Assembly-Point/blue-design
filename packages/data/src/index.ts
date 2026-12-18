@@ -56,6 +56,15 @@ export {
 export { Hierarchy, type HierarchyProps, type HierarchyRow } from './Hierarchy';
 export * from './hierarchy-model';
 export { FieldControl, Inspector, type InspectorProps } from './Inspector';
+export { JobQueue, type JobQueueProps } from './JobQueue';
+export {
+  type JobCounts,
+  type JobStatusKey,
+  jobCounts,
+  jobPercent,
+  jobRatePerMinute,
+  jobStatus,
+} from './job-model';
 export { Kanban, type KanbanColumn, type KanbanProps } from './Kanban';
 export { MindMap, type MindMapLabels, type MindMapProps } from './MindMap';
 export { layoutMindMap, type MindNode, type MindPlaced } from './mindmap-model';
