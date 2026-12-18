@@ -18,6 +18,8 @@ const MESSAGES: Record<string, { fr: string; en: string }> = {
   'Automations.Rule.Name': { fr: 'Nom', en: 'Name' },
   'Automations.Rule.Enabled': { fr: 'Activée', en: 'Enabled' },
   'Automations.Rule.Delete': { fr: 'Supprimer', en: 'Delete' },
+  'Automations.Rule.Edit': { fr: 'Modifier', en: 'Edit' },
+  'Automations.Rule.EditTitle': { fr: 'Modifier la règle', en: 'Edit rule' },
   'Automations.Rule.Deleted': { fr: 'Règle supprimée', en: 'Rule deleted' },
   'Automations.Rule.Undo': { fr: 'Annuler', en: 'Undo' },
   'Automations.Rule.Save': { fr: 'Enregistrer', en: 'Save' },

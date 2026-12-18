@@ -24,6 +24,10 @@
 - The node graph has an Assistant tab under the graph: a prompt box (it answers nothing yet) and quick actions, Find problems and Show history, that open the matching panel tab.
   fr: Le graphe de nœuds a un onglet Assistant sous le graphe : une zone de saisie (elle ne répond pas encore) et des actions rapides, Trouver les problèmes et Voir l’historique, qui ouvrent l’onglet correspondant du panneau.
 
+- Automations rules can now be edited: a pencil button on each rule opens the same form as a new rule, with its current values filled in. Its on or off state and notification level are kept.
+  fr: Les règles d’automatisation se modifient maintenant : un bouton crayon sur chaque règle ouvre le même formulaire qu’une nouvelle règle, rempli avec ses valeurs actuelles. Son état activé ou désactivé et son niveau de notification sont conservés.
+- A third click on a table column heading now clears the sort, so the table returns to its original order. The first click still sorts ascending and the second descending.
+  fr: Un troisième clic sur l’en-tête d’une colonne de tableau retire maintenant le tri, et le tableau revient à son ordre d’origine. Le premier clic trie en ordre croissant et le deuxième en ordre décroissant.
 - Server reconnect popup: a spinner shows the next try, when the server last answered, how many changes wait to sync, and resource bars that turn amber and red at 70 and 90 %.
   fr: Fenêtre de reconnexion au serveur : un indicateur de chargement annonce la prochaine tentative, l’heure de la dernière réponse du serveur, le nombre de modifications en attente, et des barres de ressources passent à l’ambre puis au rouge à 70 et 90 %.
 
