@@ -12,6 +12,7 @@
  * Worth knowing: the site's locale is fr_CA (the French is written first) with en_CA as the alternate. Titles are
  * unique per route, so no two pages share a card; a test in route-meta.test.ts checks that.
  */
+import { ICON_COLORS, ICON_URLS, MS_TILE_COLOR } from './icons.js';
 import type { MetaInput } from './schema.js';
 
 export const SITE_ORIGIN = 'https://alderoberge.com';
@@ -443,6 +444,18 @@ export function pageMeta(base: string, route: string, lang: ShareLang = 'fr'): M
     locale: LOCALE[lang],
     alternateLocales: [LOCALE[other]],
     themeColor: THEME_COLOR,
+    icons: {
+      svg: ICON_URLS.svg,
+      ico: ICON_URLS.ico,
+      png16: ICON_URLS.png16,
+      png32: ICON_URLS.png32,
+      png192: ICON_URLS.png192,
+      appleTouch: ICON_URLS.appleTouch,
+      maskIcon: ICON_URLS.maskIcon,
+      maskColor: ICON_COLORS.disc,
+      msTile: ICON_URLS.msTile,
+      msTileColor: MS_TILE_COLOR,
+    },
     manifest: `${root}/manifest.webmanifest`,
   };
 }
@@ -459,7 +472,12 @@ export function webManifest(base: string): string {
       display: 'standalone',
       background_color: THEME_COLOR,
       theme_color: THEME_COLOR,
-      icons: [{ src: '/design/brand/blue-design-mark.svg', sizes: 'any', type: 'image/svg+xml' }],
+      icons: [
+        { src: ICON_URLS.svg, sizes: 'any', type: 'image/svg+xml' },
+        { src: ICON_URLS.png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: ICON_URLS.png512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: ICON_URLS.maskable512, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
     },
     null,
     2,

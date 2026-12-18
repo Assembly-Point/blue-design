@@ -20,7 +20,7 @@ const fonts = [400, 700, 800].map(
 
 /** The head tags the static build already wrote, which buildMeta replaces. */
 const OLD_HEAD_TAGS =
-  /<title>[\s\S]*?<\/title>\s*|<meta\s+(?:name|property)="(?:description|robots|og:[^"]*|twitter:[^"]*)"[^>]*>\s*|<link\s+rel="canonical"[^>]*>\s*/g;
+  /<title>[\s\S]*?<\/title>\s*|<meta\s+(?:name|property)="(?:description|robots|og:[^"]*|twitter:[^"]*)"[^>]*>\s*|<link\s+rel="(?:canonical|icon|mask-icon|apple-touch-icon)"[^>]*>\s*/g;
 
 /** Returns the page HTML with its share tags replaced by `tags` (already turned into HTML strings). */
 export function withShareHead(html, tags) {

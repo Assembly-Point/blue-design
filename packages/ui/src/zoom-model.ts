@@ -1,14 +1,25 @@
 // Zoom and pan for the image lightbox, pure state. No DOM: Lightbox.tsx renders from these functions.
 // Zoom is a factor: 1 is the actual fit, ZOOM_MIN and ZOOM_MAX bound it. Pan is in CSS pixels
-// from the centre of the viewport; the image is always fitted to the viewport first.
+// from the centre of the viewport; the image is fitted to the viewport first, and can be moved
+// anywhere at any zoom while part of it stays in view.
 
 export const ZOOM_MIN = 0.25;
-export const ZOOM_MAX = 5;
+export const ZOOM_MAX = 8;
 export const ZOOM_RESET = 1;
+/** Where a double click on a fitted image zooms to. */
+export const ZOOM_DOUBLE_CLICK = 2.5;
 /** One click of the + or - button multiplies or divides the zoom by this factor. */
 export const ZOOM_STEP = 1.25;
-/** Pixels moved by one arrow key press while zoomed. */
+/** Pixels moved by one arrow key press. */
 export const PAN_STEP = 40;
+/** The image can be dragged anywhere, as long as this many pixels of it stay in view. */
+export const PAN_KEEP = 64;
+
+export interface LightboxView {
+  zoom: number;
+  x: number;
+  y: number;
+}
 
 /** Keeps a zoom factor inside ZOOM_MIN..ZOOM_MAX (ZOOM_RESET for values that are not numbers). */
 export function clampZoom(zoom: number): number {
@@ -24,10 +35,15 @@ export function zoomOut(zoom: number): number {
   return clampZoom(zoom / ZOOM_STEP);
 }
 
-/** Mouse wheel: scrolling down (deltaY > 0) zooms out, up zooms in, smoothly. */
-export function wheelZoom(zoom: number, deltaY: number): number {
+/**
+ * Mouse wheel: scrolling down (deltaY > 0) zooms out, up zooms in, smoothly.
+ * `lineMode` is the wheel's deltaMode (0 pixels, 1 lines, 2 pages); a trackpad pinch arrives as
+ * a wheel with ctrlKey and tiny deltas, so it gets a stronger factor.
+ */
+export function wheelZoom(zoom: number, deltaY: number, lineMode = 0, pinch = false): number {
   if (!Number.isFinite(deltaY) || deltaY === 0) return clampZoom(zoom);
-  return clampZoom(zoom * Math.exp(-deltaY * 0.002));
+  const pixels = deltaY * (lineMode === 1 ? 16 : lineMode === 2 ? 400 : 1);
+  return clampZoom(zoom * Math.exp(-pixels * (pinch ? 0.01 : 0.002)));
 }
 
 /** Pinch: the zoom at the start of the gesture, scaled by how far the two fingers moved apart. */
@@ -36,16 +52,46 @@ export function pinchZoom(startZoom: number, startDistance: number, distance: nu
   return clampZoom((startZoom * distance) / startDistance);
 }
 
-/** Largest pan offset (per axis) that keeps the zoomed image covering the viewport edge. */
-export function maxPan(zoom: number, viewport: number): number {
-  return Math.max(0, (viewport * (clampZoom(zoom) - 1)) / 2);
+/**
+ * Zooms to `zoom` keeping the image point under (px, py) where it is. The point is in pixels
+ * from the centre of the viewport, as is the pan.
+ */
+export function zoomAtPoint(
+  view: LightboxView,
+  zoom: number,
+  px: number,
+  py: number,
+): LightboxView {
+  const z = clampZoom(zoom);
+  const ratio = z / view.zoom;
+  return { zoom: z, x: px - (px - view.x) * ratio, y: py - (py - view.y) * ratio };
 }
 
-/** Keeps a pan offset inside what the zoom allows. Below 1x the image is centred and cannot move. */
-export function clampPan(offset: number, zoom: number, viewport: number): number {
-  const limit = maxPan(zoom, viewport);
+/**
+ * Largest pan offset (per axis) that keeps `keep` pixels of the zoomed image in the viewport.
+ * `image` is the fitted size of the picture on that axis (the viewport size when unknown).
+ */
+export function maxPan(zoom: number, viewport: number, image = viewport, keep = PAN_KEEP): number {
+  const reach = viewport / 2 + (image * clampZoom(zoom)) / 2 - keep;
+  return Math.max(0, reach);
+}
+
+/** Keeps a pan offset inside what maxPan allows. */
+export function clampPan(
+  offset: number,
+  zoom: number,
+  viewport: number,
+  image = viewport,
+  keep = PAN_KEEP,
+): number {
+  const limit = maxPan(zoom, viewport, image, keep);
   if (!Number.isFinite(offset)) return 0;
   return Math.min(limit, Math.max(-limit, offset));
+}
+
+/** Double click: back to the fitted view when zoomed in, otherwise in to ZOOM_DOUBLE_CLICK at the point. */
+export function doubleClickZoom(zoom: number): number {
+  return zoom > ZOOM_RESET + 0.05 ? ZOOM_RESET : ZOOM_DOUBLE_CLICK;
 }
 
 export type LightboxZoomAction = 'in' | 'out' | 'reset';

@@ -101,8 +101,8 @@
   },
   {
    "g": "Foundation",
-   "t": "UI scaling 90 to 130 percent",
-   "fr": "Mise à l’échelle de l’interface, 90 à 130 %",
+   "t": "UI scaling 50 to 130 percent",
+   "fr": "Mise à l’échelle de l’interface, 50 à 130 %",
    "s": "done",
    "src": "Card Studio",
    "package": "packages/tokens",
@@ -2107,6 +2107,96 @@
    "package": "packages/meta",
    "demoRoute": "/",
    "testFile": "packages/meta/src/meta.test.ts"
+  },
+  {
+   "g": "App shell",
+   "t": "Favicons and app icons for every platform",
+   "fr": "Favicons et icônes d’application pour chaque plateforme",
+   "s": "doing",
+   "c": [
+    {
+     "t": "Browser tab",
+     "fr": "Onglet du navigateur",
+     "c": [
+      {
+       "t": "favicon.svg (sharp at any size)",
+       "fr": "favicon.svg (net à toute taille)",
+       "s": "done"
+      },
+      {
+       "t": "favicon.ico 16, 32 and 48 px (older browsers)",
+       "fr": "favicon.ico 16, 32 et 48 px (anciens navigateurs)",
+       "s": "done"
+      },
+      {
+       "t": "PNG 16 and 32 px",
+       "fr": "PNG 16 et 32 px",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Phones and tablets",
+     "fr": "Téléphones et tablettes",
+     "c": [
+      {
+       "t": "iPhone and iPad: apple-touch-icon 180 px",
+       "fr": "iPhone et iPad : apple-touch-icon 180 px",
+       "s": "done"
+      },
+      {
+       "t": "Android and installed app: 192 and 512 px",
+       "fr": "Android et application installée : 192 et 512 px",
+       "s": "done"
+      },
+      {
+       "t": "Android maskable icon (any shape)",
+       "fr": "Icône Android adaptative (toute forme)",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Desktop",
+     "fr": "Ordinateur",
+     "c": [
+      {
+       "t": "Windows tile image and colour",
+       "fr": "Image et couleur de la tuile Windows",
+       "s": "done"
+      },
+      {
+       "t": "Safari pinned tab (one colour)",
+       "fr": "Onglet épinglé de Safari (une couleur)",
+       "s": "done"
+      },
+      {
+       "t": "Web manifest lists every icon",
+       "fr": "Le manifeste web liste toutes les icônes",
+       "s": "done"
+      }
+     ]
+    },
+    {
+     "t": "Coverage",
+     "fr": "Couverture",
+     "c": [
+      {
+       "t": "Every page and the builder carry the full icon set",
+       "fr": "Chaque page et le concepteur portent le jeu d’icônes complet",
+       "s": "done"
+      },
+      {
+       "t": "Seen on a real iPhone, Android phone and Windows",
+       "fr": "Vérifié sur un vrai iPhone, un téléphone Android et Windows",
+       "s": "next"
+      }
+     ]
+    }
+   ],
+   "package": "packages/meta",
+   "demoRoute": "/",
+   "testFile": "packages/meta/src/icons.test.ts"
   },
   {
    "g": "Foundation",

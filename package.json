@@ -23,6 +23,7 @@
     "db:migrate:local": "wrangler d1 migrations apply apds --local",
     "deploy": "node scripts/build.mjs && wrangler deploy",
     "sync": "node scripts/sync.mjs",
+    "icons": "node scripts/favicons.mjs",
     "coverage": "vitest run --coverage"
   },
   "devDependencies": {
