@@ -191,7 +191,7 @@ export function ColorPicker({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => (open ? dismiss() : setOpen(true))}
         className="inline-flex size-9 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span

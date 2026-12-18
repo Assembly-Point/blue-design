@@ -50,6 +50,14 @@ describe('ColorPicker recent colours', () => {
     expect(loadRecentColours('text')).toEqual([PICKED]);
   });
 
+  it('remembers the colour when the trigger button closes the popover', () => {
+    render(<ColorPicker value={START} onChange={() => {}} label="Couleur du texte" id="toggle" />);
+    openPicker();
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(PICKED) }));
+    openPicker();
+    expect(loadRecentColours('toggle')).toEqual([PICKED]);
+  });
+
   it('saves nothing when the popover closes without a change', () => {
     render(<ColorPicker value={START} onChange={() => {}} label="Couleur du texte" id="quiet" />);
     openPicker();
