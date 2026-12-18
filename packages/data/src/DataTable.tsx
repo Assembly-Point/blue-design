@@ -69,7 +69,7 @@ export function TableToolbar<T>({
           </label>
         )}
         <span className="hidden text-xs whitespace-nowrap text-mute sm:inline" aria-live="polite">
-          {count} rows
+          {t('Data.Table.Rows.Count', { count })}
         </span>
         {extra}
         <ColumnMenu table={table} />
