@@ -4,7 +4,7 @@
  * Where it lives: scripts/, called by build.mjs after the site build (dist/design/licenses.json).
  * Problem: the licences page must list the real third-party notices, never a list typed by hand.
  * What it does: reads node_modules/<name>/package.json (and @scope/<name>) and keeps name, version
- * and license. Workspace links (symlinks such as @blue-design/ui) are skipped: they are this project.
+ * license and the one-line description. Workspace links (symlinks such as @blue-design/ui) are skipped: they are this project.
  * Gotcha: reads only what is installed, so run it after npm ci. A package with no license field
  * is listed as "UNKNOWN" instead of being dropped, so the gap is visible.
  */
@@ -39,7 +39,8 @@ function readPackageDirs(nodeModules) {
 }
 
 /**
- * Collects { name, version, license } for every installed package, sorted by name.
+ * Collects { name, version, license, description } for every installed package, sorted by name.
+ * A package without a description gets an empty string, so the column stays aligned.
  * @param {string} nodeModules path to node_modules
  */
 export function collectLicenses(nodeModules = 'node_modules') {
@@ -58,6 +59,7 @@ export function collectLicenses(nodeModules = 'node_modules') {
         name: pkg.name,
         version: pkg.version,
         license: normaliseLicense(pkg.license ?? pkg.licenses),
+        description: typeof pkg.description === 'string' ? pkg.description.trim() : '',
       });
     }
   }
