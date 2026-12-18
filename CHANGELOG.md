@@ -6,6 +6,8 @@
   fr: Quand le serveur cesse de répondre, l’application affiche une fenêtre de reconnexion (après une première réponse du serveur) : elle réessaie avec une attente croissante, propose Réessayer maintenant, et se ferme avec une notification « Connexion au serveur rétablie » au retour. Elle reste silencieuse sur les aperçus statiques et en développement.
 - On phones, swiping on a calendar event scrolls the page again. A long press (about a third of a second) is still needed before an event can be dragged to another day.
   fr: Sur téléphone, glisser le doigt sur un événement du calendrier fait de nouveau défiler la page. Un appui prolongé (environ un tiers de seconde) reste nécessaire pour déplacer un événement vers un autre jour.
+- The node graph has an Assistant tab under the graph: a prompt box (it answers nothing yet) and quick actions, Find problems and Show history, that open the matching panel tab.
+  fr: Le graphe de nœuds a un onglet Assistant sous le graphe : une zone de saisie (elle ne répond pas encore) et des actions rapides, Trouver les problèmes et Voir l’historique, qui ouvrent l’onglet correspondant du panneau.
 
 - Server reconnect popup: a spinner shows the next try, when the server last answered, how many changes wait to sync, and resource bars that turn amber and red at 70 and 90 %.
   fr: Fenêtre de reconnexion au serveur : un indicateur de chargement annonce la prochaine tentative, l’heure de la dernière réponse du serveur, le nombre de modifications en attente, et des barres de ressources passent à l’ambre puis au rouge à 70 et 90 %.
