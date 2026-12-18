@@ -21,11 +21,25 @@
 .apds-ring {
   position: absolute;
   border-radius: 9999px;
-  border: 3px solid currentColor;
-  box-shadow:
-    0 0 14px currentColor,
-    inset 0 0 14px currentColor;
   pointer-events: none;
+}
+/* Soft (default skins): one calm filled circle, no outline and no glow */
+.apds-ripple-layer[data-ripple="soft"] .apds-ring {
+  background: var(--ap-ripple-color, currentColor);
+}
+/* Wave (Aero skins): a glowing ring with a glassy inner sheen */
+.apds-ripple-layer[data-ripple="wave"] .apds-ring {
+  border: 3px solid var(--ap-ripple-color, currentColor);
+  background: radial-gradient(
+    closest-side,
+    transparent 72%,
+    color-mix(in srgb, var(--ap-ripple-color, currentColor) 28%, transparent)
+  );
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.55),
+    0 0 14px var(--ap-ripple-color, currentColor),
+    inset 0 0 14px var(--ap-ripple-color, currentColor),
+    inset 0 0 0 1px rgb(255 255 255 / 0.45);
 }
 
 /* Sparkle: a four-point star */

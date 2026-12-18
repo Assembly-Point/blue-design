@@ -15,6 +15,8 @@
 
 - On phones, on/off switches keep their pill shape instead of turning into a big circle with a lost dot; the tap area stays 44 px.
   fr: Sur téléphone, les interrupteurs gardent leur forme de pilule au lieu de devenir un gros cercle avec un point perdu; la zone tactile reste de 44 px.
+- The button press wave now belongs to the Aero-style skins (Glass and Retro bevel): glowing rings that bounce off the edges, with a second wave trailing. Every other skin gets one calm fade instead.
+  fr: L’onde au clic des boutons est réservée aux thèmes de style Aero (Verre et Biseau rétro) : des anneaux lumineux qui rebondissent sur les bords, suivis d’une seconde onde. Les autres thèmes ont un seul fondu doux.
 
 - On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.
   fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.

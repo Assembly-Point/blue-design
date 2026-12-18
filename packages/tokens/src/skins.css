@@ -27,6 +27,8 @@
   --ap-shadow-md: 2px 2px 0 var(--ap-border-strong);
   --ap-shadow-lg: 4px 4px 0 var(--ap-border-strong);
   --ap-font: "Tahoma", "Verdana", system-ui, sans-serif;
+  --ap-ripple: wave;
+  --ap-ripple-color: var(--ap-accent);
 }
 
 /* Glass: translucent surfaces with blur */
@@ -47,6 +49,8 @@
   --ap-blur: 18px;
   --ap-shadow-md: 0 8px 28px light-dark(rgb(30 60 110 / 0.18), rgb(0 0 0 / 0.5));
   --ap-control-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.12));
+  --ap-ripple: wave;
+  --ap-ripple-color: light-dark(#2a98ff, #aee0ff);
 }
 
 /* Soft studio: low contrast, large radii, diffuse shadows */
