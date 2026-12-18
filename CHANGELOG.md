@@ -3,6 +3,8 @@
 - Photo and card grids show a result count, a compact or comfortable density toggle, and a "Group similar" toggle that puts similar cards under one collapsible header with their count.
   fr: Les grilles de cartes affichent maintenant le nombre de résultats, un bouton de densité compact ou confortable, et « Grouper les similaires » qui regroupe les cartes semblables sous un en-tête repliable avec leur nombre.
 
+- The battery economy window opens full screen on phones, with a close button, and on desktop it opens next to the button and stays on screen.
+  fr: La fenêtre du mode économie (icône de batterie) s’ouvre en plein écran sur téléphone, avec un bouton pour fermer, et sur ordinateur elle s’ouvre à côté du bouton sans sortir de l’écran.
 - Toasts now say what they are about, for example "Performance switched to balanced".
   fr: Les notifications disent maintenant de quoi il s’agit, par exemple « Performance : passage au mode équilibré ».
 - On phones the footer is a single compact line; build time, commit and links are in its details panel.
@@ -15,6 +17,8 @@
   fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.
 - Side menu labels take their width from the row, so a label can no longer collapse to nothing next to its icon on some phones.
   fr: Les libellés du menu latéral prennent leur largeur de la ligne : un libellé ne peut plus disparaître à côté de son icône sur certains téléphones.
+- The kanban board on a phone shows one lane at a time: swipe between lanes with snap scrolling, a tab strip with each lane's icon, name and count jumps to a lane, and a card menu button moves a card to any lane. Buttons are 44 px tall.
+  fr: Sur téléphone, le tableau Kanban affiche une colonne à la fois : on glisse d'une colonne à l'autre avec un défilement qui s'accroche, une barre d'onglets (icône, nom et nombre) saute à une colonne, et un bouton de menu de carte déplace la carte vers n'importe quelle colonne. Les boutons font 44 px de haut.
 
 - The image viewer has a floating toolbar: previous and next with a counter, zoom in, zoom out, fit, actual size, rotate, info, slideshow, download, and detection layer checkboxes with counts. Every button has an icon and a shortcut in its tooltip.
   fr: La visionneuse d’image a une barre d’outils flottante : image précédente et suivante avec un compteur, agrandir, réduire, ajuster, taille réelle, pivoter, informations, diaporama, télécharger, et des cases de détection avec leur nombre. Chaque bouton a une icône et son raccourci dans l’info-bulle.
@@ -43,6 +47,10 @@
 - The language button no longer shrinks or cuts its label ("E...") after you switch language.
   fr: Le bouton de langue ne rétrécit plus et ne coupe plus son texte (« E… ») après un changement de langue.
 
+- The app now has an icon in browser tabs, on iPhone and Android home screens, in Windows tiles and in Safari pinned tabs; and the interface size goes down to 50% (50, 60, 70, 80, 90, 100, 115, 130).
+  fr: L’application a maintenant une icône dans les onglets du navigateur, sur l’écran d’accueil de l’iPhone et d’Android, dans les tuiles Windows et dans les onglets épinglés de Safari; et la taille de l’interface descend jusqu’à 50 % (50, 60, 70, 80, 90, 100, 115, 130).
+- In the image lightbox you can drag the picture at any zoom, the wheel and pinch zoom toward the pointer, and double click zooms in on the spot.
+  fr: Dans la visionneuse d’images, on peut déplacer l’image à tout niveau de zoom, la molette et le pincement zooment vers le pointeur, et le double-clic agrandit à l’endroit visé.
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
   fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.
 

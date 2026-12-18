@@ -51,7 +51,11 @@ function selectorFor(t: HeadTag): string | null {
   if (t.tag === 'title') return 'title';
   if (t.tag === 'link') {
     const rel = t.attrs.rel;
-    return rel === 'canonical' || rel === 'manifest' || rel === 'apple-touch-icon'
+    return rel === 'canonical' ||
+      rel === 'manifest' ||
+      rel === 'apple-touch-icon' ||
+      rel === 'icon' ||
+      rel === 'mask-icon'
       ? `link[rel="${rel}"]`
       : null;
   }

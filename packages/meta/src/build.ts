@@ -53,23 +53,32 @@ export function buildMeta(input: MetaInput): HeadTag[] {
     m('name', 'twitter:image', d.image.url),
     m('name', 'twitter:image:alt', d.image.alt),
   ];
-  const { svg, png32, png192, appleTouch } = d.icons;
-  if (svg) tags.push({ tag: 'link', attrs: { rel: 'icon', href: svg, type: 'image/svg+xml' } });
-  if (png32)
-    tags.push({
-      tag: 'link',
-      attrs: { rel: 'icon', href: png32, type: 'image/png', sizes: '32x32' },
-    });
-  if (png192)
-    tags.push({
-      tag: 'link',
-      attrs: { rel: 'icon', href: png192, type: 'image/png', sizes: '192x192' },
-    });
+  const { svg, ico, png16, png32, png192, appleTouch, maskIcon, maskColor, msTile, msTileColor } =
+    d.icons;
+  const icon = (href: string, extra: Record<string, string> = {}): HeadTag => ({
+    tag: 'link',
+    attrs: { rel: 'icon', href, ...extra },
+  });
+  // Order matters to browsers: the .ico first as the fallback, then the sized PNGs, then the SVG.
+  if (ico) tags.push(icon(ico, { sizes: '48x48' }));
+  if (png16) tags.push(icon(png16, { type: 'image/png', sizes: '16x16' }));
+  if (png32) tags.push(icon(png32, { type: 'image/png', sizes: '32x32' }));
+  if (svg) tags.push(icon(svg, { type: 'image/svg+xml', sizes: 'any' }));
+  if (png192) tags.push(icon(png192, { type: 'image/png', sizes: '192x192' }));
   if (appleTouch)
     tags.push({
       tag: 'link',
       attrs: { rel: 'apple-touch-icon', href: appleTouch, sizes: '180x180' },
     });
+  if (maskIcon)
+    tags.push({
+      tag: 'link',
+      attrs: { rel: 'mask-icon', href: maskIcon, color: maskColor ?? d.themeColor },
+    });
+  if (msTile) {
+    tags.push(m('name', 'msapplication-TileImage', msTile));
+    tags.push(m('name', 'msapplication-TileColor', msTileColor ?? d.themeColor));
+  }
   if (d.manifest) tags.push({ tag: 'link', attrs: { rel: 'manifest', href: d.manifest } });
   if (d.noindex) tags.push(m('name', 'robots', 'noindex, nofollow'));
   return tags;
