@@ -1,11 +1,13 @@
-import { variants } from '@blue-design/three';
+import { useThreeT, variants } from '@blue-design/three';
 import { Box } from 'lucide-react';
 import { useState } from 'react';
+import { Ds } from '../farm/xray';
 
 const initial = () => new URLSearchParams(window.location.search).get('v');
 
-/** The 3D page: every @blue-design/three variant on the new lighting, shadow, AO and quality rig. */
+/** The 3D page: every blueberry 3D variant on the lighting, shadow, AO and quality rig of the design system. */
 export default function Scene3D() {
+  const t = useThreeT();
   const [id, setId] = useState(() => {
     const v = initial();
     return variants.some((x) => x.id === v) ? (v as string) : (variants[0]?.id ?? '');
@@ -19,7 +21,7 @@ export default function Scene3D() {
   };
   return (
     <div className="grid gap-4">
-      <h1 className="m-0 text-xl font-semibold">3D</h1>
+      <h1 className="m-0 text-xl font-semibold">{t('Three.Page.Title')}</h1>
       <div className="flex flex-wrap gap-2">
         {variants.map((v) => (
           <button
@@ -34,14 +36,16 @@ export default function Scene3D() {
             }`}
           >
             <Box size={14} aria-hidden />
-            {v.component} · {v.name}
+            {t(v.nameKey)}
           </button>
         ))}
       </div>
       {current && (
         <>
-          <p className="m-0 text-sm text-mute">{current.note}</p>
-          <div key={current.id}>{current.render()}</div>
+          <p className="m-0 text-sm text-mute">{t(current.noteKey)}</p>
+          <Ds name={current.component}>
+            <div key={current.id}>{current.render()}</div>
+          </Ds>
         </>
       )}
     </div>

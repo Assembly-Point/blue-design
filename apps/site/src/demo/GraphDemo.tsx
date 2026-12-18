@@ -13,8 +13,9 @@ import {
 } from '@blue-design/charts';
 import { registerKey } from '@blue-design/core/storage';
 import { useMemo, useRef, useState } from 'react';
-import { useSiteT } from '../i18n';
+import { Ds } from '../farm/xray';
 import { useCanvasHeight } from './canvasHeight';
+import { useFieldT } from './catalog.field';
 import { type SampleKey, sampleGraph } from './graphSample';
 import { PerfReadout } from './PerfReadout';
 import { stressGraph } from './stressGraph';
@@ -32,11 +33,11 @@ const workflowsKey = registerKey<string>({
 
 /** Run state and timings of the sample run, shown on the nodes and in the panel. */
 const RUN_STATUS: Record<string, NodeRunStatus> = {
-  load: 'done',
-  dedupe: 'failed',
-  exif: 'running',
+  pump: 'done',
+  filter: 'failed',
+  probe: 'running',
 };
-const RUN_MS: Record<string, number> = { load: 420, template: 12, dedupe: 1310 };
+const RUN_MS: Record<string, number> = { pump: 420, orders: 12, filter: 1310 };
 
 /**
  * The node editor on a sample workflow, with the run panel under it: the problems the validator
@@ -45,7 +46,7 @@ const RUN_MS: Record<string, number> = { load: 420, template: 12, dedupe: 1310 }
  * Gotcha: the panel shows the graph being edited, so the edit is kept with the workflow id it belongs to.
  */
 export function GraphDemo() {
-  const t = useSiteT();
+  const t = useFieldT();
   const graph = useMemo(() => sampleGraph((key: SampleKey) => t(key)), [t]);
   const store = useMemo(
     () =>
@@ -58,7 +59,7 @@ export function GraphDemo() {
   const [list, setList] = useState<GraphWorkflow[]>(() => {
     const existing = store.list();
     if (existing.length) return existing;
-    const first = store.create(t('Site.Demo.Page.Graph.Title'), graph);
+    const first = store.create(t('Demo.Orchard.Workflow.Name'), graph);
     return first ? [first] : [];
   });
   const [currentId, setCurrentId] = useState<string | null>(list[0]?.id ?? null);
@@ -76,84 +77,89 @@ export function GraphDemo() {
   const issues = useMemo(() => validateGraph(shown), [shown]);
   const logs = useMemo<PanelLog[]>(
     () => [
-      { level: 'info', text: t('Site.Demo.Graph.Log.Load') },
-      { level: 'warn', text: t('Site.Demo.Graph.Log.Dedupe') },
-      { level: 'error', text: t('Site.Demo.Graph.Log.DedupeFailed') },
-      { level: 'info', text: t('Site.Demo.Graph.Log.Exif') },
+      { level: 'info', text: t('Demo.Orchard.Log.Pump') },
+      { level: 'warn', text: t('Demo.Orchard.Log.Filter') },
+      { level: 'error', text: t('Demo.Orchard.Log.FilterFailed') },
+      { level: 'info', text: t('Demo.Orchard.Log.Probe') },
     ],
     [t],
   );
   const refresh = () => setList(store.list());
-  const fallbackName = () => t('Site.Demo.Page.Graph.Title');
+  const fallbackName = () => t('Demo.Orchard.Workflow.Name');
   const [ran, setRan] = useState(false);
   const [stress, setStress] = useState<number>(0);
-  const stressGraphValue = useMemo(() => (stress ? stressGraph(stress) : null), [stress]);
+  const stressGraphValue = useMemo(
+    () => (stress ? stressGraph(stress, 1, t('Demo.Orchard.Row.Prefix')) : null),
+    [stress, t],
+  );
   const markRun = () => setRan(true);
   const cardRef = useRef<HTMLDivElement>(null);
   const height = useCanvasHeight(cardRef);
   return (
     <div className="flex max-w-5xl flex-col gap-5">
-      <h1 className="m-0 text-3xl font-bold">{t('Site.Demo.Page.Graph.Title')}</h1>
-      <p className="m-0 text-sm text-mute">{t('Site.Demo.Graph.Intro')}</p>
-      <WorkflowBar
-        key={currentId ?? 'none'}
-        workflows={list}
-        currentId={currentId}
-        importError={importError}
-        onSelect={(id) => {
-          setImportError(null);
-          setCurrentId(id);
-        }}
-        onNew={(name) => {
-          const w = store.create(name.trim() || fallbackName(), { nodes: [], edges: [] });
-          if (!w) return;
-          refresh();
-          setCurrentId(w.id);
-        }}
-        onDuplicate={() => {
-          if (!current) return;
-          const w = store.duplicate(current.id, `${current.name} 2`);
-          if (!w) return;
-          refresh();
-          setCurrentId(w.id);
-        }}
-        onRename={(name) => {
-          if (currentId && store.rename(currentId, name)) refresh();
-        }}
-        onDelete={() => {
-          if (!currentId) return;
-          store.remove(currentId);
-          const rest = store.list();
-          if (rest.length === 0) {
-            const w = store.create(fallbackName(), graph);
-            if (w) rest.push(w);
-          }
-          setList(rest);
-          setCurrentId(rest[0]?.id ?? null);
-        }}
-        onExport={() => {
-          const text = currentId ? store.exportJson(currentId) : undefined;
-          if (!text || !current) return;
-          const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `${current.name}.json`;
-          a.click();
-          URL.revokeObjectURL(url);
-        }}
-        onImport={(text, name) => {
-          const r = store.importJson(text, name || fallbackName());
-          if (!r.ok) {
-            setImportError(r.errors[0] ?? 'graph');
-            return;
-          }
-          setImportError(null);
-          refresh();
-          setCurrentId(r.workflow.id);
-        }}
-      />
+      <h1 className="m-0 text-3xl font-bold">{t('Demo.Orchard.Title')}</h1>
+      <p className="m-0 text-sm text-mute">{t('Demo.Orchard.Intro')}</p>
+      <Ds name="WorkflowBar">
+        <WorkflowBar
+          key={currentId ?? 'none'}
+          workflows={list}
+          currentId={currentId}
+          importError={importError}
+          onSelect={(id) => {
+            setImportError(null);
+            setCurrentId(id);
+          }}
+          onNew={(name) => {
+            const w = store.create(name.trim() || fallbackName(), { nodes: [], edges: [] });
+            if (!w) return;
+            refresh();
+            setCurrentId(w.id);
+          }}
+          onDuplicate={() => {
+            if (!current) return;
+            const w = store.duplicate(current.id, `${current.name} 2`);
+            if (!w) return;
+            refresh();
+            setCurrentId(w.id);
+          }}
+          onRename={(name) => {
+            if (currentId && store.rename(currentId, name)) refresh();
+          }}
+          onDelete={() => {
+            if (!currentId) return;
+            store.remove(currentId);
+            const rest = store.list();
+            if (rest.length === 0) {
+              const w = store.create(fallbackName(), graph);
+              if (w) rest.push(w);
+            }
+            setList(rest);
+            setCurrentId(rest[0]?.id ?? null);
+          }}
+          onExport={() => {
+            const text = currentId ? store.exportJson(currentId) : undefined;
+            if (!text || !current) return;
+            const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${current.name}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+          }}
+          onImport={(text, name) => {
+            const r = store.importJson(text, name || fallbackName());
+            if (!r.ok) {
+              setImportError(r.errors[0] ?? 'graph');
+              return;
+            }
+            setImportError(null);
+            refresh();
+            setCurrentId(r.workflow.id);
+          }}
+        />
+      </Ds>
       <label className="flex items-center gap-2 text-sm">
-        {t('Site.Demo.Graph.Stress.Label')}
+        {t('Demo.Orchard.Size.Label')}
         <select
           value={stress}
           onChange={(e) => setStress(Number(e.target.value))}
@@ -161,9 +167,7 @@ export function GraphDemo() {
         >
           {STRESS_COUNTS.map((count) => (
             <option key={count} value={count}>
-              {count === 0
-                ? t('Site.Demo.Graph.Stress.Off')
-                : t('Site.Demo.Graph.Stress.N', { count })}
+              {count === 0 ? t('Demo.Orchard.Size.Off') : t('Demo.Orchard.Size.N', { count })}
             </option>
           ))}
         </select>
@@ -172,31 +176,35 @@ export function GraphDemo() {
         ref={cardRef}
         className="flex flex-col overflow-hidden rounded-blue-design border border-line"
       >
-        <NodeEditor
-          key={`${currentId ?? 'none'}-${stress}`}
-          initial={stressGraphValue ?? base}
-          tone="colored"
-          plainWheel
-          height={height}
-          inspector
-          status={RUN_STATUS}
-          onChange={(g) => {
-            if (stressGraphValue) return;
-            setEdited({ id: currentId, graph: g });
-            if (currentId) store.save(currentId, g);
-          }}
-          onRun={markRun}
-          onRunNode={markRun}
-          onStop={markRun}
-          runStatus={ran ? t('Site.Demo.Graph.Run.Demo') : ''}
-        />
-        <NodeEditorPanel
-          graph={shown}
-          issues={issues}
-          status={RUN_STATUS}
-          durations={RUN_MS}
-          logs={logs}
-        />
+        <Ds name="NodeEditor">
+          <NodeEditor
+            key={`${currentId ?? 'none'}-${stress}`}
+            initial={stressGraphValue ?? base}
+            tone="colored"
+            plainWheel
+            height={height}
+            inspector
+            status={RUN_STATUS}
+            onChange={(g) => {
+              if (stressGraphValue) return;
+              setEdited({ id: currentId, graph: g });
+              if (currentId) store.save(currentId, g);
+            }}
+            onRun={markRun}
+            onRunNode={markRun}
+            onStop={markRun}
+            runStatus={ran ? t('Demo.Orchard.Run.Demo') : ''}
+          />
+        </Ds>
+        <Ds name="NodeEditorPanel">
+          <NodeEditorPanel
+            graph={shown}
+            issues={issues}
+            status={RUN_STATUS}
+            durations={RUN_MS}
+            logs={logs}
+          />
+        </Ds>
         <PerfReadout
           nodes={(stressGraphValue ?? shown).nodes.length}
           wires={(stressGraphValue ?? shown).edges.length}

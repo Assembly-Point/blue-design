@@ -1,18 +1,24 @@
 /**
  * pages.tsx: the two "layer" pages of the wiki (Elements, Components) in one file.
  *
- * Where it lives: apps/site/src, the routes for those four layers in router.tsx.
- * Problem: Blue Design is taught in layers, from basic shapes up to components. Each page must
- * teach its layer with live examples, not only text, and keep the same look.
- * What it does: Elements shows the basic shapes and icons, Components shows the live components.
+ * Where it lives: apps/site/src, the routes for those layers in router.tsx.
+ * Problem: Blue Design is taught in layers, from basic shapes up to components, and the site is itself a tool
+ * (Bleuet, for growing blueberries) built with them. Each page must teach its layer with live examples.
+ * What it does: Elements shows the basic shapes as a berry, a crate, a frost warning, a name and a gesture, then
+ * the element catalogue. Components shows every component of the system, described on the left and running in
+ * Bleuet on the right (gallery/ComponentDocs.tsx), then the package map and the popup rules.
  * STATUS_COLOR gives the colour of each roadmap status; system progress lives on the Roadmap page.
  * Gotcha: the status colours are shared with the Roadmap, so change STATUS_COLOR in one place only.
  */
-import { Button, Dropdown, Input, SkeletonGallery, SpinnerGallery } from '@blue-design/ui';
-import { Circle, Download, Plus, Search, Trash2 } from 'lucide-react';
+import { SkeletonGallery, SpinnerGallery } from '@blue-design/ui';
+import { Droplets, Eye, Snowflake, Sprout, Wheat } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ComponentGallery } from './ComponentGallery';
+import { usePagesT } from './catalog.pages';
 import { useWikiT, type WikiKey } from './catalog.wiki';
+import { Ds } from './farm/xray';
+import { ComponentDocs } from './gallery/ComponentDocs';
+import { useHashScroll } from './gallery/useHashScroll';
 import { useSiteT } from './i18n';
 import { SpecCatalog } from './SpecCatalog';
 
@@ -28,26 +34,25 @@ const H2 = ({ children }: { children: ReactNode }) => (
   <h2 className="mt-9 mb-2.5 text-xl font-semibold">{children}</h2>
 );
 
-type ShapeKind = 'circle' | 'square' | 'tri' | 'text';
-
-function Shape({ kind }: { kind: ShapeKind }) {
-  const base = 'size-14';
-  if (kind === 'circle') return <div className={`${base} rounded-full bg-acc`} />;
-  if (kind === 'square') return <div className={`${base} rounded-lg bg-ok`} />;
-  if (kind === 'tri')
-    return (
-      <div className={`${base} bg-warn`} style={{ clipPath: 'polygon(50% 6%,96% 92%,4% 92%)' }} />
-    );
-  return <div className={`${base} grid place-items-center text-3xl font-bold`}>Aa</div>; // i18n-ignore
-}
-
-function Card({ kind, title, text }: { kind: ShapeKind; title: string; text: string }) {
+function Card({
+  name,
+  title,
+  text,
+  children,
+}: {
+  name: string;
+  title: string;
+  text: string;
+  children: ReactNode;
+}) {
   return (
-    <div className="rounded-blue-design border border-line bg-panel p-[18px]">
-      <Shape kind={kind} />
-      <h3 className="mt-3 mb-1 text-base font-semibold">{title}</h3>
-      <p className="m-0 text-sm text-mute">{text}</p>
-    </div>
+    <Ds name={name}>
+      <div className="h-full rounded-blue-design border border-line bg-panel p-[18px]">
+        <div className="flex h-16 items-center gap-3">{children}</div>
+        <h3 className="mt-3 mb-1 text-base font-semibold">{title}</h3>
+        <p className="m-0 text-sm text-mute">{text}</p>
+      </div>
+    </Ds>
   );
 }
 
@@ -55,44 +60,112 @@ const Grid = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3.5">{children}</div>
 );
 
+/** A berry ripens from green through amber to the accent: three circles, one caption each. */
+function Berries() {
+  const t = usePagesT();
+  const stages = [
+    ['bg-ok', 'Site.Elements.Ripeness.Green'],
+    ['bg-warn', 'Site.Elements.Ripeness.Pink'],
+    ['bg-acc', 'Site.Elements.Ripeness.Blue'],
+  ] as const;
+  return (
+    <>
+      {stages.map(([tone, key]) => (
+        <div key={key} className="flex flex-col items-center gap-1">
+          <div className={`size-9 rounded-full ${tone}`} role="img" aria-label={t(key)} />
+          <span className="text-xs text-mute">{t(key)}</span>
+        </div>
+      ))}
+    </>
+  );
+}
+
+const CRATE_SLOTS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+/** A crate: nine berries inside a square. */
+function Crate() {
+  return (
+    <div
+      className="grid size-16 grid-cols-3 content-center justify-items-center gap-1 rounded-lg border-2 border-line bg-bg p-1.5"
+      aria-hidden="true"
+    >
+      {CRATE_SLOTS.map((n) => (
+        <div key={n} className="size-3.5 rounded-full bg-acc" />
+      ))}
+    </div>
+  );
+}
+
+function Warning() {
+  return (
+    <div
+      className="grid size-16 place-items-center bg-warn pt-3 text-bg"
+      style={{ clipPath: 'polygon(50% 6%,96% 92%,4% 92%)' }}
+      aria-hidden="true"
+    >
+      <Snowflake className="size-6" />
+    </div>
+  );
+}
+
 export function Elements() {
   const t = useWikiT();
+  const pages = usePagesT();
   const site = useSiteT();
+  useHashScroll();
   return (
     <>
       <H1>{site('Site.Page.Elements.Title')}</H1>
-      <Lead>{t('Site.Layers.Elements.Hero.Description')}</Lead>
+      <Lead>{pages('Site.Elements.Lead')}</Lead>
+      <H2>{pages('Site.Elements.Shapes.Title')}</H2>
       <Grid>
         <Card
-          kind="circle"
-          title={t('Site.Layers.Elements.Shapes.Circle.Title')}
-          text={t('Site.Layers.Elements.Shapes.Circle.Description')}
-        />
+          name="Circle"
+          title={pages('Site.Elements.Circle.Title')}
+          text={pages('Site.Elements.Circle.Description')}
+        >
+          <Berries />
+        </Card>
         <Card
-          kind="square"
-          title={t('Site.Layers.Elements.Shapes.Square.Title')}
-          text={t('Site.Layers.Elements.Shapes.Square.Description')}
-        />
+          name="Square"
+          title={pages('Site.Elements.Square.Title')}
+          text={pages('Site.Elements.Square.Description')}
+        >
+          <Crate />
+        </Card>
         <Card
-          kind="tri"
-          title={t('Site.Layers.Elements.Shapes.Triangle.Title')}
-          text={t('Site.Layers.Elements.Shapes.Triangle.Description')}
-        />
+          name="Triangle"
+          title={pages('Site.Elements.Triangle.Title')}
+          text={pages('Site.Elements.Triangle.Description')}
+        >
+          <Warning />
+        </Card>
         <Card
-          kind="text"
-          title={t('Site.Layers.Elements.Shapes.Text.Title')}
-          text={t('Site.Layers.Elements.Shapes.Text.Description')}
-        />
+          name="Text"
+          title={pages('Site.Elements.Text.Title')}
+          text={pages('Site.Elements.Text.Description')}
+        >
+          <span className="text-3xl font-bold">{pages('Site.Elements.Text.Sample')}</span>
+        </Card>
         <Card
-          kind="circle"
-          title={t('Site.Layers.Elements.Shapes.Icon.Title')}
-          text={t('Site.Layers.Elements.Shapes.Icon.Description')}
-        />
+          name="Icon"
+          title={pages('Site.Elements.Icon.Title')}
+          text={pages('Site.Elements.Icon.Description')}
+        >
+          <Droplets className="size-7 text-acc" aria-hidden />
+          <Sprout className="size-7 text-ok" aria-hidden />
+          <Wheat className="size-7 text-warn" aria-hidden />
+          <Eye className="size-7 text-mute" aria-hidden />
+        </Card>
       </Grid>
       <H2>{t('Site.Layers.Elements.Spinners.Title')}</H2>
-      <SpinnerGallery />
+      <Ds name="Spinner">
+        <SpinnerGallery />
+      </Ds>
       <H2>{t('Site.Layers.Elements.Skeletons.Title')}</H2>
-      <SkeletonGallery />
+      <Ds name="Skeleton">
+        <SkeletonGallery />
+      </Ds>
       <SpecCatalog layer="element" />
     </>
   );
@@ -119,50 +192,15 @@ const POPUP_RULES = [
 
 export function Components() {
   const t = useWikiT();
+  const pages = usePagesT();
   const site = useSiteT();
   return (
     <>
       <H1>{site('Site.Page.Components.Title')}</H1>
-      <Lead>{t('Site.Layers.Components.Hero.Description')}</Lead>
-      <div className="flex flex-wrap items-center gap-3 rounded-blue-design border border-line bg-panel p-5">
-        <Button variant="primary" icon={<Plus className="size-4" />}>
-          {t('Site.Layers.Components.Buttons.Primary.Action')}
-        </Button>
-        <Button icon={<Download className="size-4" />}>
-          {t('Site.Layers.Components.Buttons.Secondary.Action')}
-        </Button>
-        <Button variant="ghost" icon={<Search className="size-4" />}>
-          {t('Site.Layers.Components.Buttons.Ghost.Action')}
-        </Button>
-        <Button variant="danger" icon={<Trash2 className="size-4" />}>
-          {t('Site.Layers.Components.Buttons.Danger.Action')}
-        </Button>
-        <Dropdown
-          label={t('Site.Layers.Components.Dropdown.Label')}
-          icon={<Circle className="size-4" />}
-          items={[
-            {
-              id: 'a',
-              label: t('Site.Layers.Components.Dropdown.First.Label'),
-              icon: <Circle className="size-4" />,
-              onSelect: () => {},
-            },
-            {
-              id: 'b',
-              label: t('Site.Layers.Components.Dropdown.Second.Label'),
-              icon: <Circle className="size-4" />,
-              onSelect: () => {},
-            },
-          ]}
-        />
-        <Input
-          label={t('Site.Layers.Components.Input.Label')}
-          icon={<Search className="size-4" />}
-          placeholder={t('Site.Layers.Components.Input.Placeholder')}
-        />
-      </div>
-      <ComponentGallery />
+      <Lead>{pages('Site.Components.Lead')}</Lead>
+      <ComponentDocs />
       <SpecCatalog layer="component" />
+      <ComponentGallery />
       <h2 className="mb-2 mt-9 text-xl font-semibold">
         {t('Site.Layers.Components.Popups.Title')}
       </h2>
@@ -174,7 +212,7 @@ export function Components() {
         ))}
       </ul>
       <p>
-        <a className="text-acc" href="/design/demo/">
+        <a className="text-acc" href="/design/app/operations">
           {t('Site.Layers.Components.Demo.Action')}
         </a>
       </p>

@@ -150,14 +150,14 @@ function mote(e: ParticleEngine, x: number, y: number, vx: number, vy: number, l
     sway: rand(6, 16),
     swayF: rand(0.5, 1.4),
     shape: 'glow',
-    color: pick(['rgba(255,217,138,0.9)', 'rgba(255,236,176,0.8)', 'rgba(255,196,110,0.8)']),
+    color: pick(['rgba(255,214,64,0.9)', 'rgba(250,232,110,0.85)', 'rgba(255,196,60,0.8)']),
   });
 }
 
 export const WEATHER_PRESETS: Record<WeatherPreset, PresetDef> = {
   rain: {
     label: 'Rain',
-    use: 'Weather, a moody or calm background.',
+    use: 'A soaking rain over the rows: irrigation can wait.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(26, k); i++) {
         const drop0 = rand(110, 240);
@@ -174,8 +174,8 @@ export const WEATHER_PRESETS: Record<WeatherPreset, PresetDef> = {
     },
   },
   shootingStars: {
-    label: 'Shooting stars',
-    use: 'A night sky, a wish, something rare.',
+    label: 'Perseids',
+    use: 'Shooting stars over the field on a clear August night.',
     burst(e, x, y, k) {
       shootingStar(e, x - 90, y - 50);
       for (let i = 0; i < n(7, k); i++) {
@@ -211,8 +211,8 @@ export const WEATHER_PRESETS: Record<WeatherPreset, PresetDef> = {
     },
   },
   aurora: {
-    label: 'Aurora',
-    use: 'Wonder, calm, a quiet northern night.',
+    label: 'Northern lights',
+    use: 'Aurora over Lac-Saint-Jean, a quiet night in the rows.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(10, k); i++) {
         const a = rand(0, 6.28);
@@ -263,8 +263,8 @@ export const WEATHER_PRESETS: Record<WeatherPreset, PresetDef> = {
     },
   },
   dust: {
-    label: 'Dust',
-    use: 'Golden light, warmth, a quiet room.',
+    label: 'Pollen',
+    use: 'Golden pollen drifting on a warm day, the bees are out.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(18, k); i++) {
         const a = rand(0, 6.28);
@@ -279,8 +279,8 @@ export const WEATHER_PRESETS: Record<WeatherPreset, PresetDef> = {
     },
   },
   lightning: {
-    label: 'Lightning',
-    use: 'A storm, a shock, a sudden alert.',
+    label: 'Storm warning',
+    use: 'A storm cell on the radar: bring the pickers in.',
     burst(e, x, y) {
       strike(e, x, y);
     },

@@ -7,6 +7,7 @@ const topics: DocTopic[] = [
     slug: 'a',
     group: 'wiki',
     title: { fr: 'Thème', en: 'Theme' },
+    subtitle: { fr: 'L’aube et le crépuscule', en: 'Dawn and dusk' },
     summary: { fr: 'Couleurs et skins.', en: 'Colours and skins.' },
     body: { fr: ['Le mode sombre.'], en: ['Dark mode.'] },
   },
@@ -14,6 +15,7 @@ const topics: DocTopic[] = [
     slug: 'b',
     group: 'wiki',
     title: { fr: 'Export', en: 'Export' },
+    subtitle: { fr: 'La caisse part', en: 'The crate ships' },
     summary: { fr: 'Sauvegarder un fichier.', en: 'Save a file.' },
     body: { fr: ['PNG et SVG.'], en: ['PNG and SVG.'] },
   },
@@ -32,6 +34,11 @@ describe('searchTopics', () => {
   it('matches words in the body, in the chosen language only', () => {
     expect(searchTopics(topics, 'sombre', 'fr').map((t) => t.slug)).toEqual(['a']);
     expect(searchTopics(topics, 'sombre', 'en')).toEqual([]);
+  });
+
+  it('finds a topic by the farm line under its title', () => {
+    expect(searchTopics(topics, 'crepuscule', 'fr').map((t) => t.slug)).toEqual(['a']);
+    expect(searchTopics(topics, 'crate', 'en').map((t) => t.slug)).toEqual(['b']);
   });
 
   it('requires every query word to match', () => {

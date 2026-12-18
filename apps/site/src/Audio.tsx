@@ -14,8 +14,12 @@ import { Button } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
 import { Music, Waves } from 'lucide-react';
 import { usePagesT } from './catalog.pages';
+import { useProjectT } from './catalog.project';
+import type { Text } from './farm/domain';
+import { Ds } from './farm/xray';
 import { H1, H2, Lead } from './Headings';
 import { useSiteT } from './i18n';
+import { useLang } from './useLang';
 
 const Code = ({ children }: { children: string }) => (
   <pre
@@ -41,6 +45,20 @@ const SOUNDBOARD = [
 ];
 
 const NOTIFY_EVENT = 'notify:success';
+
+// What each sound means on the farm. The ids are engine names and stay as they are; the caption is the chore.
+const PAD_NOTE: Record<string, Text> = {
+  click: { fr: 'Bouton pressé', en: 'Button pressed' },
+  tap: { fr: 'Baie touchée', en: 'Berry tapped' },
+  toggleOn: { fr: 'Pompe en marche', en: 'Pump on' },
+  toggleOff: { fr: 'Pompe arrêtée', en: 'Pump off' },
+  open: { fr: 'Barrière ouverte', en: 'Gate open' },
+  close: { fr: 'Barrière fermée', en: 'Gate closed' },
+  success: { fr: 'Lot approuvé', en: 'Batch approved' },
+  error: { fr: 'Gel détecté', en: 'Frost detected' },
+  bounce: { fr: 'Test de rebond', en: 'Bounce test' },
+  'notify:success': { fr: 'Prêt à cueillir', en: 'Pick-ready' },
+};
 
 // Square pads: icon over label, a fixed 7rem so every row lines up.
 const PAD =
@@ -68,49 +86,63 @@ export function Audio() {
   const { locale } = useLocale();
   const t = usePagesT();
   const site = useSiteT();
+  const farm = useProjectT();
+  const lang = useLang();
   return (
     <>
       <H1>{site('Site.Page.Audio.Title')}</H1>
-      <Lead>{t('Site.Audio.Description')}</Lead>
+      <Lead>{farm('Site.Farm.Audio.Lead')}</Lead>
 
-      <H2>{t('Site.Audio.Soundboard.Title')}</H2>
-      <div className="grid grid-cols-[repeat(auto-fill,7rem)] justify-center gap-2 sm:justify-start rounded-blue-design border border-line bg-panel p-5">
-        {SOUNDBOARD.map((n) => (
+      <H2>{farm('Site.Farm.Audio.Soundboard.Title')}</H2>
+      <Ds name="Button">
+        <div className="grid grid-cols-[repeat(auto-fill,7rem)] justify-center gap-2 sm:justify-start rounded-blue-design border border-line bg-panel p-5">
+          {SOUNDBOARD.map((n) => (
+            <Button
+              key={n}
+              data-sfx="off"
+              className={PAD}
+              icon={<Waves className="size-6" />}
+              onClick={() => audio.play(n, n === 'bounce' ? { pitch: 4 } : {})}
+            >
+              <span className="block text-center">{n}</span>
+              <span className="block text-center text-xs font-normal text-mute">
+                {PAD_NOTE[n]?.[lang]}
+              </span>
+            </Button>
+          ))}
           <Button
-            key={n}
-            data-sfx="off"
+            variant="primary"
             className={PAD}
-            icon={<Waves className="size-6" />}
-            onClick={() => audio.play(n, n === 'bounce' ? { pitch: 4 } : {})}
+            icon={<Music className="size-6" />}
+            onClick={() => audio.emit(NOTIFY_EVENT)}
           >
-            {n}
+            <span className="block text-center">{NOTIFY_EVENT}</span>
+            <span className="block text-center text-xs font-normal opacity-80">
+              {PAD_NOTE[NOTIFY_EVENT]?.[lang]}
+            </span>
           </Button>
-        ))}
-        <Button
-          variant="primary"
-          className={PAD}
-          icon={<Music className="size-6" />}
-          onClick={() => audio.emit(NOTIFY_EVENT)}
-        >
-          {NOTIFY_EVENT}
-        </Button>
-      </div>
+        </div>
+      </Ds>
 
       <H2>{t('Site.Audio.Try.Title')}</H2>
-      <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
-        <AudioMixer lang={locale === 'fr' ? 'fr' : 'en'} />
-      </div>
+      <Ds name="AudioMixer">
+        <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
+          <AudioMixer lang={locale === 'fr' ? 'fr' : 'en'} />
+        </div>
+      </Ds>
 
       <H2>{site('Site.Page.Microphone.Title')}</H2>
       <p className="m-0 mb-3 max-w-[48rem] text-sm text-mute">
-        {site('Site.Audio.Microphone.Text')}{' '}
+        {farm('Site.Farm.Audio.Microphone.Text')}{' '}
         <Link to="/audio/microphone" className="text-acc">
           {site('Site.Audio.Microphone.Link')}
         </Link>
       </p>
-      <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
-        <MicrophonePanel lang={locale === 'fr' ? 'fr' : 'en'} />
-      </div>
+      <Ds name="MicrophonePanel">
+        <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
+          <MicrophonePanel lang={locale === 'fr' ? 'fr' : 'en'} />
+        </div>
+      </Ds>
 
       <H2>{t('Site.Audio.Use.Title')}</H2>
       <Code>{`import { getAudio } from '@blue-design/audio';
@@ -158,7 +190,7 @@ audio.update({ sync: '1/8', sfx: { send: [0.3, 0] } });`}</Code>
       </dl>
 
       <H2>{t('Site.Audio.Notes.Title')}</H2>
-      <p className="m-0 max-w-[48rem] text-sm text-mute">{t('Site.Audio.Notes.Description')}</p>
+      <p className="m-0 max-w-[48rem] text-sm text-mute">{farm('Site.Farm.Audio.Notes.Text')}</p>
       <p className="m-0 mt-3 max-w-[48rem] text-sm text-mute">
         {t('Site.Audio.Demo.Label')} <a href="/design/demo/audio">{'/design/demo/audio'}</a>{' '}
         {/* i18n-ignore: url */}

@@ -29,6 +29,7 @@ import { Landing } from './Landing';
 import { Layout } from './Layout';
 import { Microphone } from './Microphone';
 import { NotFound } from './NotFound';
+import { SECTION_IDS } from './nav';
 import { OnboardingPage, OnboardingSettingsPage } from './Onboarding';
 import { ParticlesPage } from './Particles';
 import { Components, Elements } from './pages';
@@ -37,8 +38,6 @@ import { SectionPage } from './SectionPage';
 import { Status } from './Status';
 import { Tests } from './TestsPage';
 import { Urls } from './Urls';
-
-const SECTION_IDS = ['design', 'layers', 'audio', 'reference', 'project', 'help', 'settings'];
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });
 

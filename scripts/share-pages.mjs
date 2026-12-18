@@ -3,6 +3,7 @@
  * build.mjs calls writeSharePages after it writes one index.html per route, so each page file is rewritten here.
  * The head tags come from buildMeta and the card from renderPoster through svgToPng, both in packages/meta/src,
  * loaded through Vite so the TypeScript sources run as they do in the app.
+ * The cards use the Bleuet blueberry colours (BERRY_CARD_COLORS), so a pasted link looks like the product.
  * The old head tags of the page (title, description, canonical, og:*, twitter:*) are removed first, so the
  * page carries exactly one set. Cards go to dist/<base>/og/<slug>.png, the URL the tags point to.
  */
@@ -38,10 +39,9 @@ export async function writeSharePages(routes, distRoot = 'dist') {
   try {
     const { buildMeta } = await vite.ssrLoadModule('/packages/meta/src/build.ts');
     const { tagToHtml } = await vite.ssrLoadModule('/packages/meta/src/html.ts');
-    const { pageMeta, pageCardText, shareSlug, webManifest, SHARE_APP } = await vite.ssrLoadModule(
-      '/packages/meta/src/share-pages.ts',
-    );
-    const { darkSkin, renderPoster } = await vite.ssrLoadModule('/packages/meta/src/card.ts');
+    const { pageMeta, pageCardText, shareSlug, webManifest, SHARE_APP, BERRY_CARD_COLORS } =
+      await vite.ssrLoadModule('/packages/meta/src/share-pages.ts');
+    const { renderPoster } = await vite.ssrLoadModule('/packages/meta/src/card.ts');
     const { svgToPng } = await vite.ssrLoadModule('/packages/meta/src/render.ts');
     for (const [base, pages] of Object.entries(routes)) {
       if (existsSync(`${distRoot}${base}/index.html`)) {
@@ -56,7 +56,7 @@ export async function writeSharePages(routes, distRoot = 'dist') {
         const svg = renderPoster({
           ...pageCardText(route, 'fr', base),
           app: SHARE_APP,
-          colors: darkSkin,
+          colors: BERRY_CARD_COLORS,
         });
         mkdirSync(`${distRoot}${base}/og`, { recursive: true });
         writeFileSync(

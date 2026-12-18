@@ -11,14 +11,16 @@ import {
   RotateCcw,
   SlidersHorizontal,
 } from 'lucide-react';
-import { type ReactNode, type Ref, useEffect, useRef, useState } from 'react';
+import { type ReactNode, type Ref, useEffect, useId, useRef, useState } from 'react';
 import { cn } from './cn';
 import {
+  activeLeafId,
   clampWidth,
   moveBefore,
   ordered,
   PANEL_LIMITS,
   type SidePanelNode,
+  trailIds,
   usePanelState,
 } from './sidePanelState';
 
@@ -50,15 +52,29 @@ const EN: SidePanelLabels = {
   down: 'Move down',
 };
 
+/** What a link renderer receives: the row classes, the label and icon, and whether this is the current page. */
+export interface SidePanelLinkProps {
+  className: string;
+  children: ReactNode;
+  active: boolean;
+  'aria-current': 'page' | undefined;
+}
+
 export interface SidePanelProps {
-  /** Saved under this id: width, collapsed, folded sections, hidden and reordered items. */
+  /** Saved under this id: width, collapsed, hidden and reordered items. */
   id: string;
-  /** Items and sections. A node with `children` is a collapsible section, nested as deep as needed. */
+  /**
+   * Items and sections. A node with `children` is a collapsible section (or, with `heading`, a small caps
+   * caption over its items). Keep it to two levels: the calm layout opens only the section of the current page.
+   */
   nodes: SidePanelNode[];
+  /** The current path. It highlights its page and opens its section; every other section starts folded. */
+  current?: string;
   /** Draws a leaf. Use it to plug a router link; default is a plain anchor. */
-  renderLink?: (node: SidePanelNode, p: { className: string; children: ReactNode }) => ReactNode;
-  /** Above and below the list. They receive `rail` (true when collapsed to icons). */
+  renderLink?: (node: SidePanelNode, p: SidePanelLinkProps) => ReactNode;
+  /** Pinned above the list. Receives `rail` (true when collapsed to icons). */
   header?: (rail: boolean) => ReactNode;
+  /** Pinned below the list, so it is always in view. */
   footer?: (rail: boolean) => ReactNode;
   labels?: Partial<SidePanelLabels>;
   ariaLabel?: string;
@@ -79,23 +95,24 @@ const useWide = () => {
   return wide;
 };
 
-const row =
-  'flex min-w-0 items-center gap-2.5 rounded-blue-design-sm px-2.5 py-2 text-fg no-underline transition-colors hover:bg-fg/10 data-[status=active]:bg-acc/20 data-[status=active]:text-acc';
-/** The link inside a shared row: the row carries hover and the current page highlight, so the chevron sits inside it. */
-const rowBare =
-  'flex min-w-0 items-center gap-2.5 rounded-blue-design-sm px-2.5 py-2 text-fg no-underline data-[status=active]:text-acc';
-const sharedRow =
-  'flex min-w-0 items-center gap-0.5 rounded-blue-design-sm pr-1 transition-colors hover:bg-fg/10 has-[[data-status=active]]:bg-acc/20 has-[[data-status=active]]:text-acc';
+const rowBase =
+  'flex min-w-0 items-center gap-2.5 rounded-blue-design-sm px-2.5 py-1.5 text-sm no-underline transition-colors';
+const rowIdle = 'text-fg hover:bg-fg/10 [&>svg]:text-mute';
+/** Current page: tinted row, a thin accent bar on its left edge (colour only, no size change). */
+const rowOn =
+  'bg-acc/15 font-medium text-acc before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-acc [&>svg]:text-acc';
 const tool =
   'inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-blue-design-sm border-0 bg-transparent p-0 text-mute transition-colors hover:bg-fg/10 hover:text-fg disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
 
 /**
- * Resizable, collapsible side panel with nested collapsible sections.
- * Customize mode hides items and reorders them (drag, or the arrow buttons); everything is remembered per `id`.
+ * Resizable, collapsible side panel in a calm layout: a pinned header, a scrolling list and a pinned footer.
+ * Only the section that holds the current page is open; headings are small caps captions. Customize mode hides
+ * items and reorders them (drag, or the arrow buttons); width, collapse and those choices are remembered per `id`.
  */
 export function SidePanel({
   id,
   nodes,
+  current,
   renderLink,
   header,
   footer,
@@ -109,20 +126,34 @@ export function SidePanel({
   const { state, patch, reset } = usePanelState(id);
   const [editing, setEditing] = useState(false);
   const [dragId, setDragId] = useState<string | null>(null);
+  /** The section the person opened by hand: a section id, null for all shut, undefined to follow the page. */
+  const [picked, setPicked] = useState<string | null | undefined>(undefined);
+  const uid = useId();
   const wide = useWide();
   const rail = state.collapsed && wide;
   const drag = useRef(false);
   const width = rail ? PANEL_LIMITS.rail : state.width;
 
+  const activeId = activeLeafId(nodes, current);
+  const pageTrail = trailIds(nodes, activeId);
+  const open = new Set(
+    picked === undefined ? pageTrail : picked ? [...trailIds(nodes, picked), picked] : [],
+  );
+
+  // A new page starts a fresh accordion: only its own section is open.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the page change is the trigger
+  useEffect(() => setPicked(undefined), [current]);
+
   const setOrder = (parent: string, ids: string[]) =>
     patch((s) => ({ order: { ...s.order, [parent]: ids } }));
-  const toggle = (list: 'closed' | 'hidden', nid: string) =>
+  const toggleHidden = (nid: string) =>
     patch((s) => ({
-      [list]: s[list].includes(nid) ? s[list].filter((x) => x !== nid) : [...s[list], nid],
+      hidden: s.hidden.includes(nid) ? s.hidden.filter((x) => x !== nid) : [...s.hidden, nid],
     }));
 
-  const leaf = (n: SidePanelNode, extra = '', bare = false) => {
-    const cls = cn(bare ? rowBare : row, extra);
+  const leaf = (n: SidePanelNode) => {
+    const active = n.id === activeId;
+    const cls = cn(rowBase, 'relative', active ? rowOn : rowIdle);
     const inner = (
       <>
         {n.icon}
@@ -130,9 +161,22 @@ export function SidePanel({
         {!rail && <span className="min-w-0 flex-1 truncate">{n.label}</span>}
       </>
     );
-    if (renderLink) return renderLink(n, { className: cls, children: inner });
+    const ariaCurrent = active ? ('page' as const) : undefined;
+    if (renderLink) {
+      return renderLink(n, {
+        className: cls,
+        children: inner,
+        active,
+        'aria-current': ariaCurrent,
+      });
+    }
     return (
-      <a href={n.href} className={cls} title={rail ? n.label : undefined}>
+      <a
+        href={n.href}
+        className={cls}
+        aria-current={ariaCurrent}
+        title={rail ? n.label : undefined}
+      >
         {inner}
       </a>
     );
@@ -162,38 +206,82 @@ export function SidePanel({
         >
           <MoveDown className="size-3" aria-hidden />
         </button>
-        <button
-          type="button"
-          className={tool}
-          aria-label={`${hidden ? L.show : L.hide}: ${n.label}`}
-          aria-pressed={hidden}
-          onClick={() => toggle('hidden', n.id)}
-        >
-          {hidden ? (
-            <EyeOff className="size-3" aria-hidden />
-          ) : (
-            <Eye className="size-3" aria-hidden />
-          )}
-        </button>
+        {!n.heading && (
+          <button
+            type="button"
+            className={tool}
+            aria-label={`${hidden ? L.show : L.hide}: ${n.label}`}
+            aria-pressed={hidden}
+            onClick={() => toggleHidden(n.id)}
+          >
+            {hidden ? (
+              <EyeOff className="size-3" aria-hidden />
+            ) : (
+              <Eye className="size-3" aria-hidden />
+            )}
+          </button>
+        )}
       </span>
     );
   };
 
-  const list = (items: SidePanelNode[], parent: string, depth: number): ReactNode => {
+  const heading = (n: SidePanelNode) =>
+    rail ? (
+      <hr className="mx-2 my-2 border-0 border-t border-line" aria-hidden />
+    ) : (
+      <div
+        id={`${uid}-${n.id}`}
+        className="px-2.5 pt-5 pb-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-mute"
+      >
+        {n.label}
+      </div>
+    );
+
+  const section = (n: SidePanelNode, isOpen: boolean) => {
+    const holdsPage = pageTrail.includes(n.id);
+    return (
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        title={rail ? n.label : undefined}
+        className={cn(
+          rowBase,
+          holdsPage && (rail || !isOpen) ? 'text-acc [&>svg]:text-acc' : rowIdle,
+          'w-full cursor-pointer border-0 bg-transparent text-left font-inherit',
+          holdsPage && !rail && 'font-medium',
+          rail && holdsPage && 'bg-acc/15',
+        )}
+        onClick={() => {
+          if (rail) {
+            patch({ collapsed: false });
+            setPicked(n.id);
+          } else setPicked(isOpen ? null : n.id);
+        }}
+      >
+        {n.icon}
+        {!rail && (
+          <>
+            <span className="min-w-0 flex-1 truncate">{n.label}</span>
+            {isOpen ? (
+              <ChevronDown className="size-4 shrink-0 text-mute" aria-hidden />
+            ) : (
+              <ChevronRight className="size-4 shrink-0 text-mute" aria-hidden />
+            )}
+          </>
+        )}
+      </button>
+    );
+  };
+
+  const list = (items: SidePanelNode[], parent: string): ReactNode => {
     const siblings = ordered(items, state.order[parent]);
-    const shown = editing ? siblings : siblings.filter((n) => !state.hidden.includes(n.id));
-    return shown.map((n) => {
+    const visible = (n: SidePanelNode): boolean =>
+      editing ||
+      (!state.hidden.includes(n.id) && (!n.children || n.children.some((c) => visible(c))));
+    return siblings.filter(visible).map((n) => {
       const isHidden = state.hidden.includes(n.id);
-      const section = !!n.children;
-      const open = !state.closed.includes(n.id);
-      const wrap = cn(
-        'flex min-w-0 items-center gap-0.5 rounded-blue-design-sm transition-colors',
-        isHidden && 'opacity-50',
-        dragId === n.id && 'opacity-40',
-      );
-      // Drag handles and the eye toggle sit in the sidebar on desktop, not only in customize mode.
-      const reorderable = editing || (wide && !rail);
-      const dnd = reorderable
+      const isOpen = open.has(n.id);
+      const dnd = editing
         ? {
             draggable: true,
             onDragStart: (e: React.DragEvent) => {
@@ -222,91 +310,32 @@ export function SidePanel({
             },
           }
         : {};
+      const kids = n.children ? list(n.children, n.id) : null;
+      // A heading names the group of items under it for screen readers.
+      const wrap = n.heading
+        ? { role: 'group', 'aria-labelledby': rail ? undefined : `${uid}-${n.id}` }
+        : { role: 'presentation' };
       return (
-        <div key={n.id} role="presentation" {...dnd}>
-          <div className={wrap}>
-            {reorderable && (
+        <div key={n.id} {...wrap} {...dnd}>
+          <div
+            className={cn(
+              'flex min-w-0 items-center gap-0.5 rounded-blue-design-sm transition-colors',
+              isHidden && 'opacity-50',
+              dragId === n.id && 'opacity-40',
+            )}
+          >
+            {editing && !rail && (
               <GripVertical className="size-3.5 shrink-0 cursor-grab text-mute" aria-hidden />
             )}
             <div className="min-w-0 flex-1">
-              {section && n.href ? (
-                <div className={rail ? 'flex min-w-0 items-center gap-0.5' : sharedRow}>
-                  <div
-                    className="min-w-0 flex-1"
-                    role="presentation"
-                    onClickCapture={() => {
-                      if (!open) toggle('closed', n.id);
-                    }}
-                  >
-                    {leaf(n, depth === 0 && !rail ? 'font-semibold' : '', !rail)}
-                  </div>
-                  {!rail && (
-                    <button
-                      type="button"
-                      className={cn(tool, 'size-7')}
-                      aria-expanded={open}
-                      aria-label={n.label}
-                      onClick={() => toggle('closed', n.id)}
-                    >
-                      {open ? (
-                        <ChevronDown className="size-4" aria-hidden />
-                      ) : (
-                        <ChevronRight className="size-4" aria-hidden />
-                      )}
-                    </button>
-                  )}
-                </div>
-              ) : section ? (
-                <button
-                  type="button"
-                  aria-expanded={open}
-                  title={rail ? n.label : undefined}
-                  className={cn(
-                    row,
-                    'w-full cursor-pointer border-0 bg-transparent text-left font-inherit',
-                    depth === 0 && !rail && 'font-semibold',
-                  )}
-                  onClick={() => {
-                    if (rail) {
-                      patch((s) => ({
-                        collapsed: false,
-                        closed: s.closed.filter((x) => x !== n.id),
-                      }));
-                    } else toggle('closed', n.id);
-                  }}
-                >
-                  {n.icon}
-                  {!rail && (
-                    <>
-                      <span className="min-w-0 flex-1 truncate">{n.label}</span>
-                      {open ? (
-                        <ChevronDown className="size-4 shrink-0 text-mute" aria-hidden />
-                      ) : (
-                        <ChevronRight className="size-4 shrink-0 text-mute" aria-hidden />
-                      )}
-                    </>
-                  )}
-                </button>
-              ) : (
-                leaf(n)
-              )}
+              {n.heading ? heading(n) : n.children ? section(n, isOpen) : leaf(n)}
             </div>
             {editing && !rail && controls(n, siblings, parent)}
-            {!editing && wide && !rail && (
-              <button
-                type="button"
-                className={tool}
-                aria-label={`${L.hide}: ${n.label}`}
-                title={L.hide}
-                onClick={() => toggle('hidden', n.id)}
-              >
-                <Eye className="size-3" aria-hidden />
-              </button>
-            )}
           </div>
-          {section && open && !rail && (
-            <div className="ml-2.5 border-l border-line pl-1">
-              {list(n.children ?? [], n.id, depth + 1)}
+          {n.heading && <div className="flex flex-col gap-0.5">{kids}</div>}
+          {n.children && !n.heading && isOpen && !rail && (
+            <div className="mt-0.5 mb-1 ml-4 flex flex-col gap-0.5 border-l border-line pl-1.5">
+              {kids}
             </div>
           )}
         </div>
@@ -321,23 +350,23 @@ export function SidePanel({
       aria-label={ariaLabel}
       style={{ '--sp-w': `${width}px` } as React.CSSProperties}
       className={cn(
-        'flex w-64 md:relative flex-col gap-0.5 border-r border-line bg-panel md:w-(--sp-w) md:shrink-0',
+        'flex w-64 md:relative flex-col border-r border-line bg-panel md:w-(--sp-w) md:shrink-0',
         !drag.current && 'md:transition-[width]',
         className,
       )}
     >
+      {header && <div className={cn('shrink-0 pt-3', rail ? 'px-2' : 'px-3')}>{header(rail)}</div>}
       <div
         className={cn(
-          'flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden',
-          rail ? 'p-2' : 'p-3',
+          'flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden pb-2',
+          rail ? 'px-2' : 'px-3',
         )}
       >
-        {header?.(rail)}
-        {list(nodes, '', 0)}
+        {list(nodes, '')}
         {editing && (
           <button
             type="button"
-            className={cn(row, 'mt-2 cursor-pointer border-0 bg-transparent text-mute')}
+            className={cn(rowBase, rowIdle, 'mt-2 cursor-pointer border-0 bg-transparent')}
             onClick={() => {
               reset();
               setEditing(false);
@@ -347,36 +376,41 @@ export function SidePanel({
             {!rail && <span className="truncate">{L.reset}</span>}
           </button>
         )}
-        <div className="mt-auto flex flex-col gap-0.5 pt-3">
-          {footer?.(rail)}
-          <div
-            className={cn('hidden gap-1 md:flex', rail ? 'flex-col items-center' : 'items-center')}
+      </div>
+      <div
+        className={cn(
+          'flex shrink-0 flex-col gap-2 border-t border-line py-2.5',
+          rail ? 'px-2' : 'px-3',
+        )}
+      >
+        {footer?.(rail)}
+        <div
+          className={cn('hidden gap-1 md:flex', rail ? 'flex-col items-center' : 'items-center')}
+        >
+          <button
+            type="button"
+            className={cn(tool, 'size-8', editing && 'bg-acc/20 text-acc')}
+            aria-label={editing ? L.done : L.customize}
+            aria-pressed={editing}
+            title={editing ? L.done : L.customize}
+            onClick={() => setEditing((e) => !e)}
           >
-            <button
-              type="button"
-              className={cn(tool, 'size-8', editing && 'bg-acc/20 text-acc')}
-              aria-label={editing ? L.done : L.customize}
-              aria-pressed={editing}
-              title={editing ? L.done : L.customize}
-              onClick={() => setEditing((e) => !e)}
-            >
-              <SlidersHorizontal className="size-4" aria-hidden />
-            </button>
-            <button
-              type="button"
-              className={cn(tool, 'size-8')}
-              aria-label={rail ? L.expand : L.collapse}
-              aria-expanded={!rail}
-              title={rail ? L.expand : L.collapse}
-              onClick={() => patch((s) => ({ collapsed: !s.collapsed }))}
-            >
-              {rail ? (
-                <PanelLeftOpen className="size-4" aria-hidden />
-              ) : (
-                <PanelLeftClose className="size-4" aria-hidden />
-              )}
-            </button>
-          </div>
+            <SlidersHorizontal className="size-4" aria-hidden />
+          </button>
+          <button
+            type="button"
+            className={cn(tool, 'size-8')}
+            aria-label={rail ? L.expand : L.collapse}
+            aria-expanded={!rail}
+            title={rail ? L.expand : L.collapse}
+            onClick={() => patch((s) => ({ collapsed: !s.collapsed }))}
+          >
+            {rail ? (
+              <PanelLeftOpen className="size-4" aria-hidden />
+            ) : (
+              <PanelLeftClose className="size-4" aria-hidden />
+            )}
+          </button>
         </div>
       </div>
       <div

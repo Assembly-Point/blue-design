@@ -13,7 +13,9 @@ import { Button, SkeletonList } from '@blue-design/ui';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { usePagesT } from './catalog.pages';
+import { useProjectT } from './catalog.project';
 import { roadmapTitle, useRoadmap } from './data';
+import { Ds } from './farm/xray';
 import { useSiteT } from './i18n';
 import { STATUS_COLOR } from './pages';
 import { filterRoadmapItems, RoadmapFilter, readRoadmapFilter } from './RoadmapFilter';
@@ -21,25 +23,27 @@ import { RoadmapVotes } from './RoadmapVotes';
 import { SystemsProgress } from './SystemsPage';
 import { useLang } from './useLang';
 
+// The four columns read as an orchard calendar: growing, to plant, next season, harvested.
 const LABELS = {
-  doing: 'Site.Roadmap.Doing.Title',
-  next: 'Site.Roadmap.Next.Title',
-  later: 'Site.Roadmap.Later.Title',
-  done: 'Site.Roadmap.Done.Title',
+  doing: 'Site.Farm.Roadmap.Doing.Title',
+  next: 'Site.Farm.Roadmap.Next.Title',
+  later: 'Site.Farm.Roadmap.Later.Title',
+  done: 'Site.Farm.Roadmap.Done.Title',
 } as const;
 
 export function Roadmap() {
   const lang = useLang();
   const t = usePagesT();
+  const farm = useProjectT();
   const site = useSiteT();
   const { data, isPending, isError, refetch, isFetching } = useRoadmap();
   const [filter, setFilter] = useState(() => readRoadmapFilter(window.location.search));
   const filterLabels = {
     all: t('Site.Roadmap.Filter.All.Label'),
-    doing: t(LABELS.doing),
-    next: t(LABELS.next),
-    later: t(LABELS.later),
-    done: t(LABELS.done),
+    doing: farm(LABELS.doing),
+    next: farm(LABELS.next),
+    later: farm(LABELS.later),
+    done: farm(LABELS.done),
   };
   const items = data ? filterRoadmapItems(data.items, filter) : [];
   return (
@@ -47,7 +51,10 @@ export function Roadmap() {
       <h1 className="m-0 mb-1.5 text-4xl font-bold tracking-tight">
         {site('Site.Page.Roadmap.Title')}
       </h1>
-      <p className="m-0 mb-7 text-[1.0625rem] text-mute">
+      <p className="m-0 mb-2 max-w-[48rem] text-[1.0625rem] text-mute">
+        {farm('Site.Farm.Roadmap.Lead')}
+      </p>
+      <p className="m-0 mb-7 text-sm text-mute">
         {data
           ? t('Site.Roadmap.Updated.Description', { date: data.updated })
           : isError
@@ -80,7 +87,7 @@ export function Roadmap() {
           {(Object.keys(LABELS) as Array<keyof typeof LABELS>).map((s) => (
             <section key={s}>
               <h2 className={`mt-0 mb-2.5 text-xl font-semibold ${STATUS_COLOR[s]}`}>
-                {t(LABELS[s])}
+                {farm(LABELS[s])}
               </h2>
               {items
                 .filter((i) => i.s === s)
@@ -97,8 +104,12 @@ export function Roadmap() {
           ))}
         </div>
       )}
-      <h2 className="mt-10 mb-3 text-2xl font-semibold">{t('Site.Roadmap.Progress.Title')}</h2>
-      <SystemsProgress />
+      <h2 className="mt-10 mb-3 text-2xl font-semibold">
+        {farm('Site.Farm.Roadmap.Progress.Title')}
+      </h2>
+      <Ds name="Progress">
+        <SystemsProgress />
+      </Ds>
       <RoadmapVotes />
     </>
   );

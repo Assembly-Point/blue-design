@@ -1,0 +1,531 @@
+/**
+ * docs.charts.tsx: documentation and live demos of the charts, maps and graphs of @blue-design/charts.
+ *
+ * Where it lives: apps/site/src/gallery. Collected by registry.ts.
+ * Problem: a chart needs numbers that tell a story; random data would break the farm illusion.
+ * What it does: BarChart, Donut, XYChart, Heatmap, Sparkline, StatTile, Meter, Map2D, ForceGraph, NodeEditor and
+ * PerfPanel, all fed by FIELDS, VARIETIES and the deterministic series() of the farm domain.
+ * Gotcha: every number comes from the domain file, so the dashboard and this page always agree.
+ */
+import {
+  BarChart,
+  Donut,
+  ForceGraph,
+  type FrameRecord,
+  type Graph,
+  Heatmap,
+  Map2D,
+  type MapRegion,
+  Meter,
+  NodeEditor,
+  PerfPanel,
+  Sparkline,
+  StatTile,
+  XYChart,
+} from '@blue-design/charts';
+import { useMemo } from 'react';
+import { FIELDS, series, VARIETIES } from '../farm/domain';
+import { useLang } from '../useLang';
+import { doc } from './types';
+import { useTx } from './useTx';
+
+/** Expected kilograms per field: bushes times the variety's yield per bush. */
+const fieldYield = (id: string) => {
+  const f = FIELDS.find((field) => field.id === id);
+  const v = VARIETIES.find((variety) => variety.id === f?.variety);
+  return Math.round((f?.bushes ?? 0) * (v?.yieldKg ?? 0));
+};
+
+function BarDemo() {
+  const x = useTx();
+  return (
+    <BarChart
+      title={x('Rendement attendu par champ (kg)', 'Expected yield per field (kg)')}
+      height={220}
+      data={FIELDS.map((f) => ({ id: f.id, label: f.name, value: fieldYield(f.id) }))}
+    />
+  );
+}
+
+function DonutDemo() {
+  const x = useTx();
+  const byVariety = VARIETIES.map((v) => ({
+    id: v.id,
+    label: v.name,
+    value: FIELDS.filter((f) => f.variety === v.id).reduce((sum, f) => sum + f.bushes, 0),
+  })).filter((d) => d.value > 0);
+  return (
+    <Donut title={x('Buissons par variété', 'Bushes per variety')} data={byVariety} size={200} />
+  );
+}
+
+function XYDemo() {
+  const x = useTx();
+  const days = Array.from({ length: 30 }, (_, i) => i + 1);
+  return (
+    <XYChart
+      kind="area"
+      height={230}
+      data={{
+        title: x('Humidité du sol, juin', 'Soil moisture, June'),
+        xs: days,
+        xLabel: (d) => x(`${d} juin`, `June ${d}`),
+        yLabel: (v) => `${Math.round(v)} %`,
+        series: [
+          { id: 'ruisseau', name: FIELDS[0]?.name ?? '', values: series(11, 30, 34, 10) },
+          { id: 'lac', name: FIELDS[1]?.name ?? '', values: series(23, 30, 28, 12) },
+        ],
+      }}
+    />
+  );
+}
+
+function HeatDemo() {
+  const x = useTx();
+  // Seven days by 24 hours: pickers start at 6 am and slow down in the afternoon heat.
+  const grid = useMemo(
+    () =>
+      Array.from({ length: 7 }, (_, d) =>
+        Array.from({ length: 24 }, (_, h) => {
+          const morning = Math.max(0, 1 - Math.abs(h - 9) / 5);
+          return Math.round(morning * (d === 6 ? 20 : 80) + (series(d + 1, 24, 4, 6)[h] ?? 0));
+        }),
+      ),
+    [],
+  );
+  return (
+    <Heatmap
+      title={x('Cueilleurs au travail, par heure', 'Pickers at work, by hour')}
+      grid={grid}
+      unit=" kg"
+    />
+  );
+}
+
+function SparkDemo() {
+  const x = useTx();
+  const values = series(5, 30, 62, 18);
+  return (
+    <div className="flex flex-wrap items-center gap-6 text-sm">
+      <span>{x('Sucre (brix), 30 jours', 'Sugar (brix), 30 days')}</span>
+      <Sparkline values={values} width={180} height={40} area label={x('Sucre', 'Sugar')} />
+    </div>
+  );
+}
+
+function StatDemo() {
+  const x = useTx();
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      <StatTile
+        label={x('Récolte de la semaine', 'This week’s harvest')}
+        value="7 400"
+        unit="kg"
+        delta={12}
+        trend={series(2, 14, 50, 20)}
+      />
+      <StatTile
+        label={x('Perte aux oiseaux', 'Bird loss')}
+        value="3,1"
+        unit="%"
+        delta={-18}
+        deltaGoodWhen="down"
+        trend={series(9, 14, 30, 10)}
+      />
+    </div>
+  );
+}
+
+function MeterDemo() {
+  const x = useTx();
+  return (
+    <div className="grid max-w-sm gap-3">
+      <Meter
+        label={x('Humidité du sol', 'Soil moisture')}
+        value={31}
+        max={60}
+        warn={45}
+        bad={55}
+        format={(v) => `${v} %`}
+      />
+      <Meter
+        label={x('Chambre froide', 'Cold room')}
+        value={3.5}
+        max={10}
+        warn={5}
+        bad={7}
+        format={(v) => `${v} °C`}
+      />
+    </div>
+  );
+}
+
+function MapDemo() {
+  const x = useTx();
+  const regions = useMemo<MapRegion[]>(
+    () =>
+      FIELDS.map((f) => {
+        const lon = -72.45 + f.x / 80000;
+        const lat = 48.65 + f.z / 110000;
+        const side = Math.sqrt(f.hectares * 10000) / 2;
+        const dx = side / 80000;
+        const dy = side / 110000;
+        return {
+          id: f.id,
+          name: f.name,
+          value: fieldYield(f.id),
+          rings: [
+            [
+              [lon - dx, lat - dy],
+              [lon + dx, lat - dy],
+              [lon + dx, lat + dy],
+              [lon - dx, lat + dy],
+            ],
+          ],
+        };
+      }),
+    [],
+  );
+  return (
+    <Map2D
+      title={x('Rendement par champ', 'Yield per field')}
+      regions={regions}
+      unit=" kg"
+      height={260}
+    />
+  );
+}
+
+function ForceDemo() {
+  const lang = useLang();
+  const names =
+    lang === 'fr'
+      ? ['Puits', 'Pompe', 'Vanne nord', 'Vanne sud']
+      : ['Well', 'Pump', 'North valve', 'South valve'];
+  const nodes = [
+    { id: 'well', label: names[0] ?? '', group: 0 },
+    { id: 'pump', label: names[1] ?? '', group: 0 },
+    { id: 'north', label: names[2] ?? '', group: 1 },
+    { id: 'south', label: names[3] ?? '', group: 1 },
+    ...FIELDS.slice(0, 4).map((f) => ({ id: f.id, label: f.name, group: 2 })),
+  ];
+  const links = [
+    { source: 'well', target: 'pump' },
+    { source: 'pump', target: 'north' },
+    { source: 'pump', target: 'south' },
+    { source: 'north', target: FIELDS[0]?.id ?? 'f1' },
+    { source: 'north', target: FIELDS[1]?.id ?? 'f2' },
+    { source: 'south', target: FIELDS[2]?.id ?? 'f3' },
+    { source: 'south', target: FIELDS[3]?.id ?? 'f4' },
+  ];
+  return (
+    <ForceGraph
+      title={lang === 'fr' ? 'Réseau d’irrigation' : 'Irrigation network'}
+      nodes={nodes}
+      links={links}
+      height={300}
+    />
+  );
+}
+
+function NodeDemo() {
+  const x = useTx();
+  const graph: Graph = {
+    nodes: [
+      {
+        id: 'well',
+        label: x('Puits', 'Well'),
+        kind: 'source',
+        x: 40,
+        y: 60,
+        inputs: [],
+        outputs: ['eau'],
+        preview: '14 L/s',
+      },
+      {
+        id: 'pump',
+        label: x('Pompe', 'Pump'),
+        kind: 'process',
+        x: 260,
+        y: 60,
+        inputs: ['eau'],
+        outputs: ['eau'],
+        status: 'done',
+      },
+      {
+        id: 'rows',
+        label: x('Rangées 1 à 12', 'Rows 1 to 12'),
+        kind: 'output',
+        x: 480,
+        y: 60,
+        inputs: ['eau'],
+        outputs: [],
+      },
+    ],
+    edges: [
+      { id: 'e1', from: { node: 'well', pin: 0 }, to: { node: 'pump', pin: 0 } },
+      { id: 'e2', from: { node: 'pump', pin: 0 }, to: { node: 'rows', pin: 0 } },
+    ],
+  };
+  return <NodeEditor initial={graph} height={240} readOnly />;
+}
+
+function PerfDemo() {
+  const frames = useMemo<FrameRecord[]>(
+    () => series(7, 120, 14, 8).map((ms, i) => ({ t: i * 16, ms: Math.max(4, ms), spans: [] })),
+    [],
+  );
+  return <PerfPanel frames={frames} variant="compact" />;
+}
+
+export const CHART_DOCS = [
+  doc({
+    name: 'BarChart',
+    aliases: ['BarList'],
+    group: 'charts',
+    what: {
+      fr: 'Des barres avec valeurs, survol au clavier et tableau de données équivalent pour les lecteurs d’écran.',
+      en: 'Bars with values, keyboard hover and an equivalent data table for screen readers.',
+    },
+    props: [
+      ['title', 'string'],
+      ['data', 'Datum[]'],
+      ['height', 'number', '200'],
+      ['format', '(value: number) => string'],
+    ],
+    states: ['empty'],
+    app: '/',
+    where: { fr: 'Le rendement attendu de chaque champ.', en: 'The expected yield of each field.' },
+    Demo: BarDemo,
+  }),
+  doc({
+    name: 'Donut',
+    group: 'charts',
+    what: {
+      fr: 'Un anneau de parts, avec légende et version demi-cercle.',
+      en: 'A ring of shares, with a legend and a half-circle version.',
+    },
+    props: [
+      ['title', 'string'],
+      ['data', 'Datum[]'],
+      ['half', 'boolean', 'false'],
+      ['size', 'number', '180'],
+    ],
+    variants: ['full', 'half'],
+    states: ['empty'],
+    app: '/',
+    where: {
+      fr: 'La part de chaque variété dans les buissons.',
+      en: 'Each variety’s share of the bushes.',
+    },
+    Demo: DonutDemo,
+  }),
+  doc({
+    name: 'XYChart',
+    wide: true,
+    aliases: ['LineChart', 'AreaChart'],
+    group: 'charts',
+    what: {
+      fr: 'Lignes ou aires sur une échelle partagée, zoom, légende et tableau accessible.',
+      en: 'Lines or areas on a shared scale, with zoom, a legend and an accessible table.',
+    },
+    props: [
+      ['data', 'XYData'],
+      ['kind', "'line' | 'area'", "'line'"],
+      ['height', 'number', '220'],
+      ['zoomable', 'boolean', 'true'],
+    ],
+    variants: ['line', 'area'],
+    states: ['empty'],
+    app: '/',
+    where: {
+      fr: 'L’humidité du sol de deux champs en juin.',
+      en: 'The soil moisture of two fields in June.',
+    },
+    Demo: XYDemo,
+  }),
+  doc({
+    name: 'Heatmap',
+    wide: true,
+    group: 'charts',
+    what: {
+      fr: 'Une grille jour par heure colorée selon l’intensité, avec résumé du pic.',
+      en: 'A day-by-hour grid coloured by intensity, with a summary of the peak.',
+    },
+    props: [
+      ['title', 'string'],
+      ['grid', 'number[][]'],
+      ['variant', "'cells' | 'dots'", "'cells'"],
+      ['unit', 'string'],
+    ],
+    variants: ['cells', 'dots'],
+    states: ['empty'],
+    app: '/',
+    where: {
+      fr: 'Quand les cueilleurs travaillent, du lundi au dimanche.',
+      en: 'When the pickers work, Monday to Sunday.',
+    },
+    Demo: HeatDemo,
+  }),
+  doc({
+    name: 'Sparkline',
+    group: 'charts',
+    what: {
+      fr: 'Une courbe minuscule sans axes, avec point de survol et flèches du clavier.',
+      en: 'A tiny line with no axes, with a hover point and arrow keys.',
+    },
+    props: [
+      ['values', 'number[]'],
+      ['width', 'number', '96'],
+      ['height', 'number', '28'],
+      ['area', 'boolean', 'false'],
+      ['labels', 'string[]'],
+      ['format', '(value: number) => string'],
+    ],
+    states: ['empty'],
+    app: '/',
+    where: {
+      fr: 'Le taux de sucre des baies sur 30 jours.',
+      en: 'The berries’ sugar level over 30 days.',
+    },
+    Demo: SparkDemo,
+  }),
+  doc({
+    name: 'StatTile',
+    aliases: ['Stat'],
+    group: 'charts',
+    what: {
+      fr: 'Un chiffre clé avec variation (bonne ou mauvaise selon le sens) et petite tendance.',
+      en: 'A key number with a change (good or bad depending on direction) and a small trend.',
+    },
+    props: [
+      ['label', 'string'],
+      ['value', 'string | number'],
+      ['unit', 'string'],
+      ['delta', 'number'],
+      ['deltaGoodWhen', "'up' | 'down'", "'up'"],
+      ['trend', 'number[]'],
+    ],
+    app: '/',
+    where: {
+      fr: 'La récolte de la semaine et la perte aux oiseaux.',
+      en: 'This week’s harvest and the bird loss.',
+    },
+    Demo: StatDemo,
+  }),
+  doc({
+    name: 'Meter',
+    group: 'charts',
+    what: {
+      fr: 'Une jauge avec seuils d’avertissement et de danger, annoncés par icône et par texte.',
+      en: 'A gauge with warning and danger thresholds, announced by icon and by text.',
+    },
+    props: [
+      ['label', 'string'],
+      ['value', 'number'],
+      ['max', 'number', '100'],
+      ['warn', 'number'],
+      ['bad', 'number'],
+      ['format', '(value: number) => string'],
+    ],
+    app: '/',
+    where: {
+      fr: 'L’humidité du sol et la température de la chambre froide.',
+      en: 'The soil moisture and the cold room temperature.',
+    },
+    Demo: MeterDemo,
+  }),
+  doc({
+    name: 'Map2D',
+    wide: true,
+    group: 'charts',
+    what: {
+      fr: 'Une carte de régions colorées selon une valeur, avec tableau équivalent.',
+      en: 'A map of regions coloured by a value, with an equivalent table.',
+    },
+    props: [
+      ['title', 'string'],
+      ['regions', 'MapRegion[]'],
+      ['unit', 'string'],
+      ['width', 'number', '600'],
+      ['height', 'number', '400'],
+      ['labels', 'Map2DLabels'],
+    ],
+    states: ['empty'],
+    app: '/app/orchard',
+    where: {
+      fr: 'Les champs de Saint-Félicien, teintés selon leur rendement.',
+      en: 'The Saint-Félicien fields, tinted by their yield.',
+    },
+    Demo: MapDemo,
+  }),
+  doc({
+    name: 'ForceGraph',
+    wide: true,
+    group: 'charts',
+    what: {
+      fr: 'Un graphe de nœuds qui s’organise tout seul, avec une vue en liste équivalente.',
+      en: 'A node graph that arranges itself, with an equivalent list view.',
+    },
+    props: [
+      ['title', 'string'],
+      ['nodes', 'FNode[]'],
+      ['links', 'FLink[]'],
+      ['height', 'number', '320'],
+      ['defaultView', "'graph' | 'list'", "'graph'"],
+    ],
+    states: ['empty'],
+    app: '/app/irrigation',
+    where: {
+      fr: 'Le réseau d’irrigation : du puits aux champs.',
+      en: 'The irrigation network: from the well to the fields.',
+    },
+    Demo: ForceDemo,
+  }),
+  doc({
+    name: 'NodeEditor',
+    wide: true,
+    group: 'charts',
+    what: {
+      fr: 'Un éditeur de graphe de nœuds : fils, broches typées, mini-carte, zoom et annuler-rétablir.',
+      en: 'A node-graph editor: wires, typed pins, minimap, zoom and undo-redo.',
+    },
+    props: [
+      ['initial', 'Graph'],
+      ['readOnly', 'boolean', 'false'],
+      ['height', 'number', '360'],
+      ['library', 'LibraryItem[]'],
+      ['onChange', '(graph: Graph) => void'],
+      ['onRun', '() => void'],
+    ],
+    states: ['empty', 'error'],
+    app: '/app/irrigation',
+    where: {
+      fr: 'Le circuit d’eau : puits, pompe, rangées 1 à 12.',
+      en: 'The water circuit: well, pump, rows 1 to 12.',
+    },
+    Demo: NodeDemo,
+  }),
+  doc({
+    name: 'PerfPanel',
+    group: 'charts',
+    what: {
+      fr: 'La santé de l’affichage : images par seconde, pires images et baisse auto de la qualité.',
+      en: 'Rendering health: frames per second, worst frames and automatic quality lowering.',
+    },
+    props: [
+      ['frames', 'FrameRecord[]'],
+      ['variant', "'full' | 'compact'", "'full'"],
+      ['ladder', 'string[]'],
+      ['quality', 'string'],
+      ['onQualityChange', '(level, auto) => void'],
+    ],
+    states: ['empty'],
+    app: '/app/orchard',
+    where: {
+      fr: 'Le tableau de bord de la scène 3D des vergers.',
+      en: 'The orchard 3D scene’s health panel.',
+    },
+    Demo: PerfDemo,
+  }),
+];

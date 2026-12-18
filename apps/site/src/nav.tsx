@@ -1,24 +1,30 @@
 /**
- * nav.tsx: the single list of wiki pages that drives the top navigation, the side panel and the 404 guesses.
+ * nav.tsx: the single list of pages that drives the side menu, the phone bar, the breadcrumbs and the 404 guesses.
  *
- * Where it lives: apps/site/src. Read by Layout (menus), NotFound (guesses) and the command palette.
+ * Where it lives: apps/site/src. Read by Layout (menus), crumbs (trail), NotFound (guesses) and the command palette.
  * Problem: the same pages appear in several menus. If each menu kept its own list, they would drift
  * apart and some pages would go missing from one of them.
- * What it does: NAV is the flat list of pages with their labels and paths. navTree builds the nested
- * sections and sub-sections for the side panel from that same list, translating each label.
- * Gotcha: add a page to NAV, not to a menu. Every menu then picks it up, including the 404 page.
+ * What it does: NAV is the flat list of design system pages with their labels and paths. navTree builds the menu
+ * from it and from the farm pages in demoPages.ts: two groups, "Bleuet" (the farm tool) and "Blue Design" (the
+ * design system it is built with), each holding a few sections of pages. Nesting stops at two levels.
+ * Gotcha: add a page to NAV (design system) or DEMO_PAGES (farm), not to a menu. Every menu then picks it up.
  */
 import type { SidePanelNode } from '@blue-design/ui';
 import {
   Activity,
+  Armchair,
+  Blocks,
   BookOpen,
   Circle,
+  ClipboardList,
   Code2,
+  Compass,
   FlaskConical,
   FolderTree,
-  Heart,
+  GraduationCap,
   History as HistoryIcon,
   Info,
+  LayoutDashboard,
   LayoutTemplate,
   ListChecks,
   Mic,
@@ -27,13 +33,16 @@ import {
   Scale,
   Settings,
   Sparkles,
+  Sprout,
   Square,
   Users,
   Volume2,
+  Wheat,
   Zap,
 } from 'lucide-react';
-import { DEMO_PAGES, demoHref } from './demoPages';
-import { type Lang, topicPath, WIKI_TOPICS } from './docTopics';
+import { DEMO_PAGES, demoHref, type FarmSection } from './demoPages';
+import type { Lang } from './docTopics';
+import { type NavItemKey, navText } from './navItems.i18n';
 
 export const NAV = [
   { to: '/elements', key: 'Site.Page.Elements.Title', Icon: Circle },
@@ -56,103 +65,126 @@ export const NAV = [
 export const navLabel = (t: (key: never) => string, n: (typeof NAV)[number]): string =>
   (t as unknown as (key: string) => string)(n.key);
 
-const leaf = (t: (key: string) => string, to: (typeof NAV)[number]['to']): SidePanelNode => {
-  const n = NAV.find((x) => x.to === to) as (typeof NAV)[number];
-  return {
-    id: n.to,
-    label: navLabel(t, n),
-    href: n.to,
-    icon: <n.Icon className="size-4 shrink-0" aria-hidden />,
-  };
-};
+/** Menu sections of the farm group, in order, with their icon. */
+const FARM_SECTIONS: { id: FarmSection; key: NavItemKey; Icon: typeof Sprout }[] = [
+  { id: 'grow', key: 'Nav.Section.Grow.Label', Icon: Sprout },
+  { id: 'harvest', key: 'Nav.Section.Harvest.Label', Icon: Wheat },
+  { id: 'office', key: 'Nav.Section.Office.Label', Icon: ClipboardList },
+  { id: 'play', key: 'Nav.Section.Play.Label', Icon: Armchair },
+];
 
-/** The side panel: sections and sub sections over the same pages as NAV. */
+const icon = (Icon: typeof Circle) => <Icon className="size-4 shrink-0" aria-hidden />;
+
+/** Ids of the sections and groups (each has a page at /section/<id> listing its children). */
+export const SECTION_IDS = [
+  'farm',
+  'design',
+  'grow',
+  'harvest',
+  'office',
+  'play',
+  'layers',
+  'help',
+  'project',
+  'settings',
+  'about',
+];
+
+/**
+ * The side menu. `t` translates site catalog keys (page titles that already existed); the farm labels come from
+ * navItems.i18n.ts in the language `lang`.
+ */
 export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanelNode[] {
   const tr = t as unknown as (key: string) => string;
-  const leafT = (to: (typeof NAV)[number]['to']) => leaf(tr, to);
+  const n = (key: NavItemKey) => navText(lang, key);
+  const nav = (to: (typeof NAV)[number]['to']): SidePanelNode => {
+    const p = NAV.find((x) => x.to === to) as (typeof NAV)[number];
+    return { id: p.to, label: navLabel(t, p), href: p.to, icon: icon(p.Icon) };
+  };
   /** A page that is not in NAV (settings, credits, tests): same shape as a NAV leaf. */
   const page = (to: string, label: string, Icon: typeof Circle): SidePanelNode => ({
     id: to,
     label,
     href: to,
-    icon: <Icon className="size-4 shrink-0" aria-hidden />,
+    icon: icon(Icon),
   });
-  const folder = (
+  const section = (
     id: string,
     label: string,
     Icon: typeof Circle,
     children: SidePanelNode[],
-  ): SidePanelNode => ({
-    id,
-    label,
-    children,
-    href: `/section/${id}`,
-    icon: <Icon className="size-4 shrink-0" aria-hidden />,
-  });
-  return [
-    folder('design', tr('Site.Nav.Design.Label'), Sparkles, [
-      folder('layers', tr('Site.Nav.Layers.Label'), Heart, [
-        leafT('/elements'),
-        leafT('/components'),
+    heading = false,
+  ): SidePanelNode => ({ id, label, children, heading, href: `/section/${id}`, icon: icon(Icon) });
+
+  const farm: SidePanelNode = section(
+    'farm',
+    n('Nav.Farm.Group.Label'),
+    Sprout,
+    [
+      page('/', n('Nav.Dashboard.Label'), LayoutDashboard),
+      ...FARM_SECTIONS.map((s) =>
+        section(
+          s.id,
+          n(s.key),
+          s.Icon,
+          DEMO_PAGES.filter((p) => p.section === s.id).map((p) => ({
+            id: p.to,
+            label: n(p.key),
+            href: demoHref(p),
+            icon: icon(p.Icon),
+          })),
+        ),
+      ),
+    ],
+    true,
+  );
+
+  const design: SidePanelNode = section(
+    'design',
+    n('Nav.Design.Group.Label'),
+    Sparkles,
+    [
+      section('layers', n('Nav.Section.Layers.Label'), Blocks, [
+        nav('/elements'),
+        nav('/components'),
+        nav('/particles'),
+        nav('/audio'),
+        nav('/audio/microphone'),
+        // A separate app: the side panel links it with a plain anchor (see Layout renderLink).
+        page('/design/builder/', tr('Site.Nav.Builder.Label'), LayoutTemplate),
       ]),
-      leafT('/particles'),
-      folder('audio', tr('Site.Page.Audio.Title'), Volume2, [
-        leafT('/audio'),
-        leafT('/audio/microphone'),
+      section('help', n('Nav.Section.Help.Label'), GraduationCap, [
+        nav('/wiki'),
+        nav('/docs'),
+        nav('/blog'),
+        nav('/urls'),
+        nav('/comparisons'),
       ]),
-      // A separate app: the side panel links it with a plain anchor (see Layout renderLink).
-      page('/design/builder/', tr('Site.Nav.Builder.Label'), LayoutTemplate),
-    ]),
-    folder('reference', tr('Site.Nav.Reference.Label'), FolderTree, [
-      leafT('/urls'),
-      leafT('/comparisons'),
-    ]),
-    folder('project', tr('Site.Nav.Project.Label'), ListChecks, [
-      leafT('/roadmap'),
-      leafT('/status'),
-      leafT('/history'),
-      page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
-      page('/automations', tr('Site.Palette.Automations.Title'), Zap),
-    ]),
-    folder('help', tr('Site.Nav.Help.Label'), BookOpen, [
-      {
-        // Wiki keeps its own page (href) and unfolds into one entry per wiki topic.
-        ...leafT('/wiki'),
-        children: WIKI_TOPICS.map((topic) => ({
-          id: `/${topicPath(topic)}`,
-          label: topic.title[lang],
-          href: `/${topicPath(topic)}`,
-          icon: <BookOpen className="size-4 shrink-0" aria-hidden />,
-        })),
-      },
-      leafT('/docs'),
-      leafT('/blog'),
-      {
-        ...folder('about', tr('Site.Page.About.Title'), Info, [
-          page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
-          page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
-          page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
-        ]),
-        href: '/about',
-      },
-      folder('settings', tr('Site.Nav.Settings.Label'), Settings, [
+      section('project', tr('Site.Nav.Project.Label'), ListChecks, [
+        nav('/roadmap'),
+        nav('/status'),
+        nav('/history'),
+        page('/tests', tr('Site.Palette.Tests.Title'), FlaskConical),
+        page('/automations', tr('Site.Palette.Automations.Title'), Zap),
+      ]),
+      section('settings', tr('Site.Nav.Settings.Label'), Settings, [
         page('/settings/appearance', tr('Site.Palette.Appearance.Title'), Palette),
         page('/settings/audio', tr('Site.Palette.Audio.Title'), Volume2),
+        page('/settings/onboarding', n('Nav.Onboarding.Label'), Compass),
       ]),
-    ]),
-    {
-      ...folder(
-        'demo',
-        tr('Site.Demo.Label'),
-        FlaskConical,
-        DEMO_PAGES.filter((p) => p.slug).map((p) => ({
-          id: `demo:${p.slug || 'components'}`,
-          label: tr(p.key),
-          href: demoHref(p),
-          icon: <p.Icon className="size-4 shrink-0" aria-hidden />,
-        })),
-      ),
-      href: '/demo',
-    },
-  ];
+      section('about', tr('Site.Page.About.Title'), Info, [
+        { ...nav('/about'), label: n('Nav.About.Overview.Label') },
+        page('/about/credits', tr('Site.Palette.Credits.Title'), Users),
+        page('/about/brand', tr('Site.Palette.Brand.Title'), Palette),
+        page('/about/licenses', tr('Site.Palette.Licenses.Title'), Scale),
+      ]),
+    ],
+    true,
+  );
+  return [farm, design];
+}
+
+/** Every page of the menu, in order: the phone More sheet and the palette read this flat list. */
+export function navLeaves(tree: readonly SidePanelNode[]): SidePanelNode[] {
+  return tree.flatMap((node) => (node.children ? navLeaves(node.children) : [node]));
 }

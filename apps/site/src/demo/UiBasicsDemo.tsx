@@ -1,9 +1,10 @@
 /**
- * UiBasicsDemo.tsx: small live demos for @blue-design/ui pieces the Showcase did not cover yet.
+ * UiBasicsDemo.tsx: small live demos of @blue-design/ui pieces, each doing a chore on the farm.
  *
- * Where it lives: apps/demo, each export is one Section of the Showcase. Covers Slider, Switch,
- * ListeningOrb, VvdIcon and the copy-to-clipboard hook. (SidePanel is shown by the real app
- * navigation of the site and this demo's own header, not in a box.)
+ * Where it lives: apps/site/src/demo, each export is one Section of the Showcase. Covers Slider, Switch,
+ * Badge, LineTabs (irrigation flow, pumps, ripeness, seasons), ListeningOrb (a voice note in the field),
+ * VvdIcon and the copy-to-clipboard hook (a batch number). Every piece sits in a <Ds> frame so the design
+ * lens can name it.
  */
 import {
   Badge,
@@ -15,88 +16,107 @@ import {
   Slider,
   Switch,
   useCopy,
-  VolumeIcon,
   VVD_ICON_NAMES,
   VvdIcon,
 } from '@blue-design/ui';
-import { Check, ClipboardCopy, Mic, MicOff } from 'lucide-react';
+import { Check, ClipboardCopy, Droplets, Mic, MicOff } from 'lucide-react';
 import { useCallback, useState } from 'react';
+import { Ds } from '../farm/xray';
 import { useDemosT } from './catalog.demos';
+import { useShowcaseT } from './catalog.showcase';
 
 export function SliderSwitchDemo() {
-  const t = useDemosT();
-  const [volume, setVolume] = useState(40);
+  const t = useShowcaseT();
+  const [flow, setFlow] = useState(40);
   const [on, setOn] = useState(true);
-  const [tab, setTab] = useState('one');
+  const [tab, setTab] = useState('flowering');
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <Slider
-        label={t('Demo.Ui.Slider.Volume.Label')}
-        icon={<VolumeIcon value={volume} muted={!on} />}
-        value={volume}
-        onChange={setVolume}
-        format={(v) => `${v}%`}
-        disabled={!on}
-      />
-      <div className="flex items-center gap-3">
-        <Switch label={t('Demo.Ui.Switch.Sound.Label')} checked={on} onChange={setOn} />
-        <Switch
-          label={t('Demo.Ui.Switch.Disabled.Label')}
-          checked={false}
-          onChange={() => {}}
-          disabled
+      <Ds name="Slider">
+        <Slider
+          label={t('Demo.Showcase.Slider.Flow.Label')}
+          icon={<Droplets className="size-4" />}
+          value={flow}
+          onChange={setFlow}
+          format={(v) => `${v} %`}
+          disabled={!on}
         />
-        <Badge tone="accent">{t('Demo.Ui.Badge.New.Label')}</Badge>
-        <Badge tone="ok" variant="solid">
-          {t('Demo.Ui.Badge.Live.Label')}
-        </Badge>
-        <Badge tone="warn" variant="outline">
-          {t('Demo.Ui.Badge.Beta.Label')}
-        </Badge>
-        <Badge tone="bad">3</Badge>
-      </div>
-      <LineTabs
-        label={t('Demo.Ui.Tabs.Label')}
-        value={tab}
-        onChange={setTab}
-        tabs={[
-          { id: 'one', label: t('Demo.Ui.Tabs.One.Label') },
-          { id: 'two', label: t('Demo.Ui.Tabs.Two.Label') },
-          { id: 'three', label: t('Demo.Ui.Tabs.Three.Label'), disabled: true },
-        ]}
-      />
+      </Ds>
+      <Ds name="Switch">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center gap-3 text-sm">
+            <Switch label={t('Demo.Showcase.Switch.Pump.Label')} checked={on} onChange={setOn} />
+            <span>{t('Demo.Showcase.Switch.Pump.Label')}</span>
+          </div>
+          <div className="flex items-center gap-3 text-sm text-mute">
+            <Switch
+              label={t('Demo.Showcase.Switch.Heater.Label')}
+              checked={false}
+              onChange={() => {}}
+              disabled
+            />
+            <span>{t('Demo.Showcase.Switch.Heater.Label')}</span>
+          </div>
+        </div>
+      </Ds>
+      <Ds name="Badge">
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge tone="accent">{t('Demo.Showcase.Badge.Flowering.Label')}</Badge>
+          <Badge tone="ok" variant="solid">
+            {t('Demo.Showcase.Badge.Ready.Label')}
+          </Badge>
+          <Badge tone="warn" variant="outline">
+            {t('Demo.Showcase.Badge.Frost.Label')}
+          </Badge>
+          <Badge tone="bad">3</Badge>
+        </div>
+      </Ds>
+      <Ds name="LineTabs">
+        <LineTabs
+          label={t('Demo.Showcase.Tabs.Label')}
+          value={tab}
+          onChange={setTab}
+          tabs={[
+            { id: 'flowering', label: t('Demo.Showcase.Tabs.Flowering.Label') },
+            { id: 'harvest', label: t('Demo.Showcase.Tabs.Harvest.Label') },
+            { id: 'next', label: t('Demo.Showcase.Tabs.Next.Label'), disabled: true },
+          ]}
+        />
+      </Ds>
     </div>
   );
 }
 
 export function ListeningOrbDemo() {
-  const t = useDemosT();
+  const t = useShowcaseT();
   const [active, setActive] = useState(true);
   // A fake voice: a slow wave with a faster ripple, read every frame by the orb.
   const getLevel = useCallback(() => {
-    const t = performance.now() / 1000;
-    return Math.max(0, Math.min(1, 0.45 + 0.35 * Math.sin(t * 2.1) + 0.2 * Math.sin(t * 7.3)));
+    const s = performance.now() / 1000;
+    return Math.max(0, Math.min(1, 0.45 + 0.35 * Math.sin(s * 2.1) + 0.2 * Math.sin(s * 7.3)));
   }, []);
   return (
     <div className="flex items-center gap-4">
-      <ListeningOrb
-        active={active}
-        getLevel={getLevel}
-        size={72}
-        label={t('Demo.Ui.Orb.Listening.Label')}
-      />
+      <Ds name="ListeningOrb">
+        <ListeningOrb
+          active={active}
+          getLevel={getLevel}
+          size={72}
+          label={t('Demo.Showcase.Orb.Listening.Label')}
+        />
+      </Ds>
       <Button
         icon={active ? <MicOff size={16} /> : <Mic size={16} />}
         onClick={() => setActive(!active)}
       >
-        {active ? t('Demo.Ui.Orb.Stop.Action') : t('Demo.Ui.Orb.Listen.Action')}
+        {active ? t('Demo.Showcase.Orb.Stop.Action') : t('Demo.Showcase.Orb.Listen.Action')}
       </Button>
     </div>
   );
 }
 
 export function VvdIconDemo() {
-  const t = useDemosT();
+  const t = useShowcaseT();
   const [variant, setVariant] = useState<'outline' | 'filled'>('outline');
   return (
     <div className="flex w-full flex-col gap-3">
@@ -105,45 +125,50 @@ export function VvdIconDemo() {
         onClick={() => setVariant(variant === 'outline' ? 'filled' : 'outline')}
         className="self-start"
       >
-        {variant === 'outline' ? t('Demo.Ui.Icon.Outline.Action') : t('Demo.Ui.Icon.Filled.Action')}
+        {variant === 'outline'
+          ? t('Demo.Showcase.Icon.Outline.Action')
+          : t('Demo.Showcase.Icon.Filled.Action')}
       </Button>
-      <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2 p-0">
-        {VVD_ICON_NAMES.slice(0, 48).map((name) => (
-          <li
-            key={name}
-            className="flex flex-col items-center gap-1 rounded-lg border border-line p-2 text-xs text-mute"
-          >
-            <VvdIcon name={name} variant={variant} size={22} />
-            <span className="max-w-full truncate">{name}</span>
-          </li>
-        ))}
-      </ul>
+      <Ds name="VvdIcon">
+        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2 p-0">
+          {VVD_ICON_NAMES.slice(0, 48).map((name) => (
+            <li
+              key={name}
+              className="flex flex-col items-center gap-1 rounded-lg border border-line p-2 text-xs text-mute"
+            >
+              <VvdIcon name={name} variant={variant} size={22} />
+              <span className="max-w-full truncate">{name}</span>
+            </li>
+          ))}
+        </ul>
+      </Ds>
     </div>
   );
 }
 
 export function CopyDemo() {
-  const t = useDemosT();
-  const [text, setText] = useState('https://alderoberge.com/design');
+  const t = useShowcaseT();
+  const [text, setText] = useState('LOT-2026-012');
   const { copy, state } = useCopy();
   return (
     <div className="flex w-full max-w-md items-end gap-2">
-      <Input
-        label={t('Demo.Ui.Copy.Text.Label')}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        className="flex-1"
-      />
+      <Ds name="Input" className="flex-1">
+        <Input
+          label={t('Demo.Showcase.Copy.Text.Label')}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+      </Ds>
       <Button
         icon={state === 'copied' ? <Check size={16} /> : <ClipboardCopy size={16} />}
         variant={state === 'failed' ? 'danger' : 'secondary'}
         onClick={() => copy(text)}
       >
         {state === 'copied'
-          ? t('Demo.Ui.Copy.Copied.Action')
+          ? t('Demo.Showcase.Copy.Copied.Action')
           : state === 'failed'
-            ? t('Demo.Ui.Copy.Failed.Action')
-            : t('Demo.Ui.Copy.Copy.Action')}
+            ? t('Demo.Showcase.Copy.Failed.Action')
+            : t('Demo.Showcase.Copy.Copy.Action')}
       </Button>
     </div>
   );

@@ -8,10 +8,22 @@
  * SITE_POSTS array, newest first. postText picks the text for the reader's language.
  * Gotcha: a post needs both languages. The French is the source, so write it first.
  */
+import { FARM_POSTS } from './blog-farm-posts';
 import { parseBlogMarkdown } from './blog-markdown';
 
 /** Language of a post's text. French is the source; English follows the same shape. */
 export type PostLang = 'fr' | 'en';
+
+/** Every tag a post may carry. Tags are language-neutral ids; the blog page shows a translated label for each. */
+export const BLOG_TAGS = [
+  'announcement',
+  'release',
+  'harvest',
+  'field-notes',
+  'dogfooding',
+  'automations',
+] as const;
+export type BlogTag = (typeof BLOG_TAGS)[number];
 
 /** The text of one post in one language. `body` is a list of paragraphs. */
 export interface PostText {
@@ -29,32 +41,8 @@ export interface SitePost {
   text: Record<PostLang, PostText>;
 }
 
-/** Posts written in TypeScript (the original form). Markdown posts in content/blog are merged into SITE_POSTS. */
-const CODE_POSTS: SitePost[] = [
-  {
-    slug: 'welcome',
-    date: '2026-12-17',
-    tags: ['annonce'],
-    text: {
-      fr: {
-        title: 'Bienvenue au blogue',
-        summary: 'Notes de version, tutoriels et nouvelles, du plus récent au plus ancien.',
-        body: [
-          'Le blogue publie les notes de version, les tutoriels et les nouvelles de l’application.',
-          'Le flux RSS de cette page vous permet de suivre les nouveaux billets dans votre lecteur.',
-        ],
-      },
-      en: {
-        title: 'Welcome to the blog',
-        summary: 'Release notes, how-tos and news, newest first.',
-        body: [
-          'The blog publishes release notes, how-tos and news about the app.',
-          'The RSS feed on this page lets you follow new posts in your reader.',
-        ],
-      },
-    },
-  },
-];
+/** Posts written in TypeScript (the original form) live in blog-farm-posts.ts. Markdown posts in content/blog are merged into SITE_POSTS. */
+const CODE_POSTS: SitePost[] = FARM_POSTS;
 
 /** Markdown posts: content/blog/<slug>.md, read at build time (see blog-markdown.ts for the format). */
 const MARKDOWN_SOURCES = import.meta.glob('../../../content/blog/*.md', {

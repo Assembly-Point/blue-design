@@ -27,7 +27,14 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { type KeyboardEvent, type MouseEvent, useEffect, useRef, useState } from 'react';
+import {
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import {
   type BoardItem,
   cardsByColumn,
@@ -52,6 +59,8 @@ export interface KanbanProps {
   onChange: (items: BoardItem[]) => void;
   /** lanes: side-by-side columns with drag and drop. tabs: one column at a time, built for a phone. */
   variant?: 'lanes' | 'tabs';
+  /** Extra content under a card's title (owner, tags, a short body). The app decides what a card carries. */
+  renderMeta?: (item: BoardItem) => ReactNode;
 }
 
 type CardMenu = ReturnType<typeof useContextMenu>['props'];
@@ -71,6 +80,7 @@ function Card({
   onOpenMenu,
   draggable,
   onDragStart,
+  meta,
 }: {
   item: BoardItem;
   index: number;
@@ -82,6 +92,7 @@ function Card({
   onOpenMenu: (el: HTMLElement) => void;
   draggable?: boolean;
   onDragStart?: () => void;
+  meta?: ReactNode;
 }) {
   const t = useDataT();
   const prev = columns[index - 1];
@@ -118,7 +129,10 @@ function Card({
         aria-hidden
       />
       {draggable && <GripVertical className="size-4 shrink-0 cursor-grab text-mute" aria-hidden />}
-      <span className="min-w-0 flex-1 break-words">{item.title}</span>
+      <div className="min-w-0 flex-1">
+        <span className="break-words">{item.title}</span>
+        {meta && <div className="mt-1 text-xs text-mute">{meta}</div>}
+      </div>
       <IconButton
         icon={<ArrowLeft className="size-4" />}
         label={`Move ${item.title} to ${prev?.title ?? 'previous'}`}
@@ -146,7 +160,7 @@ function Card({
   );
 }
 
-export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanProps) {
+export function Kanban({ items, columns, onChange, variant = 'lanes', renderMeta }: KanbanProps) {
   const t = useDataT();
   const ids = columns.map((c) => c.id);
   const lists = cardsByColumn(items, ids);
@@ -317,6 +331,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
               menu={menu.props}
               onMenuTarget={() => setMenuFor(it.id)}
               onOpenMenu={(el) => openMenu(it.id, el)}
+              meta={renderMeta?.(it)}
             />
           ))}
           {!lists[col?.id ?? '']?.length && (
@@ -408,6 +423,7 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
                   menu={menu.props}
                   onMenuTarget={() => setMenuFor(it.id)}
                   onOpenMenu={(el) => openMenu(it.id, el)}
+                  meta={renderMeta?.(it)}
                 />
               ))}
             </ul>

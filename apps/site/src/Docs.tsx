@@ -1,16 +1,20 @@
-import { Input } from '@blue-design/ui';
-import { Link } from '@tanstack/react-router';
 /**
- * Docs.tsx: the wiki's documentation pages, the reference a developer reads before building with Blue Design.
+ * Docs.tsx: the handbook's two index pages, the wiki (concepts) and the developer docs (reference).
  *
  * Where it lives: apps/site/src, the /wiki and /docs routes of the site (router.tsx maps them).
- * Problem: a new teammate needs a reference that explains the framework's pieces, not only a demo.
- * What it does: exports Wiki and Docs, the two wiki entry points, one with a book icon for the
- * overview and one with a code icon for the reference.
+ * Problem: a new teammate needs a reference that explains the framework's pieces, not only a demo, and the
+ * handbook must read as the real manual of Bleuet, the blueberry tool built with Blue Design.
+ * What it does: exports Wiki and Docs. Both open with the dogfooding rule (rule one of the handbook, quoted
+ * from DOGFOOD.docs), then list their topics as cards with the farm line of each topic. The wiki has search.
  * Gotcha: the route paths are the public URLs. Renaming one breaks every link to it, so add a redirect first.
  */
+import { frTypography } from '@blue-design/i18n';
+import { Input } from '@blue-design/ui';
+import { Link } from '@tanstack/react-router';
 import { BookOpen, Code2 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import { useHandbookT } from './catalog.handbook';
+import { DogfoodCallout } from './DocBits';
 import { DEV_TOPICS, type DocTopic, topicPath, WIKI_TOPICS } from './docTopics';
 import { useSiteT } from './i18n';
 import { useLang } from './useLang';
@@ -27,6 +31,7 @@ const Lead = ({ children }: { children: ReactNode }) => (
 
 function TopicList({ topics }: { topics: DocTopic[] }) {
   const lang = useLang();
+  const fix = (s: string) => (lang === 'fr' ? frTypography(s) : s);
   return (
     <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3.5 p-0">
       {topics.map((t) => (
@@ -36,7 +41,8 @@ function TopicList({ topics }: { topics: DocTopic[] }) {
             className="flex h-full flex-col gap-1.5 rounded-blue-design border border-line bg-panel p-[18px] text-fg no-underline hover:border-acc"
           >
             <span className="font-semibold">{t.title[lang]}</span>
-            <span className="text-sm text-mute">{t.summary[lang]}</span>
+            <span className="text-sm font-semibold text-acc">{fix(t.subtitle[lang])}</span>
+            <span className="text-sm text-mute">{fix(t.summary[lang])}</span>
           </Link>
         </li>
       ))}
@@ -46,6 +52,7 @@ function TopicList({ topics }: { topics: DocTopic[] }) {
 
 export function Wiki() {
   const t = useSiteT();
+  const h = useHandbookT();
   const lang = useLang();
   const [query, setQuery] = useState('');
   const results = searchTopics(WIKI_TOPICS, query, lang);
@@ -53,9 +60,10 @@ export function Wiki() {
     <>
       <H1>{t('Site.Wiki.Title')}</H1>
       <Lead>{t('Site.Wiki.Description')}</Lead>
+      <DogfoodCallout link />
       <h2 className="mb-2.5 mt-2 flex items-center gap-2 text-xl font-semibold">
         <BookOpen className="size-5 text-acc" aria-hidden />
-        {t('Site.Wiki.Guides.Title')}
+        {h('Site.Wiki.Concepts.Title')}
       </h2>
       <Input
         type="search"
@@ -76,13 +84,15 @@ export function Wiki() {
 
 export function Docs() {
   const t = useSiteT();
+  const h = useHandbookT();
   return (
     <>
       <H1>{t('Site.Docs.Title')}</H1>
       <Lead>{t('Site.Docs.Description')}</Lead>
+      <DogfoodCallout link />
       <h2 className="mb-2.5 mt-2 flex items-center gap-2 text-xl font-semibold">
         <Code2 className="size-5 text-acc" aria-hidden />
-        {t('Site.Docs.Topics.Title')}
+        {h('Site.Docs.Dev.Title')}
       </h2>
       <TopicList topics={DEV_TOPICS} />
       <p className="mt-7 text-mute">
