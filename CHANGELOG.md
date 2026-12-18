@@ -2,10 +2,19 @@
 
 - The design system is now called Blue Design, everywhere in the wiki, demo, builder, link previews and docs.
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
+- Data lists have a "needs attention" view: rows grouped under one heading with a count and a group action, select-all, shift-click range selection, and a bulk action bar.
+  fr: Les listes de données ont une vue « À traiter » : des lignes regroupées sous un titre avec un compte et une action de groupe, tout sélectionner, sélection par plage avec Maj-clic et une barre d'actions groupées.
+
+- Keyboard focus shows a clear accent outline on every control, including in economy mode.
+  fr: Le focus au clavier affiche maintenant un contour d'accent net sur chaque contrôle, même en mode économie.
+- On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.
+  fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.
 
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
   fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.
 
+- Data tables get a "Group by" picker (none, or any grouping the app offers): pick a grouping and the rows regroup at once, dates newest first.
+  fr: Les tableaux de données ont un sélecteur « Regrouper par » (aucun regroupement, ou tout regroupement proposé par l’application) : le choix regroupe aussitôt les lignes, les dates les plus récentes en premier.
 - Enlarged images open in a lightbox with zoom: mouse wheel, double click, pinch and drag, + - 0 and arrow keys, Escape to close.
   fr: Les images agrandies s’ouvrent dans une visionneuse avec zoom : molette, double-clic, pincement et glissement, touches + - 0 et flèches, Échap pour fermer.
 - The footer no longer covers the bottom of pages on phones: the last content scrolls fully above it and the bottom bar.
@@ -16,6 +25,8 @@
   fr: Les graphes de nœuds ont une grille de points qui suit le déplacement et le zoom, la carte miniature se glisse pour déplacer la vue, et une barre d’outils affiche Lancer, Lancer le nœud, Arrêter, Annuler, Rétablir, Ajuster à la vue, Zoom avant et Zoom arrière, avec icônes et libellés.
 - Node graphs on phones: the canvas is 60 percent of the window height, small graphs open with their titles visible, and titles stay readable when zoomed out.
   fr: Graphes de nœuds sur téléphone : le canevas occupe 60 % de la hauteur de la fenêtre, les petits graphes s'ouvrent avec leurs titres visibles, et les titres restent lisibles en zoom arrière.
+- Kanban cards move with the arrow keys (left and right to the next column, up and down within a column) and keep focus; right-click or long-press a card for move to column, move to top, or delete (asks first).
+  fr: Les cartes du kanban se déplacent avec les flèches (gauche et droite vers la colonne voisine, haut et bas dans une colonne) et gardent le focus ; clic droit ou appui long sur une carte pour la déplacer vers une colonne, la mettre en haut ou la supprimer (demande une confirmation).
 
 - Node graph has a panel under the canvas with Problems (count badge), Execution (each node's state and duration) and Logs.
   fr: Le graphe de nœuds a un panneau sous le canevas : Problèmes (avec le nombre), Exécution (état et durée de chaque nœud) et Journaux.
@@ -64,6 +75,9 @@
   fr: Chaque page a maintenant son propre aperÃ§u de lien (titre, description, adresse, carte 1200 x 630 et manifeste web installable), pour qu'un lien collÃ© affiche la bonne carte. Les rÃ©fÃ©rences Ã  Philosophie, SystÃ¨mes et Vetos sont retirÃ©es.
 
 ## 2026-12-17
+
+- Calendar: arrows, PageUp and PageDown, Home and Enter move and open items, a visible focus ring, and a dialog with the item title and date. Demo added to the Data page.
+  fr: Calendrier : flèches, PageUp et PageDown, Début et Entrée pour naviguer et ouvrir un élément, anneau de focus visible, et une boîte de dialogue avec le titre et la date. Démo ajoutée à la page Données.
 
 - Screen readers and contrast: the charts, the navigation tabs, the search button, the GitHub demo file tree and the builder footer are now labelled and readable, checked by axe on every page, in light and dark, on phone and desktop.
   fr: Lecteurs d’écran et contraste : les graphiques, les onglets de navigation, le bouton de recherche, l’arbre de fichiers de la démo GitHub et le pied de page du bâtisseur sont maintenant étiquetés et lisibles, vérifiés avec axe sur chaque page, en clair et en sombre, sur téléphone et ordinateur.

@@ -11,6 +11,7 @@
     "./variants": "./src/variants.ts"
   },
   "dependencies": {
+    "@blue-design/commands": "*",
     "@blue-design/core": "*",
     "@blue-design/i18n": "*",
     "@blue-design/ui": "*",

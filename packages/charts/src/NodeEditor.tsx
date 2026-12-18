@@ -428,7 +428,7 @@ export function NodeEditor({
         status={pending ? t('Charts.NodeEditor.Status.Pending') : msg ? t(msg) : runStatus}
       />
       {!readOnly && (
-        <p className="text-xs text-[var(--ap-text-muted)]">
+        <p className="hidden text-xs text-[var(--ap-text-muted)] sm:block">
           {t('Charts.NodeEditor.Shortcuts.Hint')}
         </p>
       )}

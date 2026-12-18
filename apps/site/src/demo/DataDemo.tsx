@@ -1,14 +1,21 @@
 import { localAdapter, registerKey } from '@blue-design/core/storage';
 import {
+  type BoardItem,
+  Calendar,
   CardGrid,
   type Column,
+  DataTable,
   Documents,
   Gantt,
   JobQueue,
+  Kanban,
   MindMap,
   Queue,
   type QueueItem,
+  TriageList,
 } from '@blue-design/data';
+import { useLocale } from '@blue-design/i18n';
+import { RotateCcw, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -18,6 +25,12 @@ const DOC_KEY = 'apds:demo:document';
 registerKey({ key: DOC_KEY, version: 1, label: 'Demo documents', fallback: null, format: 'json' });
 
 const base = import.meta.env.BASE_URL;
+
+interface TriageJob {
+  id: string;
+  cause: 'timeout' | 'quota';
+  title: string;
+}
 
 interface PhotoRow {
   id: string;
@@ -29,8 +42,37 @@ interface PhotoRow {
 }
 
 /** Sample data for the timeline, the mind map, the photo cards and one autosaved document. */
+type TaskStatus = 'todo' | 'doing' | 'done';
+interface TaskRow {
+  id: string;
+  title: string;
+  status: TaskStatus;
+  owner: string;
+  estimate: number;
+}
+const TASK_STATUSES: TaskStatus[] = ['todo', 'doing', 'done'];
+const TASK_STATUS_KEYS = {
+  todo: 'Demo.Data.Table.Status.Todo',
+  doing: 'Demo.Data.Table.Status.Doing',
+  done: 'Demo.Data.Table.Status.Done',
+} as const;
+const TASK_OWNERS = ['Alex', 'Sam', 'Noor', 'Wren'];
+
 export function DataDemo() {
   const t = useDemosT();
+  const { locale } = useLocale();
+
+  const [resolved, setResolved] = useState<string[]>([]);
+  const triageJobs = useMemo<TriageJob[]>(
+    () => [
+      { id: 'export', cause: 'timeout', title: t('Demo.Data.Triage.Job.Export') },
+      { id: 'sync', cause: 'timeout', title: t('Demo.Data.Triage.Job.Sync') },
+      { id: 'render', cause: 'quota', title: t('Demo.Data.Triage.Job.Render') },
+      { id: 'backup', cause: 'quota', title: t('Demo.Data.Triage.Job.Backup') },
+    ],
+    [t],
+  );
+  const resolve = (rows: TriageJob[]) => setResolved((prev) => [...prev, ...rows.map((r) => r.id)]);
 
   const tasks = useMemo(
     () => [
@@ -77,6 +119,60 @@ export function DataDemo() {
     { id: 'index', title: t('Demo.Data.Queue.Item.Index'), status: 'waiting' },
   ]);
   const [jobsPaused, setJobsPaused] = useState(false);
+  const kanbanColumns = useMemo(
+    () => [
+      { id: 'todo', title: t('Demo.Data.Kanban.Todo') },
+      { id: 'doing', title: t('Demo.Data.Kanban.Doing') },
+      { id: 'done', title: t('Demo.Data.Kanban.Done') },
+    ],
+    [t],
+  );
+  const [board, setBoard] = useState<BoardItem[]>(() => [
+    { id: 'import', title: t('Demo.Data.Queue.Item.Import'), column: 'done', tone: 'ok' },
+    { id: 'resize', title: t('Demo.Data.Queue.Item.Resize'), column: 'doing' },
+    { id: 'tag', title: t('Demo.Data.Queue.Item.Tag'), column: 'todo' },
+    { id: 'export', title: t('Demo.Data.Queue.Item.Export'), column: 'done', tone: 'bad' },
+    { id: 'index', title: t('Demo.Data.Queue.Item.Index'), column: 'todo' },
+  ]);
+  const tableRows = useMemo<TaskRow[]>(
+    () =>
+      Array.from({ length: 36 }, (_, i) => ({
+        id: `task-${i + 1}`,
+        title: t('Demo.Data.Table.Row.Title', { n: i + 1 }),
+        status: TASK_STATUSES[i % 3] ?? 'todo',
+        owner: TASK_OWNERS[i % TASK_OWNERS.length] ?? 'Alex',
+        estimate: ((i * 7) % 13) + 1,
+      })),
+    [t],
+  );
+  const tableColumns = useMemo<Column<TaskRow>[]>(
+    () => [
+      { id: 'title', header: t('Demo.Data.Table.Col.Task'), accessor: (r) => r.title },
+      {
+        id: 'status',
+        header: t('Demo.Data.Table.Col.Status'),
+        accessor: (r) => t(TASK_STATUS_KEYS[r.status]),
+      },
+      { id: 'owner', header: t('Demo.Data.Table.Col.Owner'), accessor: (r) => r.owner },
+      {
+        id: 'estimate',
+        header: t('Demo.Data.Table.Col.Estimate'),
+        accessor: (r) => String(r.estimate),
+      },
+    ],
+    [t],
+  );
+  const tableGroups = useMemo(
+    () => [
+      {
+        id: 'status',
+        label: t('Demo.Data.Table.Col.Status'),
+        key: (r: TaskRow) => t(TASK_STATUS_KEYS[r.status]),
+      },
+      { id: 'owner', label: t('Demo.Data.Table.Col.Owner'), key: (r: TaskRow) => r.owner },
+    ],
+    [t],
+  );
 
   const nodes = useMemo(
     () => [
@@ -127,6 +223,17 @@ export function DataDemo() {
     [t],
   );
 
+  const calendarItems = useMemo<BoardItem[]>(
+    () =>
+      tasks.map((task) => ({
+        id: task.id,
+        title: task.title,
+        date: task.start,
+        tone: task.tone,
+      })),
+    [tasks],
+  );
+
   const photoColumns = useMemo<Column<PhotoRow>[]>(
     () => [
       { id: 'title', header: t('Demo.Data.Photos.Col.Title'), accessor: (r) => r.title },
@@ -163,8 +270,16 @@ export function DataDemo() {
         />
       </section>
       <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Calendar.Title')}</h2>
+        <Calendar items={calendarItems} initial="2026-12-17" locale={locale} />
+      </section>
+      <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Queue.Title')}</h2>
         <Queue items={queue} onChange={setQueue} />
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Kanban.Title')}</h2>
+        <Kanban items={board} columns={kanbanColumns} onChange={setBoard} />
       </section>
       <section className="grid gap-4 sm:grid-cols-3">
         <div className="flex flex-col gap-2">
@@ -203,6 +318,18 @@ export function DataDemo() {
         />
       </section>
       <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Table.Title')}</h2>
+        <DataTable
+          id="demo-group-by"
+          rows={tableRows}
+          columns={tableColumns}
+          rowId={(r) => r.id}
+          groupModes={tableGroups}
+          urlSync={false}
+          height={320}
+        />
+      </section>
+      <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Map.Title')}</h2>
         <MindMap
           nodes={nodes}
@@ -227,6 +354,39 @@ export function DataDemo() {
               ? { tone: 'ok', label: t('Demo.Data.Photos.Status.Done') }
               : { tone: 'warn', label: t('Demo.Data.Photos.Status.Busy') }
           }
+        />
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Triage.Title')}</h2>
+        <TriageList<TriageJob>
+          id="demo-triage"
+          rows={triageJobs.filter((j) => !resolved.includes(j.id))}
+          rowId={(j) => j.id}
+          groupOf={(j) => j.cause}
+          groupLabel={(k) =>
+            k === 'quota' ? t('Demo.Data.Triage.Group.Quota') : t('Demo.Data.Triage.Group.Timeout')
+          }
+          title={(j) => j.title}
+          bulkActions={[
+            {
+              id: 'retry',
+              label: t('Demo.Data.Triage.Retry.Action'),
+              icon: <RotateCcw className="size-4" aria-hidden />,
+              onRun: resolve,
+            },
+            {
+              id: 'cancel',
+              label: t('Demo.Data.Triage.Cancel.Action'),
+              icon: <X className="size-4" aria-hidden />,
+              onRun: resolve,
+            },
+          ]}
+          groupAction={{
+            id: 'retry-group',
+            label: t('Demo.Data.Triage.RetryGroup.Action'),
+            icon: <RotateCcw className="size-4" aria-hidden />,
+            onRun: resolve,
+          }}
         />
       </section>
       <Documents

@@ -8,6 +8,13 @@
 @source "../../../packages/audio/src";
 @source "../../../packages/tokens/src";
 @source "../../../packages/data/src";
+@source "../../../packages/adaptive/src";
+@source "../../../packages/automations/src";
+@source "../../../packages/charts/src";
+@source "../../../packages/shell/src";
+@source "../../../packages/systems/src";
+@source "../../../packages/three/src";
+@source "../../../packages/specs/src";
 
 body {
   margin: 0;

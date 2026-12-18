@@ -10,6 +10,7 @@
  * Gotcha: rows are fixed-height (ROW_H, 36 px), which is what makes the windowing cheap. A taller
  * row will misplace the scroll window, so keep cell content on one line or wrap inside the height.
  */
+import { Rows3 } from 'lucide-react';
 import { useState } from 'react';
 import { useDataT } from './catalog';
 import { virtualWindow } from './table-model';
@@ -43,9 +44,28 @@ export function TableToolbar<T>({
   count: number;
   extra?: React.ReactNode;
 }) {
+  const t = useDataT();
   return (
     <div className="flex items-center gap-2 pb-2">
       <SearchBox value={table.query} onChange={table.setQuery} />
+      {table.groupModes.length > 0 && (
+        <label className="flex items-center gap-1 text-xs whitespace-nowrap text-mute">
+          <Rows3 aria-hidden size={14} />
+          <span className="sr-only sm:not-sr-only">{t('Data.Table.GroupBy.Label')}</span>
+          <select
+            value={table.groupId}
+            onChange={(e) => table.setGroupId(e.currentTarget.value)}
+            className="rounded-blue-design border border-line bg-bg px-1.5 py-1 text-xs text-fg"
+          >
+            <option value="none">{t('Data.Table.GroupBy.None')}</option>
+            {table.groupModes.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <span className="hidden text-xs whitespace-nowrap text-mute sm:inline" aria-live="polite">
         {count} rows
       </span>

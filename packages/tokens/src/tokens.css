@@ -218,6 +218,15 @@ html.ap-theme-fade[data-skin] *::after {
   background-clip: padding-box;
 }
 
+/* Keyboard focus: one accent outline for every control, set once here. Unlayered and !important,
+   because the pearl halo (effects.css) sets outline: transparent unlayered and Tailwind's outline
+   utilities live in a layer, so neither could win otherwise. An outline, not a box-shadow, so
+   economy mode (data-perf-shadows="off") keeps it. */
+:focus-visible:not(.blue-design-bare) {
+  outline: 2px solid var(--ap-accent) !important;
+  outline-offset: 2px !important;
+}
+
 ::-webkit-scrollbar-thumb:active {
   background: var(--ap-scrollbar-thumb-active);
   background-clip: padding-box;

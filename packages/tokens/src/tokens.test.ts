@@ -185,6 +185,14 @@ describe('scrollbar theming', () => {
   const tokens = readFileSync(join(dir, 'tokens.css'), 'utf8');
   const skins = readFileSync(join(dir, 'skins.css'), 'utf8');
 
+  it('draws the keyboard focus ring as an accent outline that economy mode cannot remove', () => {
+    const start = tokens.indexOf(':focus-visible:not(.blue-design-bare)');
+    expect(start).toBeGreaterThan(-1);
+    const rule = tokens.slice(start, tokens.indexOf('}', start));
+    expect(rule).toContain('outline: 2px solid var(--ap-accent) !important');
+    expect(rule).not.toMatch(/box-shadow/);
+  });
+
   it('styles scrollbars from tokens only, with no hard-coded colour', () => {
     const rules = tokens.slice(tokens.indexOf('/* Scrollbars: standards'));
     expect(rules).toContain('scrollbar-color: var(--ap-scrollbar-thumb) var(--ap-scrollbar-track)');

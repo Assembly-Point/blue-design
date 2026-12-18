@@ -78,11 +78,21 @@ export type DisplayItem<T> =
   | { kind: 'group'; key: string; count: number; collapsed: boolean }
   | { kind: 'row'; row: T; index: number };
 
+/** A grouping the user can pick. `key` gives the group of a row; `order` sorts the group headers. */
+export interface GroupMode<T> {
+  id: string;
+  label: string;
+  key: (row: T) => string;
+  /** Header order: 'desc' puts the newest ISO dates first. Default: first seen. */
+  order?: 'asc' | 'desc';
+}
+
 /** Flatten rows into group headers and rows; collapsed groups keep only their header. */
 export function buildDisplay<T>(
   rows: readonly T[],
   groupBy: ((row: T) => string) | undefined,
   collapsed: ReadonlySet<string>,
+  order?: 'asc' | 'desc',
 ): DisplayItem<T>[] {
   if (!groupBy) return rows.map((row, index) => ({ kind: 'row', row, index }));
   const groups = new Map<string, T[]>();
@@ -92,9 +102,12 @@ export function buildDisplay<T>(
     if (list) list.push(r);
     else groups.set(k, [r]);
   }
+  const entries = [...groups];
+  if (order)
+    entries.sort(([a], [b]) => (order === 'desc' ? compareValues(b, a) : compareValues(a, b)));
   const out: DisplayItem<T>[] = [];
   let index = 0;
-  for (const [key, list] of groups) {
+  for (const [key, list] of entries) {
     const isCollapsed = collapsed.has(key);
     out.push({ kind: 'group', key, count: list.length, collapsed: isCollapsed });
     if (!isCollapsed) for (const row of list) out.push({ kind: 'row', row, index: index++ });

@@ -131,7 +131,19 @@ export function LedgerDemo({ n = 10000 }: { n?: number }) {
       rows={t.rows}
       columns={columns}
       rowId={(r) => r.id}
-      groupBy={(r) => String(r['Plan.status'])}
+      groupModes={[
+        {
+          id: 'status',
+          label: label('Data.Demo.Table.Status.Label'),
+          key: (r) => String(r['Plan.status']),
+        },
+        {
+          id: 'due',
+          label: label('Data.Demo.Table.Due.Label'),
+          key: (r) => String(r['Plan.due'] ?? '').slice(0, 10),
+          order: 'desc',
+        },
+      ]}
       onEdit={t.onEdit}
       urlSync={false}
     />
