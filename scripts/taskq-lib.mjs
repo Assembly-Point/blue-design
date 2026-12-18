@@ -117,9 +117,14 @@ export class Queue {
     return null;
   }
 
-  beat(id, note = '', now = new Date()) {
+  /** `extendMin` pushes the deadline out to at least now + extendMin (a shipper waiting for a slow CI queue). */
+  beat(id, note = '', now = new Date(), extendMin = 0) {
     const { meta, body } = this.read('working', id);
     meta.heartbeat = now.toISOString();
+    if (extendMin > 0) {
+      const wanted = now.getTime() + extendMin * 60000;
+      if (!(Date.parse(meta.deadline) >= wanted)) meta.deadline = new Date(wanted).toISOString();
+    }
     const line = note ? `- ${now.toISOString().slice(11, 16)} ${note}\n` : '';
     const next = line ? body.replace(/## Log\r?\n\r?\n?/, (m) => m + line) : body;
     this.write('working', id, meta, next);

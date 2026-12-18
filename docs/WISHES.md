@@ -23,3 +23,5 @@ Orchestrator: build the cheapest first, then move the line to "Done" with the co
 
 ## Done
 - shipper: gh pr merge --delete-branch fails when main is checked out in another worktree; merge lands anyway; delete ref via git push origin --delete (added to shipper.md)
+- review of #204: arbitrary text-[11px] + truncate on chips (task filed). Implementers keep using arbitrary px font sizes: consider a check-tokens rule for text-[Npx].
+- taskq: shippers waiting for a queued CI run do not heartbeat and get reaped while still running (CI queue on the self-hosted pool takes 10+ minutes). Orchestrator beats on their behalf each cycle; better: a `taskq beat --pr <n>` that keeps going while `gh pr checks` is pending, or per-kind budgets (ship = 45 min).

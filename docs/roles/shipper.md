@@ -29,3 +29,7 @@ Use `node C:\Users\demersa\Documents\GitHub\apds-parity\scripts\serve-dist.mjs d
 Old `/design/demo/<x>` demo pages became `/design/app/<name>` farm pages (see LOOP.md Route note). Do not report a 404 on an old demo route as a regression: find the new route, or use `/design/demo/variant/<id>/`.
 
 Never delete the remote branch until `gh pr view <n> --json state -q .state` prints MERGED: deleting it earlier auto-closes the PR (ship-46 lost #167 this way and had to re-open the work as #170). If the squash fails with 'base modified', rebase, push, wait for CI, and merge again before touching the branch.
+
+Worktrees: only remove a worktree you created or were handed by name in your task. `git worktree remove` also deletes its gitignored `tmp/` (screenshots other agents may still need); copy any PNG that matters to `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\` first. Never run `git worktree prune`.
+
+CI queue: while waiting for CI, run `taskq beat <task id> --note waiting-for-CI --extend 40` every 5 minutes: `--extend N` pushes the deadline out to at least now + N minutes (a plain beat does not move the deadline and the deadman switch reaps you 5 minutes after it).
