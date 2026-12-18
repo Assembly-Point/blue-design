@@ -87,6 +87,7 @@ export const dataMessages = registerCatalog(
       'Data.Cards.Group.Collapse.Label': 'Replier le groupe',
       'Data.Gantt.Title': 'Échéancier',
       'Data.Gantt.Empty': 'Aucune tâche',
+      'Data.Gantt.Live.ShowMore': 'Afficher {count} de plus',
       'Data.Gantt.Today.Label': 'Aujourd’hui',
       'Data.Gantt.Keys':
         'Glissez pour déplacer, bords pour redimensionner. Flèches pour déplacer, Maj + flèches pour redimensionner',
@@ -299,6 +300,7 @@ export const dataMessages = registerCatalog(
       'Data.Cards.Group.Collapse.Label': 'Collapse group',
       'Data.Gantt.Title': 'Timeline',
       'Data.Gantt.Empty': 'No tasks',
+      'Data.Gantt.Live.ShowMore': 'Show {count} more',
       'Data.Gantt.Today.Label': 'Today',
       'Data.Gantt.Keys':
         'Drag to move, drag the edges to resize. Arrows move, Shift + arrows resize',

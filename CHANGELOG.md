@@ -31,6 +31,8 @@
   fr: Le site redevient Blue Design et s’organise autour des composants : le menu se divise en Système de design, Écrans et Référence, chaque titre de page nomme le composant ou le motif présenté, et la bleuetière ne reste que comme données d’exemple. La page d’accueil présente le flux de conception (styles, éléments, composants, écrans) avec des composants en direct qui s’expliquent eux-mêmes.
 ## 2026-12-18
 
+- The Gantt can show a live schedule: running tasks come first, only the most recent finished rows stay visible with a « Show N more » button, and rows keep their place while they start or end.
+  fr: Le Gantt peut afficher un horaire en direct : les tâches en cours passent en premier, seules les tâches terminées les plus récentes restent visibles avec un bouton « Afficher N de plus », et les lignes gardent leur place quand elles commencent ou se terminent.
 - The job pipeline shows its rate in photos per minute under the stages, with the watched folder card and its scan interval beside it.
   fr: Le pipeline des tâches affiche sa cadence en photos par minute sous les étapes, avec la carte du dossier surveillé et son intervalle de scan à côté.
 

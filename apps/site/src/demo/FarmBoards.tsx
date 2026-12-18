@@ -140,6 +140,7 @@ function Schedule({ lang }: { lang: Lang }) {
         <Gantt
           tasks={tasks}
           showOccupancy={occupancy}
+          finishedLimit={0}
           onChangeTask={(task) => setMoved((prev) => ({ ...prev, [task.id]: task }))}
           labels={{
             title: t('Demo.Data.Schedule.Title'),
