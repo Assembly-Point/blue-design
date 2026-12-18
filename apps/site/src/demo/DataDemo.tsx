@@ -39,6 +39,8 @@ interface PhotoRow {
   image: string;
   duration: string;
   done: boolean;
+  /** Photos with the same key look alike and group under one header. */
+  similar?: string;
 }
 
 /** Sample data for the timeline, the mind map, the photo cards and one autosaved document. */
@@ -119,6 +121,7 @@ export function DataDemo() {
     { id: 'index', title: t('Demo.Data.Queue.Item.Index'), status: 'waiting' },
   ]);
   const [jobsPaused, setJobsPaused] = useState(false);
+  const [groupSimilar, setGroupSimilar] = useState(false);
   const kanbanColumns = useMemo(
     () => [
       { id: 'todo', title: t('Demo.Data.Kanban.Todo') },
@@ -194,6 +197,7 @@ export function DataDemo() {
         image: `${base}og/demo-poster.png`,
         duration: '0:14',
         done: true,
+        similar: 'lumiere',
       },
       {
         id: 'two',
@@ -202,6 +206,7 @@ export function DataDemo() {
         image: `${base}og/home-poster.png`,
         duration: '0:18',
         done: true,
+        similar: 'lumiere',
       },
       {
         id: 'three',
@@ -345,6 +350,8 @@ export function DataDemo() {
           rowId={(r) => r.id}
           urlSync={false}
           selectable
+          groupSimilar={{ active: groupSimilar, onToggle: () => setGroupSimilar((on) => !on) }}
+          similarKey={(r) => r.similar}
           media={(r) => (
             <img src={r.image} alt="" loading="lazy" className="size-full object-cover" />
           )}
