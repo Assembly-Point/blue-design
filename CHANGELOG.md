@@ -21,6 +21,8 @@
   fr: L'inspecteur a une cote en étoiles (survol pour prévisualiser, touches 1 à 5 pour la régler, 0 pour l'effacer) et un pied de page où Enregistrer est l'action principale, à droite, avec Rétablir et le sélecteur d'élément à gauche.
 - The Gantt date ruler and occupancy strip stay pinned at the top while the rows scroll, Up and Down move the keyboard focus between rows, and a plain wheel scrolls the rows when they overflow (ctrl plus wheel still zooms).
   fr: La règle des dates et la bande d’occupation du diagramme de Gantt restent épinglées en haut pendant le défilement des lignes, les flèches Haut et Bas déplacent le focus clavier entre les lignes, et la molette fait défiler les lignes quand elles débordent (ctrl plus molette zoome toujours).
+- The node editor has a "Tidy graph" button that arranges the nodes in columns from left to right, following the wires, with no overlap. One Undo takes it back.
+  fr: L’éditeur de nœuds a un bouton « Ranger le graphe » qui aligne les nœuds en colonnes de gauche à droite, selon les fils, sans chevauchement. Un seul Annuler le défait.
 - The Pause/Resume button in background jobs keeps its width when toggled, and Gantt task names wrap instead of being cut off.
   fr: Le bouton Mettre en pause/Reprendre des tâches en arrière-plan garde la même largeur, et les noms de tâches du diagramme de Gantt passent à la ligne au lieu d'être coupés.
 - Every catalog variant has its own preview page (/design/demo/variant/<id>/) and the index at /design/demo/variants/ lists them by package with a search; a variant that cannot render shows a note instead of blanking the page.

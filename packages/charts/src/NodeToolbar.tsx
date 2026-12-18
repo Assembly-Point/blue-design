@@ -3,6 +3,7 @@ import {
   Copy,
   Download,
   Maximize2,
+  Network,
   Pencil,
   Play,
   Plus,
@@ -205,6 +206,7 @@ export function NodeToolbar({
   onRedo,
   onZoom,
   onFit,
+  onLayout,
   onRun,
   onRunNode,
   onStop,
@@ -220,6 +222,8 @@ export function NodeToolbar({
   onRedo: () => void;
   onZoom: (factor: number) => void;
   onFit: () => void;
+  /** Tidy the graph into columns by wire depth. Hidden when not given or read-only. */
+  onLayout?: () => void;
   /** Run controls render only when their handler is given: no dead buttons. */
   onRun?: () => void;
   onRunNode?: () => void;
@@ -265,6 +269,9 @@ export function NodeToolbar({
           {button(t('Charts.NodeEditor.Toolbar.Redo.Label'), <Redo2 size={15} />, onRedo, !canRedo)}
         </>
       )}
+      {onLayout &&
+        !readOnly &&
+        button(t('Charts.NodeEditor.Toolbar.Layout.Label'), <Network size={15} />, onLayout)}
       {button(t('Charts.NodeEditor.Toolbar.Fit.Label'), <Maximize2 size={15} />, onFit)}
       {button(t('Charts.NodeEditor.Toolbar.ZoomIn.Label'), <ZoomIn size={15} />, () =>
         onZoom(1.25),
