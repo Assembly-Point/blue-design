@@ -163,10 +163,12 @@ export interface KebabProps {
   items: MenuItem[];
   label?: string;
   lang?: 'fr' | 'en';
+  /** 44px square hit area, for a kebab that sits beside touch-sized controls. */
+  touch?: boolean;
 }
 
 /** Variant 3: inline kebab button that opens the menu under itself, flipping at the edges. */
-export function KebabMenu({ items, label, lang: forced }: KebabProps) {
+export function KebabMenu({ items, label, lang: forced, touch = false }: KebabProps) {
   const lang = useLang(forced);
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -192,7 +194,13 @@ export function KebabMenu({ items, label, lang: forced }: KebabProps) {
             btn.current?.click();
           }
         }}
-        style={{ ...btnStyle, width: 36, padding: 0, justifyContent: 'center' }}
+        style={{
+          ...btnStyle,
+          width: touch ? 44 : 36,
+          minHeight: touch ? 44 : 36,
+          padding: 0,
+          justifyContent: 'center',
+        }}
       >
         <EllipsisVertical size={18} aria-hidden />
       </button>

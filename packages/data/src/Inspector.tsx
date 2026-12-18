@@ -11,6 +11,7 @@
  * Gotcha: the spec decides the control, never the caller, so a new field type needs a new case in
  * FieldControl before the panel can show it.
  */
+import { KebabMenu, type MenuItem } from '@blue-design/commands';
 import {
   ChevronDown,
   ChevronRight,
@@ -18,13 +19,20 @@ import {
   ChevronsUp,
   GripHorizontal,
   PanelRightClose,
+  RotateCcw,
   SlidersHorizontal,
 } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useDataT } from './catalog';
 import { coerceField, type FieldSpec, type SectionSpec } from './fields';
 import { InspectorFooter, InspectorRating } from './InspectorSection';
-import { isSectionOpen, type OpenState, setAllSections, toggleSection } from './inspector-model';
+import {
+  countFilled,
+  isSectionOpen,
+  type OpenState,
+  setAllSections,
+  toggleSection,
+} from './inspector-model';
 import { IconButton } from './table-parts';
 
 type Values = Record<string, Record<string, unknown>>;
@@ -38,6 +46,8 @@ export interface InspectorProps {
   variant?: 'docked' | 'floating';
   onClose?: () => void;
   emptyText?: string;
+  /** Optional: adds "Reset section" to each section's menu (the caller restores that section's values). */
+  onResetSection?: (sectionId: string) => void;
   /** Optional star rating shown above the sections (keys 1 to 5 set it, 0 clears it). */
   rating?: { value: number; onChange: (rating: number) => void };
   /** Optional footer: Save and Revert, plus Previous or Next item when `position` is given. */
@@ -173,29 +183,79 @@ function Section({
   onChange,
   open,
   onToggle,
+  onReset,
+  onExpandAll,
+  onCollapseAll,
 }: {
   spec: SectionSpec;
   values: Record<string, unknown>;
   onChange: InspectorProps['onChange'];
   open: boolean;
   onToggle: () => void;
+  /** Undefined when the caller gives no reset handler, so the menu omits the item. */
+  onReset?: () => void;
+  onExpandAll: () => void;
+  onCollapseAll: () => void;
 }) {
+  const t = useDataT();
   const panel = useId();
   const Icon = open ? ChevronDown : ChevronRight;
+  const total = spec.fields.length;
+  const filled = countFilled(
+    spec.fields.map((f) => f.key),
+    values,
+  );
+  const menu: MenuItem[] = [
+    ...(onReset
+      ? [
+          {
+            id: 'reset',
+            label: t('Data.Inspector.Section.Reset.Label'),
+            icon: RotateCcw,
+            run: onReset,
+          },
+        ]
+      : []),
+    {
+      id: 'expand',
+      label: t('Data.Inspector.ExpandAll.Label'),
+      icon: ChevronsDown,
+      run: onExpandAll,
+    },
+    {
+      id: 'collapse',
+      label: t('Data.Inspector.CollapseAll.Label'),
+      icon: ChevronsUp,
+      run: onCollapseAll,
+    },
+  ];
   return (
     <section className="border-b border-line">
-      <h3 className="m-0">
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={panel}
-          onClick={onToggle}
-          className="flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm font-semibold text-fg hover:text-acc focus-visible:outline-2 focus-visible:outline-acc"
-        >
-          <Icon className="size-4" aria-hidden />
-          {spec.title}
-        </button>
-      </h3>
+      <div className="flex min-h-11 items-center gap-1 pr-2">
+        <h3 className="m-0 min-w-0 flex-1">
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={panel}
+            onClick={onToggle}
+            className="flex min-h-11 w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm font-semibold text-fg hover:text-acc focus-visible:outline-2 focus-visible:outline-acc"
+          >
+            <Icon className="size-4 shrink-0" aria-hidden />
+            <span className="min-w-0 flex-1">{spec.title}</span>
+            <span
+              title={t('Data.Inspector.Section.Filled.Label', { filled, total })}
+              className="shrink-0 rounded-full bg-fg/10 px-1.5 font-mono text-xs font-normal text-mute"
+            >
+              {filled}/{total}
+            </span>
+          </button>
+        </h3>
+        <KebabMenu
+          touch
+          label={t('Data.Inspector.Section.Menu.Label', { title: spec.title })}
+          items={menu}
+        />
+      </div>
       <div id={panel} hidden={!open} className="px-3 pb-2">
         {spec.fields.map((f) => (
           <FieldControl
@@ -218,6 +278,7 @@ export function Inspector({
   variant = 'docked',
   onClose,
   emptyText: emptyProp,
+  onResetSection,
   rating,
   actions,
 }: InspectorProps) {
@@ -309,6 +370,9 @@ export function Inspector({
               onChange={onChange}
               open={isSectionOpen(open, s.id, defaultOpen(i))}
               onToggle={() => setOpen((o) => toggleSection(o, s.id, defaultOpen(i)))}
+              onReset={onResetSection ? () => onResetSection(s.id) : undefined}
+              onExpandAll={() => setOpen(setAllSections(ids, true))}
+              onCollapseAll={() => setOpen(setAllSections(ids, false))}
             />
           ))
         )}
