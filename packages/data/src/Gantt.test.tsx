@@ -33,7 +33,7 @@ describe('Gantt zoom', () => {
     window.history.replaceState(null, '', '/?zoom=month');
     render(<Gantt tasks={tasks} labels={labels} />);
     const pressed = screen.getByRole('button', { pressed: true });
-    await userEvent.click(pressed.parentElement!.firstElementChild as HTMLElement);
+    await userEvent.click(pressed.parentElement?.firstElementChild as HTMLElement);
     expect(new URL(window.location.href).searchParams.get('zoom')).toBe('day');
   });
 
@@ -143,5 +143,42 @@ describe('Gantt phone layout', () => {
     fireEvent.scroll(scroller);
     expect(document.querySelector('[data-cue="start"]')).not.toBeNull();
     expect(document.querySelector('[data-cue="end"]')).toBeNull();
+  });
+});
+
+describe('Gantt sections, sort and filter', () => {
+  const sectioned: GanttTask[] = [
+    { id: 'a', title: 'Plan', start: '2026-01-05', section: 'Launch' },
+    { id: 'b', title: 'Copy', start: '2026-01-06', section: 'Launch', parent: 'a' },
+  ];
+
+  it('folds a section with a click and reopens it with ArrowRight', () => {
+    render(<Gantt tasks={sectioned} labels={labels} />);
+    const header = screen.getByRole('button', { name: /Launch/ });
+    expect(header.getAttribute('aria-expanded')).toBe('true');
+    screen.getByRole('button', { name: 'Copy' });
+
+    fireEvent.click(header);
+    expect(header.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('button', { name: 'Copy' })).toBeNull();
+
+    fireEvent.keyDown(header, { key: 'ArrowRight' });
+    expect(header.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('collapses an open section with ArrowLeft', () => {
+    render(<Gantt tasks={sectioned} labels={labels} />);
+    const header = screen.getByRole('button', { name: /Launch/ });
+    fireEvent.keyDown(header, { key: 'ArrowLeft' });
+    expect(header.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('keeps a parent visible when a subtask matches the search', () => {
+    render(<Gantt tasks={sectioned} labels={labels} />);
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'copy' } });
+    screen.getByRole('button', { name: 'Plan' });
+    screen.getByRole('button', { name: 'Copy' });
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'nothing' } });
+    expect(screen.queryByRole('button', { name: 'Plan' })).toBeNull();
   });
 });
