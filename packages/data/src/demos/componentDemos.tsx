@@ -223,6 +223,7 @@ const seedJobs: QueueItem[] = [
   { id: 'j3', title: 'Visages IMG_2042', status: 'waiting' },
   { id: 'j4', title: 'Export vidéo 0412', status: 'failed' },
   { id: 'j5', title: 'OCR facture 17', status: 'waiting' },
+  { id: 'j6', title: 'Miniatures 2025-12-03', status: 'done' },
 ];
 export function JobQueueDemo() {
   const [items, setItems] = useState<QueueItem[]>(seedJobs);
