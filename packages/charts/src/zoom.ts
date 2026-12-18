@@ -63,8 +63,12 @@ function shiftInto(win: [number, number], full: [number, number]): [number, numb
   return [a, a + span];
 }
 
-/** Plain wheel scrolls the page; only Ctrl/Meta+wheel (also what pinch sends on trackpads) zooms. */
-export const wheelZooms = (e: { ctrlKey: boolean; metaKey: boolean }) => e.ctrlKey || e.metaKey;
+/**
+ * Plain wheel scrolls the page; Ctrl/Meta+wheel (also what pinch sends on trackpads) zooms.
+ * `plain` makes the plain wheel zoom too, for canvases that own their whole area.
+ */
+export const wheelZooms = (e: { ctrlKey: boolean; metaKey: boolean }, plain = false) =>
+  plain || e.ctrlKey || e.metaKey;
 
 /** Zoom factor for a wheel delta; smooth and symmetric. */
 export const wheelFactor = (deltaY: number) => Math.exp(-deltaY * 0.0015);
