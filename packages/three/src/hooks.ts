@@ -5,8 +5,7 @@
  *
  * What it gives you: useQuality() returns the quality settings for the device, merging the probed
  * capability, the economy mode from @blue-design/adaptive (toThreeQuality, usePerfMode) and the person's
- * prefs. useSceneTokens() reads the theme colours. useReducedMotion() reports the OS setting, and
- * useInView(ref) says whether an element is on screen so a scene can pause. probedQuality() reads
+ * prefs. useSceneTokens() reads the theme colours. useInView(ref) says whether an element is on screen so a scene can pause. probedQuality() reads
  * the device capabilities.
  *
  * Worth knowing: the adaptive economy mode is the reason 3D stays smooth on weak phones. A user's
@@ -25,19 +24,6 @@ import {
 import { applyPrefs } from './qualityPrefs';
 import { useQualityState } from './qualityStore';
 import { readDomTokens, type SceneTokens, TOKEN_DEFAULTS } from './tokens';
-
-/** True while the user asks for reduced motion. */
-export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const on = () => setReduced(mq.matches);
-    on();
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  return reduced;
-}
 
 /** Live tokens: re-read when the theme attribute, class or inline style on <html> changes. */
 export function useSceneTokens(): SceneTokens {
