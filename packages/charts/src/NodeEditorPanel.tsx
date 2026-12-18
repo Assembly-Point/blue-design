@@ -9,13 +9,13 @@
  */
 import { type LineTabItem, LineTabs, tabId, tabPanelId } from '@blue-design/ui';
 import { Undo2, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
 import { type GNode, type Graph, topoOrder, type ValidationIssue } from './graphModel';
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
 import { refusalText } from './nodeStyle';
 
-export type PanelTab = 'problems' | 'execution' | 'logs' | 'history';
+export type PanelTab = 'problems' | 'execution' | 'logs' | 'history' | 'assistant';
 
 export interface PanelLog {
   level: 'info' | 'warn' | 'error';
@@ -48,6 +48,8 @@ export interface NodeEditorPanelProps {
   onRestore?: (index: number) => void;
   /** Problems list: a click selects and centres the node the problem is about. */
   onFocusNode?: (id: string) => void;
+  /** The assistant tab's body (the prompt box and chips). The tab shows only when given. */
+  assistant?: ReactNode;
   /**
    * Phones: only the tab strip shows under the canvas. A tab opens its body as a sheet over the
    * canvas; tapping the open tab again or the close button collapses it.
@@ -81,6 +83,7 @@ export function NodeEditorPanel({
   past = [],
   onRestore,
   onFocusNode,
+  assistant,
   sheet,
 }: NodeEditorPanelProps) {
   const t = useT();
@@ -116,6 +119,7 @@ export function NodeEditorPanel({
     { id: 'execution', label: t('Charts.NodeEditor.Panel.Tab.Execution') },
     { id: 'logs', label: t('Charts.NodeEditor.Panel.Tab.Logs') },
     { id: 'history', label: t('Charts.NodeEditor.Panel.Tab.History') },
+    ...(assistant ? [{ id: 'assistant', label: t('Charts.NodeEditor.Panel.Tab.Assistant') }] : []),
   ];
 
   return (
@@ -265,6 +269,8 @@ export function NodeEditorPanel({
                 </li>
               </ol>
             ))}
+
+          {tab === 'assistant' && assistant}
 
           {tab === 'logs' &&
             (logs.length === 0 ? (
