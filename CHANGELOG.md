@@ -10,6 +10,9 @@
   fr: Les visiteurs déconnectés n'obtiennent plus d'erreur 401 pour la synchro des raccourcis à chaque page, pour que les vraies erreurs de la console restent visibles.
 - Keyboard focus shows a clear accent outline on every control, including in economy mode.
   fr: Le focus au clavier affiche maintenant un contour d'accent net sur chaque contrôle, même en mode économie.
+- On phones, the footer's status dot and commit icon line up with their text instead of sitting below it.
+  fr: Sur téléphone, le point d’état et l’icône de révision du pied de page s’alignent avec leur texte au lieu de se trouver plus bas.
+
 - On phones, on/off switches keep their pill shape instead of turning into a big circle with a lost dot; the tap area stays 44 px.
   fr: Sur téléphone, les interrupteurs gardent leur forme de pilule au lieu de devenir un gros cercle avec un point perdu; la zone tactile reste de 44 px.
 
