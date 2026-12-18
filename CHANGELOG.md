@@ -1,5 +1,8 @@
 # Changelog
 
+- The bar chart names each bar on hover with its label and value, as a native tooltip.
+  fr: Le graphique à barres affiche le nom et la valeur de chaque barre au survol, dans une info-bulle native.
+
 - Data tables show a facet picker for each column with a few values (status, owner, city) and a chip per active filter, with Clear filters. Picked filters stay after a reload and show the matching row count.
   fr: Les tableaux de données affichent un sélecteur de facette pour chaque colonne à quelques valeurs (statut, responsable, ville) et une puce par filtre actif, avec Effacer les filtres. Les filtres choisis restent après un rechargement et le nombre de lignes correspondantes s’affiche.
 
