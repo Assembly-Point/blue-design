@@ -138,7 +138,7 @@ function Pop({
         type="button"
         className="blue-design-adp__scrim"
         tabIndex={-1}
-        aria-label={msg('Adaptive.Panel.Close.Action', lang)}
+        aria-hidden="true"
         onClick={onClose}
       />
       <div
