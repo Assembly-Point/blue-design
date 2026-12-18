@@ -89,12 +89,16 @@ function FloatingInner({ items, x, y, onClose, opener, title }: ContextMenuProps
   return (
     <div
       ref={ref}
+      data-app-menu=""
       style={{
         position: 'fixed',
         left: pos.x,
         top: pos.y,
         zIndex: 2000,
-        visibility: pos.ready ? 'visible' : 'hidden',
+        // Hidden by opacity, not visibility: a visibility:hidden menu cannot take focus, so
+        // arrow keys and Escape would not work until the pointer moved into it.
+        opacity: pos.ready ? 1 : 0,
+        pointerEvents: pos.ready ? 'auto' : 'none',
       }}
     >
       <MenuList items={items} onClose={onClose} label={title} />
@@ -111,7 +115,12 @@ export function SheetMenu({ items, open, onClose, opener, title }: ContextMenuPr
 function SheetInner({ items, onClose, opener, title }: ContextMenuProps) {
   useRestoreFocus(opener);
   return (
-    <div style={{ ...overlayStyle, zIndex: 2000 }} onPointerDown={onClose} role="presentation">
+    <div
+      data-app-menu=""
+      style={{ ...overlayStyle, zIndex: 2000 }}
+      onPointerDown={onClose}
+      role="presentation"
+    >
       <div
         onPointerDown={(e) => e.stopPropagation()}
         style={{

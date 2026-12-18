@@ -16,6 +16,7 @@ import {
   startAdaptive,
 } from '@blue-design/adaptive';
 import { startAutomations } from '@blue-design/automations';
+import { AppContextMenu } from '@blue-design/commands';
 import { I18nProvider } from '@blue-design/i18n';
 import { setUpdateWaiting } from '@blue-design/shell';
 import { setParticleQuality } from '@blue-design/ui';
@@ -47,6 +48,7 @@ if (root) {
         <QueryClientProvider client={queryClient}>
           <ShortcutSyncMount />
           <RouterProvider router={router} />
+          <AppContextMenu />
         </QueryClientProvider>
       </I18nProvider>
     </StrictMode>,
