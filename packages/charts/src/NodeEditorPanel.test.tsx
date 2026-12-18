@@ -1,0 +1,69 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import type { Graph, ValidationIssue } from './graphModel';
+import { NodeEditorPanel } from './NodeEditorPanel';
+
+const graph: Graph = {
+  nodes: [
+    { id: 'load', label: 'Load', kind: 'source', x: 0, y: 0, inputs: [], outputs: ['files'] },
+    {
+      id: 'export',
+      label: 'Export',
+      kind: 'output',
+      x: 200,
+      y: 0,
+      inputs: ['files'],
+      outputs: [],
+    },
+  ],
+  edges: [],
+};
+
+const issues: ValidationIssue[] = [
+  { code: 'cycle', level: 'error', message: 'loop' },
+  { code: 'unwired-input', level: 'warn', node: 'export', pin: 0, message: 'unwired' },
+];
+
+describe('NodeEditorPanel', () => {
+  it('shows the number of problems on the Problems tab', () => {
+    render(<NodeEditorPanel graph={graph} issues={issues} />);
+    expect(screen.getByRole('tab', { name: /Problèmes/ }).textContent).toContain('2');
+    const list = screen.getByRole('tabpanel');
+    expect(within(list).getAllByRole('listitem')).toHaveLength(2);
+    expect(within(list).getByText('Export:', { exact: false })).toBeTruthy();
+  });
+
+  it('lists each node in run order with its duration', () => {
+    render(
+      <NodeEditorPanel
+        graph={graph}
+        issues={[]}
+        status={{ load: 'done', export: 'failed' }}
+        durations={{ load: 420 }}
+      />,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Exécution' }));
+    const panel = screen.getByRole('tabpanel');
+    const rows = within(panel).getAllByRole('listitem');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]?.textContent).toContain('Load');
+    expect(rows[0]?.textContent).toContain('420 ms');
+    expect(rows[1]?.textContent).toContain('Durée inconnue');
+  });
+
+  it('shows the logs in the order they were given', () => {
+    render(
+      <NodeEditorPanel
+        graph={graph}
+        issues={[]}
+        logs={[
+          { level: 'info', text: 'first' },
+          { level: 'error', text: 'second' },
+        ]}
+      />,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Journaux' }));
+    const rows = within(screen.getByRole('tabpanel')).getAllByRole('listitem');
+    expect(rows.map((r) => r.textContent)).toEqual(['Infofirst', 'Erreursecond']);
+  });
+});

@@ -1,0 +1,190 @@
+/**
+ * NodeEditorPanel.tsx: the tabbed panel docked under the node graph. Three tabs: Problems (the
+ * validator issues, with a count), Execution (each node in run order, with its state and a
+ * duration bar) and Logs (the lines the app passes in).
+ *
+ * Where it lives: packages/charts, shown under NodeEditor by the app that owns the graph. The
+ * app owns the data (issues, run state, durations, logs); this component only shows it.
+ * Gotcha: the count is part of the tab label text, because LineTabs takes a plain string label.
+ */
+import { type LineTabItem, LineTabs, tabId, tabPanelId } from '@apds/ui';
+import { useMemo, useState } from 'react';
+import { type ChartsMsgKey, useT } from './catalog';
+import { type GNode, type Graph, topoOrder, type ValidationIssue } from './graphModel';
+import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
+
+export type PanelTab = 'problems' | 'execution' | 'logs';
+
+export interface PanelLog {
+  level: 'info' | 'warn' | 'error';
+  /** Already translated by the app, so the log keeps the words it was written with. */
+  text: string;
+}
+
+const LEVEL_KEY: Record<PanelLog['level'], ChartsMsgKey> = {
+  info: 'Charts.NodeEditor.Panel.Level.Info',
+  warn: 'Charts.NodeEditor.Panel.Level.Warn',
+  error: 'Charts.NodeEditor.Panel.Level.Error',
+};
+
+export interface NodeEditorPanelProps {
+  graph: Graph;
+  issues: ValidationIssue[];
+  /** Run state per node id. */
+  status?: Record<string, NodeRunStatus>;
+  /** Run time per node id, in milliseconds. A node without one shows "unknown". */
+  durations?: Record<string, number>;
+  logs?: PanelLog[];
+  /** Tab shown first. */
+  defaultTab?: PanelTab;
+}
+
+/** Nodes in run order when the graph has one, else in the order they were added. */
+function runOrder(graph: Graph): GNode[] {
+  const ids = topoOrder(graph) ?? graph.nodes.map((n) => n.id);
+  return ids.flatMap((id) => {
+    const node = graph.nodes.find((n) => n.id === id);
+    return node ? [node] : [];
+  });
+}
+
+export function NodeEditorPanel({
+  graph,
+  issues,
+  status = {},
+  durations = {},
+  logs = [],
+  defaultTab = 'problems',
+}: NodeEditorPanelProps) {
+  const t = useT();
+  const [tab, setTab] = useState<PanelTab>(defaultTab);
+  const order = useMemo(() => runOrder(graph), [graph]);
+  const maxMs = Math.max(1, ...Object.values(durations));
+  const nameOf = (id?: string) => graph.nodes.find((n) => n.id === id)?.label ?? '';
+
+  const tabs: LineTabItem[] = [
+    {
+      id: 'problems',
+      label: (
+        <>
+          {t('Charts.NodeEditor.Panel.Tab.Problems')}
+          <span className="ms-1 inline-flex min-w-5 justify-center rounded-full bg-[var(--ap-danger)] px-1.5 text-xs font-semibold text-white">
+            {issues.length}
+          </span>
+        </>
+      ),
+    },
+    { id: 'execution', label: t('Charts.NodeEditor.Panel.Tab.Execution') },
+    { id: 'logs', label: t('Charts.NodeEditor.Panel.Tab.Logs') },
+  ];
+
+  return (
+    <section
+      className="flex min-h-0 flex-col border-t border-line text-sm"
+      aria-label={t('Charts.NodeEditor.Panel.Label')}
+    >
+      <LineTabs
+        tabs={tabs}
+        value={tab}
+        onChange={(id) => setTab(id as PanelTab)}
+        label={t('Charts.NodeEditor.Panel.Label')}
+      />
+      <div
+        role="tabpanel"
+        id={tabPanelId(tab)}
+        aria-labelledby={tabId(tab)}
+        className="max-h-60 overflow-y-auto p-3"
+      >
+        {tab === 'problems' &&
+          (issues.length === 0 ? (
+            <p className="m-0 text-[var(--ap-text-muted)]">
+              {t('Charts.NodeEditor.Panel.Problems.Empty')}
+            </p>
+          ) : (
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {issues.map((i) => (
+                <li
+                  key={`${i.code}-${i.node ?? ''}-${i.edge ?? ''}-${i.pin ?? ''}`}
+                  className="break-words"
+                  style={{ color: i.level === 'error' ? 'var(--ap-danger)' : 'var(--ap-warn)' }}
+                >
+                  {i.level === 'error' ? '✕ ' : '! '}
+                  {nameOf(i.node) && <strong>{nameOf(i.node)}: </strong>}
+                  {t(issueLabelKey(i.code))}
+                </li>
+              ))}
+            </ul>
+          ))}
+
+        {tab === 'execution' && (
+          <ul className="m-0 flex list-none flex-col gap-3 p-0">
+            {order.map((n) => {
+              const s = status[n.id];
+              const ms = durations[n.id];
+              return (
+                <li key={n.id} className="flex flex-col gap-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="inline-block size-2 rounded-full"
+                      style={{ background: statusColor(s) }}
+                    />
+                    <span className="font-medium text-[var(--ap-text)]">{n.label}</span>
+                    <span style={{ color: statusColor(s) }}>{t(statusLabelKey(s))}</span>
+                    <span className="ms-auto font-mono text-xs text-[var(--ap-text-muted)]">
+                      {ms === undefined
+                        ? t('Charts.NodeEditor.Panel.Execution.NoDuration')
+                        : t('Charts.NodeEditor.Panel.Execution.Duration', { ms: Math.round(ms) })}
+                    </span>
+                  </div>
+                  {ms !== undefined && (
+                    <div
+                      aria-hidden="true"
+                      className="h-1.5 w-full overflow-hidden rounded-full bg-line"
+                    >
+                      <div
+                        className="h-full rounded-full"
+                        style={{
+                          width: `${(ms / maxMs) * 100}%`,
+                          background: statusColor(s),
+                        }}
+                      />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        {tab === 'logs' &&
+          (logs.length === 0 ? (
+            <p className="m-0 text-[var(--ap-text-muted)]">
+              {t('Charts.NodeEditor.Panel.Logs.Empty')}
+            </p>
+          ) : (
+            <ol className="m-0 flex list-none flex-col gap-1 p-0 font-mono text-xs">
+              {logs.map((l, idx) => (
+                <li
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a log is append-only and has no id
+                  key={idx}
+                  className="flex gap-2 break-words"
+                  style={{
+                    color:
+                      l.level === 'error'
+                        ? 'var(--ap-danger)'
+                        : l.level === 'warn'
+                          ? 'var(--ap-warn)'
+                          : 'var(--ap-text)',
+                  }}
+                >
+                  <span className="shrink-0 font-semibold">{t(LEVEL_KEY[l.level])}</span>
+                  <span>{l.text}</span>
+                </li>
+              ))}
+            </ol>
+          ))}
+      </div>
+    </section>
+  );
+}
