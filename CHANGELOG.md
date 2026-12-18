@@ -4,6 +4,9 @@
   fr: L'étoile de l'assistant est maintenant alignée avec le texte de son champ, et les icônes du microphone et de l'envoi sont plus grandes.
 - New splash screen component (`SplashScreen`) from Card Studio, with a list of loading steps and their state, a progress bar, and a retry hint when the app starts slowly.
   fr: Nouveau composant d’écran de démarrage (`SplashScreen`) venu de Card Studio, avec la liste des étapes de chargement et leur état, une barre de progression, et un bouton de reprise si le démarrage est lent.
+- The data package has a work queue: running, waiting and finished items with a status text, progress, up and down moves and a confirmed cancel. Empty, loading and error states are shown in the Data demo.
+  fr: Le paquet données a une file d’attente : éléments en cours, en attente et terminés, avec un texte d’état, la progression, des déplacements vers le haut ou le bas et une annulation confirmée. Les états vide, chargement et erreur sont montrés dans la démo Données.
+
 - 3D demos have display layer buttons: textures, X-ray, wireframe, scene, lights, shadows and ambient occlusion.
   fr: Les démos 3D ont des boutons de couches d’affichage : textures, rayons X, fil de fer, scène, lumières, ombres et occlusion ambiante.
 
