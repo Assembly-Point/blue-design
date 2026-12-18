@@ -310,10 +310,10 @@ export function CardGrid<T>(props: CardGridProps<T>) {
         </div>
       </div>
       {groups ? (
+        // biome-ignore lint/a11y/noStaticElementInteractions: roving keyboard list spans the grouped sections
         <div
           ref={setListRef}
           role={selectable ? 'listbox' : 'group'}
-          aria-multiselectable={selectable || undefined}
           onKeyDown={selectable ? onKeyDown : undefined}
           className="flex flex-col gap-4"
         >
