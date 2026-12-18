@@ -70,9 +70,11 @@ import {
 import {
   arrangeTasks,
   filterTasks,
+  formatCollapsed,
   type GanttSort,
   type GanttToneFilter,
   groupSections,
+  parseCollapsed,
   parseGanttSort,
   parseGanttTone,
   sortTasks,
@@ -230,7 +232,10 @@ export function Gantt({
   const [query, setQuery] = useState(() => search.get('q') ?? '');
   const [sort, setSort] = useState<GanttSort>(() => parseGanttSort(search.get('sort')));
   const [tone, setTone] = useState<GanttToneFilter>(() => parseGanttTone(search.get('tone')));
-  const [collapsed, setCollapsed] = useState<string[]>([]);
+  const [collapsed, setCollapsed] = useState<string[]>(() =>
+    parseCollapsed(search.get('collapsed')),
+  );
+  useEffect(() => writeParamToUrl('collapsed', formatCollapsed(collapsed)), [collapsed]);
   const shown = useMemo(
     () => (drag ? tasks.map((task) => (task.id === drag.id ? drag.task : task)) : tasks),
     [tasks, drag],
@@ -646,6 +651,13 @@ export function Gantt({
                 </div>
               ) : null}
             </div>
+            {today > 0 && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 bottom-0 bg-line/40"
+                style={{ left: labelW, width: today * dayWidth }}
+              />
+            )}
             {rows.map((row) => {
               if (row.kind === 'section') {
                 return (

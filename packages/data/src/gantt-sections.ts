@@ -117,6 +117,20 @@ export function toggleSection(collapsed: readonly string[], name: string): strin
     : [...collapsed, name];
 }
 
+/** Stands for the unnamed section in the URL, where an empty item would vanish. */
+const NO_SECTION = '%00';
+
+/** Reads the folded section names from the `collapsed` URL parameter. */
+export function parseCollapsed(value: string | null): string[] {
+  if (!value) return [];
+  return value.split(',').map((item) => (item === NO_SECTION ? '' : decodeURIComponent(item)));
+}
+
+/** Writes folded section names for the `collapsed` URL parameter; empty when none are folded. */
+export function formatCollapsed(list: readonly string[]): string {
+  return list.map((name) => (name === '' ? NO_SECTION : encodeURIComponent(name))).join(',');
+}
+
 /** Cycles to the next value of a list, wrapping around. */
 export function nextInList<T>(list: readonly T[], current: T): T {
   const index = list.indexOf(current);
