@@ -58,6 +58,7 @@ import { HEAD_H, KIND_COLOR, Minimap } from './NodeMinimap';
 import { NodeToolbar } from './NodeToolbar';
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
 import { typeColor } from './nodeStyle';
+import { nodeTitle, titleFontSize } from './nodeTitle';
 import { ZoomPan } from './ZoomPan';
 import { type View, zoomAt } from './zoom';
 
@@ -727,9 +728,9 @@ export function NodeEditor({
                         x={30}
                         y={17}
                         className="apc-ink"
-                        style={{ fontWeight: 600, fill: headInk }}
+                        style={{ fontWeight: 600, fontSize: titleFontSize(view.k), fill: headInk }}
                       >
-                        {n.label}
+                        {nodeTitle(n.label, view.k)}
                       </text>
                       {n.inputs.map((p, i) => (
                         <text

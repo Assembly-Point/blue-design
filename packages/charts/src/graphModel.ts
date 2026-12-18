@@ -308,16 +308,28 @@ export function bounds(nodes: GNode[]) {
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
+/** Zoom at which node titles appear (below it nodes are dots). */
+export const TITLE_K = 0.45;
+/** Graphs up to this many nodes never fit below title zoom, so a small graph keeps its labels. */
+export const TITLE_FIT_MAX_NODES = 12;
+
+/** Zoom that fits the graph into a w x h viewport. Small graphs stay at title zoom or closer. */
+export function fitZoom(nodes: GNode[], w: number, h: number, pad = 32) {
+  const b = bounds(nodes);
+  const k = Math.min(2, Math.max(0.2, Math.min((w - pad * 2) / b.w, (h - pad * 2) / b.h)));
+  return nodes.length > 0 && nodes.length <= TITLE_FIT_MAX_NODES ? Math.max(k, TITLE_K) : k;
+}
+
 /** View that fits the graph into a w x h viewport with padding. */
 export function fitView(nodes: GNode[], w: number, h: number, pad = 32) {
   const b = bounds(nodes);
-  const k = Math.min(2, Math.max(0.2, Math.min((w - pad * 2) / b.w, (h - pad * 2) / b.h)));
+  const k = fitZoom(nodes, w, h, pad);
   return { k, x: (w - b.w * k) / 2 - b.x * k, y: (h - b.h * k) / 2 - b.y * k };
 }
 
 export type Detail = 'dot' | 'title' | 'full';
 /** Semantic zoom: how much of a node to draw at zoom k. */
-export const detailAt = (k: number): Detail => (k < 0.45 ? 'dot' : k < 1.1 ? 'title' : 'full');
+export const detailAt = (k: number): Detail => (k < TITLE_K ? 'dot' : k < 1.1 ? 'title' : 'full');
 
 export function wirePath(a: { x: number; y: number }, b: { x: number; y: number }) {
   const dx = Math.max(40, Math.abs(b.x - a.x) * 0.5);
