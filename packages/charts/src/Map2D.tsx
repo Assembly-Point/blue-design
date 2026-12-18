@@ -79,6 +79,7 @@ export function Map2D({
               stroke={hot === s.id ? 'var(--ap-text)' : 'var(--ap-border)'}
               strokeWidth={hot === s.id ? 2 : 1}
               tabIndex={0}
+              role="img"
               aria-label={t('Charts.Map.Area.Label', { name: s.name, value: s.value, unit })}
               onPointerEnter={() => setHot(s.id)}
               onPointerLeave={() => setHot(null)}

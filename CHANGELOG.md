@@ -37,6 +37,8 @@
 
 ## 2026-12-17
 
+- Screen readers and contrast: the charts, the navigation tabs, the search button, the GitHub demo file tree and the builder footer are now labelled and readable, checked by axe on every page, in light and dark, on phone and desktop.
+  fr: Lecteurs d’écran et contraste : les graphiques, les onglets de navigation, le bouton de recherche, l’arbre de fichiers de la démo GitHub et le pied de page du bâtisseur sont maintenant étiquetés et lisibles, vérifiés avec axe sur chaque page, en clair et en sombre, sur téléphone et ordinateur.
 - The node editor now selects several nodes: Shift-click or Shift-drag a box, Ctrl+A selects all, Ctrl+C, Ctrl+V and Ctrl+D copy, paste and duplicate, Delete removes the selection. A shortcut line under the toolbar lists them.
   fr: L’éditeur de nœuds sélectionne maintenant plusieurs nœuds : Maj-clic ou Maj-glisser un cadre, Ctrl+A sélectionne tout, Ctrl+C, Ctrl+V et Ctrl+D copient, collent et dupliquent, Suppr efface la sélection. Une ligne de raccourcis sous la barre d’outils les liste.
 - Photo gallery cards show a thumbnail, a duration or count badge in its corner and a status dot before the title; a card can be selected with click, Ctrl or Shift, and Ctrl+A selects all.

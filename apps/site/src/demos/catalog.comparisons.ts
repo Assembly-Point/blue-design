@@ -280,7 +280,7 @@ export const comparisonDemoMessages = registerCatalog(
       'Site.Comparisons.Demo.Alert.Title': 'Alert ({name})',
       'Site.Comparisons.Demo.Alert.Again.Action': 'Show alert again',
       'Site.Comparisons.Demo.Alert.Message': 'Could not save changes: network unreachable.',
-      'Site.Comparisons.Demo.Alert.Dismiss.Label': 'Dismiss alert',
+      'Site.Comparisons.Demo.Alert.Dismiss.Label': 'Close alert',
       'Site.Comparisons.Demo.Alert.Close.Action': 'Close',
       'Site.Comparisons.Demo.Table.Title': 'Table ({name})',
       'Site.Comparisons.Demo.Progress.Title': 'Progress ({name})',

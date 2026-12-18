@@ -45,6 +45,9 @@ select {
   height: 100%;
   background: var(--ap-bg, #0d1117);
   color: var(--ap-fg, #e6edf3);
+  /* Dark canvas in both themes: text tokens must use their dark values here. */
+  --ap-text: #e8edf2;
+  --ap-text-muted: #98a3b0;
 }
 .ab-footer {
   grid-area: foot;

@@ -92,6 +92,7 @@ export function Donut({
               opacity={hot && hot !== d.id ? 0.5 : 1}
               tabIndex={0}
               className="apc-focus"
+              role="img"
               aria-label={t('Charts.Donut.Slice.Label', { label: d.label, value: d.value })}
               onPointerEnter={() => setHot(d.id)}
               onPointerLeave={() => setHot(null)}

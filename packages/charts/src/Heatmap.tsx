@@ -157,6 +157,7 @@ export function Heatmap({
                     stroke={active ? 'var(--ap-text)' : 'none'}
                     strokeWidth={2}
                     tabIndex={d === 0 && h === 0 ? 0 : -1}
+                    role="img"
                     aria-label={t('Charts.Heatmap.Cell.Label', {
                       day: t(dayKey(d)),
                       hour: hh(h),
