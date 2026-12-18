@@ -109,6 +109,9 @@
   --ap-blur: 0px;
   --ap-bevel: none;
   --ap-control-shadow: none;
+  /* Button press feedback: "soft" (one calm fade) or "wave" (bouncing Aero rings). Skins choose. */
+  --ap-ripple: soft;
+  --ap-ripple-color: currentColor;
 
   /* Scrollbars: every scrollable area follows these (skins may override) */
   --ap-scrollbar-size: 12px;
