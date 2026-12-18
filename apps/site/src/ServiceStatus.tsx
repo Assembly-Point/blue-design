@@ -8,7 +8,7 @@
  * dot with a label for ok, warn, down or unknown. An unknown state is grey, never green.
  * Gotcha: the colours and labels map one-to-one from ServiceState in systemApi.ts. Add a state there first.
  */
-import { cn } from '@blue-design/ui';
+import { cn, SkeletonList } from '@blue-design/ui';
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { useSiteT } from './i18n';
 import { type ServiceState, useServiceStatus } from './systemApi';
@@ -38,7 +38,7 @@ export function ServiceStatus() {
       <h2 id="services-title" className="mt-0 mb-2.5 text-xl font-semibold">
         {t('Site.Services.Title')}
       </h2>
-      {isPending && <p className="text-mute">{t('Site.Services.Loading')}</p>}
+      {isPending && <SkeletonList rows={4} label={t('Site.Services.Loading')} />}
       {isError && (
         <p role="alert" className="flex items-center gap-2 text-sm text-bad">
           <AlertTriangle className="size-4" aria-hidden />

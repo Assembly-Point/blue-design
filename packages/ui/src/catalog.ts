@@ -11,6 +11,8 @@ export const uiControlMessages = registerCatalog(
   defineMessages(
     {
       'Ui.Button.Loading.Label': 'Chargement',
+      'Ui.Skeleton.Loading.Label': 'Chargement du contenu',
+      'Ui.Skeleton.Gallery.Toggle.Label': 'Afficher le contenu',
       'Ui.SplitPane.Resize.Label': 'Redimensionner les panneaux',
       'Ui.Backdrop.Blur.Label': 'Flou d’arrière-plan',
       'Ui.Backdrop.Darkness.Label': 'Obscurité de l’arrière-plan',
@@ -70,6 +72,8 @@ export const uiControlMessages = registerCatalog(
     },
     {
       'Ui.Button.Loading.Label': 'Loading',
+      'Ui.Skeleton.Loading.Label': 'Loading content',
+      'Ui.Skeleton.Gallery.Toggle.Label': 'Show content',
       'Ui.SplitPane.Resize.Label': 'Resize panels',
       'Ui.Backdrop.Blur.Label': 'Background blur',
       'Ui.Backdrop.Darkness.Label': 'Background darkness',

@@ -1,5 +1,8 @@
 # Changelog
 
+- Pages that load data show a skeleton of their layout instead of a plain "Loading" line, and a refresh keeps the content on screen (dimmed, with the same rows). The motion stops for reduced motion.
+  fr: Les pages qui chargent des données affichent un squelette de leur mise en page au lieu d’une simple ligne « Chargement », et un rafraîchissement garde le contenu à l’écran (légèrement estompé). L’animation s’arrête si le mouvement réduit est activé.
+
 - On a laptop or desktop the graph canvas fills the height left under the toolbar, with the dock under it (at least 480 px); phones keep their size.
   fr: Sur ordinateur, le canevas du graphe remplit la hauteur restante sous la barre d’outils, avec le panneau du bas dessous (480 px minimum); les téléphones gardent leur taille.
 
