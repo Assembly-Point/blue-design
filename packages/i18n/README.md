@@ -1,4 +1,4 @@
-# @apds/i18n
+# @blue-design/i18n
 
 Traduction des interfaces : catalogues typés (français d'abord, puis anglais), pluriels, variables, typographie québécoise et sélecteur de langue. English: [README.en.md](./README.en.md).
 
@@ -9,7 +9,7 @@ Traduction des interfaces : catalogues typés (français d'abord, puis anglais),
 3. **Déclarer une fois, le français d'abord** :
 
 ```ts
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const messages = defineMessages(
   {

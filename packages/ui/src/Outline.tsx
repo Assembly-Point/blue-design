@@ -190,13 +190,13 @@ export function Outline({ active, getLevel, className, children }: OutlineProps)
   }, [active]);
 
   return (
-    <div ref={host} className={cn('apds-outline', className)} data-on={active}>
+    <div ref={host} className={cn('blue-design-outline', className)} data-on={active}>
       {children}
       {active && (
         <canvas
           ref={canvas}
           aria-hidden
-          className="apds-outline-canvas"
+          className="blue-design-outline-canvas"
           style={{ left: -PAD, top: -PAD, width: 'calc(100% + 96px)', height: 'calc(100% + 96px)' }}
         />
       )}

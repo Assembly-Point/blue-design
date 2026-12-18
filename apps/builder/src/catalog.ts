@@ -1,20 +1,20 @@
 /**
- * catalog.ts: French and English text for the APDS Builder (toolbar, panels, canvas, menus, shortcuts).
+ * catalog.ts: French and English text for the Blue Design Builder (toolbar, panels, canvas, menus, shortcuts).
  * Every label, tooltip, placeholder and message of the builder lives here, French first.
- * Keys follow the @apds/i18n standard: Builder.<Screen>.<Thing>.<Kind>.
+ * Keys follow the @blue-design/i18n standard: Builder.<Screen>.<Thing>.<Kind>.
  * Add a key in both languages at once, or the parity test fails.
  * Element names, schema labels and default content (elements.ts, registry.ts, shapes.ts, model.ts)
  * are data the e2e tests rely on, so they are not here.
  */
 
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 const builderMessages = registerCatalog(
   'builder',
   defineMessages(
     {
       'Builder.Toolbar.Label': 'Barre d’outils',
-      'Builder.Toolbar.Back.Title': 'Retour au wiki APDS',
+      'Builder.Toolbar.Back.Title': 'Retour au wiki Blue Design',
       'Builder.Toolbar.Undo.Label': 'Annuler',
       'Builder.Toolbar.Undo.Tooltip': 'Annuler (Ctrl+Z)',
       'Builder.Toolbar.Redo.Label': 'Rétablir',
@@ -128,7 +128,7 @@ const builderMessages = registerCatalog(
     },
     {
       'Builder.Toolbar.Label': 'Toolbar',
-      'Builder.Toolbar.Back.Title': 'Back to the APDS wiki',
+      'Builder.Toolbar.Back.Title': 'Back to the Blue Design wiki',
       'Builder.Toolbar.Undo.Label': 'Undo',
       'Builder.Toolbar.Undo.Tooltip': 'Undo (Ctrl+Z)',
       'Builder.Toolbar.Redo.Label': 'Redo',

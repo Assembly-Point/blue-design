@@ -1,5 +1,5 @@
 /**
- * index.ts: public entry point of @apds/variants, the registry of design options for the gallery
+ * index.ts: public entry point of @blue-design/variants, the registry of design options for the gallery
  *
  * Context: this package powers the "compare variants" and gallery views. Any package that ships a
  * variants file is picked up automatically, so adding a new design option never needs wiring here.

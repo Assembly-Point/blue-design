@@ -1,7 +1,7 @@
 /**
- * About.tsx: the About screen of an APDS app, with version, build time, credits and licences.
+ * About.tsx: the About screen of a Blue Design app, with version, build time, credits and licences.
  *
- * Context: @apds/shell is the set of app-chrome pieces every APDS app shares (the layout, the
+ * Context: @blue-design/shell is the set of app-chrome pieces every Blue Design app shares (the layout, the
  * navigation, settings, the splash and update banners). About is the page a user reaches from
  * Settings to learn what they are running and who made it. Apps give it their own name and version.
  * What it implements: About (name, version, build time and links), CreditsRoll (a list of names),
@@ -139,7 +139,7 @@ export interface Notice {
   url?: string;
 }
 
-/** Licenses page: the APDS licence, then third-party notices. */
+/** Licenses page: the Blue Design licence, then third-party notices. */
 export function Licenses({
   notices,
   apdsLicense,
@@ -155,7 +155,7 @@ export function Licenses({
         <Scale size={16} style={{ verticalAlign: 'middle' }} />{' '}
         {t('Menu.Settings.About.Licenses.Title')}
       </h3>
-      <Row icon={<Scale size={16} />} label={t('Menu.Settings.About.Licenses.Apds.Label')}>
+      <Row icon={<Scale size={16} />} label={t('Menu.Settings.About.Licenses.BlueDesign.Label')}>
         <strong>{apdsLicense ?? t('Menu.Settings.About.Licenses.Unset')}</strong>
       </Row>
       <h4 className="aps-h">{t('Menu.Settings.About.Licenses.ThirdParty.Title')}</h4>

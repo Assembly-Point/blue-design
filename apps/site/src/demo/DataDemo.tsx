@@ -1,4 +1,4 @@
-import { localAdapter, registerKey } from '@apds/core/storage';
+import { localAdapter, registerKey } from '@blue-design/core/storage';
 import {
   type BoardItem,
   Calendar,
@@ -13,8 +13,8 @@ import {
   Queue,
   type QueueItem,
   TriageList,
-} from '@apds/data';
-import { useLocale } from '@apds/i18n';
+} from '@blue-design/data';
+import { useLocale } from '@blue-design/i18n';
 import { CircleCheck, ListTodo, Loader, RotateCcw, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';

@@ -1,7 +1,7 @@
 /**
  * Heatmap.tsx: a day by hour grid (7 by 24) where colour shows how busy each slot is.
  *
- * Context: a chart of @apds/charts, used for patterns such as "when do users come in". It sits in
+ * Context: a chart of @blue-design/charts, used for patterns such as "when do users come in". It sits in
  * ChartShell, so it also has a data table twin.
  * What it implements: Heatmap draws either filled cells or area-scaled dots. Dots read well in
  * print and forced-colour modes because the size carries the value, not only the colour. Arrow keys

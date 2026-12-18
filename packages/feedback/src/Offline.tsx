@@ -2,7 +2,7 @@
  * Offline.tsx: a thin strip that tells the person when they are offline or when their
  * changes are waiting to sync.
  *
- * Where it lives: packages/feedback. APDS apps are offline-first: changes are saved locally
+ * Where it lives: packages/feedback. Blue Design apps are offline-first: changes are saved locally
  * and sent later. This strip is the visible part of that promise.
  *
  * What it gives you: <OfflineStrip queue={myQueue} /> shows only while the browser is offline

@@ -1,4 +1,4 @@
-# APDS study 04: Hexalt, Chess, and the other Assembly Point repos
+# Blue Design study 04: Hexalt, Chess, and the other Assembly Point repos
 
 Read-only study. Paths are relative to `C:\Users\demersa\Documents\GitHub\`. Excerpts were read, not whole files. Where a point was only located (not read), it is marked "located only".
 
@@ -18,8 +18,8 @@ Note: `Chess` and `chess-experience` are two checkouts with different HEADs (`fd
 ### Shared setting controls (best reusable piece)
 - File: `src/components/sim/play-setting-controls.tsx`.
 - `SettingRow({label, hint, icon, children})`: label left, control right, wraps on narrow widths (`flex-wrap`, `ml-auto`, `min-w-0`). `Segmented<T>` (iOS-style segmented control, generic over string | number). `Switch`.
-- Best: one row component keeps every setting visually identical, and the hint line is optional. Strong candidate for APDS "setting row" and "segmented control".
-- Flaw: it uses Tailwind utility classes and a `bg-muted`/`text-muted-foreground` token set (shadcn-like). It needs the APDS token mapping before it can be copied.
+- Best: one row component keeps every setting visually identical, and the hint line is optional. Strong candidate for Blue Design "setting row" and "segmented control".
+- Flaw: it uses Tailwind utility classes and a `bg-muted`/`text-muted-foreground` token set (shadcn-like). It needs the Blue Design token mapping before it can be copied.
 
 ### Audio
 - Music: `src/components/sim/play-music-volume-button.tsx` is a cycle button (`cyclePlayMusicVolume`, `hydratePlayMusicVolume`, `subscribePlayMusicVolume`) with an icon per level (`MusicVolumeIcon`). Volume: `play-volume-button.tsx`.
@@ -28,12 +28,12 @@ Note: `Chess` and `chess-experience` are two checkouts with different HEADs (`fd
 
 ### Experimental features switch
 - Located: `src/components/sim/SimHud.tsx` line ~409 (`copy.experimental`), `src/lib/booklet-experimental.ts` (booklet-only toggles, persisted under a storage key), `src/components/print/experimental-panel-meta.ts`, `RulesV2Toolbar.tsx`. Experimental colour variants are commented in `play-boat.tsx`, `play-protection-dome.tsx`.
-- Best: experimental flags are separated from house rules, with a comment that says so (`booklet-experimental.ts`: "change how the game plays" vs "these change how it looks"). This is a good pattern for APDS: a labelled "Experimental" group, separate from core settings.
-- Flaw: no visible "Experimental" badge in the settings list was confirmed. Keep the group label in the APDS version.
+- Best: experimental flags are separated from house rules, with a comment that says so (`booklet-experimental.ts`: "change how the game plays" vs "these change how it looks"). This is a good pattern for Blue Design: a labelled "Experimental" group, separate from core settings.
+- Flaw: no visible "Experimental" badge in the settings list was confirmed. Keep the group label in the Blue Design version.
 
 ### Credits page
 - Files: `src/app/credits/page.tsx` (route, metadata with `SITE_NAME`), `src/components/credits/CreditsRoll.tsx` (roll), `CreditsCarousel.tsx`, `CreditsLogoLine.tsx`, `src/app/credits.css`.
-- Best: the page is a data-driven roll (concept, special thanks, playtesters), with the logo line as a separate component. Good model for an APDS "credits" page.
+- Best: the page is a data-driven roll (concept, special thanks, playtesters), with the logo line as a separate component. Good model for a Blue Design "credits" page.
 - Flaw: animated roll. It needs a reduced-motion fallback and a static view. Only the file split was read, not the motion CSS.
 
 ### Notifications and toasts
@@ -70,7 +70,7 @@ Note: `Chess` and `chess-experience` are two checkouts with different HEADs (`fd
 ### Performance panel and advisor
 - Files: `Chess/src/ui/perfPanel.ts` (class `PerfPanel`, with "Export trace" as Chrome trace JSON), `Chess/src/ui/perf.css`, `Chess/src/core/perfAdvisor.ts` (`suggestions(sample)`, `PerfAdvisor` class), tests `perfAdvisor.test.ts`, `perfPanel.test.ts`.
 - Advisor: `SLOW_MS = 24` (about 42 fps), `SUSTAIN_MS = 4000` (struggle must last 4 s before a tip), `GAP_MS = 45000` (minimum gap between notifications). Each `Tip` has `saves`, `auto` (safe to apply and offer Undo), and `actions` (`lite`, `hide-nodes`, `quality-low`, `open-perf`, ...). Tips are sorted costliest first.
-- Best: the advisor is the strongest UX idea in the set. It does not nag: sustained slowness, rate-limited, each tip names the saving in ms and offers a one-click fix with Undo. Excellent pattern for APDS "suggestion toast".
+- Best: the advisor is the strongest UX idea in the set. It does not nag: sustained slowness, rate-limited, each tip names the saving in ms and offers a one-click fix with Undo. Excellent pattern for Blue Design "suggestion toast".
 - Flaws: `perfPanel.ts` is imperative DOM (`el(...)`, `withIcon`), so it is not a component. Needs a port to the target stack.
 
 ### Render settings (viewSettings)
@@ -91,14 +91,14 @@ Note: `Chess` and `chess-experience` are two checkouts with different HEADs (`fd
 
 ## 3. Other repos
 
-### vvd-icons (icon library, the most reusable asset for APDS)
+### vvd-icons (icon library, the most reusable asset for Blue Design)
 - Source: `vvd-icons/src/` (`index.mjs`, `react.mjs`, `render.mjs`, `export.mjs`, `animated.mjs`, `cli.mjs`, `pack.mjs`), `python/vvd_icons`, `dist/` (not committed, build first with `node scripts/build.mjs`), `docs/MIGRATING.md`, `gallery/studio.html`.
 - Variants: `outline` (default), `filled`, `duotone`, `tile`, plus circled variants `circle`, `circle-filled` for icons that list them. Corners: `sharp | rounded | plump`. Weights exist. Size: integer 8 to 4096 px (`MIN_SIZE`/`MAX_SIZE`) for PNG export.
 - Naming: kebab-case, with tags and aliases (`close` aliases `x`; tags `cancel`, `dismiss`, `remove`). `dist/icons.json` maps name to `{tags, aliases, solid, circled, els}`. Example `check` tags `ok, done, valid, tick`.
 - Counts: `dist/svg/outline` has 658 files. Folders per variant: `dist/svg/{outline,filled,duotone,tile,circle,circle-filled}`. Also `dist/sprite.svg`.
 - Consumption (documented, four recipes in `docs/MIGRATING.md`): (1) SVG sprite with `<use href="sprite.svg#id">`, `--bare` lets page CSS set stroke and size; (2) JS markup map, `node src/cli.mjs markup map.json --format esm`; (3) React `Icon({name, size = 24, title, className})` from `react.mjs`, or `pack` into a generated `.ts`; (4) inline SVG literals in templates.
 - Rule: the project must not depend on vvd-icons at build time. The generator runs in the project and its output is committed. A map file (`icons.map.json`) says which vvd-icons name each existing icon becomes. Gaps are kept as-is and listed.
-- Best: a clear "copy-generate-commit" contract, a tags/aliases search, and variant x corners x weight. The React `Icon` props are the obvious API for APDS.
+- Best: a clear "copy-generate-commit" contract, a tags/aliases search, and variant x corners x weight. The React `Icon` props are the obvious API for Blue Design.
 - Flaws: `dist/` must be built first; the consumer needs Node to run the generator; no npm publish (`private: true`). Consumers keep their own stroke widths, so the icon weights are not enforced across apps.
 
 ### vvd-interactive-map (icons consumer)
@@ -118,20 +118,20 @@ Note: `Chess` and `chess-experience` are two checkouts with different HEADs (`fd
 
 ### vvd-press-review (media monitoring, legal and licence page)
 - The "licences" content is a legal page about AI and content use, not an open-source licence page. Files: `frontend/src/pages/Legal.jsx` (verdicts: `permis`, `permis_signal`, `licence`, `interdit`, `inconnu`, with tone classes `ok|warn|high|bad`), `frontend/src/legalContent.js` (`AS_OF`, `RISK_LEVELS`, `MATRIX`), `legalSafeguards.js`, `ownership.js`, `components/OwnershipGraph.jsx`, `pages/LegalPrintReport.jsx`, `pages/Sources.jsx`.
-- Best: a verdict matrix with a severity order and a dated "as of" stamp (`AS_OF`). A print report view. Good for an APDS "status table" and dated-source pattern.
-- Flaws: strings are in French and hard-coded in components, not in an i18n file. No open-source licence page exists here: if APDS needs one, write it new.
+- Best: a verdict matrix with a severity order and a dated "as of" stamp (`AS_OF`). A print report view. Good for a Blue Design "status table" and dated-source pattern.
+- Flaws: strings are in French and hard-coded in components, not in an i18n file. No open-source licence page exists here: if Blue Design needs one, write it new.
 - Icons: `backend/app/assets/icon_*.svg` and `.png` pairs (heart, history, language, negative, neutral, new, positive, weather). Naming pattern `icon_<name>` with both formats shipped side by side.
 - Notifications: `backend/app/notify.py`.
 
 ### vvd-website-analytics (GA4 charts, Python matplotlib)
 - Chart kit: `chart_style.py` (themes; Lexend font from `fonts/`; `DPI = 200`; portrait variant via `GA4_PORTRAIT=1` or `--portrait`, 7.2 in width, 1440 px PNG). Palette (dark): `bg #121218`, `fg #f4f1ea`, `muted #b9b4c7`, `accent #f87171`, `positive #5eead4`, `negative #ef4444`, `daily #6e6a78`, `edge #3a3944`, `grid #ffffff`, series `#f87171 #f0abfc #fbbf24 #5eead4 #93c5fd #a1a1aa #fdba74 #fecaca`, `event #fbbf24`, `season` (violet and gold ramp).
 - Output: many PNGs in `graphs/dark-mode/`, `graphs/darkmode-no-bg/` (transparent variant), `make_*.py` scripts (`make_linechart.py`, `make_barchart.py`, `make_reels_chart.py`, `make_pageviews_timeline.py`, `make_wordcloud.py`, etc.).
-- Best: one palette and one font used across every chart. Transparent and portrait variants are generated from the same script. Good for APDS "chart images for posts".
+- Best: one palette and one font used across every chart. Transparent and portrait variants are generated from the same script. Good for Blue Design "chart images for posts".
 - Flaws: static PNG, not interactive, not web components. Not usable for the live statistics pages (use assembly-point `charts.js` for those).
 
 ### assembly-point (statistics, console, status, docs)
 - Chart kit: `js/charts.js`. No dependencies. `APCharts.donut(host, slices, {total, empty})` and `APCharts.line(host, series, {yFormat, xFormat, min, max, area})`. Colours come from CSS variables (`var(--c-1)`), so theme switches need no redraw. Text is set with `textContent` (labels come from the network). Hover tooltips.
-- Best: small, safe (no innerHTML), theme-aware. Ideal APDS baseline for "charts without a library". Flaws: keyboard and screen reader access for the points not verified; no bar chart in this kit.
+- Best: small, safe (no innerHTML), theme-aware. Ideal Blue Design baseline for "charts without a library". Flaws: keyboard and screen reader access for the points not verified; no bar chart in this kit.
 - Statistics styles: `css/statistics.css` with `--c-ok`, `--c-warn`, `--c-bad`, `--c-mute` per light and dark; breakpoint 720 px.
 - Tables: `js/data-table.js` (355 lines). Every column header has a sort icon, a click sorts, a second click reverses, headers are draggable to reorder, keyboard-focusable, state kept per table in localStorage (`ap.table.<id>`). Blank values sink to the bottom. Matches the house rule "every table has icons and sorting". Best table component found. Flaw: 355 lines in one file (over the 400-line split guidance is not hit, but close).
 - Console standard: `console-style/STANDARD.md` and `apconsole.mjs` / `.py` / `.ps1` (same API across languages: `setup(name, {version, build, logFile, rows})`, `log.info/error`, `request`, `notice`, `shutdown`). Log line format: `HH:MM:SS LEVEL tag message`, level colours (DEBUG blue, INFO green, WARN yellow, ERROR red, FATAL white on red), tag cyan and 10 characters, one-line exceptions with full trace in the file, `NO_COLOR` honoured, secrets never printed (`env: set KEY`). Best: this is the cleanest cross-app console contract in the set. Flaw: spec is a long Markdown; the code is not a library a browser app can use.
@@ -186,12 +186,12 @@ Note: `Chess` and `chess-experience` are two checkouts with different HEADs (`fd
 
 ---
 
-## Best elements to extract into APDS (ranked)
+## Best elements to extract into Blue Design (ranked)
 
 1. **Audio mixer model** (Chess `mixer.ts`): per-bus gains, master, mute, narrator-mute-with-kept-level, versioned storage, tests. Ship as a model plus a slider UI.
 2. **Table component** (assembly-point `data-table.js`): sort icons, reverse on second click, draggable columns, keyboard focus, persisted state. Meets the house rule directly.
 3. **Charts kit** (assembly-point `charts.js`): donut and line, dependency-free, theme via CSS variables, `textContent` only.
-4. **Icon library and consumption recipes** (vvd-icons): name, tags, aliases, variants, corners, sizes 8 to 4096, React `Icon` API. APDS should be the place these recipes live.
+4. **Icon library and consumption recipes** (vvd-icons): name, tags, aliases, variants, corners, sizes 8 to 4096, React `Icon` API. Blue Design should be the place these recipes live.
 5. **Performance advisor** (Chess `perfAdvisor.ts`): sustained-slowness gate, rate limit, costliest first, Undo on auto-fix. Pair with the toast.
 6. **Setting controls** (Hexalt `play-setting-controls.tsx`): `SettingRow`, `Segmented`, `Switch`. Map the tokens first.
 7. **Quality model** (Hexalt `play-graphics-prefs.ts`): auto plus per-key overrides, each key falls back on its own.
@@ -205,11 +205,11 @@ Note: `Chess` and `chess-experience` are two checkouts with different HEADs (`fd
 
 ## Variants worth offering
 
-- **Settings page layout**: (a) single column with sections, as the Chess page would become; (b) left sidebar with groups (Appearance, Performance, Audio, Experimental, Security), as on bluelist; (c) tabs. Recommend (b) for APDS, with the Hexalt row component.
+- **Settings page layout**: (a) single column with sections, as the Chess page would become; (b) left sidebar with groups (Appearance, Performance, Audio, Experimental, Security), as on bluelist; (c) tabs. Recommend (b) for Blue Design, with the Hexalt row component.
 - **Volume control**: (a) full mixer with sliders per bus (Chess); (b) a single slider with a mute button; (c) Hexalt's cycle button (hides the value, not recommended).
 - **Chart delivery**: (a) pure SVG in the browser (assembly-point); (b) static PNG from matplotlib (analytics) for posts and exports; (c) a charting library. Offer (a) for the app and (b) for social cards.
-- **Icon delivery**: (a) SVG sprite with `<use>` and CSS-driven stroke; (b) JS markup map; (c) React `Icon` component; (d) PNG for favicons and app icons. APDS can ship all four from vvd-icons.
+- **Icon delivery**: (a) SVG sprite with `<use>` and CSS-driven stroke; (b) JS markup map; (c) React `Icon` component; (d) PNG for favicons and app icons. Blue Design can ship all four from vvd-icons.
 - **Splash**: (a) CSS-only animation with a JS timeout (autobots); (b) none, with the first paint only; (c) splash shown once per session (localStorage). Offer (a) with a reduced-motion check.
 - **Table**: (a) sort on header only; (b) sort plus drag-reorder plus per-table persistence (assembly-point, recommended); (c) server-side sort for large tables.
-- **Mobile breakpoint**: one shared value (APDS token) versus per-app values (820, 720, 600 px found). Offer one token.
+- **Mobile breakpoint**: one shared value (Blue Design token) versus per-app values (820, 720, 600 px found). Offer one token.
 - **Light and dark**: (a) `data-theme` on `<html>` (Chess, assembly-point, recommended); (b) `prefers-color-scheme` only (vvd-lexique fallback); (c) both with a third "system" option (Chess `MODES`).

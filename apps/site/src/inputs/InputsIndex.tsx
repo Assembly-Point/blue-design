@@ -101,7 +101,7 @@ export function InputsIndex() {
           <li key={to}>
             <Link
               to={to}
-              className="flex h-full flex-col gap-2 rounded-apds border border-line bg-panel p-4 no-underline hover:border-mute"
+              className="flex h-full flex-col gap-2 rounded-blue-design border border-line bg-panel p-4 no-underline hover:border-mute"
             >
               <span className="flex items-center gap-2 font-semibold">
                 <Icon className="size-5 shrink-0" aria-hidden />

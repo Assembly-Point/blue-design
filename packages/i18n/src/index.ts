@@ -1,8 +1,8 @@
 /**
- * index.ts: public entry point of @apds/i18n, the bilingual (fr and en) toolkit for every app
+ * index.ts: public entry point of @blue-design/i18n, the bilingual (fr and en) toolkit for every app
  *
- * Context: APDS ships in Quebec French first, with English second, and every app must follow the
- * same rules for language, number formatting and typography. Apps import from '@apds/i18n' only.
+ * Context: Blue Design ships in Quebec French first, with English second, and every app must follow the
+ * same rules for language, number formatting and typography. Apps import from '@blue-design/i18n' only.
  * What it exposes, grouped: the React side (I18nProvider, useLocale, createI18n),
  * the message catalogs (defineMessages, translate, parityIssues, assertParity),
  * the formatter (format, placeholders) and the Quebec typography helper (frTypography), plus the

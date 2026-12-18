@@ -1,7 +1,7 @@
 /**
  * units.ts: the choice between millimetres and inches for printed or physical sizes.
  *
- * Context: some APDS screens show real-world sizes (paper formats, cards, print layouts). People
+ * Context: some Blue Design screens show real-world sizes (paper formats, cards, print layouts). People
  * in different places think in millimetres or inches, so this setting follows the theme controls
  * and is saved the same way.
  * What it implements: UNITS (mm, in, both), normalizeUnits (accepts any saved value and falls back
@@ -9,7 +9,7 @@
  * metric, imperial or both), and a store built from the same helpers as the theme (createStore).
  * Gotcha: lengths are always stored in millimetres. Convert only when showing them, never when saving.
  */
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 import { createStore, type KeyValueStorage, type Store } from './theme';
 
 export const UNITS = ['mm', 'in', 'both'] as const;

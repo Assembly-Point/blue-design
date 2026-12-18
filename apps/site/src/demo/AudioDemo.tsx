@@ -1,5 +1,5 @@
-import { AudioMixer, getAudio, useAudioEvent, useAudioSettings } from '@apds/audio';
-import { Button, Input } from '@apds/ui';
+import { AudioMixer, getAudio, useAudioEvent, useAudioSettings } from '@blue-design/audio';
+import { Button, Input } from '@blue-design/ui';
 import { CirclePlus, Disc3, Mic, MicOff, Music2, Trash2, Waves } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LOOP_BPM, sampleLoopUrl, setupDemoSounds } from './audioSamples';
@@ -173,7 +173,7 @@ function BouncingBalls() {
       </div>
       <canvas
         ref={canvas}
-        className="h-56 w-full rounded-apds-sm border border-line bg-bg"
+        className="h-56 w-full rounded-blue-design-sm border border-line bg-bg"
         aria-label={t('Demo.Audio.Balls.Canvas.Label')}
       />
     </div>
@@ -274,18 +274,18 @@ export default function AudioDemo() {
     <div className="flex flex-col gap-5">
       <h1 className="m-0 text-3xl font-bold tracking-tight">{t('Demo.Audio.Title')}</h1>
 
-      <section className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
+      <section className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
         <h2 className="m-0 text-lg font-semibold">{t('Demo.Audio.Mixer.Title')}</h2>
         <AudioMixer />
       </section>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 min-[1100px]:grid-cols-2">
-        <section className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
+        <section className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
           <h2 className="m-0 text-lg font-semibold">{t('Demo.Audio.Balls.Title')}</h2>
           <BouncingBalls />
           <Music />
         </section>
-        <section className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
+        <section className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
           <h2 className="m-0 text-lg font-semibold">{t('Demo.Audio.Narrator.Title')}</h2>
           <Narration />
           <h2 className="m-0 mt-2 text-lg font-semibold">{t('Demo.Audio.Sounds.Title')}</h2>
@@ -304,7 +304,7 @@ export default function AudioDemo() {
             label={t('Demo.Audio.Keys.Input.Label')}
             placeholder={t('Demo.Audio.Keys.Input.Placeholder')}
           />
-          <div className="flex max-h-24 flex-wrap gap-2 overflow-auto rounded-apds-sm border border-line p-2">
+          <div className="flex max-h-24 flex-wrap gap-2 overflow-auto rounded-blue-design-sm border border-line p-2">
             {SOUNDS.map((n) => (
               <Button
                 key={n}

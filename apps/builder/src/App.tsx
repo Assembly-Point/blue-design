@@ -1,8 +1,8 @@
 /**
- * App.tsx: the root screen of the APDS Builder, the drag-and-drop page editor.
+ * App.tsx: the root screen of the Blue Design Builder, the drag-and-drop page editor.
  *
  * Where it lives: apps/builder/src, mounted by main.tsx at /design/builder/ (a standalone Vite app).
- * Problem: a designer builds a page from APDS elements and components without writing code, so one
+ * Problem: a designer builds a page from Blue Design elements and components without writing code, so one
  * component has to wire the panels together without each panel knowing about the others.
  * What it does: lays out Toolbar, Layers, Palette, Canvas and Inspector, shows the right-click
  * ContextMenu and an Info dialog, and listens to the keyboard shortcuts listed in SHORTCUTS.
@@ -10,8 +10,8 @@
  * so typing a value never triggers an edit. Keep SHORTCUTS in step with the help dialog.
  */
 
-import { BuildBanner } from '@apds/shell';
-import { Footer, SplitPane } from '@apds/ui';
+import { BuildBanner } from '@blue-design/shell';
+import { Footer, SplitPane } from '@blue-design/ui';
 import { Info, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Canvas } from './Canvas';

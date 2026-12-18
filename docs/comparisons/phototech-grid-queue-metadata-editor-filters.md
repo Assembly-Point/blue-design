@@ -1,9 +1,9 @@
-# Comparison: Phototech grid, queue, metadata editor, filters vs APDS
+# Comparison: Phototech grid, queue, metadata editor, filters vs Blue Design
 Task: 2026-12-17-scout-phototech-grid-queue-metadata-editor-filters. Scout: scout-7. Date: 2026-12-17.
 
 ## Status of the evidence
 - Reference live: http://127.0.0.1:7777/ answers (UP), but the app stays on its boot screen ("Téléchargement de la voix", 2 % of 262.9 Mo). Tab buttons (`[data-tab="tab-search|review|queue"]`) are not clickable from the boot state, and every full-page or 30 s screenshot timed out. Only `ref-home.png` (boot screen), `ref-home-dark.png` and `ref-home-phone.png` exist in `tmp/parity/2026-12-17-scout-phototech-grid-queue-metadata-editor-filters/`. The grid, queue, editor and filter screens were NOT seen live. Re-scout needs the voice download finished or skipped before these screens are shot.
-- APDS live: https://alderoberge.com/design/demo/data renders. Screenshots `apds-data.png`, `apds-data-phone.png`, `apds-data-dark.png` in the same folder. The page shows 401 console errors (demo data resource), not fatal.
+- Blue Design live: https://alderoberge.com/design/demo/data renders. Screenshots `apds-data.png`, `apds-data-phone.png`, `apds-data-dark.png` in the same folder. The page shows 401 console errors (demo data resource), not fatal.
 - Code evidence is from the reference source (read only).
 
 ## Reference (vvd-photo-metadata, `src/vvd_photo/web/static/`)
@@ -14,7 +14,7 @@ Task: 2026-12-17-scout-phototech-grid-queue-metadata-editor-filters. Scout: scou
 - `app.js` lines 14604 and 15169 to 15235: photo viewer with face selection regions (`viewerAllSelectionRegions`), tied to people.
 - Reference strength: dense, keyboard-friendly power-user tables, persisted layout prefs, face regions on the photo itself.
 
-## APDS (packages/data, packages/ui)
+## Blue Design (packages/data, packages/ui)
 - `packages/data/src/DataTable.tsx` (145 lines): `TableToolbar`, sticky `thead`, `SortHeader` per column, `aria-sort`, resize via `table.resize`, drag reorder via `table.reorder`, `useVirtual` row windowing (`ROW_H` 36), empty state text.
 - `packages/data/src/table-parts.tsx` (340 lines): `SortHeader` (pointer resize, drag payload `text/apds-col`), `ColumnMenu` to show, hide and reorder, `SearchBox`, `IconButton`.
 - `packages/data/src/use-data-table.ts` (173 lines): table state (sort, prefs, order, resize).
@@ -22,7 +22,7 @@ Task: 2026-12-17-scout-phototech-grid-queue-metadata-editor-filters. Scout: scou
 - Demo `apps/site/src/demo/DataDemo.tsx`, route `/design/demo/data`: a 3-row Gantt (no date ruler, no today marker), a 3-node mind map, and an empty document editor.
 
 ## Table
-| Capability | Reference (phototech) | APDS | Gap |
+| Capability | Reference (phototech) | Blue Design | Gap |
 | --- | --- | --- | --- |
 | Sortable table headers, aria-sort | yes (tree list) | yes (`SortHeader`) | low |
 | Column reorder by drag | yes, persisted | yes (`table.reorder`), persisted? not verified | low |
@@ -40,7 +40,7 @@ Task: 2026-12-17-scout-phototech-grid-queue-metadata-editor-filters. Scout: scou
 | Demo data errors | n/a | demo console shows 401 on a resource | low |
 
 ## Verdict
-APDS has the table plumbing (sort, resize, reorder, column menu, virtual rows) at parity or better. The gaps that a day-one user of phototech would notice are the photo grid with selection, the queue view, the metadata editor fields, and face regions on an image. None of these exist as APDS components. The phototech boot flow (voice download with progress and cancel) is a loading-state pattern APDS should match before go-live.
+Blue Design has the table plumbing (sort, resize, reorder, column menu, virtual rows) at parity or better. The gaps that a day-one user of phototech would notice are the photo grid with selection, the queue view, the metadata editor fields, and face regions on an image. None of these exist as Blue Design components. The phototech boot flow (voice download with progress and cancel) is a loading-state pattern Blue Design should match before go-live.
 
 ## Tasks created
 See `docs/pending/` for the `implement` tasks filed from this report (ids in the taskq output).

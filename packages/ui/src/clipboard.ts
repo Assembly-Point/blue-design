@@ -2,7 +2,7 @@
  * clipboard.ts: copying text to the clipboard, the same way in every app.
  *
  * Where it lives: packages/ui. Any "Copy" button (a link, a code block, an id) imports it
- * from @apds/ui, so the fallback logic is written once.
+ * from @blue-design/ui, so the fallback logic is written once.
  *
  * What it gives you: copyText(text) resolves true or false. It uses the async Clipboard API
  * first, and falls back to a hidden textarea and execCommand('copy') in insecure contexts or

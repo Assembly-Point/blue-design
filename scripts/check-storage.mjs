@@ -1,6 +1,6 @@
 /**
  * check-storage.mjs: fails when code touches localStorage or sessionStorage outside the storage adapter
- * Every stored value goes through @apds/core storage (registerKey), so export-all and delete-all can find it.
+ * Every stored value goes through @blue-design/core storage (registerKey), so export-all and delete-all can find it.
  * A raw `localStorage` or `sessionStorage` anywhere else would be data those buttons silently miss.
  * It scans packages, apps and the worker for the two words in code (comments are ignored).
  * Allowed: the adapter itself, tests and e2e, and the three inline browser snippets that cannot import anything
@@ -71,7 +71,7 @@ if (process.argv[1]?.endsWith('check-storage.mjs')) {
   const problems = findRawStorage();
   if (problems.length) {
     console.error(
-      `storage check failed: use registerKey() from @apds/core/storage instead of the browser storage directly:\n${problems.map((p) => `  ${p}`).join('\n')}`,
+      `storage check failed: use registerKey() from @blue-design/core/storage instead of the browser storage directly:\n${problems.map((p) => `  ${p}`).join('\n')}`,
     );
     process.exit(1);
   }

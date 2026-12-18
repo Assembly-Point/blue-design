@@ -5,8 +5,8 @@ import {
   speechLabels,
   speechLocale,
   useSpeechRecognition,
-} from '@apds/audio';
-import { Button, Outline, sparkleBurst } from '@apds/ui';
+} from '@blue-design/audio';
+import { Button, Outline, sparkleBurst } from '@blue-design/ui';
 import { Send, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useAppT } from './catalog.app';
@@ -108,15 +108,15 @@ export function Assistant() {
             key={m.id}
             className={
               m.from === 'me'
-                ? 'max-w-[85%] self-end rounded-apds bg-acc-solid px-3.5 py-2 text-sm text-acc-fg'
-                : 'max-w-[85%] self-start rounded-apds border border-line bg-panel px-3.5 py-2 text-sm'
+                ? 'max-w-[85%] self-end rounded-blue-design bg-acc-solid px-3.5 py-2 text-sm text-acc-fg'
+                : 'max-w-[85%] self-start rounded-blue-design border border-line bg-panel px-3.5 py-2 text-sm'
             }
           >
             {m.text}
           </div>
         ))}
         {thinking && (
-          <span className="apds-shimmer self-start px-1 py-2 text-sm font-medium">
+          <span className="blue-design-shimmer self-start px-1 py-2 text-sm font-medium">
             {t('Demo.Assistant.Thinking.Loading')}
           </span>
         )}
@@ -125,7 +125,7 @@ export function Assistant() {
 
       <form onSubmit={onSubmit} className="sticky bottom-4">
         <Outline active={magic}>
-          <div className="apds-field flex items-end gap-2 rounded-apds border border-line bg-bg p-2">
+          <div className="blue-design-field flex items-end gap-2 rounded-blue-design border border-line bg-bg p-2">
             <span className="flex h-9 shrink-0 items-center pl-1" aria-hidden>
               <Sparkles className="size-5 text-mute" />
             </span>
@@ -148,7 +148,7 @@ export function Assistant() {
                   send(text);
                 }
               }}
-              className="apds-bare max-h-40 min-h-9 min-w-0 flex-1 resize-none border-0 bg-transparent py-2 text-sm text-fg outline-none [field-sizing:content] placeholder:text-mute"
+              className="blue-design-bare max-h-40 min-h-9 min-w-0 flex-1 resize-none border-0 bg-transparent py-2 text-sm text-fg outline-none [field-sizing:content] placeholder:text-mute"
             />
             <SpeechButton speech={{ ...speech, toggle: dictate }} lang={lang} />
             <Button

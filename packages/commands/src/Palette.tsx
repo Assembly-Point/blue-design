@@ -1,7 +1,7 @@
 /**
  * Palette.tsx: the command palette (Ctrl+K): one search box that finds commands, pages and results
  *
- * Context: APDS apps let a power user jump anywhere without a mouse. The palette is that one
+ * Context: Blue Design apps let a power user jump anywhere without a mouse. The palette is that one
  * place: type to find a command, a page, or an item, with scope chips to narrow it and prefix
  * modes ("> " for commands, "/" for pages) to switch what is searched. It is one of the controls
  * the team compares on the gallery, so three looks are provided.

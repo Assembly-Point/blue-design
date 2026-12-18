@@ -7,7 +7,7 @@
  * What it gives you: a bell with an unread count, opened as a popover (small, next to the
  * bell) or as a full panel (the variant prop). Inside: search with highlighted matches, filters
  * (all, unread, by level), mark one or all as read, and "Open" to follow a notification's
- * href. Matching uses fuzzyMatch and highlightRuns from @apds/commands.
+ * href. Matching uses fuzzyMatch and highlightRuns from @blue-design/commands.
  *
  * Worth knowing: labels come from the catalog in catalog.ts, so the inbox follows the page language
  * (fr or en). Empty and no-result states have their own copy, and the list stays usable on phones.

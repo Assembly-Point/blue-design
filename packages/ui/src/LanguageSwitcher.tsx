@@ -1,7 +1,7 @@
 /**
  * LanguageSwitcher.tsx: the control that lets a visitor switch between French and English
  *
- * Context: APDS is bilingual (fr first, en second) and every app shows this control in its
+ * Context: Blue Design is bilingual (fr first, en second) and every app shows this control in its
  * header or settings. It reads and writes the current language through the I18nProvider, so
  * a change here re-renders the whole app in the other language at once.
  * What it renders, in three shapes chosen by the `variant` prop: "toggle" (a ghost button that
@@ -12,7 +12,7 @@
  * pronounce the label in that language.
  */
 
-import { LOCALES, type Locale, useLocale } from '@apds/i18n/core';
+import { LOCALES, type Locale, useLocale } from '@blue-design/i18n/core';
 import { Check, Languages } from 'lucide-react';
 import { Button } from './Button';
 import { useUiT } from './catalog';
@@ -58,7 +58,7 @@ export function LanguageSwitcher({ variant = 'toggle', className }: LanguageSwit
       <fieldset
         aria-label={t('Ui.LanguageSwitcher.Label')}
         className={cn(
-          'm-0 inline-flex rounded-apds-sm border border-line bg-panel p-0.5 min-w-0',
+          'm-0 inline-flex rounded-blue-design-sm border border-line bg-panel p-0.5 min-w-0',
           className,
         )}
       >
@@ -69,7 +69,7 @@ export function LanguageSwitcher({ variant = 'toggle', className }: LanguageSwit
             aria-pressed={l === locale}
             onClick={() => setLocale(l)}
             className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-apds-sm px-3 py-1.5 text-sm font-medium transition-colors',
+              'inline-flex cursor-pointer items-center gap-1.5 rounded-blue-design-sm px-3 py-1.5 text-sm font-medium transition-colors',
               'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-acc',
               l === locale ? 'bg-acc-solid text-acc-fg' : 'text-mute hover:bg-fg/10 hover:text-fg',
             )}

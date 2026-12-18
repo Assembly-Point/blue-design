@@ -1,7 +1,7 @@
 /**
  * history.ts: a pure undo and redo stack with labelled steps, plus a timeline and a diff helper
  *
- * Context: the editors and the builder in APDS apps let people undo, redo and look back at earlier
+ * Context: the editors and the builder in Blue Design apps let people undo, redo and look back at earlier
  * versions. This file keeps that logic free of React: the history is plain data, and each change
  * is a whole new state, so jumping back is just picking an older one.
  * What it implements: createHistory() starts a stack from an initial state. pushState() records a

@@ -3,14 +3,14 @@
  *
  * Context: the section is mounted by SettingsRoute as app content. Changes apply at once: a
  * language or theme choice changes the page, not on the next visit. Undo sits above the card.
- * Gotcha: the theme value 'system' is 'auto' in @apds/tokens.
+ * Gotcha: the theme value 'system' is 'auto' in @blue-design/tokens.
  */
 
-import { useLocale } from '@apds/i18n';
-import { useT } from '@apds/shell';
-import { type Preferences, PreferencesForm, ProfileCard } from '@apds/systems';
-import { useTheme } from '@apds/tokens';
-import { Button } from '@apds/ui';
+import { useLocale } from '@blue-design/i18n';
+import { useT } from '@blue-design/shell';
+import { type Preferences, PreferencesForm, ProfileCard } from '@blue-design/systems';
+import { useTheme } from '@blue-design/tokens';
+import { Button } from '@blue-design/ui';
 import { Undo2 } from 'lucide-react';
 import {
   editProfile,
@@ -20,7 +20,7 @@ import {
   useProfileData,
 } from './profileStore';
 
-/** The theme choice as @apds/tokens stores it. */
+/** The theme choice as @blue-design/tokens stores it. */
 export function toThemeMode(theme: Preferences['theme']): 'light' | 'dark' | 'auto' {
   return theme === 'system' ? 'auto' : theme;
 }

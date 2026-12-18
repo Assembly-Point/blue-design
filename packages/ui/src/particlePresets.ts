@@ -1,5 +1,5 @@
 /**
- * particlePresets.ts: the named particle effects APDS offers (sparkle, confetti, fireworks,
+ * particlePresets.ts: the named particle effects Blue Design offers (sparkle, confetti, fireworks,
  * snow, embers, bubbles, hearts, stardust, fireflies).
  *
  * Where it lives: packages/ui, between the engine (particleEngine.ts) and the callers

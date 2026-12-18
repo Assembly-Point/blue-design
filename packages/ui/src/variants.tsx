@@ -1,7 +1,7 @@
 /**
  * variants.tsx: the variant list for the Spinner, read by the design wiki.
  *
- * Where it lives: packages/ui. APDS shows every variant of every component on the wiki
+ * Where it lives: packages/ui. Blue Design shows every variant of every component on the wiki
  * (each component ships several) so the team can compare them and keep the best one.
  * This file turns the spinner kinds into that list.
  *
@@ -13,7 +13,7 @@
  * wiki only.
  */
 
-import { I18nProvider } from '@apds/i18n/core';
+import { I18nProvider } from '@blue-design/i18n/core';
 import type { ReactNode } from 'react';
 import { LanguageSwitcher, type SwitcherVariant } from './LanguageSwitcher';
 import { SPINNER_KINDS, Spinner } from './Spinner';

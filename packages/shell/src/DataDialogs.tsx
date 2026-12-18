@@ -1,16 +1,16 @@
 /**
  * DataDialogs.tsx: the two dialogs that let a user take their data out or delete it.
  *
- * Context: APDS apps keep user data on the device (in the browser's storage). The Data section of
+ * Context: Blue Design apps keep user data on the device (in the browser's storage). The Data section of
  * Settings offers "export everything" and "delete everything", and those two dialogs live here.
  * Users must be able to leave with their data, and must be able to wipe it on purpose.
  * What it implements: ExportAllDialog builds a JSON file of every data source and downloads it,
  * and DeleteAllDialog asks for confirmation, then wipes the targets the app lists (see wipeAll in
- * data-ops.ts). Both use the shared Dialog from @apds/ui, with the primary action last.
+ * data-ops.ts). Both use the shared Dialog from @blue-design/ui, with the primary action last.
  * Gotcha: wiping is permanent, so every store the app owns must be listed in its wipe targets.
  */
-import { listDatabases } from '@apds/core/storage';
-import { Dialog } from '@apds/ui';
+import { listDatabases } from '@blue-design/core/storage';
+import { Dialog } from '@blue-design/ui';
 import { Download, RotateCw, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import { useT } from './catalog';

@@ -1,4 +1,4 @@
-# Comparison: Phototech grid, queue, metadata editor, Auto Subs vs APDS (re-scout part 2)
+# Comparison: Phototech grid, queue, metadata editor, Auto Subs vs Blue Design (re-scout part 2)
 Task: 2026-12-17-scout-phototech-re-scout-part-2-grid-queue-editor-auto. Scout: scout-11. Date: 2026-12-17.
 
 ## Evidence (all live, read only; nothing saved, edited or imported)
@@ -11,7 +11,7 @@ Folder: `tmp/parity/2026-12-17-scout-phototech-live-re-scout-grid-queue-editor-a
 - `ref-editor.png`: reconnect dialog "Orville met plus de temps que prevu a repondre" with last server activity and GPU/VRAM/CPU/RAM bars (a real state, not a mock).
 - `ref-autosubs.png`: Auto Subs node editor (Sous-titres standard, 12 noeuds, minimap, Lancer, Problemes 1, Execution, Logs, Revue humaine, A verifier, AI workflow assistant).
 - `ref-avance.png`: Avance submenu.
-- APDS: `apds-data.png`, `apds-data-phone.png` (https://alderoberge.com/design/demo/data, Timeline with Day/Week/Month and date ruler, mind map, document editor). The demo prints 401 on one resource.
+- Blue Design: `apds-data.png`, `apds-data-phone.png` (https://alderoberge.com/design/demo/data, Timeline with Day/Week/Month and date ruler, mind map, document editor). The demo prints 401 on one resource.
 
 ## Reference code (vvd-photo-metadata, read only)
 - `src/vvd_photo/web/static/index.html` lines 228 to 264: nav tabs. `tab-queue` is the Taches item under Avance.
@@ -19,7 +19,7 @@ Folder: `tmp/parity/2026-12-17-scout-phototech-live-re-scout-grid-queue-editor-a
 - `app.js` lines 14604 and 15169 to 15235: viewer with face selection regions (`viewerAllSelectionRegions`).
 - Auto Subs graph and workflow code: search `autosubs` in `app.js` and `src/vvd_photo/web/static/`.
 
-## APDS side
+## Blue Design side
 - `packages/charts/src/NodeEditor.tsx` (394 lines): pan, Ctrl+wheel zoom, pins and wires, minimap, loop-safe connections, semantic zoom, undo/redo. This is the strongest match for the Auto Subs canvas.
 - `packages/data/src/CardGrid.tsx` (80 lines): card grid, no thumbnails, no multi-select, no status dot.
 - `packages/data/src/Inspector.tsx` (272 lines): inspector panel, no collapsible titled sections with menus, no rating/flag/people rows, no footer action pair.
@@ -28,7 +28,7 @@ Folder: `tmp/parity/2026-12-17-scout-phototech-live-re-scout-grid-queue-editor-a
 - No queue or job-status component, no image viewer with detection layers, no reconnect or server-activity dialog.
 
 ## Table
-| Capability | Reference (phototech) | APDS | Gap |
+| Capability | Reference (phototech) | Blue Design | Gap |
 | --- | --- | --- | --- |
 | Photo grid: thumbnails, captions, badges, multi-select | `ref-galerie.png`, grid in `app.js` | `CardGrid.tsx` exists, no thumbnail, selection or status | high |
 | Folder tree with size and file-count columns and status dots | `ref-editor-loaded.png` | `Tree.tsx` + `DataTable` columns (no status dot, no counts) | med |
@@ -48,7 +48,7 @@ Folder: `tmp/parity/2026-12-17-scout-phototech-live-re-scout-grid-queue-editor-a
 | Dense rows and tree column headers | `ref-editor-loaded.png` | `DataTable` sort, resize, reorder | low |
 
 ## Verdict
-APDS already has the node canvas (NodeEditor) and table plumbing. The day-one losses for a phototech user are: the photo grid with thumbnails and selection, the job queue with pause/stop/retry, the image viewer with detection layers, and the metadata panel sections. The Auto Subs node editor is close: it needs run state, problems and logs tabs, and the AI assistant bar on top of the canvas.
+Blue Design already has the node canvas (NodeEditor) and table plumbing. The day-one losses for a phototech user are: the photo grid with thumbnails and selection, the job queue with pause/stop/retry, the image viewer with detection layers, and the metadata panel sections. The Auto Subs node editor is close: it needs run state, problems and logs tabs, and the AI assistant bar on top of the canvas.
 
 Not seen: phone width and dark mode for these screens (the reference is captured at 1280 px light only); the Gantt-like pipeline is not in this app, so the Queue tab serves that role here.
 

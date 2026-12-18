@@ -2,13 +2,13 @@
  * pages.tsx: the two "layer" pages of the wiki (Elements, Components) in one file.
  *
  * Where it lives: apps/site/src, the routes for those four layers in router.tsx.
- * Problem: APDS is taught in layers, from basic shapes up to components. Each page must
+ * Problem: Blue Design is taught in layers, from basic shapes up to components. Each page must
  * teach its layer with live examples, not only text, and keep the same look.
  * What it does: Elements shows the basic shapes and icons, Components shows the live components.
  * STATUS_COLOR gives the colour of each roadmap status; system progress lives on the Roadmap page.
  * Gotcha: the status colours are shared with the Roadmap, so change STATUS_COLOR in one place only.
  */
-import { Button, Dropdown, Input, SpinnerGallery } from '@apds/ui';
+import { Button, Dropdown, Input, SpinnerGallery } from '@blue-design/ui';
 import { Circle, Download, Plus, Search, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ComponentGallery } from './ComponentGallery';
@@ -43,7 +43,7 @@ function Shape({ kind }: { kind: ShapeKind }) {
 
 function Card({ kind, title, text }: { kind: ShapeKind; title: string; text: string }) {
   return (
-    <div className="rounded-apds border border-line bg-panel p-[18px]">
+    <div className="rounded-blue-design border border-line bg-panel p-[18px]">
       <Shape kind={kind} />
       <h3 className="mt-3 mb-1 text-base font-semibold">{title}</h3>
       <p className="m-0 text-sm text-mute">{text}</p>
@@ -122,7 +122,7 @@ export function Components() {
     <>
       <H1>{site('Site.Page.Components.Title')}</H1>
       <Lead>{t('Site.Layers.Components.Hero.Description')}</Lead>
-      <div className="flex flex-wrap items-center gap-3 rounded-apds border border-line bg-panel p-5">
+      <div className="flex flex-wrap items-center gap-3 rounded-blue-design border border-line bg-panel p-5">
         <Button variant="primary" icon={<Plus className="size-4" />}>
           {t('Site.Layers.Components.Buttons.Primary.Action')}
         </Button>

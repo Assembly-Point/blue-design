@@ -20,7 +20,7 @@ export interface PostText {
   body: string[];
 }
 
-/** A site blog post. Mirrors BlogPost in @apds/shell (kept local: the site does not depend on the shell package). */
+/** A site blog post. Mirrors BlogPost in @blue-design/shell (kept local: the site does not depend on the shell package). */
 export interface SitePost {
   slug: string;
   /** ISO date, YYYY-MM-DD. */

@@ -13,7 +13,7 @@
  * Worth knowing: an id that changes loses the saved layout, so keep it stable. Items not in
  * the saved order keep their original position.
  */
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 import { useCallback, useEffect, useState } from 'react';
 
 export interface SidePanelNode {

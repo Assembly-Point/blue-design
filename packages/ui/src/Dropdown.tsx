@@ -1,7 +1,7 @@
 /**
  * Dropdown.tsx: a button that opens a small menu of actions.
  *
- * Where it lives: packages/ui, the shared kit imported from @apds/ui by every app. It is the
+ * Where it lives: packages/ui, the shared kit imported from @blue-design/ui by every app. It is the
  * compact way to put several related actions behind one control, such as a "More" menu.
  *
  * What it gives you: a labelled trigger (with an optional icon and a chevron) and a list of
@@ -92,7 +92,7 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
           id={listId}
           role="menu"
           className={cn(
-            'apds-glass-surface absolute z-40 mt-1 min-w-48 list-none rounded-apds p-1',
+            'blue-design-glass-surface absolute z-40 mt-1 min-w-48 list-none rounded-blue-design p-1',
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >
@@ -107,7 +107,7 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
               onFocus={() => setActive(i)}
               onClick={() => choose(item)}
               className={cn(
-                'apds-menu-item flex w-full cursor-pointer items-center gap-2 rounded-apds-sm border-0 px-2.5 py-1.5 text-left text-sm',
+                'blue-design-menu-item flex w-full cursor-pointer items-center gap-2 rounded-blue-design-sm border-0 px-2.5 py-1.5 text-left text-sm',
                 item.danger ? 'text-bad' : 'text-fg',
               )}
             >

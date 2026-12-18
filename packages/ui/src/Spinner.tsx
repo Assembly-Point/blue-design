@@ -1,5 +1,5 @@
 /**
- * Spinner.tsx: every loading indicator APDS ships, in one component.
+ * Spinner.tsx: every loading indicator Blue Design ships, in one component.
  *
  * Where it lives: packages/ui. Buttons use a small Spinner while loading, and apps use the
  * larger ones for whole-page or panel waits. The SPINNER_KINDS list below is the single
@@ -27,7 +27,7 @@ interface SpinnerKindMeta {
   count: number;
 }
 
-/** Every loader APDS ships. Order is the order of the gallery. */
+/** Every loader Blue Design ships. Order is the order of the gallery. */
 export const SPINNER_KINDS = [
   { id: 'ring', name: 'Comet ring', note: 'A gradient tail chasing its head.', count: 1 },
   { id: 'dual', name: 'Dual ring', note: 'Two arcs spinning against each other.', count: 2 },
@@ -198,11 +198,11 @@ export function Spinner({
           />
         ));
   return (
-    <span ref={wrap} className="apds-sp-wrap" data-kind={meta.id} onPointerDown={press}>
+    <span ref={wrap} className="blue-design-sp-wrap" data-kind={meta.id} onPointerDown={press}>
       <span
         role="status"
         aria-label={label}
-        className={cn('apds-sp', `apds-sp--${tone}`, `sp-${meta.id}`, className)}
+        className={cn('blue-design-sp', `blue-design-sp--${tone}`, `sp-${meta.id}`, className)}
         style={{ '--sp-size': typeof size === 'number' ? `${size}px` : size } as CSSProperties}
       >
         {children}

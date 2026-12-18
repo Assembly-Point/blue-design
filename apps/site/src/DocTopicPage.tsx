@@ -1,4 +1,4 @@
-import { frTypography } from '@apds/i18n';
+import { frTypography } from '@blue-design/i18n';
 import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import type { DocTopic } from './docTopics';

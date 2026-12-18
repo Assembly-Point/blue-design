@@ -8,7 +8,7 @@
  * Gotcha: the area sets touch-action to none, so a finger drags here instead of scrolling the page.
  */
 
-import { Button } from '@apds/ui';
+import { Button } from '@blue-design/ui';
 import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { useInputsT } from './i18n';
@@ -58,7 +58,7 @@ export function MouseInput() {
       <Stage className="p-0">
         <div
           data-testid="pointer-area"
-          className="relative flex h-72 cursor-crosshair select-none items-center justify-center overflow-hidden rounded-apds"
+          className="relative flex h-72 cursor-crosshair select-none items-center justify-center overflow-hidden rounded-blue-design"
           style={{ touchAction: 'none' }}
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();

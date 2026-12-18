@@ -1,4 +1,10 @@
-import { Button, PROMPT_CHOICES, Prompt, type PromptChoice, type PromptTone } from '@apds/ui';
+import {
+  Button,
+  PROMPT_CHOICES,
+  Prompt,
+  type PromptChoice,
+  type PromptTone,
+} from '@blue-design/ui';
 import { HelpCircle, ShieldAlert, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';

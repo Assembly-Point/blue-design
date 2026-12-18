@@ -1,4 +1,4 @@
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 /**
  * status.ts: chooses the one sentence the save status line shows, from the state of every place
  *

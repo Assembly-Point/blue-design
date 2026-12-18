@@ -1,7 +1,7 @@
 /**
  * ShortcutPanels.tsx: the keyboard cheat sheet and the panel where people change their shortcuts
  *
- * Context: APDS offers keyboard shortcuts for the power user, and a person must be able to find
+ * Context: Blue Design offers keyboard shortcuts for the power user, and a person must be able to find
  * them and change them. This file draws the two screens for that: a read-only cheat sheet and a
  * rebind panel where you pick a command, press the new keys, and see conflicts before saving.
  * What it implements: CheatSheet lists every command with its shortcut, grouped by scope. RebindPanel

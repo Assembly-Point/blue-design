@@ -1,5 +1,5 @@
 /**
- * Nav.tsx: the two navigation patterns of APDS apps, a phone bottom bar and a tab strip.
+ * Nav.tsx: the two navigation patterns of Blue Design apps, a phone bottom bar and a tab strip.
  *
  * Context: an app has more sections than fit on a small screen. The shell offers two answers:
  * on a phone, a bottom bar with the most used items plus a "more" sheet for the rest; on a

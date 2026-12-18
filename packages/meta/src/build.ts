@@ -11,7 +11,7 @@
  * twitter:card set to summary_large_image.
  *
  * Worth knowing: buildMeta validates first, so a bad locale or a missing image fails loudly in the build
- * instead of shipping an empty preview. Every app must provide the same fields, which is the APDS rule.
+ * instead of shipping an empty preview. Every app must provide the same fields, which is the Blue Design rule.
  */
 import { type HeadTag, type MetaData, type MetaInput, metaSchema } from './schema.js';
 

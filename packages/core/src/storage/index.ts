@@ -1,6 +1,6 @@
 /**
- * storage: the one place APDS reads and writes the browser's storage
- * Import from '@apds/core/storage' in small packages (no zod or sync engine pulled in), or from '@apds/core'.
+ * storage: the one place Blue Design reads and writes the browser's storage
+ * Import from '@blue-design/core/storage' in small packages (no zod or sync engine pulled in), or from '@blue-design/core'.
  */
 import {
   adapterKeys,

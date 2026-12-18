@@ -1,16 +1,16 @@
 /**
- * Audio.tsx: the wiki page about sound in APDS, with a live mixer and a way to try your own sound.
+ * Audio.tsx: the wiki page about sound in Blue Design, with a live mixer and a way to try your own sound.
  *
- * Where it lives: apps/site/src, the /audio page of the wiki. The sound engine itself is in @apds/audio.
+ * Where it lives: apps/site/src, the /audio page of the wiki. The sound engine itself is in @blue-design/audio.
  * Problem: developers need to know how UI sounds are chosen, mixed and turned off, and to hear
  * them before they add one to an app.
  * What it does: explains the sound model in plain words, shows the AudioMixer with the engine's
  * sources, and lets the reader fire a sound or add a custom one through getAudio.
  * Gotcha: audio starts only after a click, as every browser requires, so the first press may be the one that unlocks it.
  */
-import { AudioMixer, getAudio, MicrophonePanel } from '@apds/audio';
-import { useLocale } from '@apds/i18n';
-import { Button } from '@apds/ui';
+import { AudioMixer, getAudio, MicrophonePanel } from '@blue-design/audio';
+import { useLocale } from '@blue-design/i18n';
+import { Button } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
 import { Music, Waves } from 'lucide-react';
 import { usePagesT } from './catalog.pages';
@@ -21,7 +21,7 @@ const Code = ({ children }: { children: string }) => (
   <pre
     // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable code block must be reachable by keyboard
     tabIndex={0}
-    className="m-0 overflow-auto rounded-apds-sm border border-line bg-panel p-3 font-mono text-xs leading-relaxed"
+    className="m-0 overflow-auto rounded-blue-design-sm border border-line bg-panel p-3 font-mono text-xs leading-relaxed"
   >
     {children}
   </pre>
@@ -32,7 +32,7 @@ const SOUNDBOARD = ['click', 'tap', 'toggleOn', 'toggleOff'];
 
 const SOUNDS = ['open', 'close', 'success', 'error', 'bounce'];
 
-// Bus and event names are identifiers from @apds/audio: only the descriptions are translated.
+// Bus and event names are identifiers from @blue-design/audio: only the descriptions are translated.
 const BUSES = [
   ['Site.Audio.Bus.Main.Name', 'Site.Audio.Bus.Main.Text'],
   ['Site.Audio.Bus.Sfx.Name', 'Site.Audio.Bus.Sfx.Text'],
@@ -60,7 +60,7 @@ export function Audio() {
       <Lead>{t('Site.Audio.Description')}</Lead>
 
       <H2>{t('Site.Audio.Soundboard.Title')}</H2>
-      <div className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
+      <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {SOUNDBOARD.map((n) => (
             <Button
@@ -77,7 +77,7 @@ export function Audio() {
       </div>
 
       <H2>{t('Site.Audio.Try.Title')}</H2>
-      <div className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
+      <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
         <div className="flex flex-wrap gap-2">
           {SOUNDS.map((n) => (
             <Button
@@ -107,12 +107,12 @@ export function Audio() {
           {site('Site.Audio.Microphone.Link')}
         </Link>
       </p>
-      <div className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
+      <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
         <MicrophonePanel lang={locale === 'fr' ? 'fr' : 'en'} />
       </div>
 
       <H2>{t('Site.Audio.Use.Title')}</H2>
-      <Code>{`import { getAudio } from '@apds/audio';
+      <Code>{`import { getAudio } from '@blue-design/audio';
 
 const audio = getAudio();
 audio.attachDom();                    // clicks, hovers, scrolling, typing

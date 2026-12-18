@@ -28,8 +28,8 @@ export function Switch({ checked, onChange, label, disabled, className, ...rest 
       onClick={() => onChange(!checked)}
       className={cn(
         // Chakra look: slim pill track, white thumb inset 2px, accent fill when on.
-        // apds-bare: no pearl rim on the track. The before: layer is an invisible 44 px touch target.
-        'apds-bare relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors',
+        // blue-design-bare: no pearl rim on the track. The before: layer is an invisible 44 px touch target.
+        'blue-design-bare relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors',
         "before:absolute before:-inset-x-1 before:-inset-y-3 before:content-['']",
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
         'disabled:cursor-not-allowed disabled:opacity-40',

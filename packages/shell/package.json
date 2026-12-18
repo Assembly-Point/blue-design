@@ -1,5 +1,5 @@
 {
-  "name": "@apds/shell",
+  "name": "@blue-design/shell",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -12,13 +12,13 @@
     "./shell.css": "./src/shell.css"
   },
   "dependencies": {
-    "@apds/adaptive": "*",
-    "@apds/commands": "*",
-    "@apds/core": "*",
-    "@apds/i18n": "*",
-    "@apds/system-client": "*",
-    "@apds/tokens": "*",
-    "@apds/ui": "*",
+    "@blue-design/adaptive": "*",
+    "@blue-design/commands": "*",
+    "@blue-design/core": "*",
+    "@blue-design/i18n": "*",
+    "@blue-design/system-client": "*",
+    "@blue-design/tokens": "*",
+    "@blue-design/ui": "*",
     "lucide-react": "^1.94.0"
   },
   "peerDependencies": {

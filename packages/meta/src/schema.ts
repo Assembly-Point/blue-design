@@ -26,7 +26,7 @@ export const imageSchema = z.object({
 
 /** Everything a page needs to produce a rich link preview (Messenger, Facebook, X, Slack). */
 export const metaSchema = z.object({
-  /** The app name, e.g. "APDS". */
+  /** The app name, e.g. "Blue Design". */
   app: z.string().min(1),
   /** The page name; omit on a landing page so the title is the app name alone. */
   page: z.string().min(1).optional(),

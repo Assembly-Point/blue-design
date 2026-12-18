@@ -6,7 +6,7 @@
  * speechLabels() gives every visible string of the control for one language, read from the audio catalog.
  */
 
-import { Button } from '@apds/ui';
+import { Button } from '@blue-design/ui';
 import { Mic, MicOff } from 'lucide-react';
 import { detectLang, type Lang, type MsgKey, t } from './catalog';
 import type { SpeechState } from './useSpeechRecognition';

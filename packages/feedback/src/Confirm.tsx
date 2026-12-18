@@ -2,7 +2,7 @@
  * Confirm.tsx: the "are you sure?" step before something destructive happens.
  *
  * Where it lives: packages/feedback. Apps use it before a delete or any action that cannot
- * easily be undone. The APDS popup rules apply here: the primary action goes last, on the right.
+ * easily be undone. The Blue Design popup rules apply here: the primary action goes last, on the right.
  *
  * What it gives you: InlineConfirm asks inside the page, right where the button was, for
  * small actions. ConfirmSheet asks in a Sheet (popup) for bigger ones with a longer message.

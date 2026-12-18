@@ -1,4 +1,4 @@
-import { Button, cn } from '@apds/ui';
+import { Button, cn } from '@blue-design/ui';
 import { ChevronRight, File, Folder, GitPullRequest } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';

@@ -1,7 +1,7 @@
 /**
  * catalog.ts: the French and English strings of the feedback package (notification bell and toasts)
  *
- * Context: declared with defineMessages from @apds/i18n and registered for the parity test. The
+ * Context: declared with defineMessages from @blue-design/i18n and registered for the parity test. The
  * language follows the app's I18nProvider; a component may force one with its lang prop.
  */
 import {
@@ -12,7 +12,7 @@ import {
   registerCatalog,
   translate,
   useLocale,
-} from '@apds/i18n/core';
+} from '@blue-design/i18n/core';
 
 export type Lang = Locale;
 

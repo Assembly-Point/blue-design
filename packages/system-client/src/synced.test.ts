@@ -1,4 +1,4 @@
-import { createSyncStore, type Entity, type Transport } from '@apds/core';
+import { createSyncStore, type Entity, type Transport } from '@blue-design/core';
 import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 import { bindSyncedCache, syncedQueryOptions } from './synced';

@@ -1,7 +1,7 @@
 /**
  * context.tsx: React glue that gives every component the current language and a translate function
  *
- * Context: an APDS app is bilingual, so any component may need to know whether the visitor is
+ * Context: a Blue Design app is bilingual, so any component may need to know whether the visitor is
  * reading French or English. This file holds that answer in one React context, set once near the
  * top of the app by I18nProvider, and exposes it to components through useLocale().
  * What it implements: I18nProvider picks the starting language (from an explicit prop, or by

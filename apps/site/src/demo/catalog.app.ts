@@ -1,17 +1,17 @@
 /**
  * catalog.app.ts: French and English text for the demo app shell and its demo screens
  * Layout, the offline list, the audio demo, the adaptive section and the assistant read their text here.
- * Keys follow the APDS standard (packages/i18n README): a PascalCase path from the screen to the text.
+ * Keys follow the Blue Design standard (packages/i18n README): a PascalCase path from the screen to the text.
  * Sample data (item names, assistant replies, sound ids) is not listed here on purpose.
  */
 
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const demoAppMessages = registerCatalog(
   'demo.app',
   defineMessages(
     {
-      'Demo.Layout.Brand.Title': 'Démo APDS',
+      'Demo.Layout.Brand.Title': 'Démo Blue Design',
       'Demo.Layout.Nav.Components.Label': 'Composants',
       'Demo.Layout.Nav.OfflineList.Label': 'Liste hors ligne',
       'Demo.Layout.Nav.Assistant.Label': 'Assistant',
@@ -111,7 +111,7 @@ export const demoAppMessages = registerCatalog(
       'Demo.Assistant.Send.Label': 'Envoyer',
     },
     {
-      'Demo.Layout.Brand.Title': 'APDS demo',
+      'Demo.Layout.Brand.Title': 'Blue Design demo',
       'Demo.Layout.Nav.Components.Label': 'Components',
       'Demo.Layout.Nav.OfflineList.Label': 'Offline list',
       'Demo.Layout.Nav.Assistant.Label': 'Assistant',

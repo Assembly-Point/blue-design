@@ -1,5 +1,5 @@
 /**
- * Lighting.tsx: the default light rig every 3D scene in APDS starts from.
+ * Lighting.tsx: the default light rig every 3D scene in Blue Design starts from.
  *
  * Where it lives: packages/three. Scene.tsx mounts it (it is exported there as SceneLights), so
  * an app gets a sensible studio light without writing any lighting code.

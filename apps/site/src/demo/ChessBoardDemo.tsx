@@ -1,4 +1,4 @@
-import { Button, ChessBoard, type ChessMove } from '@apds/ui';
+import { Button, ChessBoard, type ChessMove } from '@blue-design/ui';
 import { ArrowUpDown } from 'lucide-react';
 import { useState } from 'react';
 import { useSiteT } from '../i18n';

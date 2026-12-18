@@ -1,11 +1,11 @@
-import '@apds/adaptive/adaptive.css';
+import '@blue-design/adaptive/adaptive.css';
 import {
   AdaptivePerformancePanel,
   DeviceSimulator,
   EconomyBadge,
   EconomyButton,
   usePerfProfile,
-} from '@apds/adaptive';
+} from '@blue-design/adaptive';
 import { useAppT } from './catalog.app';
 
 /** What the current mode changes, as numbers other packages read through perfProfile(). */
@@ -49,7 +49,7 @@ function Preview() {
         aria-hidden
       />
       <div
-        className="rounded-apds border border-line p-4 text-sm"
+        className="rounded-blue-design border border-line p-4 text-sm"
         style={{
           background: 'color-mix(in srgb, var(--ap-surface) 60%, transparent)',
           backdropFilter: 'blur(var(--ap-backdrop-blur))',
@@ -58,7 +58,7 @@ function Preview() {
       >
         {t('Demo.Adaptive.Preview.Glass.Text')}
       </div>
-      <div className="rounded-apds bg-acc-solid px-3 py-2 text-sm text-acc-fg transition-transform duration-500 hover:translate-x-2">
+      <div className="rounded-blue-design bg-acc-solid px-3 py-2 text-sm text-acc-fg transition-transform duration-500 hover:translate-x-2">
         {t('Demo.Adaptive.Preview.Transition.Text')}
       </div>
     </div>

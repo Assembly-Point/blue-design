@@ -1,5 +1,5 @@
 /* Tailwind 4 theme mapping for the --ap-* tokens. Use after tailwindcss:
-   @import "tailwindcss"; @import "@apds/tokens/tokens.css"; @import "@apds/tokens/skins.css"; @import "@apds/tokens/tailwind.css"; */
+   @import "tailwindcss"; @import "@blue-design/tokens/tokens.css"; @import "@blue-design/tokens/skins.css"; @import "@blue-design/tokens/tailwind.css"; */
 @theme inline {
   --color-ap-bg: var(--ap-bg);
   --color-ap-surface: var(--ap-surface);

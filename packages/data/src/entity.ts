@@ -8,7 +8,7 @@
  * What it implements: defineEntity (names a set of components and parses bags), createWorld (holds
  * the entities and notifies subscribers on every change), runQuery and useQuery (select entities
  * by the components they own, filter, and sort), and flatten (a flat record for tables).
- * Why it exists here: it lets the views in @apds/data share one data source, and entity-store.ts
+ * Why it exists here: it lets the views in @blue-design/data share one data source, and entity-store.ts
  * can save and restore the same world.
  * Gotcha: invalid data throws a Zod error on parse, so validate at the edges, not inside views.
  */

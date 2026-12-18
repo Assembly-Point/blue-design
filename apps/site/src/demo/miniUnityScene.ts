@@ -3,13 +3,13 @@
  *
  * Where it lives: apps/site/src/demo. MiniUnityDemo.tsx builds the page from these pieces.
  * What it gives you: createDemoScene (the objects on a floor and a platform, with a few crates),
- * inspectorSections and inspectorValues (what the Inspector from @apds/data shows for one object),
+ * inspectorSections and inspectorValues (what the Inspector from @blue-design/data shows for one object),
  * and applyInspectorChange (turns a field edit into a legal value: sizes stay positive, bounce stays
  * between 0 and 1, colours must be hex).
  * Gotcha: the names come from the labels the page passes in, so they are fixed when the scene is made.
  */
-import type { SectionSpec } from '@apds/data';
-import type { PhysicsBody, Vec3 } from '@apds/three';
+import type { SectionSpec } from '@blue-design/data';
+import type { PhysicsBody, Vec3 } from '@blue-design/three';
 
 export type SceneObject = PhysicsBody & { name: string; color: string };
 

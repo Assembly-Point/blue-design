@@ -2,7 +2,7 @@
  * AsyncButton.tsx: a button that runs a slow action and shows what is happening.
  *
  * Where it lives: packages/feedback, the notification and feedback kit that every app uses
- * through @apds/feedback. Use it for any button that saves, sends or deletes something over
+ * through @blue-design/feedback. Use it for any button that saves, sends or deletes something over
  * the network, so the person always sees the state of the action.
  *
  * What it gives you: one button that moves through idle, pending (with a Cancel), success

@@ -3,13 +3,13 @@
  *
  * Where it lives: apps/site, shown under Elements and Components.
  * Problem: the wiki used to list components by hand, so it drifted from the builder.
- * What it does: reads BUILTIN_SPECS from @apds/specs and draws, per spec, its live variants, a props
+ * What it does: reads BUILTIN_SPECS from @blue-design/specs and draws, per spec, its live variants, a props
  * table (name, type, default), the states and the accessibility notes, in the visitor's language.
  * Gotcha: add or change a component in packages/specs, never here.
  */
-import { propRows, type SpecState } from '@apds/core';
-import { useLocale } from '@apds/i18n';
-import { BUILTIN_SPECS, localizedSpecCopy, specToReact } from '@apds/specs';
+import { propRows, type SpecState } from '@blue-design/core';
+import { useLocale } from '@blue-design/i18n';
+import { BUILTIN_SPECS, localizedSpecCopy, specToReact } from '@blue-design/specs';
 import { useSiteT } from './i18n';
 
 const STATES: SpecState[] = ['empty', 'loading', 'error', 'disabled'];
@@ -38,7 +38,10 @@ export function SpecCatalog({ layer }: { layer: 'element' | 'component' | 'syste
         {specs.map((spec) => {
           const copy = localizedSpecCopy(spec, lang);
           return (
-            <article key={spec.id} className="min-w-0 rounded-apds border border-line bg-panel p-5">
+            <article
+              key={spec.id}
+              className="min-w-0 rounded-blue-design border border-line bg-panel p-5"
+            >
               <h3 className="font-semibold">
                 {spec.name} <code className="text-xs text-mute">{spec.id}</code>
               </h3>

@@ -1,8 +1,8 @@
-/* APDS theme for Tailwind apps. Import after tailwindcss: @import "@apds/ui/theme.css";
-   The colours, radii, motion and fonts live in @apds/tokens (--ap-*); this file only maps them to
+/* Blue Design theme for Tailwind apps. Import after tailwindcss: @import "@blue-design/ui/theme.css";
+   The colours, radii, motion and fonts live in @blue-design/tokens (--ap-*); this file only maps them to
    Tailwind classes (bg-panel, text-mute, border-line, text-acc ...) and keeps the deprecated aliases. */
-@import "@apds/tokens/tokens.css";
-@import "@apds/tokens/skins.css";
+@import "@blue-design/tokens/tokens.css";
+@import "@blue-design/tokens/skins.css";
 @import "./spinners.css";
 
 /* apds-alias:start
@@ -40,8 +40,8 @@
   --color-ok: var(--ap-ok);
   --color-warn: var(--ap-warn);
   --color-bad: var(--ap-danger);
-  --radius-apds: var(--ap-radius-md);
-  --radius-apds-sm: var(--ap-radius-sm);
+  --radius-blue-design: var(--ap-radius-md);
+  --radius-blue-design-sm: var(--ap-radius-sm);
   --font-sans: var(--ap-font);
 }
 
@@ -60,19 +60,19 @@ body {
 }
 
 /* Popup panel: nearly opaque so text stays readable over a busy page, even with blur off. */
-.apds-dialog.apds-glass-surface {
+.blue-design-dialog.blue-design-glass-surface {
   --ap-glass-alpha: 94%;
 }
 
 /* Popup backdrop: blur and darkness come from two variables the user can change (see backdrop.tsx). */
-.apds-dialog::backdrop {
+.blue-design-dialog::backdrop {
   background: rgb(0 0 0 / var(--ap-backdrop-dim));
   backdrop-filter: blur(var(--ap-backdrop-blur-user, var(--ap-backdrop-blur)));
   -webkit-backdrop-filter: blur(var(--ap-backdrop-blur-user, var(--ap-backdrop-blur)));
 }
 
 /* Themed range slider: filled part in the accent colour, track and thumb from tokens. */
-.apds-range {
+.blue-design-range {
   appearance: none;
   -webkit-appearance: none;
   height: 6px;
@@ -84,7 +84,7 @@ body {
   );
   cursor: pointer;
 }
-.apds-range::-webkit-slider-thumb {
+.blue-design-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 18px;
   height: 18px;
@@ -92,29 +92,29 @@ body {
   background: var(--ap-text);
   border: 2px solid var(--ap-accent);
 }
-.apds-range::-moz-range-thumb {
+.blue-design-range::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 50%;
   background: var(--ap-text);
   border: 2px solid var(--ap-accent);
 }
-.apds-range:focus-visible {
+.blue-design-range:focus-visible {
   outline: 2px solid var(--ap-accent);
   outline-offset: 4px;
 }
 
 /* Menu rows: hover, keyboard focus and press all change colour only, never size. */
-.apds-menu-item {
+.blue-design-menu-item {
   transition: background-color 100ms;
 }
-.apds-menu-item[data-active] {
+.blue-design-menu-item[data-active] {
   background: color-mix(in srgb, var(--ap-accent) 20%, transparent);
 }
-.apds-menu-item:active {
+.blue-design-menu-item:active {
   background: color-mix(in srgb, var(--ap-accent) 34%, transparent);
 }
-.apds-menu-item[aria-checked="true"]::after {
+.blue-design-menu-item[aria-checked="true"]::after {
   content: "\2713";
   margin-left: auto;
   color: var(--ap-accent);

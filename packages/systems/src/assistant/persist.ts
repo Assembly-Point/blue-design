@@ -3,13 +3,13 @@
  *
  * Context: each app that embeds the assistant has its own tone and its own conversation, so every key
  * is namespaced by the app id (assistant.persona.<appId>, assistant.history.<appId>). Values go through
- * @apds/core/storage, so they follow the same quota and export rules as the rest of the data.
+ * @blue-design/core/storage, so they follow the same quota and export rules as the rest of the data.
  * What it implements: loadPersona / savePersona, loadHistory / saveHistory (bounded to the last
  * MAX_HISTORY messages, streaming flags stripped) and clearHistory. A corrupt value reads as empty
  * instead of breaking the page.
  * Gotcha: history is trimmed on save, not on load, so an old, longer value is still read safely.
  */
-import { localAdapter, type StorageAdapter } from '@apds/core/storage';
+import { localAdapter, type StorageAdapter } from '@blue-design/core/storage';
 import type { ChatMessage, Persona } from './types';
 import { defaultPersona } from './types';
 

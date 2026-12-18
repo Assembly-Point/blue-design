@@ -7,7 +7,7 @@
  * Bump the version when the shape changes, and keep old fields readable, so a returning visitor does not lose their setting.
  */
 
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 import { DEFAULT_EFFECTS, EFFECT_KEYS, type EffectToggles, MODES, type PerfPref } from './types';
 
 export const STORAGE_KEY = 'apds.adaptive';

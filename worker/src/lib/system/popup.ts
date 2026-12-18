@@ -18,7 +18,7 @@ export function popupResultPage(origin: string, status: SignInStatus): string {
   const target = JSON.stringify(origin).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>APDS sign-in</title></head>
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Blue Design sign-in</title></head>
 <body>
 <p>Sign-in complete. You can close this window.</p>
 <script>

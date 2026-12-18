@@ -4,14 +4,14 @@
  * Where it lives: apps/site/src, the root route in router.tsx. Like shadcn/ui's site, the first
  * thing a visitor sees is the components themselves, not a description of them.
  * Problem: the old front page explained shapes in words. Visitors need to press, toggle and open
- * things to understand what APDS gives them.
+ * things to understand what Blue Design gives them.
  * What it does: one card per component family. Each card holds a working example with its own
  * state: pearl is a prop on any button, the outline wraps any field, shimmer marks a working state,
  * glass is a theme, and a popup blurs the page behind it.
- * Gotcha: every example uses the real @apds/ui components, so a change there shows here at once.
+ * Gotcha: every example uses the real @blue-design/ui components, so a change there shows here at once.
  * Text comes from catalog.landing.ts; no literal sentence lives in this file.
  */
-import { Button, Dialog, Dropdown, Glass, Input, Outline, Shimmer } from '@apds/ui';
+import { Button, Dialog, Dropdown, Glass, Input, Outline, Shimmer } from '@blue-design/ui';
 import { Check, Circle, Download, Mic, MicOff, Sparkles, Wand2 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useLandingT } from './catalog.landing';
@@ -19,7 +19,7 @@ import { useLandingT } from './catalog.landing';
 function Card({ title, link, children }: { title: string; link?: string; children: ReactNode }) {
   const t = useLandingT();
   return (
-    <section className="flex flex-col gap-4 rounded-apds border border-line bg-panel p-5">
+    <section className="flex flex-col gap-4 rounded-blue-design border border-line bg-panel p-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="m-0 text-base font-semibold">{title}</h2>
         {link && (

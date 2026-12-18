@@ -1,7 +1,7 @@
 /**
  * version.ts: reads the app's version file and decides whether a version is newer.
  *
- * Context: every APDS build writes a small version.json next to the app (the version, the build
+ * Context: every Blue Design build writes a small version.json next to the app (the version, the build
  * time and optional release notes). The About screen shows it, and Update.tsx uses it to notice a
  * newer release while the user is still in the app.
  * What it implements: VersionInfo (the shape of that file), isNewer (compares dotted versions part by

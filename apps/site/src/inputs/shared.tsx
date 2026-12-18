@@ -52,7 +52,7 @@ export const POINTER_KEYS: Record<
 
 export function Readout({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-0.5 rounded-apds-sm border border-line bg-panel px-3 py-2">
+    <div className="flex min-w-0 flex-col gap-0.5 rounded-blue-design-sm border border-line bg-panel px-3 py-2">
       <span className="text-xs text-mute">{label}</span>
       <span className="truncate text-sm font-semibold tabular-nums">{value}</span>
     </div>
@@ -61,6 +61,8 @@ export function Readout({ label, value }: { label: string; value: ReactNode }) {
 
 export function Stage({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-apds border border-line bg-panel p-4 ${className}`}>{children}</div>
+    <div className={`rounded-blue-design border border-line bg-panel p-4 ${className}`}>
+      {children}
+    </div>
   );
 }

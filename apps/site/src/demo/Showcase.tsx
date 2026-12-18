@@ -1,5 +1,5 @@
-import { announce, type Level, toasts } from '@apds/feedback';
-import { TimescaleControl } from '@apds/tokens';
+import { announce, type Level, toasts } from '@blue-design/feedback';
+import { TimescaleControl } from '@blue-design/tokens';
 import {
   BackdropControls,
   Button,
@@ -8,7 +8,7 @@ import {
   Input,
   SpinnerGallery,
   SplitPane,
-} from '@apds/ui';
+} from '@blue-design/ui';
 import {
   Bell,
   Check,
@@ -43,7 +43,7 @@ function Section({
 }) {
   return (
     <section
-      className={`rounded-apds border border-line bg-panel p-5 ${wide ? 'min-[1500px]:col-span-full' : ''}`}
+      className={`rounded-blue-design border border-line bg-panel p-5 ${wide ? 'min-[1500px]:col-span-full' : ''}`}
     >
       <h2 className="mt-0 mb-3 text-lg font-semibold">{title}</h2>
       <div className="flex flex-wrap items-start gap-3">{children}</div>

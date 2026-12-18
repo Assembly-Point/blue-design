@@ -1,4 +1,4 @@
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 /** Strings of the four layer pages (pages.tsx) and the comparison table (Comparisons.tsx). French is the source. */
 export const wikiMessages = registerCatalog(
@@ -51,7 +51,7 @@ export const wikiMessages = registerCatalog(
         'Une petite image qui parle en premier. Provient de vvd-icons.',
       'Site.Layers.Elements.Spinners.Title': 'Indicateurs de chargement',
       'Site.Layers.Components.Hero.Description':
-        'Boutons, listes déroulantes, champs, menus : des éléments combinés pour un seul rôle. En direct depuis @apds/ui.',
+        'Boutons, listes déroulantes, champs, menus : des éléments combinés pour un seul rôle. En direct depuis @blue-design/ui.',
       'Site.Layers.Components.Buttons.Primary.Action': 'Principal',
       'Site.Layers.Components.Buttons.Secondary.Action': 'Secondaire',
       'Site.Layers.Components.Buttons.Ghost.Action': 'Fantôme',
@@ -87,8 +87,8 @@ export const wikiMessages = registerCatalog(
       'Site.Layers.Roadmap.Loading': 'Chargement',
       'Site.Layers.Roadmap.Error': 'La feuille de route ne s’est pas chargée.',
       'Site.Comparisons.Hero.Description':
-        'APDS à côté de shadcn/ui, MUI, Chakra UI et Ant Design.',
-      'Site.Comparisons.Systems.Apds.Description':
+        'Blue Design à côté de shadcn/ui, MUI, Chakra UI et Ant Design.',
+      'Site.Comparisons.Systems.BlueDesign.Description':
         'Le nôtre : jetons, composants, systèmes, wiki et concepteur au même endroit.',
       'Site.Comparisons.Systems.Shadcn.Description':
         'Composants à copier-coller sur Radix et Tailwind, que vous possédez et modifiez.',
@@ -99,7 +99,7 @@ export const wikiMessages = registerCatalog(
       'Site.Comparisons.Systems.Antd.Description':
         'Vaste ensemble d’entreprise avec les langues intégrées et des vues de données denses.',
       'Site.Comparisons.Table.Title':
-        'Comparaison des fonctions d’APDS et de quatre systèmes de design courants',
+        'Comparaison des fonctions de Blue Design et de quatre systèmes de design courants',
       'Site.Comparisons.Table.Feature.Label': 'Fonction',
       'Site.Comparisons.Table.Note.Description':
         'En partie signifie un paquet séparé ou une chose que vous bâtissez vous-même. Compilé à partir de la documentation publique de chaque projet le 2026-12-17; vérifiez-la avant de citer.',
@@ -122,7 +122,7 @@ export const wikiMessages = registerCatalog(
       'Site.Comparisons.Features.Source.Label': 'Vous possédez le code source des composants',
       'Site.Comparisons.Features.Ecosystem.Label': 'Écosystème et documentation matures',
       'Site.Comparisons.Pick.Title': 'Quand choisir lequel',
-      'Site.Comparisons.Pick.Apds.Description':
+      'Site.Comparisons.Pick.BlueDesign.Description':
         'Vous bâtissez plusieurs applications Assembly Point qui doivent se ressembler et se comporter pareil, en français et en anglais, sur téléphone et appareils faibles.',
       'Site.Comparisons.Pick.Shadcn.Description':
         'Vous voulez le code source dans votre dépôt, une seule application, et la liberté totale de réécrire n’importe quel composant.',
@@ -132,7 +132,7 @@ export const wikiMessages = registerCatalog(
         'Vous aimez le style par propriétés et voulez des valeurs par défaut accessibles rapidement.',
       'Site.Comparisons.Pick.Antd.Description':
         'Vous livrez des outils d’administration denses et voulez des formulaires, des tableaux et des langues prêts à l’emploi.',
-      'Site.Comparisons.Behind.Title': 'Là où APDS accuse du retard',
+      'Site.Comparisons.Behind.Title': 'Là où Blue Design accuse du retard',
       'Site.Comparisons.Behind.Scope.Description':
         'Moins de composants que MUI ou Ant Design, et pas de grille de données à leur niveau.',
       'Site.Comparisons.Behind.Age.Description':
@@ -189,7 +189,7 @@ export const wikiMessages = registerCatalog(
         'A tiny picture that speaks first. From vvd-icons.',
       'Site.Layers.Elements.Spinners.Title': 'Spinners',
       'Site.Layers.Components.Hero.Description':
-        'Buttons, dropdowns, inputs, menus: elements combined into one job. Live from @apds/ui.',
+        'Buttons, dropdowns, inputs, menus: elements combined into one job. Live from @blue-design/ui.',
       'Site.Layers.Components.Buttons.Primary.Action': 'Primary',
       'Site.Layers.Components.Buttons.Secondary.Action': 'Secondary',
       'Site.Layers.Components.Buttons.Ghost.Action': 'Ghost',
@@ -223,8 +223,9 @@ export const wikiMessages = registerCatalog(
         'Groups of components, or groups of systems: settings, search, saves, history, the full app shell.',
       'Site.Layers.Roadmap.Loading': 'Loading',
       'Site.Layers.Roadmap.Error': 'Could not load the roadmap.',
-      'Site.Comparisons.Hero.Description': 'APDS next to shadcn/ui, MUI, Chakra UI and Ant Design.',
-      'Site.Comparisons.Systems.Apds.Description':
+      'Site.Comparisons.Hero.Description':
+        'Blue Design next to shadcn/ui, MUI, Chakra UI and Ant Design.',
+      'Site.Comparisons.Systems.BlueDesign.Description':
         'Our own: tokens, components, systems, wiki and builder in one place.',
       'Site.Comparisons.Systems.Shadcn.Description':
         'Copy-paste components on Radix and Tailwind that you own and edit.',
@@ -234,7 +235,8 @@ export const wikiMessages = registerCatalog(
         'Accessible React components styled with props and a theme.',
       'Site.Comparisons.Systems.Antd.Description':
         'Large enterprise set with built-in locales and dense data views.',
-      'Site.Comparisons.Table.Title': 'Feature comparison of APDS and four common design systems',
+      'Site.Comparisons.Table.Title':
+        'Feature comparison of Blue Design and four common design systems',
       'Site.Comparisons.Table.Feature.Label': 'Feature',
       'Site.Comparisons.Table.Note.Description':
         'Partly means a separate package or something you build yourself. Compiled from each project’s public docs on 2026-12-17: check them before quoting.',
@@ -256,7 +258,7 @@ export const wikiMessages = registerCatalog(
       'Site.Comparisons.Features.Source.Label': 'You own the component source',
       'Site.Comparisons.Features.Ecosystem.Label': 'Mature ecosystem and docs',
       'Site.Comparisons.Pick.Title': 'When to pick which',
-      'Site.Comparisons.Pick.Apds.Description':
+      'Site.Comparisons.Pick.BlueDesign.Description':
         'You build several Assembly Point apps that must look and behave alike, in French and English, on phones and weak devices.',
       'Site.Comparisons.Pick.Shadcn.Description':
         'You want the source in your repo, one app, and full freedom to rewrite any component.',
@@ -266,7 +268,7 @@ export const wikiMessages = registerCatalog(
         'You like styling with props and want accessible defaults quickly.',
       'Site.Comparisons.Pick.Antd.Description':
         'You ship dense admin tools and want forms, tables and locales ready.',
-      'Site.Comparisons.Behind.Title': 'Where APDS is behind',
+      'Site.Comparisons.Behind.Title': 'Where Blue Design is behind',
       'Site.Comparisons.Behind.Scope.Description':
         'Fewer components than MUI or Ant Design, and no data grid at their level.',
       'Site.Comparisons.Behind.Age.Description':

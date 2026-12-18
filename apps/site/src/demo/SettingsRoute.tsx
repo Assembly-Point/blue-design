@@ -6,19 +6,24 @@
  * (SecurityPanel). Language and theme are the app's own, so the window uses them live.
  * Gotcha: section and language both come from the URL or the app, never from a copy in the shell.
  */
-import { AudioSettingsPage } from '@apds/audio';
-import { useLocale } from '@apds/i18n';
-import { type SectionId, SecurityPanel, SettingsWindow, sectionFromSearch } from '@apds/shell';
-import { defaultPreferences } from '@apds/systems';
-import { useTheme } from '@apds/tokens';
+import { AudioSettingsPage } from '@blue-design/audio';
+import { useLocale } from '@blue-design/i18n';
+import {
+  type SectionId,
+  SecurityPanel,
+  SettingsWindow,
+  sectionFromSearch,
+} from '@blue-design/shell';
+import { defaultPreferences } from '@blue-design/systems';
+import { useTheme } from '@blue-design/tokens';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { useDemosT } from './catalog.demos';
 import { ProfileSettings, toThemeMode } from './ProfileSettings';
 import { resetProfilePreferences } from './profileStore';
 import { ShortcutSettings } from './ShortcutSettings';
 
-declare const __APDS_VERSION__: string | undefined;
-declare const __APDS_BUILD_TIME__: string | undefined;
+declare const __BLUE_DESIGN_VERSION__: string | undefined;
+declare const __BLUE_DESIGN_BUILD_TIME__: string | undefined;
 
 const RESETTABLE: readonly SectionId[] = ['profile'];
 
@@ -28,9 +33,10 @@ export function SettingsRoute() {
   const { locale, setLocale } = useLocale();
   const theme = useTheme();
   const about = {
-    name: 'APDS',
-    version: typeof __APDS_VERSION__ === 'string' ? __APDS_VERSION__ : '',
-    builtAt: typeof __APDS_BUILD_TIME__ === 'string' ? __APDS_BUILD_TIME__ : undefined,
+    name: 'Blue Design',
+    version: typeof __BLUE_DESIGN_VERSION__ === 'string' ? __BLUE_DESIGN_VERSION__ : '',
+    builtAt:
+      typeof __BLUE_DESIGN_BUILD_TIME__ === 'string' ? __BLUE_DESIGN_BUILD_TIME__ : undefined,
     links: [{ label: t('Demo.Settings.About.Site.Label'), href: 'https://alderoberge.com/design' }],
   };
   const searchStr = useRouterState({ select: (s) => s.location.searchStr });

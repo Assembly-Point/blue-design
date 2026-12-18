@@ -12,7 +12,7 @@
  * Worth knowing: the saved value lives under PREFS_KEY with PREFS_VERSION. Bump the version when the
  * shape changes, so an old save never crashes a new build (it is ignored, not migrated).
  */
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 import {
   type AaMode,
   QUALITY_PRESETS,

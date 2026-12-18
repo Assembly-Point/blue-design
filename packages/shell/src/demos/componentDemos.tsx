@@ -9,7 +9,7 @@
  * Gotcha: DemoCi uses a fake fetcher, so the demos show sample data instead of a live build.
  */
 
-import { I18nProvider, type Locale } from '@apds/i18n/core';
+import { I18nProvider, type Locale } from '@blue-design/i18n/core';
 import { BarChart3, Settings as Cog, FileText, Home, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CreditsCarousel, CreditsRoll, Licenses } from '../About';
@@ -55,7 +55,7 @@ export function DemoShell() {
       }}
     >
       <AppShell
-        title="APDS" // i18n-ignore
+        title="Blue Design" // i18n-ignore
         sidebar={<div style={{ padding: 12 }}>{t('Shell.Demo.App.Sidebar.Label')}</div>}
         inspector={<div style={{ padding: 12 }}>{t('Shell.Demo.App.Inspector.Label')}</div>}
         dock={
@@ -105,7 +105,7 @@ export function DemoShell() {
 
 function aboutInfo(t: ShellT) {
   return {
-    name: 'APDS',
+    name: 'Blue Design',
     version: '0.2.0',
     builtAt: '2026-12-17T14:00:00Z',
     links: [{ label: t('Shell.Demo.About.Site.Label'), href: 'https://alderoberge.com/design' }],
@@ -200,7 +200,7 @@ export const DemoSplash = () => {
     <Splash
       ready={ready}
       delayMs={0}
-      title="APDS" // i18n-ignore
+      title="Blue Design" // i18n-ignore
       logo={
         <button type="button" onClick={() => setReady(true)}>
           {t('Shell.Demo.Splash.Ready.Action')}

@@ -24,8 +24,8 @@ const ctx = await browser.newContext({
   colorScheme: args.includes('--dark') ? 'dark' : 'light',
   ignoreHTTPSErrors: true,
 });
-// Seed localStorage before any script runs. APDS onboarding is skipped by default; add more with
-// --init key=value (repeatable), e.g. --init tp-onboarded=1 for Blue List. --tour keeps APDS onboarding.
+// Seed localStorage before any script runs. Blue Design onboarding is skipped by default; add more with
+// --init key=value (repeatable), e.g. --init tp-onboarded=1 for Blue List. --tour keeps Blue Design onboarding.
 const seeds = args.flatMap((a, i) => (a === '--init' ? [args[i + 1]] : []));
 if (!args.includes('--tour')) seeds.push('apds.onboarding.v1={"step":0,"done":true}');
 await ctx.addInitScript((list) => {

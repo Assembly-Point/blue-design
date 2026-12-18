@@ -1,4 +1,4 @@
-import { defineMessages, registerCatalog, translate } from '@apds/i18n/core';
+import { defineMessages, registerCatalog, translate } from '@blue-design/i18n/core';
 import type { StepDef } from './model';
 
 export type OnboardingLang = 'fr' | 'en';

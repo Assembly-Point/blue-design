@@ -1,4 +1,4 @@
-import { ImageViewer, type ViewerImage } from '@apds/data';
+import { ImageViewer, type ViewerImage } from '@blue-design/data';
 import { useState } from 'react';
 import { useSiteT } from '../i18n';
 

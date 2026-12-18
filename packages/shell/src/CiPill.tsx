@@ -1,7 +1,7 @@
 /**
  * CiPill.tsx: a small status pill that shows the latest build or CI run of the app.
  *
- * Context: APDS apps are deployed by GitHub Actions. The pill sits in the app chrome (usually near
+ * Context: Blue Design apps are deployed by GitHub Actions. The pill sits in the app chrome (usually near
  * the version) so a developer or the owner can see at a glance whether the newest build is queued,
  * running, done or failed, and roughly how long is left.
  * What it implements: useCiRun polls the app's CI fetcher every 10 seconds, but only while a run is

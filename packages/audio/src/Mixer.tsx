@@ -5,10 +5,10 @@
  * The music controls start and stop the generated music, pick its style and tempo, and choose the grid that effects snap to.
  * A live meter is drawn from the engine, and the whole panel can be reset to the defaults in one click.
  * AudioMixer is the exported component, and it takes an engine so tests and demos can pass their own.
- * Keep the visual style on the design tokens from @apds/ui, so the mixer follows the skin and the light or dark theme.
+ * Keep the visual style on the design tokens from @blue-design/ui, so the mixer follows the skin and the light or dark theme.
  */
 
-import { Button, cn } from '@apds/ui';
+import { Button, cn } from '@blue-design/ui';
 import { Activity, Cable, Pause, Play, RotateCcw, SlidersVertical } from 'lucide-react';
 import { detectLang, type Lang, type MsgKey, t } from './catalog';
 import { EqEditor } from './EqEditor';
@@ -80,7 +80,7 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
         <Spectrogram engine={engine} lang={lang} />
       </Group>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-apds-sm border border-line bg-bg p-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-blue-design-sm border border-line bg-bg p-3">
         <Button
           variant="primary"
           icon={playing ? <Pause className="size-4" /> : <Play className="size-4" />}
@@ -121,7 +121,7 @@ export function AudioMixer({ engine = getAudio(), lang = detectLang(), className
         </label>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-apds-sm border border-line bg-bg p-3 text-xs">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-blue-design-sm border border-line bg-bg p-3 text-xs">
         <span className="text-mute">{tr('Audio.Mixer.Sync.Label')}</span>
         <Seg
           label={tr('Audio.Mixer.Sync.Label')}

@@ -1,14 +1,14 @@
 /**
- * spec.ts: the one contract every APDS component is described by.
+ * spec.ts: the one contract every Blue Design component is described by.
  *
- * Where it lives: @apds/core, so the builder, the wiki, the Vetos page and the components.json
+ * Where it lives: @blue-design/core, so the builder, the wiki, the Vetos page and the components.json
  * manifest all read the same object and cannot drift apart.
  * Problem: components were listed by hand in the builder registry, the wiki and the variants
  * files, so a new component had to be added in several places.
  * What it does: defines ComponentSpec (id, layer, props schema, variants, states, a11y notes,
  * i18n keys, demo props, wiki copy), the small El description both canvas and export derive from,
  * and pure helpers: defineSpec, specToHtml, specIssues (the contract check) and specManifest.
- * Gotcha: this file must stay free of React and DOM; renderers for React live in @apds/specs.
+ * Gotcha: this file must stay free of React and DOM; renderers for React live in @blue-design/specs.
  */
 import type { ZodObject, ZodRawShape } from 'zod';
 import { z } from 'zod';

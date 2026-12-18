@@ -1,4 +1,4 @@
-import { I18nProvider, useLocale } from '@apds/i18n/core';
+import { I18nProvider, useLocale } from '@blue-design/i18n/core';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Button } from './Button';
