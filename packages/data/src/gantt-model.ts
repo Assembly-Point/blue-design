@@ -28,6 +28,18 @@ export interface GanttTask {
   section?: string;
   /** Id of the task this one is a subtask of. */
   parent?: string;
+  /** Stages inside the bar (e.g. design, build, review). Days outside the task are clipped. */
+  segments?: GanttSegment[];
+}
+
+/** A stage drawn inside a task's bar, from its own start to end (inclusive). */
+export interface GanttSegment {
+  title: string;
+  /** ISO start date, YYYY-MM-DD. */
+  start: string;
+  /** ISO end date, inclusive. Defaults to start. */
+  end?: string;
+  tone?: NonNullable<GanttTask['tone']>;
 }
 
 export interface GanttBar {
@@ -39,6 +51,17 @@ export interface GanttBar {
   span: number;
   progress: number;
   tone: NonNullable<GanttTask['tone']>;
+  /** Stages inside the bar; offset counts days from the bar's own first day. Empty when none. */
+  segments: GanttBarSegment[];
+}
+
+export interface GanttBarSegment {
+  title: string;
+  tone: NonNullable<GanttTask['tone']>;
+  /** Days from the bar's first day to the segment's first day. */
+  offset: number;
+  /** Number of days covered, at least 1. */
+  span: number;
 }
 
 const DAY_MS = 86_400_000;
@@ -95,15 +118,41 @@ export function ganttBars(tasks: readonly GanttTask[], rangeStart: Date): GanttB
   return tasks.map((t) => {
     const s = parseIso(t.start);
     const e = parseIso(t.end ?? t.start);
+    const tone = t.tone ?? 'acc';
     return {
       id: t.id,
       title: t.title,
       offset: daysBetween(rangeStart, s),
       span: Math.max(1, daysBetween(s, e) + 1),
       progress: Math.min(1, Math.max(0, t.progress ?? 0)),
-      tone: t.tone ?? 'acc',
+      tone,
+      segments: barSegments(t.segments ?? [], s, e, tone),
     };
   });
+}
+
+/** Clips each stage to the bar's own days and drops stages that do not overlap it at all. */
+function barSegments(
+  segments: readonly GanttSegment[],
+  barStart: Date,
+  barEnd: Date,
+  tone: NonNullable<GanttTask['tone']>,
+): GanttBarSegment[] {
+  const out: GanttBarSegment[] = [];
+  for (const seg of segments) {
+    const s = parseIso(seg.start);
+    const e = parseIso(seg.end ?? seg.start);
+    const from = s < barStart ? barStart : s;
+    const to = e > barEnd ? barEnd : e;
+    if (to < from) continue;
+    out.push({
+      title: seg.title,
+      tone: seg.tone ?? tone,
+      offset: daysBetween(barStart, from),
+      span: daysBetween(from, to) + 1,
+    });
+  }
+  return out;
 }
 
 /**
@@ -230,4 +279,15 @@ export function ganttTodayOffset(
   const day = daysBetween(range.start, today);
   if (day < 0 || day >= range.days) return null;
   return day * dayWidth;
+}
+
+/** One legend entry per distinct stage title across the bars, in first-seen order. */
+export function segmentLegend(bars: readonly GanttBar[]): GanttBarSegment[] {
+  const seen = new Map<string, GanttBarSegment>();
+  for (const bar of bars) {
+    for (const seg of bar.segments) {
+      if (!seen.has(seg.title)) seen.set(seg.title, seg);
+    }
+  }
+  return [...seen.values()];
 }

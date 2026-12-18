@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  type GanttSegment,
   type GanttTask,
   ganttBars,
   ganttRange,
@@ -10,6 +11,7 @@ import {
   parseGanttZoom,
   pxPerDay,
   resizeBar,
+  segmentLegend,
   todayIndex,
 } from './gantt-model';
 
@@ -21,6 +23,7 @@ describe('occupancy', () => {
     span,
     progress: 0,
     tone: 'acc' as const,
+    segments: [],
   });
 
   it('counts two overlapping bars as 2 in the overlap and 1 outside it', () => {
@@ -188,5 +191,78 @@ describe('todayIndex', () => {
   it('is -1 when today is outside the range', () => {
     expect(todayIndex(r, new Date(2026, 0, 4))).toBe(-1);
     expect(todayIndex(r, new Date(2026, 0, 22))).toBe(-1);
+  });
+});
+
+describe('ganttBars segments', () => {
+  const rangeStart = new Date(2026, 0, 1);
+  const task: GanttTask = {
+    id: 'a',
+    title: 'Shoot',
+    start: '2026-01-05',
+    end: '2026-01-14',
+    segments: [
+      { title: 'Sort', start: '2026-01-05', end: '2026-01-06', tone: 'ok' },
+      { title: 'Edit', start: '2026-01-07', end: '2026-01-14' },
+      { title: 'Early', start: '2025-12-28', end: '2026-01-04' },
+    ],
+  };
+
+  it('gives a task without segments an empty list and one bar as before', () => {
+    const [bar] = ganttBars(
+      [{ id: 'b', title: 'Plain', start: '2026-01-02', end: '2026-01-03' }],
+      rangeStart,
+    );
+    expect(bar).toMatchObject({ offset: 1, span: 2, segments: [] });
+  });
+
+  it('sizes each stage in days, relative to the bar start', () => {
+    const [bar] = ganttBars([task], rangeStart);
+    expect(bar?.segments).toEqual([
+      { title: 'Sort', tone: 'ok', offset: 0, span: 2 },
+      { title: 'Edit', tone: 'acc', offset: 2, span: 8 },
+    ]);
+  });
+
+  it('clips a stage that starts before the task and drops one outside it', () => {
+    const early: GanttSegment = { title: 'Early', start: '2025-12-28', end: '2026-01-04' };
+    const late: GanttSegment = { title: 'Late', start: '2026-01-20', end: '2026-01-25' };
+    const [clipped] = ganttBars(
+      [{ id: 'c', title: 'Span', start: '2025-12-30', end: '2026-01-02', segments: [early, late] }],
+      rangeStart,
+    );
+    expect(clipped?.segments).toEqual([{ title: 'Early', tone: 'acc', offset: 0, span: 4 }]);
+  });
+});
+
+describe('segmentLegend', () => {
+  it('lists each stage title once, across bars, with its tone', () => {
+    const bars = ganttBars(
+      [
+        {
+          id: 'a',
+          title: 'A',
+          start: '2026-01-01',
+          end: '2026-01-04',
+          segments: [
+            { title: 'Build', start: '2026-01-01', end: '2026-01-02', tone: 'warn' },
+            { title: 'Test', start: '2026-01-03', end: '2026-01-04' },
+          ],
+        },
+        {
+          id: 'b',
+          title: 'B',
+          start: '2026-01-01',
+          end: '2026-01-02',
+          segments: [{ title: 'Build', start: '2026-01-01', end: '2026-01-02', tone: 'bad' }],
+        },
+        { id: 'c', title: 'C', start: '2026-01-01', end: '2026-01-02' },
+      ],
+      new Date(2026, 0, 1),
+    );
+    expect(segmentLegend(bars)).toEqual([
+      { title: 'Build', tone: 'warn', offset: 0, span: 2 },
+      { title: 'Test', tone: 'acc', offset: 2, span: 2 },
+    ]);
   });
 });

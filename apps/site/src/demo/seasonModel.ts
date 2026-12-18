@@ -8,7 +8,7 @@
  * those shapes, in the language asked. Progress bars are computed from the fiction's "today".
  * Gotcha: dates are ISO strings (YYYY-MM-DD) compared as text, which is correct for that format.
  */
-import type { BoardItem, GanttTask, MindNode } from '@blue-design/data';
+import type { BoardItem, GanttSegment, GanttTask, MindNode } from '@blue-design/data';
 import {
   BUYERS,
   FIELDS,
@@ -104,6 +104,25 @@ export interface SeasonLabels {
   marketName: string;
 }
 
+/** The stages of the co-op bake, drawn inside its bar (dough, oven, packing). */
+function bakeStages(lang: Lang): GanttSegment[] {
+  return [
+    {
+      title: lang === 'fr' ? 'Pâte' : 'Dough',
+      start: '2026-07-23',
+      end: '2026-07-23',
+      tone: 'warn',
+    },
+    { title: lang === 'fr' ? 'Cuisson' : 'Bake', start: '2026-07-24', end: '2026-07-24' },
+    {
+      title: lang === 'fr' ? 'Emballage' : 'Pack',
+      start: '2026-07-25',
+      end: '2026-07-25',
+      tone: 'ok',
+    },
+  ];
+}
+
 /** The harvest and pie-baking schedule, grouped in three sections. */
 export function scheduleTasks(lang: Lang, labels: SeasonLabels): GanttTask[] {
   const harvest = Object.entries(HARVEST).map(([fieldId, [start, end]]): GanttTask => {
@@ -129,6 +148,7 @@ export function scheduleTasks(lang: Lang, labels: SeasonLabels): GanttTask[] {
       end: b.end,
       progress,
       tone: tone(progress),
+      segments: b.id === 'bk1' ? bakeStages(lang) : undefined,
     };
   });
   const market = MARKET_DAYS.map(

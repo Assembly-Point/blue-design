@@ -47,6 +47,7 @@ export { Gantt, type GanttLabels, type GanttProps } from './Gantt';
 export {
   type BarEdge,
   type GanttBar,
+  type GanttSegment,
   type GanttTask,
   ganttBars,
   ganttRange,
