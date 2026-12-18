@@ -1,5 +1,7 @@
 # Changelog
 
+- Automations rules can now be edited: a pencil button on each rule opens the same form as a new rule, with its current values filled in. Its on or off state and notification level are kept.
+  fr: Les règles d’automatisation se modifient maintenant : un bouton crayon sur chaque règle ouvre le même formulaire qu’une nouvelle règle, rempli avec ses valeurs actuelles. Son état activé ou désactivé et son niveau de notification sont conservés.
 - A third click on a table column heading now clears the sort, so the table returns to its original order. The first click still sorts ascending and the second descending.
   fr: Un troisième clic sur l’en-tête d’une colonne de tableau retire maintenant le tri, et le tableau revient à son ordre d’origine. Le premier clic trie en ordre croissant et le deuxième en ordre décroissant.
 - The Gantt's right-edge fade on phones now updates when zoom, filters or collapsed sections change the timeline width, so it shows only while columns are actually hidden.
