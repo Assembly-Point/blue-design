@@ -33,8 +33,8 @@ import {
   type Kind,
   type LibraryItem,
   moveNode,
-  NODE_W,
   nodeHeight,
+  nodeWidth,
   type PinRef,
   pasteGraph,
   pinPos,
@@ -293,7 +293,7 @@ export function NodeEditor({
       id,
       label: item.label,
       kind: item.kind,
-      x: Math.round(at.x - NODE_W / 2),
+      x: Math.round(at.x - nodeWidth(item.label) / 2),
       y: Math.round(at.y - HEAD_H),
       inputs: item.inputs,
       outputs: item.outputs,
@@ -625,12 +625,13 @@ export function NodeEditor({
                 )}
                 {nodes.map((n) => {
                   const h = nodeHeight(n);
+                  const cardW = nodeWidth(n.label);
                   const on = sel.has(n.id);
                   if (detail === 'dot')
                     return (
                       <circle
                         key={n.id}
-                        cx={n.x + NODE_W / 2}
+                        cx={n.x + cardW / 2}
                         cy={n.y + h / 2}
                         r={22}
                         fill={tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--ap-text-muted)'}
@@ -700,7 +701,7 @@ export function NodeEditor({
                       }}
                     >
                       <rect
-                        width={NODE_W}
+                        width={cardW}
                         height={h}
                         rx={8}
                         fill="var(--ap-surface)"
@@ -717,7 +718,7 @@ export function NodeEditor({
                         }
                       />
                       <path
-                        d={`M0,${HEAD_H}V8Q0,0 8,0H${NODE_W - 8}Q${NODE_W},0 ${NODE_W},8V${HEAD_H}Z`}
+                        d={`M0,${HEAD_H}V8Q0,0 8,0H${cardW - 8}Q${cardW},0 ${cardW},8V${HEAD_H}Z`}
                         fill={colorOf(n)}
                         opacity={tone === 'colored' ? 0.9 : 0.25}
                       />
@@ -730,7 +731,7 @@ export function NodeEditor({
                         className="apc-ink"
                         style={{ fontWeight: 600, fontSize: titleFontSize(view.k), fill: headInk }}
                       >
-                        {nodeTitle(n.label, view.k)}
+                        {nodeTitle(n.label, view.k, cardW)}
                       </text>
                       {n.inputs.map((p, i) => (
                         <text
@@ -746,7 +747,7 @@ export function NodeEditor({
                       {n.outputs.map((p, i) => (
                         <text
                           key={`o${p}`}
-                          x={NODE_W - 12}
+                          x={cardW - 12}
                           y={HEAD_H + i * 18 + 13}
                           fontSize={10.5}
                           fill="var(--ap-text-muted)"
@@ -798,7 +799,7 @@ export function NodeEditor({
                       {n.outputs.map((p, i) => (
                         <circle
                           key={`op${p}`}
-                          cx={NODE_W}
+                          cx={cardW}
                           cy={HEAD_H + i * 18 + 9}
                           r={6}
                           fill={
@@ -836,7 +837,7 @@ export function NodeEditor({
                       ))}
                       <line
                         x1={0}
-                        x2={NODE_W}
+                        x2={cardW}
                         y1={h - BODY_H}
                         y2={h - BODY_H}
                         stroke="var(--ap-border)"
@@ -846,7 +847,7 @@ export function NodeEditor({
                         <foreignObject
                           x={8}
                           y={h - BODY_H + 4}
-                          width={NODE_W - 16}
+                          width={cardW - 16}
                           height={BODY_H - 26}
                         >
                           {renderBody(n)}
@@ -884,7 +885,7 @@ export function NodeEditor({
                         </text>
                       </g>
                       {issueCount > 0 && (
-                        <g transform={`translate(${NODE_W - 8} -8)`}>
+                        <g transform={`translate(${cardW - 8} -8)`}>
                           <title>{t('Charts.NodeEditor.Issue.Count', { count: issueCount })}</title>
                           <circle
                             r={9}

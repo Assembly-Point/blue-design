@@ -136,6 +136,12 @@ export const siteMessages = registerCatalog(
         'Ouvrez le diagramme, puis zoomez à la molette, au pincement, ou avec + et -.',
       'Site.Demo.Lightbox.Open.Action': 'Ouvrir le diagramme',
       'Site.Demo.Lightbox.Image.Alt': 'Diagramme d’exemple',
+      'Site.Demo.Page.ImageViewer.Title': 'Visionneuse d’image',
+      'Site.Demo.ImageViewer.Intro':
+        'Parcourez les photos, zoomez, pivotez, lancez le diaporama et cochez les détections.',
+      'Site.Demo.ImageViewer.Layer.Faces': 'Visages',
+      'Site.Demo.ImageViewer.Layer.Objects': 'Choses',
+      'Site.Demo.ImageViewer.Layer.Ocr': 'OCR',
       'Site.Demo.Page.Graph.Title': 'Graphe',
       'Site.Demo.Graph.Intro':
         'Exemple de flux de travail. Les problèmes détectés sont listés sous le graphe.',
@@ -446,6 +452,12 @@ export const siteMessages = registerCatalog(
         'Open the diagram, then zoom with the wheel, a pinch, or + and -.',
       'Site.Demo.Lightbox.Open.Action': 'Open the diagram',
       'Site.Demo.Lightbox.Image.Alt': 'Sample diagram',
+      'Site.Demo.Page.ImageViewer.Title': 'Image viewer',
+      'Site.Demo.ImageViewer.Intro':
+        'Browse the photos, zoom, rotate, play the slideshow and tick the detections.',
+      'Site.Demo.ImageViewer.Layer.Faces': 'Faces',
+      'Site.Demo.ImageViewer.Layer.Objects': 'Objects',
+      'Site.Demo.ImageViewer.Layer.Ocr': 'OCR',
       'Site.Demo.Page.Graph.Title': 'Graph',
       'Site.Demo.Graph.Intro': 'Sample workflow. Detected problems are listed under the graph.',
       'Site.Demo.Graph.Run.Demo': 'Demo: no node runs here.',

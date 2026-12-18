@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { nodeWidth, TITLE_K } from './graphModel';
 import { nodeTitle, TITLE_SCREEN_PX, titleFontSize } from './nodeTitle';
 
 describe('nodeTitle', () => {
@@ -9,6 +10,11 @@ describe('nodeTitle', () => {
     const t = nodeTitle('Remove duplicates', 0.45);
     expect(t.endsWith('…')).toBe(true);
     expect(t.length).toBeLessThan('Remove duplicates'.length);
+  });
+  it('shows the whole title on a sized card at the fit zoom', () => {
+    for (const label of ['Remove duplicates', 'Retirer les doublons', 'Exporter les fichiers']) {
+      expect(nodeTitle(label, TITLE_K, nodeWidth(label))).toBe(label);
+    }
   });
   it('keeps the title size on screen when zoomed out', () => {
     expect(titleFontSize(0.5)).toBe(TITLE_SCREEN_PX / 0.5);

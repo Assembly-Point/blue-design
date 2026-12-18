@@ -55,7 +55,22 @@ export {
 } from './gantt-model';
 export { Hierarchy, type HierarchyProps, type HierarchyRow } from './Hierarchy';
 export * from './hierarchy-model';
+export { ImageViewer, type ImageViewerProps, type ViewerImage } from './ImageViewer';
 export { FieldControl, Inspector, type InspectorProps } from './Inspector';
+export {
+  actualSizeZoom,
+  clampViewZoom,
+  counterParts,
+  FIT_STATE,
+  type ImageLayer,
+  type ImageViewState,
+  type Rotation,
+  rotateBy,
+  toggleImageLayer,
+  visibleCount,
+  wrapIndex,
+  zoomStep,
+} from './image-view-model';
 export { JobQueue, type JobQueueProps } from './JobQueue';
 export {
   type JobCounts,

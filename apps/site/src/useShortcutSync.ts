@@ -2,7 +2,7 @@
  * useShortcutSync.ts: runs the shortcut sync at app start and after every shortcut change.
  *
  * Where it lives: apps/site/src, mounted once by main.tsx (ShortcutSyncMount). Nothing else calls it.
- * What it does: when the account is signed in (useMe from @blue-design/system-client has data), it
+ * What it does: when the account is signed in (useMe reports signedIn: true), it
  * syncs the live profile's bindings with the account. It runs again when the bindings or the
  * profile name change. A pull from another device is applied here, and it does not count as a
  * local change.
@@ -12,7 +12,7 @@ import { DEFAULT_BASE, useMe } from '@blue-design/system-client';
 import { useEffect } from 'react';
 import { profileIdOf, useProfileData } from './demo/profileStore';
 import { applyStoredBindings, getStoredBindings, useShortcuts } from './shortcutStore';
-import { syncShortcuts } from './shortcutSync';
+import { isSignedInMe, syncShortcuts } from './shortcutSync';
 
 async function runSync(profileId: string, isCancelled: () => boolean): Promise<void> {
   const result = await syncShortcuts(profileId, getStoredBindings(), {
@@ -24,7 +24,7 @@ async function runSync(profileId: string, isCancelled: () => boolean): Promise<v
 }
 
 export function useShortcutSync(): void {
-  const signedIn = Boolean(useMe().data);
+  const signedIn = isSignedInMe(useMe().data);
   const profile = useProfileData();
   const bindings = useShortcuts();
   const id = profileIdOf(profile.profile.name);

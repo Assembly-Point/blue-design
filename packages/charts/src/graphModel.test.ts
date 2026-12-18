@@ -12,6 +12,8 @@ import {
   history,
   insertOnEdge,
   type LibraryItem,
+  NODE_W,
+  nodeWidth,
   pasteGraph,
   rectFromCorners,
   redo,
@@ -40,6 +42,13 @@ const ok = (r: ReturnType<typeof connect>): Graph => {
   return r.graph;
 };
 const P = (node: string) => ({ node, pin: 0 });
+
+describe('nodeWidth', () => {
+  it('never narrower than NODE_W, and grows with the label', () => {
+    expect(nodeWidth('Map')).toBe(NODE_W);
+    expect(nodeWidth('Retirer les doublons')).toBeGreaterThan(nodeWidth('Carte'));
+  });
+});
 
 describe('connect', () => {
   it('connects output to input', () => {
