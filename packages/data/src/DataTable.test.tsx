@@ -67,3 +67,30 @@ describe('DataTable sort header', () => {
     expect(age.getAttribute('aria-sort')).toBe('ascending');
   });
 });
+
+describe('DataTable on a phone', () => {
+  it('pins only the first column so it stays in view while the table scrolls sideways', () => {
+    setup();
+    const name = screen.getByRole('columnheader', { name: /Name/ });
+    const age = screen.getByRole('columnheader', { name: /Age/ });
+    expect(name.style.position).toBe('sticky');
+    expect(name.style.left).toBe('0px');
+    expect(age.style.position).toBe('relative');
+    const firstCells = screen
+      .getAllByRole('row')
+      .slice(1)
+      .map((r) => r.querySelectorAll('td')[0]);
+    for (const cell of firstCells) expect(cell?.className).toContain('sticky');
+    const secondCells = screen
+      .getAllByRole('row')
+      .slice(1)
+      .map((r) => r.querySelectorAll('td')[1]);
+    for (const cell of secondCells) expect(cell?.className).not.toContain('sticky');
+  });
+
+  it('gives the table room for every visible column so none is squeezed out', () => {
+    setup();
+    const table = screen.getByRole('table');
+    expect(table.style.minWidth).toBe(`${columns.length * 120}px`);
+  });
+});

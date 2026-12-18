@@ -3,6 +3,8 @@
 - The start-up splash shows the Card Studio mark: a card that folds open and shuts on a loop, instead of the plain logo box. The motion stops for reduced motion.
   fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
 ## 2026-12-18
+- On phones, the queue titles wrap instead of being cut off, the background job stats sit in a compact 2-column grid, and the grouped table scrolls sideways with its first column pinned so every column is reachable.
+  fr: Sur téléphone, les titres de la file d’attente passent à la ligne au lieu d’être coupés, les statistiques des tâches en arrière-plan restent en grille compacte, et le tableau regroupé défile latéralement avec sa première colonne fixée pour atteindre toutes les colonnes.
 
 - The Inspector has a star rating (hover previews, keys 1 to 5 set it, 0 clears it) and a footer where Save is the primary action, on the right, with Revert and the item stepper on the left.
   fr: L'inspecteur a une cote en étoiles (survol pour prévisualiser, touches 1 à 5 pour la régler, 0 pour l'effacer) et un pied de page où Enregistrer est l'action principale, à droite, avec Rétablir et le sélecteur d'élément à gauche.

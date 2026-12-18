@@ -85,11 +85,14 @@ export function SortHeader<T>({
         const from = e.dataTransfer.getData('text/apds-col');
         if (from && from !== col.id) onDropOn?.(from);
       }}
-      style={{ width, minWidth: width, position: 'relative' }}
-      className={cx(
-        'border-b border-line bg-panel px-3 py-2 text-left text-xs font-semibold select-none',
-        pinned && 'sticky left-0 z-20',
-      )}
+      style={{
+        width,
+        minWidth: width,
+        position: pinned ? 'sticky' : 'relative',
+        left: pinned ? 0 : undefined,
+        zIndex: pinned ? 20 : undefined,
+      }}
+      className="border-b border-line bg-panel px-3 py-2 text-left text-xs font-semibold select-none"
     >
       {sortable ? (
         <button
