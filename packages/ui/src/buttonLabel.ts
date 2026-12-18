@@ -11,6 +11,8 @@
  *
  * Worth knowing: the lock is a plain inline width, so a button whose parent changes size only
  * re-locks on the parent's resize event. Nothing here runs without a ResizeObserver (old webviews).
+ * A new language is not a changed label: when `resetKey` (the locale) changes, the lock is dropped and
+ * measured again, so a "FR" button locked in English no longer cuts "EN" to "E..." in French.
  */
 import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react';
 import { fitScale } from './buttonFit';
@@ -18,15 +20,23 @@ import { fitScale } from './buttonFit';
 export function useButtonLabelFit(
   boxRef: RefObject<HTMLElement | null>,
   labelRef: RefObject<HTMLElement | null>,
+  resetKey?: string,
 ): void {
   const lockedWidth = useRef<number | undefined>(undefined);
   const lastText = useRef<string | undefined>(undefined);
+  const lastKey = useRef<string | undefined>(resetKey);
 
   // Every render: a changed label takes the lock the button had before it changed.
   useLayoutEffect(() => {
     const box = boxRef.current;
     const label = labelRef.current;
     if (!box || !label) return;
+    if (resetKey !== lastKey.current) {
+      // Every label was rewritten in another language: forget the old size.
+      lastKey.current = resetKey;
+      lockedWidth.current = undefined;
+      lastText.current = undefined;
+    }
     const text = label.textContent ?? '';
     if (text === '') {
       // Icon-only buttons already have a fixed square size.
