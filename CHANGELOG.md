@@ -23,6 +23,9 @@
 - New Graph demo page (/design/demo/graph) with a sample workflow of nine nodes, a group, and a wire that breaks the type rule, listed under the graph. The node editor now draws group frames.
   fr: Nouvelle page de démo Graphe (/design/demo/graph) avec un flux de travail d’exemple de neuf nœuds, un groupe et un fil qui enfreint la règle de type, listé sous le graphe. L’éditeur de nœuds dessine maintenant les cadres de groupe.
 
+- The node editor has an inspector side panel for the selected node, with its run state and problems. Pins with a wiring problem get a red or amber ring and a tooltip, and nodes show Idle, Running, Done or Failed as text as well as colour.
+  fr: L’éditeur de nœuds a maintenant un panneau latéral de propriétés pour le nœud sélectionné, avec son état d’exécution et ses problèmes. Les broches en défaut de câblage ont un anneau rouge ou ambre et une info-bulle, et les nœuds affichent Inactif, En cours, Terminé ou Échec en texte, pas seulement en couleur.
+
 - 3D demos have display layer buttons: textures, X-ray, wireframe, scene, lights, shadows and ambient occlusion.
   fr: Les démos 3D ont des boutons de couches d’affichage : textures, rayons X, fil de fer, scène, lumières, ombres et occlusion ambiante.
 

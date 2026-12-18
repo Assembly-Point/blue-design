@@ -1,4 +1,6 @@
 // biome-ignore-all lint/a11y/noStaticElementInteractions: wires and the canvas take right-click for their menus; their keys live on the pins and ZoomPan
+
+import { SplitPane } from '@apds/ui';
 import { Copy, Plus, Trash2, Unlink } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
@@ -26,12 +28,16 @@ import {
   removeNodes,
   selectInRect,
   undo,
+  type ValidationIssue,
+  validateGraph,
   wirePath,
 } from './graphModel';
 import { useResizeObserver } from './hooks';
+import { NodeInspector } from './NodeInspector';
 import { AddNodePanel, ContextMenu, type MenuItem } from './NodeMenus';
 import { HEAD_H, KIND_COLOR, Minimap } from './NodeMinimap';
 import { NodeToolbar } from './NodeToolbar';
+import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
 import { ZoomPan } from './ZoomPan';
 import { type View, zoomAt } from './zoom';
 
@@ -60,6 +66,8 @@ export function NodeEditor({
   height = 360,
   library = [],
   onChange,
+  status,
+  inspector = false,
 }: {
   initial: Graph;
   tone?: EditorTone;
@@ -68,6 +76,10 @@ export function NodeEditor({
   /** Kinds the add-node popup offers. Empty means the add action is disabled. */
   library?: LibraryItem[];
   onChange?: (g: Graph) => void;
+  /** Run state per node id. Shown as a coloured outline and a text label on the node. */
+  status?: Record<string, NodeRunStatus>;
+  /** Show a resizable side panel for the selected node. */
+  inspector?: boolean;
 }) {
   const t = useT();
   const [hist, setHist] = useState(() => history(initial));
@@ -117,6 +129,17 @@ export function NodeEditor({
       y: (cy - (r?.top ?? 0) - view.y) / view.k,
     };
   };
+  const issues = useMemo(() => validateGraph(g), [g]);
+  /** Pin rings: key `node:in|out:pin`. Node-level problems (no pin) ring the whole node. */
+  const pinIssue = new Map<string, ValidationIssue>();
+  const nodeIssue = new Map<string, ValidationIssue>();
+  for (const i of issues) {
+    if (i.node && i.pin !== undefined) pinIssue.set(`${i.node}:in:${i.pin}`, i);
+    else if (i.node && (!nodeIssue.has(i.node) || i.level === 'error')) nodeIssue.set(i.node, i);
+  }
+  const ringOf = (i: ValidationIssue | undefined) =>
+    i ? (i.level === 'error' ? 'var(--ap-danger)' : 'var(--ap-warn)') : undefined;
+  const selNode = sel.size === 1 ? byId.get([...sel][0] ?? '') : undefined;
   const colorOf = (n: GNode) => (tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--ap-text-muted)');
 
   const tryConnect = (from: PinRef, to: PinRef) => {
@@ -335,7 +358,7 @@ export function NodeEditor({
           ? 'Charts.NodeEditor.Menu.Wire.Label'
           : 'Charts.NodeEditor.Menu.Pin.Label';
 
-  return (
+  const canvas = (
     <div className="flex flex-col gap-1.5">
       <NodeToolbar
         {...{ readOnly, onZoom: zoomBy, onFit: fit, onUndo: doUndo, onRedo: doRedo }}
@@ -617,8 +640,17 @@ export function NodeEditor({
                         height={h}
                         rx={8}
                         fill="var(--ap-surface)"
-                        stroke={on ? 'var(--ap-accent)' : 'var(--ap-border)'}
-                        strokeWidth={on ? 2 : 1}
+                        stroke={
+                          ringOf(nodeIssue.get(n.id)) ??
+                          (status?.[n.id] === 'failed'
+                            ? statusColor('failed')
+                            : on
+                              ? 'var(--ap-accent)'
+                              : 'var(--ap-border)')
+                        }
+                        strokeWidth={
+                          on || nodeIssue.has(n.id) || status?.[n.id] === 'failed' ? 2 : 1
+                        }
                       />
                       <path
                         d={`M0,${HEAD_H}V8Q0,0 8,0H${NODE_W - 8}Q${NODE_W},0 ${NODE_W},8V${HEAD_H}Z`}
@@ -636,6 +668,15 @@ export function NodeEditor({
                       >
                         {n.label}
                       </text>
+                      {status?.[n.id] && (
+                        <text
+                          x={10}
+                          y={h - 8}
+                          style={{ fill: statusColor(status[n.id]), fontWeight: 600 }}
+                        >
+                          {t(statusLabelKey(status[n.id]))}
+                        </text>
+                      )}
                       {detail === 'full' &&
                         n.inputs.map((p, i) => (
                           <text key={`i${p}`} x={12} y={HEAD_H + 8 + i * 18 + 9}>
@@ -660,8 +701,8 @@ export function NodeEditor({
                           cy={HEAD_H + i * 18 + 9}
                           r={6}
                           fill={pending ? 'var(--ap-accent)' : 'var(--ap-bg)'}
-                          stroke="var(--ap-text-muted)"
-                          strokeWidth={1.5}
+                          stroke={ringOf(pinIssue.get(`${n.id}:in:${i}`)) ?? 'var(--ap-text-muted)'}
+                          strokeWidth={pinIssue.has(`${n.id}:in:${i}`) ? 3 : 1.5}
                           tabIndex={readOnly ? -1 : 0}
                           role="button"
                           onContextMenu={(ev) => {
@@ -681,7 +722,17 @@ export function NodeEditor({
                               tryConnect(pending, { node: n.id, pin: i });
                             }
                           }}
-                        />
+                        >
+                          {pinIssue.has(`${n.id}:in:${i}`) && (
+                            <title>
+                              {t(
+                                issueLabelKey(
+                                  pinIssue.get(`${n.id}:in:${i}`)?.code ?? 'isolated-node',
+                                ),
+                              )}
+                            </title>
+                          )}
+                        </circle>
                       ))}
                       {n.outputs.map((p, i) => (
                         <circle
@@ -760,5 +811,29 @@ export function NodeEditor({
         </div>
       </ZoomPan>
     </div>
+  );
+  // Same tree shape whether or not a node is selected, so the canvas is not remounted on select.
+  if (!inspector) return canvas;
+  const touchesSel = (i: ValidationIssue) =>
+    selNode !== undefined &&
+    (i.node === selNode.id ||
+      g.edges.some(
+        (e) => e.id === i.edge && (e.from.node === selNode.id || e.to.node === selNode.id),
+      ));
+  return (
+    <SplitPane
+      id="node-editor-inspector"
+      defaultSize={72}
+      min={45}
+      max={85}
+      start={canvas}
+      end={
+        <NodeInspector
+          node={selNode}
+          issues={issues.filter(touchesSel)}
+          status={selNode ? status?.[selNode.id] : undefined}
+        />
+      }
+    />
   );
 }

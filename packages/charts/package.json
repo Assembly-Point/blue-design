@@ -1,7 +1,8 @@
 {
   "dependencies": {
     "@apds/adaptive": "*",
-    "@apds/i18n": "*"
+    "@apds/i18n": "*",
+    "@apds/ui": "*"
   },
   "exports": {
     ".": "./src/index.ts",

@@ -24,6 +24,8 @@ export { Map2D } from './Map2D';
 export { type MapRegion, type ProjectedRegion, projectRegions } from './map2dModel';
 export { type ChartMotion, useChartMotion } from './motion';
 export { type EditorTone, NodeEditor } from './NodeEditor';
+export { NodeInspector } from './NodeInspector';
+export { type NodeRunStatus, statusLabelKey } from './nodeStatus';
 export { PerfPanel, type PerfPanelProps } from './PerfPanel';
 export { heatColor, markerFor, seriesColor } from './palette';
 export * from './perf';
