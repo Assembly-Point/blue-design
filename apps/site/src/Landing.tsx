@@ -12,7 +12,7 @@
  * Text comes from catalog.landing.ts; no literal sentence lives in this file.
  */
 import { Button, Dialog, Dropdown, Glass, Input, Outline, Shimmer } from '@blue-design/ui';
-import { Check, Circle, Download, Mic, MicOff, Sparkles, Wand2 } from 'lucide-react';
+import { Check, Circle, Clock, Download, Mic, MicOff, Sparkles, Wand2 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useLandingT } from './catalog.landing';
 
@@ -129,7 +129,11 @@ export function Landing() {
             title={t('Site.Landing.Popup.Title')}
             footer={
               <>
-                <Button variant="ghost" onClick={() => setPopup(false)}>
+                <Button
+                  variant="ghost"
+                  icon={<Clock size={14} aria-hidden />}
+                  onClick={() => setPopup(false)}
+                >
                   {t('Site.Landing.Popup.Later.Action')}
                 </Button>
                 <Button

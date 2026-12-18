@@ -21,7 +21,7 @@ import {
   ThemeToggle,
 } from '@blue-design/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
-import { Menu, Newspaper, Search, X } from 'lucide-react';
+import { Menu, Newspaper, Play, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { type AiPreview, makeAiAsk } from './AiPalette';
 import { postText, SITE_POSTS } from './blog-posts';
@@ -314,10 +314,15 @@ export function Layout() {
         title={t('Site.Ai.Preview.Title')}
         footer={
           <>
-            <Button variant="ghost" onClick={() => setAiPreview(null)}>
+            <Button
+              variant="ghost"
+              icon={<X size={14} aria-hidden />}
+              onClick={() => setAiPreview(null)}
+            >
               {t('Site.Ai.Preview.Cancel.Action')}
             </Button>
             <Button
+              icon={<Play size={14} aria-hidden />}
               onClick={() => {
                 aiPreview?.run();
                 setAiPreview(null);

@@ -13,6 +13,7 @@
 
 import type { MessageKey, useTokensT } from './catalog';
 import { COLOR_ROLES, type ColorRole, probeColors } from './customColors';
+import { ResetIcon } from './icons';
 import { useTheme } from './react';
 
 type Tr = ReturnType<typeof useTokensT>;
@@ -71,6 +72,7 @@ export function ColorCustomizer({ tr }: { tr: Tr }) {
             {tr(mode === 'dark' ? 'Tokens.Colors.Dark' : 'Tokens.Colors.Light')}
           </span>
           <button type="button" className={control} onClick={resetAll}>
+            <ResetIcon />
             {tr('Tokens.Colors.ResetAll')}
           </button>
         </div>
@@ -93,6 +95,7 @@ export function ColorCustomizer({ tr }: { tr: Tr }) {
                 <span className="min-w-0 flex-1 break-words">{label}</span>
                 {stored[role] ? (
                   <button type="button" className={control} onClick={() => setColor(role)}>
+                    <ResetIcon />
                     {tr('Tokens.Colors.Reset')}
                   </button>
                 ) : null}

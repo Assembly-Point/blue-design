@@ -10,7 +10,7 @@
  * route that exists in apps/site/src/demo/routes.tsx.
  */
 import { Button, Dialog, Slider, Switch } from '@blue-design/ui';
-import { AppWindow, ExternalLink, SlidersHorizontal } from 'lucide-react';
+import { AppWindow, Check, ExternalLink, SlidersHorizontal, X } from 'lucide-react';
 import { useState } from 'react';
 import { usePagesT } from './catalog.pages';
 import { useSiteT } from './i18n';
@@ -91,8 +91,14 @@ export function ComponentGallery() {
         title={t('Site.Gallery.Popup.Title')}
         footer={
           <>
-            <Button onClick={() => setOpen(false)}>{t('Site.Gallery.Popup.Cancel.Action')}</Button>
-            <Button variant="primary" onClick={() => setOpen(false)}>
+            <Button icon={<X size={14} aria-hidden />} onClick={() => setOpen(false)}>
+              {t('Site.Gallery.Popup.Cancel.Action')}
+            </Button>
+            <Button
+              variant="primary"
+              icon={<Check size={14} aria-hidden />}
+              onClick={() => setOpen(false)}
+            >
               {site('Site.Panel.Done.Action')}
             </Button>
           </>

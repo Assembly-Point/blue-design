@@ -13,6 +13,8 @@
   fr: Les mini-graphiques affichent la valeur au survol, au toucher ou au clavier : une ligne verticale, un point sur la courbe et le nombre.
 - Hovering a slice of a donut chart dims the other legend entries, and hovering a legend entry highlights its slice.
   fr: Survoler une part d’un graphique en anneau estompe les autres entrées de la légende, et survoler une entrée de la légende met sa part en valeur.
+- Every labelled button now carries an icon: the Issues and GitHub filter chips, dialog actions, the Settings pickers (style, size, animations, density, units), the audio mixer, graphics and 3D quality pickers and more. A check keeps new buttons from shipping without one.
+  fr: Chaque bouton avec une étiquette porte maintenant une icône : les filtres des démos Issues et GitHub, les actions des fenêtres, les choix des réglages (style, taille, animations, densité, unités), le mélangeur audio, la qualité graphique et 3D, et plus encore. Une vérification empêche d'ajouter un bouton sans icône.
 - Skeleton placeholders for grids of tiles, forms and detail pages are ready for views that load those shapes.
   fr: Des squelettes de chargement pour les grilles de vignettes, les formulaires et les pages de détail sont disponibles pour les vues qui chargent ces mises en page.
 - The particles page shows a warning banner at the top when your device asks for reduced motion, since the effects will not render properly there.

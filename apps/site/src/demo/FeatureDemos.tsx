@@ -13,6 +13,7 @@
 import { fold, rank, SearchBox, useLang } from '@blue-design/commands';
 import { darkSkin, metaToHtml, pageCardText, pageMeta, renderPanel } from '@blue-design/meta';
 import { Button } from '@blue-design/ui';
+import { RotateCcw, Trash2, Undo2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 import { UndoQueue } from './undoQueue';
@@ -148,7 +149,11 @@ export function UndoDemo() {
           items.map((name) => (
             <li key={name} className="flex items-center justify-between gap-3 py-1 text-sm">
               <span>{name}</span>
-              <Button variant="ghost" onClick={() => remove(name)}>
+              <Button
+                variant="ghost"
+                icon={<Trash2 size={14} aria-hidden />}
+                onClick={() => remove(name)}
+              >
                 {t('Demo.Features.Undo.Delete.Action')}
               </Button>
             </li>
@@ -162,13 +167,21 @@ export function UndoDemo() {
           className="flex items-center justify-between gap-3 rounded-blue-design bg-surface p-3 text-sm"
         >
           <span>{t('Demo.Features.Undo.Deleted.Status', { name })}</span>
-          <Button variant="primary" onClick={() => undo(name)}>
+          <Button
+            variant="primary"
+            icon={<Undo2 size={14} aria-hidden />}
+            onClick={() => undo(name)}
+          >
             {t('Demo.Features.Undo.Revert.Action')}
           </Button>
         </div>
       ))}
       {items.length === 0 && pending.length === 0 ? (
-        <Button variant="ghost" onClick={() => setItems(START_ITEMS)}>
+        <Button
+          variant="ghost"
+          icon={<RotateCcw size={14} aria-hidden />}
+          onClick={() => setItems(START_ITEMS)}
+        >
           {t('Demo.Features.Undo.Reset.Action')}
         </Button>
       ) : null}
