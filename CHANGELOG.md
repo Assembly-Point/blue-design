@@ -1,5 +1,8 @@
 # Changelog
 
+- Kanban: pressing M on a focused card opens a column picker (the current column is greyed out). A move by keys, drag or buttons can be undone in one step, and screen readers hear where the card went.
+  fr: Tableau kanban : la touche M sur une carte ouvre un choix de colonne (la colonne actuelle est grisée). Un déplacement, au clavier, par glisser-déposer ou avec les boutons, s’annule en une seule étape, et les lecteurs d’écran annoncent où la carte est allée.
+
 - Menus on phones and touch screens: every menu row is 44 px tall (kebab, card, node and File menus), and rows stay 36 px with a mouse on desktop. A long menu scrolls inside the screen instead of running off it.
   fr: Sur téléphone et écran tactile, chaque ligne de menu fait 44 px de haut (menus à trois points, des cartes, des nœuds et Fichier), et les lignes restent à 36 px à la souris sur ordinateur. Un menu long défile dans l’écran au lieu de déborder.
 - When the server stops answering, the app shows a reconnect popup once it has answered before: it retries with a growing wait, offers Retry now, and closes with a "Connection to the server restored" toast when it is back. It stays silent on static previews and in dev.
