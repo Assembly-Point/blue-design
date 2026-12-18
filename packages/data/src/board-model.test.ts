@@ -5,6 +5,7 @@ import {
   isoDate,
   itemsByDay,
   monthGrid,
+  moveByKey,
   moveCard,
   weekDays,
 } from './board-model';
@@ -39,5 +40,24 @@ describe('board model', () => {
   it('lists a week and indexes items by day', () => {
     expect(weekDays(new Date(2026, 11, 17), 1).map(isoDate)[0]).toBe('2026-12-14');
     expect(itemsByDay(items).get('2026-12-17')).toHaveLength(2);
+  });
+  it('moves a card with the arrow keys, or refuses when it cannot move', () => {
+    const board: BoardItem[] = [
+      { id: '1', title: 'a', column: 'todo' },
+      { id: '2', title: 'b', column: 'todo' },
+      { id: '3', title: 'c', column: 'todo' },
+      { id: '4', title: 'd', column: 'doing' },
+    ];
+    const cols = ['todo', 'doing', 'done'];
+    const order = (r: BoardItem[] | null) => r?.map((i) => i.id);
+    expect(order(moveByKey(board, cols, '2', 'ArrowRight'))).toEqual(['1', '3', '4', '2']);
+    expect(moveByKey(board, cols, '1', 'ArrowLeft')).toBeNull();
+    expect(order(moveByKey(board, cols, '1', 'ArrowDown'))).toEqual(['2', '1', '3', '4']);
+    expect(order(moveByKey(board, cols, '3', 'ArrowUp'))).toEqual(['1', '3', '2', '4']);
+    expect(moveByKey(board, cols, '1', 'ArrowUp')).toBeNull();
+    expect(moveByKey(board, cols, '3', 'ArrowDown')).toBeNull();
+    const done = moveByKey(board, cols, '4', 'ArrowRight');
+    expect(order(done)).toEqual(['1', '2', '3', '4']);
+    expect(done?.find((i) => i.id === '4')?.column).toBe('done');
   });
 });

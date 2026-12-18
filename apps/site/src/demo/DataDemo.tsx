@@ -1,10 +1,12 @@
 import { localAdapter, registerKey } from '@apds/core/storage';
 import {
+  type BoardItem,
   CardGrid,
   type Column,
   Documents,
   Gantt,
   JobQueue,
+  Kanban,
   MindMap,
   Queue,
   type QueueItem,
@@ -77,6 +79,21 @@ export function DataDemo() {
     { id: 'index', title: t('Demo.Data.Queue.Item.Index'), status: 'waiting' },
   ]);
   const [jobsPaused, setJobsPaused] = useState(false);
+  const kanbanColumns = useMemo(
+    () => [
+      { id: 'todo', title: t('Demo.Data.Kanban.Todo') },
+      { id: 'doing', title: t('Demo.Data.Kanban.Doing') },
+      { id: 'done', title: t('Demo.Data.Kanban.Done') },
+    ],
+    [t],
+  );
+  const [board, setBoard] = useState<BoardItem[]>(() => [
+    { id: 'import', title: t('Demo.Data.Queue.Item.Import'), column: 'done', tone: 'ok' },
+    { id: 'resize', title: t('Demo.Data.Queue.Item.Resize'), column: 'doing' },
+    { id: 'tag', title: t('Demo.Data.Queue.Item.Tag'), column: 'todo' },
+    { id: 'export', title: t('Demo.Data.Queue.Item.Export'), column: 'done', tone: 'bad' },
+    { id: 'index', title: t('Demo.Data.Queue.Item.Index'), column: 'todo' },
+  ]);
 
   const nodes = useMemo(
     () => [
@@ -165,6 +182,10 @@ export function DataDemo() {
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Queue.Title')}</h2>
         <Queue items={queue} onChange={setQueue} />
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Kanban.Title')}</h2>
+        <Kanban items={board} columns={kanbanColumns} onChange={setBoard} />
       </section>
       <section className="grid gap-4 sm:grid-cols-3">
         <div className="flex flex-col gap-2">

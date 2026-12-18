@@ -13,6 +13,8 @@
   fr: Les graphes de nœuds ont une grille de points qui suit le déplacement et le zoom, la carte miniature se glisse pour déplacer la vue, et une barre d’outils affiche Lancer, Lancer le nœud, Arrêter, Annuler, Rétablir, Ajuster à la vue, Zoom avant et Zoom arrière, avec icônes et libellés.
 - Node graphs on phones: the canvas is 60 percent of the window height, small graphs open with their titles visible, and titles stay readable when zoomed out.
   fr: Graphes de nœuds sur téléphone : le canevas occupe 60 % de la hauteur de la fenêtre, les petits graphes s'ouvrent avec leurs titres visibles, et les titres restent lisibles en zoom arrière.
+- Kanban cards move with the arrow keys (left and right to the next column, up and down within a column) and keep focus; right-click or long-press a card for move to column, move to top, or delete (asks first).
+  fr: Les cartes du kanban se déplacent avec les flèches (gauche et droite vers la colonne voisine, haut et bas dans une colonne) et gardent le focus ; clic droit ou appui long sur une carte pour la déplacer vers une colonne, la mettre en haut ou la supprimer (demande une confirmation).
 
 - Node graph has a panel under the canvas with Problems (count badge), Execution (each node's state and duration) and Logs.
   fr: Le graphe de nœuds a un panneau sous le canevas : Problèmes (avec le nombre), Exécution (état et durée de chaque nœud) et Journaux.

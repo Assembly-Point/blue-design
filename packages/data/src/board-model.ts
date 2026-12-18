@@ -103,3 +103,31 @@ export function itemsByDay(items: readonly BoardItem[]): Map<string, BoardItem[]
   }
   return map;
 }
+
+export type MoveKey = 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown';
+
+/**
+ * Keyboard move of one card: Left and Right go to the neighbouring column (appended at its end),
+ * Up and Down swap it with the card above or below in the same column. Returns null when the move
+ * is impossible (first or last column, first or last card), so the caller can do nothing.
+ */
+export function moveByKey(
+  items: readonly BoardItem[],
+  columns: readonly string[],
+  id: string,
+  key: MoveKey,
+): BoardItem[] | null {
+  const card = items.find((i) => i.id === id);
+  if (!card) return null;
+  const col = card.column ?? columns[0] ?? '';
+  if (key === 'ArrowLeft' || key === 'ArrowRight') {
+    const target = columns[columns.indexOf(col) + (key === 'ArrowLeft' ? -1 : 1)];
+    return target === undefined ? null : moveCard(items, id, target);
+  }
+  const list = cardsByColumn(items, columns)[col] ?? [];
+  const at = list.findIndex((i) => i.id === id);
+  if (key === 'ArrowUp') return at > 0 ? moveCard(items, id, col, list[at - 1]?.id) : null;
+  if (at < 0 || at >= list.length - 1) return null;
+  // Inserting before the card two places down lands the moved card just after its neighbour.
+  return moveCard(items, id, col, list[at + 2]?.id);
+}
