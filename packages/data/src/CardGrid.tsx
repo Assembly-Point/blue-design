@@ -8,11 +8,21 @@
  * a card with its first visible column as the title. Its sort control mirrors the table headers,
  * so the two views stay in step. With `selectable`, cards become options of a listbox: click,
  * shift and ctrl selection, arrow keys to move, Enter to open, Ctrl+A to select all. The rules
- * are in grid-selection.ts.
+ * are in grid-selection.ts. The result bar shows the count, an app toolbar slot (sort, group-by),
+ * a density toggle, and "group similar" when the app passes `groupSimilar` and `similarKey`.
  * Gotcha: because the state comes from the same hook, the search box and sort are shared with
  * the table, and the URL and saved preferences keep working unchanged.
  */
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  ChevronDown,
+  ChevronRight,
+  Layers,
+  LayoutGrid,
+  Rows3,
+} from 'lucide-react';
 import { type KeyboardEvent, type MouseEvent, type ReactNode, useRef, useState } from 'react';
 import { useDataT } from './catalog';
 import {
@@ -41,12 +51,22 @@ export interface CardGridProps<T> extends DataTableProps<T> {
   badge?: (row: T) => ReactNode;
   /** Status dot before the title. The label is read by screen readers, not shown. */
   status?: (row: T) => CardStatus | undefined;
+  /** Text of the result bar. Default: the number of visible cards, in the app's language. */
+  resultLabel?: string;
+  /** Extra controls in the result bar, e.g. a group-by select. The app owns their state. */
+  toolbar?: ReactNode;
+  /** The "group similar" toggle. The app owns `active`; the button only shows when this is given. */
+  groupSimilar?: { active: boolean; onToggle: () => void };
+  /** Cards with the same key are similar: with grouping on they sit under one collapsible header. */
+  similarKey?: (row: T) => string | undefined;
 }
 
 export interface CardStatus {
   tone: 'acc' | 'ok' | 'warn' | 'bad';
   label: string;
 }
+
+type Density = 'comfortable' | 'compact';
 
 const DOT = { acc: 'bg-acc', ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad' } as const;
 
@@ -59,27 +79,60 @@ const GRID_KEYS: readonly string[] = [
   'End',
 ];
 
+const GRID_CLASS: Record<Density, string> = {
+  comfortable: 'grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3',
+  compact: 'grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-3 lg:grid-cols-4',
+};
+
 /** How many cards share the first card's row, read from the layout (1 on a phone, more as it widens). */
 function columnCount(list: HTMLElement | null): number {
-  const items = list ? Array.from(list.children) : [];
-  if (items.length === 0) return 1;
-  const top = (items[0] as HTMLElement).offsetTop;
-  return Math.max(1, items.filter((el) => (el as HTMLElement).offsetTop === top).length);
+  const cards = list ? Array.from(list.querySelectorAll<HTMLElement>('[data-card-id]')) : [];
+  if (cards.length === 0) return 1;
+  const top = (cards[0] as HTMLElement).offsetTop;
+  return Math.max(1, cards.filter((el) => el.offsetTop === top).length);
+}
+
+/** Splits rows into runs that share a similarity key, in first-seen order. Rows without a key stay ungrouped (key null). */
+function groupRows<T>(rows: T[], keyOf: (row: T) => string | undefined) {
+  const groups = new Map<string | null, T[]>();
+  for (const row of rows) {
+    const key = keyOf(row) ?? null;
+    groups.set(key, [...(groups.get(key) ?? []), row]);
+  }
+  return Array.from(groups, ([key, items]) => ({ key, lead: items[0] as T, rows: items }));
 }
 
 /** Card grid variant, mobile first: one column on a phone, more as the width allows. The sort control mirrors the table headers. */
 export function CardGrid<T>(props: CardGridProps<T>) {
   const t = useDataT();
   const table = useDataTable(props);
-  const { rowId, selectable = false, onOpen, onSelectionChange, media, badge, status } = props;
+  const {
+    rowId,
+    selectable = false,
+    onOpen,
+    onSelectionChange,
+    media,
+    badge,
+    status,
+    resultLabel,
+    toolbar,
+    groupSimilar,
+    similarKey,
+  } = props;
   const emptyText = props.emptyText ?? t('Data.Cards.Empty');
   const [first, ...rest] = table.visible;
   const sortable = table.ordered.filter((c) => c.sortable !== false);
   const Dir = !table.sort ? ArrowUpDown : table.sort.dir === 'asc' ? ArrowUp : ArrowDown;
   const ordered = table.processed.map(rowId);
   const [raw, setRaw] = useState<GridSelection>(EMPTY_SELECTION);
-  const listRef = useRef<HTMLUListElement>(null);
+  const [density, setDensity] = useState<Density>('comfortable');
+  const [collapsed, setCollapsed] = useState<ReadonlySet<string | null>>(new Set());
+  const listRef = useRef<HTMLElement | null>(null);
+  const setListRef = (el: HTMLElement | null) => {
+    listRef.current = el;
+  };
   const sel = pruneSelection(raw, ordered);
+  const grouping = Boolean(groupSimilar?.active && similarKey);
 
   const update = (next: GridSelection) => {
     setRaw(next);
@@ -87,11 +140,12 @@ export function CardGrid<T>(props: CardGridProps<T>) {
   };
   const focusCard = (id: string | null) => {
     if (id === null) return;
-    const i = ordered.indexOf(id);
-    const card = listRef.current?.children[i] as HTMLElement | undefined;
+    const card = Array.from(
+      listRef.current?.querySelectorAll<HTMLElement>('[data-card-id]') ?? [],
+    ).find((el) => el.dataset.cardId === id);
     card?.focus();
   };
-  const onKeyDown = (e: KeyboardEvent<HTMLUListElement>) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (!selectable) return;
     const key = e.key;
     if ((e.ctrlKey || e.metaKey) && key.toLowerCase() === 'a') {
@@ -118,6 +172,74 @@ export function CardGrid<T>(props: CardGridProps<T>) {
       if (row) onOpen(row);
     }
   };
+  const toggleCollapsed = (key: string | null) =>
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+
+  const renderCard = (row: T) => {
+    const id = rowId(row);
+    const selected = sel.selected.includes(id);
+    const isFocus = sel.focus === id || (sel.focus === null && ordered[0] === id);
+    const st = status?.(row);
+    return (
+      <li
+        key={id}
+        data-card-id={id}
+        {...(selectable
+          ? {
+              role: 'option',
+              'aria-selected': selected,
+              tabIndex: isFocus ? 0 : -1,
+              onClick: (e: MouseEvent) =>
+                update(
+                  pointerSelect(sel, ordered, id, {
+                    shift: e.shiftKey,
+                    toggle: e.ctrlKey || e.metaKey,
+                  }),
+                ),
+              onDoubleClick: onOpen ? () => onOpen(row) : undefined,
+            }
+          : {})}
+        className="overflow-hidden rounded-blue-design border border-line bg-panel p-3 transition-colors hover:border-acc aria-selected:border-acc aria-selected:ring-1 aria-selected:ring-acc focus-visible:outline-2 focus-visible:outline-acc"
+      >
+        {media && (
+          <div className="relative -mx-3 -mt-3 mb-3 aspect-video overflow-hidden bg-line">
+            {media(row)}
+            {badge && (
+              <span className="absolute top-2 right-2 rounded-blue-design-sm bg-bg px-1.5 py-0.5 text-xs text-fg">
+                {badge(row)}
+              </span>
+            )}
+          </div>
+        )}
+        {first && (
+          <div className="flex min-w-0 items-center gap-2">
+            {st && (
+              <span className={`size-2 shrink-0 rounded-full ${DOT[st.tone]}`}>
+                <span className="sr-only">{st.label}</span>
+              </span>
+            )}
+            <div className="truncate font-semibold">{cellContent(first, row)}</div>
+          </div>
+        )}
+        <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+          {rest.map((c) => (
+            <div key={c.id} className="contents">
+              <dt className="text-mute">{c.header}</dt>
+              <dd className="m-0 truncate text-right">{cellContent(c, row)}</dd>
+            </div>
+          ))}
+        </dl>
+      </li>
+    );
+  };
+
+  const groups = grouping ? groupRows(table.processed, (r) => similarKey?.(r)) : null;
+  const selectionRole = selectable ? { role: 'listbox', 'aria-multiselectable': true } : {};
   const selectedCount = sel.selected.length;
 
   return (
@@ -155,69 +277,96 @@ export function CardGrid<T>(props: CardGridProps<T>) {
           </span>
         )}
       </div>
-      <ul
-        ref={listRef}
-        {...(selectable ? { role: 'listbox', 'aria-multiselectable': true } : {})}
-        onKeyDown={onKeyDown}
-        className="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {table.processed.map((row) => {
-          const id = rowId(row);
-          const selected = sel.selected.includes(id);
-          const isFocus = sel.focus === id || (sel.focus === null && ordered[0] === id);
-          const st = status?.(row);
-          return (
-            <li
-              key={id}
-              {...(selectable
-                ? {
-                    role: 'option',
-                    'aria-selected': selected,
-                    tabIndex: isFocus ? 0 : -1,
-                    onClick: (e: MouseEvent) =>
-                      update(
-                        pointerSelect(sel, ordered, id, {
-                          shift: e.shiftKey,
-                          toggle: e.ctrlKey || e.metaKey,
-                        }),
-                      ),
-                    onDoubleClick: onOpen ? () => onOpen(row) : undefined,
+      <div className="flex flex-wrap items-center gap-2 pb-3">
+        <p className="m-0 text-sm font-medium whitespace-nowrap text-fg" aria-live="polite">
+          {resultLabel ?? t('Data.Cards.Results.Label', { count: table.processed.length })}
+        </p>
+        {toolbar}
+        <div className="ml-auto flex items-center gap-2">
+          {groupSimilar && (
+            <IconButton
+              icon={<Layers className="size-4" />}
+              label={t('Data.Cards.Group.Label')}
+              pressed={groupSimilar.active}
+              onClick={groupSimilar.onToggle}
+            />
+          )}
+          <IconButton
+            icon={
+              density === 'compact' ? (
+                <LayoutGrid className="size-4" />
+              ) : (
+                <Rows3 className="size-4" />
+              )
+            }
+            label={
+              density === 'compact'
+                ? t('Data.Cards.Density.Comfortable.Label')
+                : t('Data.Cards.Density.Compact.Label')
+            }
+            pressed={density === 'compact'}
+            onClick={() => setDensity((d) => (d === 'compact' ? 'comfortable' : 'compact'))}
+          />
+        </div>
+      </div>
+      {groups ? (
+        // biome-ignore lint/a11y/noStaticElementInteractions: roving keyboard list spans the grouped sections
+        <div
+          ref={setListRef}
+          role={selectable ? 'listbox' : 'group'}
+          onKeyDown={selectable ? onKeyDown : undefined}
+          className="flex flex-col gap-4"
+        >
+          {groups.map((group) => {
+            const cards = group.rows.map(renderCard);
+            if (group.key === null) {
+              return (
+                <ul key="ungrouped" className={GRID_CLASS[density]}>
+                  {cards}
+                </ul>
+              );
+            }
+            const isCollapsed = collapsed.has(group.key);
+            const Chevron = isCollapsed ? ChevronRight : ChevronDown;
+            const headTitle = first ? cellContent(first, group.lead) : group.key;
+            return (
+              <div key={group.key} className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  aria-expanded={!isCollapsed}
+                  title={
+                    isCollapsed
+                      ? t('Data.Cards.Group.Expand.Label')
+                      : t('Data.Cards.Group.Collapse.Label')
                   }
-                : {})}
-              className="overflow-hidden rounded-blue-design border border-line bg-panel p-3 transition-colors hover:border-acc aria-selected:border-acc aria-selected:ring-1 aria-selected:ring-acc focus-visible:outline-2 focus-visible:outline-acc"
-            >
-              {media && (
-                <div className="relative -mx-3 -mt-3 mb-3 aspect-video overflow-hidden bg-line">
-                  {media(row)}
-                  {badge && (
-                    <span className="absolute top-2 right-2 rounded-blue-design-sm bg-bg px-1.5 py-0.5 text-xs text-fg">
-                      {badge(row)}
-                    </span>
-                  )}
-                </div>
-              )}
-              {first && (
-                <div className="flex min-w-0 items-center gap-2">
-                  {st && (
-                    <span className={`size-2 shrink-0 rounded-full ${DOT[st.tone]}`}>
-                      <span className="sr-only">{st.label}</span>
-                    </span>
-                  )}
-                  <div className="truncate font-semibold">{cellContent(first, row)}</div>
-                </div>
-              )}
-              <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-                {rest.map((c) => (
-                  <div key={c.id} className="contents">
-                    <dt className="text-mute">{c.header}</dt>
-                    <dd className="m-0 truncate text-right">{cellContent(c, row)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </li>
-          );
-        })}
-      </ul>
+                  onClick={() => toggleCollapsed(group.key)}
+                  className="flex w-full items-center gap-2 rounded-blue-design-sm px-1 py-1 text-left text-sm font-medium text-fg hover:text-acc focus-visible:outline-2 focus-visible:outline-acc"
+                >
+                  <Chevron className="size-4 shrink-0" aria-hidden />
+                  <span className="min-w-0 truncate">{headTitle}</span>
+                  <span className="ml-auto rounded-blue-design-sm bg-bg px-1.5 py-0.5 text-xs whitespace-nowrap text-mute">
+                    {t('Data.Cards.Group.Count', { count: group.rows.length })}
+                  </span>
+                </button>
+                {!isCollapsed && (
+                  <ul role={selectable ? 'group' : undefined} className={GRID_CLASS[density]}>
+                    {cards}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <ul
+          ref={setListRef}
+          {...selectionRole}
+          onKeyDown={onKeyDown}
+          className={GRID_CLASS[density]}
+        >
+          {table.processed.map(renderCard)}
+        </ul>
+      )}
       {table.processed.length === 0 && (
         <p className="p-6 text-center text-sm text-mute">{emptyText}</p>
       )}
