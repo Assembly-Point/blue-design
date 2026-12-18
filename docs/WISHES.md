@@ -9,4 +9,9 @@ Orchestrator: build the cheapest first, then move the line to "Done" with the co
 - refmap: reference-to-APDS file path map per app (scouts re-derive every time)
 - Deploy speed: measure commit-to-live, remove duplicate npm run check in deploy.yml if CI already gates (orchestrator)
 
+- Deploy speed: removed duplicate npm run check from deploy.yml (PR CI and CI on main already run it). Measured before: merge to live 112-195 s (CI 1m40 + Deploy 1m30).
+- demo-urls.mjs lists every live page: DONE 2026-12-17
+- shot.mjs --wait-text/--wait-gone/--timeout: DONE 2026-12-17
+- Open: reference fixture that skips the phototech voice download; shot.mjs --click-visible-text; seeded read-only profile for sign-in-gated apps (storage, blue-list); a verify command for implementers that builds, serves on a free port and screenshots a route in one call.
+
 ## Done

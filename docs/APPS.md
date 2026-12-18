@@ -18,3 +18,5 @@ All under `C:\Users\demersa\Documents\GitHub\`. Read each app's `README.md`, `AG
 APDS side (where gaps get fixed): `packages/ui`, `packages/data` (Gantt, Calendar, tables), `packages/shell`, `packages/systems`, `apps/site` (wiki and demo). Components catalog: `packages/*/src/catalog.ts`.
 
 Compare on: features, interaction depth (drag, resize, zoom, keyboard, undo, multi-select), visual polish, mobile, light and dark, empty and loading and error states, speed with large data, accessibility. A gap is "high" when a user of the old app would notice the loss on day one.
+
+Live APDS pages (every demo route): `node C:\Users\demersa\Documents\GitHubpds-parity\scripts\demo-urls.mjs [filter]`. A new demo route needs an entry in `scripts/routes.mjs` or the build has no folder (404).
