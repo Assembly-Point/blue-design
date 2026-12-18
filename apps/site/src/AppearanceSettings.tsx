@@ -11,7 +11,7 @@
 import { useLocale } from '@blue-design/i18n';
 import { ThemePicker } from '@blue-design/tokens';
 
-/** /settings/appearance: skin, mode, UI size (90 to 130 percent), units and blue light filter. */
+/** /settings/appearance: skin, mode, UI size (50 to 130 percent), units and blue light filter. */
 export function AppearanceSettingsPage() {
   const { locale } = useLocale();
   return (

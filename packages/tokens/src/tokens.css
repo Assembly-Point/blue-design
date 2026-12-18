@@ -137,6 +137,22 @@
   font-size: 100%;
 }
 
+:root[data-scale="50"] {
+  font-size: 50%;
+}
+
+:root[data-scale="60"] {
+  font-size: 60%;
+}
+
+:root[data-scale="70"] {
+  font-size: 70%;
+}
+
+:root[data-scale="80"] {
+  font-size: 80%;
+}
+
 :root[data-scale="90"] {
   font-size: 90%;
 }

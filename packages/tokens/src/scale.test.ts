@@ -15,8 +15,8 @@ function fakeTarget(): ThemeTarget & { attrs: Record<string, string> } {
 }
 
 describe('UI scale', () => {
-  it('offers 90 to 130 percent', () => {
-    expect(SCALES).toEqual([90, 100, 115, 130]);
+  it('offers 50 to 130 percent', () => {
+    expect(SCALES).toEqual([50, 60, 70, 80, 90, 100, 115, 130]);
   });
 
   it('keeps every offered scale', () => {
@@ -26,6 +26,7 @@ describe('UI scale', () => {
   });
 
   it('falls back to 100 for a scale outside the list', () => {
+    expect(normalizeTheme({ scale: 40 }).scale).toBe(DEFAULT_THEME.scale);
     expect(normalizeTheme({ scale: 120 }).scale).toBe(DEFAULT_THEME.scale);
     expect(normalizeTheme({ scale: '130' }).scale).toBe(DEFAULT_THEME.scale);
   });

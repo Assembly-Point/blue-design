@@ -40,6 +40,8 @@
 - The language button no longer shrinks or cuts its label ("E...") after you switch language.
   fr: Le bouton de langue ne rétrécit plus et ne coupe plus son texte (« E… ») après un changement de langue.
 
+- The app now has an icon in browser tabs, on iPhone and Android home screens, in Windows tiles and in Safari pinned tabs; and the interface size goes down to 50% (50, 60, 70, 80, 90, 100, 115, 130).
+  fr: L’application a maintenant une icône dans les onglets du navigateur, sur l’écran d’accueil de l’iPhone et d’Android, dans les tuiles Windows et dans les onglets épinglés de Safari; et la taille de l’interface descend jusqu’à 50 % (50, 60, 70, 80, 90, 100, 115, 130).
 - In the image lightbox you can drag the picture at any zoom, the wheel and pinch zoom toward the pointer, and double click zooms in on the spot.
   fr: Dans la visionneuse d’images, on peut déplacer l’image à tout niveau de zoom, la molette et le pincement zooment vers le pointeur, et le double-clic agrandit à l’endroit visé.
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.

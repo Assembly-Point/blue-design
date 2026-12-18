@@ -44,9 +44,23 @@ export const metaSchema = z.object({
   icons: z
     .object({
       svg: z.string().optional(),
+      ico: z.string().optional(),
+      png16: z.string().optional(),
       png32: z.string().optional(),
       png192: z.string().optional(),
       appleTouch: z.string().optional(),
+      /** Safari pinned tab: a one-colour SVG, painted in `maskColor`. */
+      maskIcon: z.string().optional(),
+      maskColor: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{6}$/)
+        .optional(),
+      /** Windows tile: the 150 px image and the colour behind it. */
+      msTile: z.string().optional(),
+      msTileColor: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{6}$/)
+        .optional(),
     })
     .default({}),
   manifest: z.string().optional(),

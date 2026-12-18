@@ -32,7 +32,7 @@ export type Skin = (typeof SKINS)[number];
 export const MODES = ['light', 'dark', 'auto'] as const;
 export type Mode = (typeof MODES)[number];
 
-export const SCALES = [90, 100, 115, 130] as const;
+export const SCALES = [50, 60, 70, 80, 90, 100, 115, 130] as const;
 export type Scale = (typeof SCALES)[number];
 
 export interface ThemeState {
