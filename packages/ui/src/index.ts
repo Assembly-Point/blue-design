@@ -28,6 +28,7 @@ export { type CopyState, copyText, useCopy } from './clipboard';
 export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
 export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
+export { EmptyState, type EmptyStateAction, type EmptyStateProps } from './EmptyState';
 export {
   Footer,
   type FooterLink,

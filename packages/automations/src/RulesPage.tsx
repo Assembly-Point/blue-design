@@ -5,7 +5,7 @@
  */
 import { registry } from '@blue-design/commands';
 import { toasts } from '@blue-design/feedback';
-import { Button, Dialog, Switch } from '@blue-design/ui';
+import { Button, Dialog, EmptyState, Switch } from '@blue-design/ui';
 import { useState, useSyncExternalStore } from 'react';
 import { type AutoLang, t } from './i18n';
 import { type Action, type LogEntry, parseRule, type Rule, type Trigger } from './model';
@@ -96,7 +96,12 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
       </header>
 
       <section className="flex flex-col gap-2">
-        {rules.length === 0 && <p className="opacity-70">{t('Automations.Rules.Empty', lang)}</p>}
+        {rules.length === 0 && (
+          <EmptyState
+            title={t('Automations.Rules.Empty', lang)}
+            action={{ label: t('Automations.Rule.New', lang), onClick: () => setCreating(true) }}
+          />
+        )}
         {rules.map((rule) => (
           <article
             key={rule.id}
