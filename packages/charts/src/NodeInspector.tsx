@@ -1,6 +1,7 @@
 import { useT } from './catalog';
 import type { GNode, ValidationIssue } from './graphModel';
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
+import { refusalText } from './nodeStyle';
 
 /**
  * Side panel for the selected node: its name, run state and the validator problems on it
@@ -50,7 +51,7 @@ export function NodeInspector({
               style={{ color: i.level === 'error' ? 'var(--ap-danger)' : 'var(--ap-warn)' }}
             >
               {i.level === 'error' ? '✕ ' : '! '}
-              {t(issueLabelKey(i.code))}
+              {i.params ? refusalText(i.params, t) : t(issueLabelKey(i.code))}
             </li>
           ))}
         </ul>

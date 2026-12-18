@@ -105,11 +105,20 @@ export type ConnectReasonKey =
   | 'Charts.NodeEditor.Error.Unknown'
   | 'Charts.NodeEditor.Error.Direction'
   | 'Charts.NodeEditor.Error.Duplicate'
-  | 'Charts.NodeEditor.Error.Type'
+  | 'Charts.NodeEditor.Error.TypeNames'
   | 'Charts.NodeEditor.Error.Loop';
 
+/** The two data types of a refused wire: the sender's type and the type the input expects. */
+export interface TypeRefusal {
+  from: string;
+  to: string;
+}
+/** English reason for a type mismatch, e.g. `text cannot connect to files`. The UI translates it. */
+export const typeRefusal = ({ from, to }: TypeRefusal) => `${from} cannot connect to ${to}`;
+
 export type ConnectResult =
-  { ok: true; graph: Graph } | { ok: false; reason: string; reasonKey: ConnectReasonKey };
+  | { ok: true; graph: Graph }
+  | { ok: false; reason: string; reasonKey: ConnectReasonKey; params?: TypeRefusal };
 
 /** Connect an output pin to an input pin. An input holds one wire: a new one replaces the old. */
 export function connect(g: Graph, from: PinRef, to: PinRef, id = `e${Date.now()}`): ConnectResult {
@@ -129,12 +138,17 @@ export function connect(g: Graph, from: PinRef, to: PinRef, id = `e${Date.now()}
       reason: 'Already connected',
       reasonKey: 'Charts.NodeEditor.Error.Duplicate',
     };
-  if (!typesMatch(pinType(a, 'out', from.pin), pinType(b, 'in', to.pin)))
+  const sent = pinType(a, 'out', from.pin);
+  const wanted = pinType(b, 'in', to.pin);
+  if (!typesMatch(sent, wanted)) {
+    const params = { from: sent, to: wanted };
     return {
       ok: false,
-      reason: 'Pin types do not match',
-      reasonKey: 'Charts.NodeEditor.Error.Type',
+      reason: typeRefusal(params),
+      reasonKey: 'Charts.NodeEditor.Error.TypeNames',
+      params,
     };
+  }
   const rest = g.edges.filter((e) => !same(e.to, to));
   if (wouldCycle({ ...g, edges: rest }, from.node, to.node))
     return {
@@ -195,6 +209,9 @@ export interface ValidationIssue {
   level: 'error' | 'warn';
   /** English fallback; the UI translates from `code`. */
   message: string;
+  /** Type mismatches only: the translatable reason, filled with the two type names. */
+  reasonKey?: ConnectReasonKey;
+  params?: TypeRefusal;
   node?: string;
   pin?: number;
   edge?: string;
@@ -231,11 +248,16 @@ export function validateGraph(g: Graph): ValidationIssue[] {
       });
       continue;
     }
-    if (!typesMatch(pinType(a, 'out', e.from.pin), pinType(b, 'in', e.to.pin))) {
+    const sent = pinType(a, 'out', e.from.pin);
+    const wanted = pinType(b, 'in', e.to.pin);
+    if (!typesMatch(sent, wanted)) {
+      const params = { from: sent, to: wanted };
       issues.push({
         code: 'type-mismatch',
         level: 'error',
-        message: `${a.label} sends a different type than ${b.label} expects`,
+        message: typeRefusal(params),
+        reasonKey: 'Charts.NodeEditor.Error.TypeNames',
+        params,
         edge: e.id,
         node: b.id,
         pin: e.to.pin,
