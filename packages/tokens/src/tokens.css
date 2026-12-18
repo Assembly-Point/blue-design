@@ -1,4 +1,4 @@
-/* APDS tokens: one --ap-* set. Colours use light-dark(); data-mode picks the scheme, auto follows the OS.
+/* Blue Design tokens: one --ap-* set. Colours use light-dark(); data-mode picks the scheme, auto follows the OS.
    Sizes use rem so the UI scale (data-scale on <html>) resizes everything. */
 :root {
   color-scheme: light dark;
@@ -229,7 +229,7 @@ html.ap-theme-fade[data-skin] *::after {
    because the pearl halo (effects.css) sets outline: transparent unlayered and Tailwind's outline
    utilities live in a layer, so neither could win otherwise. An outline, not a box-shadow, so
    economy mode (data-perf-shadows="off") keeps it. */
-:focus-visible:not(.apds-bare) {
+:focus-visible:not(.blue-design-bare) {
   outline: 2px solid var(--ap-accent) !important;
   outline-offset: 2px !important;
 }

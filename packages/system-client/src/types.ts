@@ -6,7 +6,7 @@
  * a renamed field would break the UI only in production. So this file imports the schemas
  * straight from the Worker source and exports only their inferred types (Me, SessionInfo,
  * RoadmapList, StatusReport, Build and so on).
- * What it gives you: import the type you need from '@apds/system-client', never a hand-written one.
+ * What it gives you: import the type you need from '@blue-design/system-client', never a hand-written one.
  * Gotcha: it is type-only. Nothing from the Worker is bundled into the browser build.
  */
 import type { z } from '@hono/zod-openapi';

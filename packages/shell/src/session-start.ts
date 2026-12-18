@@ -5,7 +5,7 @@
  * known to load fast, so the splash would only flash. The mark lives in sessionStorage, so a new tab
  * or a new browser session is cold again.
  */
-import { sessionAdapter } from '@apds/core/storage';
+import { sessionAdapter } from '@blue-design/core/storage';
 
 const STARTED_KEY = 'apds.shell.started';
 

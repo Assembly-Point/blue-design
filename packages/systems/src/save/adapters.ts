@@ -1,5 +1,5 @@
 /**
- * adapters.ts: the concrete places a document can be saved to (this device, the APDS cloud, a fake for tests)
+ * adapters.ts: the concrete places a document can be saved to (this device, the Blue Design cloud, a fake for tests)
  *
  * Context: the save manager (manager.ts) knows nothing about where data really goes. It only talks to
  * SaveTarget objects (see types.ts). This file builds the three real ones, so each app wires them the

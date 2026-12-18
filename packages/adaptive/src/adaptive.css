@@ -1,4 +1,4 @@
-/* Adaptive performance. Import after @apds/ui/theme.css: @import "@apds/adaptive/adaptive.css";
+/* Adaptive performance. Import after @blue-design/ui/theme.css: @import "@blue-design/adaptive/adaptive.css";
    <html data-perf="full|balanced|economy"> is set by the controller; the data-perf-* flags below are
    what the effects key off, so a person can keep blur or shadows even in economy. */
 
@@ -49,7 +49,7 @@
 }
 
 /* ---- Components ---- */
-.apds-adp {
+.blue-design-adp {
   display: flex;
   flex-direction: column;
   gap: var(--ap-space-4, 12px);
@@ -61,17 +61,17 @@
   max-width: 40rem;
   width: 100%;
 }
-.apds-adp h3,
-.apds-adp h4 {
+.blue-design-adp h3,
+.blue-design-adp h4 {
   margin: 0;
 }
-.apds-adp__head {
+.blue-design-adp__head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
-.apds-adp__icon {
+.blue-design-adp__icon {
   display: grid;
   place-items: center;
   width: 2.5rem;
@@ -81,16 +81,16 @@
   color: var(--ap-accent);
   flex: none;
 }
-.apds-adp[data-mode="economy"] .apds-adp__icon {
+.blue-design-adp[data-mode="economy"] .blue-design-adp__icon {
   background: color-mix(in srgb, var(--ap-ok) 18%, transparent);
   color: var(--ap-ok);
 }
-.apds-adp__sub,
-.apds-adp__mute {
+.blue-design-adp__sub,
+.blue-design-adp__mute {
   color: var(--ap-text-muted);
   font-size: 0.8125rem;
 }
-.apds-adp__seg {
+.blue-design-adp__seg {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
   gap: 6px;
@@ -99,7 +99,7 @@
   border-radius: var(--ap-radius-md);
   background: var(--ap-bg);
 }
-.apds-adp__btn {
+.blue-design-adp__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -113,25 +113,25 @@
   font: inherit;
   cursor: pointer;
 }
-.apds-adp__btn:hover {
+.blue-design-adp__btn:hover {
   background: color-mix(in srgb, var(--ap-text) 8%, transparent);
 }
-.apds-adp__btn:has(input:checked),
-.apds-adp__btn[aria-pressed="true"] {
+.blue-design-adp__btn:has(input:checked),
+.blue-design-adp__btn[aria-pressed="true"] {
   background: var(--ap-accent-solid);
   color: var(--ap-accent-text);
 }
-.apds-adp__btn:focus-visible,
-.apds-adp__btn:has(input:focus-visible),
-.apds-adp__toggle input:focus-visible,
-.apds-adp summary:focus-visible {
+.blue-design-adp__btn:focus-visible,
+.blue-design-adp__btn:has(input:focus-visible),
+.blue-design-adp__toggle input:focus-visible,
+.blue-design-adp summary:focus-visible {
   outline: 2px solid var(--ap-accent);
   outline-offset: 2px;
 }
-.apds-adp__btn--line {
+.blue-design-adp__btn--line {
   border-color: var(--ap-border);
 }
-.apds-adp__list {
+.blue-design-adp__list {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -139,45 +139,45 @@
   padding: 0;
   list-style: none;
 }
-.apds-adp__row {
+.blue-design-adp__row {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 2rem;
   flex-wrap: wrap;
 }
-.apds-adp__row > :last-child {
+.blue-design-adp__row > :last-child {
   margin-left: auto;
 }
-.apds-adp__dot {
+.blue-design-adp__dot {
   width: 0.625rem;
   height: 0.625rem;
   border-radius: 999px;
   background: var(--ap-ok);
   flex: none;
 }
-.apds-adp__dot[data-level="warn"] {
+.blue-design-adp__dot[data-level="warn"] {
   background: var(--ap-warn);
 }
-.apds-adp__dot[data-level="bad"] {
+.blue-design-adp__dot[data-level="bad"] {
   background: var(--ap-danger);
 }
-.apds-adp__dot[data-level="unknown"] {
+.blue-design-adp__dot[data-level="unknown"] {
   background: var(--ap-border);
 }
-.apds-adp__toggle {
+.blue-design-adp__toggle {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 2.5rem;
   cursor: pointer;
 }
-.apds-adp__toggle input {
+.blue-design-adp__toggle input {
   width: 1.125rem;
   height: 1.125rem;
   accent-color: var(--ap-accent);
 }
-.apds-adp__undo {
+.blue-design-adp__undo {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -186,12 +186,12 @@
   border-radius: var(--ap-radius-sm);
   background: color-mix(in srgb, var(--ap-warn) 16%, transparent);
 }
-.apds-adp__actions {
+.blue-design-adp__actions {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
-.apds-adp summary {
+.blue-design-adp summary {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -201,7 +201,7 @@
 }
 
 /* Badge and top bar button */
-.apds-econ {
+.blue-design-econ {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -215,17 +215,17 @@
   font-size: 0.8125rem;
   cursor: pointer;
 }
-.apds-econ:hover {
+.blue-design-econ:hover {
   background: color-mix(in srgb, var(--ap-ok) 26%, transparent);
 }
-.apds-econ:focus-visible {
+.blue-design-econ:focus-visible {
   outline: 2px solid var(--ap-accent);
   outline-offset: 2px;
 }
-.apds-econ svg {
+.blue-design-econ svg {
   color: var(--ap-ok);
 }
-.apds-econ--icon {
+.blue-design-econ--icon {
   width: 2.75rem;
   height: 2.75rem;
   min-height: 0;
@@ -234,17 +234,17 @@
   border-color: transparent;
   background: transparent;
 }
-.apds-econ--icon[aria-pressed="true"] {
+.blue-design-econ--icon[aria-pressed="true"] {
   background: color-mix(in srgb, var(--ap-ok) 18%, transparent);
 }
-.apds-adp__pop {
+.blue-design-adp__pop {
   position: absolute;
   z-index: var(--ap-z-dropdown, 50);
   margin-top: 8px;
   right: 0;
 }
 
-.apds-adp__sr {
+.blue-design-adp__sr {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -253,29 +253,29 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.apds-adp__bare {
+.blue-design-adp__bare {
   margin: 0;
   padding: 0;
   border: 0;
   min-width: 0;
 }
-.apds-adp__seg {
+.blue-design-adp__seg {
   margin: 0;
 }
 
 /* Touch screens and phones: economy controls keep a 44 px target. */
 @media (pointer: coarse), (max-width: 767px) {
-  .apds-econ,
-  .apds-adp__btn {
+  .blue-design-econ,
+  .blue-design-adp__btn {
     min-height: 44px;
   }
-  .apds-adp__btn {
+  .blue-design-adp__btn {
     min-width: 44px;
   }
-  .apds-adp__why > summary {
+  .blue-design-adp__why > summary {
     min-height: 44px;
   }
-  .apds-adp__toggle input {
+  .blue-design-adp__toggle input {
     width: 2.75rem;
     height: 2.75rem;
   }

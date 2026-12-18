@@ -7,7 +7,7 @@
  * the transport and applies remote changes (validated by applyChanges, so a bad change is dropped).
  * Gotcha: a bad remote change is ignored and reported through onError, the world is never half-written.
  */
-import type { StorageAdapter } from '@apds/core/storage';
+import type { StorageAdapter } from '@blue-design/core/storage';
 import type { ComponentMap, World } from './entity';
 import { type KeyValueStore, persistWorld } from './entity-store';
 import { applyChanges, type Change, recordChanges } from './entity-sync';

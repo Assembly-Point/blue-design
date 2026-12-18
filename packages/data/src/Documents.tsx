@@ -1,4 +1,4 @@
-import { Button } from '@apds/ui';
+import { Button } from '@blue-design/ui';
 import { Bold, Heading1, Heading2, Heading3, Italic } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { type DocumentState, readDocument, sanitizeHtml, writeDocument } from './document-model';
@@ -174,7 +174,7 @@ export function Documents({
         suppressContentEditableWarning
         onInput={onBodyInput}
         onBlur={flush}
-        className="min-h-48 rounded-apds border border-line bg-panel p-4 leading-relaxed outline-none focus-visible:border-acc empty:before:text-muted empty:before:content-[attr(data-placeholder)]"
+        className="min-h-48 rounded-blue-design border border-line bg-panel p-4 leading-relaxed outline-none focus-visible:border-acc empty:before:text-muted empty:before:content-[attr(data-placeholder)]"
       />
       <output aria-live="polite" className="text-xs text-muted">
         {dirtyView ? labels.saving : labels.saved}

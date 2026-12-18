@@ -1,7 +1,7 @@
 /**
  * Splash.tsx: the boot loader that covers the app while it starts, and only when starting is slow.
  *
- * Context: every APDS app shows a splash while it loads. A flash of a loader on a fast start looks
+ * Context: every Blue Design app shows a splash while it loads. A flash of a loader on a fast start looks
  * worse than none, so this one waits before it appears.
  * What it implements: Splash takes a `ready` flag from the app and shows a progress indicator after
  * delayMs (400 ms by default). It can be skipped, and it stays still when the person prefers reduced

@@ -1,8 +1,8 @@
 /**
  * index.ts: public entry point of the onboarding system (the first-run tour of an app)
  *
- * Context: a new person opening an APDS app should get a short, skippable tour that remembers where
- * they stopped, and that can be replayed from Settings. Apps import the tour from '@apds/systems' and
+ * Context: a new person opening a Blue Design app should get a short, skippable tour that remembers where
+ * they stopped, and that can be replayed from Settings. Apps import the tour from '@blue-design/systems' and
  * never from these files.
  * What it exposes: the step model (model), the tour screens (Onboarding and OnboardingFlow), the
  * first-run helpers for a cold start (coldStart), the saved progress (progress) and the step list

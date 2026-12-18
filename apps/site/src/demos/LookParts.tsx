@@ -7,10 +7,10 @@
  * twice would let the behaviour drift apart and make the comparison unfair.
  * What it does: LookMenu is a dropdown that closes on an outside click. LookModal is a dialog with a
  * prefix-styled look. LookSwitch is a toggle. Each takes a CSS prefix (p) so the look is set by the page.
- * Gotcha: the ApdsModal export is the real APDS dialog, placed beside the lookalike, so it must keep
+ * Gotcha: the BlueDesignModal export is the real Blue Design dialog, placed beside the lookalike, so it must keep
  * the same content as the lookalike modals.
  */
-import { Button, Dialog } from '@apds/ui';
+import { Button, Dialog } from '@blue-design/ui';
 import { Check, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useComparisonT } from './catalog.comparisons';
@@ -123,8 +123,8 @@ export function LookSwitch({ p, label }: { p: string; label: string }) {
   );
 }
 
-/** The real APDS dialog, same content as the lookalike modals. */
-export function ApdsModal() {
+/** The real Blue Design dialog, same content as the lookalike modals. */
+export function BlueDesignModal() {
   const t = useComparisonT();
   const [open, setOpen] = useState(false);
   return (

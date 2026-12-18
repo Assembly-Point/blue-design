@@ -12,7 +12,7 @@
  * JS loops (particles, three) call scaledDt(dt, element) once per frame.
  */
 
-import { localAdapter, registerKey } from '@apds/core/storage';
+import { localAdapter, registerKey } from '@blue-design/core/storage';
 
 export const TIMESCALE_KEY = 'apds:timescale';
 registerKey({

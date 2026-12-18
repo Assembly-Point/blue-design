@@ -10,7 +10,7 @@
  * Gotcha: restoring a version appends a new "restore" entry, so the restore itself is in the
  * history and can be undone.
  */
-import { localAdapter, type StorageAdapter } from '@apds/core/storage';
+import { localAdapter, type StorageAdapter } from '@blue-design/core/storage';
 
 export const HISTORY_KEY = 'apds:history:v1';
 export const HISTORY_TYPES = ['settings', 'content', 'restore'] as const;

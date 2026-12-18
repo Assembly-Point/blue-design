@@ -3,8 +3,8 @@
  * It lists the folder's children as cards, so every folder is a real page with its own URL.
  */
 
-import { useLocale } from '@apds/i18n';
-import type { SidePanelNode } from '@apds/ui';
+import { useLocale } from '@blue-design/i18n';
+import type { SidePanelNode } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
 import { useSiteT } from './i18n';
 import { navTree } from './nav';
@@ -32,7 +32,7 @@ export function SectionPage({ id }: { id: string }) {
           <Link
             key={c.id}
             to={c.href ?? '/'}
-            className="flex items-center gap-3 rounded-apds border border-line bg-panel p-[18px] font-semibold text-fg no-underline hover:border-acc"
+            className="flex items-center gap-3 rounded-blue-design border border-line bg-panel p-[18px] font-semibold text-fg no-underline hover:border-acc"
           >
             <span className="text-acc">{c.icon}</span>
             {c.label}

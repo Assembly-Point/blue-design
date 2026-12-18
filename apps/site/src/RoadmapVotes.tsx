@@ -7,7 +7,7 @@
  * once per item (useSetVote). Counts and errors are shown in the page's own language.
  * Gotcha: the one-vote-per-item rule is enforced on the server, not here. The page only shows what the server accepts.
  */
-import { cn } from '@apds/ui';
+import { cn } from '@blue-design/ui';
 import { AlertTriangle, ThumbsUp } from 'lucide-react';
 import { useSiteT } from './i18n';
 import { useSetVote, useVoteList } from './systemApi';

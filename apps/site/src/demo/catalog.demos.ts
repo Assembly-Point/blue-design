@@ -1,4 +1,4 @@
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 // Chrome of the demo screens (buttons, labels, headings, empty states). Sample data stays in code.
 export const messages = defineMessages(
@@ -199,7 +199,7 @@ export const messages = defineMessages(
     'Demo.Prompt.Answer.Label': 'Réponse : {answer}',
     'Demo.Settings.About.Site.Label': 'Site',
     'Demo.Settings.Shortcuts.Palette.Label': 'Palette de commandes',
-    'Demo.Store.Rollback.Title': 'Modification annulée',
+    'Demo.Store.Rollback.Title': 'Modification de l’élément annulée',
     'Demo.Issues.Title': 'Tickets',
     'Demo.Issues.Search.Label': 'Rechercher un ticket',
     'Demo.Issues.Search.Placeholder': 'Rechercher un ticket',
@@ -409,7 +409,7 @@ export const messages = defineMessages(
     'Demo.Prompt.Answer.Label': 'Answer: {answer}',
     'Demo.Settings.About.Site.Label': 'Site',
     'Demo.Settings.Shortcuts.Palette.Label': 'Command palette',
-    'Demo.Store.Rollback.Title': 'Change rolled back',
+    'Demo.Store.Rollback.Title': 'Item change rolled back',
     'Demo.Issues.Title': 'Issues',
     'Demo.Issues.Search.Label': 'Search an issue',
     'Demo.Issues.Search.Placeholder': 'Search an issue',

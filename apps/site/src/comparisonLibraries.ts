@@ -2,7 +2,7 @@
  * comparisonLibraries.ts: which design systems the Comparisons page shows, and how that choice is kept in the URL.
  *
  * Where it lives: apps/site/src, used by LibraryPicker.tsx and the Comparisons page.
- * Problem: the page compares APDS with four systems at once, which is more than a reader wants to scroll
+ * Problem: the page compares Blue Design with four systems at once, which is more than a reader wants to scroll
  * through. Alex wants to see all of them, or pick some, and a link must restore the same choice.
  * What it does: lists the libraries, reads the enabled ones from `?libs=` (absent means all on), and writes
  * the value back. All on means no parameter, so the plain URL stays clean.

@@ -1,4 +1,4 @@
-# @apds/adaptive
+# @blue-design/adaptive
 
 Adaptive performance: the app notices an underpowered device and switches to economy mode (battery with a leaf) on its own. It is always visible, always reversible, and the person's choice always wins.
 
@@ -12,8 +12,8 @@ Adaptive performance: the app notices an underpowered device and switches to eco
 ## Adopt it in 5 lines
 
 ```tsx
-import '@apds/adaptive/adaptive.css';
-import { EconomyButton, startAdaptive, usePerfProfile } from '@apds/adaptive';
+import '@blue-design/adaptive/adaptive.css';
+import { EconomyButton, startAdaptive, usePerfProfile } from '@blue-design/adaptive';
 
 startAdaptive(); // once, at boot: sets <html data-perf="full|balanced|economy">
 <EconomyButton />; // top bar icon; <AdaptivePerformancePanel /> for the Performance settings section
@@ -25,5 +25,5 @@ CSS does the rest in economy: no transitions, no looping motion, `--ap-backdrop-
 ## Pieces
 
 - `core` (no React): `recommend`, `collectSignals`, `AdaptiveController`, `perfProfile(mode)`, `toThreeQuality(mode)`, `toChartMotion`, `toPollInterval`. Every signal is a pure function over an injectable `Env`.
-- `@apds/three` follows the mode when quality is Auto (economy caps it at Low, Balanced at Medium; a weaker GPU still wins).
-- `controller.simulate(WEAK_DEVICE)` fakes a weak device (the demo uses it). `controller.setNotifier(toasts)` shows the Undo toast with `@apds/feedback`.
+- `@blue-design/three` follows the mode when quality is Auto (economy caps it at Low, Balanced at Medium; a weaker GPU still wins).
+- `controller.simulate(WEAK_DEVICE)` fakes a weak device (the demo uses it). `controller.setNotifier(toasts)` shows the Undo toast with `@blue-design/feedback`.

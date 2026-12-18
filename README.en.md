@@ -1,4 +1,4 @@
-# Assembly Point Design System (APDS)
+# Blue Design
 
 One reusable UI framework for every Assembly Point app: icons at the smallest scale, full rich UIs at the largest.
 Live, updated on every push: https://alderoberge.com/design

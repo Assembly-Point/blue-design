@@ -1,6 +1,6 @@
-import { announce, ConfirmSheet, ErrorBlock, Sheet } from '@apds/feedback';
-import { Tabs } from '@apds/shell';
-import { Button, Switch } from '@apds/ui';
+import { announce, ConfirmSheet, ErrorBlock, Sheet } from '@blue-design/feedback';
+import { Tabs } from '@blue-design/shell';
+import { Button, Switch } from '@blue-design/ui';
 import { AlertCircle, BarChart3, Bell, FileText, PanelRight, Trash2, Users } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { type ComparisonKey, useComparisonT } from './catalog.comparisons';
@@ -32,7 +32,7 @@ function SwitchDemo() {
       title={t('Site.Comparisons.Demo.Switch.Plain.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <div className="flex items-center gap-3">
           <Switch label={airplane} checked={a} onChange={setA} />
           <span>{airplane}</span>
@@ -72,7 +72,7 @@ function TabsDemo() {
       title={t('Site.Comparisons.Demo.Tabs.Plain.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <Tabs
           label={settings}
           active={a}
@@ -119,7 +119,7 @@ function ToastDemo() {
       title={t('Site.Comparisons.Demo.Toast.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <Button
           icon={<Bell className="size-4" />}
           onClick={() => announce({ level: 'success', title: created, body: when })}
@@ -163,7 +163,7 @@ function AlertDemo() {
       title={t('Site.Comparisons.Demo.Alert.Block.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={<ErrorBlock title={title} error={new Error(message)} onRetry={() => undefined} />}
+      blueDesign={<ErrorBlock title={title} error={new Error(message)} onRetry={() => undefined} />}
       other={
         <div className="sh-alert" role="alert">
           <AlertCircle className="size-4 shrink-0" aria-hidden />
@@ -188,7 +188,7 @@ function ConfirmDemo() {
       title={t('Site.Comparisons.Demo.Confirm.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <>
           <Button
             variant="danger"
@@ -260,7 +260,7 @@ function SheetDemo() {
       title={t('Site.Comparisons.Demo.Sheet.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <>
           <Button icon={<PanelRight className="size-4" />} onClick={() => setOpen(true)}>
             {edit}

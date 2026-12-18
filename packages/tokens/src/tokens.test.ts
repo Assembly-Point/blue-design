@@ -186,7 +186,7 @@ describe('scrollbar theming', () => {
   const skins = readFileSync(join(dir, 'skins.css'), 'utf8');
 
   it('draws the keyboard focus ring as an accent outline that economy mode cannot remove', () => {
-    const start = tokens.indexOf(':focus-visible:not(.apds-bare)');
+    const start = tokens.indexOf(':focus-visible:not(.blue-design-bare)');
     expect(start).toBeGreaterThan(-1);
     const rule = tokens.slice(start, tokens.indexOf('}', start));
     expect(rule).toContain('outline: 2px solid var(--ap-accent) !important');

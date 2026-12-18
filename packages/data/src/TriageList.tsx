@@ -75,7 +75,7 @@ const GRID_KEYS: readonly string[] = ['ArrowUp', 'ArrowDown', 'Home', 'End'];
 // Kept in a spread, as CardGrid does, so the ARIA roles stay on the listbox and its options.
 const LISTBOX = { role: 'listbox', 'aria-multiselectable': true } as const;
 const BUTTON =
-  'inline-flex items-center gap-1.5 rounded-apds-sm border border-line bg-bg px-2.5 py-1.5 text-sm text-fg hover:bg-fg/5 focus-visible:outline-2 focus-visible:outline-acc';
+  'inline-flex items-center gap-1.5 rounded-blue-design-sm border border-line bg-bg px-2.5 py-1.5 text-sm text-fg hover:bg-fg/5 focus-visible:outline-2 focus-visible:outline-acc';
 
 export function TriageList<T>(props: TriageListProps<T>) {
   const t = useDataT();
@@ -174,7 +174,7 @@ export function TriageList<T>(props: TriageListProps<T>) {
         {...LISTBOX}
         aria-label={t('Data.Triage.Label')}
         onKeyDown={onKeyDown}
-        className="m-0 list-none overflow-hidden rounded-apds border border-line bg-bg p-0"
+        className="m-0 list-none overflow-hidden rounded-blue-design border border-line bg-bg p-0"
       >
         {groups.map((group) => (
           <Fragment key={group.key}>

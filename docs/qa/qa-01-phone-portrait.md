@@ -7,7 +7,7 @@ Date: 2026-12-17.
 
 ## Bugs
 
-1. **Medium, 360x640, all wiki pages:** the hamburger "Menu" button overlaps the "APDS" logo. The "A" sits under the button edge.
+1. **Medium, 360x640, all wiki pages:** the hamburger "Menu" button overlaps the "Blue Design" logo. The "A" sits under the button edge.
    Steps: open https://alderoberge.com/design/philosophy at 360 wide. Look at the top-left.
    Expected: logo and menu button separated. Saw: logo touches/clipped by the 42px button.
 

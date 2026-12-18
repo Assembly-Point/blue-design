@@ -1,7 +1,7 @@
 /**
  * SheetTable.tsx: the spreadsheet look of a data table, with A1 cell references and a formula bar.
  *
- * Context: some users think in spreadsheets, so @apds/data offers this variant of the same table
+ * Context: some users think in spreadsheets, so @blue-design/data offers this variant of the same table
  * (see DataTable.tsx and use-data-table.ts) for lists that people want to calculate over.
  * What it implements: SheetTable shows the columns as letters and the rows as numbers, lets the
  * user select a cell and edit it in a formula bar, and scrolls through the rows with the same
@@ -76,7 +76,7 @@ export function SheetTable<T>(props: DataTableProps<T>) {
   return (
     <section aria-label={`${props.id} sheet`} className="text-fg">
       <TableToolbar table={table} count={rows.length} />
-      <div className="mb-2 flex items-center gap-2 rounded-apds-sm border border-line bg-panel px-2 py-1">
+      <div className="mb-2 flex items-center gap-2 rounded-blue-design-sm border border-line bg-panel px-2 py-1">
         <span className="w-12 text-center font-mono text-xs text-mute" aria-live="polite">
           {sel && selCol ? `${colLetter(sel.col)}${sel.row + 1}` : '--'}
         </span>

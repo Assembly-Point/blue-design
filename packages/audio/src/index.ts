@@ -1,5 +1,5 @@
 /**
- * index.ts: the public door of @apds/audio
+ * index.ts: the public door of @blue-design/audio
  * Apps import the audio system from this file, so it defines what the package promises to keep stable.
  * It re-exports the React-free core, the hooks, the mixer and the settings page, plus the French and English messages.
  * Anything not listed here is internal and may change without notice, so keep app code on these names.

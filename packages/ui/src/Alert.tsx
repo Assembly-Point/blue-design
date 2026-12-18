@@ -2,7 +2,7 @@
  * Alert.tsx: an inline message that stays on the page (a notice, a warning, an error, a success).
  *
  * Where it lives: packages/ui. Use it for a message that belongs to the content around it. For a
- * short message that disappears, use the toast in @apds/feedback. For a question that needs an
+ * short message that disappears, use the toast in @blue-design/feedback. For a question that needs an
  * answer, use Dialog.
  *
  * What it gives you: four tones (info, success, warning, danger), each with its own icon and
@@ -43,7 +43,7 @@ export function Alert({ tone = 'info', title, children, action, className }: Ale
       role={urgent ? 'alert' : 'status'}
       style={{ borderColor: color }}
       className={cn(
-        'flex items-start gap-3 rounded-apds-sm border-[length:var(--ap-border-width)] bg-panel p-3 text-sm text-fg',
+        'flex items-start gap-3 rounded-blue-design-sm border-[length:var(--ap-border-width)] bg-panel p-3 text-sm text-fg',
         className,
       )}
     >

@@ -1,7 +1,7 @@
 /**
  * ForceGraph.tsx: a network diagram of nodes and links that arranges itself, with a list fallback.
  *
- * Context: a chart of @apds/charts for relationships (who depends on what, linked pages, tags).
+ * Context: a chart of @blue-design/charts for relationships (who depends on what, linked pages, tags).
  * The layout is computed live by forceSim.ts, so the picture stays readable without hand placement.
  * What it implements: ForceGraph runs the simulation on each animation frame, lets the user drag a
  * node to pin it, and highlights a node's neighbours on hover or Enter. A toggle switches to a

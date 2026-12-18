@@ -7,7 +7,7 @@
  * a confirm popup before the current graph is replaced); Edit: undo, redo, select all, duplicate,
  * delete. New and Import replace the graph through onReplace, which the editor records in history.
  */
-import { Dialog } from '@apds/ui';
+import { Dialog } from '@blue-design/ui';
 import {
   CheckSquare,
   Copy,

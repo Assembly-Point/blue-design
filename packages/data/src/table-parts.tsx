@@ -2,7 +2,7 @@
  * table-parts.tsx: the small building blocks shared by every data table and view.
  *
  * Context: DataTable, CardGrid and SheetTable are assembled from the same pieces, so the buttons,
- * headers and cells look and behave the same in every table of an APDS app.
+ * headers and cells look and behave the same in every table of a Blue Design app.
  * What it implements: SortHeader (a sortable column header with aria-sort and keyboard focus),
  * IconButton (an icon-only button), SearchBox, a ColumnMenu to show, hide and reorder columns,
  * GroupToggle (open or close a group), EditableCell (click to edit a value in place), and cellContent
@@ -83,7 +83,7 @@ export function SortHeader<T>({
           type="button"
           onClick={() => onSort(col.id)}
           className={cx(
-            'inline-flex w-full cursor-pointer items-center justify-between gap-1 rounded-apds-sm text-left',
+            'inline-flex w-full cursor-pointer items-center justify-between gap-1 rounded-blue-design-sm text-left',
             'hover:text-acc focus-visible:outline-2 focus-visible:outline-acc',
             active ? 'text-acc' : 'text-fg',
           )}
@@ -132,7 +132,7 @@ export function IconButton({
       disabled={disabled}
       onClick={onClick}
       className={cx(
-        'inline-flex size-8 cursor-pointer items-center justify-center rounded-apds-sm border border-line',
+        'inline-flex size-8 cursor-pointer items-center justify-center rounded-blue-design-sm border border-line',
         'text-fg transition-colors hover:border-acc hover:text-acc focus-visible:outline-2 focus-visible:outline-acc',
         'disabled:cursor-not-allowed disabled:opacity-40',
         pressed && 'border-acc text-acc',
@@ -146,7 +146,7 @@ export function IconButton({
 export function SearchBox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const t = useDataT();
   return (
-    <label className="flex min-w-0 flex-1 items-center gap-2 rounded-apds-sm border border-line bg-bg px-2.5 focus-within:border-acc">
+    <label className="flex min-w-0 flex-1 items-center gap-2 rounded-blue-design-sm border border-line bg-bg px-2.5 focus-within:border-acc">
       <Search className="size-4 shrink-0 text-mute" aria-hidden />
       <input
         type="search"
@@ -183,7 +183,7 @@ export function ColumnMenu<T>({ table }: { table: DataTableState<T> }) {
         <fieldset
           aria-label={t('Data.Table.Columns.Label')}
           onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
-          className="absolute right-0 z-20 m-0 mt-1 w-56 rounded-apds border border-line bg-panel p-2 shadow-lg"
+          className="absolute right-0 z-20 m-0 mt-1 w-56 rounded-blue-design border border-line bg-panel p-2 shadow-lg"
         >
           {table.ordered.map((c, i) => {
             const hidden = table.prefs.hidden.includes(c.id);
@@ -217,7 +217,7 @@ export function ColumnMenu<T>({ table }: { table: DataTableState<T> }) {
           <button
             type="button"
             onClick={table.resetPrefs}
-            className="mt-1 inline-flex w-full cursor-pointer items-center gap-2 rounded-apds-sm px-2 py-1.5 text-sm text-mute hover:text-acc"
+            className="mt-1 inline-flex w-full cursor-pointer items-center gap-2 rounded-blue-design-sm px-2 py-1.5 text-sm text-mute hover:text-acc"
           >
             <RotateCcw className="size-4" aria-hidden /> Reset layout
           </button>
@@ -286,7 +286,7 @@ export function EditableCell({
           if (e.key === 'Enter') done(true);
           if (e.key === 'Escape') done(false);
         }}
-        className="w-full rounded-apds-sm border border-acc bg-bg px-1.5 py-0.5 text-sm text-fg outline-none"
+        className="w-full rounded-blue-design-sm border border-acc bg-bg px-1.5 py-0.5 text-sm text-fg outline-none"
       />
     );
   }
@@ -311,7 +311,7 @@ export function EditableCell({
           setEditing(true);
         }
       }}
-      className="block min-h-5 w-full cursor-text rounded-apds-sm border-0 bg-transparent p-0 text-left text-inherit focus-visible:outline-2 focus-visible:outline-acc"
+      className="block min-h-5 w-full cursor-text rounded-blue-design-sm border-0 bg-transparent p-0 text-left text-inherit focus-visible:outline-2 focus-visible:outline-acc"
     >
       {display}
     </button>

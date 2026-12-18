@@ -5,9 +5,9 @@
  * Gotcha: rules are read fresh on every event, so edits in the editor (or in another tab) apply
  * without a restart.
  */
-import { registry } from '@apds/commands';
-import { watchKey } from '@apds/core/storage';
-import { notifications, toasts } from '@apds/feedback';
+import { registry } from '@blue-design/commands';
+import { watchKey } from '@blue-design/core/storage';
+import { notifications, toasts } from '@blue-design/feedback';
 import { createRunner, type Runner } from './runner';
 import { appendLogEntry, readRules } from './store';
 

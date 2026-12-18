@@ -1,10 +1,10 @@
 /**
  * catalog.ts: the French and English strings of the 3D package (viewport, quality panel, scene, demos)
  *
- * Context: declared with defineMessages from @apds/i18n and registered for the parity test.
+ * Context: declared with defineMessages from @blue-design/i18n and registered for the parity test.
  * Components read text with useT(); the quality tier names are looked up through TIER_KEY.
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const threeMessages = registerCatalog(
   'three',

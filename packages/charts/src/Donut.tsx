@@ -1,7 +1,7 @@
 /**
  * Donut.tsx: a ring chart that shows parts of a whole, with the total in the centre.
  *
- * Context: one of the charts of @apds/charts, wrapped in ChartShell (title, legend, table twin).
+ * Context: one of the charts of @blue-design/charts, wrapped in ChartShell (title, legend, table twin).
  * Use it for shares such as "where the time went"; for trends use XYChart, for comparisons BarChart.
  * What it implements: Donut draws one SVG arc per value, coloured by series slot, and shows the
  * slice under the pointer or focus in the centre. The half option draws a gauge-style semicircle

@@ -1,5 +1,5 @@
 /**
- * main.tsx: the entry point of the APDS Builder, the first file the browser runs.
+ * main.tsx: the entry point of the Blue Design Builder, the first file the browser runs.
  *
  * Where it lives: apps/builder/src. Vite loads it from index.html, and it mounts <App /> at /design/builder/.
  * Problem: the builder needs to start in the right order: adaptive performance first, then the
@@ -11,11 +11,11 @@
  * Gotcha: the import order is intentional. Keep registerElements and discoverPackages before the
  * render, and keep the CSS imports at the top so styles load before the first paint.
  */
-import '@apds/adaptive/adaptive.css';
-import { connectAdaptiveToFeedback, startAdaptive } from '@apds/adaptive';
-import { ToastHost } from '@apds/feedback';
-import { I18nProvider } from '@apds/i18n';
-import { BlueLightFilter } from '@apds/tokens';
+import '@blue-design/adaptive/adaptive.css';
+import { connectAdaptiveToFeedback, startAdaptive } from '@blue-design/adaptive';
+import { ToastHost } from '@blue-design/feedback';
+import { I18nProvider } from '@blue-design/i18n';
+import { BlueLightFilter } from '@blue-design/tokens';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';

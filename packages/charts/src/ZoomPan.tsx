@@ -1,7 +1,7 @@
 /**
  * ZoomPan.tsx: a wrapper that adds zoom and pan gestures to any chart or graph.
  *
- * Context: the charts and the node editor of @apds/charts need the same gestures, so they share
+ * Context: the charts and the node editor of @blue-design/charts need the same gestures, so they share
  * this one wrapper instead of each handling wheel, pinch, drag and keys on its own.
  * What it implements: ZoomPan listens for Ctrl or Cmd plus the wheel and for pinch to zoom, drags
  * to pan, and keys (plus, minus, arrows, zero) when focused. It reports the change through the

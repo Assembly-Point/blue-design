@@ -1,5 +1,5 @@
 /**
- * vite.config.ts: build and dev-server settings for the APDS wiki (the site at /design).
+ * vite.config.ts: build and dev-server settings for the Blue Design wiki (the site at /design).
  *
  * Where it lives: apps/site, next to package.json. It is built first, and the other apps add their
  * own output after it, so this file decides what lands in dist/design.
@@ -11,9 +11,9 @@
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { firstPaint } from '@apds/tokens/first-paint';
-import { buildDefines } from '@apds/ui/build-info';
-import { stableMode } from '@apds/ui/stable-mode';
+import { firstPaint } from '@blue-design/tokens/first-paint';
+import { buildDefines } from '@blue-design/ui/build-info';
+import { stableMode } from '@blue-design/ui/stable-mode';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
@@ -29,7 +29,7 @@ const roadmap = (): Plugin => ({
   },
 });
 
-// components.json is generated from @apds/specs; dev serves the same manifest the build writes.
+// components.json is generated from @blue-design/specs; dev serves the same manifest the build writes.
 const components = (): Plugin => ({
   name: 'apds-components-dev',
   configureServer(server) {

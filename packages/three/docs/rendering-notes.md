@@ -24,7 +24,7 @@ Read from the real code on 2026-12-17 (read only). Paths are relative to `Docume
 
 - Pure `suggestions(sample)` ranks fixes by milliseconds saved; `PerfAdvisor` only speaks after the page is slow for `SUSTAIN_MS` (4000, frame over 24 ms), at most once per `GAP_MS` (45000). Fixes marked `auto` are applied by the app, which then shows a toast with Undo.
 
-## What APDS adds on top (nobody else has it)
+## What Blue Design adds on top (nobody else has it)
 
 - Ambient occlusion and SMAA need a post-processing chain; we use the `three/examples/jsm/postprocessing` passes that ship with three (`GTAOPass`, `SMAAPass`, `UnrealBloomPass`, `OutputPass`), so no new dependency. Neither Cards nor Hexalt ships a library for it.
 - Tone mapping (ACES) and sRGB output are set explicitly per scene.

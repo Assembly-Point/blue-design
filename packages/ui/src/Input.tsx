@@ -2,7 +2,7 @@
  * Input.tsx: the shared text field, with a floating label, an icon, an error line and
  * an optional outline.
  *
- * Where it lives: packages/ui, the form control every app imports from @apds/ui so that
+ * Where it lives: packages/ui, the form control every app imports from @blue-design/ui so that
  * all forms look and behave the same in light and dark mode.
  *
  * What it gives you: a required label (shown above or inside the field), an optional icon
@@ -43,7 +43,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <Outline active={outline} getLevel={getLevel}>
         <div
           className={cn(
-            'apds-field relative flex items-center gap-2 rounded-apds-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
+            'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
             error ? 'border-bad' : 'border-line hover:border-mute',
           )}
         >

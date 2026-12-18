@@ -1,4 +1,4 @@
-import { type AudioEngine, wavDataUrl } from '@apds/audio/core';
+import { type AudioEngine, wavDataUrl } from '@blue-design/audio/core';
 
 const RATE = 22050;
 

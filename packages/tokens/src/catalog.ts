@@ -1,10 +1,10 @@
 /**
  * catalog.ts: the French and English strings of the tokens package (theme picker and showcase)
  *
- * Context: every package declares its strings with defineMessages from @apds/i18n and registers
+ * Context: every package declares its strings with defineMessages from @blue-design/i18n and registers
  * them, so one parity test covers them all. The locale comes from the app's I18nProvider.
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const tokensMessages = registerCatalog(
   'tokens',

@@ -1,7 +1,7 @@
 /**
  * GraphicsQuality.tsx: the settings panel where a user chooses how heavy 3D and canvas graphics are.
  *
- * Context: the graphics quality control of @apds/charts. An app mounts it wherever people should
+ * Context: the graphics quality control of @blue-design/charts. An app mounts it wherever people should
  * choose how heavy the 3D or canvas drawing is. Auto picks a tier for the device; the user can
  * override any single value.
  * What it implements: GraphicsQuality shows a preset selector (auto, low, medium, high) and one

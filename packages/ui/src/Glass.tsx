@@ -4,7 +4,7 @@
  * Where it lives: packages/ui, one of the visual building blocks every app shares. Use it
  * for panels and cards that should look like frosted glass over the page behind them.
  *
- * What it gives you: a plain div that takes the apds-glass class (blur, a bright rim and a
+ * What it gives you: a plain div that takes the blue-design-glass class (blur, a bright rim and a
  * specular highlight, all defined in the theme CSS). On every pointer move it writes the
  * pointer position into the --mx and --my CSS variables, so the highlight follows the cursor.
  *
@@ -23,7 +23,7 @@ export function Glass({
 }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('apds-glass', className)}
+      className={cn('blue-design-glass', className)}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);

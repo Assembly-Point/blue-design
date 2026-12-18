@@ -1,2 +1,2 @@
-declare module '@apds/ui/build-info';
-declare module '@apds/ui/stable-mode';
+declare module '@blue-design/ui/build-info';
+declare module '@blue-design/ui/stable-mode';

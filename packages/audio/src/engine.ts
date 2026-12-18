@@ -8,7 +8,7 @@
  * Create one engine per app (getAudio in hooks.ts does it) because each one holds an audio context that browsers limit.
  */
 
-import { localAdapter } from '@apds/core/storage';
+import { localAdapter } from '@blue-design/core/storage';
 import { BeatClock } from './clock';
 import { type DomOptions, installDom } from './dom';
 import {

@@ -12,7 +12,7 @@ export const particleQualityFor = (mode: PerfMode): number => PARTICLE_QUALITY[m
 
 /**
  * Keeps the particle engine's quality in step with the adaptive mode.
- * Pass `setParticleQuality` from @apds/ui (no package dependency needed). Returns a disconnect function.
+ * Pass `setParticleQuality` from @blue-design/ui (no package dependency needed). Returns a disconnect function.
  */
 export function connectAdaptiveToParticles(setQuality: (scale: number) => void): () => void {
   const apply = () => setQuality(particleQualityFor(getPerfMode()));

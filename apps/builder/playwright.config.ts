@@ -1,5 +1,5 @@
 /**
- * playwright.config.ts: how the end-to-end tests for the APDS Builder run in a real browser.
+ * playwright.config.ts: how the end-to-end tests for the Blue Design Builder run in a real browser.
  *
  * Where it lives: apps/builder, next to vite.config.ts. Tests live in e2e/.
  * Problem: the builder's most important flows (drag a block onto the page, export it) must keep

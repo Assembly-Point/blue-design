@@ -1,8 +1,8 @@
-import { type Column, SheetTable } from '@apds/data';
+import { type Column, SheetTable } from '@blue-design/data';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
-// Sheets-like demo: the SheetTable from @apds/data (A1 grid, formula bar, = formulas).
+// Sheets-like demo: the SheetTable from @blue-design/data (A1 grid, formula bar, = formulas).
 // Edits stay in this page's memory only; reloading restores the sample data.
 
 interface Line {

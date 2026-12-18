@@ -1,5 +1,5 @@
 {
-  "name": "@apds/ui",
+  "name": "@blue-design/ui",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -17,12 +17,12 @@
     "./responsive.css": "./src/responsive.css"
   },
   "dependencies": {
-    "@apds/core": "*",
-    "@apds/tokens": "*",
+    "@blue-design/core": "*",
+    "@blue-design/tokens": "*",
     "@fontsource-variable/lexend": "^5.3.1",
     "lucide-react": "^1.94.0",
     "zustand": "^5.1.0",
-    "@apds/i18n": "*"
+    "@blue-design/i18n": "*"
   },
   "peerDependencies": {
     "react": "*",

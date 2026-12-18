@@ -1,13 +1,18 @@
 /**
  * items.ts: the example CRUD routes for the items table
  * This is the starter API that every new app copies: list, create, read, update and delete items.
- * Each route validates its input with Zod schemas from @apds/core, so bad requests are rejected before touching the database.
+ * Each route validates its input with Zod schemas from @blue-design/core, so bad requests are rejected before touching the database.
  * Every change bumps the rev column, so clients can detect stale data and reconcile after an offline edit.
  * The routes use Drizzle on the D1 binding, and the id parameter is limited to 64 characters.
  * They are a reference, so keep the style here when adding the next resource.
  */
 
-import { CreateItemSchema, ErrorSchema, ItemSchema, UpdateItemSchema } from '@apds/core/schemas';
+import {
+  CreateItemSchema,
+  ErrorSchema,
+  ItemSchema,
+  UpdateItemSchema,
+} from '@blue-design/core/schemas';
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
 import { eq, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/d1';

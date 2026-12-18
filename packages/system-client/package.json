@@ -1,5 +1,5 @@
 {
-  "name": "@apds/system-client",
+  "name": "@blue-design/system-client",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@apds/core": "*",
+    "@blue-design/core": "*",
     "@tanstack/react-query": "^5.108.8"
   },
   "peerDependencies": {

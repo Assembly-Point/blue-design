@@ -1,8 +1,8 @@
 /**
- * index.ts: public entry point of @apds/charts, the chart and graph kit every APDS app reuses.
+ * index.ts: public entry point of @blue-design/charts, the chart and graph kit every Blue Design app reuses.
  *
- * Context: packages/charts is one reusable package of the APDS monorepo. Apps import from
- * '@apds/charts' and do not reach into src/ files, so this barrel is the contract they see.
+ * Context: packages/charts is one reusable package of the Blue Design monorepo. Apps import from
+ * '@blue-design/charts' and do not reach into src/ files, so this barrel is the contract they see.
  * What it exports: SVG charts (XYChart, BarChart, Donut, Heatmap, Map2D, StatTile, Sparkline),
  * the NodeEditor and ForceGraph, the PerfPanel with graphics quality tuning, and the pure models
  * (scale, sort, zoom, graph, perf, quality) that are tested without a DOM.

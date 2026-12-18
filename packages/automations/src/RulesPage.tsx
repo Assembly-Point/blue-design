@@ -3,9 +3,9 @@
  * "New rule" dialog that picks the trigger and the action, and the run log.
  * Actions only offer commands from the palette registry, so a rule can never name a missing command.
  */
-import { registry } from '@apds/commands';
-import { toasts } from '@apds/feedback';
-import { Button, Dialog, Switch } from '@apds/ui';
+import { registry } from '@blue-design/commands';
+import { toasts } from '@blue-design/feedback';
+import { Button, Dialog, Switch } from '@blue-design/ui';
 import { useState, useSyncExternalStore } from 'react';
 import { type AutoLang, t } from './i18n';
 import { type Action, type LogEntry, parseRule, type Rule, type Trigger } from './model';

@@ -1,4 +1,4 @@
-# @apds/i18n
+# @blue-design/i18n
 
 UI translation: typed catalogs (French first, then English), plurals, variables, Quebec French typography and a language switcher. Français : [README.md](./README.md).
 
@@ -9,7 +9,7 @@ UI translation: typed catalogs (French first, then English), plurals, variables,
 3. **Declare once, French first**:
 
 ```ts
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const messages = defineMessages(
   {

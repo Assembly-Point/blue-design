@@ -8,7 +8,7 @@
  * Gotcha: the graph is built directly, not with connect(), so the bad wire survives on purpose.
  * Labels are catalog keys: pass a translator in and the sample follows the language.
  */
-import type { Graph } from '@apds/charts';
+import type { Graph } from '@blue-design/charts';
 
 export type SampleLabel = (key: SampleKey) => string;
 

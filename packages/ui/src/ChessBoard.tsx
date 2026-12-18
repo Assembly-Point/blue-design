@@ -117,7 +117,7 @@ export function ChessBoard({ fen, lastMove, flipped = false, label, className }:
       aria-label={label ?? t('Ui.Chess.Board.Label')}
       onKeyDown={onKeyDown}
       className={cn(
-        'grid aspect-square w-full max-w-[36rem] grid-rows-[repeat(8,minmax(0,1fr))] overflow-hidden rounded-apds-sm border-[length:var(--ap-border-width)] border-[color:var(--ap-border-strong)]',
+        'grid aspect-square w-full max-w-[36rem] grid-rows-[repeat(8,minmax(0,1fr))] overflow-hidden rounded-blue-design-sm border-[length:var(--ap-border-width)] border-[color:var(--ap-border-strong)]',
         className,
       )}
     >

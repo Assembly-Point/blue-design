@@ -1,9 +1,9 @@
 /**
- * index.ts: public entry point of @apds/shell, the app chrome every APDS app reuses.
+ * index.ts: public entry point of @blue-design/shell, the app chrome every Blue Design app reuses.
  *
  * Context: packages/shell is the set of screens and pieces around the content of an app: the layout,
  * the navigation, Settings, About, the mixer, the update banners, the debug log and the security
- * panel. Apps import from '@apds/shell' and do not reach into src/ files, so this barrel is the contract.
+ * panel. Apps import from '@blue-design/shell' and do not reach into src/ files, so this barrel is the contract.
  * What it exports: the layout (AppShell, Widget), the navigation (MobileNav, Tabs, DockTabs), Settings,
  * About and its credits and licences, the mixer, the update and build status pieces, the debug log,
  * the data export and delete dialogs, the message table, and the storage and flag helpers.

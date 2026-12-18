@@ -1,7 +1,7 @@
 /**
  * MapShell.tsx: the interactive map view: layers by category, a selected event, previous and next
  *
- * Context: some APDS apps show places on a map (events, sites, routes). This is the map screen they
+ * Context: some Blue Design apps show places on a map (events, sites, routes). This is the map screen they
  * share: a basemap, one layer per category that can be switched on and off, and a card for the chosen
  * event with previous and next buttons. The map engine (MapLibre) is loaded here, and the decisions
  * (what to draw, what changed, which event is on top) come from model.ts, so they can be tested alone.
@@ -12,7 +12,7 @@
  * comes from mapMessages in French and English.
  * Gotcha: MapLibre needs a browser, so this file must not render during server rendering.
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 import { ChevronLeft, ChevronRight, Layers, MapPin, X } from 'lucide-react';
 import type maplibregl from 'maplibre-gl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';

@@ -85,7 +85,7 @@ export function Hierarchy({
       </header>
 
       <div className="px-3 pb-2">
-        <label className="flex items-center gap-2 rounded-apds-sm border border-line bg-bg px-2.5 focus-within:border-acc">
+        <label className="flex items-center gap-2 rounded-blue-design-sm border border-line bg-bg px-2.5 focus-within:border-acc">
           <Search aria-hidden size={14} className="shrink-0 text-mute" />
           <input
             type="search"
@@ -100,7 +100,7 @@ export function Hierarchy({
               type="button"
               onClick={() => setQuery('')}
               aria-label={t('Data.Hierarchy.Clear.Label')}
-              className="grid size-6 cursor-pointer place-items-center rounded-apds-sm border-0 bg-transparent text-mute hover:text-acc"
+              className="grid size-6 cursor-pointer place-items-center rounded-blue-design-sm border-0 bg-transparent text-mute hover:text-acc"
             >
               <X aria-hidden size={14} />
             </button>
@@ -134,7 +134,7 @@ export function Hierarchy({
               tabIndex={-1}
               onClick={() => onSelect(row.id)}
               className={cx(
-                'relative flex w-full cursor-pointer items-center gap-2.5 rounded-apds-sm border-0 px-2 py-1.5 text-left text-sm transition-colors',
+                'relative flex w-full cursor-pointer items-center gap-2.5 rounded-blue-design-sm border-0 px-2 py-1.5 text-left text-sm transition-colors',
                 selected ? 'bg-acc/15 text-fg' : 'bg-transparent text-fg hover:bg-fg/5',
               )}
             >
@@ -146,7 +146,7 @@ export function Hierarchy({
               )}
               <span
                 aria-hidden
-                className="grid size-7 shrink-0 place-items-center rounded-apds-sm"
+                className="grid size-7 shrink-0 place-items-center rounded-blue-design-sm"
                 style={{
                   color: row.tone ?? 'var(--ap-text-muted)',
                   background: `color-mix(in srgb, ${row.tone ?? 'var(--ap-text-muted)'} 18%, transparent)`,

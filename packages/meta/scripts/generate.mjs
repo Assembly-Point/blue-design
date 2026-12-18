@@ -34,24 +34,24 @@ const { darkSkin } = await vite.ssrLoadModule('/packages/meta/src/card.ts');
 
 const pages = {
   home: {
-    title: 'Assembly Point Design System',
+    title: 'Blue Design',
     subtitle: 'One kit for every app: components, tokens, wiki and a drag and drop builder.',
-    app: 'APDS',
+    app: 'Blue Design',
   },
   demo: {
-    title: 'APDS Demo',
+    title: 'Blue Design Demo',
     subtitle: 'Every component and system in one live test bed.',
-    app: 'APDS',
+    app: 'Blue Design',
   },
   wiki: {
-    title: 'APDS Wiki',
+    title: 'Blue Design Wiki',
     subtitle: 'Elements, components and themes.',
-    app: 'APDS',
+    app: 'Blue Design',
   },
   builder: {
-    title: 'APDS Builder',
-    subtitle: 'Compose pages from APDS components, then export clean standalone HTML.',
-    app: 'APDS',
+    title: 'Blue Design Builder',
+    subtitle: 'Compose pages from Blue Design components, then export clean standalone HTML.',
+    app: 'Blue Design',
   },
 };
 const out = new URL('../../../apps/site/public/og/', import.meta.url);
