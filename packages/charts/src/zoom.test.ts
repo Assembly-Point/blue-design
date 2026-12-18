@@ -37,6 +37,7 @@ describe('input rules', () => {
   it('plain wheel does not zoom, ctrl does', () => {
     expect(wheelZooms({ ctrlKey: false, metaKey: false })).toBe(false);
     expect(wheelZooms({ ctrlKey: true, metaKey: false })).toBe(true);
+    expect(wheelZooms({ ctrlKey: false, metaKey: false }, true)).toBe(true);
     expect(wheelFactor(-100)).toBeGreaterThan(1);
     expect(wheelFactor(100)).toBeLessThan(1);
   });

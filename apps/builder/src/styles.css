@@ -641,6 +641,47 @@ kbd {
 .ab-icon-btn:active {
   background: color-mix(in srgb, currentColor 28%, transparent);
 }
+.ab-app .ab-templates-dialog {
+  color: var(--ap-fg, #e6edf3);
+  background: var(--ap-panel, #151b23);
+  border: 1px solid var(--ap-line, #262e38);
+}
+.ab-app .ab-templates-dialog h2 {
+  color: inherit;
+}
+.ab-templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ab-template {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  width: 100%;
+  padding: 16px;
+  font: inherit;
+  text-align: start;
+  color: var(--ap-fg, #e6edf3);
+  background: var(--ap-bg, #0d1117);
+  border: 1px solid var(--ap-line, #262e38);
+  border-radius: var(--ap-radius, 10px);
+  cursor: pointer;
+}
+.ab-template:hover,
+.ab-template:focus-visible {
+  border-color: var(--ap-acc, #2f81f7);
+}
+.ab-template:active {
+  background: color-mix(in srgb, var(--ap-acc, #2f81f7) 20%, var(--ap-bg, #0d1117));
+}
+.ab-template span {
+  color: var(--ap-mute, #8b949e);
+  font-size: 13px;
+}
 .ab-menu button:active:not(:disabled) {
   filter: brightness(0.85);
 }

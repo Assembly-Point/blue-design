@@ -105,7 +105,7 @@ export function SensorsInput() {
             ) : (
               <div
                 aria-hidden
-                className="size-28 rounded-blue-design border-2 border-accent-solid bg-accent-soft transition-transform duration-100"
+                className="size-28 rounded-blue-design border-2 border-acc-solid bg-acc/20 transition-transform duration-100"
                 style={{
                   transform: `perspective(400px) rotateX(${Math.max(-60, Math.min(60, pitch - 90)) * -0.5}deg) rotateY(${Math.max(-60, Math.min(60, tilt)) * 0.5}deg)`,
                 }}
