@@ -12,9 +12,14 @@ import { InputsPage, Readout, Stage } from './shared';
 
 const letters = (s: string) => s.split('').map((c) => `Key${c}`);
 
+// Every key a full keyboard has, so a press always lights something. The navigation
+// cluster and the function row are drawn in the same rows as the main block.
+const FUNCTION_KEYS = Array.from({ length: 12 }, (_, i) => `F${i + 1}`);
+
 const ROWS: string[][] = [
+  ['Escape', ...FUNCTION_KEYS],
   [
-    'Escape',
+    'Backquote',
     'Digit1',
     'Digit2',
     'Digit3',
@@ -28,15 +33,30 @@ const ROWS: string[][] = [
     'Minus',
     'Equal',
     'Backspace',
+    'Insert',
+    'Home',
+    'PageUp',
   ],
-  ['Tab', ...letters('QWERTYUIOP'), 'BracketLeft', 'BracketRight', 'Backslash'],
+  [
+    'Tab',
+    ...letters('QWERTYUIOP'),
+    'BracketLeft',
+    'BracketRight',
+    'Backslash',
+    'Delete',
+    'End',
+    'PageDown',
+  ],
   ['CapsLock', ...letters('ASDFGHJKL'), 'Semicolon', 'Quote', 'Enter'],
   ['ShiftLeft', ...letters('ZXCVBNM'), 'Comma', 'Period', 'Slash', 'ShiftRight'],
   [
     'ControlLeft',
+    'MetaLeft',
     'AltLeft',
     'Space',
     'AltRight',
+    'MetaRight',
+    'ContextMenu',
     'ControlRight',
     'ArrowLeft',
     'ArrowUp',
@@ -72,6 +92,14 @@ const LABEL: Record<string, string> = {
   Comma: ',',
   Period: '.',
   Slash: '/',
+  Backquote: '`',
+  Insert: 'Ins',
+  Delete: 'Del',
+  PageUp: 'PgUp',
+  PageDown: 'PgDn',
+  MetaLeft: 'Win',
+  MetaRight: 'Win',
+  ContextMenu: 'Menu',
 };
 const WIDTH: Record<string, number> = {
   Backspace: 2,
@@ -149,7 +177,7 @@ export function KeyboardInput() {
                     data-held={on ? 'true' : undefined}
                     style={{ flex: WIDTH[code] ?? 1 }}
                     className={`flex h-9 min-w-0 items-center justify-center rounded-blue-design-sm border border-line px-1 text-xs font-semibold transition-colors ${
-                      on ? 'bg-accent-solid text-accent-text' : 'bg-surface'
+                      on ? 'bg-acc-solid text-acc-fg' : 'bg-panel'
                     }`}
                   >
                     <span className="truncate">{labelOf(code, t('Inputs.Keyboard.Space'))}</span>
