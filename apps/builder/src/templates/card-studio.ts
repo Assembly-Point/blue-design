@@ -133,7 +133,7 @@ export function cardStudioTemplate(t: Translate): Project {
       ]),
       makeNode('image', {
         alt: t('Builder.Templates.CardStudio.Name'),
-        width: 480,
+        width: 320,
         radius: 8,
         fit: 'contain',
       }),
@@ -156,7 +156,7 @@ export function cardStudioTemplate(t: Translate): Project {
     ]),
   ]);
 
-  const body = stack({ direction: 'row', align: 'flex-start', gap: 24, padding: 24, wrap: true }, [
+  const body = stack({ direction: 'row', align: 'flex-start', gap: 16, padding: 16, wrap: true }, [
     templates,
     preview,
     design,
