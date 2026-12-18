@@ -109,6 +109,7 @@ export function NodeEditor({
   onHistoryChange,
   restore,
   focus,
+  command,
   status,
   inspector = false,
   onRun,
@@ -145,6 +146,8 @@ export function NodeEditor({
   restore?: { index: number; nonce: number };
   /** Select the node `id` and centre it. A new `nonce` applies it again (the problems list uses this). */
   focus?: { id: string; nonce: number };
+  /** Run an editor action from outside (the assistant's undo and tidy). A new `nonce` runs it once. */
+  command?: { kind: 'tidy' | 'undo'; nonce: number };
 }) {
   const t = useT();
   const [hist, setHist] = useState(() => history(initial));
@@ -331,6 +334,16 @@ export function NodeEditor({
     change(next);
     setView(fitView(next.nodes, size.width, height));
   };
+
+  // Commands from the app run once per nonce, through the latest handlers (kept in a ref).
+  const appliedCommand = useRef(0);
+  const commandHandlers = useRef({ undo: doUndo, tidy: doLayout });
+  commandHandlers.current = { undo: doUndo, tidy: doLayout };
+  useEffect(() => {
+    if (!command || command.nonce === appliedCommand.current) return;
+    appliedCommand.current = command.nonce;
+    commandHandlers.current[command.kind]();
+  }, [command]);
 
   const live = drag ? drag.g0 : g;
   const nodes = drag

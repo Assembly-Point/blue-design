@@ -1,4 +1,6 @@
 import {
+  type AssistantAction,
+  type AssistantChip,
   createWorkflowStore,
   type Graph,
   type GraphWorkflow,
@@ -16,7 +18,7 @@ import {
 } from '@blue-design/charts';
 import { registerKey } from '@blue-design/core/storage';
 import { SplitPane } from '@blue-design/ui';
-import { AlertTriangle, History } from 'lucide-react';
+import { AlertTriangle, History, Play, Sparkles, Undo2 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { Ds } from '../farm/xray';
 import {
@@ -125,6 +127,39 @@ export function GraphDemo() {
     [stress, t],
   );
   const markRun = () => setRan(true);
+  const [command, setCommand] = useState<{ kind: 'tidy' | 'undo'; nonce: number }>();
+  /** Runs what the assistant was asked for, through the same paths the menus and tabs use. */
+  const runAction = (action: AssistantAction) => {
+    // Problems select the first node with a problem; the tab stays, so the reply stays in view.
+    if (action === 'problems') {
+      const first = issues.find((i) => i.node)?.node;
+      if (first) setFocus((f) => ({ id: first, nonce: (f?.nonce ?? 0) + 1 }));
+    } else if (action === 'history') changeDock('history');
+    else if (action === 'run') markRun();
+    else setCommand((c) => ({ kind: action, nonce: (c?.nonce ?? 0) + 1 }));
+  };
+  const assistantChips: AssistantChip[] = [
+    {
+      id: 'problems',
+      icon: AlertTriangle,
+      labelKey: 'Charts.NodeEditor.Assistant.Chip.Problems',
+      action: 'problems',
+    },
+    {
+      id: 'tidy',
+      icon: Sparkles,
+      labelKey: 'Charts.NodeEditor.Assistant.Chip.Tidy',
+      action: 'tidy',
+    },
+    { id: 'run', icon: Play, labelKey: 'Charts.NodeEditor.Assistant.Chip.Run', action: 'run' },
+    { id: 'undo', icon: Undo2, labelKey: 'Charts.NodeEditor.Assistant.Chip.Undo', action: 'undo' },
+    {
+      id: 'history',
+      icon: History,
+      labelKey: 'Charts.NodeEditor.Assistant.Chip.History',
+      action: 'history',
+    },
+  ];
   // The graph fills the space above the footer: canvas 60 percent, dock at least MIN_DOCK_PX.
   const graphRef = useRef<HTMLDivElement>(null);
   const split = useGraphSplit(graphRef);
@@ -156,6 +191,7 @@ export function GraphDemo() {
           onHistoryChange={setPast}
           restore={restore}
           focus={focus}
+          command={command}
           onRun={markRun}
           onRunNode={markRun}
           onStop={markRun}
@@ -177,24 +213,7 @@ export function GraphDemo() {
         past={past}
         onRestore={(index) => setRestore((r) => ({ index, nonce: (r?.nonce ?? 0) + 1 }))}
         onFocusNode={(id) => setFocus((f) => ({ id, nonce: (f?.nonce ?? 0) + 1 }))}
-        assistant={
-          <NodeAssistant
-            chips={[
-              {
-                id: 'problems',
-                icon: AlertTriangle,
-                labelKey: 'Charts.NodeEditor.Assistant.Chip.Problems',
-                onRun: () => changeDock('problems'),
-              },
-              {
-                id: 'history',
-                icon: History,
-                labelKey: 'Charts.NodeEditor.Assistant.Chip.History',
-                onRun: () => changeDock('history'),
-              },
-            ]}
-          />
-        }
+        assistant={<NodeAssistant chips={assistantChips} onAction={runAction} />}
         sheet={
           sheetMode
             ? { open: dockOpen, onOpenChange: setDockOpen, maxPx: split.total - STRIP_PX }

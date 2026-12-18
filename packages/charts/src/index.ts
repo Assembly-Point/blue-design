@@ -10,6 +10,7 @@
  * Gotcha: useCssColor (hooks.ts) is not re-exported here, so apps cannot import it from the root.
  */
 export { type Advice, type AdvisorOptions, QualityAdvisor } from './advisor';
+export type { AssistantAction } from './assistantReply';
 export { BarChart, BarList } from './BarChart';
 export { ChartShell, Legend, type LegendItem, MarkerGlyph } from './ChartShell';
 export { type Column, DataTable } from './DataTable';
