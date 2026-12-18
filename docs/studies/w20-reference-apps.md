@@ -1,4 +1,4 @@
-# W20: reference apps (GitHub, Linear, Gmail) for APDS
+# W20: reference apps (GitHub, Linear, Gmail) for Blue Design
 
 Scope: web UI patterns a design system should copy. Read-only study. Only facts seen in fetched pages or search results are listed; anything else is marked UNVERIFIED.
 

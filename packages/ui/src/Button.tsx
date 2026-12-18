@@ -1,13 +1,13 @@
 /**
- * Button.tsx: the shared button every APDS app uses.
+ * Button.tsx: the shared button every Blue Design app uses.
  *
  * Where it lives: packages/ui, the component kit that the apps (Folding, Hexalt, Storage,
- * Blue List and the others) import from @apds/ui. Buttons are the most used control, so
+ * Blue List and the others) import from @blue-design/ui. Buttons are the most used control, so
  * they are built once here and coloured from the theme tokens.
  *
  * What it gives you: four looks (primary, secondary, ghost, danger), a pearl prop that adds the
  * iridescent skin to any of them, an icon slot
- * (APDS puts an icon on every button), and a loading state that swaps the icon for a small
+ * (Blue Design puts an icon on every button), and a loading state that swaps the icon for a small
  * Spinner while the button stays disabled and marked aria-busy.
  *
  * Worth knowing: a button without children is icon-only, so it needs an aria-label. Each
@@ -15,6 +15,8 @@
  * ripple from the centre. A label that changes (Copy for AI, then Copied) keeps the button's
  * width: the text shrinks, then truncates, see buttonLabel.ts.
  */
+
+import { useLocale } from '@blue-design/i18n/core';
 import { type ButtonHTMLAttributes, type ReactNode, useRef } from 'react';
 import { useButtonLabelFit } from './buttonLabel';
 import { useUiT } from './catalog';
@@ -56,10 +58,12 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const t = useUiT();
+  const { locale } = useLocale();
   const boxRef = useRef<HTMLButtonElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   // Keeps the width when the label changes, so neighbouring buttons never move.
-  useButtonLabelFit(boxRef, labelRef);
+  // A language change rewrites every label, so it starts a new lock instead of squeezing the new text.
+  useButtonLabelFit(boxRef, labelRef, locale);
   const hasLabel =
     children !== undefined && children !== null && children !== false && children !== '';
   return (
@@ -78,12 +82,12 @@ export function Button({
         onClick?.(e);
       }}
       className={cn(
-        'relative inline-flex items-center justify-center gap-2 rounded-apds-sm border px-3 py-1.5 text-sm font-medium',
+        'relative inline-flex items-center justify-center gap-2 rounded-blue-design-sm border px-3 py-1.5 text-sm font-medium',
         'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
         // pointer-events-none: a disabled button gets no hover, press or ripple, so it never looks clickable.
         'disabled:pointer-events-none disabled:opacity-50',
         pearl
-          ? 'apds-pearl border-white/70 hover:border-white active:brightness-90'
+          ? 'blue-design-pearl border-white/70 hover:border-white active:brightness-90'
           : variants[variant],
         // Icon-only: a square target like shadcn's, not a squashed rectangle.
         !children && 'size-9 p-0',

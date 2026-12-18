@@ -1,5 +1,5 @@
 /**
- * Layout.tsx: the app shell, the frame every APDS app draws its screens in.
+ * Layout.tsx: the app shell, the frame every Blue Design app draws its screens in.
  *
  * Context: every app has the same skeleton: a title bar, an optional sidebar, a main area, an
  * inspector, a dock and, on phones, a bottom bar. AppShell puts those regions together once, so
@@ -11,7 +11,7 @@
  * Gotcha: the resize handles are keyboard accessible and report their value to assistive tech,
  * so keep each rail's min and max sensible.
  */
-import { EconomyButton } from '@apds/adaptive';
+import { EconomyButton } from '@blue-design/adaptive';
 import { Maximize2, Menu, Minimize2, PanelBottom, PanelRight } from 'lucide-react';
 import {
   type CSSProperties,

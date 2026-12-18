@@ -1,7 +1,7 @@
 /**
  * BlueLightFilter.tsx: the warm yellow overlay that reduces blue light, drawn over the whole app.
  *
- * Context: @apds/tokens owns the look of every APDS app (skins, light and dark modes, the scale
+ * Context: @blue-design/tokens owns the look of every Blue Design app (skins, light and dark modes, the scale
  * and this filter). The filter is one more user setting: people who read late can warm the screen.
  * What it implements: BlueLightFilter draws one full-screen layer with the opacity the user chose
  * (useFilterOpacity reads it from the saved settings in react.ts and blueFilter.ts). It is a

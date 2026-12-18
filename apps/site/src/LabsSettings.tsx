@@ -7,7 +7,7 @@
  * What it does: lists each flag from EXPERIMENTAL_FLAGS with its description, an Experimental badge
  * and a Switch. Off by default; the choice is remembered.
  */
-import { Badge, Switch } from '@apds/ui';
+import { Badge, Switch } from '@blue-design/ui';
 import { EXPERIMENTAL_FLAGS, setFlag, useLabs } from './labs';
 import { useLabsT } from './labs.i18n';
 
@@ -24,7 +24,7 @@ export function LabsSettingsPage() {
         {EXPERIMENTAL_FLAGS.map(({ id }) => (
           <li
             key={id}
-            className="flex items-center gap-4 rounded-apds border border-line bg-panel p-4"
+            className="flex items-center gap-4 rounded-blue-design border border-line bg-panel p-4"
           >
             <div className="mr-auto flex min-w-0 flex-col gap-1">
               <span className="flex flex-wrap items-center gap-2 font-semibold">

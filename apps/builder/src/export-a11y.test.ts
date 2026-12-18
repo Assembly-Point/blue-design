@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { BUILTIN_SPECS } from '@apds/specs';
+import { BUILTIN_SPECS } from '@blue-design/specs';
 import { JSDOM } from 'jsdom';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { registerElements } from './elements';

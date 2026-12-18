@@ -1,7 +1,7 @@
 /**
  * scale.ts: the maths that maps data values onto the pixels of a chart.
  *
- * Context: every chart in @apds/charts (XYChart, BarChart, Donut, the stats) needs to turn a data
+ * Context: every chart in @blue-design/charts (XYChart, BarChart, Donut, the stats) needs to turn a data
  * value into a screen position and to choose tidy axis numbers. This file holds those helpers so
  * the charts agree with each other and the tests can check them without a browser.
  * What it implements: linearScale (a value to a pixel, with an invert function for pointer hits),

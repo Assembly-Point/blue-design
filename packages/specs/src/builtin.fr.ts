@@ -1,13 +1,13 @@
 /**
  * builtin.fr.ts: the Québec French copy of the starter specs (states, accessibility notes, variant notes).
  *
- * Where it lives: @apds/specs, next to builtin.ts. Keyed by spec id, so a spec is translated in one place.
+ * Where it lives: @blue-design/specs, next to builtin.ts. Keyed by spec id, so a spec is translated in one place.
  * Problem: the wiki showed the state, a11y and variant texts in English even on the French pages.
  * What it does: SPEC_FR holds the typed French copy; localizedSpecCopy picks the French copy or falls
  * back to the English text in the spec. builtin.fr.test.ts fails when a spec gets no French copy.
  * Gotcha: the arrays in a11y must keep the same order and length as the English ones.
  */
-import type { ComponentSpec, SpecState } from '@apds/core';
+import type { ComponentSpec, SpecState } from '@blue-design/core';
 
 export interface SpecCopy {
   states: Record<SpecState, string>;

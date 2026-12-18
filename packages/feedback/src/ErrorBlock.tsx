@@ -13,7 +13,7 @@
  * added to context. Pass only route and build information.
  */
 
-import { useCopy } from '@apds/ui';
+import { useCopy } from '@blue-design/ui';
 import { Check, ClipboardCopy, RotateCcw } from 'lucide-react';
 import { useFeedbackT } from './catalog';
 import { buildErrorReport, type ErrorContext } from './errorReport';

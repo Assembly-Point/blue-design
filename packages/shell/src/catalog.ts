@@ -1,10 +1,15 @@
 /**
  * catalog.ts: the French and English strings of the shell (menus, settings, about, security, dialogs)
  *
- * Context: declared with defineMessages from @apds/i18n and registered, so the parity test checks
+ * Context: declared with defineMessages from @blue-design/i18n and registered, so the parity test checks
  * it. The language comes from the app's I18nProvider (useLocale), never from a shell-owned context.
  */
-import { createI18n, defineMessages, registerCatalog, setMissingKeyHandler } from '@apds/i18n/core';
+import {
+  createI18n,
+  defineMessages,
+  registerCatalog,
+  setMissingKeyHandler,
+} from '@blue-design/i18n/core';
 import { appLog } from './debug-log';
 
 export const shellMessages = registerCatalog(
@@ -47,7 +52,7 @@ export const shellMessages = registerCatalog(
       'Menu.Settings.About.Links.Title': 'Liens',
       'Menu.Settings.About.Credits.Title': 'Crédits',
       'Menu.Settings.About.Licenses.Title': 'Licences',
-      'Menu.Settings.About.Licenses.Apds.Label': 'Licence d’APDS',
+      'Menu.Settings.About.Licenses.BlueDesign.Label': 'Licence de Blue Design',
       'Menu.Settings.About.Licenses.Unset': 'Non précisée',
       'Menu.Settings.About.Licenses.ThirdParty.Title': 'Avis de tiers',
       'Shell.Update.Ready.Title': 'Une nouvelle version est prête',
@@ -179,7 +184,7 @@ export const shellMessages = registerCatalog(
       'Menu.Settings.About.Links.Title': 'Links',
       'Menu.Settings.About.Credits.Title': 'Credits',
       'Menu.Settings.About.Licenses.Title': 'Licenses',
-      'Menu.Settings.About.Licenses.Apds.Label': 'APDS license',
+      'Menu.Settings.About.Licenses.BlueDesign.Label': 'Blue Design license',
       'Menu.Settings.About.Licenses.Unset': 'Not specified',
       'Menu.Settings.About.Licenses.ThirdParty.Title': 'Third-party notices',
       'Shell.Update.Ready.Title': 'A new version is ready',

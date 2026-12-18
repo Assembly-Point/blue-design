@@ -3,7 +3,7 @@
  *
  * Context: the theme picker and the tokens showcase need a few icons (sun, moon, auto, palette,
  * ruler, text size, check, filter). They are drawn here instead of pulled from an icon library, so
- * @apds/tokens stays small and has no dependency to update.
+ * @blue-design/tokens stays small and has no dependency to update.
  * What it implements: one shared SVG frame (a 24 by 24 outline style, sized 16 px, colour from
  * currentColor so it follows the text colour), and one export per icon (SunIcon, MoonIcon, ...).
  * Gotcha: the icons are decorative and hidden from assistive tech, so the button that holds one must

@@ -8,9 +8,9 @@
  * Gotcha: the word is compared exactly, case included, so a typo keeps the button disabled.
  */
 
-import { useLocale } from '@apds/i18n/core';
-import { useDeleteAccount } from '@apds/system-client';
-import { Dialog } from '@apds/ui';
+import { useLocale } from '@blue-design/i18n/core';
+import { useDeleteAccount } from '@blue-design/system-client';
+import { Dialog } from '@blue-design/ui';
 import { Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import { useT } from './catalog';

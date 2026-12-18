@@ -34,7 +34,7 @@ export function Skeleton({
       style={style}
       className={cn(
         'block animate-pulse bg-[var(--ap-hover)] motion-reduce:animate-none',
-        round ? 'rounded-full' : 'rounded-apds-sm',
+        round ? 'rounded-full' : 'rounded-blue-design-sm',
         className,
       )}
     />

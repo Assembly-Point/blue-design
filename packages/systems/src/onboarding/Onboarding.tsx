@@ -1,4 +1,4 @@
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 import { ArrowLeft, ArrowRight, Check, Circle, CircleDot, SkipForward } from 'lucide-react';
 import { type ReactNode, useCallback, useState } from 'react';
 import { Btn, card, type Lang, tk } from '../kit';

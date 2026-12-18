@@ -1,16 +1,16 @@
 /**
- * Comparisons.tsx: the "how APDS compares" page, a feature table against other design systems.
+ * Comparisons.tsx: the "how Blue Design compares" page, a feature table against other design systems.
  *
  * Where it lives: apps/site/src, the /comparisons route of the wiki, linked from the docs.
  * Problem: a team choosing a design system wants an honest, quick answer: what is built in, what
  * is partial, what is missing. Marketing copy cannot give that, a table can.
- * What it does: lists the systems (APDS, shadcn/ui, MUI, and others) with what each one is, then a
+ * What it does: lists the systems (Blue Design, shadcn/ui, MUI, and others) with what each one is, then a
  * table of features with a yes, part or no per system. It also shows live side-by-side demos from
  * LiveDemos, Mui, Antd and MoreComponents, so the comparison can be seen, not only read.
  * Gotcha: the ratings come from each project's public docs. When one of them changes, update the
  * row here, and say so in the changelog.
  */
-import { cn } from '@apds/ui';
+import { cn } from '@blue-design/ui';
 import { Check, Minus, X } from 'lucide-react';
 import { useWikiT, type WikiKey } from './catalog.wiki';
 import { Antd } from './demos/Antd';
@@ -29,7 +29,7 @@ type Level = 'yes' | 'part' | 'no';
 type Row = { feature: WikiKey; cells: [Level, Level, Level, Level, Level]; note?: string };
 
 const SYSTEMS: { name: string; what: WikiKey }[] = [
-  { name: 'APDS', what: 'Site.Comparisons.Systems.Apds.Description' },
+  { name: 'Blue Design', what: 'Site.Comparisons.Systems.BlueDesign.Description' },
   { name: 'shadcn/ui', what: 'Site.Comparisons.Systems.Shadcn.Description' },
   { name: 'MUI', what: 'Site.Comparisons.Systems.Mui.Description' },
   { name: 'Chakra UI', what: 'Site.Comparisons.Systems.Chakra.Description' },
@@ -117,7 +117,7 @@ function Mark({ level }: { level: Level }) {
 }
 
 const PICK: { name: string; when: WikiKey }[] = [
-  { name: 'APDS', when: 'Site.Comparisons.Pick.Apds.Description' },
+  { name: 'Blue Design', when: 'Site.Comparisons.Pick.BlueDesign.Description' },
   { name: 'shadcn/ui', when: 'Site.Comparisons.Pick.Shadcn.Description' },
   { name: 'MUI', when: 'Site.Comparisons.Pick.Mui.Description' },
   { name: 'Chakra UI', when: 'Site.Comparisons.Pick.Chakra.Description' },

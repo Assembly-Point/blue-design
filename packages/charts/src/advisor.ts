@@ -1,7 +1,7 @@
 /**
  * advisor.ts: the automatic quality advisor that lowers graphics quality when the frame rate drops.
  *
- * Context: charts and 3D views in APDS apps must stay smooth on weak devices. The PerfPanel
+ * Context: charts and 3D views in Blue Design apps must stay smooth on weak devices. The PerfPanel
  * (PerfPanel.tsx) feeds this class one fps sample per tick and shows the advice it returns.
  * Problem it solves: a single slow frame should not change quality, and a change should not flip
  * back and forth. It also keeps the user in charge: every auto change can be undone.

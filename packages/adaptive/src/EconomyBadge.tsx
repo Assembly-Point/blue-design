@@ -35,7 +35,7 @@ export function EconomyBadge({ onOpen }: { onOpen?: () => void }) {
     <span ref={anchor} style={{ display: 'inline-block' }}>
       <button
         type="button"
-        className="apds-econ"
+        className="blue-design-econ"
         aria-expanded={onOpen ? undefined : open}
         aria-label={msg('Adaptive.Badge.Label', lang)}
         onClick={() => (onOpen ? onOpen() : setOpen((o) => !o))}
@@ -59,7 +59,7 @@ export function EconomyButton({ onOpen }: { onOpen?: () => void }) {
     <span ref={anchor} style={{ display: 'inline-block' }}>
       <button
         type="button"
-        className="apds-econ apds-econ--icon"
+        className="blue-design-econ blue-design-econ--icon"
         aria-pressed={on}
         aria-expanded={onOpen ? undefined : open}
         aria-label={msg('Adaptive.Button.Open.Label', lang)}
@@ -103,12 +103,12 @@ function Pop({
       const opensDown = below >= r.top;
       const room = (opensDown ? below : r.top) - gap - edge;
       setPlace({
-        '--apds-adp-left': `${Math.round(left)}px`,
-        '--apds-adp-top': opensDown ? `${Math.round(r.bottom + gap)}px` : 'auto',
-        '--apds-adp-bottom': opensDown
+        '--blue-design-adp-left': `${Math.round(left)}px`,
+        '--blue-design-adp-top': opensDown ? `${Math.round(r.bottom + gap)}px` : 'auto',
+        '--blue-design-adp-bottom': opensDown
           ? 'auto'
           : `${Math.round(window.innerHeight - r.top + gap)}px`,
-        '--apds-adp-max': `${Math.max(240, Math.round(room))}px`,
+        '--blue-design-adp-max': `${Math.max(240, Math.round(room))}px`,
       } as React.CSSProperties);
     };
     measure();
@@ -133,28 +133,28 @@ function Pop({
 
   const style = place;
   return createPortal(
-    <div className="apds-adp__layer">
+    <div className="blue-design-adp__layer">
       <button
         type="button"
-        className="apds-adp__scrim"
+        className="blue-design-adp__scrim"
         tabIndex={-1}
         aria-label={msg('Adaptive.Panel.Close.Action', lang)}
         onClick={onClose}
       />
       <div
         ref={box}
-        className="apds-adp__pop"
+        className="blue-design-adp__pop"
         role="dialog"
         aria-modal="true"
         aria-label={msg('Adaptive.Panel.Title', lang)}
         tabIndex={-1}
         style={style}
       >
-        <div className="apds-adp__bar">
-          <span className="apds-adp__bar-title">{msg('Adaptive.Panel.Title', lang)}</span>
+        <div className="blue-design-adp__bar">
+          <span className="blue-design-adp__bar-title">{msg('Adaptive.Panel.Title', lang)}</span>
           <button
             type="button"
-            className="apds-adp__btn apds-adp__close"
+            className="blue-design-adp__btn blue-design-adp__close"
             aria-label={msg('Adaptive.Panel.Close.Action', lang)}
             title={msg('Adaptive.Panel.Close.Action', lang)}
             onClick={onClose}

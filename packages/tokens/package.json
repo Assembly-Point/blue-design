@@ -1,5 +1,5 @@
 {
-  "name": "@apds/tokens",
+  "name": "@blue-design/tokens",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -19,7 +19,7 @@
     "react-dom": "*"
   },
   "dependencies": {
-    "@apds/core": "*",
-    "@apds/i18n": "*"
+    "@blue-design/core": "*",
+    "@blue-design/i18n": "*"
   }
 }

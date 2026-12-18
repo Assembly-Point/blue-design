@@ -1,10 +1,10 @@
 /**
  * catalog.ts: the French and English strings of the ui package's own controls
  *
- * Context: declared with defineMessages from @apds/i18n and registered for the parity test.
+ * Context: declared with defineMessages from @blue-design/i18n and registered for the parity test.
  * Only text the package itself shows lives here; labels an app passes in stay the app's own.
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const uiControlMessages = registerCatalog(
   'ui',
@@ -51,6 +51,22 @@ export const uiControlMessages = registerCatalog(
       'Ui.Lightbox.ZoomReset.Action': 'Taille réelle',
       'Ui.Lightbox.Level.Label': 'Zoom {percent} %',
       'Ui.Lightbox.Close.Action': 'Fermer',
+      'Ui.Chess.Board.Label': 'Échiquier',
+      'Ui.Chess.Fen.Invalid.Label': 'Position invalide : le texte FEN ne se lit pas.',
+      'Ui.Chess.Square.Empty.Label': '{square}, vide',
+      'Ui.Chess.Square.Piece.Label': '{square}, {piece}',
+      'Ui.Chess.Piece.WhiteKing.Label': 'roi blanc',
+      'Ui.Chess.Piece.WhiteQueen.Label': 'dame blanche',
+      'Ui.Chess.Piece.WhiteRook.Label': 'tour blanche',
+      'Ui.Chess.Piece.WhiteBishop.Label': 'fou blanc',
+      'Ui.Chess.Piece.WhiteKnight.Label': 'cavalier blanc',
+      'Ui.Chess.Piece.WhitePawn.Label': 'pion blanc',
+      'Ui.Chess.Piece.BlackKing.Label': 'roi noir',
+      'Ui.Chess.Piece.BlackQueen.Label': 'dame noire',
+      'Ui.Chess.Piece.BlackRook.Label': 'tour noire',
+      'Ui.Chess.Piece.BlackBishop.Label': 'fou noir',
+      'Ui.Chess.Piece.BlackKnight.Label': 'cavalier noir',
+      'Ui.Chess.Piece.BlackPawn.Label': 'pion noir',
     },
     {
       'Ui.Button.Loading.Label': 'Loading',
@@ -94,6 +110,22 @@ export const uiControlMessages = registerCatalog(
       'Ui.Lightbox.ZoomReset.Action': 'Actual size',
       'Ui.Lightbox.Level.Label': 'Zoom {percent}%',
       'Ui.Lightbox.Close.Action': 'Close',
+      'Ui.Chess.Board.Label': 'Chessboard',
+      'Ui.Chess.Fen.Invalid.Label': 'Invalid position: the FEN text cannot be read.',
+      'Ui.Chess.Square.Empty.Label': '{square}, empty',
+      'Ui.Chess.Square.Piece.Label': '{square}, {piece}',
+      'Ui.Chess.Piece.WhiteKing.Label': 'white king',
+      'Ui.Chess.Piece.WhiteQueen.Label': 'white queen',
+      'Ui.Chess.Piece.WhiteRook.Label': 'white rook',
+      'Ui.Chess.Piece.WhiteBishop.Label': 'white bishop',
+      'Ui.Chess.Piece.WhiteKnight.Label': 'white knight',
+      'Ui.Chess.Piece.WhitePawn.Label': 'white pawn',
+      'Ui.Chess.Piece.BlackKing.Label': 'black king',
+      'Ui.Chess.Piece.BlackQueen.Label': 'black queen',
+      'Ui.Chess.Piece.BlackRook.Label': 'black rook',
+      'Ui.Chess.Piece.BlackBishop.Label': 'black bishop',
+      'Ui.Chess.Piece.BlackKnight.Label': 'black knight',
+      'Ui.Chess.Piece.BlackPawn.Label': 'black pawn',
     },
   ),
 );

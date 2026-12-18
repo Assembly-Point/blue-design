@@ -5,12 +5,12 @@ export const TITLE_SCREEN_PX = 12;
 const CHAR_PX = 6.5;
 
 /**
- * Title as it fits a node at zoom k. Below 100 percent the title stays TITLE_SCREEN_PX on screen
+ * Title as it fits a node of the given width at zoom k. Below 100 percent the title stays TITLE_SCREEN_PX on screen
  * (see NodeEditor), so it is cut to the node width, with an ellipsis, instead of shrinking.
  */
-export function nodeTitle(label: string, k: number): string {
+export function nodeTitle(label: string, k: number, width = NODE_W): string {
   if (k >= 1) return label;
-  const chars = Math.max(4, Math.floor(((NODE_W - 20) * k) / CHAR_PX));
+  const chars = Math.max(4, Math.floor(((width - 20) * k) / CHAR_PX));
   return label.length <= chars ? label : `${label.slice(0, chars - 1)}…`;
 }
 

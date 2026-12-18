@@ -2,6 +2,45 @@
 
 - The battery economy window opens full screen on phones, with a close button, and on desktop it opens next to the button and stays on screen.
   fr: La fenêtre du mode économie (icône de batterie) s’ouvre en plein écran sur téléphone, avec un bouton pour fermer, et sur ordinateur elle s’ouvre à côté du bouton sans sortir de l’écran.
+- Toasts now say what they are about, for example "Performance switched to balanced".
+  fr: Les notifications disent maintenant de quoi il s’agit, par exemple « Performance : passage au mode équilibré ».
+- On phones the footer is a single compact line; build time, commit and links are in its details panel.
+  fr: Sur téléphone, le pied de page tient sur une seule ligne compacte; l’heure de compilation, la révision et les liens sont dans son panneau de détails.
+- The design system is now called Blue Design, everywhere in the wiki, demo, builder, link previews and docs.
+  fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
+## 2026-12-18
+
+- The node editor has a File menu (new, export as JSON or SVG, import JSON with a check and a confirm before replacing the graph) and an Edit menu (undo, redo, select all, duplicate, delete), with icons and keyboard navigation.
+  fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.
+- Side menu labels take their width from the row, so a label can no longer collapse to nothing next to its icon on some phones.
+  fr: Les libellés du menu latéral prennent leur largeur de la ligne : un libellé ne peut plus disparaître à côté de son icône sur certains téléphones.
+
+- The image viewer has a floating toolbar: previous and next with a counter, zoom in, zoom out, fit, actual size, rotate, info, slideshow, download, and detection layer checkboxes with counts. Every button has an icon and a shortcut in its tooltip.
+  fr: La visionneuse d’image a une barre d’outils flottante : image précédente et suivante avec un compteur, agrandir, réduire, ajuster, taille réelle, pivoter, informations, diaporama, télécharger, et des cases de détection avec leur nombre. Chaque bouton a une icône et son raccourci dans l’info-bulle.
+- The chess board component (FEN position, last-move highlight, flip, coordinates, arrow-key focus on squares) is in the components library, with a demo at /design/demo/chess-board.
+  fr: Le composant échiquier (position FEN, surlignage du dernier coup, retournement, coordonnées, focus aux flèches sur les cases) est dans la bibliothèque, avec une démo à /design/demo/chess-board.
+
+- Data lists have a "needs attention" view: rows grouped under one heading with a count and a group action, select-all, shift-click range selection, and a bulk action bar.
+  fr: Les listes de données ont une vue « À traiter » : des lignes regroupées sous un titre avec un compte et une action de groupe, tout sélectionner, sélection par plage avec Maj-clic et une barre d'actions groupées.
+
+- Signed-out visitors no longer get a 401 error for the shortcuts sync on every page, so real console errors stay visible.
+  fr: Les visiteurs déconnectés n'obtiennent plus d'erreur 401 pour la synchro des raccourcis à chaque page, pour que les vraies erreurs de la console restent visibles.
+- Keyboard focus shows a clear accent outline on every control, including in economy mode.
+  fr: Le focus au clavier affiche maintenant un contour d'accent net sur chaque contrôle, même en mode économie.
+- On phones, the footer's status dot and commit icon line up with their text instead of sitting below it.
+  fr: Sur téléphone, le point d’état et l’icône de révision du pied de page s’alignent avec leur texte au lieu de se trouver plus bas.
+
+- On phones, on/off switches keep their pill shape instead of turning into a big circle with a lost dot; the tap area stays 44 px.
+  fr: Sur téléphone, les interrupteurs gardent leur forme de pilule au lieu de devenir un gros cercle avec un point perdu; la zone tactile reste de 44 px.
+- The button press wave now belongs to the Aero-style skins (Glass and Retro bevel): glowing rings that bounce off the edges, with a second wave trailing. Every other skin gets one calm fade instead.
+  fr: L’onde au clic des boutons est réservée aux thèmes de style Aero (Verre et Biseau rétro) : des anneaux lumineux qui rebondissent sur les bords, suivis d’une seconde onde. Les autres thèmes ont un seul fondu doux.
+
+- On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.
+  fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.
+- Node cards grow to fit their title, so "Load photos" and "Remove duplicates" read in full at the fit zoom on desktop; the sample workflow is spaced to match.
+  fr: Les cartes de nœuds s’élargissent pour leur titre : « Charger les photos » et « Retirer les doublons » se lisent en entier au zoom d’ajustement sur ordinateur; le graphe exemple est espacé en conséquence.
+- The language button no longer shrinks or cuts its label ("E...") after you switch language.
+  fr: Le bouton de langue ne rétrécit plus et ne coupe plus son texte (« E… ») après un changement de langue.
 
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
   fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.
@@ -9,29 +48,32 @@
 - Data tables get a "Group by" picker (none, or any grouping the app offers): pick a grouping and the rows regroup at once, dates newest first.
   fr: Les tableaux de données ont un sélecteur « Regrouper par » (aucun regroupement, ou tout regroupement proposé par l’application) : le choix regroupe aussitôt les lignes, les dates les plus récentes en premier.
 - Enlarged images open in a lightbox with zoom: mouse wheel, double click, pinch and drag, + - 0 and arrow keys, Escape to close.
-  fr: Les images agrandies s’ouvrent dans une visionneuse avec zoom : molette, double-clic, pincement et glissement, touches + - 0 et flèches, Échap pour fermer.
+  fr: Les images agrandies s’ouvrent dans une visionneuse avec zoom : molette, double-clic, pincement et glissement, touches + - 0 et flèches, Échap pour fermer.
 - The footer no longer covers the bottom of pages on phones: the last content scrolls fully above it and the bottom bar.
-  fr: Le pied de page ne couvre plus le bas des pages sur téléphone : le dernier contenu défile entièrement au-dessus du pied de page et de la barre du bas.
+  fr: Le pied de page ne couvre plus le bas des pages sur téléphone : le dernier contenu défile entièrement au-dessus du pied de page et de la barre du bas.
 - On phones the timeline puts each task's name above its bar, and a soft edge shows when more of the timeline is off-screen to the side.
   fr: Sur téléphone, l'échéancier affiche le nom de chaque tâche au-dessus de sa barre, et un fondu sur le bord indique qu'une partie de la chronologie est cachée sur le côté.
 - Node graphs: a dotted grid follows pan and zoom, the minimap drags to move the view, and a toolbar shows Run, Run node, Stop, Undo, Redo, Fit, Zoom in and Zoom out with icons and labels.
   fr: Les graphes de nœuds ont une grille de points qui suit le déplacement et le zoom, la carte miniature se glisse pour déplacer la vue, et une barre d’outils affiche Lancer, Lancer le nœud, Arrêter, Annuler, Rétablir, Ajuster à la vue, Zoom avant et Zoom arrière, avec icônes et libellés.
 - Node graphs on phones: the canvas is 60 percent of the window height, small graphs open with their titles visible, and titles stay readable when zoomed out.
   fr: Graphes de nœuds sur téléphone : le canevas occupe 60 % de la hauteur de la fenêtre, les petits graphes s'ouvrent avec leurs titres visibles, et les titres restent lisibles en zoom arrière.
+- Kanban cards move with the arrow keys (left and right to the next column, up and down within a column) and keep focus; right-click or long-press a card for move to column, move to top, or delete (asks first).
+  fr: Les cartes du kanban se déplacent avec les flèches (gauche et droite vers la colonne voisine, haut et bas dans une colonne) et gardent le focus ; clic droit ou appui long sur une carte pour la déplacer vers une colonne, la mettre en haut ou la supprimer (demande une confirmation).
+  fr: Graphes de nœuds sur téléphone : le canevas occupe 60 % de la hauteur de la fenêtre, les petits graphes s'ouvrent avec leurs titres visibles, et les titres restent lisibles en zoom arrière.
 
 - Node graph has a panel under the canvas with Problems (count badge), Execution (each node's state and duration) and Logs.
-  fr: Le graphe de nœuds a un panneau sous le canevas : Problèmes (avec le nombre), Exécution (état et durée de chaque nœud) et Journaux.
+  fr: Le graphe de nœuds a un panneau sous le canevas : Problèmes (avec le nombre), Exécution (état et durée de chaque nœud) et Journaux.
 - Timeline bars are buttons: a click or Enter selects the task, and a tooltip shows its title, dates and progress on hover or keyboard focus.
-  fr: Les barres de l’échéancier sont des boutons : un clic ou la touche Entrée sélectionne la tâche, et une info-bulle affiche son titre, ses dates et son avancement au survol ou au focus clavier.
+  fr: Les barres de l’échéancier sont des boutons : un clic ou la touche Entrée sélectionne la tâche, et une info-bulle affiche son titre, ses dates et son avancement au survol ou au focus clavier.
 - Timeline (Gantt): zoom with the mouse wheel or a pinch around the pointer, zoom in, zoom out and Fit buttons, and drag empty space (or middle button) to pan.
-  fr: Échéancier : zoom à la molette ou au pincement autour du pointeur, boutons Zoomer, Dézoomer et Tout afficher, et glisser dans l’espace vide (ou bouton du milieu) pour se déplacer.
+  fr: Échéancier : zoom à la molette ou au pincement autour du pointeur, boutons Zoomer, Dézoomer et Tout afficher, et glisser dans l’espace vide (ou bouton du milieu) pour se déplacer.
 - Node graphs: named workflows in a toolbar (pick, new, duplicate, rename, delete with a confirm step, export and import as JSON), kept in this browser.
-  fr: Graphes de nœuds : flux de travail nommés dans une barre d'outils (choisir, nouveau, dupliquer, renommer, supprimer avec confirmation, exporter et importer en JSON), conservés dans ce navigateur.
+  fr: Graphes de nœuds : flux de travail nommés dans une barre d'outils (choisir, nouveau, dupliquer, renommer, supprimer avec confirmation, exporter et importer en JSON), conservés dans ce navigateur.
 - Node graphs: each node has a coloured header with an icon, labelled pins on both sides, pins and wires coloured by data type, a status badge (idle, running, done, error), a warning badge when the graph has a problem on it, and a body strip for a preview.
-  fr: Graphes de nœuds : chaque nœud a un en-tête coloré avec une icône, des broches étiquetées des deux côtés, des broches et des fils colorés selon le type de donnée, un badge d’état (inactif, en cours, terminé, erreur), un avertissement quand le graphe a un problème sur ce nœud, et une bande de prévisualisation.
+  fr: Graphes de nœuds : chaque nœud a un en-tête coloré avec une icône, des broches étiquetées des deux côtés, des broches et des fils colorés selon le type de donnée, un badge d’état (inactif, en cours, terminé, erreur), un avertissement quand le graphe a un problème sur ce nœud, et une bande de prévisualisation.
 
 - Node graphs: right-click for actions (add, duplicate, delete, insert on a wire, disconnect a pin), and a searchable add-node panel (double-click the canvas or press /).
-  fr: Graphes de nœuds : clic droit pour les actions (ajouter, dupliquer, supprimer, insérer sur un fil, détacher une broche), et un panneau de recherche pour ajouter un nœud (double-clic sur le canevas ou touche /).
+  fr: Graphes de nœuds : clic droit pour les actions (ajouter, dupliquer, supprimer, insérer sur un fil, détacher une broche), et un panneau de recherche pour ajouter un nœud (double-clic sur le canevas ou touche /).
 
 - The webcam input shows "Saved camera (not found)" when the camera you chose before is gone, says so in a hint, and falls back to the default camera.
   fr: L'entrée caméra affiche « Caméra enregistrée (introuvable) » lorsque la caméra choisie auparavant n'est plus là, l'indique dans un court message, et utilise la caméra par défaut.
@@ -45,7 +87,7 @@
 - New splash screen component (`SplashScreen`) from Card Studio, with a list of loading steps and their state, a progress bar, and a retry hint when the app starts slowly.
   fr: Nouveau composant d’écran de démarrage (`SplashScreen`) venu de Card Studio, avec la liste des étapes de chargement et leur état, une barre de progression, et un bouton de reprise si le démarrage est lent.
 - The data package has a work queue: running, waiting and finished items with a status text, progress, up and down moves and a confirmed cancel. Empty, loading and error states are shown in the Data demo.
-  fr: Le paquet données a une file d’attente : éléments en cours, en attente et terminés, avec un texte d’état, la progression, des déplacements vers le haut ou le bas et une annulation confirmée. Les états vide, chargement et erreur sont montrés dans la démo Données.
+  fr: Le paquet données a une file d’attente : éléments en cours, en attente et terminés, avec un texte d’état, la progression, des déplacements vers le haut ou le bas et une annulation confirmée. Les états vide, chargement et erreur sont montrés dans la démo Données.
 
 - New Graph demo page (/design/demo/graph) with a sample workflow of nine nodes, a group, and a wire that breaks the type rule, listed under the graph. The node editor now draws group frames.
   fr: Nouvelle page de démo Graphe (/design/demo/graph) avec un flux de travail d’exemple de neuf nœuds, un groupe et un fil qui enfreint la règle de type, listé sous le graphe. L’éditeur de nœuds dessine maintenant les cadres de groupe.
@@ -54,28 +96,31 @@
   fr: L’éditeur de nœuds a maintenant un panneau latéral de propriétés pour le nœud sélectionné, avec son état d’exécution et ses problèmes. Les broches en défaut de câblage ont un anneau rouge ou ambre et une info-bulle, et les nœuds affichent Inactif, En cours, Terminé ou Échec en texte, pas seulement en couleur.
 
 - 3D demos have display layer buttons: textures, X-ray, wireframe, scene, lights, shadows and ambient occlusion.
-  fr: Les démos 3D ont des boutons de couches d’affichage : textures, rayons X, fil de fer, scène, lumières, ombres et occlusion ambiante.
+  fr: Les démos 3D ont des boutons de couches d’affichage : textures, rayons X, fil de fer, scène, lumières, ombres et occlusion ambiante.
 
 - Five new looks (Arctic, Sable, Violet, Rosé and Forêt), and every colour of the look can now be changed in Appearance, for light and dark mode separately.
   fr: Cinq nouveaux styles (Arctique, Sable, Violet, Rosé et Forêt), et chaque couleur du style se règle maintenant dans Apparence, pour le mode clair et le mode sombre séparément.
 - On a phone the site has a bottom bar (Elements, Components, Roadmap, Wiki and More), popups rise as bottom sheets, and buttons, links, switches and checkboxes are at least 44 px to tap.
   fr: Sur tÃ©lÃ©phone, le site a maintenant une barre du bas (Ã‰lÃ©ments, Composants, Feuille de route, Wiki et Plus), les fenÃªtres montent du bas de lâ€™Ã©cran, et les boutons, liens, interrupteurs et cases font au moins 44 px pour le toucher.
 - French: the URL structure page (/urls) now reads fully in French: every node description, the rules and the tree labels come from the catalog.
-  fr: La page Structure des URL (/urls) se lit maintenant entiÃ¨rement en franÃ§ais : chaque description de nÅ“ud, les rÃ¨gles et les libellÃ©s de lâ€™arbre viennent du catalogue.
+  fr: La page Structure des URL (/urls) se lit maintenant entiÃ¨rement en franÃ§ais : chaque description de nÅ“ud, les rÃ¨gles et les libellÃ©s de lâ€™arbre viennent du catalogue.
 - Each page now has its own link preview (title, description, address, 1200 x 630 card and an installable web manifest), so a pasted link shows the right card. Philosophy, Systems and Vetos references are removed.
   fr: Chaque page a maintenant son propre aperÃ§u de lien (titre, description, adresse, carte 1200 x 630 et manifeste web installable), pour qu'un lien collÃ© affiche la bonne carte. Les rÃ©fÃ©rences Ã  Philosophie, SystÃ¨mes et Vetos sont retirÃ©es.
 
 ## 2026-12-17
 
+- Calendar: arrows, PageUp and PageDown, Home and Enter move and open items, a visible focus ring, and a dialog with the item title and date. Demo added to the Data page.
+  fr: Calendrier : flèches, PageUp et PageDown, Début et Entrée pour naviguer et ouvrir un élément, anneau de focus visible, et une boîte de dialogue avec le titre et la date. Démo ajoutée à la page Données.
+
 - Screen readers and contrast: the charts, the navigation tabs, the search button, the GitHub demo file tree and the builder footer are now labelled and readable, checked by axe on every page, in light and dark, on phone and desktop.
   fr: Lecteurs d’écran et contraste : les graphiques, les onglets de navigation, le bouton de recherche, l’arbre de fichiers de la démo GitHub et le pied de page du bâtisseur sont maintenant étiquetés et lisibles, vérifiés avec axe sur chaque page, en clair et en sombre, sur téléphone et ordinateur.
 - The node editor now selects several nodes: Shift-click or Shift-drag a box, Ctrl+A selects all, Ctrl+C, Ctrl+V and Ctrl+D copy, paste and duplicate, Delete removes the selection. A shortcut line under the toolbar lists them.
-  fr: L’éditeur de nœuds sélectionne maintenant plusieurs nœuds : Maj-clic ou Maj-glisser un cadre, Ctrl+A sélectionne tout, Ctrl+C, Ctrl+V et Ctrl+D copient, collent et dupliquent, Suppr efface la sélection. Une ligne de raccourcis sous la barre d’outils les liste.
+  fr: L’éditeur de nœuds sélectionne maintenant plusieurs nœuds : Maj-clic ou Maj-glisser un cadre, Ctrl+A sélectionne tout, Ctrl+C, Ctrl+V et Ctrl+D copient, collent et dupliquent, Suppr efface la sélection. Une ligne de raccourcis sous la barre d’outils les liste.
 - Photo gallery cards show a thumbnail, a duration or count badge in its corner and a status dot before the title; a card can be selected with click, Ctrl or Shift, and Ctrl+A selects all.
   fr: Les cartes de galerie affichent une miniature, un badge de durée ou de nombre dans un coin et un point d’état devant le titre; une carte se sélectionne au clic, avec Ctrl ou Maj, et Ctrl+A sélectionne tout.
 
 - New paged viewer (Pager) in @apds/ui: previous, next, first and last buttons, a page n of N counter, and arrow, PageUp/PageDown, Home and End keys. Shown on the new /demo/pager page.
-  fr: Nouveau visionneur paginé (Pager) dans @apds/ui : boutons page précédente, suivante, première et dernière, compteur page n sur N, et touches flèches, PageUp/PageDown, Début et Fin. Affiché sur la nouvelle page /demo/pager.
+  fr: Nouveau visionneur paginé (Pager) dans @apds/ui : boutons page précédente, suivante, première et dernière, compteur page n sur N, et touches flèches, PageUp/PageDown, Début et Fin. Affiché sur la nouvelle page /demo/pager.
 
 - The roadmap, its progress tree and its filter show French titles on French pages, and the component catalogue reads its states, accessibility notes and variant notes in French.
   fr: La feuille de route, son arbre d’avancement et son filtre affichent les titres en français sur les pages françaises, et le catalogue des composants lit ses états, ses notes d’accessibilité et ses notes de variantes en français.
@@ -88,44 +133,44 @@
 - The footer now floats over the bottom of every page with a details panel (version, build time, commit, connection and each health check) and clickable version and status. Pages no longer scroll into empty space sideways, and the component catalogue no longer stretches past the screen.
   fr: Le pied de page flotte maintenant en bas de chaque page avec un panneau de dÃ©tails (version, date de compilation, rÃ©vision, connexion et chaque vÃ©rification) et des Ã©lÃ©ments cliquables. Les pages ne dÃ©filent plus vers un espace vide sur le cÃ´tÃ©, et le catalogue des composants ne dÃ©passe plus l'Ã©cran.
 - French: the Shell and feedback labels Today, Just now and Delete confirmations use typographic apostrophes and QuÃ©bec spacing; the page titles of the home page, Tests, Brand, Credits and Licenses are now in French.
-  fr: Le franÃ§ais : les libellÃ©s Aujourdâ€™hui, Ã€ lâ€™instant et les confirmations de suppression ont les apostrophes typographiques et lâ€™espacement quÃ©bÃ©cois ; les titres de la page dâ€™accueil, Tests, Marque, CrÃ©dits et Licences sont maintenant en franÃ§ais.
+  fr: Le franÃ§ais : les libellÃ©s Aujourdâ€™hui, Ã€ lâ€™instant et les confirmations de suppression ont les apostrophes typographiques et lâ€™espacement quÃ©bÃ©cois ; les titres de la page dâ€™accueil, Tests, Marque, CrÃ©dits et Licences sont maintenant en franÃ§ais.
 - New Inputs page in the demo: a live keyboard, mouse and trackpad, touch and pinch, pen pressure, gamepad, clipboard and device sensors, with the camera and microphone linked.
-  fr: Nouvelle page EntrÃ©es dans la dÃ©mo : clavier, souris et pavÃ© tactile, tactile et pincement, pression du stylet, manette, presse-papiers et capteurs de lâ€™appareil, avec la camÃ©ra et le micro reliÃ©s.
+  fr: Nouvelle page EntrÃ©es dans la dÃ©mo : clavier, souris et pavÃ© tactile, tactile et pincement, pression du stylet, manette, presse-papiers et capteurs de lâ€™appareil, avec la camÃ©ra et le micro reliÃ©s.
 ## 2026-12-17
 
 - The assistant message box recalls your previous messages with the Up and Down arrows, and Escape hands the keyboard back to the app.
   fr: La zone de message de lâ€™assistant rappelle vos messages prÃ©cÃ©dents avec les flÃ¨ches Haut et Bas, et Ã‰chap rend le clavier Ã  lâ€™application.
 
 - Timeline: zoom by day, week or month from the buttons or with ctrl plus the mouse wheel, the zoom stays in the link, and today's column is highlighted.
-  fr: Échéancier : zoom par jour, semaine ou mois avec les boutons ou Ctrl plus la molette, le zoom reste dans le lien, et la colonne d’aujourd’hui est mise en évidence.
+  fr: Échéancier : zoom par jour, semaine ou mois avec les boutons ou Ctrl plus la molette, le zoom reste dans le lien, et la colonne d’aujourd’hui est mise en évidence.
 - The Appearance settings now show the selected option clearly: each choice sits on a track, and the chosen one is a solid green pill, in every skin, light and dark.
-  fr: Les rÃ©glages dâ€™apparence montrent maintenant clairement lâ€™option choisie : chaque choix repose sur une piste, et celui qui est retenu est une pastille verte pleine, dans chaque style, en clair et en sombre.
+  fr: Les rÃ©glages dâ€™apparence montrent maintenant clairement lâ€™option choisie : chaque choix repose sur une piste, et celui qui est retenu est une pastille verte pleine, dans chaque style, en clair et en sombre.
 - Guided wizard: the step logic (next, back, skip, jump to a finished step, reset, progress) is in place and tested; the screens come next.
-  fr: Assistant guidÃ© : la logique des Ã©tapes (suivant, prÃ©cÃ©dent, passer, aller Ã  une Ã©tape terminÃ©e, rÃ©initialiser, progression) est en place et testÃ©e; les Ã©crans suivront.
+  fr: Assistant guidÃ© : la logique des Ã©tapes (suivant, prÃ©cÃ©dent, passer, aller Ã  une Ã©tape terminÃ©e, rÃ©initialiser, progression) est en place et testÃ©e; les Ã©crans suivront.
 
 - New shared form and feedback parts: a checkbox, a multi-line text field with a character counter, an inline alert in four tones, and a loading skeleton.
-  fr: Nouvelles piÃ¨ces communes de formulaire et de retour : une case Ã  cocher, un champ de texte multiligne avec compteur de caractÃ¨res, une alerte en quatre tons et un squelette de chargement.
+  fr: Nouvelles piÃ¨ces communes de formulaire et de retour : une case Ã  cocher, un champ de texte multiligne avec compteur de caractÃ¨res, une alerte en quatre tons et un squelette de chargement.
 
 - Node editor model: pins can have types (a wire between different types is refused with a reason), nodes can be grouped, and the graph can report problems (loops, missing pins, unwired inputs) before you run it.
-  fr: ModÃ¨le de lâ€™Ã©diteur de nÅ“uds : les broches peuvent avoir un type (un fil entre types diffÃ©rents est refusÃ© avec une raison), les nÅ“uds peuvent Ãªtre regroupÃ©s, et le graphe peut signaler ses problÃ¨mes (boucles, broches absentes, entrÃ©es sans fil) avant lâ€™exÃ©cution.
+  fr: ModÃ¨le de lâ€™Ã©diteur de nÅ“uds : les broches peuvent avoir un type (un fil entre types diffÃ©rents est refusÃ© avec une raison), les nÅ“uds peuvent Ãªtre regroupÃ©s, et le graphe peut signaler ses problÃ¨mes (boucles, broches absentes, entrÃ©es sans fil) avant lâ€™exÃ©cution.
 - The glass style now blurs the panels behind it: the Appearance panel is frosted, not see-through, so its text is easy to read.
-  fr: Le style verre floute maintenant ce qui se trouve derriÃ¨re les panneaux : le panneau Apparence est givrÃ©, et non transparent, donc son texte se lit facilement.
+  fr: Le style verre floute maintenant ce qui se trouve derriÃ¨re les panneaux : le panneau Apparence est givrÃ©, et non transparent, donc son texte se lit facilement.
 - Timeline bars can be dragged to move a task or dragged by their edges to resize it, snapping to whole days. With a bar focused, arrow keys move it one day and Shift plus arrows resize it.
   fr: Les barres de lâ€™Ã©chÃ©ancier se glissent pour dÃ©placer une tÃ¢che, ou par leurs bords pour la redimensionner, par journÃ©e entiÃ¨re. Avec une barre sÃ©lectionnÃ©e, les flÃ¨ches la dÃ©placent dâ€™un jour et Maj + flÃ¨ches la redimensionnent.
 - New Mini Unity demo page: a small editor with a 3D scene where the boxes fall and bounce on Play, a hierarchy to pick objects, and an inspector to edit them. Stop puts everything back.
-  fr: Nouvelle page de dÃ©mo Mini Unity : un petit Ã©diteur avec une scÃ¨ne 3D oÃ¹ les caisses tombent et rebondissent Ã  Jouer, une hiÃ©rarchie pour choisir les objets et un inspecteur pour les modifier. ArrÃªter remet tout en place.
+  fr: Nouvelle page de dÃ©mo Mini Unity : un petit Ã©diteur avec une scÃ¨ne 3D oÃ¹ les caisses tombent et rebondissent Ã  Jouer, une hiÃ©rarchie pour choisir les objets et un inspecteur pour les modifier. ArrÃªter remet tout en place.
 - Buttons keep their size when their label changes (Copy for AI becoming Copied): the text shrinks or is cut instead, so the buttons around it no longer jump.
-  fr: Les boutons gardent leur taille quand leur texte change (Copier pour lâ€™IA devenant CopiÃ©) : le texte rÃ©trÃ©cit ou est coupÃ© au lieu de faire bouger les boutons autour.
+  fr: Les boutons gardent leur taille quand leur texte change (Copier pour lâ€™IA devenant CopiÃ©) : le texte rÃ©trÃ©cit ou est coupÃ© au lieu de faire bouger les boutons autour.
 - The Gantt chart shows a date ruler above the bars (a date every 7 days) and a red line for today when today is in the range.
   fr: Le diagramme de Gantt affiche une rÃ¨gle de dates au-dessus des barres (une date toutes les 7 jours) et une ligne rouge pour aujourdâ€™hui lorsque la date est dans la plage.
 - APDS has a colour picker: a swatch that opens a panel with a saturation and brightness area, a hue slider, a hex field and suggested colours. Escape closes only the picker.
-  fr: APDS a maintenant un sÃ©lecteur de couleur : un Ã©chantillon qui ouvre un panneau avec une zone saturation et luminositÃ©, un curseur de teinte, un champ hexadÃ©cimal et des couleurs suggÃ©rÃ©es. Ã‰chap ferme seulement le sÃ©lecteur.
+  fr: APDS a maintenant un sÃ©lecteur de couleur : un Ã©chantillon qui ouvre un panneau avec une zone saturation et luminositÃ©, un curseur de teinte, un champ hexadÃ©cimal et des couleurs suggÃ©rÃ©es. Ã‰chap ferme seulement le sÃ©lecteur.
 
 - Onboarding is now its own page (/onboarding, with a page per step) instead of a card over every page, and every step has a Back button next to Next.
   fr: Lâ€™accueil est maintenant sa propre page (/onboarding, une page par Ã©tape) au lieu dâ€™une carte par-dessus chaque page, et chaque Ã©tape a un bouton PrÃ©cÃ©dent Ã  cÃ´tÃ© de Suivant.
 
 - The assistant demo has a microphone button: speak a message, see the words appear as you talk, send it, and turn on voice replies to hear answers read aloud. Where the browser has no dictation, the page says so instead of showing a dead button.
-  fr: La dÃ©mo de l'assistant a un bouton de micro : parlez, voyez les mots apparaÃ®tre pendant que vous parlez, envoyez le message, et activez les rÃ©ponses vocales pour entendre les rÃ©ponses lues Ã  voix haute. Si le navigateur ne fait pas de dictÃ©e, la page l'indique au lieu d'afficher un bouton inactif.
+  fr: La dÃ©mo de l'assistant a un bouton de micro : parlez, voyez les mots apparaÃ®tre pendant que vous parlez, envoyez le message, et activez les rÃ©ponses vocales pour entendre les rÃ©ponses lues Ã  voix haute. Si le navigateur ne fait pas de dictÃ©e, la page l'indique au lieu d'afficher un bouton inactif.
 - Added a Soundboard drum rack at the top of the audio page, with pads for click, tap, toggle on and toggle off.
   fr: Ajout dâ€™une table de batterie Soundboard en haut de la page audio, avec des tampons pour clic, tap, bascule activÃ©e et bascule dÃ©sactivÃ©e.
 
@@ -134,13 +179,13 @@
 - The Builder, the demo, the charts, the 3D viewport and more wiki pages are now fully translated and follow the page language; the hard-coded text check now covers the apps too.
   fr: Le Builder, la dÃ©mo, les graphiques, la vue 3D et dâ€™autres pages du wiki sont maintenant entiÃ¨rement traduits et suivent la langue de la page; la vÃ©rification du texte codÃ© en dur couvre aussi les apps.
 - The visual builder zooms and pans like a design tool: Ctrl+wheel or pinch zooms at the pointer, Space+drag or the middle button moves the page (it coasts), and a zoom bar gives 100% and fit to width. Free blocks now have eight resize handles (Shift keeps the shape, Alt turns the snap off).
-  fr: Lâ€™Ã©diteur visuel zoome et se dÃ©place comme un outil de design : Ctrl+molette ou pincement zoome sous le curseur, Espace+glisser ou le bouton du milieu dÃ©place la page (avec inertie), et une barre de zoom donne 100 % et lâ€™ajustement Ã  la largeur. Les blocs libres ont huit poignÃ©es de redimensionnement (Maj garde les proportions, Alt coupe lâ€™aimantation).
+  fr: Lâ€™Ã©diteur visuel zoome et se dÃ©place comme un outil de design : Ctrl+molette ou pincement zoome sous le curseur, Espace+glisser ou le bouton du milieu dÃ©place la page (avec inertie), et une barre de zoom donne 100 % et lâ€™ajustement Ã  la largeur. Les blocs libres ont huit poignÃ©es de redimensionnement (Maj garde les proportions, Alt coupe lâ€™aimantation).
 
 - The Roadmap now tracks the verification findings (accessibility, phone layout, link previews, French, voice chat) and shows mobile, French and link previews as in progress instead of done.
   fr: La feuille de route suit maintenant les constats de vÃ©rification (accessibilitÃ©, mobile, aperÃ§us de liens, franÃ§ais, clavardage vocal) et affiche mobile, franÃ§ais et aperÃ§us de liens comme en cours.
 
 - New History page lists every change to your profile settings, with filters, a side-by-side compare and a restore with Undo. The Status page now lists past incidents.
-  fr: Nouvelle page Historique : elle liste chaque changement de votre profil, avec filtres, comparaison cÃ´te Ã  cÃ´te et restauration avec Annuler. La page Ã‰tat affiche maintenant les incidents passÃ©s.
+  fr: Nouvelle page Historique : elle liste chaque changement de votre profil, avec filtres, comparaison cÃ´te Ã  cÃ´te et restauration avec Annuler. La page Ã‰tat affiche maintenant les incidents passÃ©s.
 
 - Saves now go to IndexedDB with autosave, the delete-all dialog shows a receipt of what was erased, the splash only shows on a cold start, each page has its own share card text, and the blog can be written in markdown.
   fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des donnÃ©es affiche un reÃ§u de ce qui a Ã©tÃ© effacÃ©, l'Ã©cran de dÃ©marrage n'apparaÃ®t qu'Ã  froid, chaque page a son propre texte de carte de partage, et le blogue peut s'Ã©crire en markdown.
@@ -152,54 +197,54 @@
   fr: Lâ€™entrÃ©e Wiki du panneau latÃ©ral se dÃ©plie maintenant en liste des pages du wiki, et sur un dossier sÃ©lectionnÃ© la flÃ¨che est dans la ligne en surbrillance.
 
 - Audio now has a microphone: hear yourself through a loopback, see its level, and send it to the master with reverb, on the Audio page and on the new Audio > Microphone page. A new webcam component (with a demo page) previews the camera and takes photos.
-  fr: Lâ€™audio a maintenant un microphone : entendez-vous en boucle de retour, voyez son niveau et envoyez-le au principal avec de la rÃ©verbÃ©ration, sur la page Audio et sur la nouvelle page Audio > Microphone. Un nouveau composant de camÃ©ra (avec une page de dÃ©mo) affiche lâ€™aperÃ§u et prend des photos.
+  fr: Lâ€™audio a maintenant un microphone : entendez-vous en boucle de retour, voyez son niveau et envoyez-le au principal avec de la rÃ©verbÃ©ration, sur la page Audio et sur la nouvelle page Audio > Microphone. Un nouveau composant de camÃ©ra (avec une page de dÃ©mo) affiche lâ€™aperÃ§u et prend des photos.
 
 - The visual builder is now linked from the side panel and has a way back to the wiki. It also got a clearer layout: panels you can resize by dragging, the Layers hierarchy on the right (the shared tree, with drag to reorder or nest), a name tag and quick actions on the selected block, Ctrl+X to cut, Ctrl+G to wrap, Tab to move between layers, a note after every add, copy or paste, and new blocks land where you drop them.
-  fr: L’éditeur visuel est maintenant lié depuis le panneau latéral et offre un retour au wiki. Mise en page plus claire : panneaux redimensionnables par glisser, hiérarchie des calques à droite (l’arbre partagé, avec glisser pour réordonner ou imbriquer), étiquette et actions rapides sur le bloc sélectionné, Ctrl+X pour couper, Ctrl+G pour regrouper, Tab pour passer d’un calque à l’autre, une note après chaque ajout, copie ou collage, et les nouveaux blocs arrivent là où vous les déposez.
+  fr: L’éditeur visuel est maintenant lié depuis le panneau latéral et offre un retour au wiki. Mise en page plus claire : panneaux redimensionnables par glisser, hiérarchie des calques à droite (l’arbre partagé, avec glisser pour réordonner ou imbriquer), étiquette et actions rapides sur le bloc sélectionné, Ctrl+X pour couper, Ctrl+G pour regrouper, Tab pour passer d’un calque à l’autre, une note après chaque ajout, copie ou collage, et les nouveaux blocs arrivent là où vous les déposez.
 - Every side panel folder is now a page: click it to see its contents as cards and unfold it.
-  fr: Chaque dossier du panneau latéral est maintenant une page : un clic affiche son contenu en cartes et le déplie.
-  fr: Chaque dossier du panneau latÃ©ral est maintenant une page : un clic affiche son contenu en cartes et le dÃ©plie.
+  fr: Chaque dossier du panneau latéral est maintenant une page : un clic affiche son contenu en cartes et le déplie.
+  fr: Chaque dossier du panneau latÃ©ral est maintenant une page : un clic affiche son contenu en cartes et le dÃ©plie.
 
 - The Philosophy and Systems pages are gone: the Components page shows the live components, and system progress (with its progress bars) now lives on the Roadmap. Old links still work.
-  fr: Les pages Philosophie et SystÃ¨mes nâ€™existent plus : la page Composants montre les composants en direct, et lâ€™avancement des systÃ¨mes (avec ses barres) est maintenant dans la feuille de route. Les anciens liens fonctionnent toujours.
+  fr: Les pages Philosophie et SystÃ¨mes nâ€™existent plus : la page Composants montre les composants en direct, et lâ€™avancement des systÃ¨mes (avec ses barres) est maintenant dans la feuille de route. Les anciens liens fonctionnent toujours.
 - A side panel folder that has its own page (About) is now a link: click it to open the page and unfold it, with no duplicate entry inside.
-  fr: Un dossier du panneau latÃ©ral qui a sa propre page (Ã€ propos) est maintenant un lien : un clic ouvre la page et dÃ©plie le dossier, sans doublon Ã  lâ€™intÃ©rieur.
+  fr: Un dossier du panneau latÃ©ral qui a sa propre page (Ã€ propos) est maintenant un lien : un clic ouvre la page et dÃ©plie le dossier, sans doublon Ã  lâ€™intÃ©rieur.
 
 - Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
-  fr: La documentation et les dÃ©mos en direct forment maintenant une seule application : les dÃ©mos sâ€™ouvrent depuis le panneau latÃ©ral, avec le mÃªme menu, la mÃªme recherche et le mÃªme thÃ¨me.
+  fr: La documentation et les dÃ©mos en direct forment maintenant une seule application : les dÃ©mos sâ€™ouvrent depuis le panneau latÃ©ral, avec le mÃªme menu, la mÃªme recherche et le mÃªme thÃ¨me.
 
 - Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
-  fr: La documentation et les dÃ©mos en direct forment maintenant une seule application : les dÃ©mos sâ€™ouvrent depuis le panneau latÃ©ral, avec le mÃªme menu, la mÃªme recherche et le mÃªme thÃ¨me.
+  fr: La documentation et les dÃ©mos en direct forment maintenant une seule application : les dÃ©mos sâ€™ouvrent depuis le panneau latÃ©ral, avec le mÃªme menu, la mÃªme recherche et le mÃªme thÃ¨me.
 
 - Every demo page (including 3D), Tests, Credits, Brand, Licences and the settings pages are now in the side panel and the search palette.
   fr: Toutes les pages de la dÃ©mo (dont la 3D), Tests, CrÃ©dits, Marque, Licences et les rÃ©glages sont maintenant dans le panneau latÃ©ral et la recherche.
 
 - Charts: axis labels and values are now readable in dark mode.
-  fr: Graphiques : les Ã©tiquettes des axes et les valeurs sont maintenant lisibles en mode sombre.
+  fr: Graphiques : les Ã©tiquettes des axes et les valeurs sont maintenant lisibles en mode sombre.
 
 - Mixer: new Routing view draws the channels, the two effect sends and the main bus as nodes joined by cables, like FL Studio. Drag a cable's knob to set its level, click it to connect or cut, or drag from a node's dot to another node to patch them.
-  fr: MÃ©langeur : une nouvelle vue Routage dessine les canaux, les deux dÃ©parts d'effets et le bus principal comme des nÅ“uds reliÃ©s par des cÃ¢bles, comme dans FL Studio. Glissez le bouton d'un cÃ¢ble pour rÃ©gler son niveau, cliquez pour le brancher ou le couper, ou glissez d'un point de sortie vers un autre nÅ“ud pour les relier.
+  fr: MÃ©langeur : une nouvelle vue Routage dessine les canaux, les deux dÃ©parts d'effets et le bus principal comme des nÅ“uds reliÃ©s par des cÃ¢bles, comme dans FL Studio. Glissez le bouton d'un cÃ¢ble pour rÃ©gler son niveau, cliquez pour le brancher ou le couper, ou glissez d'un point de sortie vers un autre nÅ“ud pour les relier.
 
 - Systems: new onboarding (language, theme, short tour, replay at /settings/onboarding), experimental features and developer mode (tap the version 7 times), rebindable palette shortcut, wiki search, roadmap filter, and a clearer delete-all-data dialog.
-  fr: SystÃ¨mes : nouvel accueil (langue, thÃ¨me, courte visite, reprise Ã  /settings/onboarding), fonctions expÃ©rimentales et mode dÃ©veloppeur (touchez la version 7 fois), raccourci de la palette modifiable, recherche dans le wiki, filtre de la feuille de route et boÃ®te de suppression des donnÃ©es plus claire.
+  fr: SystÃ¨mes : nouvel accueil (langue, thÃ¨me, courte visite, reprise Ã  /settings/onboarding), fonctions expÃ©rimentales et mode dÃ©veloppeur (touchez la version 7 fois), raccourci de la palette modifiable, recherche dans le wiki, filtre de la feuille de route et boÃ®te de suppression des donnÃ©es plus claire.
 
 - The roadmap now counts 70 more finished Systems and App shell items.
   fr: La feuille de route compte 70 Ã©lÃ©ments de plus terminÃ©s dans SystÃ¨mes et Coquille d'application.
 
 - Docs and live demos are now one app: the demos open from the side panel with the same menu, search and theme.
-  fr: La documentation et les dÃ©mos en direct forment maintenant une seule application : les dÃ©mos sâ€™ouvrent depuis le panneau latÃ©ral, avec le mÃªme menu, la mÃªme recherche et le mÃªme thÃ¨me.
+  fr: La documentation et les dÃ©mos en direct forment maintenant une seule application : les dÃ©mos sâ€™ouvrent depuis le panneau latÃ©ral, avec le mÃªme menu, la mÃªme recherche et le mÃªme thÃ¨me.
 
 - Charts: axis labels and values are now readable in dark mode.
-  fr: Graphiques : les Ã©tiquettes des axes et les valeurs sont maintenant lisibles en mode sombre.
+  fr: Graphiques : les Ã©tiquettes des axes et les valeurs sont maintenant lisibles en mode sombre.
 
 - Mixer: new Routing view draws the channels, the two effect sends and the main bus as nodes joined by cables, like FL Studio. Drag a cable's knob to set its level, click it to connect or cut, or drag from a node's dot to another node to patch them.
-  fr: MÃ©langeur : une nouvelle vue Routage dessine les canaux, les deux dÃ©parts d'effets et le bus principal comme des nÅ“uds reliÃ©s par des cÃ¢bles, comme dans FL Studio. Glissez le bouton d'un cÃ¢ble pour rÃ©gler son niveau, cliquez pour le brancher ou le couper, ou glissez d'un point de sortie vers un autre nÅ“ud pour les relier.
+  fr: MÃ©langeur : une nouvelle vue Routage dessine les canaux, les deux dÃ©parts d'effets et le bus principal comme des nÅ“uds reliÃ©s par des cÃ¢bles, comme dans FL Studio. Glissez le bouton d'un cÃ¢ble pour rÃ©gler son niveau, cliquez pour le brancher ou le couper, ou glissez d'un point de sortie vers un autre nÅ“ud pour les relier.
 
 - The roadmap now shows what has really shipped (74 items done), and the Components page has live switch, slider and popup examples plus a card for each component package.
   fr: La feuille de route montre ce qui est vraiment livrÃ© (74 Ã©lÃ©ments terminÃ©s), et la page Composants a des exemples en direct (interrupteur, curseur, fenÃªtre) et une carte par paquet de composants.
 
 - Fuzzy search forgives more typos: 3-letter words and misspellings inside a word now match, so "Togg lwe dark mdoe" finds "Toggle dark mode".
-  fr: La recherche floue pardonne plus de fautes de frappe : les mots de 3 lettres et les fautes Ã  l'intÃ©rieur d'un mot trouvent maintenant leur rÃ©sultat.
+  fr: La recherche floue pardonne plus de fautes de frappe : les mots de 3 lettres et les fautes Ã  l'intÃ©rieur d'un mot trouvent maintenant leur rÃ©sultat.
 
 - Copy to clipboard demo: the Copy button now lines up with the text field.
 ## 2026-12-17
@@ -209,7 +254,7 @@
 - Particles have their own page (/particles). Fireflies are tiny and blink, bubbles look like bubbles, embers are small glows, balloons and streamers are smaller.
   fr: Les particules ont leur propre page (/particules). Les lucioles sont minuscules et clignotent, les bulles ressemblent Ã  des bulles, les braises sont de petites lueurs, ballons et serpentins sont plus petits.
 - The magic page is gone. Its parts are now general: pearl is a prop on any button, the outline wraps any field, shimmer is an element, and liquid glass is the glass theme.
-  fr: La page magie a disparu. Ses Ã©lÃ©ments sont maintenant gÃ©nÃ©raux : le perlÃ© est une option de tout bouton, le contour entoure tout champ, le scintillement est un Ã©lÃ©ment, et le verre liquide est un thÃ¨me.
+  fr: La page magie a disparu. Ses Ã©lÃ©ments sont maintenant gÃ©nÃ©raux : le perlÃ© est une option de tout bouton, le contour entoure tout champ, le scintillement est un Ã©lÃ©ment, et le verre liquide est un thÃ¨me.
 
 - Every text in the app now has a clear key like Menu.Settings.Audio.Volume.Title, kept in a catalog next to its module, and a test checks the naming.
   fr: Chaque texte de lâ€™app a maintenant une clÃ© claire, comme Menu.Settings.Audio.Volume.Title, rangÃ©e dans un catalogue Ã  cÃ´tÃ© de son module, et un test vÃ©rifie le nommage.
@@ -218,7 +263,7 @@
   fr: Les boutons Ã  icÃ´ne seule sont maintenant carrÃ©s, et le bouton de danger est rouge uni, plus proche du style shadcn.
 
 - Accessibility pass on every page: the language and search buttons are announced with their visible text, a few low-contrast labels and links are darker or underlined, and code blocks and the builder canvas can be scrolled with the keyboard.
-  fr: Passe dâ€™accessibilitÃ© sur toutes les pages : les boutons de langue et de recherche sont annoncÃ©s avec leur texte visible, quelques libellÃ©s et liens peu contrastÃ©s sont plus foncÃ©s ou soulignÃ©s, et les blocs de code et le canevas du gÃ©nÃ©rateur dÃ©filent au clavier.
+  fr: Passe dâ€™accessibilitÃ© sur toutes les pages : les boutons de langue et de recherche sont annoncÃ©s avec leur texte visible, quelques libellÃ©s et liens peu contrastÃ©s sont plus foncÃ©s ou soulignÃ©s, et les blocs de code et le canevas du gÃ©nÃ©rateur dÃ©filent au clavier.
 
 - The Builder now shows the build version, time since build, commit and app status at the bottom.
   fr: Le Builder affiche maintenant en bas la version, le temps Ã©coulÃ© depuis la compilation, le commit et lâ€™Ã©tat de lâ€™application.
@@ -227,159 +272,159 @@
   fr: Tout le texte des composants (menus, rÃ©glages, tableaux, calendrier, notifications, boutons) suit maintenant la langue de lâ€™application, et le franÃ§ais et lâ€™anglais sont gardÃ©s Ã  jour par une vÃ©rification automatique.
 
 - Your saved settings, layouts and offline copies now go through one storage layer, so Export all my data and Delete all my data cover everything the app keeps on this device, including new features. A full or blocked browser storage no longer loses a setting for the session.
-  fr: Vos rÃ©glages, mises en page et copies hors ligne passent maintenant par une seule couche de stockage : Exporter toutes mes donnÃ©es et Supprimer toutes mes donnÃ©es couvrent tout ce que lâ€™application garde sur cet appareil, y compris les nouvelles fonctions. Un stockage plein ou bloquÃ© ne fait plus perdre un rÃ©glage pendant la session.
+  fr: Vos rÃ©glages, mises en page et copies hors ligne passent maintenant par une seule couche de stockage : Exporter toutes mes donnÃ©es et Supprimer toutes mes donnÃ©es couvrent tout ce que lâ€™application garde sur cet appareil, y compris les nouvelles fonctions. Un stockage plein ou bloquÃ© ne fait plus perdre un rÃ©glage pendant la session.
 - One design kept per component; the extra options are gone.
   fr: Un seul design gardÃ© par composant; les options en trop sont retirÃ©es.
 
 ## 2026-12-17
 
 - Removed the Vetos page: the agent now decides which variant stays.
-  fr: Page Vetos retirÃ©e : lâ€™agent dÃ©cide maintenant quelle variante reste.
+  fr: Page Vetos retirÃ©e : lâ€™agent dÃ©cide maintenant quelle variante reste.
 
 - Settings: the demo has a Settings window (/design/demo/settings) with a profile section (name, colour, language and theme applied at once), audio and security. The profile section can be reset, and the last change can be undone.
-  fr: RÃ©glages : la dÃ©mo a une fenÃªtre RÃ©glages (/design/demo/settings) avec une section profil (nom, couleur, langue et thÃ¨me appliquÃ©s tout de suite), audio et sÃ©curitÃ©. La section profil se rÃ©initialise, et la derniÃ¨re modification peut Ãªtre annulÃ©e.
+  fr: RÃ©glages : la dÃ©mo a une fenÃªtre RÃ©glages (/design/demo/settings) avec une section profil (nom, couleur, langue et thÃ¨me appliquÃ©s tout de suite), audio et sÃ©curitÃ©. La section profil se rÃ©initialise, et la derniÃ¨re modification peut Ãªtre annulÃ©e.
 - Blog: the wiki has a Blog (/blog) with a page per post and an RSS feed (/design/blog/rss.xml) for feed readers.
-  fr: Blogue : le wiki a un blogue (/blog) avec une page par billet et un flux RSS (/design/blog/rss.xml) pour les lecteurs de flux.
+  fr: Blogue : le wiki a un blogue (/blog) avec une page par billet et un flux RSS (/design/blog/rss.xml) pour les lecteurs de flux.
 - New speed dial: one global timescale (and per-area data-timescale) slows down or speeds up CSS animations, particles and 3D scenes. Try the Speed slider above the spinners on the demo Components page.
-  fr: Nouveau rÃ©glage de vitesse : une Ã©chelle de temps globale (et locale, avec data-timescale) ralentit ou accÃ©lÃ¨re les animations CSS, les particules et les scÃ¨nes 3D. Essayez le curseur Vitesse au-dessus des indicateurs de chargement, sur la page Composants de la dÃ©mo.
+  fr: Nouveau rÃ©glage de vitesse : une Ã©chelle de temps globale (et locale, avec data-timescale) ralentit ou accÃ©lÃ¨re les animations CSS, les particules et les scÃ¨nes 3D. Essayez le curseur Vitesse au-dessus des indicateurs de chargement, sur la page Composants de la dÃ©mo.
 
 - About and wiki: the About pages (credits, brand with a downloadable SVG mark, licences) and the wiki and developer docs now have real topic pages on tokens, elements, components, systems, themes, architecture, API and contributing, in English and French.
-  fr: Ã€ propos et wiki : les pages Ã€ propos (crÃ©dits, marque avec un symbole SVG Ã  tÃ©lÃ©charger, licences) et le wiki et la documentation pour dÃ©veloppeurs ont maintenant de vraies pages de sujets (jetons, Ã©lÃ©ments, composants, systÃ¨mes, thÃ¨mes, architecture, API et contribution), en anglais et en franÃ§ais.
+  fr: Ã€ propos et wiki : les pages Ã€ propos (crÃ©dits, marque avec un symbole SVG Ã  tÃ©lÃ©charger, licences) et le wiki et la documentation pour dÃ©veloppeurs ont maintenant de vraies pages de sujets (jetons, Ã©lÃ©ments, composants, systÃ¨mes, thÃ¨mes, architecture, API et contribution), en anglais et en franÃ§ais.
 - Ctrl+K: the palette lists the commands you ran most recently first, and finds the settings, about, credits, licences, tests, blog and docs pages in English or French. A 2D choropleth map joins the chart gallery.
-  fr: Ctrl+K : la palette affiche dâ€™abord les commandes utilisÃ©es rÃ©cemment, et trouve les pages RÃ©glages, Ã€ propos, CrÃ©dits, Licences, Tests, Blogue et Documentation en franÃ§ais ou en anglais. Une carte choroplÃ¨the 2D rejoint la galerie des graphiques.
+  fr: Ctrl+K : la palette affiche dâ€™abord les commandes utilisÃ©es rÃ©cemment, et trouve les pages RÃ©glages, Ã€ propos, CrÃ©dits, Licences, Tests, Blogue et Documentation en franÃ§ais ou en anglais. Une carte choroplÃ¨the 2D rejoint la galerie des graphiques.
 - Popups: the background blur slider now works even when the device switched to economy mode on its own.
-  fr: FenÃªtres : le curseur de flou dâ€™arriÃ¨re-plan fonctionne maintenant mÃªme quand lâ€™appareil est passÃ© seul en mode Ã©conomie.
+  fr: FenÃªtres : le curseur de flou dâ€™arriÃ¨re-plan fonctionne maintenant mÃªme quand lâ€™appareil est passÃ© seul en mode Ã©conomie.
 ## 2026-12-17
 
 - Every component is now described once (a spec): the builder palette, the wiki Elements catalogue, the Vetos variants and the new `/design/components.json` are generated from it, with checks for states, accessibility and exported HTML.
-  fr: Chaque composant est dÃ©crit une seule fois (une spec) : la palette du builder, le catalogue du wiki, les variantes de Vetos et le nouveau `/design/components.json` en sont gÃ©nÃ©rÃ©s, avec des vÃ©rifications des Ã©tats, de lâ€™accessibilitÃ© et du HTML exportÃ©.
+  fr: Chaque composant est dÃ©crit une seule fois (une spec) : la palette du builder, le catalogue du wiki, les variantes de Vetos et le nouveau `/design/components.json` en sont gÃ©nÃ©rÃ©s, avec des vÃ©rifications des Ã©tats, de lâ€™accessibilitÃ© et du HTML exportÃ©.
 - The Comparisons page has about 30 more live side-by-side demos: switch, tabs, toast, alert, confirm, sheet, resizable panels, data table, bar chart, donut, sparkline, stat tile, progress and heatmap against shadcn/ui, plus tabs, alert, table and progress against MUI, Ant Design and Chakra UI.
-  fr: La page Comparaisons compte une trentaine de dÃ©mos cÃ´te Ã  cÃ´te de plus : interrupteur, onglets, toast, alerte, confirmation, panneau, panneaux redimensionnables, tableau, graphiques, tuile de statistique, progression et carte thermique face Ã  shadcn/ui, et onglets, alerte, tableau et progression face Ã  MUI, Ant Design et Chakra UI.
+  fr: La page Comparaisons compte une trentaine de dÃ©mos cÃ´te Ã  cÃ´te de plus : interrupteur, onglets, toast, alerte, confirmation, panneau, panneaux redimensionnables, tableau, graphiques, tuile de statistique, progression et carte thermique face Ã  shadcn/ui, et onglets, alerte, tableau et progression face Ã  MUI, Ant Design et Chakra UI.
 - Demo: four work-app examples at /design/demo/github (repo file tree and pull requests), /gmail (inbox with search and a reading pane), /sheets (spreadsheet grid with formulas) and /docs (document with a clickable outline).
-  fr: DÃ©mo : quatre exemples dâ€™applications de travail Ã  /design/demo/github (arborescence du dÃ©pÃ´t et demandes de fusion), /gmail (boÃ®te de rÃ©ception avec recherche et volet de lecture), /sheets (grille de calcul avec formules) et /docs (document avec plan cliquable).
+  fr: DÃ©mo : quatre exemples dâ€™applications de travail Ã  /design/demo/github (arborescence du dÃ©pÃ´t et demandes de fusion), /gmail (boÃ®te de rÃ©ception avec recherche et volet de lecture), /sheets (grille de calcul avec formules) et /docs (document avec plan cliquable).
 - Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @apds/ui, used on the Offline list demo).
-  fr: Listes et tableaux : les lignes rÃ©organisÃ©es glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @apds/ui, utilisÃ© dans la dÃ©mo de liste hors ligne).
+  fr: Listes et tableaux : les lignes rÃ©organisÃ©es glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @apds/ui, utilisÃ© dans la dÃ©mo de liste hors ligne).
 - Mixer: route each channel to main and/or two effect sends (reverb, echo, each with its own EQ), edit a 5-band EQ by dragging dots over the live spectrum, meters hold their peak and sink slowly, and a spectrogram shows the output. The metronome no longer gets reverb.
-  fr: MÃ©langeur : chaque canal peut aller au principal et/ou Ã  deux dÃ©parts dâ€™effets (rÃ©verbÃ©ration, Ã©cho, chacun avec son Ã©galiseur), Ã©galiseur Ã  5 bandes Ã  glisser sur le spectre en direct, indicateurs qui retiennent leur crÃªte puis redescendent doucement, et spectrogramme de la sortie. Le mÃ©tronome nâ€™a plus de rÃ©verbÃ©ration.
+  fr: MÃ©langeur : chaque canal peut aller au principal et/ou Ã  deux dÃ©parts dâ€™effets (rÃ©verbÃ©ration, Ã©cho, chacun avec son Ã©galiseur), Ã©galiseur Ã  5 bandes Ã  glisser sur le spectre en direct, indicateurs qui retiennent leur crÃªte puis redescendent doucement, et spectrogramme de la sortie. Le mÃ©tronome nâ€™a plus de rÃ©verbÃ©ration.
 - Wiki navigation labels (sidebar, menu, search, command palette and the 404 page guesses) now switch between French and English with the language switch; the Demo has the switch too.
   fr: Ã‰tiquettes de navigation du wiki (barre latÃ©rale, menu, recherche, palette de commandes et suggestions de la page 404) qui basculent entre franÃ§ais et anglais avec le sÃ©lecteur de langue; la DÃ©mo a aussi le sÃ©lecteur.
 - A bottom strip tells you when a newer build of the site is out (checked every 5 minutes, reload is your choice), and the top bar shows the live CI run: queued, running with an estimated time left, done or failed, with a refresh button.
-  fr: Une bande en bas de page vous avertit quand une version plus rÃ©cente du site est en ligne (vÃ©rifiÃ©e toutes les 5 minutes; recharger reste votre choix), et la barre du haut affiche lâ€™exÃ©cution CI en direct : en file, en cours avec le temps restant estimÃ©, terminÃ©e ou en Ã©chec, avec un bouton dâ€™actualisation.
+  fr: Une bande en bas de page vous avertit quand une version plus rÃ©cente du site est en ligne (vÃ©rifiÃ©e toutes les 5 minutes; recharger reste votre choix), et la barre du haut affiche lâ€™exÃ©cution CI en direct : en file, en cours avec le temps restant estimÃ©, terminÃ©e ou en Ã©chec, avec un bouton dâ€™actualisation.
 - The /tests page shows the latest test run (failing tests first, then the slowest), with the build it ran on, and a console panel that copies the browser's recent log lines.
   fr: La page /tests affiche le dernier passage des tests (les Ã©checs dâ€™abord, puis les plus lents), avec le build testÃ©, et un panneau de console qui copie les derniÃ¨res lignes du journal du navigateur.
 - Package layers are now written down and checked on every build: a package can only use packages below it, and the browser entry of the meta package no longer pulls the server image renderer.
-  fr: Les couches de paquets sont maintenant documentÃ©es et vÃ©rifiÃ©es Ã  chaque compilation : un paquet ne peut utiliser que les paquets en dessous, et lâ€™entrÃ©e navigateur du paquet meta nâ€™emporte plus le rendu dâ€™images du serveur.
+  fr: Les couches de paquets sont maintenant documentÃ©es et vÃ©rifiÃ©es Ã  chaque compilation : un paquet ne peut utiliser que les paquets en dessous, et lâ€™entrÃ©e navigateur du paquet meta nâ€™emporte plus le rendu dâ€™images du serveur.
 - Shared links to Builder and Vetos now show a proper card (title, description, image); the 404 "did you mean" guide is now one shared component, and every "done" roadmap item must have a package, demo route and test.
   fr: Les liens partagÃ©s vers Builder et Vetos affichent maintenant une vraie carte (titre, description, image); le guide 404 Â« Vouliez-vous dire Â» est un composant partagÃ©, et chaque Ã©lÃ©ment Â« terminÃ© Â» de la feuille de route doit avoir un paquet, une route de dÃ©mo et un test.
 - The vetos gallery shows a "Sign in to save" link when you are not signed in as the owner, and keeps your decisions on this device until you are.
   fr: La galerie des vetos affiche Â« Se connecter pour enregistrer Â» quand vous n'Ãªtes pas connectÃ© comme propriÃ©taire, et garde vos dÃ©cisions sur cet appareil en attendant.
 - Lists and tables: rows that get reordered now glide to their new place instead of jumping (`useFlip` in @apds/ui, used on the Offline list demo).
-  fr: Listes et tableaux : les lignes rÃ©organisÃ©es glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @apds/ui, utilisÃ© dans la dÃ©mo de liste hors ligne).
+  fr: Listes et tableaux : les lignes rÃ©organisÃ©es glissent maintenant vers leur nouvelle place au lieu de sauter (`useFlip` dans @apds/ui, utilisÃ© dans la dÃ©mo de liste hors ligne).
 - Mixer: route each channel to main and/or two effect sends (reverb, echo, each with its own EQ), edit a 5-band EQ by dragging dots over the live spectrum, meters hold their peak and sink slowly, and a spectrogram shows the output. The metronome no longer gets reverb.
-  fr: MÃ©langeur : chaque canal peut aller au principal et/ou Ã  deux dÃ©parts dâ€™effets (rÃ©verbÃ©ration, Ã©cho, chacun avec son Ã©galiseur), Ã©galiseur Ã  5 bandes Ã  glisser sur le spectre en direct, indicateurs qui retiennent leur crÃªte puis redescendent doucement, et spectrogramme de la sortie. Le mÃ©tronome nâ€™a plus de rÃ©verbÃ©ration.
+  fr: MÃ©langeur : chaque canal peut aller au principal et/ou Ã  deux dÃ©parts dâ€™effets (rÃ©verbÃ©ration, Ã©cho, chacun avec son Ã©galiseur), Ã©galiseur Ã  5 bandes Ã  glisser sur le spectre en direct, indicateurs qui retiennent leur crÃªte puis redescendent doucement, et spectrogramme de la sortie. Le mÃ©tronome nâ€™a plus de rÃ©verbÃ©ration.
 - Wiki navigation labels (sidebar, menu, search, command palette and the 404 page guesses) now switch between French and English with the language switch; the Demo has the switch too.
   fr: Ã‰tiquettes de navigation du wiki (barre latÃ©rale, menu, recherche, palette de commandes et suggestions de la page 404) qui basculent entre franÃ§ais et anglais avec le sÃ©lecteur de langue; la DÃ©mo a aussi le sÃ©lecteur.
 - A bottom strip tells you when a newer build of the site is out (checked every 5 minutes, reload is your choice), and the top bar shows the live CI run: queued, running with an estimated time left, done or failed, with a refresh button.
-  fr: Une bande en bas de page vous avertit quand une version plus rÃ©cente du site est en ligne (vÃ©rifiÃ©e toutes les 5 minutes; recharger reste votre choix), et la barre du haut affiche lâ€™exÃ©cution CI en direct : en file, en cours avec le temps restant estimÃ©, terminÃ©e ou en Ã©chec, avec un bouton dâ€™actualisation.
+  fr: Une bande en bas de page vous avertit quand une version plus rÃ©cente du site est en ligne (vÃ©rifiÃ©e toutes les 5 minutes; recharger reste votre choix), et la barre du haut affiche lâ€™exÃ©cution CI en direct : en file, en cours avec le temps restant estimÃ©, terminÃ©e ou en Ã©chec, avec un bouton dâ€™actualisation.
 - The /tests page shows the latest test run (failing tests first, then the slowest), with the build it ran on, and a console panel that copies the browser's recent log lines.
   fr: La page /tests affiche le dernier passage des tests (les Ã©checs dâ€™abord, puis les plus lents), avec le build testÃ©, et un panneau de console qui copie les derniÃ¨res lignes du journal du navigateur.
 - Vetos hides components that have a single variant (nothing to compare); "Include single variants" in Display brings them back.
   fr: Vetos masque les composants Ã  variante unique (rien Ã  comparer); Â« Inclure les variantes seules Â» dans Affichage les ramÃ¨ne.
 - Demo: the Components page now shows the link-preview card, themed scrollbars, fuzzy search and an undo window for deletes, all live.
-  fr: DÃ©mo : la page Composants montre maintenant la carte d'aperÃ§u de lien, les barres de dÃ©filement thÃ©matiques, la recherche floue et une fenÃªtre d'annulation pour les suppressions, en direct.
+  fr: DÃ©mo : la page Composants montre maintenant la carte d'aperÃ§u de lien, les barres de dÃ©filement thÃ©matiques, la recherche floue et une fenÃªtre d'annulation pour les suppressions, en direct.
 - Vetos: the components panel is now the shared side panel: resize, collapse, sections per layer, hide and reorder, and a drawer on phones.
-  fr: Vetos : le panneau des composants est maintenant le panneau latÃ©ral commun : redimensionner, rÃ©duire, sections par couche, masquer et rÃ©organiser, et un tiroir sur tÃ©lÃ©phone.
+  fr: Vetos : le panneau des composants est maintenant le panneau latÃ©ral commun : redimensionner, rÃ©duire, sections par couche, masquer et rÃ©organiser, et un tiroir sur tÃ©lÃ©phone.
 - Economy mode: the leaf and battery icon now sits in the top bar of the site, the Builder, Vetos and every shell app; it is tinted while the device saves power and opens the performance panel.
-  fr: Mode Ã©conomie : l'icÃ´ne feuille et pile est maintenant dans la barre du haut du site, du Builder, de Vetos et de chaque application ; elle est teintÃ©e quand l'appareil Ã©conomise et ouvre le panneau de performance.
+  fr: Mode Ã©conomie : l'icÃ´ne feuille et pile est maintenant dans la barre du haut du site, du Builder, de Vetos et de chaque application ; elle est teintÃ©e quand l'appareil Ã©conomise et ouvre le panneau de performance.
 - Vetos tabs, chips, buttons and list rows now show press feedback, and selected rows still react to hover.
   fr: Les onglets, pastilles, boutons et lignes de Vetos rÃ©agissent au clic, et les lignes choisies rÃ©agissent aussi au survol.
 - Particles: five nature presets (rain with splashes, shooting stars, aurora, golden dust, lightning), each as a burst or a continuous mood.
-  fr: Particules : cinq effets de nature (pluie avec Ã©claboussures, Ã©toiles filantes, aurore, poussiÃ¨re dorÃ©e, Ã©clair), chacun en rafale ou en ambiance continue.
+  fr: Particules : cinq effets de nature (pluie avec Ã©claboussures, Ã©toiles filantes, aurore, poussiÃ¨re dorÃ©e, Ã©clair), chacun en rafale ou en ambiance continue.
 - The offline list has a Backups panel: save to this device or to your cloud account (signed in, private to you), back up now, and export the list as JSON.
-  fr: La liste hors ligne a un panneau Sauvegardes : enregistrer sur cet appareil ou dans votre compte infonuagique (connectÃ©, privÃ© pour vous), sauvegarder maintenant et exporter la liste en JSON.
+  fr: La liste hors ligne a un panneau Sauvegardes : enregistrer sur cet appareil ou dans votre compte infonuagique (connectÃ©, privÃ© pour vous), sauvegarder maintenant et exporter la liste en JSON.
 - Notification settings: a switch turns system notifications on or off. It asks for permission only when you click it, and says when they are not set up yet.
-  fr: RÃ©glages des notifications : un interrupteur active ou dÃ©sactive les notifications systÃ¨me. La permission nâ€™est demandÃ©e quâ€™au clic, et le rÃ©glage indique quand il nâ€™est pas encore configurÃ©.
+  fr: RÃ©glages des notifications : un interrupteur active ou dÃ©sactive les notifications systÃ¨me. La permission nâ€™est demandÃ©e quâ€™au clic, et le rÃ©glage indique quand il nâ€™est pas encore configurÃ©.
 - Notification settings: a switch turns system notifications on or off, even when the app is closed. It asks for permission only when you click it.
-  fr: RÃ©glages des notifications : un interrupteur active ou dÃ©sactive les notifications systÃ¨me, mÃªme lorsque lâ€™application est fermÃ©e. La permission nâ€™est demandÃ©e quâ€™au clic.
+  fr: RÃ©glages des notifications : un interrupteur active ou dÃ©sactive les notifications systÃ¨me, mÃªme lorsque lâ€™application est fermÃ©e. La permission nâ€™est demandÃ©e quâ€™au clic.
 - Every app now ships a sitemap.xml (its public pages) and a robots.txt (private settings and API kept out of search).
   fr: Chaque application publie maintenant un sitemap.xml (ses pages publiques) et un robots.txt (rÃ©glages et API privÃ©s exclus des moteurs de recherche).
 - Spinners are calmer: they no longer chase or run from the cursor. Rings spin faster as it nears, equalizer bars lean toward it, the bouncing ball jumps where it points, and a click kicks any spinner; the heart stays big and still on hover and pumps on click.
-  fr: Les indicateurs de chargement sont plus calmes : ils ne poursuivent ni ne fuient plus le curseur. Les anneaux accÃ©lÃ¨rent Ã  son approche, les barres de lâ€™Ã©galiseur se penchent vers lui, la balle rebondit Ã  lâ€™endroit visÃ© et un clic donne une impulsion; le cÅ“ur reste gros et immobile au survol et bat au clic.
+  fr: Les indicateurs de chargement sont plus calmes : ils ne poursuivent ni ne fuient plus le curseur. Les anneaux accÃ©lÃ¨rent Ã  son approche, les barres de lâ€™Ã©galiseur se penchent vers lui, la balle rebondit Ã  lâ€™endroit visÃ© et un clic donne une impulsion; le cÅ“ur reste gros et immobile au survol et bat au clic.
 - Yellow light filter: a warm overlay you can turn on, schedule (automatic start and end) and dim now also covers the Site, Builder and Vetos (set it in Settings, Appearance).
-  fr: Filtre de lumiÃ¨re jaune : une couche chaude quâ€™on peut activer, programmer (dÃ©but et fin automatiques) et attÃ©nuer, couvre maintenant aussi le Site, le Builder et Vetos (rÃ©glage dans ParamÃ¨tres, Apparence).
+  fr: Filtre de lumiÃ¨re jaune : une couche chaude quâ€™on peut activer, programmer (dÃ©but et fin automatiques) et attÃ©nuer, couvre maintenant aussi le Site, le Builder et Vetos (rÃ©glage dans ParamÃ¨tres, Apparence).
 - Entity data can now sync: local edits are recorded as upserts and removes, and a batch of changes is applied with full validation (a bad change leaves the data untouched).
-  fr: Les donnÃ©es dâ€™entitÃ©s peuvent maintenant se synchroniser : les modifications locales sont enregistrÃ©es (ajouts, mises Ã  jour, suppressions) et un lot de changements s'applique avec validation complÃ¨te (un changement invalide laisse les donnÃ©es intactes).
+  fr: Les donnÃ©es dâ€™entitÃ©s peuvent maintenant se synchroniser : les modifications locales sont enregistrÃ©es (ajouts, mises Ã  jour, suppressions) et un lot de changements s'applique avec validation complÃ¨te (un changement invalide laisse les donnÃ©es intactes).
 - First-run onboarding: welcome, language, appearance and a closing step (fr and en), opened once per session until finished or skipped; the splash bar can show known progress and stays static under reduced motion.
-  fr: Premier lancement : bienvenue, langue, apparence puis une Ã©tape de fin (fr et en), ouvert une fois par session jusquâ€™Ã  ce quâ€™on le termine ou le passe ; la barre de dÃ©marrage peut montrer une progression connue et reste fixe avec le mouvement rÃ©duit.
+  fr: Premier lancement : bienvenue, langue, apparence puis une Ã©tape de fin (fr et en), ouvert une fois par session jusquâ€™Ã  ce quâ€™on le termine ou le passe ; la barre de dÃ©marrage peut montrer une progression connue et reste fixe avec le mouvement rÃ©duit.
 - Files: the API has a storage route (/design/api/files) to upload, download and delete files; it answers 503 "storage not configured" until the FILES bucket is bound.
-  fr: Fichiers : l'API a une route de stockage (/design/api/files) pour tÃ©lÃ©verser, tÃ©lÃ©charger et supprimer des fichiers ; elle rÃ©pond 503 Â« storage not configured Â» tant que le bucket FILES n'est pas liÃ©.
+  fr: Fichiers : l'API a une route de stockage (/design/api/files) pour tÃ©lÃ©verser, tÃ©lÃ©charger et supprimer des fichiers ; elle rÃ©pond 503 Â« storage not configured Â» tant que le bucket FILES n'est pas liÃ©.
 - Data demo page (/data): a timeline (Gantt), a mind map and a rich-text document with bold, italic and heading buttons that saves itself as you type.
-  fr: Page de dÃ©monstration des donnÃ©es (/data) : un Ã©chÃ©ancier, une carte mentale et un document enrichi avec boutons gras, italique et titres, qui sâ€™enregistre pendant que vous Ã©crivez.
+  fr: Page de dÃ©monstration des donnÃ©es (/data) : un Ã©chÃ©ancier, une carte mentale et un document enrichi avec boutons gras, italique et titres, qui sâ€™enregistre pendant que vous Ã©crivez.
 - Link previews: the Builder and Vetos now show a rich card (title, description, 1200 by 630 image) when pasted in Messenger, Facebook or X.
-  fr: AperÃ§us de liens : le Builder et Vetos affichent maintenant une carte riche (titre, description, image de 1200 sur 630) quand on les colle dans Messenger, Facebook ou X.
+  fr: AperÃ§us de liens : le Builder et Vetos affichent maintenant une carte riche (titre, description, image de 1200 sur 630) quand on les colle dans Messenger, Facebook ou X.
 - Builder toolbar, layer buttons, palette items and menus now show press and keyboard focus feedback.
   fr: Les boutons du Builder (barre d'outils, calques, palette, menus) rÃ©agissent au clic et au clavier.
   fr: Les boutons du Builder (barre d’outils, calques, palette, menus) réagissent au clic et au clavier.
 - Particles: five occasion presets on the Magic page: balloons, streamers, petals, leaves and spooky.
-  fr: Particules : cinq effets de circonstance sur la page Magic : ballons, serpentins, pÃ©tales, feuilles et sinistre.
+  fr: Particules : cinq effets de circonstance sur la page Magic : ballons, serpentins, pÃ©tales, feuilles et sinistre.
 - Dev servers have a Live / Stable toggle (top right, `?stable=1`): Stable freezes hot reload and hides broken builds until you click Refresh.
-  fr: Les serveurs de dev ont un bouton Direct / Stable (en haut Ã  droite, `?stable=1`) : Stable fige le rechargement Ã  chaud et masque les builds cassÃ©s jusquâ€™Ã  ce que vous cliquiez sur Actualiser.
+  fr: Les serveurs de dev ont un bouton Direct / Stable (en haut Ã  droite, `?stable=1`) : Stable fige le rechargement Ã  chaud et masque les builds cassÃ©s jusquâ€™Ã  ce que vous cliquiez sur Actualiser.
 - Vetos now shows one design at a time with a short explanation, big Keep, Veto and Maybe buttons that stay in view, and moves to the next undecided one; display options are in a Display popup and comments are optional.
   fr: Vetos montre un design Ã  la fois avec une courte explication, de grands boutons Garder, Veto et Peut-Ãªtre toujours visibles, et passe au suivant sans dÃ©cision; les options dâ€™affichage sont dans une fenÃªtre Affichage et les commentaires sont facultatifs.
 - Footer component with build version, time since build, commit and live app status.
   fr: Composant de pied de page avec version, temps Ã©coulÃ© depuis la compilation, commit et Ã©tat de lâ€™application.
 - Wiki: a new Audio page explains the sound library and lets you try the sounds and the mixer.
-  fr: Wiki : nouvelle page Audio qui explique la bibliothÃ¨que de sons et permet dâ€™essayer les sons et la console de mixage.
+  fr: Wiki : nouvelle page Audio qui explique la bibliothÃ¨que de sons et permet dâ€™essayer les sons et la console de mixage.
 - Resizable sections: the split helper's keyboard steps and saved sizes are now tested, and the Demo's resizable section uses them.
-  fr: Sections redimensionnables : les pas au clavier et les tailles mÃ©morisÃ©es du sÃ©parateur sont maintenant testÃ©s, et la section redimensionnable de la DÃ©mo les utilise.
+  fr: Sections redimensionnables : les pas au clavier et les tailles mÃ©morisÃ©es du sÃ©parateur sont maintenant testÃ©s, et la section redimensionnable de la DÃ©mo les utilise.
 - Right-click menus: the Demo page has a menu that opens at the pointer (or on long press), with submenus, keyboard navigation and Escape to return focus.
-  fr: Menus contextuels : la page DÃ©mo prÃ©sente un menu qui sâ€™ouvre au pointeur (ou Ã  lâ€™appui prolongÃ©), avec sous-menus, navigation au clavier et Ã‰chap pour rendre le focus.
+  fr: Menus contextuels : la page DÃ©mo prÃ©sente un menu qui sâ€™ouvre au pointeur (ou Ã  lâ€™appui prolongÃ©), avec sous-menus, navigation au clavier et Ã‰chap pour rendre le focus.
 - The to-do list now checks every answer from the server against the shared schema, so a malformed reply is reported clearly instead of breaking the list.
-  fr: La liste de tÃ¢ches vÃ©rifie maintenant chaque rÃ©ponse du serveur avec le schÃ©ma partagÃ© : une rÃ©ponse mal formÃ©e est signalÃ©e clairement au lieu de briser la liste.
+  fr: La liste de tÃ¢ches vÃ©rifie maintenant chaque rÃ©ponse du serveur avec le schÃ©ma partagÃ© : une rÃ©ponse mal formÃ©e est signalÃ©e clairement au lieu de briser la liste.
 - Audio settings: the volume sliders use the shared slider and show the percent, and the switch component is now in the design system.
-  fr: RÃ©glages audio : les curseurs de volume utilisent le curseur partagÃ© et affichent le pourcentage, et lâ€™interrupteur fait maintenant partie du systÃ¨me de design.
+  fr: RÃ©glages audio : les curseurs de volume utilisent le curseur partagÃ© et affichent le pourcentage, et lâ€™interrupteur fait maintenant partie du systÃ¨me de design.
 - Settings and the site's /settings/appearance page now show the theme picker: skins (default, retro, glass, soft, candy), light, dark or auto mode, UI size from 90 to 130 percent, units and the yellow light filter.
-  fr: Les rÃ©glages et la page /settings/appearance du site affichent maintenant le sÃ©lecteur de thÃ¨me : styles (dÃ©faut, rÃ©tro, verre, studio doux, bonbon), mode clair, sombre ou auto, taille de lâ€™interface de 90 Ã  130 pour cent, unitÃ©s et filtre de lumiÃ¨re jaune.
+  fr: Les rÃ©glages et la page /settings/appearance du site affichent maintenant le sÃ©lecteur de thÃ¨me : styles (dÃ©faut, rÃ©tro, verre, studio doux, bonbon), mode clair, sombre ou auto, taille de lâ€™interface de 90 Ã  130 pour cent, unitÃ©s et filtre de lumiÃ¨re jaune.
 - Particles lighten automatically in economy mode (fewer particles) and return to full when it is off.
   fr: Les particules sâ€™allÃ¨gent automatiquement en mode Ã©conomie (moins de particules) et reviennent Ã  la normale Ã  la dÃ©sactivation.
 - The left panel is now a reusable component: drag its edge to resize (double-click resets), collapse it to an icon rail, fold sections and sub sections, and hide or reorder pages in customize mode. Your layout is remembered.
-  fr: Le panneau de gauche est un composant rÃ©utilisable : glissez son bord pour le redimensionner (double-clic pour rÃ©initialiser), rÃ©duisez-le en rail dâ€™icÃ´nes, repliez les sections et sous-sections, et masquez ou rÃ©organisez les pages en mode personnalisation. Votre disposition est mÃ©morisÃ©e.
+  fr: Le panneau de gauche est un composant rÃ©utilisable : glissez son bord pour le redimensionner (double-clic pour rÃ©initialiser), rÃ©duisez-le en rail dâ€™icÃ´nes, repliez les sections et sous-sections, et masquez ou rÃ©organisez les pages en mode personnalisation. Votre disposition est mÃ©morisÃ©e.
 - Magic: a new Particles system (sparkles, confetti, fireworks, snow, embers, bubbles, hearts, stardust, fireflies) that works inside any box or over the whole screen.
-  fr: Magie : un nouveau systÃ¨me de particules (Ã©tincelles, confettis, feux dâ€™artifice, neige, braises, bulles, cÅ“urs, poussiÃ¨re dâ€™Ã©toiles, lucioles) qui fonctionne dans nâ€™importe quelle boÃ®te ou sur tout lâ€™Ã©cran.
+  fr: Magie : un nouveau systÃ¨me de particules (Ã©tincelles, confettis, feux dâ€™artifice, neige, braises, bulles, cÅ“urs, poussiÃ¨re dâ€™Ã©toiles, lucioles) qui fonctionne dans nâ€™importe quelle boÃ®te ou sur tout lâ€™Ã©cran.
 - Notifications: repeated toasts now flash, extra ones show a +N chip, a Dismiss all button clears the stack, errors stay longer, screen readers hear the repeat count, the bell shows (n) on repeated entries and caps at 99+, and the inbox can clear read items.
-  fr: Notifications : les messages rÃ©pÃ©tÃ©s clignotent, les surplus affichent une pastille +N, un bouton Tout fermer vide la pile, les erreurs restent plus longtemps, les lecteurs dâ€™Ã©cran entendent le nombre de rÃ©pÃ©titions, la cloche affiche (n) sur les entrÃ©es rÃ©pÃ©tÃ©es avec un plafond Ã  99+, et la boÃ®te de rÃ©ception peut effacer les Ã©lÃ©ments lus.
+  fr: Notifications : les messages rÃ©pÃ©tÃ©s clignotent, les surplus affichent une pastille +N, un bouton Tout fermer vide la pile, les erreurs restent plus longtemps, les lecteurs dâ€™Ã©cran entendent le nombre de rÃ©pÃ©titions, la cloche affiche (n) sur les entrÃ©es rÃ©pÃ©tÃ©es avec un plafond Ã  99+, et la boÃ®te de rÃ©ception peut effacer les Ã©lÃ©ments lus.
 - Vetos: the left panel is resizable, Ctrl+K opens a command palette, the Changelog tab lists what changed, and the buttons now come from the design system.
-  fr: Vetos : le panneau de gauche est redimensionnable, Ctrl+K ouvre la palette de commandes, lâ€™onglet NouveautÃ©s liste les changements et les boutons viennent du systÃ¨me de design.
+  fr: Vetos : le panneau de gauche est redimensionnable, Ctrl+K ouvre la palette de commandes, lâ€™onglet NouveautÃ©s liste les changements et les boutons viennent du systÃ¨me de design.
 - Buttons, inputs and colour pills now react to hover, press and keyboard focus (colour only, no movement).
   fr: Les boutons, champs et pastilles de couleur rÃ©agissent au survol, au clic et au clavier (couleur seulement, sans mouvement).
 - Dropdown menu rows now highlight on hover, keyboard focus and press (accent tint and bar), and show a check when selected.
   fr: Les lignes des menus dÃ©roulants s'illuminent au survol, au clavier et au clic, et affichent une coche quand elles sont choisies.
 - Audio settings: a page at /settings/audio to set the music and sound-effects volume and mute each one, with a reset.
-  fr: RÃ©glages audio : une page /settings/audio pour rÃ©gler le volume de la musique et des effets sonores, les couper sÃ©parÃ©ment, avec une rÃ©initialisation.
+  fr: RÃ©glages audio : une page /settings/audio pour rÃ©gler le volume de la musique et des effets sonores, les couper sÃ©parÃ©ment, avec une rÃ©initialisation.
 - Roadmap: vote for what comes next, one vote per visitor, with the count updated at once.
-  fr: Feuille de route : votez pour la suite, un vote par visiteur, avec le compte mis Ã  jour tout de suite.
+  fr: Feuille de route : votez pour la suite, un vote par visiteur, avec le compte mis Ã  jour tout de suite.
 - Status: third-party services (Google, Cloudflare, GitHub) with their state and 24 h uptime.
-  fr: Ã‰tat : les services tiers (Google, Cloudflare, GitHub) avec leur Ã©tat et la disponibilitÃ© sur 24 h.
+  fr: Ã‰tat : les services tiers (Google, Cloudflare, GitHub) avec leur Ã©tat et la disponibilitÃ© sur 24 h.
 - Search: a themed search box with a clear button, and matched letters highlighted in results.
-  fr: Recherche : une boÃ®te de recherche au thÃ¨me de lâ€™application, avec un bouton pour lâ€™effacer, et les lettres trouvÃ©es surlignÃ©es dans les rÃ©sultats.
+  fr: Recherche : une boÃ®te de recherche au thÃ¨me de lâ€™application, avec un bouton pour lâ€™effacer, et les lettres trouvÃ©es surlignÃ©es dans les rÃ©sultats.
 - Language: the wiki header and menu now switch between French and English with a language button, and the wiki chrome is translated.
-  fr: Langue : lâ€™en-tÃªte et le menu du wiki basculent entre le franÃ§ais et lâ€™anglais avec un bouton de langue, et lâ€™interface du wiki est traduite.
+  fr: Langue : lâ€™en-tÃªte et le menu du wiki basculent entre le franÃ§ais et lâ€™anglais avec un bouton de langue, et lâ€™interface du wiki est traduite.
 - Offline: saves are kept on this device first and sent to the cloud when the connection returns, so a dropped connection never loses work.
-  fr: Hors ligne : les enregistrements sont dâ€™abord conservÃ©s sur cet appareil, puis envoyÃ©s au nuage au retour de la connexion, pour ne jamais perdre de travail.
+  fr: Hors ligne : les enregistrements sont dâ€™abord conservÃ©s sur cet appareil, puis envoyÃ©s au nuage au retour de la connexion, pour ne jamais perdre de travail.
 - Sign in: a Sign in with Google button and a Security panel (account, accounts on this browser, sessions and devices, sign out everywhere) are ready to mount.
-  fr: Connexion : un bouton Se connecter avec Google et un panneau SÃ©curitÃ© (compte, comptes sur cet appareil, sessions et appareils, dÃ©connexion partout) sont prÃªts Ã  Ãªtre affichÃ©s.
+  fr: Connexion : un bouton Se connecter avec Google et un panneau SÃ©curitÃ© (compte, comptes sur cet appareil, sessions et appareils, dÃ©connexion partout) sont prÃªts Ã  Ãªtre affichÃ©s.
 - About: new About, Credits, Brand and Licences pages under /about, plus Wiki and Developer docs index pages at /wiki and /docs.
-  fr: Ã€ propos : nouvelles pages Ã€ propos, CrÃ©dits, Marque et Licences sous /about, ainsi que les pages index Wiki et Documentation dÃ©veloppeur Ã  /wiki et /docs.
+  fr: Ã€ propos : nouvelles pages Ã€ propos, CrÃ©dits, Marque et Licences sous /about, ainsi que les pages index Wiki et Documentation dÃ©veloppeur Ã  /wiki et /docs.
 - Icons: the vvd-icons set is available as a `VvdIcon` component (outline or filled, themed with the current colour).
-  fr: IcÃ´nes : le jeu vvd-icons est disponible sous forme de composant `VvdIcon` (contour ou plein, Ã  la couleur du thÃ¨me).
+  fr: IcÃ´nes : le jeu vvd-icons est disponible sous forme de composant `VvdIcon` (contour ou plein, Ã  la couleur du thÃ¨me).
 - Notifications: identical toasts now stack into one with a count, like Saved (2), (3), and the timer restarts each time.
-  fr: Notifications : les messages identiques sâ€™empilent en un seul avec un compteur, par exemple EnregistrÃ© (2), (3), et le dÃ©lai repart Ã  chaque fois.
+  fr: Notifications : les messages identiques sâ€™empilent en un seul avec un compteur, par exemple EnregistrÃ© (2), (3), et le dÃ©lai repart Ã  chaque fois.
 - Audio: a new sound library plays effects for clicks, hovers, scrolling and typing, generated on the fly or from sample files, with generated music, a narrator, and a mixer (Main, SFX, Music, Narrator) with EQ, reverb and rhythm sync. Try it in the demo under Audio.
-  fr: Audio : nouvelle bibliothÃ¨que de sons pour les clics, survols, dÃ©filements et saisies, gÃ©nÃ©rÃ©s Ã  la volÃ©e ou issus dâ€™Ã©chantillons, avec musique gÃ©nÃ©rÃ©e, narrateur et console de mixage (Principal, Effets, Musique, Narrateur) dotÃ©e dâ€™Ã©galiseur, de rÃ©verbÃ©ration et de synchro rythmique. Ã€ essayer dans la dÃ©mo, sous Audio.
+  fr: Audio : nouvelle bibliothÃ¨que de sons pour les clics, survols, dÃ©filements et saisies, gÃ©nÃ©rÃ©s Ã  la volÃ©e ou issus dâ€™Ã©chantillons, avec musique gÃ©nÃ©rÃ©e, narrateur et console de mixage (Principal, Effets, Musique, Narrateur) dotÃ©e dâ€™Ã©galiseur, de rÃ©verbÃ©ration et de synchro rythmique. Ã€ essayer dans la dÃ©mo, sous Audio.
 - History: filter the timeline by step name and by date range (from and to).
-  fr: Historique : filtrer la liste par nom dâ€™Ã©tape et par plage de dates (du et au).
+  fr: Historique : filtrer la liste par nom dâ€™Ã©tape et par plage de dates (du et au).
 - Charts: a new 2D map shows regions shaded by value, with a table fallback and keyboard focus.
-  fr: Graphiques : nouvelle carte 2D qui colore les rÃ©gions selon leur valeur, avec un tableau de secours et la navigation au clavier.
+  fr: Graphiques : nouvelle carte 2D qui colore les rÃ©gions selon leur valeur, avec un tableau de secours et la navigation au clavier.
 - A new Comparisons page puts APDS next to shadcn/ui, MUI, Chakra UI and Ant Design, with what each is best at and where APDS is behind.
   fr: Nouvelle page Comparaisons qui met APDS Ã  cÃ´tÃ© de shadcn/ui, MUI, Chakra UI et Ant Design, avec leurs forces et les retards dâ€™APDS.
 - The Comparisons page now shows live side-by-side demos (button, text field, menu, popup, slider) of APDS next to shadcn/ui's default look.
@@ -387,11 +432,11 @@
 - The Comparisons page adds more shadcn/ui demos and live side-by-side demos for MUI, Ant Design and Chakra UI.
   fr: La page Comparaisons ajoute des dÃ©mos shadcn/ui et des dÃ©mos cÃ´te Ã  cÃ´te pour MUI, Ant Design et Chakra UI.
 - Dark themes: buttons and selected options now use a darker fill so white text is easy to read.
-  fr: ThÃ¨mes sombres : les boutons et options sÃ©lectionnÃ©es ont un fond plus foncÃ© pour que le texte blanc se lise bien.
+  fr: ThÃ¨mes sombres : les boutons et options sÃ©lectionnÃ©es ont un fond plus foncÃ© pour que le texte blanc se lise bien.
 - Dark themes: every filled control (primary buttons, language and mixer choices, calendar today, chat bubbles, 3D toolbar) uses the darker fill, and chart labels use a fixed dark ink.
-  fr: ThÃ¨mes sombres : tous les contrÃ´les remplis (boutons principaux, choix de langue et de mixeur, aujourd'hui du calendrier, bulles de clavardage, barre 3D) ont le fond plus foncÃ©, et les Ã©tiquettes de graphique ont une encre foncÃ©e fixe.
+  fr: ThÃ¨mes sombres : tous les contrÃ´les remplis (boutons principaux, choix de langue et de mixeur, aujourd'hui du calendrier, bulles de clavardage, barre 3D) ont le fond plus foncÃ©, et les Ã©tiquettes de graphique ont une encre foncÃ©e fixe.
 - Vetos: variants to compare are lettered A, B, C and each component says in one line what to do (Keep, Veto or Maybe).
-  fr: Vetos : les variantes Ã  comparer sont lettrÃ©es A, B, C et chaque composant dit en une ligne quoi faire (Garder, Veto ou Peut-Ãªtre).
+  fr: Vetos : les variantes Ã  comparer sont lettrÃ©es A, B, C et chaque composant dit en une ligne quoi faire (Garder, Veto ou Peut-Ãªtre).
 - A new Assistant demo page with a chat box whose shimmering magic outline lights up while you type, speak or wait.
   fr: Nouvelle page de dÃ©mo Assistant avec une boÃ®te de discussion dont le contour magique scintille quand vous Ã©crivez, parlez ou attendez.
 - Input fields can show a listening orb at their end, glowing with your voice next to the magic outline.
@@ -399,15 +444,15 @@
 - Spinners hold still and grow while you hover them and run for a moment when you click or tap (the heart stays big, then pumps), and the radar sweep now points where your cursor points.
   fr: Les indicateurs de chargement sâ€™immobilisent et grossissent au survol et sâ€™animent un instant au clic ou au toucher (le cÅ“ur reste gros, puis bat), et le balayage du radar suit la direction du curseur.
 - Phones and big screens: a thin top bar with menu, search and theme, a drawer that closes with Escape or a tap outside, 44 px touch targets, a centred 72 rem wiki and a wider demo with a 3D box that fills it. The command palette now focuses its search field, the offline list can edit items and undo a delete, the status page spells out Working or Down, and /design/url-structure redirects to the URL page.
-  fr: TÃ©lÃ©phones et grands Ã©crans : barre du haut mince avec menu, recherche et thÃ¨me, tiroir qui se ferme avec Ã‰chap ou un toucher Ã  cÃ´tÃ©, cibles tactiles de 44 px, wiki centrÃ© Ã  72 rem et dÃ©mo plus large avec une boÃ®te 3D qui la remplit. La palette de commandes met le focus sur sa recherche, la liste hors ligne permet de modifier et dâ€™annuler une suppression, la page dâ€™Ã©tat Ã©crit Fonctionne ou Hors service, et /design/url-structure redirige vers la page des URL.
+  fr: TÃ©lÃ©phones et grands Ã©crans : barre du haut mince avec menu, recherche et thÃ¨me, tiroir qui se ferme avec Ã‰chap ou un toucher Ã  cÃ´tÃ©, cibles tactiles de 44 px, wiki centrÃ© Ã  72 rem et dÃ©mo plus large avec une boÃ®te 3D qui la remplit. La palette de commandes met le focus sur sa recherche, la liste hors ligne permet de modifier et dâ€™annuler une suppression, la page dâ€™Ã©tat Ã©crit Fonctionne ou Hors service, et /design/url-structure redirige vers la page des URL.
 - The magic outline now matches the voice box in vvd-photo-metadata: a shimmering pearl and white ring, a glow and ripples that follow your voice, and four-point sparkles on the edge.
-  fr: Le contour magique ressemble maintenant Ã  la boÃ®te vocale de vvd-photo-metadata : un anneau nacrÃ© et blanc scintillant, une lueur et des ondes qui suivent votre voix, et des Ã©tincelles Ã  quatre branches sur le bord.
+  fr: Le contour magique ressemble maintenant Ã  la boÃ®te vocale de vvd-photo-metadata : un anneau nacrÃ© et blanc scintillant, une lueur et des ondes qui suivent votre voix, et des Ã©tincelles Ã  quatre branches sur le bord.
 - The chomper turns to face your cursor with its dots coming from it, the triangle and square highlights slide to the cursor round their outline, the flip tile spins about the axis pointing at the cursor, cube wave cells shrink under it and clock hands point at it.
   fr: Le croqueur se tourne vers le curseur et ses points en viennent, les traits du triangle et du carrÃ© glissent vers le curseur, la tuile se retourne autour de lâ€™axe pointant le curseur, les cases du quadrillage rapetissent sous lui et les aiguilles de lâ€™horloge le pointent.
 - Buttons now have a thin light rim highlight on their edge, brightest at the top left.
   fr: Les boutons ont maintenant un fin liserÃ© lumineux sur leur bordure, plus brillant en haut Ã  gauche.
 - Add the listening orb: a pearl orb that glows and swells with your voice, on the Magic page.
-  fr: Ajout de lâ€™orbe dâ€™Ã©coute : une orbe nacrÃ©e qui brille et gonfle avec votre voix, sur la page Magie.
+  fr: Ajout de lâ€™orbe dâ€™Ã©coute : une orbe nacrÃ©e qui brille et gonfle avec votre voix, sur la page Magie.
 - The Systems page now breaks every system into tasks, sub tasks and sub sub tasks, each with a progress bar, plus section and overall progress, expand all and collapse all.
   fr: La page SystÃ¨mes dÃ©coupe chaque systÃ¨me en tÃ¢ches, sous-tÃ¢ches et sous-sous-tÃ¢ches, chacune avec sa barre de progression, plus la progression par section et globale, et tout dÃ©plier ou replier.
 - Dialogs and menus are now liquid glass, and keyboard focus draws a soft pearl halo on every control.
@@ -417,7 +462,7 @@
 - Add 23 animated, colourful loading spinners (comet ring, atom, helix, radar, chomper and more) in rainbow, accent and mono tones, shown on the Elements page and used by loading buttons.
   fr: Ajout de 23 indicateurs de chargement animÃ©s et colorÃ©s (anneau, atome, hÃ©lice, radar et plus), en tons arc-en-ciel, accent et mono, visibles sur la page Ã‰lÃ©ments et utilisÃ©s par les boutons en chargement.
 - Add a Magic section to the docs: buttons ripple from where you press and bounce off their edges, plus the magic outline, pearl, liquid glass, shimmer and sparkle effects.
-  fr: Ajout dâ€™une section Magie Ã  la documentation : les boutons ondulent depuis le clic et rebondissent sur les bords, avec le contour magique, la nacre, le verre liquide, le scintillement et les Ã©tincelles.
+  fr: Ajout dâ€™une section Magie Ã  la documentation : les boutons ondulent depuis le clic et rebondissent sur les bords, avec le contour magique, la nacre, le verre liquide, le scintillement et les Ã©tincelles.
 - Add a vetos gallery to compare every component variant and record keep, veto or maybe decisions.
   fr: Ajout dâ€™une galerie de vetos pour comparer les variantes de chaque composant et noter garder, veto ou peut-Ãªtre.
 

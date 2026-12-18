@@ -1,5 +1,5 @@
 import { useT } from './catalog';
-import { bounds, type Graph, type Kind, NODE_W, nodeHeight } from './graphModel';
+import { bounds, type Graph, type Kind, nodeHeight, nodeWidth } from './graphModel';
 import { seriesColor } from './palette';
 import type { View } from './zoom';
 
@@ -60,7 +60,7 @@ export function Minimap({
           key={n.id}
           x={(n.x + ox) * s}
           y={(n.y + oy) * s}
-          width={NODE_W * s}
+          width={nodeWidth(n.label) * s}
           height={nodeHeight(n) * s}
           fill={KIND_COLOR[n.kind]}
           opacity={0.8}

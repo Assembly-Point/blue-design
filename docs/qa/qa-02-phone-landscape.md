@@ -8,7 +8,7 @@ Caveat: the pane scales the emulated viewport, so 0.5-scale screenshots were som
 
 ## Bugs
 
-1. [high, size S] /design/url-structure returns HTTP 404 ("APDS · 404"), yet the 404 page lists "URL structure" as a suggestion.
+1. [high, size S] /design/url-structure returns HTTP 404 ("Blue Design · 404"), yet the 404 page lists "URL structure" as a suggestion.
    Steps: navigate to https://alderoberge.com/design/url-structure (also with trailing slash).
    Expected: the URL structure page. Saw: the 404 page.
 

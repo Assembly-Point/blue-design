@@ -1,11 +1,11 @@
 /**
  * catalog.ts: French and English text for every chart, graph, perf panel and graphics control.
- * Keys start with Charts and follow the APDS key standard (README, "The standard"): the path runs
+ * Keys start with Charts and follow the Blue Design key standard (README, "The standard"): the path runs
  * from the screen to the text, and the last segment says what the text is (Label, Action, ...).
  * Components read text with useT(); plain functions return a reason key that a component translates.
  * Sample data (series names, fake users, sample nodes) is not in here on purpose.
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const chartsMessages = registerCatalog(
   'charts',
@@ -64,6 +64,22 @@ export const chartsMessages = registerCatalog(
       'Charts.Perf.SelfTime.Ms.Label': 'Temps propre (ms)',
 
       'Charts.NodeEditor.Graph.Label': 'Graphe de nœuds',
+      'Charts.NodeEditor.File.Menu.Label': 'Fichier',
+      'Charts.NodeEditor.File.New.Label': 'Nouveau',
+      'Charts.NodeEditor.File.ExportJson.Label': 'Exporter en JSON',
+      'Charts.NodeEditor.File.ExportImage.Label': 'Exporter en image (SVG)',
+      'Charts.NodeEditor.File.ImportJson.Label': 'Importer un JSON',
+      'Charts.NodeEditor.File.Replace.Title': 'Remplacer le graphe ?',
+      'Charts.NodeEditor.File.Replace.Body':
+        'Le graphe actuel sera remplacé. Annuler (Ctrl+Z) le rétablit.',
+      'Charts.NodeEditor.File.Replace.Cancel': 'Annuler',
+      'Charts.NodeEditor.File.Replace.Confirm': 'Remplacer',
+      'Charts.NodeEditor.Import.Error.Json': 'Ce fichier n’est pas du JSON valide.',
+      'Charts.NodeEditor.Import.Error.Shape': 'Ce fichier ne contient pas un graphe de nœuds.',
+      'Charts.NodeEditor.Import.Error.Wire':
+        'Un fil pointe vers un nœud ou une broche absente du fichier.',
+      'Charts.NodeEditor.Edit.Menu.Label': 'Édition',
+      'Charts.NodeEditor.Edit.SelectAll.Label': 'Tout sélectionner',
       'Charts.NodeEditor.Summary.Label':
         '{nodes, plural, =0 {Aucun nœud} one {# nœud} other {# nœuds}}, {wires, plural, =0 {aucun fil} one {# fil} other {# fils}}',
       'Charts.NodeEditor.Node.Label':
@@ -298,6 +314,22 @@ export const chartsMessages = registerCatalog(
       'Charts.Perf.SelfTime.Ms.Label': 'Self ms',
 
       'Charts.NodeEditor.Graph.Label': 'Node graph',
+      'Charts.NodeEditor.File.Menu.Label': 'File',
+      'Charts.NodeEditor.File.New.Label': 'New',
+      'Charts.NodeEditor.File.ExportJson.Label': 'Export as JSON',
+      'Charts.NodeEditor.File.ExportImage.Label': 'Export as image (SVG)',
+      'Charts.NodeEditor.File.ImportJson.Label': 'Import JSON',
+      'Charts.NodeEditor.File.Replace.Title': 'Replace the graph?',
+      'Charts.NodeEditor.File.Replace.Body':
+        'The current graph will be replaced. Undo (Ctrl+Z) brings it back.',
+      'Charts.NodeEditor.File.Replace.Cancel': 'Cancel',
+      'Charts.NodeEditor.File.Replace.Confirm': 'Replace',
+      'Charts.NodeEditor.Import.Error.Json': 'This file is not valid JSON.',
+      'Charts.NodeEditor.Import.Error.Shape': 'This file does not contain a node graph.',
+      'Charts.NodeEditor.Import.Error.Wire':
+        'A wire points to a node or pin that is not in the file.',
+      'Charts.NodeEditor.Edit.Menu.Label': 'Edit',
+      'Charts.NodeEditor.Edit.SelectAll.Label': 'Select all',
       'Charts.NodeEditor.Summary.Label':
         '{nodes, plural, =0 {No nodes} one {# node} other {# nodes}}, {wires, plural, =0 {no wires} one {# wire} other {# wires}}',
       'Charts.NodeEditor.Node.Label':

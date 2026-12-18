@@ -1,14 +1,14 @@
 {
   "dependencies": {
-    "@apds/core": "*",
-    "@apds/i18n": "*",
-    "@apds/tokens": "*",
+    "@blue-design/core": "*",
+    "@blue-design/i18n": "*",
+    "@blue-design/tokens": "*",
     "lucide-react": "^1.94.0"
   },
   "exports": {
     ".": "./src/index.ts"
   },
-  "name": "@apds/three",
+  "name": "@blue-design/three",
   "peerDependencies": {
     "@react-three/drei": "*",
     "@react-three/fiber": "*",

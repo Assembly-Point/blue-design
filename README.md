@@ -1,4 +1,4 @@
-# Assembly Point Design System (APDS)
+# Blue Design
 
 Un seul cadre d’interface réutilisable pour toutes les applications Assembly Point : des icônes aux interfaces complètes.
 En ligne, mis à jour à chaque push : https://alderoberge.com/design

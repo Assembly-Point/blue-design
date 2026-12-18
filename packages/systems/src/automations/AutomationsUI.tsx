@@ -12,7 +12,7 @@
  * English, and the controls follow the app language through the catalog (defineMessages).
  * Gotcha: each status has its own icon as well as its colour, so a status is never shown by colour alone.
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 import {
   AlertTriangle,
   Bot,

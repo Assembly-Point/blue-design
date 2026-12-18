@@ -10,9 +10,9 @@
  * Gotcha: the sample items are bilingual data (fr and en) and follow the language of the page,
  * using the same useLang() as the rest of the commands package. Screen text comes from the catalog.
  */
-import { fold, rank, SearchBox, useLang } from '@apds/commands';
-import { darkSkin, metaToHtml, pageCardText, pageMeta, renderPanel } from '@apds/meta';
-import { Button } from '@apds/ui';
+import { fold, rank, SearchBox, useLang } from '@blue-design/commands';
+import { darkSkin, metaToHtml, pageCardText, pageMeta, renderPanel } from '@blue-design/meta';
+import { Button } from '@blue-design/ui';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 import { UndoQueue } from './undoQueue';
@@ -31,7 +31,7 @@ export function ShareCardDemo() {
   const lang = useLang();
   // The same card and tags the build writes for this page (share-pages.mjs): the demo shows the real output.
   const card = pageCardText('demo', lang);
-  const svg = renderPanel({ ...card, app: 'APDS', colors: darkSkin });
+  const svg = renderPanel({ ...card, app: 'Blue Design', colors: darkSkin });
   const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   const tags = metaToHtml(pageMeta('/design', 'demo', lang));
 
@@ -43,13 +43,13 @@ export function ShareCardDemo() {
         alt={card.title}
         width={1200}
         height={630}
-        className="aspect-[1200/630] w-full max-w-xl rounded-apds"
+        className="aspect-[1200/630] w-full max-w-xl rounded-blue-design"
       />
       <details>
         <summary className="cursor-pointer text-sm text-mute">
           {t('Demo.Features.Share.Title')}
         </summary>
-        <pre className="mt-2 max-h-48 overflow-auto rounded-apds bg-surface p-3 text-xs whitespace-pre-wrap break-all">
+        <pre className="mt-2 max-h-48 overflow-auto rounded-blue-design bg-surface p-3 text-xs whitespace-pre-wrap break-all">
           {tags}
         </pre>
       </details>
@@ -62,7 +62,7 @@ export function ScrollbarDemo() {
   return (
     <div className="flex w-full flex-col gap-2">
       <p className="m-0 text-sm text-mute">{t('Demo.Features.Scrollbar.Description')}</p>
-      <ul className="m-0 max-h-56 w-full list-none overflow-auto rounded-apds bg-surface p-3">
+      <ul className="m-0 max-h-56 w-full list-none overflow-auto rounded-blue-design bg-surface p-3">
         {Array.from({ length: 40 }, (_, i) => (
           <li
             // biome-ignore lint/suspicious/noArrayIndexKey: fixed demo list
@@ -159,7 +159,7 @@ export function UndoDemo() {
         <div
           key={name}
           role="status"
-          className="flex items-center justify-between gap-3 rounded-apds bg-surface p-3 text-sm"
+          className="flex items-center justify-between gap-3 rounded-blue-design bg-surface p-3 text-sm"
         >
           <span>{t('Demo.Features.Undo.Deleted.Status', { name })}</span>
           <Button variant="primary" onClick={() => undo(name)}>

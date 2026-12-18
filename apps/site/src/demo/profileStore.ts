@@ -2,10 +2,10 @@
  * profileStore.ts: the demo's profile and preferences, kept in the storage adapter and shared by React.
  *
  * Context: the profile section of the Settings window edits the name, colour and preferences.
- * Every change is saved at once, and the last change can be undone (one step, like the rest of APDS).
- * Gotcha: the module reads the saved profile on import; the rules (update, reset) come from @apds/systems.
+ * Every change is saved at once, and the last change can be undone (one step, like the rest of Blue Design).
+ * Gotcha: the module reads the saved profile on import; the rules (update, reset) come from @blue-design/systems.
  */
-import { localAdapter } from '@apds/core/storage';
+import { localAdapter } from '@blue-design/core/storage';
 import {
   loadProfile,
   type Preferences,
@@ -15,13 +15,13 @@ import {
   saveProfile,
   updatePreferences,
   updateProfile,
-} from '@apds/systems';
-import { recordChange } from '@apds/systems/history';
+} from '@blue-design/systems';
+import { recordChange } from '@blue-design/systems/history';
 import { useSyncExternalStore } from 'react';
 import { setShortcutProfile } from '../shortcutStore';
 
 /** Shown before anyone edits the profile. A brand, so it reads the same in fr and en. */
-const FALLBACK: Profile = { name: 'APDS', color: '#2f81f7' };
+const FALLBACK: Profile = { name: 'Blue Design', color: '#2f81f7' };
 
 const store = localAdapter();
 let state: ProfileData = loadProfile(store, FALLBACK);

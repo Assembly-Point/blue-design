@@ -5,7 +5,7 @@
  * stays small and the Inputs pages can change without touching it.
  * Gotcha: French is the source. Every key must exist in both languages (the parity test checks it).
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n';
 
 export const inputsMessages = registerCatalog(
   'site-inputs',
@@ -74,7 +74,7 @@ export const inputsMessages = registerCatalog(
       'Inputs.Clipboard.Short': 'Copier, coller et les types reçus.',
       'Inputs.Clipboard.Lead': 'Copiez ou collez du texte ou une image dans la zone.',
       'Inputs.Clipboard.Sample':
-        'APDS : le test du presse-papiers. Collez ce texte où vous voulez.',
+        'Blue Design : le test du presse-papiers. Collez ce texte où vous voulez.',
       'Inputs.Clipboard.Area': 'Zone de collage',
       'Inputs.Clipboard.Copy.Action': 'Copier le texte',
       'Inputs.Clipboard.Copied': 'Copié',
@@ -157,7 +157,7 @@ export const inputsMessages = registerCatalog(
       'Inputs.Clipboard.Title': 'Clipboard',
       'Inputs.Clipboard.Short': 'Copy, paste and the types received.',
       'Inputs.Clipboard.Lead': 'Copy or paste text or an image in the area.',
-      'Inputs.Clipboard.Sample': 'APDS: the clipboard test. Paste this text anywhere.',
+      'Inputs.Clipboard.Sample': 'Blue Design: the clipboard test. Paste this text anywhere.',
       'Inputs.Clipboard.Area': 'Paste area',
       'Inputs.Clipboard.Copy.Action': 'Copy the text',
       'Inputs.Clipboard.Copied': 'Copied',

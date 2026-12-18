@@ -1,4 +1,4 @@
-import { memoryAdapter } from '@apds/core/storage';
+import { memoryAdapter } from '@blue-design/core/storage';
 import { describe, expect, it } from 'vitest';
 import {
   appendEntry,

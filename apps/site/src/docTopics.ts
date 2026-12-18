@@ -89,11 +89,11 @@ export const DEV_TOPICS: DocTopic[] = [
     },
     body: {
       fr: [
-        'Les jetons sont des variables CSS qui commencent par --ap-, par exemple --ap-accent pour la couleur d’accent. Ils sont définis dans la feuille de thème de @apds/ui, avec une valeur claire et une valeur sombre.',
+        'Les jetons sont des variables CSS qui commencent par --ap-, par exemple --ap-accent pour la couleur d’accent. Ils sont définis dans la feuille de thème de @blue-design/ui, avec une valeur claire et une valeur sombre.',
         'Ne codez jamais une couleur en dur dans un composant. Lisez le jeton, pour que le thème, l’habillage et le filtre jaune fonctionnent partout.',
       ],
       en: [
-        'Tokens are CSS variables that start with --ap-, for example --ap-accent for the accent colour. They are defined in the @apds/ui theme stylesheet, with a light and a dark value.',
+        'Tokens are CSS variables that start with --ap-, for example --ap-accent for the accent colour. They are defined in the @blue-design/ui theme stylesheet, with a light and a dark value.',
         'Never hard-code a colour in a component. Read the token, so the theme, the skin and the yellow filter work everywhere.',
       ],
     },

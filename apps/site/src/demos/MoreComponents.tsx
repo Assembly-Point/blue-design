@@ -4,11 +4,11 @@
  * Where it lives: apps/site/src/demos, a section of the Comparisons page.
  * Problem: the first comparison rows cover only the basics. Readers also want to see variants,
  * form fields, loading states and sound feedback, next to the shadcn/ui look.
- * What it does: lists each control in its variants, each row a Pair of APDS (left) and a shadcn-style
+ * What it does: lists each control in its variants, each row a Pair of Blue Design (left) and a shadcn-style
  * lookalike (right), using the shared Pair layout and the shadcn look's theme class.
  * Gotcha: NAME and THEME at the top of the file are the labels and CSS class used for every row. Change them there.
  */
-import { Button, Input, Slider, Spinner } from '@apds/ui';
+import { Button, Input, Slider, Spinner } from '@blue-design/ui';
 import { Check, Loader2, Mail, Plus, Search, Trash2, Volume2 } from 'lucide-react';
 import { useState } from 'react';
 import { useComparisonT } from './catalog.comparisons';
@@ -24,7 +24,7 @@ function Variants() {
       title={t('Site.Comparisons.Demo.Variants.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <div className="flex flex-wrap gap-2">
           <Button variant="primary" icon={<Plus className="size-4" />}>
             Primary
@@ -70,7 +70,7 @@ function IconOnly() {
       title={t('Site.Comparisons.Demo.IconOnly.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <div className="flex gap-2">
           <Button variant="primary" aria-label={add} icon={<Plus className="size-4" />} />
           <Button variant="ghost" aria-label={search} icon={<Search className="size-4" />} />
@@ -109,7 +109,7 @@ function LoadingButton() {
       title={t('Site.Comparisons.Demo.Loading.Button.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <Button variant="primary" icon={<Mail className="size-4" />} loading={busy} onClick={run}>
           {label}
         </Button>
@@ -136,7 +136,7 @@ function Spinners() {
       title={t('Site.Comparisons.Demo.Spinner.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <div className="flex items-center gap-4">
           <Spinner kind="ring" size={32} label={loading} />
           <Spinner kind="dots" size={32} label={loading} />
@@ -162,7 +162,7 @@ function InputError() {
       title={t('Site.Comparisons.Demo.InputError.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <Input
           label={t('Site.Comparisons.Demo.Input.Email.Label')}
           icon={<Mail className="size-4" />}
@@ -205,7 +205,7 @@ function SliderRow() {
       title={t('Site.Comparisons.Demo.Slider.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <Slider
           label={volume}
           icon={<Volume2 className="size-4" />}
@@ -246,7 +246,7 @@ function Disabled() {
       title={t('Site.Comparisons.Demo.Disabled.Title')}
       name={NAME}
       themeClass={THEME}
-      apds={
+      blueDesign={
         <div className="flex flex-wrap items-end gap-2">
           <Button variant="primary" icon={<Check className="size-4" />} disabled>
             {t('Site.Comparisons.Demo.Save.Action')}

@@ -7,7 +7,7 @@
  * The full mixer with equaliser and beat sync lives in Mixer.tsx: this page is the simple version for most people.
  */
 
-import { Button, cn, Slider } from '@apds/ui';
+import { Button, cn, Slider } from '@blue-design/ui';
 import { Music, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { detectLang, type Lang, type MsgKey, t } from './catalog';
@@ -54,7 +54,7 @@ export function AudioSettingsPage({ engine = getAudio(), lang = detectLang(), cl
         return (
           <div
             key={bus}
-            className="flex flex-col gap-2 rounded-apds border border-line bg-panel p-4"
+            className="flex flex-col gap-2 rounded-blue-design border border-line bg-panel p-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="flex items-center gap-2 font-medium">

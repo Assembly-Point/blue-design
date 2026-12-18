@@ -1,4 +1,4 @@
-/* APDS tokens: one --ap-* set. Colours use light-dark(); data-mode picks the scheme, auto follows the OS.
+/* Blue Design tokens: one --ap-* set. Colours use light-dark(); data-mode picks the scheme, auto follows the OS.
    Sizes use rem so the UI scale (data-scale on <html>) resizes everything. */
 :root {
   color-scheme: light dark;
@@ -15,6 +15,10 @@
   --ap-accent-solid: light-dark(#0b6b4c, #0e7a57);
   --ap-accent-text: #ffffff;
   --ap-accent-soft: light-dark(#dcf3ea, #12342a);
+  --ap-board-light: light-dark(#dfe5ec, #3a4454);
+  --ap-board-dark: light-dark(#7d8a9c, #222b38);
+  --ap-board-piece-white: light-dark(#ffffff, #f4f7fb);
+  --ap-board-piece-black: light-dark(#14181f, #0a0d12);
   --ap-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
   --ap-focus: light-dark(#0969da, #79b8ff);
   --ap-ok: light-dark(#1a7f37, #3fb950);
@@ -105,6 +109,9 @@
   --ap-blur: 0px;
   --ap-bevel: none;
   --ap-control-shadow: none;
+  /* Button press feedback: "soft" (one calm fade) or "wave" (bouncing Aero rings). Skins choose. */
+  --ap-ripple: soft;
+  --ap-ripple-color: currentColor;
 
   /* Scrollbars: every scrollable area follows these (skins may override) */
   --ap-scrollbar-size: 12px;
@@ -216,6 +223,15 @@ html.ap-theme-fade[data-skin] *::after {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--ap-scrollbar-thumb-hover);
   background-clip: padding-box;
+}
+
+/* Keyboard focus: one accent outline for every control, set once here. Unlayered and !important,
+   because the pearl halo (effects.css) sets outline: transparent unlayered and Tailwind's outline
+   utilities live in a layer, so neither could win otherwise. An outline, not a box-shadow, so
+   economy mode (data-perf-shadows="off") keeps it. */
+:focus-visible:not(.blue-design-bare) {
+  outline: 2px solid var(--ap-accent) !important;
+  outline-offset: 2px !important;
 }
 
 ::-webkit-scrollbar-thumb:active {

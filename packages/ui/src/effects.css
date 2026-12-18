@@ -1,4 +1,4 @@
-/* APDS effects: the outline, shimmer, pearl and liquid glass surfaces. Import after theme.css: @import "@apds/ui/effects.css"; */
+/* Blue Design effects: the outline, shimmer, pearl and liquid glass surfaces. Import after theme.css: @import "@blue-design/ui/effects.css"; */
 @property --ap-outline-angle {
   syntax: "<angle>";
   inherits: false;
@@ -11,25 +11,39 @@
 }
 
 /* Ripple: rings are drawn by ripple.ts inside a clipped layer */
-.apds-ripple-layer {
+.blue-design-ripple-layer {
   position: absolute;
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
   pointer-events: none;
 }
-.apds-ring {
+.blue-design-ring {
   position: absolute;
   border-radius: 9999px;
-  border: 3px solid currentColor;
-  box-shadow:
-    0 0 14px currentColor,
-    inset 0 0 14px currentColor;
   pointer-events: none;
+}
+/* Soft (default skins): one calm filled circle, no outline and no glow */
+.blue-design-ripple-layer[data-ripple="soft"] .blue-design-ring {
+  background: var(--ap-ripple-color, currentColor);
+}
+/* Wave (Aero skins): a glowing ring with a glassy inner sheen */
+.blue-design-ripple-layer[data-ripple="wave"] .blue-design-ring {
+  border: 3px solid var(--ap-ripple-color, currentColor);
+  background: radial-gradient(
+    closest-side,
+    transparent 72%,
+    color-mix(in srgb, var(--ap-ripple-color, currentColor) 28%, transparent)
+  );
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.55),
+    0 0 14px var(--ap-ripple-color, currentColor),
+    inset 0 0 14px var(--ap-ripple-color, currentColor),
+    inset 0 0 0 1px rgb(255 255 255 / 0.45);
 }
 
 /* Sparkle: a four-point star */
-.apds-spark {
+.blue-design-spark {
   position: absolute;
   width: 10px;
   height: 10px;
@@ -40,23 +54,23 @@
 }
 
 /* Outline: one canvas drawn by Outline.tsx (turning pearl ring, voice ripples, sparkles) */
-.apds-outline {
+.blue-design-outline {
   position: relative;
   border-radius: var(--ap-radius-sm);
 }
-.apds-outline-canvas {
+.blue-design-outline-canvas {
   position: absolute;
   z-index: 5;
   pointer-events: none;
 }
-@keyframes apds-outline-spin {
+@keyframes blue-design-outline-spin {
   to {
     --ap-outline-angle: 360deg;
   }
 }
 
 /* Pearl: a soft iridescent surface with a gloss sweep on hover */
-.apds-pearl {
+.blue-design-pearl {
   position: relative;
   color: #2a2540;
   background: linear-gradient(120deg, #fdfbff, #e9e4f5 28%, #fbe9f2 52%, #e3f1fb 76%, #fdfbff);
@@ -69,7 +83,7 @@
     background-position 700ms var(--ap-ease),
     box-shadow var(--ap-dur);
 }
-.apds-pearl:hover {
+.blue-design-pearl:hover {
   background-position: 100% 0;
   box-shadow:
     inset 0 1px 0 #fff,
@@ -79,21 +93,21 @@
 
 /* Surfaces (panels, popups, menus) are solid by default. The glass skin turns them into liquid glass:
    blur, a bright rim and a highlight that follows the pointer. The skin is the only switch. */
-.apds-glass,
-.apds-glass-surface {
+.blue-design-glass,
+.blue-design-glass-surface {
   color: var(--ap-text);
   background: var(--ap-surface);
   border: 1px solid var(--ap-border);
 }
-.apds-glass {
+.blue-design-glass {
   position: relative;
   overflow: hidden;
   border-radius: calc(var(--ap-radius-md) + 6px);
   --mx: 30%;
   --my: 0%;
 }
-[data-skin="glass"] .apds-glass,
-[data-skin="glass"] .apds-glass-surface {
+[data-skin="glass"] .blue-design-glass,
+[data-skin="glass"] .blue-design-glass-surface {
   --ap-glass-alpha: 35%;
   color: var(--ap-text);
   background:
@@ -108,10 +122,10 @@
     0 12px 32px rgba(10, 8, 30, 0.25);
 }
 /* Popups (dialogs, menus) stay more opaque so text is always readable. */
-[data-skin="glass"] .apds-glass-surface {
+[data-skin="glass"] .blue-design-glass-surface {
   --ap-glass-alpha: 62%;
 }
-[data-skin="glass"] .apds-glass::before {
+[data-skin="glass"] .blue-design-glass::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -125,16 +139,16 @@
 }
 
 /* Shimmer: a pearl glint passes over text */
-.apds-shimmer {
+.blue-design-shimmer {
   color: transparent;
   background:
     linear-gradient(100deg, var(--ap-text) 38%, #ff9ad5 46%, #9ad5ff 54%, var(--ap-text) 62%) 100% 0
     / 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
-  animation: apds-shimmer 3.6s ease-in-out infinite;
+  animation: blue-design-shimmer 3.6s ease-in-out infinite;
 }
-@keyframes apds-shimmer {
+@keyframes blue-design-shimmer {
   to {
     background-position: 0 0;
   }
@@ -149,8 +163,8 @@
   summary,
   [role="menuitem"],
   [tabindex]:not([tabindex="-1"])
-):focus-visible:not(.apds-bare),
-.apds-field:focus-within:has(:focus-visible) {
+):focus-visible:not(.blue-design-bare),
+.blue-design-field:focus-within:has(:focus-visible) {
   outline: 2px solid transparent;
   outline-offset: 2px;
   box-shadow:
@@ -166,13 +180,13 @@
 }
 
 /* Listening orb: --lvl (0 to 1) is set every frame by ListeningOrb; the glow and core swell with it. */
-.apds-orb {
+.blue-design-orb {
   --lvl: 0;
   position: relative;
   flex: none;
   border-radius: 9999px;
 }
-.apds-orb::before {
+.blue-design-orb::before {
   content: "";
   position: absolute;
   inset: -22%;
@@ -181,9 +195,9 @@
   filter: blur(22px);
   opacity: calc(var(--lvl) * 0.9);
   transform: scale(calc(0.8 + var(--lvl) * 0.5));
-  animation: apds-outline-spin 7s linear infinite;
+  animation: blue-design-outline-spin 7s linear infinite;
 }
-.apds-orb-core {
+.blue-design-orb-core {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -200,26 +214,26 @@
     filter 500ms var(--ap-ease),
     opacity 500ms var(--ap-ease);
 }
-.apds-orb[data-on="true"] > .apds-orb-core {
+.blue-design-orb[data-on="true"] > .blue-design-orb-core {
   filter: none;
   opacity: 1;
-  animation: apds-outline-spin 7s linear infinite;
+  animation: blue-design-outline-spin 7s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .apds-orb::before,
-  .apds-orb[data-on="true"] > .apds-orb-core {
+  .blue-design-orb::before,
+  .blue-design-orb[data-on="true"] > .blue-design-orb-core {
     animation: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .apds-shimmer {
+  .blue-design-shimmer {
     animation: none;
   }
 }
 
-/* Rim highlight: a 1px light edge, brightest at the top-left, on every APDS button. */
-button.relative:not(.apds-bare)::after {
+/* Rim highlight: a 1px light edge, brightest at the top-left, on every Blue Design button. */
+button.relative:not(.blue-design-bare)::after {
   content: "";
   position: absolute;
   inset: 0;

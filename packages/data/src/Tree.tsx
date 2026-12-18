@@ -1,8 +1,8 @@
 /**
  * Tree.tsx: an outline tree of nested items, with drag to reorder and show/hide/lock per node.
  *
- * Context: the layers or outline panel of an APDS app, such as the list of parts in a scene or the
- * sections of a page. It is in @apds/data because it edits a list of records, like the tables.
+ * Context: the layers or outline panel of a Blue Design app, such as the list of parts in a scene or the
+ * sections of a page. It is in @blue-design/data because it edits a list of records, like the tables.
  * What it implements: Tree renders the visible rows from tree-model.ts (with indentation, expand
  * and collapse, and a breadcrumb), supports drag and drop before, after or inside another node
  * (moveNode), and has eye and lock toggles. Hiding or locking a node also marks its children as
@@ -146,7 +146,7 @@ export function Tree({
   return (
     <div className="text-fg">
       <div className="flex items-center gap-2 pb-2">
-        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-apds-sm border border-line bg-bg px-2.5 focus-within:border-acc">
+        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-blue-design-sm border border-line bg-bg px-2.5 focus-within:border-acc">
           <Search className="size-4 shrink-0 text-mute" aria-hidden />
           <input
             type="search"
@@ -191,7 +191,7 @@ export function Tree({
       <div
         role="tree"
         aria-label={t('Data.Tree.Hierarchy.Label')}
-        className="rounded-apds border border-line bg-bg p-1"
+        className="rounded-blue-design border border-line bg-bg p-1"
       >
         {rows.map((r, i) => {
           const id = r.node.id;
@@ -232,7 +232,7 @@ export function Tree({
               }}
               style={{ paddingLeft: 4 + r.depth * 16 }}
               className={cx(
-                'relative flex items-center gap-1 rounded-apds-sm py-0.5 pr-1 text-sm transition-colors',
+                'relative flex items-center gap-1 rounded-blue-design-sm py-0.5 pr-1 text-sm transition-colors',
                 'focus-visible:outline-2 focus-visible:outline-acc',
                 selected ? 'bg-acc/15 text-acc' : 'hover:bg-fg/5',
                 dim && 'opacity-50',
@@ -252,7 +252,7 @@ export function Tree({
                     e.stopPropagation();
                     toggleOpen(id);
                   }}
-                  className="inline-flex size-6 cursor-pointer items-center justify-center rounded-apds-sm border-0 bg-transparent text-inherit hover:text-acc"
+                  className="inline-flex size-6 cursor-pointer items-center justify-center rounded-blue-design-sm border-0 bg-transparent text-inherit hover:text-acc"
                 >
                   {r.open ? (
                     <ChevronDown className="size-4" />

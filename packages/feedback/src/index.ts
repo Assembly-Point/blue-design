@@ -1,5 +1,5 @@
 /**
- * index.ts: the public door of @apds/feedback. Apps import only from here.
+ * index.ts: the public door of @blue-design/feedback. Apps import only from here.
  *
  * Where it lives: packages/feedback, the package root. Every component, hook, store and helper
  * the apps need is re-exported below, so a file deep inside the package can move without breaking

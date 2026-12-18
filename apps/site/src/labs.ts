@@ -9,7 +9,7 @@
  * localStorage under one key, and exposes them to React through useLabs.
  * Gotcha: a flag only gates a feature that really exists. Add a flag here and check it in the code.
  */
-import { localAdapter } from '@apds/core/storage';
+import { localAdapter } from '@blue-design/core/storage';
 import { useSyncExternalStore } from 'react';
 
 /** Experimental features a visitor can switch on. Each one must gate a working feature. */

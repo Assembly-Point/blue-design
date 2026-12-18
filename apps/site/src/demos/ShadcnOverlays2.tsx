@@ -1,4 +1,4 @@
-import { SplitPane } from '@apds/ui';
+import { SplitPane } from '@blue-design/ui';
 import { useRef, useState } from 'react';
 import { useComparisonT } from './catalog.comparisons';
 import { Pair } from './Pair';
@@ -39,7 +39,7 @@ export function ShadcnOverlays2() {
       title={t('Site.Comparisons.Demo.Panel.Title')}
       name="shadcn/ui"
       themeClass="sh"
-      apds={
+      blueDesign={
         <SplitPane
           id="cmp-shadcn-split"
           start={

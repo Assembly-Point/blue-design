@@ -12,7 +12,7 @@ import {
   type IngestedFile,
   type IngestMode,
   releaseFiles,
-} from '@apds/ui';
+} from '@blue-design/ui';
 import { Link2, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useDemosT } from './catalog.demos';

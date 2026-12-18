@@ -10,8 +10,8 @@
  * Painting is straight to the canvas every frame, never through React state.
  */
 
-import type { MediaDevice } from '@apds/core/media';
-import { Button, Switch } from '@apds/ui';
+import type { MediaDevice } from '@blue-design/core/media';
+import { Button, Switch } from '@blue-design/ui';
 import { Headphones, Mic, MicOff } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { detectLang, type Lang, type MsgKey, t } from './catalog';
@@ -78,7 +78,7 @@ function Scope({ mic, live }: { mic: MicInput; live: boolean }) {
         width={W}
         height={H}
         aria-hidden
-        className="h-[72px] w-full rounded-apds-sm border border-line bg-bg"
+        className="h-[72px] w-full rounded-blue-design-sm border border-line bg-bg"
       />
     </div>
   );
@@ -131,7 +131,7 @@ export function MicrophonePanel({
           value={s.deviceId}
           disabled={!live}
           onChange={(e) => void mic.start(e.target.value)}
-          className="min-w-0 max-w-full flex-1 rounded-apds-sm border border-line bg-panel px-2 py-1.5 text-sm"
+          className="min-w-0 max-w-full flex-1 rounded-blue-design-sm border border-line bg-panel px-2 py-1.5 text-sm"
         >
           {!devices.length && <option value={s.deviceId}>{tr('Audio.Mic.Default.Label')}</option>}
           {devices.map((d) => (
@@ -149,7 +149,7 @@ export function MicrophonePanel({
 
       <Scope mic={mic} live={live} />
 
-      <div className="flex flex-col gap-3 rounded-apds-sm border border-line p-3">
+      <div className="flex flex-col gap-3 rounded-blue-design-sm border border-line p-3">
         <div className="flex items-center gap-3">
           <Headphones className="size-4 shrink-0 text-mute" aria-hidden />
           <span className="flex-1 text-sm">{tr('Audio.Mic.Loopback.Label')}</span>

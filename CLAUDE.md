@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# APDS working notes
+# Blue Design working notes
 
 - Ship small, push to `main` often: Alex watches https://alderoberge.com/design live.
 - Every request is a handoff file in `handoffs/`.

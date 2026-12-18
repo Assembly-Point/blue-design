@@ -1,7 +1,7 @@
 /**
  * palette.ts: the colours and marker shapes every chart uses for its series.
  *
- * Context: charts in @apds/charts must read well in light and dark mode, in every skin, and with
+ * Context: charts in @blue-design/charts must read well in light and dark mode, in every skin, and with
  * the yellow blue-light filter on. Hard-coded hex values would break all of that.
  * What it implements: seriesColor (a CSS variable per series slot, --ap-chart-1 to --ap-chart-8,
  * wrapping after eight), markerFor (a shape per index: circle, square, diamond, triangle), and

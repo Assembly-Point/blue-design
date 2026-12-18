@@ -5,7 +5,7 @@
  * What it implements: one registered catalog, 'systems.print', and the hook usePrintT(lang) that returns t().
  * Gotcha: the size line takes {width} and {height} in millimetres.
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const printMessages = registerCatalog(
   'systems.print',

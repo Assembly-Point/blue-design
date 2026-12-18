@@ -10,7 +10,7 @@
  * Gotcha: the save is per browser profile, not per account. A page built on one computer does not
  * follow the designer to another one; use Export JSON to move it.
  */
-import { registerDatabase } from '@apds/core/storage';
+import { registerDatabase } from '@blue-design/core/storage';
 import { type Project, parseProject } from './model';
 
 const DB = 'apds-builder';

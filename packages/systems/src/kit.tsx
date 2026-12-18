@@ -3,7 +3,7 @@
  *
  * Context: the systems (assistant, save, map and so on) must look like one product. Rather than
  * each system styling its own button and card, they all start from this kit, which reads only the
- * APDS design tokens (--ap-* CSS variables), so a skin, dark mode or the yellow filter applies to
+ * Blue Design design tokens (--ap-* CSS variables), so a skin, dark mode or the yellow filter applies to
  * every system at once.
  * What it implements: tk(role) turns a short role name (panel, line, fg, mute, acc, acc-fg, bad and so on)
  * into the canonical token. frosted and card are the shared surface styles. Btn is the button: it always
@@ -12,7 +12,7 @@
  * system's variants file follows (see variants.ts).
  * Gotcha: a disabled Btn keeps its look but shows a not-allowed cursor and half opacity.
  */
-import type { Locale } from '@apds/i18n/core';
+import type { Locale } from '@blue-design/i18n/core';
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 
 const ROLE: Record<string, string> = {

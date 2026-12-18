@@ -1,8 +1,8 @@
 /**
  * Blog.tsx: the /blog page of the wiki, the list of posts about releases and how-tos, newest first.
  *
- * Where it lives: apps/site/src, the /blog route. Every APDS app should have a blog (see CLAUDE.md).
- * Problem: people who build on APDS want to know what changed and how to use it, in one dated list.
+ * Where it lives: apps/site/src, the /blog route. Every Blue Design app should have a blog (see CLAUDE.md).
+ * Problem: people who build on Blue Design want to know what changed and how to use it, in one dated list.
  * What it does: reads SITE_POSTS from blog-posts.ts and shows each post's date, title, summary and
  * tags. The RSS icon in the header points to the feed for readers who follow by feed reader.
  * Gotcha: to publish a post, add it to SITE_POSTS in blog-posts.ts. This page never edits the list itself.
@@ -33,7 +33,7 @@ export function Blog() {
       </p>
       <a
         href="/design/blog/rss.xml"
-        className="mb-7 inline-flex min-h-11 items-center gap-2 rounded-apds border border-line bg-panel px-3.5 text-sm font-semibold text-acc hover:border-acc"
+        className="mb-7 inline-flex min-h-11 items-center gap-2 rounded-blue-design border border-line bg-panel px-3.5 text-sm font-semibold text-acc hover:border-acc"
       >
         <Rss className="size-4" aria-hidden />
         {t('Site.Blog.Rss.Label')}
@@ -47,7 +47,7 @@ export function Blog() {
             return (
               <li
                 key={p.slug}
-                className="flex flex-col gap-1.5 rounded-apds border border-line bg-panel p-[18px]"
+                className="flex flex-col gap-1.5 rounded-blue-design border border-line bg-panel p-[18px]"
               >
                 <Link className="font-semibold text-acc" to="/blog/$slug" params={{ slug: p.slug }}>
                   {text.title}

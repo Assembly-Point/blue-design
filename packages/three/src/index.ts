@@ -1,5 +1,5 @@
 /**
- * index.ts: the public door of @apds/three. Apps import 3D pieces only from here.
+ * index.ts: the public door of @blue-design/three. Apps import 3D pieces only from here.
  *
  * Where it lives: packages/three, the package root. Every component, hook and pure helper the apps
  * need is re-exported below, so a file inside the package can move without breaking an app.

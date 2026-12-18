@@ -1,5 +1,5 @@
 /**
- * parts.tsx: the basic controls of the shell (button, switch and settings row), in the APDS style.
+ * parts.tsx: the basic controls of the shell (button, switch and settings row), in the Blue Design style.
  *
  * Context: the shell screens (Settings, Security, About, the mixer) are built from the same few
  * controls, so they look and behave alike and follow the theme tokens.

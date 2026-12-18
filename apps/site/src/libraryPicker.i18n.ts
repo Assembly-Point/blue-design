@@ -4,7 +4,7 @@
  * Where it lives: apps/site/src. Used by LibraryPicker.tsx.
  * Gotcha: keep both languages on the same keys. Library names are not translated.
  */
-import { createI18n, defineMessages } from '@apds/i18n';
+import { createI18n, defineMessages } from '@blue-design/i18n';
 
 export const libraryPickerMessages = defineMessages(
   {

@@ -1,7 +1,7 @@
 /**
  * Profile.tsx: the account card (name, initials, sign-out) and the preferences form (language, theme, density, motion)
  *
- * Context: every APDS app has a "who am I and how do I like things" area: the account menu, the
+ * Context: every Blue Design app has a "who am I and how do I like things" area: the account menu, the
  * settings page and the first-run profile step. This file draws the two parts of it: a card that
  * shows the person and lets them edit their name and sign out, and a form for their preferences.
  * What it implements: ProfileCard shows the initials on the chosen colour, in a card or an inline
@@ -12,7 +12,7 @@
  * Gotcha: the form only saves the choices it is given through its callbacks, so the app decides where
  * the preferences are stored.
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 import { Bell, Check, Globe, LogOut, Moon, Pencil, Rows3, Sun, SunMoon, Zap } from 'lucide-react';
 import { useState } from 'react';
 import { Btn, card, type Lang, tk } from '../kit';

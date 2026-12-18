@@ -2,7 +2,7 @@
  * SplitPane.tsx: two panes side by side with a draggable divider between them.
  *
  * Where it lives: packages/ui. Every section shown next to another (a tree next to its
- * details, an inspector, a list next to a viewer) uses it, per the APDS rule that every
+ * details, an inspector, a list next to a viewer) uses it, per the Blue Design rule that every
  * section is resizable.
  *
  * What it gives you: <SplitPane id="urls-tree" start={...} end={...} defaultSize={30} />.
@@ -13,7 +13,7 @@
  * Worth knowing: min and max (percent) clamp the start pane, and the size is saved only
  * under a stable id, so give each split a fixed, unique id. The panes stack on phones.
  */
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useUiT } from './catalog';
 import { cn } from './cn';

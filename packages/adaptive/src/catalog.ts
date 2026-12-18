@@ -2,7 +2,7 @@
  * catalog.ts: French and English text for everything adaptive performance says to the user
  *
  * Context: every label, reason and value shown by the performance panel and the Undo toast is a key
- * of one catalog declared with defineMessages from @apds/i18n and registered for the parity test.
+ * of one catalog declared with defineMessages from @blue-design/i18n and registered for the parity test.
  * The language follows the app's I18nProvider (currentLocale outside React).
  * Keys: Adaptive.Panel.* for the panel, Adaptive.Toast.* for the Undo toast, Adaptive.Badge.* and
  * Adaptive.Button.* for the top-bar chip and button. Signal, effect and reason texts are built from
@@ -15,7 +15,7 @@ import {
   type Locale,
   registerCatalog,
   translate,
-} from '@apds/i18n/core';
+} from '@blue-design/i18n/core';
 import type { AutoChange, EffectKey, PerfMode, Signal, SignalId } from './types';
 
 export type Lang = Locale;
@@ -50,7 +50,7 @@ export const adaptiveMessages = registerCatalog(
       'Adaptive.Panel.Undo.Action': 'Annuler',
       'Adaptive.Toast.Undo.Action': 'Annuler',
       'Adaptive.Panel.Undo.Switched.Title': 'Passé en mode',
-      'Adaptive.Toast.Switched.Title': 'Passé en mode',
+      'Adaptive.Toast.Switched.Title': 'Performance : passage au mode {v}',
       'Adaptive.Panel.Simulate.Label': 'Simuler un appareil faible',
       'Adaptive.Panel.Simulate.Weak.Action': 'Appareil faible',
       'Adaptive.Panel.Simulate.Normal.Action': 'Appareil normal',
@@ -122,7 +122,7 @@ export const adaptiveMessages = registerCatalog(
       'Adaptive.Panel.Undo.Action': 'Undo',
       'Adaptive.Toast.Undo.Action': 'Undo',
       'Adaptive.Panel.Undo.Switched.Title': 'Switched to',
-      'Adaptive.Toast.Switched.Title': 'Switched to',
+      'Adaptive.Toast.Switched.Title': 'Performance switched to {v}',
       'Adaptive.Panel.Simulate.Label': 'Simulate a weak device',
       'Adaptive.Panel.Simulate.Weak.Action': 'Weak device',
       'Adaptive.Panel.Simulate.Normal.Action': 'Normal device',
@@ -219,7 +219,11 @@ export function switchedText(
   lang: Lang = currentLocale(),
 ): { title: string; label: string } {
   return {
-    title: `${msg('Adaptive.Toast.Switched.Title', lang)} ${msg(`Adaptive.Toast.Mode.${pascal(c.to)}.Title` as MsgKey, lang).toLowerCase()}`,
+    title: msg(
+      'Adaptive.Toast.Switched.Title',
+      lang,
+      msg(`Adaptive.Toast.Mode.${pascal(c.to)}.Title` as MsgKey, lang).toLowerCase(),
+    ),
     label: msg('Adaptive.Toast.Undo.Action', lang),
   };
 }

@@ -6,12 +6,12 @@
  * loading, error and retry behaviour, and the types must match what the server really sends.
  * What it does: defines RoadmapStatus and RoadmapItem, and wraps each source in a TanStack Query
  * hook (useRoadmap, useVersion, useHealth, useTestResults). Health is checked against the
- * HealthSchema from @apds/core, so a bad response fails loudly instead of showing wrong data.
+ * HealthSchema from @blue-design/core, so a bad response fails loudly instead of showing wrong data.
  * Gotcha: the roadmap comes from site/roadmap.json as a static file first, so the page works even
  * when the API is down. The live votes live in systemApi.ts, not here.
  */
-import { createApiCall } from '@apds/core';
-import { HealthSchema } from '@apds/core/schemas';
+import { createApiCall } from '@blue-design/core';
+import { HealthSchema } from '@blue-design/core/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 export type RoadmapStatus = 'done' | 'doing' | 'next' | 'later';

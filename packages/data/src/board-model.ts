@@ -1,7 +1,7 @@
 /**
  * board-model.ts: the small shared model behind the kanban board and the calendar.
  *
- * Context: @apds/data shows records as cards on a board or as items on a calendar. Those two views
+ * Context: @blue-design/data shows records as cards on a board or as items on a calendar. Those two views
  * do not need the whole record, only a thin copy of it: an id, a title, a column, a date and a tone.
  * Apps project their own records into BoardItem and back out, so the views stay generic.
  * What it implements: BoardItem, cardsByColumn (groups items by column, keeping the array order),
@@ -93,6 +93,39 @@ export function monthGrid(year: number, month: number, weekStart = 1): Date[][] 
   return weeks;
 }
 
+/** Add months, keeping the day of month and clamping it to the last day of the target month. */
+export function addMonths(d: Date, n: number): Date {
+  const first = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const lastDay = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  return new Date(first.getFullYear(), first.getMonth(), Math.min(d.getDate(), lastDay));
+}
+
+const ARROW_DAYS: Record<string, number> = {
+  ArrowLeft: -1,
+  ArrowRight: 1,
+  ArrowUp: -7,
+  ArrowDown: 7,
+};
+
+/**
+ * Date that focus moves to for a calendar key, or null when the key is not a calendar key.
+ * Arrows move one day (left/right) or one week (up/down). PageUp/PageDown move one month in month
+ * mode and one week in week mode. Home goes to today.
+ */
+export function keyboardTargetDate(
+  current: Date,
+  key: string,
+  mode: 'month' | 'week',
+  today: Date,
+): Date | null {
+  const days = ARROW_DAYS[key];
+  if (days !== undefined) return addDays(current, days);
+  if (key === 'PageUp') return mode === 'month' ? addMonths(current, -1) : addDays(current, -7);
+  if (key === 'PageDown') return mode === 'month' ? addMonths(current, 1) : addDays(current, 7);
+  if (key === 'Home') return new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return null;
+}
+
 export function itemsByDay(items: readonly BoardItem[]): Map<string, BoardItem[]> {
   const map = new Map<string, BoardItem[]>();
   for (const it of items) {
@@ -102,4 +135,32 @@ export function itemsByDay(items: readonly BoardItem[]): Map<string, BoardItem[]
     else map.set(it.date, [it]);
   }
   return map;
+}
+
+export type MoveKey = 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown';
+
+/**
+ * Keyboard move of one card: Left and Right go to the neighbouring column (appended at its end),
+ * Up and Down swap it with the card above or below in the same column. Returns null when the move
+ * is impossible (first or last column, first or last card), so the caller can do nothing.
+ */
+export function moveByKey(
+  items: readonly BoardItem[],
+  columns: readonly string[],
+  id: string,
+  key: MoveKey,
+): BoardItem[] | null {
+  const card = items.find((i) => i.id === id);
+  if (!card) return null;
+  const col = card.column ?? columns[0] ?? '';
+  if (key === 'ArrowLeft' || key === 'ArrowRight') {
+    const target = columns[columns.indexOf(col) + (key === 'ArrowLeft' ? -1 : 1)];
+    return target === undefined ? null : moveCard(items, id, target);
+  }
+  const list = cardsByColumn(items, columns)[col] ?? [];
+  const at = list.findIndex((i) => i.id === id);
+  if (key === 'ArrowUp') return at > 0 ? moveCard(items, id, col, list[at - 1]?.id) : null;
+  if (at < 0 || at >= list.length - 1) return null;
+  // Inserting before the card two places down lands the moved card just after its neighbour.
+  return moveCard(items, id, col, list[at + 2]?.id);
 }

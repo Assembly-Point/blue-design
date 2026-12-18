@@ -1,6 +1,6 @@
-# Gantt re-scout: live APDS vs Phototech pipeline chart
+# Gantt re-scout: live Blue Design vs Phototech pipeline chart
 
-Task: 2026-12-18-scout-re-scout-gantt-live-apds-vs-phototech-pipeline-c (scout-15). Read-only. Live APDS at https://alderoberge.com/design/demo/data. Reference: Phototech (vvd-photo-metadata, http://localhost:7777/, Queue tab, read-only, voice overlay waited out).
+Task: 2026-12-18-scout-re-scout-gantt-live-apds-vs-phototech-pipeline-c (scout-15). Read-only. Live Blue Design at https://alderoberge.com/design/demo/data. Reference: Phototech (vvd-photo-metadata, http://localhost:7777/, Queue tab, read-only, voice overlay waited out).
 
 Screenshots (`tmp/parity/2026-12-18-scout-re-scout-gantt-live-apds-vs-phototech-pipeline-c/`):
 - apds-1280-light.png, apds-1280-dark.png, apds-390-light.png
@@ -10,7 +10,7 @@ Scope note: the Blue List Gantt was not scouted (blue-list down, not launched: m
 
 ## Capability table
 
-| Capability | Reference (Phototech pipeline) | APDS (live demo/data) | Gap |
+| Capability | Reference (Phototech pipeline) | Blue Design (live demo/data) | Gap |
 | --- | --- | --- | --- |
 | Zoom levels | not in pipeline (rolling 90 s window) | Day / Week / Month present and working | low (done) |
 | Date ruler | rolling ruler `-90s ... maintenant`, 15 s ticks, "now" accent | date labels every week, scrolls away with the bars | med |
@@ -35,9 +35,9 @@ Filed by this scout:
 
 ## Code pointers
 
-APDS: `packages/data/src/Gantt.tsx` (ROW 36, LABEL_W 180, fixed dayWidth 24), `packages/data/src/gantt-model.ts`, `apps/site/src/demo/DataDemo.tsx` line 118.
+Blue Design: `packages/data/src/Gantt.tsx` (ROW 36, LABEL_W 180, fixed dayWidth 24), `packages/data/src/gantt-model.ts`, `apps/site/src/demo/DataDemo.tsx` line 118.
 Phototech: `vvd-photo-metadata/src/vvd_photo/web/static/app.js` lines 5710-6020 (`initPipelineChart`, `renderPipelineChart`, `PIPELINE_WINDOW_SECONDS`, `PIPELINE_TICK_INTERVAL_SECONDS`), `style.css` lines 6215-6340 (`.pipeline-tick`, `.pipeline-row-track` gridlines matching ruler, `.pipeline-now-line`), `index.html` line 1553 (`#pipelineChartCard`, `.queue-unified`).
 
 ## Verdict
 
-APDS Gantt is still not a replacement for the Phototech live pipeline: no occupancy view, no live row sort, and it breaks at phone width. Planning-style features (zoom, drag) are now close. Harsh verdict: do not move the pipeline chart onto APDS Gantt yet.
+Blue Design Gantt is still not a replacement for the Phototech live pipeline: no occupancy view, no live row sort, and it breaks at phone width. Planning-style features (zoom, drag) are now close. Harsh verdict: do not move the pipeline chart onto Blue Design Gantt yet.

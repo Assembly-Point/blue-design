@@ -1,5 +1,5 @@
 {
-  "name": "@apds/data",
+  "name": "@blue-design/data",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -11,9 +11,10 @@
     "./variants": "./src/variants.ts"
   },
   "dependencies": {
-    "@apds/core": "*",
-    "@apds/i18n": "*",
-    "@apds/ui": "*",
+    "@blue-design/commands": "*",
+    "@blue-design/core": "*",
+    "@blue-design/i18n": "*",
+    "@blue-design/ui": "*",
     "lucide-react": "^1.94.0",
     "zod": "^4.6.6"
   },

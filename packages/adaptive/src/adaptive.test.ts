@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { toChartMotion, toThreeQuality } from './adapters';
-import { reasonText } from './catalog';
+import { reasonText, switchedText } from './catalog';
 import {
   AdaptiveController,
   NEUTRAL_ENV,
@@ -14,7 +14,7 @@ import { FrameSampler } from './frames';
 import { perfProfile } from './profile';
 import { collectSignals, gpuSignal, recommend } from './signals';
 import { parseStored, readStored, STORAGE_KEY, serializeStored, writeStored } from './storage';
-import type { Env, EnvSnapshot } from './types';
+import type { AutoChange, Env, EnvSnapshot } from './types';
 
 function fakeEnv(initial: Partial<EnvSnapshot> = {}) {
   let snap: EnvSnapshot = { ...NEUTRAL_ENV, ...initial };
@@ -340,5 +340,13 @@ describe('controller: hysteresis, rate limit, override, undo', () => {
     expect(c.getState().frames?.fps).toBeLessThan(30);
     c.tick(t + SUSTAIN_DOWN_MS);
     expect(c.getState().mode).toBe('balanced');
+  });
+});
+
+describe('switchedText: the toast says what changed', () => {
+  const change: AutoChange = { from: 'full', to: 'balanced', at: 0, reasons: [] };
+  it('names the performance setting in English and French', () => {
+    expect(switchedText(change, 'en').title).toBe('Performance switched to balanced');
+    expect(switchedText(change, 'fr').title).toBe('Performance\u00a0: passage au mode équilibré');
   });
 });

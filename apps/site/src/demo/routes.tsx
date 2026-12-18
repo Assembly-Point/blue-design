@@ -32,12 +32,24 @@ export function demoRoutes(root: AnyRoute) {
       lazyRouteComponent(() => import('./CameraDemo').then((m) => ({ default: m.CameraDemo }))),
     ),
     lazy(
+      '/demo/chess-board',
+      lazyRouteComponent(() =>
+        import('./ChessBoardDemo').then((m) => ({ default: m.ChessBoardDemo })),
+      ),
+    ),
+    lazy(
       '/demo/pager',
       lazyRouteComponent(() => import('./PagerDemo').then((m) => ({ default: m.PagerDemo }))),
     ),
     lazy(
       '/demo/lightbox',
       lazyRouteComponent(() => import('./LightboxDemo').then((m) => ({ default: m.LightboxDemo }))),
+    ),
+    lazy(
+      '/demo/image-viewer',
+      lazyRouteComponent(() =>
+        import('./ImageViewerDemo').then((m) => ({ default: m.ImageViewerDemo })),
+      ),
     ),
     lazy(
       '/demo/audio',

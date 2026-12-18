@@ -1,23 +1,39 @@
 /**
- * Chakra.tsx: the Chakra UI comparison demo, APDS controls set next to a lookalike in the Chakra style.
+ * Chakra.tsx: the Chakra UI comparison demo, Blue Design controls set next to a lookalike in the Chakra style.
  *
  * Where it lives: apps/site/src/demos, shown in the Comparisons page through Pair.
  * Problem: readers compare design systems by how they look and behave. A side-by-side with Chakra
- * shows where APDS matches it and where it differs.
+ * shows where Blue Design matches it and where it differs.
  * What it does: builds paired rows (buttons, menus, modal) with the shared LookParts helpers and
- * the Chakra-styled CSS, one APDS component on the left and the lookalike on the right.
+ * the Chakra-styled CSS, one Blue Design component on the left and the lookalike on the right.
  * Gotcha: the Chakra look is written for this demo and is not the Chakra library. Keep it out of apps.
  */
-import { Button, Dropdown, Input } from '@apds/ui';
+import { Button, Dropdown, Input } from '@blue-design/ui';
 import { Pencil, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import './chakra-look.css';
 import { useComparisonT } from './catalog.comparisons';
-import { ApdsModal, LookMenu, LookModal, LookSwitch } from './LookParts';
+import { BlueDesignModal, LookMenu, LookModal, LookSwitch } from './LookParts';
 import { Pair as BasePair } from './Pair';
 
-function C({ title, apds, other }: { title: string; apds: ReactNode; other: ReactNode }) {
-  return <BasePair title={title} apds={apds} other={other} name="Chakra UI" themeClass="chakra" />;
+function C({
+  title,
+  blueDesign,
+  other,
+}: {
+  title: string;
+  blueDesign: ReactNode;
+  other: ReactNode;
+}) {
+  return (
+    <BasePair
+      title={title}
+      blueDesign={blueDesign}
+      other={other}
+      name="Chakra UI"
+      themeClass="chakra"
+    />
+  );
 }
 
 export function Chakra() {
@@ -31,7 +47,7 @@ export function Chakra() {
     <>
       <C
         title={t('Site.Comparisons.Demo.Button.Title')}
-        apds={
+        blueDesign={
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" icon={<Plus className="size-4" />}>
               Solid
@@ -60,7 +76,7 @@ export function Chakra() {
       />
       <C
         title={t('Site.Comparisons.Demo.Input.Title')}
-        apds={
+        blueDesign={
           <Input
             label={t('Site.Comparisons.Demo.Input.Email.Label')}
             type="email"
@@ -84,7 +100,7 @@ export function Chakra() {
       />
       <C
         title={t('Site.Comparisons.Demo.Menu.Title')}
-        apds={
+        blueDesign={
           <Dropdown
             label={t('Site.Comparisons.Demo.Actions.Label')}
             items={menu.map((l) => ({ id: l, label: l, onSelect: () => {} }))}
@@ -96,7 +112,7 @@ export function Chakra() {
       />
       <C
         title={t('Site.Comparisons.Demo.Modal.Title')}
-        apds={<ApdsModal />}
+        blueDesign={<BlueDesignModal />}
         other={
           <LookModal
             p="chakra"
@@ -111,7 +127,7 @@ export function Chakra() {
       />
       <C
         title={t('Site.Comparisons.Demo.Switch.Badge.Title')}
-        apds={
+        blueDesign={
           <div className="flex items-center gap-4">
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" defaultChecked className="size-4 accent-acc" />

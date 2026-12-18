@@ -1,7 +1,7 @@
 /**
  * debug-log.ts: the app's in-memory log, the source of what the DebugLog panel shows.
  *
- * Context: APDS apps record what happens (errors, warnings, notable steps) so a problem can be
+ * Context: Blue Design apps record what happens (errors, warnings, notable steps) so a problem can be
  * understood later, including on a user's device. This file is the log itself; DebugLog.tsx shows it.
  * What it implements: LogLevel (debug, info, warn, error), LogEntry, createLog (a bounded list that
  * keeps the newest entries, 500 by default, and notifies subscribers), the shared appLog instance,

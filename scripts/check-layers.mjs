@@ -1,7 +1,7 @@
 /**
  * check-layers.mjs: fails when a package depends on a package in the same or a higher layer
- * Each @apds package has a layer number (see docs/ARCHITECTURE.md). A package may only import from lower layers.
- * It reads the @apds dependencies in each package.json and every `@apds/...` import in the package source.
+ * Each @blue-design package has a layer number (see docs/ARCHITECTURE.md). A package may only import from lower layers.
+ * It reads the @blue-design dependencies in each package.json and every `@blue-design/...` import in the package source.
  * A new package must be given a layer here, so nobody adds one without deciding where it sits.
  * Apps and the Worker are above every package and are not checked.
  */
@@ -21,7 +21,7 @@ export const LAYERS = {
   'system-client': 1,
   meta: 1,
   commands: 2,
-  data: 2,
+  data: 3,
   audio: 2,
   systems: 2,
   feedback: 3,
@@ -55,9 +55,9 @@ export function findViolations(root = 'packages') {
     const uses = new Map();
     const pj = JSON.parse(readFileSync(join(root, pkg, 'package.json'), 'utf8'));
     for (const d of Object.keys({ ...pj.dependencies, ...pj.peerDependencies }))
-      if (d.startsWith('@apds/')) uses.set(d.slice(6), 'package.json');
+      if (d.startsWith('@blue-design/')) uses.set(d.slice('@blue-design/'.length), 'package.json');
     for (const file of sources(join(root, pkg)))
-      for (const m of readFileSync(file, 'utf8').matchAll(/from\s+'@apds\/([a-z0-9-]+)/g))
+      for (const m of readFileSync(file, 'utf8').matchAll(/from\s+'@blue-design\/([a-z0-9-]+)/g))
         if (!uses.has(m[1])) uses.set(m[1], file);
     for (const [dep, where] of uses) {
       if (dep === pkg) continue;

@@ -1,5 +1,5 @@
 /**
- * index.ts: the public surface of @apds/automations. Framework-free pieces first, then the React editor.
+ * index.ts: the public surface of @blue-design/automations. Framework-free pieces first, then the React editor.
  */
 
 export { type AutoLang, automationKeys } from './i18n';

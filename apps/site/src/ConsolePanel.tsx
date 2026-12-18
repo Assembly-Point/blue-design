@@ -1,5 +1,5 @@
-import { toasts } from '@apds/feedback';
-import { cn, useCopy } from '@apds/ui';
+import { toasts } from '@blue-design/feedback';
+import { cn, useCopy } from '@blue-design/ui';
 import { Copy, Trash2 } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
 import { consoleBuffer, entriesToText, type LogEntry } from './debugLog';

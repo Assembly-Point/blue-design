@@ -1,7 +1,7 @@
-import { Input } from '@apds/ui';
+import { Input } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
 /**
- * Docs.tsx: the wiki's documentation pages, the reference a developer reads before building with APDS.
+ * Docs.tsx: the wiki's documentation pages, the reference a developer reads before building with Blue Design.
  *
  * Where it lives: apps/site/src, the /wiki and /docs routes of the site (router.tsx maps them).
  * Problem: a new teammate needs a reference that explains the framework's pieces, not only a demo.
@@ -33,7 +33,7 @@ function TopicList({ topics }: { topics: DocTopic[] }) {
         <li key={t.slug}>
           <Link
             to={`/${topicPath(t)}`}
-            className="flex h-full flex-col gap-1.5 rounded-apds border border-line bg-panel p-[18px] text-fg no-underline hover:border-acc"
+            className="flex h-full flex-col gap-1.5 rounded-blue-design border border-line bg-panel p-[18px] text-fg no-underline hover:border-acc"
           >
             <span className="font-semibold">{t.title[lang]}</span>
             <span className="text-sm text-mute">{t.summary[lang]}</span>

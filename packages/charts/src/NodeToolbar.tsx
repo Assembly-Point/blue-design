@@ -69,7 +69,7 @@ export function WorkflowBar({
   };
   return (
     <div
-      className="flex flex-wrap items-center gap-1"
+      className="flex flex-nowrap items-center gap-1 overflow-x-auto sm:flex-wrap"
       role="toolbar"
       aria-label={t('Charts.NodeEditor.Workflow.Label')}
     >
@@ -78,7 +78,7 @@ export function WorkflowBar({
       </label>
       <input
         id="apc-workflow-name"
-        className="apc-focus h-7 w-40 rounded border border-[var(--ap-border)] bg-transparent px-2 text-xs text-[var(--ap-text)]"
+        className="apc-focus h-7 w-28 shrink-0 rounded border border-[var(--ap-border)] sm:w-40 bg-transparent px-2 text-xs text-[var(--ap-text)]"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
@@ -87,7 +87,7 @@ export function WorkflowBar({
       </label>
       <select
         id="apc-workflow-picker"
-        className="apc-focus h-7 rounded border border-[var(--ap-border)] bg-transparent px-1 text-xs text-[var(--ap-text)]"
+        className="apc-focus h-7 shrink-0 rounded border border-[var(--ap-border)] bg-transparent px-1 text-xs text-[var(--ap-text)]"
         value={currentId ?? ''}
         onChange={(e) => pick(e.target.value)}
       >
@@ -209,8 +209,11 @@ export function NodeToolbar({
   onRunNode,
   onStop,
   status,
+  leading,
 }: {
   readOnly?: boolean;
+  /** Menu triggers (File, Edit) that share this one row, before the run and history buttons. */
+  leading?: ReactNode;
   canUndo: boolean;
   canRedo: boolean;
   onUndo: () => void;
@@ -226,20 +229,29 @@ export function NodeToolbar({
 }) {
   const t = useT();
   const button = (label: string, icon: ReactNode, onClick: () => void, disabled = false) => (
-    <button type="button" className={btn} disabled={disabled} onClick={onClick}>
+    <button
+      type="button"
+      className={btn}
+      disabled={disabled}
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+    >
       <span aria-hidden="true" className="inline-flex">
         {icon}
       </span>
-      <span>{label}</span>
+      <span className="hidden sm:inline">{label}</span>
     </button>
   );
   const hasRun = Boolean(onRun || onRunNode || onStop);
   return (
     <div
-      className="flex flex-wrap items-center gap-1.5"
+      className="flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:flex-wrap"
       role="toolbar"
       aria-label={t('Charts.NodeEditor.Toolbar.Label')}
     >
+      {leading}
+      {leading && <span aria-hidden="true" className="mx-1 h-5 w-px bg-[var(--ap-border)]" />}
       {onRun && button(t('Charts.NodeEditor.Toolbar.Run.Label'), <Play size={15} />, onRun)}
       {onRunNode &&
         button(t('Charts.NodeEditor.Toolbar.RunNode.Label'), <StepForward size={15} />, onRunNode)}

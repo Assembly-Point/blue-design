@@ -1,7 +1,7 @@
 /**
  * items.ts: a ready-made offline-first list of items, wired to the Worker's /items API
  *
- * Context: "items" is the demo entity of the APDS starter. It proves the whole data path
+ * Context: "items" is the demo entity of the Blue Design starter. It proves the whole data path
  * (Worker route, D1 table, shared schema, client cache) on the smallest possible shape:
  * an id, a title, a done flag, and the rev and updatedAt bookkeeping the sync engine needs.
  * What it implements: itemsTransport() is the fetch-based network side (list, create, update,

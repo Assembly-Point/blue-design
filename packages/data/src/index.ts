@@ -1,9 +1,9 @@
 /**
- * index.ts: public entry point of @apds/data, the data views and entity store every APDS app reuses.
+ * index.ts: public entry point of @blue-design/data, the data views and entity store every Blue Design app reuses.
  *
  * Context: packages/data gives apps their lists and records: tables, card grids, sheets, kanban,
  * calendar, gantt, mind map, tree and inspector, all built on one entity store. Apps import from
- * '@apds/data' and do not reach into src/ files, so this barrel is the contract they see.
+ * '@blue-design/data' and do not reach into src/ files, so this barrel is the contract they see.
  * What it exports: the views and their props, the shared table and tree rules, the entity store
  * (defineEntity, createWorld, useQuery and persistWorld), and the field description used by the
  * Inspector.
@@ -55,7 +55,22 @@ export {
 } from './gantt-model';
 export { Hierarchy, type HierarchyProps, type HierarchyRow } from './Hierarchy';
 export * from './hierarchy-model';
+export { ImageViewer, type ImageViewerProps, type ViewerImage } from './ImageViewer';
 export { FieldControl, Inspector, type InspectorProps } from './Inspector';
+export {
+  actualSizeZoom,
+  clampViewZoom,
+  counterParts,
+  FIT_STATE,
+  type ImageLayer,
+  type ImageViewState,
+  type Rotation,
+  rotateBy,
+  toggleImageLayer,
+  visibleCount,
+  wrapIndex,
+  zoomStep,
+} from './image-view-model';
 export { JobQueue, type JobQueueProps } from './JobQueue';
 export {
   type JobCounts,
@@ -79,6 +94,7 @@ export {
 } from './queue-model';
 export { SheetTable } from './SheetTable';
 export { Tree, type TreeProps } from './Tree';
+export { groupRows, type TriageAction, TriageList, type TriageListProps } from './TriageList';
 export * from './table-model';
 export { SortHeader } from './table-parts';
 export * from './tree-model';

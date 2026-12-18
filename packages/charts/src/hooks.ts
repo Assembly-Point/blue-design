@@ -1,7 +1,7 @@
 /**
  * hooks.ts: React hooks that connect charts to the browser's size and pixel density.
  *
- * Context: the chart components in @apds/charts draw either SVG or a canvas. Both need to know
+ * Context: the chart components in @blue-design/charts draw either SVG or a canvas. Both need to know
  * their real size on screen, and canvases must be sharp on high-density (Retina) screens.
  * Problem it solves: charts resize with the window, the side panels (SplitPane) and the phone
  * layout, so they cannot use fixed pixel sizes.

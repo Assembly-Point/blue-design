@@ -1,5 +1,5 @@
 /**
- * SearchBox.tsx: the one search field used in lists, palettes and panels across APDS
+ * SearchBox.tsx: the one search field used in lists, palettes and panels across Blue Design
  *
  * Context: every list that can be filtered (the palette, the roadmap, the wiki, the command panels)
  * needs a search field that looks and behaves the same. Rather than each screen styling its own
