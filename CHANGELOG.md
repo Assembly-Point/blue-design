@@ -1,5 +1,8 @@
 # Changelog
 
+- Appearance has two new choices, Animations (follow the system or reduced) and Density (comfortable or compact). Both are remembered on this device.
+  fr: L’apparence propose deux nouveaux choix, Animations (selon le système ou réduites) et Densité (confortable ou compacte). Ils sont gardés sur cet appareil.
+
 - New pages start from a picker: a blank page or a code hosting page (a list of repositories with search and buttons). Undo brings back the previous page.
   fr: Les nouvelles pages démarrent depuis un choix : une page vierge ou une page d’hébergement de code (liste de dépôts avec recherche et boutons). Annuler rétablit la page précédente.
 - The new Wizard component guides people through numbered steps: a step bar (done steps are clickable), a progress bar, inline validation that blocks Next, Back, Skip and Finish with icons, Enter to go on, Escape to confirm before cancelling, and a step count on phones. A 4 step example is on the Wizard demo page.
