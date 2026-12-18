@@ -52,7 +52,7 @@ const APPS = {
   },
   chess: {
     dir: 'Chess',
-    cmd: 'start-chess.bat',
+    cmd: 'npm run dev -- --port 5187 --strictPort',
     port: 5187,
     url: 'http://localhost:5187/',
     wait: 90,
