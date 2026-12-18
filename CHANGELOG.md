@@ -13,6 +13,9 @@
   fr: Le site redevient Blue Design et s’organise autour des composants : le menu se divise en Système de design, Écrans et Référence, chaque titre de page nomme le composant ou le motif présenté, et la bleuetière ne reste que comme données d’exemple. La page d’accueil présente le flux de conception (styles, éléments, composants, écrans) avec des composants en direct qui s’expliquent eux-mêmes.
 ## 2026-12-18
 
+- The photo album cards can be selected with click, shift or ctrl, cleared with Escape or the clear button, filtered by type, and show a number badge on each photo.
+  fr: L’album de photos permet de sélectionner des cartes avec clic, Maj ou Ctrl, de tout effacer avec Échap ou le bouton d’effacement, de filtrer par type, et affiche un numéro sur chaque photo.
+
 - Job pipeline: each job in a batch shows its stages (import, resize, tag, export) as segments with their state in text and icon (queued, running, paused, done, failed), and Pause, Resume and Stop with icons sit above them, enabled only when they make sense.
   fr: Pipeline des tâches : chaque tâche d’un lot affiche ses étapes (importation, redimensionnement, étiquetage, exportation) en segments avec leur état en texte et en icône (en file, en cours, en pause, réussie, échec), et Mettre en pause, Reprendre et Arrêter, avec icônes, n’apparaissent actifs que lorsqu’ils ont un sens.
 - The paired comparison panels fit the phone screen: nothing pans sideways on the comparisons page.

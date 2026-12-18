@@ -42,6 +42,7 @@ export function facetValues<T>(rows: readonly T[], col: Column<T>): FacetValue[]
 /** Columns with at least two and at most FACET_MAX distinct values get a facet. */
 export function facetColumns<T>(rows: readonly T[], cols: readonly Column<T>[]): Column<T>[] {
   return cols.filter((c) => {
+    if (c.facet === false) return false;
     const n = facetValues(rows, c).length;
     return n >= 2 && n <= FACET_MAX;
   });

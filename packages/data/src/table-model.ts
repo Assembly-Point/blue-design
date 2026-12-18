@@ -24,6 +24,8 @@ export interface Column<T> {
   type?: ColumnType;
   sortable?: boolean;
   editable?: boolean;
+  /** Set false to keep this column out of the filter pickers, e.g. a title whose values are all different. */
+  facet?: boolean;
   /** Initial width in px. */
   width?: number;
   /** Names link to their page when they have one. */
