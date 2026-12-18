@@ -228,6 +228,17 @@ export function Calendar({
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  // Once a touch drag is armed, the finger must not scroll the page. The chip only keeps
+  // touch-action pan-y until then, so a swipe that starts on it still scrolls.
+  useEffect(() => {
+    if (!dragging) return;
+    const onTouchMove = (e: TouchEvent) => {
+      if (dragRef.current?.active && e.cancelable) e.preventDefault();
+    };
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => window.removeEventListener('touchmove', onTouchMove);
+  });
+
   const onGridKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const cell = (e.target as HTMLElement).closest<HTMLElement>('[data-date]');
     const iso = cell?.dataset.date;
@@ -376,7 +387,8 @@ export function Calendar({
                       onPointerUp={onChipPointerUp}
                       onPointerCancel={cancelDrag}
                       style={{
-                        touchAction: 'none',
+                        // pan-y lets a vertical swipe on a chip scroll the page; the armed drag takes over.
+                        touchAction: dragView?.id === it.id ? 'none' : 'pan-y',
                         opacity: dragView?.id === it.id ? 0.5 : undefined,
                       }}
                       className="flex min-h-11 cursor-pointer items-center gap-1 truncate rounded-blue-design-sm border-0 bg-fg/5 px-1 py-0.5 text-left text-[11px] text-fg hover:bg-acc/20 sm:min-h-0"

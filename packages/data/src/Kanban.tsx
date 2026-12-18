@@ -10,7 +10,9 @@
  * lanes (side-by-side columns with drag and drop, for desktop) and tabs (one column at a time,
  * for phones). Moving a card is pure logic in board-model.ts (moveCard, moveByKey). A focused card
  * moves with the arrow keys and keeps focus; right-click (or long press) opens the shared
- * ContextMenu with move-to-column, move-to-top and delete. Delete asks first in a Dialog.
+ * ContextMenu with move-to-column, move-to-top and delete. Delete asks first in a Dialog. M opens a
+ * column picker for the focused card. Every move and delete is one step of Undo, and a polite live
+ * region reads each change out.
  * Gotcha: the component never edits its own data. The app must store the new list it receives,
  * or the board will snap back to the old order.
  */
@@ -73,6 +75,12 @@ const toneBar = { acc: 'bg-acc', ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad' } a
 const cx = (...p: Array<string | false | null | undefined>) => p.filter(Boolean).join(' ');
 const MOVE_KEYS = new Set<string>(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
 
+function sameOrder(a: readonly BoardItem[], b: readonly BoardItem[]) {
+  return (
+    a.length === b.length && a.every((it, i) => it.id === b[i]?.id && it.column === b[i]?.column)
+  );
+}
+
 function Card({
   item,
   index,
@@ -83,6 +91,7 @@ function Card({
   onMenuTarget,
   onOpenMenu,
   onOpen,
+  onPick,
   onDelete,
   draggable,
   onDragStart,
@@ -97,6 +106,8 @@ function Card({
   onMenuTarget: () => void;
   onOpenMenu: (el: HTMLElement) => void;
   onOpen?: () => void;
+  /** M on a focused card: opens the column picker next to the card. */
+  onPick: (el: HTMLElement) => void;
   onDelete: () => void;
   draggable?: boolean;
   onDragStart?: () => void;
@@ -111,6 +122,11 @@ function Card({
     if ((e.key === 'Enter' || e.key === ' ') && onOpen) {
       e.preventDefault();
       onOpen();
+      return;
+    }
+    if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      onPick(e.currentTarget);
       return;
     }
     if (e.key === 'Delete') {
@@ -235,31 +251,96 @@ export function Kanban({
     } as unknown as MouseEvent<HTMLElement>);
   };
 
+  // Every move and delete is one undo step: the strip keeps the list it replaced, and Undo restores it.
+  const [undo, setUndo] = useState<{
+    id: string;
+    text: string;
+    action: string;
+    before: BoardItem[];
+  } | null>(null);
+  // Polite live region: the text of the last change, read out by screen readers.
+  const [announce, setAnnounce] = useState('');
+  const [picker, setPicker] = useState<{
+    id: string;
+    x: number;
+    y: number;
+    el: HTMLElement;
+  } | null>(null);
+
+  const commit = (id: string, next: BoardItem[], text: string, action: string) => {
+    keepFocus.current = id;
+    setUndo({ id, text, action, before: items });
+    setAnnounce(text);
+    onChange(next);
+  };
+  const recordMove = (id: string, next: BoardItem[]) => {
+    const after = next.find((i) => i.id === id);
+    if (!after || sameOrder(items, next)) return;
+    const column = columns.find((c) => c.id === after.column)?.title ?? '';
+    commit(
+      id,
+      next,
+      t('Data.Kanban.Moved.Label', { title: after.title, column }),
+      t('Data.Kanban.Undo.Move.Label'),
+    );
+  };
   const move = (id: string, to: string, before?: string) =>
-    onChange(moveCard(items, id, to, before));
+    recordMove(id, moveCard(items, id, to, before));
   const moveKeyed = (id: string, key: MoveKey) => {
     const next = moveByKey(items, ids, id, key);
-    if (!next) return;
-    keepFocus.current = id;
-    onChange(next);
+    if (next) recordMove(id, next);
   };
-  // Delete from the keyboard removes at once and offers Undo in a strip, instead of a confirm step.
-  const [removed, setRemoved] = useState<{ item: BoardItem; index: number } | null>(null);
+  // Delete removes at once and offers Undo in the strip, from the keyboard and from the confirm dialog.
   const deleteKeyed = (id: string) => {
-    const index = items.findIndex((i) => i.id === id);
-    if (index < 0) return;
-    const item = items[index];
+    const item = items.find((i) => i.id === id);
     if (!item) return;
-    setRemoved({ item, index });
-    onChange(items.filter((i) => i.id !== id));
+    commit(
+      id,
+      items.filter((i) => i.id !== id),
+      t('Data.Kanban.Deleted.Label', { title: item.title }),
+      t('Data.Kanban.Undo.Label'),
+    );
   };
-  const undoDelete = () => {
-    if (!removed) return;
-    const next = items.slice();
-    next.splice(Math.min(removed.index, next.length), 0, removed.item);
-    setRemoved(null);
-    onChange(next);
+  const undoLast = () => {
+    if (!undo) return;
+    keepFocus.current = undo.id;
+    setUndo(null);
+    setAnnounce(t('Data.Kanban.Undone.Label'));
+    onChange(undo.before);
   };
+
+  // M opens a column picker beside the card: the card's own column is disabled, Escape closes it.
+  const openPicker = (id: string, el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    setPicker({ id, x: r.left, y: r.bottom, el });
+  };
+  const pickerCard = picker ? items.find((i) => i.id === picker.id) : undefined;
+  const pickerItems: MenuItem[] =
+    picker && pickerCard
+      ? columns.map((c) => ({
+          id: `column-${c.id}`,
+          label: c.title,
+          icon: c.icon ?? Columns3,
+          disabled: c.id === (pickerCard.column ?? ids[0]),
+          run: () => move(picker.id, c.id),
+        }))
+      : [];
+  const pickerMenu = (
+    <FloatingMenu
+      items={pickerItems}
+      open={!!pickerCard}
+      x={picker?.x ?? 0}
+      y={picker?.y ?? 0}
+      onClose={() => setPicker(null)}
+      opener={picker?.el}
+      title={t('Data.Kanban.Picker.Label')}
+    />
+  );
+  const liveRegion = (
+    <div aria-live="polite" className="sr-only">
+      {announce}
+    </div>
+  );
 
   const menuCard = items.find((i) => i.id === menuFor);
   const menuItems: MenuItem[] = menuCard
@@ -330,7 +411,7 @@ export function Kanban({
             variant="danger"
             icon={<Trash2 className="size-4" />}
             onClick={() => {
-              onChange(items.filter((i) => i.id !== confirmFor));
+              if (confirmFor) deleteKeyed(confirmFor);
               setConfirmFor(null);
             }}
           >
@@ -343,16 +424,11 @@ export function Kanban({
     </Dialog>
   );
 
-  const undoStrip = removed ? (
-    <div
-      role="status"
-      className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-blue-design-sm border border-line bg-panel p-2 text-sm"
-    >
-      <span className="min-w-0 break-words">
-        {t('Data.Kanban.Deleted.Label', { title: removed.item.title })}
-      </span>
-      <Button variant="secondary" icon={<Undo2 className="size-4" />} onClick={undoDelete}>
-        {t('Data.Kanban.Undo.Label')}
+  const undoStrip = undo ? (
+    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-blue-design-sm border border-line bg-panel p-2 text-sm">
+      <span className="min-w-0 break-words">{undo.text}</span>
+      <Button variant="secondary" icon={<Undo2 className="size-4" />} onClick={undoLast}>
+        {undo.action}
       </Button>
     </div>
   ) : null;
@@ -398,6 +474,7 @@ export function Kanban({
               menu={menu.props}
               onMenuTarget={() => setMenuFor(it.id)}
               onOpenMenu={(el) => openMenu(it.id, el)}
+              onPick={(el) => openPicker(it.id, el)}
               onOpen={onOpen && (() => onOpen(it.id))}
               onDelete={() => deleteKeyed(it.id)}
               meta={renderMeta?.(it)}
@@ -408,8 +485,10 @@ export function Kanban({
           )}
         </ul>
         {contextMenu}
+        {pickerMenu}
         {deleteDialog}
         {undoStrip}
+        {liveRegion}
       </div>
     );
   }
@@ -493,6 +572,7 @@ export function Kanban({
                   menu={menu.props}
                   onMenuTarget={() => setMenuFor(it.id)}
                   onOpenMenu={(el) => openMenu(it.id, el)}
+                  onPick={(el) => openPicker(it.id, el)}
                   onOpen={onOpen && (() => onOpen(it.id))}
                   onDelete={() => deleteKeyed(it.id)}
                   meta={renderMeta?.(it)}
@@ -503,8 +583,10 @@ export function Kanban({
         ))}
       </div>
       {contextMenu}
+      {pickerMenu}
       {deleteDialog}
       {undoStrip}
+      {liveRegion}
     </>
   );
 }
