@@ -1,5 +1,9 @@
 # Changelog
 
+- Right-click inside a popup now opens its menu in front of the popup, where it can be used, instead of behind it.
+  fr: Le clic droit dans une fenêtre contextuelle ouvre maintenant son menu devant la fenêtre, où il est utilisable, au lieu de derrière.
+- Mouse page: press and drag to draw, with smoothing (exponential, moving average, 1 Euro, lazy string), interpolation (linear, quadratic, Catmull-Rom), prediction (velocity, acceleration, browser), width by pressure or speed, an eraser, undo and redo, PNG export, live speed, event rate and line lag, and every setting saved on your device.
+  fr: Page Souris : appuyez et glissez pour dessiner, avec lissage (exponentiel, moyenne glissante, filtre 1 euro, corde paresseuse), interpolation (linéaire, quadratique, Catmull-Rom), prédiction (vitesse, accélération, navigateur), largeur selon la pression ou la vitesse, gomme, annuler et rétablir, export PNG, vitesse, cadence d’événements et retard du trait en direct, et tous les réglages gardés sur votre appareil.
 - Data tables show a facet picker for each column with a few values (status, owner, city) and a chip per active filter, with Clear filters. Picked filters stay after a reload and show the matching row count.
   fr: Les tableaux de données affichent un sélecteur de facette pour chaque colonne à quelques valeurs (statut, responsable, ville) et une puce par filtre actif, avec Effacer les filtres. Les filtres choisis restent après un rechargement et le nombre de lignes correspondantes s’affiche.
 

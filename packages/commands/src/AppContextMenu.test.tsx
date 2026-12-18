@@ -91,6 +91,23 @@ describe('AppContextMenu', () => {
     expect(rightClick(screen.getByText('Native'))).toBe(true);
   });
 
+  it('draws the menu inside an open dialog, which sits above everything else', () => {
+    render(
+      <>
+        <dialog open data-testid="dlg">
+          <p>Inside</p>
+        </dialog>
+        <p>Outside</p>
+        <AppContextMenu lang="en" />
+      </>,
+    );
+    rightClick(screen.getByText('Inside'));
+    expect(screen.getByTestId('dlg').contains(screen.getByRole('menu'))).toBe(true);
+    fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
+    rightClick(screen.getByText('Outside'));
+    expect(screen.getByTestId('dlg').contains(screen.getByRole('menu'))).toBe(false);
+  });
+
   it('does not open a second menu when right-clicking its own menu', () => {
     render(
       <>
