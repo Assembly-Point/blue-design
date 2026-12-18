@@ -13,6 +13,7 @@ import {
   Queue,
   type QueueItem,
   TriageList,
+  WatchedFolder,
 } from '@blue-design/data';
 import { useLocale } from '@blue-design/i18n';
 import { Activity, CircleCheck, ListTodo, Loader, RotateCcw, X } from 'lucide-react';
@@ -60,6 +61,40 @@ const TASK_STATUS_KEYS = {
 } as const;
 const TASK_OWNERS = ['Alex', 'Sam', 'Noor', 'Wren'];
 
+/** The watched-folder card with sample state; Scan now runs a simulated scan so the running state shows. */
+function WatchedFolderSample() {
+  const sample = 'C:\\Users\\demersa\\Pictures\\Imports\\2026-12-18';
+  const [path, setPath] = useState(sample);
+  const [intervalMinutes, setIntervalMinutes] = useState(60);
+  const [active, setActive] = useState(true);
+  const [scanning, setScanning] = useState(false);
+  const [lastScan, setLastScan] = useState<string | undefined>('2026-12-18 09:14');
+  const [lastResult, setLastResult] = useState<string | undefined>('12 nouvelles photos');
+  const scan = () => {
+    setScanning(true);
+    window.setTimeout(() => {
+      setScanning(false);
+      setLastScan('2026-12-18 09:30');
+      setLastResult('3 nouvelles photos');
+    }, 4000);
+  };
+  return (
+    <WatchedFolder
+      path={path}
+      onBrowse={() => setPath(sample)}
+      intervalMinutes={intervalMinutes}
+      onIntervalChange={setIntervalMinutes}
+      active={active}
+      onToggleActive={setActive}
+      onScanNow={scan}
+      lastScan={lastScan}
+      lastResult={lastResult}
+      scanning={scanning}
+      progress={scanning ? '120 sur 800 fichiers' : undefined}
+    />
+  );
+}
+
 export function DataDemo() {
   const t = useDemosT();
   const { locale } = useLocale();
@@ -81,6 +116,7 @@ export function DataDemo() {
       {
         id: 'design',
         title: t('Demo.Data.Timeline.Task.Design.Title'),
+        section: t('Demo.Data.Timeline.Section.Plan'),
         start: '2026-12-21',
         end: '2026-12-23',
         progress: 1,
@@ -89,12 +125,23 @@ export function DataDemo() {
       {
         id: 'build',
         title: t('Demo.Data.Timeline.Task.Build.Title'),
+        section: t('Demo.Data.Timeline.Section.Plan'),
         start: '2026-12-23',
         end: '2027-01-06',
         progress: 0.4,
       },
       {
+        id: 'copy',
+        title: t('Demo.Data.Timeline.Task.Copy.Title'),
+        section: t('Demo.Data.Timeline.Section.Plan'),
+        parent: 'build',
+        start: '2026-12-28',
+        end: '2026-12-31',
+        progress: 0.2,
+      },
+      {
         id: 'ship',
+        section: t('Demo.Data.Timeline.Section.Release'),
         title: t('Demo.Data.Timeline.Task.Ship.Title'),
         start: '2027-01-07',
         progress: 0,
@@ -312,6 +359,9 @@ export function DataDemo() {
           <h2 className="text-sm font-medium text-fg">{t('Demo.Data.Queue.Error.Title')}</h2>
           <Queue items={[]} onChange={() => undefined} state="error" />
         </div>
+      </section>
+      <section className="flex flex-col gap-2">
+        <WatchedFolderSample />
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Jobs.Title')}</h2>

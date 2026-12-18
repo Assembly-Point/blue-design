@@ -15,6 +15,7 @@
  */
 import type { MsgKey } from '../catalog';
 import { emptyProject, type Project } from '../model';
+import { cardStudioTemplate } from './card-studio';
 import { chessTemplate } from './chess';
 import { codeHostingTemplate } from './code-hosting';
 
@@ -45,5 +46,11 @@ export const TEMPLATES: PageTemplate[] = [
     name: 'Builder.Templates.Chess.Name',
     note: 'Builder.Templates.Chess.Note',
     build: chessTemplate,
+  },
+  {
+    id: 'card-studio',
+    name: 'Builder.Templates.CardStudio.Name',
+    note: 'Builder.Templates.CardStudio.Note',
+    build: cardStudioTemplate,
   },
 ];

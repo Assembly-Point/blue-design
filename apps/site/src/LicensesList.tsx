@@ -68,7 +68,7 @@ export function LicensesList() {
   });
 
   if (q.isPending)
-    return <SkeletonTable rows={6} columns={3} label={t('Site.About.Licenses.Loading')} />;
+    return <SkeletonTable rows={6} columns={4} label={t('Site.About.Licenses.Loading')} />;
   if (q.isError || !q.data) return <p className="text-mute">{t('Site.About.Licenses.Missing')}</p>;
 
   const { packages, generated } = q.data;
@@ -88,7 +88,7 @@ export function LicensesList() {
         {t('Site.About.Licenses.Generated', { date: new Date(generated).toLocaleString() })}
       </p>
       <div className="overflow-x-auto rounded-blue-design border border-line">
-        <table className="w-full border-collapse text-left text-sm">
+        <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
           <thead>
             <tr className="bg-panel">
               {COLUMNS.map((col) => {

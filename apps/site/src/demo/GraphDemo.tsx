@@ -16,6 +16,11 @@ import { useMemo, useRef, useState } from 'react';
 import { useSiteT } from '../i18n';
 import { useCanvasHeight } from './canvasHeight';
 import { type SampleKey, sampleGraph } from './graphSample';
+import { PerfReadout } from './PerfReadout';
+import { stressGraph } from './stressGraph';
+
+/** Node counts of the stress samples the picker offers; 0 means the normal sample. */
+const STRESS_COUNTS = [0, 100, 500] as const;
 
 /** Raw JSON text of every saved workflow, registered so export-all and delete-all cover it. */
 const workflowsKey = registerKey<string>({
@@ -81,6 +86,8 @@ export function GraphDemo() {
   const refresh = () => setList(store.list());
   const fallbackName = () => t('Site.Demo.Page.Graph.Title');
   const [ran, setRan] = useState(false);
+  const [stress, setStress] = useState<number>(0);
+  const stressGraphValue = useMemo(() => (stress ? stressGraph(stress) : null), [stress]);
   const markRun = () => setRan(true);
   const cardRef = useRef<HTMLDivElement>(null);
   const height = useCanvasHeight(cardRef);
@@ -145,19 +152,36 @@ export function GraphDemo() {
           setCurrentId(r.workflow.id);
         }}
       />
+      <label className="flex items-center gap-2 text-sm">
+        {t('Site.Demo.Graph.Stress.Label')}
+        <select
+          value={stress}
+          onChange={(e) => setStress(Number(e.target.value))}
+          className="rounded-blue-design border border-line bg-surface px-2 py-1"
+        >
+          {STRESS_COUNTS.map((count) => (
+            <option key={count} value={count}>
+              {count === 0
+                ? t('Site.Demo.Graph.Stress.Off')
+                : t('Site.Demo.Graph.Stress.N', { count })}
+            </option>
+          ))}
+        </select>
+      </label>
       <div
         ref={cardRef}
         className="flex flex-col overflow-hidden rounded-blue-design border border-line"
       >
         <NodeEditor
-          key={currentId ?? 'none'}
-          initial={base}
+          key={`${currentId ?? 'none'}-${stress}`}
+          initial={stressGraphValue ?? base}
           tone="colored"
           plainWheel
           height={height}
           inspector
           status={RUN_STATUS}
           onChange={(g) => {
+            if (stressGraphValue) return;
             setEdited({ id: currentId, graph: g });
             if (currentId) store.save(currentId, g);
           }}
@@ -172,6 +196,10 @@ export function GraphDemo() {
           status={RUN_STATUS}
           durations={RUN_MS}
           logs={logs}
+        />
+        <PerfReadout
+          nodes={(stressGraphValue ?? shown).nodes.length}
+          wires={(stressGraphValue ?? shown).edges.length}
         />
       </div>
     </div>
