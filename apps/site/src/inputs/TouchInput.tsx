@@ -61,7 +61,7 @@ export function TouchInput() {
       <Stage className="p-0">
         <div
           data-testid="touch-area"
-          className="relative h-80 select-none overflow-hidden rounded-apds"
+          className="relative h-80 select-none overflow-hidden rounded-blue-design"
           style={{ touchAction: 'none' }}
           onPointerDown={(e) => {
             if (e.pointerType !== 'touch') return;

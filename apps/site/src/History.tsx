@@ -12,7 +12,7 @@
  * empty timeline is the honest state until app changes are recorded with recordChange.
  */
 
-import { announce } from '@apds/feedback';
+import { announce } from '@blue-design/feedback';
 import {
   currentValue,
   diffVersions,
@@ -25,8 +25,8 @@ import {
   newestFirst,
   restoreVersion,
   saveHistory,
-} from '@apds/systems/history';
-import { Button } from '@apds/ui';
+} from '@blue-design/systems/history';
+import { Button } from '@blue-design/ui';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { useState } from 'react';
 import { restoreProfile } from './demo/profileStore';

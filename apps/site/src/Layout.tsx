@@ -1,17 +1,25 @@
-import { EconomyButton } from '@apds/adaptive';
+import { EconomyButton } from '@blue-design/adaptive';
 import {
   aiMode,
   aiSource,
   openCommandPalette,
   PaletteHost,
   type PaletteItem,
-} from '@apds/commands';
-import { NotificationBell, ToastHost } from '@apds/feedback';
-import { useLocale } from '@apds/i18n';
-import { Meta, pageMeta } from '@apds/meta';
-import { BuildBanner, BuildCi, MobileNav, type NavItem, SwUpdateBanner } from '@apds/shell';
-import { BlueLightFilter } from '@apds/tokens';
-import { Button, cn, Dialog, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
+} from '@blue-design/commands';
+import { NotificationBell, ToastHost } from '@blue-design/feedback';
+import { useLocale } from '@blue-design/i18n';
+import { Meta, pageMeta } from '@blue-design/meta';
+import { BuildBanner, BuildCi, MobileNav, type NavItem, SwUpdateBanner } from '@blue-design/shell';
+import { BlueLightFilter } from '@blue-design/tokens';
+import {
+  Button,
+  cn,
+  Dialog,
+  Footer,
+  LanguageSwitcher,
+  SidePanel,
+  ThemeToggle,
+} from '@blue-design/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { Menu, Newspaper, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -147,7 +155,7 @@ export function Layout() {
         />
         <span className="flex items-center gap-2.5 font-semibold">
           <i className="block size-4.5 rounded-full bg-acc" />
-          APDS{/* i18n-ignore: brand name */}
+          Blue Design{/* i18n-ignore: brand name */}
         </span>
         <span className="ml-auto flex items-center gap-1">
           <Button
@@ -215,7 +223,7 @@ export function Layout() {
             )}
           >
             <i className="block size-4.5 shrink-0 rounded-full bg-acc" />
-            {!rail && 'APDS'}
+            {!rail && 'Blue Design'}
           </div>
         )}
         footer={(rail) => (
@@ -235,7 +243,7 @@ export function Layout() {
               onClick={openCommandPalette}
               aria-label={rail ? t('Site.Search.Label') : undefined}
               aria-keyshortcuts="Control+K"
-              className="flex cursor-pointer items-center gap-1.5 rounded-apds-sm border-0 bg-transparent px-2 py-1.5 text-xs text-mute hover:bg-fg/10"
+              className="flex cursor-pointer items-center gap-1.5 rounded-blue-design-sm border-0 bg-transparent px-2 py-1.5 text-xs text-mute hover:bg-fg/10"
             >
               <Search className="size-3.5" aria-hidden />
               {!rail && (

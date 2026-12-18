@@ -1,7 +1,7 @@
 /**
  * typography.ts: applies Quebec French typography rules to French text
  *
- * Context: APDS is written in Quebec French first, and French has spacing rules that a
+ * Context: Blue Design is written in Quebec French first, and French has spacing rules that a
  * plain string does not follow: a space before the colon, guillemets with spaces inside, and
  * typographic apostrophes. Without this step every French string would look slightly wrong to
  * a native reader, so the formatter runs it automatically for fr text (see format.ts).

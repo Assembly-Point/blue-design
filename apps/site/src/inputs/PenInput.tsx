@@ -7,7 +7,7 @@
  * Gotcha: pressure and tilt are 0 and 90 degrees on devices that do not report them, so the numbers
  * are honest about the device rather than estimated.
  */
-import { Button } from '@apds/ui';
+import { Button } from '@blue-design/ui';
 import { Eraser } from 'lucide-react';
 import { type PointerEvent, useEffect, useRef, useState } from 'react';
 import { useInputsT } from './i18n';
@@ -103,7 +103,7 @@ export function PenInput() {
         <canvas
           ref={canvas}
           aria-label={t('Inputs.Pen.Area')}
-          className="block h-80 w-full touch-none rounded-apds text-fg"
+          className="block h-80 w-full touch-none rounded-blue-design text-fg"
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
             drawing.current = true;

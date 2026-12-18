@@ -1,15 +1,15 @@
 {
   "dependencies": {
-    "@apds/adaptive": "*",
-    "@apds/i18n": "*",
-    "@apds/ui": "*"
+    "@blue-design/adaptive": "*",
+    "@blue-design/i18n": "*",
+    "@blue-design/ui": "*"
   },
   "exports": {
     ".": "./src/index.ts",
     "./charts.css": "./src/charts.css",
     "./variants": "./src/variants.ts"
   },
-  "name": "@apds/charts",
+  "name": "@blue-design/charts",
   "peerDependencies": {
     "react": "*",
     "react-dom": "*"

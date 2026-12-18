@@ -1,5 +1,5 @@
 /**
- * Urls.tsx: the /urls page, the one recommended URL tree every APDS app should follow.
+ * Urls.tsx: the /urls page, the one recommended URL tree every Blue Design app should follow.
  *
  * Where it lives: apps/site/src, the /urls route. The tree is the single reference for all apps.
  * Problem: every app invents its own paths (settings in one place, legal pages in another), and
@@ -9,7 +9,7 @@
  * Gotcha: paths are relative to each app's own base, so /settings here means /app/settings in an app.
  * Keep this tree and the apps in step: change it here first, then the apps that follow it.
  */
-import { cn, SplitPane } from '@apds/ui';
+import { cn, SplitPane } from '@blue-design/ui';
 import { ChevronRight, File, Folder, FolderOpen } from 'lucide-react';
 import { useState } from 'react';
 import { type pagesMessages, usePagesT } from './catalog.pages';

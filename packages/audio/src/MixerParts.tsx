@@ -1,4 +1,4 @@
-import { Button, cn } from '@apds/ui';
+import { Button, cn } from '@blue-design/ui';
 import { Activity, ArrowRightToLine, AudioLines, Mic, Music, Volume2, VolumeX } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { type Lang, type MsgKey, t } from './catalog';
@@ -42,7 +42,7 @@ export function Strip({
   const c = s[channel];
   const label = t(CHANNEL_KEY[channel], lang);
   return (
-    <div className="flex w-24 flex-col items-center gap-2 rounded-apds-sm border border-line bg-bg p-2">
+    <div className="flex w-24 flex-col items-center gap-2 rounded-blue-design-sm border border-line bg-bg p-2">
       <span className="flex items-center gap-1 text-xs font-medium">
         {ICONS[channel]}
         {label}
@@ -70,7 +70,7 @@ export function Strip({
             title={t('Audio.Mixer.RouteMain.Tooltip', lang)}
             onClick={() => engine.update({ [channel]: { toMain: !c.toMain } })}
             className={cn(
-              'flex w-full cursor-pointer items-center justify-center gap-1 rounded-apds-sm border px-1 py-0.5 text-[11px] transition-colors',
+              'flex w-full cursor-pointer items-center justify-center gap-1 rounded-blue-design-sm border px-1 py-0.5 text-[11px] transition-colors',
               c.toMain
                 ? 'border-acc bg-acc-solid text-acc-fg'
                 : 'border-line bg-bg text-mute hover:text-fg',
@@ -169,7 +169,7 @@ export function Seg<T extends string>({
   label: string;
 }) {
   return (
-    <fieldset className="m-0 inline-flex overflow-hidden rounded-apds-sm border border-line p-0">
+    <fieldset className="m-0 inline-flex overflow-hidden rounded-blue-design-sm border border-line p-0">
       <legend className="sr-only">{label}</legend>
       {options.map((o) => (
         <button
@@ -260,7 +260,7 @@ export function Group({
   children: ReactNode;
 }) {
   return (
-    <section className="flex flex-col gap-2 rounded-apds-sm border border-line bg-bg p-3">
+    <section className="flex flex-col gap-2 rounded-blue-design-sm border border-line bg-bg p-3">
       <h3 className="m-0 flex items-center gap-1.5 text-sm font-semibold">
         {icon}
         {title}

@@ -1,6 +1,6 @@
-# Parity loop: APDS must beat the apps it will replace
+# Parity loop: Blue Design must beat the apps it will replace
 
-Goal (Alex, 2026-12-17): before any app (Blue List, vvd-photo-metadata, Folding, Hexalt, Storage, Chess, Autobots, vvd-*) moves onto APDS, every APDS component it uses must be as good or better than what that app has today. Example: the Gantt in vvd-photo-metadata and the node/workflow editor behind Auto Subs are richer than the APDS ones. Nothing is replaced if it would be a downgrade.
+Goal (Alex, 2026-12-17): before any app (Blue List, vvd-photo-metadata, Folding, Hexalt, Storage, Chess, Autobots, vvd-*) moves onto Blue Design, every Blue Design component it uses must be as good or better than what that app has today. Example: the Gantt in vvd-photo-metadata and the node/workflow editor behind Auto Subs are richer than the Blue Design ones. Nothing is replaced if it would be a downgrade.
 
 ## Queue
 
@@ -15,7 +15,7 @@ node C:\Users\demersa\Documents\GitHub\apds-parity\scripts\taskq.mjs <command>
 | `docs/pending/` | Waiting for an agent. |
 | `docs/working/` | Claimed. Has `agent`, `heartbeat`, `deadline`. |
 | `docs/completed/` | Done (`status: completed`) or retired after 3 failed attempts (`status: failed`). |
-| `docs/comparisons/` | One report per scouted app or area: what the reference does, what APDS does, the gap. |
+| `docs/comparisons/` | One report per scouted app or area: what the reference does, what Blue Design does, the gap. |
 | `docs/WISHES.md` | Tools and docs agents said they needed. The orchestrator builds them. |
 
 Commands: `status`, `list [state]`, `show <id>`, `new --kind K --title T --app A --priority 1-3 --budget MIN --body-file F`, `claim --kind K --agent NAME`, `beat <id> --note "..."`, `done <id> --retro "..." [--pr URL]`, `fail <id> --reason "..."`, `reap`.
@@ -34,7 +34,7 @@ Kinds: `scout` (use the apps, compare, write `implement` tasks), `implement` (bu
 | Role | Model | Count | Does |
 | --- | --- | --- | --- |
 | Orchestrator | Sonnet | 1 | Runs the loop, spawns and replaces agents, reaps, reviews diffs, reads every retro, builds the tools in WISHES, keeps pending full. Emails Alex only on catastrophe. |
-| Scout | Haiku | 2 | Launches a reference app and the APDS equivalent, uses both, writes the comparison and `implement` tasks. |
+| Scout | Haiku | 2 | Launches a reference app and the Blue Design equivalent, uses both, writes the comparison and `implement` tasks. |
 | Implementer | Haiku | 2 | Claims one `implement` task, builds it in its own worktree, opens the PR, files a `ship` task. |
 | Shipper | Haiku | 1 | Rebases, fixes conflicts, waits for green CI, squash-merges, watches Deploy, files a `fix main` task if red. |
 
@@ -42,13 +42,13 @@ Each agent does ONE task, then reports and exits. The orchestrator spawns the ne
 
 ## Rules for every agent
 
-1. Reference apps are read-only (code and data: never save, edit, delete or import anything in them; autobots: only `run.bat keep`, plain `run.bat` kills the running instance): never edit, commit, or restart a repo other than APDS. Only stop processes you started yourself.
-2. APDS work: `git fetch origin`, then `git worktree add C:\Users\demersa\Documents\GitHub\apds-<slug> -b agent/<slug> origin/main` from the `apds` checkout. Never touch the dirty shared checkout. Never push `main`. Stage files by name. Land through a PR (see `CLAUDE.md`).
+1. Reference apps are read-only (code and data: never save, edit, delete or import anything in them; autobots: only `run.bat keep`, plain `run.bat` kills the running instance): never edit, commit, or restart a repo other than Blue Design. Only stop processes you started yourself.
+2. Blue Design work: `git fetch origin`, then `git worktree add C:\Users\demersa\Documents\GitHub\apds-<slug> -b agent/<slug> origin/main` from the `apds` checkout. Never touch the dirty shared checkout. Never push `main`. Stage files by name. Land through a PR (see `CLAUDE.md`).
 3. Run `npx biome check --write <your files>` before every push. Tests assert behaviour, not that a sentence exists.
 4. Québec French in UI strings (fr and en both), no em dashes anywhere, ASCII in `.ps1`.
 5. Screenshots: `node C:\Users\demersa\Documents\GitHub\apds-parity\scripts\shot.mjs <url> <out.png> [--dark] [--w N] [--click css]`. Do not use browser MCP tools (the panes are shared and will collide).
 6. Git Bash can fail with `fork: Resource temporarily unavailable` under load: wait 30 seconds, retry, or use PowerShell.
-7. Live APDS: https://alderoberge.com/design/ (demo at `/design/demo`). Local: `node scripts/build.mjs; npx serve dist -l <port>`.
+7. Live Blue Design: https://alderoberge.com/design/ (demo at `/design/demo`). Local: `node scripts/build.mjs; npx serve dist -l <port>`.
 8. Secrets, tokens, personal data never go in task files, handoffs or commits.
 
 ## Orchestrator cycle

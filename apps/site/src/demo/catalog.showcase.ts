@@ -1,10 +1,10 @@
 /**
  * catalog.showcase.ts: French and English text for the demo's components showcase and its 404 page.
- * Keys follow the APDS standard (packages/i18n/README.en.md): the root is `Demo`, then the screen, then the text.
+ * Keys follow the Blue Design standard (packages/i18n/README.en.md): the root is `Demo`, then the screen, then the text.
  * Source ids shown in notifications (Showcase, Sync, Reports) are data, not text, so they stay in English.
  */
 
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 const messages = defineMessages(
   {

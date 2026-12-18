@@ -77,7 +77,7 @@ export function Spectrogram({ engine, lang }: { engine: AudioEngine; lang: Lang 
   }, [engine]);
 
   return (
-    <div className="relative overflow-hidden rounded-apds-sm border border-line bg-black">
+    <div className="relative overflow-hidden rounded-blue-design-sm border border-line bg-black">
       <canvas
         ref={canvas}
         width={W}

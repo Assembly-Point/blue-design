@@ -42,13 +42,13 @@ app.route('/', systemRoutes);
 app.doc('/openapi.json', {
   openapi: '3.1.0',
   info: {
-    title: 'APDS API',
+    title: 'Blue Design API',
     version: '0.2.0',
-    description: 'Assembly Point Design System API',
+    description: 'Blue Design API',
   },
   servers: [{ url: '/' }],
 });
-app.get('/docs', Scalar({ url: `${BASE}/openapi.json`, pageTitle: 'APDS API' }));
+app.get('/docs', Scalar({ url: `${BASE}/openapi.json`, pageTitle: 'Blue Design API' }));
 
 app.notFound((c) => c.json({ error: 'Not found' }, 404));
 app.onError((e, c) => {

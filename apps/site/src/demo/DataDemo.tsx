@@ -1,4 +1,4 @@
-import { localAdapter, registerKey } from '@apds/core/storage';
+import { localAdapter, registerKey } from '@blue-design/core/storage';
 import {
   CardGrid,
   type Column,
@@ -8,7 +8,7 @@ import {
   MindMap,
   Queue,
   type QueueItem,
-} from '@apds/data';
+} from '@blue-design/data';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 

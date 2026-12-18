@@ -1,7 +1,7 @@
 /**
- * index.ts: public entry point of @apds/specs, the catalogue of component specs.
+ * index.ts: public entry point of @blue-design/specs, the catalogue of component specs.
  *
- * Context: one ComponentSpec per component (contract in @apds/core). The builder palette, the
+ * Context: one ComponentSpec per component (contract in @blue-design/core). The builder palette, the
  * wiki catalogue, the Vetos variants and /design/components.json are all generated from
  * BUILTIN_SPECS, so there is no second hand-kept list.
  */

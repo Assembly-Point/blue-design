@@ -17,7 +17,7 @@ export function SwUpdateBanner() {
   return (
     <div style={{ position: 'fixed', insetInline: 0, bottom: 0, zIndex: 50 }}>
       <UpdateStrip
-        info={{ version: 'APDS' }}
+        info={{ version: 'Blue Design' }}
         onReload={() => {
           if (canReload((m) => window.confirm(m), t('Shell.Reload.Unsaved.Confirm'))) apply();
         }}

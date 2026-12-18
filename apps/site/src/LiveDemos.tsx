@@ -1,23 +1,39 @@
 /**
- * LiveDemos.tsx: working mini-apps that put APDS next to a lookalike of another design system.
+ * LiveDemos.tsx: working mini-apps that put Blue Design next to a lookalike of another design system.
  *
  * Where it lives: apps/site/src, a section of the Comparisons page.
  * Problem: a claim like "our menu feels the same" is easy to doubt. Readers want to click the real
  * thing and see the other one in the same place.
  * What it does: shows a few common controls (menu, dialog, input, list with add, edit and delete)
- * built with APDS, each paired with a lookalike made in the other system's style. The pairs use
+ * built with Blue Design, each paired with a lookalike made in the other system's style. The pairs use
  * Pair.tsx, so the layout and the labels stay consistent.
  * Gotcha: the lookalikes are approximations for comparison, not copies of the other library.
  */
-import { Button, Dialog, Dropdown, Input, Slider } from '@apds/ui';
+import { Button, Dialog, Dropdown, Input, Slider } from '@blue-design/ui';
 import { Copy, Pencil, Plus, Save, Trash2 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useLiveT } from './catalog.live';
 import { Pair as BasePair } from './demos/Pair';
 import './shadcn-look.css';
 
-function Pair({ title, apds, shadcn }: { title: string; apds: ReactNode; shadcn: ReactNode }) {
-  return <BasePair title={title} apds={apds} other={shadcn} name="shadcn/ui" themeClass="sh" />;
+function Pair({
+  title,
+  blueDesign,
+  shadcn,
+}: {
+  title: string;
+  blueDesign: ReactNode;
+  shadcn: ReactNode;
+}) {
+  return (
+    <BasePair
+      title={title}
+      blueDesign={blueDesign}
+      other={shadcn}
+      name="shadcn/ui"
+      themeClass="sh"
+    />
+  );
 }
 
 const MENU_KEYS = [
@@ -118,7 +134,7 @@ export function LiveDemos() {
 
       <Pair
         title={t('Site.Live.Button.Title')}
-        apds={
+        blueDesign={
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" icon={<Save className="size-4" />}>
               {t('Site.Live.Button.Save.Action')}
@@ -154,7 +170,7 @@ export function LiveDemos() {
 
       <Pair
         title={t('Site.Live.TextField.Title')}
-        apds={
+        blueDesign={
           <Input
             label={t('Site.Live.TextField.Label')}
             placeholder={t('Site.Live.TextField.Placeholder')}
@@ -177,7 +193,7 @@ export function LiveDemos() {
 
       <Pair
         title={t('Site.Live.Menu.Title')}
-        apds={
+        blueDesign={
           <Dropdown
             label={t('Site.Live.Menu.Action')}
             icon={<Plus className="size-4" />}
@@ -209,7 +225,7 @@ export function LiveDemos() {
 
       <Pair
         title={t('Site.Live.Popup.Title')}
-        apds={
+        blueDesign={
           <>
             <Button icon={<Trash2 className="size-4" />} onClick={() => setOpen(true)}>
               {t('Site.Live.Popup.Open.Action')}
@@ -242,7 +258,7 @@ export function LiveDemos() {
 
       <Pair
         title={t('Site.Live.Slider.Title')}
-        apds={
+        blueDesign={
           <Slider
             label={t('Site.Live.Slider.Label')}
             value={a}

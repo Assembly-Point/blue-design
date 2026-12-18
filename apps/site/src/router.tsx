@@ -8,7 +8,7 @@
  * NotFound for unknown paths, and a basepath of /design. Heavy pages are loaded lazily.
  * Gotcha: real paths only, no #. A new page needs a route here and an entry in NAV (nav.tsx).
  */
-import { AudioSettingsPage } from '@apds/audio';
+import { AudioSettingsPage } from '@blue-design/audio';
 import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { AboutIndex, Brand, Credits, Licenses } from './About';
 import { AppearanceSettingsPage } from './AppearanceSettings';

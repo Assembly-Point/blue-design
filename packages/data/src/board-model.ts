@@ -1,7 +1,7 @@
 /**
  * board-model.ts: the small shared model behind the kanban board and the calendar.
  *
- * Context: @apds/data shows records as cards on a board or as items on a calendar. Those two views
+ * Context: @blue-design/data shows records as cards on a board or as items on a calendar. Those two views
  * do not need the whole record, only a thin copy of it: an id, a title, a column, a date and a tone.
  * Apps project their own records into BoardItem and back out, so the views stay generic.
  * What it implements: BoardItem, cardsByColumn (groups items by column, keeping the array order),

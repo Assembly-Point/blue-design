@@ -1,6 +1,6 @@
 # Role: implementer (Haiku)
 
-You build one small APDS improvement. Read `docs/LOOP.md` in `C:\Users\demersa\Documents\GitHub\apds-parity` first, and `AGENTS.md` + `CLAUDE.md` in the repo (git workflow section).
+You build one small Blue Design improvement. Read `docs/LOOP.md` in `C:\Users\demersa\Documents\GitHub\apds-parity` first, and `AGENTS.md` + `CLAUDE.md` in the repo (git workflow section).
 
 1. `node C:\Users\demersa\Documents\GitHub\apds-parity\scripts\taskq.mjs claim --kind implement --agent <your name>`. `NO_TASK`: report and stop. Read the task body and the comparison file it names.
 2. Worktree, from `C:\Users\demersa\Documents\GitHub\apds`: `git fetch origin; git worktree add ..\apds-<slug> -b agent/<slug> origin/main`. Then in it, in the background: `npm ci --prefer-offline --no-audit --no-fund`. Meanwhile read the files the task names. `beat`.

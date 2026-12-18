@@ -1,5 +1,5 @@
 /**
- * showcase.tsx: a page that shows every colour, size and control of @apds/tokens at once.
+ * showcase.tsx: a page that shows every colour, size and control of @blue-design/tokens at once.
  *
  * Context: this is not an app. It is a reference for designers and developers, mounted from a dev
  * page or, so the owner can see the whole look in one place, in light and
@@ -11,7 +11,7 @@
  */
 /* Tokens showcase (not an app). Mount <TokensShowcase /> from a dev page. */
 
-import type { Locale } from '@apds/i18n/core';
+import type { Locale } from '@blue-design/i18n/core';
 import { BlueLightFilter } from './src/BlueLightFilter';
 import { useTokensT } from './src/catalog';
 import { variants } from './src/variants';

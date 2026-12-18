@@ -8,7 +8,7 @@
  * sections and sub-sections for the side panel from that same list, translating each label.
  * Gotcha: add a page to NAV, not to a menu. Every menu then picks it up, including the 404 page.
  */
-import type { SidePanelNode } from '@apds/ui';
+import type { SidePanelNode } from '@blue-design/ui';
 import {
   Activity,
   BookOpen,

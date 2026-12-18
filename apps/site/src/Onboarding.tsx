@@ -11,10 +11,10 @@
  * Gotcha: language and theme are written by the shared LanguageSwitcher and ThemePicker, not here.
  * The done flag is per browser (localStorage key apds.onboarding.v1), not per account.
  */
-import { localAdapter, sessionAdapter } from '@apds/core/storage';
-import { useLocale } from '@apds/i18n';
-import { ThemePicker } from '@apds/tokens';
-import { Button, LanguageSwitcher } from '@apds/ui';
+import { localAdapter, sessionAdapter } from '@blue-design/core/storage';
+import { useLocale } from '@blue-design/i18n';
+import { ThemePicker } from '@blue-design/tokens';
+import { Button, LanguageSwitcher } from '@blue-design/ui';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { ChevronLeft, ChevronRight, RotateCcw, X } from 'lucide-react';
 import { useEffect, useState } from 'react';

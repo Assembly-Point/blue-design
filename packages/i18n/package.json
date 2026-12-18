@@ -1,5 +1,5 @@
 {
-  "name": "@apds/i18n",
+  "name": "@blue-design/i18n",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "./core": "./src/core.ts"
   },
   "dependencies": {
-    "@apds/core": "*"
+    "@blue-design/core": "*"
   },
   "peerDependencies": {
     "react": "*",

@@ -1,6 +1,6 @@
-import { DataTable, Meter } from '@apds/charts';
-import { ErrorBlock } from '@apds/feedback';
-import { Tabs } from '@apds/shell';
+import { DataTable, Meter } from '@blue-design/charts';
+import { ErrorBlock } from '@blue-design/feedback';
+import { Tabs } from '@blue-design/shell';
 import { Bell, Settings, Users } from 'lucide-react';
 import { type KeyboardEvent, useState } from 'react';
 import './antd-look.css';
@@ -166,7 +166,7 @@ function LookBar({ p }: { p: string }) {
   );
 }
 
-function ApdsTabs() {
+function BlueDesignTabs() {
   const t = useComparisonT();
   const [id, setId] = useState<string>('overview');
   return (
@@ -199,7 +199,7 @@ export function OthersMore() {
             title={t('Site.Comparisons.Demo.Tabs.Title', { name: s.name })}
             name={s.name}
             themeClass={s.cls}
-            apds={<ApdsTabs />}
+            blueDesign={<BlueDesignTabs />}
             other={
               <LookTabs p={s.p} label={t('Site.Comparisons.Demo.Tabs.Label', { name: s.name })} />
             }
@@ -208,14 +208,14 @@ export function OthersMore() {
             title={t('Site.Comparisons.Demo.Alert.Title', { name: s.name })}
             name={s.name}
             themeClass={s.cls}
-            apds={<ErrorBlock error={new Error(t('Site.Comparisons.Demo.Alert.Message'))} />}
+            blueDesign={<ErrorBlock error={new Error(t('Site.Comparisons.Demo.Alert.Message'))} />}
             other={<LookAlert p={s.p} />}
           />
           <Pair
             title={t('Site.Comparisons.Demo.Table.Title', { name: s.name })}
             name={s.name}
             themeClass={s.cls}
-            apds={
+            blueDesign={
               <DataTable
                 caption={t('Site.Comparisons.Demo.Team.Caption')}
                 columns={columns}
@@ -228,7 +228,7 @@ export function OthersMore() {
             title={t('Site.Comparisons.Demo.Progress.Title', { name: s.name })}
             name={s.name}
             themeClass={s.cls}
-            apds={
+            blueDesign={
               <Meter
                 label={t('Site.Comparisons.Demo.Storage.Label')}
                 value={64}

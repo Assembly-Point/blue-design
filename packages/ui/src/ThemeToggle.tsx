@@ -1,7 +1,7 @@
 /**
  * ThemeToggle.tsx: the light and dark switch button placed in the app header or settings.
  *
- * Where it lives: packages/ui, a thin view over the single theme store in @apds/tokens.
+ * Where it lives: packages/ui, a thin view over the single theme store in @blue-design/tokens.
  * It does not keep its own state, so every toggle and every app stays in sync.
  *
  * What it gives you: <ThemeToggle /> shows a moon in light mode and a sun in dark mode, and
@@ -10,11 +10,11 @@
  *
  * Worth knowing: as a ghost Button it follows the same icon-only rule (aria-label needed).
  */
-import { useTheme } from '@apds/tokens';
+import { useTheme } from '@blue-design/tokens';
 import { Moon, Sun } from 'lucide-react';
 import { Button } from './Button';
 
-/** Light/dark switch. A thin view over the one theme store in @apds/tokens. */
+/** Light/dark switch. A thin view over the one theme store in @blue-design/tokens. */
 export function ThemeToggle() {
   const { resolvedMode, setMode } = useTheme();
   const dark = resolvedMode === 'dark';

@@ -1,5 +1,5 @@
 /**
- * smoke.spec.ts: the one end-to-end check that the APDS Builder still does its core job.
+ * smoke.spec.ts: the one end-to-end check that the Blue Design Builder still does its core job.
  *
  * Where it lives: apps/builder/e2e, run by Playwright with playwright.config.ts.
  * Problem: unit tests cannot prove that a drag from the palette really lands on the canvas, or

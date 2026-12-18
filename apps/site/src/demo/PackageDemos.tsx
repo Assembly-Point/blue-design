@@ -6,11 +6,11 @@
  * and the export and delete dialogs (shell). The delete demo only targets a throwaway key
  * prefix and never reloads the page, so it is safe to click through.
  */
-import { BatteryLeaf } from '@apds/adaptive';
-import { Legend, type LegendItem, MarkerGlyph } from '@apds/charts';
-import { fuzzyMatch, HighlightText, Kbd } from '@apds/commands';
-import { appLog, DebugLog, DeleteAllDialog, ExportAllDialog } from '@apds/shell';
-import { Button, Input } from '@apds/ui';
+import { BatteryLeaf } from '@blue-design/adaptive';
+import { Legend, type LegendItem, MarkerGlyph } from '@blue-design/charts';
+import { fuzzyMatch, HighlightText, Kbd } from '@blue-design/commands';
+import { appLog, DebugLog, DeleteAllDialog, ExportAllDialog } from '@blue-design/shell';
+import { Button, Input } from '@blue-design/ui';
 import { Download, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useDemosT } from './catalog.demos';

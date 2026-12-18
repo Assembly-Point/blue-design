@@ -7,7 +7,7 @@
  * sections of switched-off libraries. The picker is a row of toggle buttons.
  * Gotcha: with no provider (another page reuses a Pair), every row shows.
  */
-import { cn } from '@apds/ui';
+import { cn } from '@blue-design/ui';
 import { Check, Plus } from 'lucide-react';
 import { createContext, type ReactNode, useCallback, useContext, useState } from 'react';
 import {

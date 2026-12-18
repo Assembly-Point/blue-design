@@ -1,6 +1,6 @@
-/* APDS loading spinners. Pure CSS, sized in em from --sp-size, coloured by --c1..--c5.
+/* Blue Design loading spinners. Pure CSS, sized in em from --sp-size, coloured by --c1..--c5.
    Tones: rainbow (palette + slow hue cycle), accent (theme colour), mono (currentColor). */
-.apds-sp {
+.blue-design-sp {
   --sp-size: 40px;
   --c1: #2f81f7;
   --c2: #a371f7;
@@ -17,17 +17,17 @@
   color: var(--c1);
   vertical-align: middle;
 }
-.apds-sp--rainbow {
-  animation: apds-sp-hue 6s linear infinite;
+.blue-design-sp--rainbow {
+  animation: blue-design-sp-hue 6s linear infinite;
 }
-.apds-sp--accent {
+.blue-design-sp--accent {
   --c1: var(--ap-accent);
   --c2: color-mix(in srgb, var(--c1) 75%, white);
   --c3: color-mix(in srgb, var(--c1) 55%, white);
   --c4: color-mix(in srgb, var(--c1) 85%, black);
   --c5: color-mix(in srgb, var(--c1) 65%, black);
 }
-.apds-sp--mono {
+.blue-design-sp--mono {
   --c1: currentColor;
   --c2: currentColor;
   --c3: currentColor;
@@ -35,26 +35,26 @@
   --c5: currentColor;
   color: inherit;
 }
-.apds-sp i,
-.apds-sp svg {
+.blue-design-sp i,
+.blue-design-sp svg {
   position: absolute;
   display: block;
 }
-.apds-sp i {
+.blue-design-sp i {
   box-sizing: border-box;
 }
 
-@keyframes apds-sp-hue {
+@keyframes blue-design-sp-hue {
   to {
     filter: hue-rotate(360deg);
   }
 }
-@keyframes apds-sp-spin {
+@keyframes blue-design-sp-spin {
   to {
     transform: rotate(360deg);
   }
 }
-@keyframes apds-sp-spin-rev {
+@keyframes blue-design-sp-spin-rev {
   to {
     transform: rotate(-360deg);
   }
@@ -71,7 +71,7 @@
     #000 calc(100% - 0.11em)
   );
   mask: radial-gradient(farthest-side, transparent calc(100% - 0.12em), #000 calc(100% - 0.11em));
-  animation: apds-sp-spin 0.9s linear infinite;
+  animation: blue-design-sp-spin 0.9s linear infinite;
 }
 
 /* dual ring */
@@ -83,13 +83,13 @@
   inset: 0;
   border-top-color: var(--c1);
   border-bottom-color: var(--c2);
-  animation: apds-sp-spin 1s linear infinite;
+  animation: blue-design-sp-spin 1s linear infinite;
 }
 .sp-dual i:nth-child(2) {
   inset: 0.2em;
   border-left-color: var(--c3);
   border-right-color: var(--c4);
-  animation: apds-sp-spin-rev 0.7s linear infinite;
+  animation: blue-design-sp-spin-rev 0.7s linear infinite;
 }
 
 /* bounce */
@@ -98,7 +98,7 @@
   width: 0.26em;
   height: 0.26em;
   border-radius: 50%;
-  animation: apds-sp-bounce 0.6s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+  animation: blue-design-sp-bounce 0.6s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
   animation-delay: calc(var(--i) * 0.15s);
   left: calc(var(--i) * 0.37em);
   background: var(--c1);
@@ -109,7 +109,7 @@
 .sp-bounce i:nth-child(3) {
   background: var(--c3);
 }
-@keyframes apds-sp-bounce {
+@keyframes blue-design-sp-bounce {
   from {
     transform: translateY(0.28em) scale(1.15, 0.8);
   }
@@ -127,13 +127,13 @@
   border-radius: 0.07em;
   background: linear-gradient(to top, var(--c1), var(--c2));
   transform-origin: bottom;
-  animation: apds-sp-bars 1s ease-in-out infinite;
+  animation: blue-design-sp-bars 1s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.1s);
 }
 .sp-bars i:nth-child(even) {
   background: linear-gradient(to top, var(--c3), var(--c4));
 }
-@keyframes apds-sp-bars {
+@keyframes blue-design-sp-bars {
   0%,
   100% {
     transform: scaleY(0.25);
@@ -162,11 +162,11 @@
 }
 .sp-orbit i:nth-child(1) {
   inset: 0;
-  animation: apds-sp-spin 1.6s linear infinite;
+  animation: blue-design-sp-spin 1.6s linear infinite;
 }
 .sp-orbit i:nth-child(2) {
   inset: 0.2em;
-  animation: apds-sp-spin-rev 1.2s linear infinite;
+  animation: blue-design-sp-spin-rev 1.2s linear infinite;
 }
 .sp-orbit i:nth-child(2)::after {
   background: var(--c3);
@@ -174,7 +174,7 @@
 }
 .sp-orbit i:nth-child(3) {
   inset: 0.4em;
-  animation: apds-sp-spin 0.8s linear infinite;
+  animation: blue-design-sp-spin 0.8s linear infinite;
 }
 .sp-orbit i:nth-child(3)::after {
   background: var(--c4);
@@ -187,7 +187,7 @@
   border: 0.05em solid var(--c1);
   border-radius: 50%;
   opacity: 0;
-  animation: apds-sp-ripple 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+  animation: blue-design-sp-ripple 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite;
 }
 .sp-ripple i:nth-child(2) {
   border-color: var(--c2);
@@ -197,7 +197,7 @@
   border-color: var(--c3);
   animation-delay: -1.2s;
 }
-@keyframes apds-sp-ripple {
+@keyframes blue-design-sp-ripple {
   0% {
     transform: scale(0);
     opacity: 1;
@@ -213,9 +213,9 @@
   inset: 0.1em;
   border-radius: 50%;
   background: var(--c1);
-  animation: apds-sp-pulse 1.6s ease-in-out infinite;
+  animation: blue-design-sp-pulse 1.6s ease-in-out infinite;
 }
-@keyframes apds-sp-pulse {
+@keyframes blue-design-sp-pulse {
   0% {
     transform: scale(0.3);
     background: var(--c1);
@@ -243,13 +243,13 @@
   border-radius: 50%;
   background: var(--c1);
   transform: rotate(calc(var(--i) * 30deg)) translateY(-0.4em);
-  animation: apds-sp-fade 1.2s linear infinite;
+  animation: blue-design-sp-fade 1.2s linear infinite;
   animation-delay: calc(var(--i) * 0.1s - 1.2s);
 }
-.apds-sp--rainbow.sp-dots i {
+.blue-design-sp--rainbow.sp-dots i {
   background: hsl(calc(var(--i) * 30) 90% 60%);
 }
-@keyframes apds-sp-fade {
+@keyframes blue-design-sp-fade {
   0% {
     opacity: 1;
     scale: 1.3;
@@ -270,7 +270,7 @@
   position: static;
   border-radius: 0.06em;
   background: var(--c1);
-  animation: apds-sp-cube 1.3s ease-in-out infinite;
+  animation: blue-design-sp-cube 1.3s ease-in-out infinite;
   animation-delay: calc(var(--d) * 0.1s);
 }
 .sp-grid i:nth-child(3n + 2) {
@@ -279,7 +279,7 @@
 .sp-grid i:nth-child(3n) {
   background: var(--c3);
 }
-@keyframes apds-sp-cube {
+@keyframes blue-design-sp-cube {
   0%,
   70%,
   100% {
@@ -295,9 +295,9 @@
   inset: 0.1em;
   border-radius: 0.1em;
   background: var(--c1);
-  animation: apds-sp-flip 1.6s ease-in-out infinite;
+  animation: blue-design-sp-flip 1.6s ease-in-out infinite;
 }
-@keyframes apds-sp-flip {
+@keyframes blue-design-sp-flip {
   0% {
     transform: perspective(3em) rotateX(0) rotateY(0);
     background: var(--c1);
@@ -334,7 +334,7 @@
   position: absolute;
   inset: 0;
   background: var(--c1);
-  animation: apds-sp-fold 2.4s linear infinite both;
+  animation: blue-design-sp-fold 2.4s linear infinite both;
   animation-delay: calc(var(--i) * 0.3s);
   transform-origin: 100% 100%;
 }
@@ -366,7 +366,7 @@
 .sp-fold i:nth-child(4)::before {
   background: var(--c4);
 }
-@keyframes apds-sp-fold {
+@keyframes blue-design-sp-fold {
   0%,
   10% {
     transform: perspective(1.4em) rotateX(-180deg);
@@ -391,12 +391,12 @@
 .sp-atom i:nth-child(1) {
   inset: 0.43em;
   background: radial-gradient(circle, var(--c3), var(--c1));
-  animation: apds-sp-pulse-core 1.2s ease-in-out infinite;
+  animation: blue-design-sp-pulse-core 1.2s ease-in-out infinite;
 }
 .sp-atom i:nth-child(n + 2) {
   inset: 0.05em 0;
   border: 0.035em solid var(--c1);
-  animation: apds-sp-atom 1.6s linear infinite;
+  animation: blue-design-sp-atom 1.6s linear infinite;
 }
 .sp-atom i:nth-child(n + 2)::after {
   content: "";
@@ -424,7 +424,7 @@
   border-color: var(--c3);
   animation-delay: -1s;
 }
-@keyframes apds-sp-atom {
+@keyframes blue-design-sp-atom {
   from {
     transform: rotate(var(--r)) rotateY(0deg);
   }
@@ -432,7 +432,7 @@
     transform: rotate(var(--r)) rotateY(360deg);
   }
 }
-@keyframes apds-sp-pulse-core {
+@keyframes blue-design-sp-pulse-core {
   50% {
     transform: scale(1.3);
   }
@@ -442,9 +442,9 @@
 .sp-morph i {
   inset: 0.08em;
   background: linear-gradient(135deg, var(--c1), var(--c2) 50%, var(--c3));
-  animation: apds-sp-morph 2.4s ease-in-out infinite;
+  animation: blue-design-sp-morph 2.4s ease-in-out infinite;
 }
-@keyframes apds-sp-morph {
+@keyframes blue-design-sp-morph {
   0%,
   100% {
     border-radius: 50%;
@@ -470,9 +470,9 @@
   width: 100%;
   height: 100%;
   fill: var(--c3);
-  animation: apds-sp-beat 1.1s ease-in-out infinite;
+  animation: blue-design-sp-beat 1.1s ease-in-out infinite;
 }
-@keyframes apds-sp-beat {
+@keyframes blue-design-sp-beat {
   0%,
   40%,
   80%,
@@ -507,8 +507,8 @@
 .sp-square rect {
   stroke-dasharray: 28 72;
   animation:
-    apds-sp-trace 1.6s linear infinite,
-    apds-sp-stroke 3.2s linear infinite;
+    blue-design-sp-trace 1.6s linear infinite,
+    blue-design-sp-stroke 3.2s linear infinite;
 }
 .sp-triangle path.sp-ghost,
 .sp-square rect.sp-ghost {
@@ -516,12 +516,12 @@
   stroke-dasharray: none;
   animation: none;
 }
-@keyframes apds-sp-trace {
+@keyframes blue-design-sp-trace {
   to {
     stroke-dashoffset: -100;
   }
 }
-@keyframes apds-sp-stroke {
+@keyframes blue-design-sp-stroke {
   0%,
   100% {
     stroke: var(--c1);
@@ -537,16 +537,16 @@
   }
 }
 .sp-material svg {
-  animation: apds-sp-spin 1.8s linear infinite;
+  animation: blue-design-sp-spin 1.8s linear infinite;
 }
 .sp-material circle {
   stroke-dasharray: 5 95;
   stroke-dashoffset: 0;
   animation:
-    apds-sp-dash 1.4s ease-in-out infinite,
-    apds-sp-stroke 5.6s linear infinite;
+    blue-design-sp-dash 1.4s ease-in-out infinite,
+    blue-design-sp-stroke 5.6s linear infinite;
 }
-@keyframes apds-sp-dash {
+@keyframes blue-design-sp-dash {
   0% {
     stroke-dasharray: 4 96;
     stroke-dashoffset: 0;
@@ -581,7 +581,7 @@
   width: 0.14em;
   height: 0.14em;
   border-radius: 50%;
-  animation: apds-sp-dna 1.4s ease-in-out infinite alternate;
+  animation: blue-design-sp-dna 1.4s ease-in-out infinite alternate;
   animation-delay: calc(var(--i) * -0.14s);
 }
 .sp-dna i::before {
@@ -591,7 +591,7 @@
   background: var(--c3);
   animation-direction: alternate-reverse;
 }
-@keyframes apds-sp-dna {
+@keyframes blue-design-sp-dna {
   from {
     transform: translateY(-0.36em) scale(1.2);
   }
@@ -628,14 +628,14 @@
     color-mix(in srgb, var(--c5) 20%, transparent),
     var(--c5)
   );
-  animation: apds-sp-spin 1.4s linear infinite;
+  animation: blue-design-sp-spin 1.4s linear infinite;
 }
 .sp-radar i:nth-child(n + 3) {
   width: 0.08em;
   height: 0.08em;
   border-radius: 50%;
   background: var(--c4);
-  animation: apds-sp-blip 1.4s ease-out infinite;
+  animation: blue-design-sp-blip 1.4s ease-out infinite;
 }
 .sp-radar i:nth-child(3) {
   top: 0.28em;
@@ -648,7 +648,7 @@
   background: var(--c3);
   animation-delay: -0.95s;
 }
-@keyframes apds-sp-blip {
+@keyframes blue-design-sp-blip {
   0% {
     opacity: 1;
     transform: scale(1.6);
@@ -668,8 +668,8 @@
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff8, transparent 40%), var(--c1);
   animation:
-    apds-sp-drop 0.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate,
-    apds-sp-ballcolor 3.2s linear infinite;
+    blue-design-sp-drop 0.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate,
+    blue-design-sp-ballcolor 3.2s linear infinite;
 }
 .sp-ball i:nth-child(2) {
   left: 0.3em;
@@ -678,9 +678,9 @@
   height: 0.07em;
   border-radius: 50%;
   background: color-mix(in srgb, currentColor 40%, transparent);
-  animation: apds-sp-shadow 0.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  animation: blue-design-sp-shadow 0.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
 }
-@keyframes apds-sp-drop {
+@keyframes blue-design-sp-drop {
   0% {
     transform: translateY(0) scale(0.92, 1.1);
   }
@@ -691,7 +691,7 @@
     transform: translateY(0.62em) scale(1.25, 0.7);
   }
 }
-@keyframes apds-sp-shadow {
+@keyframes blue-design-sp-shadow {
   0% {
     transform: scale(0.4);
     opacity: 0.3;
@@ -701,7 +701,7 @@
     opacity: 1;
   }
 }
-@keyframes apds-sp-ballcolor {
+@keyframes blue-design-sp-ballcolor {
   0%,
   100% {
     background-color: var(--c1);
@@ -722,7 +722,7 @@
   inset: 0.03em;
   border-radius: 50%;
   border: 0.07em solid var(--c1);
-  animation: apds-sp-ringcolor 4s linear infinite;
+  animation: blue-design-sp-ringcolor 4s linear infinite;
 }
 .sp-clock i:nth-child(n + 2) {
   left: calc(50% - 0.035em);
@@ -730,7 +730,7 @@
   width: 0.07em;
   border-radius: 0.04em;
   transform-origin: bottom;
-  animation: apds-sp-spin 1s linear infinite;
+  animation: blue-design-sp-spin 1s linear infinite;
 }
 .sp-clock i:nth-child(2) {
   height: 0.32em;
@@ -741,7 +741,7 @@
   background: var(--c3);
   animation-duration: 6s;
 }
-@keyframes apds-sp-ringcolor {
+@keyframes blue-design-sp-ringcolor {
   0%,
   100% {
     border-color: var(--c1);
@@ -763,7 +763,7 @@
   border-radius: 50%;
   background: var(--c4);
   clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%, 100% 70%, 50% 50%, 100% 30%);
-  animation: apds-sp-chomp 0.45s ease-in-out infinite alternate;
+  animation: blue-design-sp-chomp 0.45s ease-in-out infinite alternate;
 }
 .sp-pacman i:nth-child(n + 2) {
   top: 0.45em;
@@ -772,7 +772,7 @@
   height: 0.1em;
   border-radius: 50%;
   background: var(--c1);
-  animation: apds-sp-eat 1.2s linear infinite;
+  animation: blue-design-sp-eat 1.2s linear infinite;
   animation-delay: calc(var(--i) * -0.4s + 0.4s);
 }
 .sp-pacman i:nth-child(3) {
@@ -781,12 +781,12 @@
 .sp-pacman i:nth-child(4) {
   background: var(--c3);
 }
-@keyframes apds-sp-chomp {
+@keyframes blue-design-sp-chomp {
   to {
     clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%, 100% 50%, 50% 50%, 100% 50%);
   }
 }
-@keyframes apds-sp-eat {
+@keyframes blue-design-sp-eat {
   0% {
     transform: translateX(0.4em);
     opacity: 0;
@@ -802,12 +802,12 @@
 
 /* spiral galaxy */
 .sp-spiral {
-  animation: apds-sp-spin 2.4s linear infinite;
+  animation: blue-design-sp-spin 2.4s linear infinite;
 }
-.apds-sp--rainbow.sp-spiral {
+.blue-design-sp--rainbow.sp-spiral {
   animation:
-    apds-sp-spin 2.4s linear infinite,
-    apds-sp-hue 6s linear infinite;
+    blue-design-sp-spin 2.4s linear infinite,
+    blue-design-sp-hue 6s linear infinite;
 }
 .sp-spiral i {
   top: 0.46em;
@@ -818,7 +818,7 @@
   border-radius: 50%;
   background: var(--c1);
   transform: rotate(calc(var(--i) * 28deg)) translateY(calc(-0.05em - var(--i) * 0.026em));
-  animation: apds-sp-twinkle 1.2s ease-in-out infinite;
+  animation: blue-design-sp-twinkle 1.2s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.07s);
 }
 .sp-spiral i:nth-child(3n + 2) {
@@ -827,23 +827,23 @@
 .sp-spiral i:nth-child(3n) {
   background: var(--c3);
 }
-@keyframes apds-sp-twinkle {
+@keyframes blue-design-sp-twinkle {
   50% {
     opacity: 0.25;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .apds-sp,
-  .apds-sp *,
-  .apds-sp *::before,
-  .apds-sp *::after {
+  .blue-design-sp,
+  .blue-design-sp *,
+  .blue-design-sp *::before,
+  .blue-design-sp *::after {
     animation-duration: 3s !important;
   }
 }
 
 /* wrapper: moved by the cursor tracker, tap target, tint changes smoothly after a pop */
-.apds-sp-wrap {
+.blue-design-sp-wrap {
   display: inline-block;
   flex: none;
   line-height: 0;
@@ -854,13 +854,13 @@
 }
 
 /* cursor-driven states: the tracker sets data-live and --ang, --tp, --mx, --my (em from the centre) */
-.apds-sp-wrap[data-live] .sp-triangle path:not(.sp-ghost),
-.apds-sp-wrap[data-live] .sp-square rect:not(.sp-ghost) {
-  animation: apds-sp-stroke 3.2s linear infinite;
+.blue-design-sp-wrap[data-live] .sp-triangle path:not(.sp-ghost),
+.blue-design-sp-wrap[data-live] .sp-square rect:not(.sp-ghost) {
+  animation: blue-design-sp-stroke 3.2s linear infinite;
   stroke-dasharray: 24 76;
   stroke-dashoffset: calc(12 - var(--tp, 0));
 }
-@keyframes apds-sp-flipx {
+@keyframes blue-design-sp-flipx {
   0% {
     transform: perspective(3em) rotateX(0);
     background: var(--c1);
@@ -882,31 +882,31 @@
     background: var(--c1);
   }
 }
-.apds-sp-wrap[data-live] .sp-flip i {
-  animation: apds-sp-flipx 1.4s linear infinite;
+.blue-design-sp-wrap[data-live] .sp-flip i {
+  animation: blue-design-sp-flipx 1.4s linear infinite;
 }
 .sp-grid i {
   transition: scale 0.18s ease-out;
 }
-.apds-sp-wrap[data-live] .sp-clock i:nth-child(n + 2) {
+.blue-design-sp-wrap[data-live] .sp-clock i:nth-child(n + 2) {
   animation: none;
 }
-.apds-sp-wrap[data-live] .sp-clock i:nth-child(2) {
+.blue-design-sp-wrap[data-live] .sp-clock i:nth-child(2) {
   transform: rotate(calc(var(--ang, 0) * 1deg + 90deg));
 }
-.apds-sp-wrap[data-live] .sp-clock i:nth-child(3) {
+.blue-design-sp-wrap[data-live] .sp-clock i:nth-child(3) {
   transform: rotate(calc(var(--ang, 0) * 1deg + 270deg));
 }
 
 /* heart: held big and still while hovered, pumps for a moment after a click */
 @media (hover: hover) {
-  .apds-sp-wrap[data-kind="heart"] {
+  .blue-design-sp-wrap[data-kind="heart"] {
     transition: scale 0.4s var(--ap-ease, ease);
   }
-  .apds-sp-wrap[data-kind="heart"]:hover {
+  .blue-design-sp-wrap[data-kind="heart"]:hover {
     scale: 1.2;
   }
-  .apds-sp-wrap[data-kind="heart"]:hover:not([data-run]) svg {
+  .blue-design-sp-wrap[data-kind="heart"]:hover:not([data-run]) svg {
     animation: none;
     transform: scale(1);
     fill: var(--c3);
@@ -914,8 +914,8 @@
 }
 
 /* aim and axis spinners turn to face a close pointer */
-.apds-sp-wrap[data-live] .sp-pacman,
-.apds-sp-wrap[data-live] .sp-flip {
+.blue-design-sp-wrap[data-live] .sp-pacman,
+.blue-design-sp-wrap[data-live] .sp-flip {
   rotate: var(--rot, 0deg);
 }
 /* bars lean tall near the pointer */
@@ -924,11 +924,11 @@
 }
 
 /* radar: the sweep points where the cursor points; blips stay lit */
-.apds-sp-wrap[data-live] .sp-radar i:nth-child(2) {
+.blue-design-sp-wrap[data-live] .sp-radar i:nth-child(2) {
   animation: none;
   transform: rotate(calc(var(--ang, 0) * 1deg + 90deg));
 }
-.apds-sp-wrap[data-live] .sp-radar i:nth-child(n + 3) {
+.blue-design-sp-wrap[data-live] .sp-radar i:nth-child(n + 3) {
   animation: none;
   opacity: 0.9;
 }

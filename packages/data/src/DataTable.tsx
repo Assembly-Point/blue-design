@@ -1,5 +1,5 @@
 /**
- * DataTable.tsx: the main table of @apds/data, built for large lists that must stay fast.
+ * DataTable.tsx: the main table of @blue-design/data, built for large lists that must stay fast.
  *
  * Context: apps show lists of records (people, orders, tasks, ledgers). This is the full table:
  * sort, search, filters, grouping, inline editing, a column menu, and a body that only draws the
@@ -70,7 +70,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
       <div
         onScroll={onScroll}
         style={{ maxHeight: height }}
-        className="overflow-auto rounded-apds border border-line bg-bg"
+        className="overflow-auto rounded-blue-design border border-line bg-bg"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: scroll region must be keyboard reachable
         tabIndex={0}
       >

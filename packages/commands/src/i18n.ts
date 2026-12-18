@@ -1,7 +1,7 @@
 /**
  * i18n.ts: the commands package's own strings and the language hook its panels use
  *
- * Context: strings are declared with defineMessages from @apds/i18n and registered, so one parity
+ * Context: strings are declared with defineMessages from @blue-design/i18n and registered, so one parity
  * test covers them. The language comes from the app's I18nProvider (useLocale); a panel may force
  * one with its lang prop. Command labels supplied by apps stay {fr, en} pairs read with localized().
  */
@@ -13,7 +13,7 @@ import {
   registerCatalog,
   translate,
   useLocale,
-} from '@apds/i18n/core';
+} from '@blue-design/i18n/core';
 
 export type Lang = Locale;
 export type Text = { fr: string; en: string };

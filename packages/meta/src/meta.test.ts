@@ -6,11 +6,11 @@ import { ogRoute } from './route.js';
 import { variants } from './variants.js';
 
 const input = {
-  app: 'APDS',
+  app: 'Blue Design',
   page: 'Brand',
-  description: 'The Assembly Point design system: components, tokens and a wiki.',
+  description: 'Blue Design: components, tokens and a wiki.',
   url: 'https://alderoberge.com/design/brand',
-  image: { url: 'https://alderoberge.com/design/og/brand.png', alt: 'APDS brand card' },
+  image: { url: 'https://alderoberge.com/design/og/brand.png', alt: 'Blue Design brand card' },
   icons: { svg: '/design/favicon.svg', appleTouch: '/design/apple-touch-icon.png' },
   manifest: '/design/site.webmanifest',
 };
@@ -19,9 +19,9 @@ const get = (tags: ReturnType<typeof buildMeta>, name: string) =>
 
 describe('buildMeta', () => {
   it('uses the house title format', () => {
-    expect(formatTitle('APDS', 'Brand')).toBe('APDS · Brand');
-    expect(formatTitle('APDS')).toBe('APDS');
-    expect(buildMeta(input)[0]).toEqual({ tag: 'title', text: 'APDS · Brand' });
+    expect(formatTitle('Blue Design', 'Brand')).toBe('Blue Design · Brand');
+    expect(formatTitle('Blue Design')).toBe('Blue Design');
+    expect(buildMeta(input)[0]).toEqual({ tag: 'title', text: 'Blue Design · Brand' });
   });
 
   it('emits the full og and twitter set with a 1200x630 image', () => {
@@ -30,11 +30,11 @@ describe('buildMeta', () => {
       (get(tags, n) as unknown as { attrs: { content: string } }).attrs.content;
     expect(v('og:image:width')).toBe('1200');
     expect(v('og:image:height')).toBe('630');
-    expect(v('og:image:alt')).toBe('APDS brand card');
+    expect(v('og:image:alt')).toBe('Blue Design brand card');
     expect(v('og:locale')).toBe('fr_CA');
     expect(v('og:locale:alternate')).toBe('en_CA');
     expect(v('twitter:card')).toBe('summary_large_image');
-    expect(v('og:title')).toBe('APDS · Brand');
+    expect(v('og:title')).toBe('Blue Design · Brand');
     expect(tags).toContainEqual({
       tag: 'link',
       attrs: { rel: 'canonical', href: input.url },
@@ -50,7 +50,7 @@ describe('buildMeta', () => {
 
   it('escapes values in the html string', () => {
     const html = metaToHtml({ ...input, page: 'A "quoted" <b>' });
-    expect(html).toContain('<title>APDS · A &quot;quoted&quot; &lt;b&gt;</title>');
+    expect(html).toContain('<title>Blue Design · A &quot;quoted&quot; &lt;b&gt;</title>');
     expect(html).not.toContain('<b>');
   });
 });
@@ -82,7 +82,7 @@ describe('cards', () => {
   const tokens = {
     title: 'A very long title that must wrap onto several lines without leaving the card at all',
     subtitle: 'Sub',
-    app: 'APDS',
+    app: 'Blue Design',
     colors: { bg: '#000', panel: '#111', fg: '#fff', mute: '#999', acc: '#27f', accFg: '#fff' },
   };
   it('wraps and truncates with an ellipsis', () => {
@@ -104,7 +104,7 @@ describe('cards', () => {
 
 describe('ogRoute', () => {
   const app = ogRoute({
-    pages: { home: { title: 'Home', app: 'APDS' } },
+    pages: { home: { title: 'Home', app: 'Blue Design' } },
     toPng: async (svg) => new TextEncoder().encode(svg),
   });
   it('serves known pages as png and 404s the rest', async () => {

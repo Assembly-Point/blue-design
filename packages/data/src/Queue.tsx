@@ -1,7 +1,7 @@
 /**
  * Queue.tsx: an ordered list of work items with a status for each, for tracking what runs next.
  *
- * Context: @apds/data shows planning in the Gantt and the board. A queue is different: it is live
+ * Context: @blue-design/data shows planning in the Gantt and the board. A queue is different: it is live
  * work that runs one item after another. The user sees what runs now, what waits in order, and
  * what already finished, and can reorder or cancel the waiting items.
  * What it implements: Queue renders three sections (running, waiting, finished), each with a
@@ -149,7 +149,7 @@ export function Queue({ items, onChange, onRetry, state = 'ready' }: QueueProps)
         onDragStart={isWaiting ? onDragStart : undefined}
         onDragOver={isWaiting ? (event) => event.preventDefault() : undefined}
         onDrop={isWaiting ? () => dropOn(item.id) : undefined}
-        className="flex flex-col gap-1 rounded-apds-sm border border-line bg-bg p-2 text-sm"
+        className="flex flex-col gap-1 rounded-blue-design-sm border border-line bg-bg p-2 text-sm"
         aria-label={`${items.indexOf(item) + 1}. ${item.title}`}
       >
         <div className="flex items-center gap-2">
@@ -179,7 +179,7 @@ export function Queue({ items, onChange, onRetry, state = 'ready' }: QueueProps)
               {confirmId === item.id ? (
                 <button
                   type="button"
-                  className="rounded-apds-sm border border-bad px-2 py-1 text-xs text-bad"
+                  className="rounded-blue-design-sm border border-bad px-2 py-1 text-xs text-bad"
                   onClick={() => {
                     onChange(cancelQueueItem(items, item.id));
                     setConfirmId(null);

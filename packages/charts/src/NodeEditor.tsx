@@ -1,6 +1,6 @@
 // biome-ignore-all lint/a11y/noStaticElementInteractions: wires and the canvas take right-click for their menus; their keys live on the pins and ZoomPan
 
-import { SplitPane } from '@apds/ui';
+import { SplitPane } from '@blue-design/ui';
 import {
   Circle,
   CircleCheck,

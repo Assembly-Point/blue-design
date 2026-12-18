@@ -1,6 +1,6 @@
-import type { Item } from '@apds/core/schemas';
-import { useSyncedQuery } from '@apds/system-client';
-import { Button, cn, Input, useFlip } from '@apds/ui';
+import type { Item } from '@blue-design/core/schemas';
+import { useSyncedQuery } from '@blue-design/system-client';
+import { Button, cn, Input, useFlip } from '@blue-design/ui';
 import {
   CheckCircle2,
   Circle,
@@ -229,7 +229,7 @@ export function SyncDemo() {
     <div className="flex flex-col gap-4">
       <h1 className="m-0 text-3xl font-bold tracking-tight">{t('Demo.Sync.Title')}</h1>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-apds border border-line bg-panel p-3 text-sm">
+      <div className="flex flex-wrap items-center gap-3 rounded-blue-design border border-line bg-panel p-3 text-sm">
         <Button
           variant={online ? 'secondary' : 'danger'}
           icon={online ? <Wifi className="size-4" /> : <WifiOff className="size-4" />}
@@ -289,7 +289,7 @@ export function SyncDemo() {
       {undoable && (
         <div
           role="status"
-          className="fixed bottom-4 left-1/2 z-50 flex max-w-[92vw] -translate-x-1/2 items-center gap-3 rounded-apds border border-line bg-panel px-4 py-2 text-sm shadow-lg"
+          className="fixed bottom-4 left-1/2 z-50 flex max-w-[92vw] -translate-x-1/2 items-center gap-3 rounded-blue-design border border-line bg-panel px-4 py-2 text-sm shadow-lg"
         >
           <Trash2 className="size-4 shrink-0 text-mute" aria-hidden />
           <span className="min-w-0 break-words">

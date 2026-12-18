@@ -1,5 +1,5 @@
 /**
- * theme.ts: the theme of every APDS app: the skins, the light, dark or automatic mode, and the text scale.
+ * theme.ts: the theme of every Blue Design app: the skins, the light, dark or automatic mode, and the text scale.
  *
  * Context: the same app can look different for each person (a skin, a mode, a bigger text). The
  * choice is stored in the browser and written onto <html> as attributes, so the token CSS, written
@@ -11,7 +11,7 @@
  * Gotcha: a value outside these lists is never written to <html>. Add a new skin here and in the CSS
  * together, or it will silently fall back to the default.
  */
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 import { type BlueFilter, DEFAULT_FILTER, normalizeFilter } from './blueFilter';
 import { type CustomColors, NO_CUSTOM_COLORS, normalizeCustom } from './customColors';
 
@@ -46,7 +46,7 @@ export interface ThemeState {
 
 export const THEME_KEY = 'ap.theme';
 
-/** Older storage key of the former @apds/ui store: zustand persist, `{ state: { theme: 'light' | 'dark' } }`. */
+/** Older storage key of the former @blue-design/ui store: zustand persist, `{ state: { theme: 'light' | 'dark' } }`. */
 export const LEGACY_THEME_KEY = 'apds:theme';
 
 export const DEFAULT_THEME: ThemeState = {

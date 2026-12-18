@@ -1,11 +1,11 @@
 /**
  * catalog.ts: French and English text for every chart, graph, perf panel and graphics control.
- * Keys start with Charts and follow the APDS key standard (README, "The standard"): the path runs
+ * Keys start with Charts and follow the Blue Design key standard (README, "The standard"): the path runs
  * from the screen to the text, and the last segment says what the text is (Label, Action, ...).
  * Components read text with useT(); plain functions return a reason key that a component translates.
  * Sample data (series names, fake users, sample nodes) is not in here on purpose.
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const chartsMessages = registerCatalog(
   'charts',

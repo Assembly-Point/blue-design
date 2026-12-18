@@ -1,7 +1,7 @@
 /**
  * Map2D.tsx: a flat choropleth, a map where each region is shaded by its value.
  *
- * Context: a chart of @apds/charts for data that belongs to places (a region, a province, a
+ * Context: a chart of @blue-design/charts for data that belongs to places (a region, a province, a
  * district). The app supplies the outlines and the values; this component never fetches anything,
  * so it works offline and in tests.
  * What it implements: Map2D projects the regions into an SVG box (map2dModel.ts), fills each one

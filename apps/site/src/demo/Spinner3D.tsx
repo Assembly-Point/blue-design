@@ -1,4 +1,4 @@
-import { Scene, StudioFloor } from '@apds/three';
+import { Scene, StudioFloor } from '@blue-design/three';
 import { OrbitControls } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';

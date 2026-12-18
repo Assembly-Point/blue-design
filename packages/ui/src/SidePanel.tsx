@@ -80,14 +80,14 @@ const useWide = () => {
 };
 
 const row =
-  'flex min-w-0 items-center gap-2.5 rounded-apds-sm px-2.5 py-2 text-fg no-underline transition-colors hover:bg-fg/10 data-[status=active]:bg-acc/20 data-[status=active]:text-acc';
+  'flex min-w-0 items-center gap-2.5 rounded-blue-design-sm px-2.5 py-2 text-fg no-underline transition-colors hover:bg-fg/10 data-[status=active]:bg-acc/20 data-[status=active]:text-acc';
 /** The link inside a shared row: the row carries hover and the current page highlight, so the chevron sits inside it. */
 const rowBare =
-  'flex min-w-0 items-center gap-2.5 rounded-apds-sm px-2.5 py-2 text-fg no-underline data-[status=active]:text-acc';
+  'flex min-w-0 items-center gap-2.5 rounded-blue-design-sm px-2.5 py-2 text-fg no-underline data-[status=active]:text-acc';
 const sharedRow =
-  'flex min-w-0 items-center gap-0.5 rounded-apds-sm pr-1 transition-colors hover:bg-fg/10 has-[[data-status=active]]:bg-acc/20 has-[[data-status=active]]:text-acc';
+  'flex min-w-0 items-center gap-0.5 rounded-blue-design-sm pr-1 transition-colors hover:bg-fg/10 has-[[data-status=active]]:bg-acc/20 has-[[data-status=active]]:text-acc';
 const tool =
-  'inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-apds-sm border-0 bg-transparent p-0 text-mute transition-colors hover:bg-fg/10 hover:text-fg disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
+  'inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-blue-design-sm border-0 bg-transparent p-0 text-mute transition-colors hover:bg-fg/10 hover:text-fg disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
 
 /**
  * Resizable, collapsible side panel with nested collapsible sections.
@@ -186,7 +186,7 @@ export function SidePanel({
       const section = !!n.children;
       const open = !state.closed.includes(n.id);
       const wrap = cn(
-        'flex min-w-0 items-center gap-0.5 rounded-apds-sm transition-colors',
+        'flex min-w-0 items-center gap-0.5 rounded-blue-design-sm transition-colors',
         isHidden && 'opacity-50',
         dragId === n.id && 'opacity-40',
       );

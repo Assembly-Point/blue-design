@@ -2,7 +2,7 @@
  * Palette.tsx: the left-hand list of every element and component a designer can add.
  *
  * Where it lives: apps/builder/src, under the Layers panel in the left column.
- * Problem: the builder must offer every APDS building block without knowing them in advance. New
+ * Problem: the builder must offer every Blue Design building block without knowing them in advance. New
  * packages should appear here just by registering a component.
  * What it does: lists components from registry.ts grouped by LAYERS (element, component, system)
  * and category. Each item can be clicked (addFromPalette adds it to the page) or dragged onto the

@@ -1,5 +1,5 @@
 {
-  "name": "@apds/feedback",
+  "name": "@blue-design/feedback",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -11,9 +11,9 @@
     "./variants": "./src/variants.ts"
   },
   "dependencies": {
-    "@apds/commands": "*",
-    "@apds/core": "*",
-    "@apds/i18n": "*",
+    "@blue-design/commands": "*",
+    "@blue-design/core": "*",
+    "@blue-design/i18n": "*",
     "lucide-react": "^1.94.0"
   },
   "peerDependencies": {

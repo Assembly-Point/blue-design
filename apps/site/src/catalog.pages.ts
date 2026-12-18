@@ -1,4 +1,4 @@
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 /** Wiki pages: audio, component gallery, roadmap, systems, status, 404 and URL structure. French is the source. */
 export const pagesMessages = registerCatalog(

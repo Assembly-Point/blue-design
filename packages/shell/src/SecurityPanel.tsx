@@ -1,17 +1,17 @@
 /**
- * SecurityPanel.tsx: the account and security screen of an APDS app with sign-in.
+ * SecurityPanel.tsx: the account and security screen of a Blue Design app with sign-in.
  *
  * Context: apps with accounts show a Security section in Settings. It answers three questions for
  * the user: which account is signed in, which accounts are signed in on this browser, and which
  * sessions exist (each device or browser) so they can be signed out one by one or all at once.
  * What it implements: SecurityPanel reads the current user, the list of sessions and the accounts
- * on this browser through the hooks of @apds/system-client, and offers sign out, switch account,
+ * on this browser through the hooks of @blue-design/system-client, and offers sign out, switch account,
  * revoke one session and revoke all sessions. Sign-in uses GoogleSignInButton when nobody is
  * signed in. Layout is mobile first.
  * Gotcha: the panel shows account and session details only. Tokens and secrets must never be
  * rendered here.
  */
-import { useLocale } from '@apds/i18n/core';
+import { useLocale } from '@blue-design/i18n/core';
 import {
   type Account,
   type SessionInfo,
@@ -21,7 +21,7 @@ import {
   useRevokeSession,
   useSessions,
   useSwitchAccount,
-} from '@apds/system-client';
+} from '@blue-design/system-client';
 import { ArrowRightLeft, LogOut, Monitor, ShieldCheck, Trash2 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { type MsgKey, useT } from './catalog';

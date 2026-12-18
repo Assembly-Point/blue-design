@@ -4,9 +4,9 @@
  * createRunner({ rules, log, commands, notify, now }) takes its ports as parameters: the rules and
  * the log are read and written through `rules` and `log`, a palette command runs through `commands`
  * (commands.run(id) returns false when the id is unknown or unavailable), and notifications go out
- * through `notify`. The React app wires the real ones (store.ts, @apds/commands, @apds/feedback);
+ * through `notify`. The React app wires the real ones (store.ts, @blue-design/commands, @blue-design/feedback);
  * tests wire fakes and a fake clock.
- * Gotcha: a data-change rule never reacts to APDS's own automation keys, so a rule cannot loop on its
+ * Gotcha: a data-change rule never reacts to Blue Design's own automation keys, so a rule cannot loop on its
  * own log writes. Re-entrant fires are dropped while a rule is running.
  */
 

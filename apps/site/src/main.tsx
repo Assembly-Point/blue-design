@@ -1,7 +1,7 @@
 /**
- * main.tsx: the entry point of the APDS wiki (the site at /design), the first file the browser runs.
+ * main.tsx: the entry point of the Blue Design wiki (the site at /design), the first file the browser runs.
  *
- * Where it lives: apps/site/src, loaded by index.html. The site is the front door of APDS: the
+ * Where it lives: apps/site/src, loaded by index.html. The site is the front door of Blue Design: the
  * wiki, the roadmap, the status page and the design system's documentation all start here.
  * Problem: the wiki must start every shared service in a fixed order (adaptive performance,
  * feedback, particles, translations, data fetching, routing) so the first page is right.
@@ -9,16 +9,16 @@
  * translations (I18nProvider) and the query client, then mounts the router.
  * Gotcha: keep the adaptive services before the first render, so the first frame already uses the right quality.
  */
-import '@apds/adaptive/adaptive.css';
+import '@blue-design/adaptive/adaptive.css';
 import {
   connectAdaptiveToFeedback,
   connectAdaptiveToParticles,
   startAdaptive,
-} from '@apds/adaptive';
-import { startAutomations } from '@apds/automations';
-import { I18nProvider } from '@apds/i18n';
-import { setUpdateWaiting } from '@apds/shell';
-import { setParticleQuality } from '@apds/ui';
+} from '@blue-design/adaptive';
+import { startAutomations } from '@blue-design/automations';
+import { I18nProvider } from '@blue-design/i18n';
+import { setUpdateWaiting } from '@blue-design/shell';
+import { setParticleQuality } from '@blue-design/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';

@@ -1,10 +1,10 @@
 /**
  * react.ts: draws an El description (and so a whole spec) as React elements.
  *
- * Where it lives: @apds/specs. The builder canvas, the wiki demos and the Vetos variants all use it,
- * and the HTML export uses elToHtml from @apds/core, so both outputs come from the same El.
+ * Where it lives: @blue-design/specs. The builder canvas, the wiki demos and the Vetos variants all use it,
+ * and the HTML export uses elToHtml from @blue-design/core, so both outputs come from the same El.
  */
-import { type ComponentSpec, type El, headless, specProps } from '@apds/core';
+import { type ComponentSpec, type El, headless, specProps } from '@blue-design/core';
 import { createElement, type ReactNode } from 'react';
 
 const VOID = new Set(['img', 'input', 'br', 'hr']);

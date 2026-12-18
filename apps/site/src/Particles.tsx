@@ -18,7 +18,7 @@ import {
   Particles,
   type ParticlesHandle,
   particles,
-} from '@apds/ui';
+} from '@blue-design/ui';
 import { Check, PartyPopper, Wand2 } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
 import { useLandingT } from './catalog.landing';
@@ -60,9 +60,9 @@ export function ParticlesPage() {
 
       <H2>{def.label}</H2>
       <p className="m-0 mb-3 text-sm text-mute">{def.use}</p>
-      <div className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
+      <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
         <div
-          className="relative h-72 cursor-crosshair overflow-hidden rounded-apds bg-[#14112e]"
+          className="relative h-72 cursor-crosshair overflow-hidden rounded-blue-design bg-[#14112e]"
           onPointerDown={(e) => local.current?.burst(e.clientX, e.clientY)}
         >
           <Particles

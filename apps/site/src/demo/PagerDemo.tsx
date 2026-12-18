@@ -1,4 +1,4 @@
-import { LanguageSwitcher, Pager } from '@apds/ui';
+import { LanguageSwitcher, Pager } from '@blue-design/ui';
 import { useState } from 'react';
 import { useSiteT } from '../i18n';
 
@@ -34,7 +34,7 @@ export function PagerDemo() {
         onPageChange={change}
         trailing={<LanguageSwitcher variant="toggle" />}
         renderPage={(index) => (
-          <article className="flex min-h-64 items-center justify-center rounded-apds border border-line p-6 text-2xl font-semibold">
+          <article className="flex min-h-64 items-center justify-center rounded-blue-design border border-line p-6 text-2xl font-semibold">
             {index + 1}
           </article>
         )}

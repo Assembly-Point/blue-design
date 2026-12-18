@@ -1,7 +1,7 @@
 /**
  * table-model.ts: the pure rules of the data tables: sort, filter, group, columns and the URL.
  *
- * Context: every table in @apds/data (DataTable, CardGrid, SheetTable) runs on these rules, so
+ * Context: every table in @blue-design/data (DataTable, CardGrid, SheetTable) runs on these rules, so
  * they behave the same everywhere and can be tested without a browser.
  * What it implements: the Column type (id, header, how to read a value, its type, whether it can
  * sort or be edited), compareValues (blanks last, numbers as numbers, text naturally), sorting and

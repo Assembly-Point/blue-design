@@ -1,5 +1,5 @@
-/* Chart styles. The --ap-chart-* palette lives in @apds/tokens (fixed order, never cycled).
-   Import after @apds/ui/theme.css: @import "@apds/charts/charts.css"; */
+/* Chart styles. The --ap-chart-* palette lives in @blue-design/tokens (fixed order, never cycled).
+   Import after @blue-design/ui/theme.css: @import "@blue-design/charts/charts.css"; */
 .apc-svg text {
   fill: var(--ap-text-muted);
   font-size: 11px;

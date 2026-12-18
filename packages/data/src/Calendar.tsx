@@ -1,7 +1,7 @@
 /**
  * Calendar.tsx: a month or week calendar that shows dated items from the app.
  *
- * Context: @apds/data is the package of data views for APDS apps (tables, kanban, gantt, mind map,
+ * Context: @blue-design/data is the package of data views for Blue Design apps (tables, kanban, gantt, mind map,
  * tree, inspector). This calendar is the dated view: the same BoardItem list that drives the
  * kanban can be shown by day here. Apps pass the items in; the calendar does not store anything.
  * What it implements: Calendar switches between a month grid and a week strip, moves backwards and
@@ -92,7 +92,7 @@ export function Calendar({
           onClick={() => setMode(mode === 'month' ? 'week' : 'month')}
         />
       </div>
-      <div className="grid grid-cols-7 gap-px overflow-hidden rounded-apds border border-line bg-line">
+      <div className="grid grid-cols-7 gap-px overflow-hidden rounded-blue-design border border-line bg-line">
         {(weeks[0] ?? []).map((d) => (
           <div
             key={d.getDay()}
@@ -127,7 +127,7 @@ export function Calendar({
                   key={it.id}
                   type="button"
                   onClick={() => onSelectItem?.(it.id)}
-                  className="flex cursor-pointer items-center gap-1 truncate rounded-apds-sm border-0 bg-fg/5 px-1 py-0.5 text-left text-[11px] text-fg hover:bg-acc/20"
+                  className="flex cursor-pointer items-center gap-1 truncate rounded-blue-design-sm border-0 bg-fg/5 px-1 py-0.5 text-left text-[11px] text-fg hover:bg-acc/20"
                 >
                   <span
                     className={cx('size-1.5 shrink-0 rounded-full', dot[it.tone ?? 'acc'])}

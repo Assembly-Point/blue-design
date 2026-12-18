@@ -1,10 +1,10 @@
 /**
  * layerMessages.ts: the French and English labels of the 3D display layer buttons.
  *
- * Where it lives: packages/three. Declared with defineMessages from @apds/i18n and registered
+ * Where it lives: packages/three. Declared with defineMessages from @blue-design/i18n and registered
  * for the parity test, like every other package catalog.
  */
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const layerMessages = registerCatalog(
   'three.layers',

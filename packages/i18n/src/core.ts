@@ -1,8 +1,8 @@
 /**
- * core.ts: the lean entry of @apds/i18n that packages import for their own strings
+ * core.ts: the lean entry of @blue-design/i18n that packages import for their own strings
  *
- * Context: @apds/i18n sits at layer 0 with no UI dependency (the LanguageSwitcher lives in @apds/ui).
- * Packages import '@apds/i18n/core' to declare and read their catalogs: it exports the catalog
+ * Context: @blue-design/i18n sits at layer 0 with no UI dependency (the LanguageSwitcher lives in @blue-design/ui).
+ * Packages import '@blue-design/i18n/core' to declare and read their catalogs: it exports the catalog
  * helpers, hooks and locale rules, without the persistence and detection extras of the main entry.
  */
 export {

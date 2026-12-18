@@ -1,4 +1,4 @@
-/* APDS tokens: one --ap-* set. Colours use light-dark(); data-mode picks the scheme, auto follows the OS.
+/* Blue Design tokens: one --ap-* set. Colours use light-dark(); data-mode picks the scheme, auto follows the OS.
    Sizes use rem so the UI scale (data-scale on <html>) resizes everything. */
 :root {
   color-scheme: light dark;

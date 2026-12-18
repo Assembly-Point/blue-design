@@ -1,22 +1,22 @@
-# Node editor re-scout: APDS /design/demo/graph vs Auto Subs studio (phototech)
+# Node editor re-scout: Blue Design /design/demo/graph vs Auto Subs studio (phototech)
 
 Task: 2026-12-18-scout-re-scout-node-editor-live-design-demo-graph-vs-a (scout-16). Read-only: nothing saved, run or imported in phototech. Welcome and onboarding flags were seeded in localStorage only (`vvd-welcome-deck-seen`, `vvd-beta-disclaimer-dismissed`) to get past first-run dialogs.
 
 Screenshots in `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\parity\2026-12-18-scout-re-scout-node-editor-live-design-demo-graph-vs-a\`:
 
 - ref: `ref-autosubs-1280-light.png`, `ref-autosubs-1280-dark.png`, `ref-autosubs-390-light.png` (nav menu open at 390), `ref-autosubs-390-dark.png`
-- APDS: `apds-1280-light.png`, `apds-1280-dark.png`, `apds-390-light.png`, `apds-390-dark.png`
+- Blue Design: `apds-1280-light.png`, `apds-1280-dark.png`, `apds-390-light.png`, `apds-390-dark.png`
 
 Reference route: `http://127.0.0.1:7777/autosubs` (Video et audio > Sous-titres auto, group "media" in `vvd-photo-metadata/src/vvd_photo/web/static/index.html`, studio in `autosubs-studio.js`).
-APDS route: `https://alderoberge.com/design/demo/graph` (sample in `packages/charts/src/demos/componentDemos.tsx:278`, component `packages/charts/src/NodeEditor.tsx` 394 lines, `NodeMinimap.tsx`, `graphModel.ts`, `zoom.ts`).
+Blue Design route: `https://alderoberge.com/design/demo/graph` (sample in `packages/charts/src/demos/componentDemos.tsx:278`, component `packages/charts/src/NodeEditor.tsx` 394 lines, `NodeMinimap.tsx`, `graphModel.ts`, `zoom.ts`).
 
 ## Verdict
 
-APDS is a clean graph canvas. The Auto Subs studio is a working tool. At 1280 APDS lacks the whole chrome around the canvas: no run controls, no status, no inspector, no bottom panel, no file menu. At 390 it is worse: the canvas is about 150 px tall after the page header, nodes collapse to dots with no labels, and the footer overlaps the canvas. Keyboard wiring (Tab, Enter, Delete, Escape, Ctrl+A/C/V/D) is a real strength that the reference only partly matches.
+Blue Design is a clean graph canvas. The Auto Subs studio is a working tool. At 1280 Blue Design lacks the whole chrome around the canvas: no run controls, no status, no inspector, no bottom panel, no file menu. At 390 it is worse: the canvas is about 150 px tall after the page header, nodes collapse to dots with no labels, and the footer overlaps the canvas. Keyboard wiring (Tab, Enter, Delete, Escape, Ctrl+A/C/V/D) is a real strength that the reference only partly matches.
 
 ## Capability table
 
-| capability | reference (Auto Subs) | APDS | gap |
+| capability | reference (Auto Subs) | Blue Design | gap |
 | --- | --- | --- | --- |
 | Mobile canvas size | Canvas fills the width, nodes readable, tabs below | Canvas ~150 px tall at 390, fit view shows dots only, footer overlaps the canvas | high |
 | Toolbar | Workflow name, Fichier/Édition menu, Nœuds toggle, undo/redo, history, Lancer, Lancer le nœud, Arrêter, zoom, fit | Undo, redo, zoom in, zoom out, fit (icons only, no labels) | high |
@@ -29,7 +29,7 @@ APDS is a clean graph canvas. The Auto Subs studio is a working tool. At 1280 AP
 | Node cards | Coloured header bar, title, typed port dots, small status row | Grey header, label, plain pins (no type colours) | med (already queued: node cards task) |
 | Minimap | Bottom-right overview with coloured node chips | `NodeMinimap.tsx` exists, but not visible on the 1280 demo screenshot | med (already queued: chrome task; verify why it does not show) |
 | Background | Dotted grid | Plain | low (already queued: chrome task) |
-| Keyboard | Shortcut list in inspector | Tab, Enter wire, Delete, Escape, Ctrl+A/C/V/D, shift-drag select, aria-labels on nodes and pins | APDS ahead on keyboard, behind on discoverability (no shortcut list) |
+| Keyboard | Shortcut list in inspector | Tab, Enter wire, Delete, Escape, Ctrl+A/C/V/D, shift-drag select, aria-labels on nodes and pins | Blue Design ahead on keyboard, behind on discoverability (no shortcut list) |
 | Dark mode | Dark canvas, dark panels, status colours kept | Works, both themes readable at 1280 | low |
 | Node library ("Nœuds" toggle) | Toggle present | Not opened in this scout | unverified, not filed |
 | Performance with 100+ nodes | Not measured | Not measured | unverified, not filed |

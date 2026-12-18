@@ -8,11 +8,11 @@
  * unfolds) and HexTerrainHero (a hex grid whose height moves). Each one is a React component that
  * takes a few shape options (rings, period, radius) and runs inside a Scene.
  *
- * Worth knowing: animation time comes from scaledDt in @apds/tokens, so it follows the global
+ * Worth knowing: animation time comes from scaledDt in @blue-design/tokens, so it follows the global
  * timescale. The animation freezes when the person prefers reduced motion or when the hero is off
  * screen, which saves battery on economy devices.
  */
-import { scaledDt } from '@apds/tokens';
+import { scaledDt } from '@blue-design/tokens';
 import { useFrame } from '@react-three/fiber';
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';

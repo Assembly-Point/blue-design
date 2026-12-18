@@ -1,5 +1,5 @@
 /**
- * index.ts: public entry point of @apds/system-client
+ * index.ts: public entry point of @blue-design/system-client
  *
  * Context: this package is the front-end side of the "system" features (sign-in, accounts, the
  * roadmap, status and build info). Apps import the system client from here and never reach into

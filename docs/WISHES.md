@@ -3,10 +3,10 @@
 Orchestrator: build the cheapest first, then move the line to "Done" with the commit.
 
 ## Open
-- shot.mjs seeding localStorage / skipping onboarding: DONE 2026-12-17 (--init, default APDS skip, --click-text)
+- shot.mjs seeding localStorage / skipping onboarding: DONE 2026-12-17 (--init, default Blue Design skip, --click-text)
 - launch-app.mjs wait-for-port + log tail + reuse: DONE 2026-12-17 (phototech needs ~40s)
 - taskq new retries on transient git spawn errors (Git Bash fork exhaustion)
-- refmap: reference-to-APDS file path map per app (scouts re-derive every time)
+- refmap: reference-to-Blue Design file path map per app (scouts re-derive every time)
 - Deploy speed: measure commit-to-live, remove duplicate npm run check in deploy.yml if CI already gates (orchestrator)
 
 - Deploy speed: removed duplicate npm run check from deploy.yml (PR CI and CI on main already run it). Measured before: merge to live 112-195 s (CI 1m40 + Deploy 1m30).

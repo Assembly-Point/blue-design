@@ -24,7 +24,7 @@ export function EconomyBadge({ onOpen }: { onOpen?: () => void }) {
     <span style={{ position: 'relative', display: 'inline-block' }}>
       <button
         type="button"
-        className="apds-econ"
+        className="blue-design-econ"
         aria-expanded={onOpen ? undefined : open}
         aria-label={msg('Adaptive.Badge.Label', lang)}
         onClick={() => (onOpen ? onOpen() : setOpen((o) => !o))}
@@ -47,7 +47,7 @@ export function EconomyButton({ onOpen }: { onOpen?: () => void }) {
     <span style={{ position: 'relative', display: 'inline-block' }}>
       <button
         type="button"
-        className="apds-econ apds-econ--icon"
+        className="blue-design-econ blue-design-econ--icon"
         aria-pressed={on}
         aria-expanded={onOpen ? undefined : open}
         aria-label={msg('Adaptive.Button.Open.Label', lang)}
@@ -68,7 +68,7 @@ function Pop({ onClose }: { onClose: () => void }): ReactNode {
     return () => document.removeEventListener('keydown', on);
   }, [onClose]);
   return (
-    <div className="apds-adp__pop">
+    <div className="blue-design-adp__pop">
       <AdaptivePerformancePanel />
     </div>
   );

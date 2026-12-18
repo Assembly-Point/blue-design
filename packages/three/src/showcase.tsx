@@ -11,7 +11,7 @@
  * Worth knowing: this is a display component, not a production building block. Keep it out of the
  * apps' runtime path.
  */
-import { scaledDt } from '@apds/tokens';
+import { scaledDt } from '@blue-design/tokens';
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Group } from 'three';

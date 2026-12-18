@@ -6,7 +6,7 @@
  *
  * What it gives you: CARD_WIDTH and CARD_HEIGHT fix the size every network expects. CardTokens holds the
  * title, subtitle and colours of one card. darkSkin and lightSkin are the two colour sets, taken from the
- * APDS skin tokens so the card matches the site. The render functions (renderPoster, renderPanel,
+ * Blue Design skin tokens so the card matches the site. The render functions (renderPoster, renderPanel,
  * renderCentered) return SVG strings, and wrapText breaks long titles onto lines.
  *
  * Worth knowing: the card is plain SVG, so it renders the same on a server with no browser. Long titles are
@@ -16,11 +16,11 @@ export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 630;
 const FONT = "Inter, 'Segoe UI', Arial, sans-serif";
 
-/** Everything a card needs; colours are the APDS skin tokens (see packages/ui theme.css). */
+/** Everything a card needs; colours are the Blue Design skin tokens (see packages/ui theme.css). */
 export interface CardTokens {
   title: string;
   subtitle?: string;
-  /** App name shown as the eyebrow, e.g. "APDS". */
+  /** App name shown as the eyebrow, e.g. "Blue Design". */
   app: string;
   /** Inner markup of a 24x24 viewBox icon (stroke icons use currentColor). Omit for the app initial. */
   icon?: string;

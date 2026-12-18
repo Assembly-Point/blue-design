@@ -1,6 +1,6 @@
-import { createItemSync, watchOnline } from '@apds/core';
-import { announce } from '@apds/feedback';
-import { currentLocale, translate } from '@apds/i18n/core';
+import { createItemSync, watchOnline } from '@blue-design/core';
+import { announce } from '@blue-design/feedback';
+import { currentLocale, translate } from '@blue-design/i18n/core';
 import { useStore } from 'zustand';
 import { messages } from './catalog.demos';
 

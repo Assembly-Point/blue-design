@@ -1,4 +1,4 @@
-import { memoryAdapter, setDefaultAdapter } from '@apds/core/storage';
+import { memoryAdapter, setDefaultAdapter } from '@blue-design/core/storage';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   getShortcut,

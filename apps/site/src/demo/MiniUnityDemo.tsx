@@ -10,15 +10,15 @@
  * before Play, and Stop restores it. The 3D view reads positions each frame; the React tree only
  * refreshes ten times a second while playing, to keep the inspector values current.
  */
-import { Hierarchy, type HierarchyRow, Inspector } from '@apds/data';
+import { Hierarchy, type HierarchyRow, Inspector } from '@blue-design/data';
 import {
   clonePhysicsBodies,
   PhysicsBodies,
   PickerProvider,
   Scene,
   useDisplayLayers,
-} from '@apds/three';
-import { Button, SplitPane } from '@apds/ui';
+} from '@blue-design/three';
+import { Button, SplitPane } from '@blue-design/ui';
 import { OrbitControls } from '@react-three/drei';
 import { Box, Layers, Play, Square } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -127,7 +127,7 @@ export default function MiniUnityDemo() {
         )}
       </div>
 
-      <div className="h-[min(74vh,720px)] min-h-[520px] overflow-hidden rounded-apds border border-line bg-bg">
+      <div className="h-[min(74vh,720px)] min-h-[520px] overflow-hidden rounded-blue-design border border-line bg-bg">
         <SplitPane
           id="mini-unity-outer"
           className="h-full"

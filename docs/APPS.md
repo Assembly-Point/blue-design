@@ -15,8 +15,8 @@ All under `C:\Users\demersa\Documents\GitHub\`. Read each app's `README.md`, `AG
 | Assembly Point | `assembly-point` | `npm run dev` | 5273 | brand site, link previews |
 | vvd-* | `vvd-calendrier`, `vvd-smart-dashboard`, `vvd-notes`, `vvd-outlook`, `vvd-press-review`, `vvd-social-planner` ... | see README | - | calendar, dashboards, planners |
 
-APDS side (where gaps get fixed): `packages/ui`, `packages/data` (Gantt, Calendar, tables), `packages/shell`, `packages/systems`, `apps/site` (wiki and demo). Components catalog: `packages/*/src/catalog.ts`.
+Blue Design side (where gaps get fixed): `packages/ui`, `packages/data` (Gantt, Calendar, tables), `packages/shell`, `packages/systems`, `apps/site` (wiki and demo). Components catalog: `packages/*/src/catalog.ts`.
 
 Compare on: features, interaction depth (drag, resize, zoom, keyboard, undo, multi-select), visual polish, mobile, light and dark, empty and loading and error states, speed with large data, accessibility. A gap is "high" when a user of the old app would notice the loss on day one.
 
-Live APDS pages (every demo route): run `node scripts/demo-urls.mjs [filter]` inside the apds-parity folder. A new demo route needs an entry in `scripts/routes.mjs` or the build has no folder (404).
+Live Blue Design pages (every demo route): run `node scripts/demo-urls.mjs [filter]` inside the apds-parity folder. A new demo route needs an entry in `scripts/routes.mjs` or the build has no folder (404).

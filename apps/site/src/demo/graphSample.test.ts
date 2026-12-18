@@ -1,4 +1,4 @@
-import { validateGraph } from '@apds/charts';
+import { validateGraph } from '@blue-design/charts';
 import { describe, expect, it } from 'vitest';
 import { sampleGraph } from './graphSample';
 

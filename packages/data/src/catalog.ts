@@ -1,7 +1,7 @@
 /**
  * catalog.ts: the French and English strings of the data package (table, calendar, tree, inspector, gantt)
  *
- * Context: declared with defineMessages from @apds/i18n and registered for the parity test. Labels
+ * Context: declared with defineMessages from @blue-design/i18n and registered for the parity test. Labels
  * an app passes in (column headers, row text) stay the app's own; only the package's controls are here.
  * Use useDataT() in components and dataMsg() in plain functions.
  */
@@ -12,7 +12,7 @@ import {
   registerCatalog,
   translate,
   type Values,
-} from '@apds/i18n/core';
+} from '@blue-design/i18n/core';
 
 export const dataMessages = registerCatalog(
   'data',

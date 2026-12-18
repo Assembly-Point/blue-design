@@ -1,4 +1,4 @@
-import { Button, Lightbox } from '@apds/ui';
+import { Button, Lightbox } from '@blue-design/ui';
 import { Maximize2 } from 'lucide-react';
 import { useState } from 'react';
 import { useSiteT } from '../i18n';

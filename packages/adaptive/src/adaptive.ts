@@ -8,7 +8,7 @@
  * resetAdaptive() throws the instance away, which tests need between cases.
  */
 
-import { localAdapter, watchKey } from '@apds/core/storage';
+import { localAdapter, watchKey } from '@blue-design/core/storage';
 import { switchedText } from './catalog';
 import { AdaptiveController, type ControllerOptions } from './controller';
 import { browserEnv } from './env';

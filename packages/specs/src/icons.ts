@@ -1,7 +1,7 @@
 /**
  * icons.ts: inline SVG icons for exported pages, so a page needs no icon font.
  *
- * Where it lives: @apds/specs, used by the Button and Icon specs.
+ * Where it lives: @blue-design/specs, used by the Button and Icon specs.
  * Gotcha: the icon names are the only valid values for an icon prop, so add a path to ICONS
  * before adding a name to a schema.
  */

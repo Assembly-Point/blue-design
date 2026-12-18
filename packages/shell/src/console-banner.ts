@@ -1,5 +1,5 @@
 /**
- * console-banner.ts: the banner an APDS app prints to the browser console when it starts.
+ * console-banner.ts: the banner a Blue Design app prints to the browser console when it starts.
  *
  * Context: developers often open the console first. Every app prints the same friendly block there
  * (name, version, build time, a few rows and a hint), in the shared console style, so the first

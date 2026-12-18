@@ -10,16 +10,16 @@ import {
   toStatus,
 } from './footerStatus';
 
-declare const __APDS_VERSION__: string | undefined;
-declare const __APDS_BUILD_TIME__: string | undefined;
-declare const __APDS_COMMIT__: string | undefined;
+declare const __BLUE_DESIGN_VERSION__: string | undefined;
+declare const __BLUE_DESIGN_BUILD_TIME__: string | undefined;
+declare const __BLUE_DESIGN_COMMIT__: string | undefined;
 
-/** Build facts injected by `buildDefines()` from `@apds/ui/build-info`; empty when it is not wired. */
+/** Build facts injected by `buildDefines()` from `@blue-design/ui/build-info`; empty when it is not wired. */
 export function readBuildInfo() {
   return {
-    version: typeof __APDS_VERSION__ === 'string' ? __APDS_VERSION__ : '',
-    buildTime: typeof __APDS_BUILD_TIME__ === 'string' ? __APDS_BUILD_TIME__ : '',
-    commit: typeof __APDS_COMMIT__ === 'string' ? __APDS_COMMIT__ : '',
+    version: typeof __BLUE_DESIGN_VERSION__ === 'string' ? __BLUE_DESIGN_VERSION__ : '',
+    buildTime: typeof __BLUE_DESIGN_BUILD_TIME__ === 'string' ? __BLUE_DESIGN_BUILD_TIME__ : '',
+    commit: typeof __BLUE_DESIGN_COMMIT__ === 'string' ? __BLUE_DESIGN_COMMIT__ : '',
   };
 }
 
@@ -369,7 +369,7 @@ export function Footer({
           aria-label={open ? t.hide : t.details}
           title={open ? t.hide : t.details}
           onClick={() => setOpen((o) => !o)}
-          className="inline-flex size-8 cursor-pointer items-center justify-center rounded-apds-sm border-0 bg-transparent text-[var(--ap-text-muted)] hover:bg-[var(--ap-text)]/10 hover:text-[var(--ap-text)]"
+          className="inline-flex size-8 cursor-pointer items-center justify-center rounded-blue-design-sm border-0 bg-transparent text-[var(--ap-text-muted)] hover:bg-[var(--ap-text)]/10 hover:text-[var(--ap-text)]"
         >
           <ChevronUp
             size={14}

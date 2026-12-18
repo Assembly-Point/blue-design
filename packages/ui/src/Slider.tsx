@@ -71,7 +71,7 @@ export function Slider({
         disabled={disabled}
         aria-valuetext={shown}
         onChange={(e) => onChange(Number(e.currentTarget.value))}
-        className="apds-slider h-2 w-full cursor-pointer appearance-none rounded-full bg-line accent-acc disabled:cursor-not-allowed disabled:opacity-50"
+        className="blue-design-slider h-2 w-full cursor-pointer appearance-none rounded-full bg-line accent-acc disabled:cursor-not-allowed disabled:opacity-50"
         style={{
           background: `linear-gradient(to right, var(--ap-accent-solid, currentColor) ${pct}%, var(--ap-border) ${pct}%)`,
         }}

@@ -1,4 +1,4 @@
-import { parityIssues, translate } from '@apds/i18n';
+import { parityIssues, translate } from '@blue-design/i18n';
 import { describe, expect, it } from 'vitest';
 import { siteMessages } from './i18n';
 import { NAV, navLabel } from './nav';
