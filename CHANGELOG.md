@@ -1,5 +1,7 @@
 # Changelog
 
+- Hovering a slice of a donut chart dims the other legend entries, and hovering a legend entry highlights its slice.
+  fr: Survoler une part d’un graphique en anneau estompe les autres entrées de la légende, et survoler une entrée de la légende met sa part en valeur.
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
 - The chess page highlights only the moves the rules allow for a selected piece.
