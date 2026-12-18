@@ -48,6 +48,8 @@
   fr: La page Automatisations est refaite à la manière de Blue List : en-tête avec le nombre de règles actives, onglets Règles et Journal, modèles de départ qui ouvrent la fenêtre de nouvelle règle déjà remplie, et cartes de règle qui montrent le déclencheur et l’action sous forme de nœuds.
 - Dead links are fixed: the Audio and Visual builder cards on the section pages, the "Details" links on the home page, the version chip (now opens a new Changelog page), and the commit link in the footer.
   fr: Les liens morts sont corrigés : les cartes Audio et Éditeur visuel des pages de section, les liens « Détails » de la page d’accueil, la pastille de version (elle ouvre maintenant une page Journal des changements) et le lien de commit du pied de page.
+- Graph nodes have a new look: a colored header with an icon tile and a status dot, bigger typed pins and labels, and cards sized to their title so nothing is cut or overlaps.
+  fr: Les nœuds du graphe ont un nouveau style : en-tête coloré avec une pastille d’icône et un point d’état, broches typées et libellés plus grands, et des cartes dimensionnées selon leur titre pour que rien ne soit coupé ni ne se chevauche.
 
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.

@@ -40,11 +40,13 @@ import {
   pasteGraph,
   pinPos,
   pinType,
+  ROW,
   rectFromCorners,
   redo,
   removeEdge,
   removeNodes,
   selectInRect,
+  TITLE_X,
   typesMatch,
   undo,
   type ValidationIssue,
@@ -61,7 +63,7 @@ import { NodeSheet, useNarrow } from './NodeSheet';
 import { NodeToolbar } from './NodeToolbar';
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
 import { pinShapePath, refusalText, typeColor, typeName, typeShape } from './nodeStyle';
-import { nodeTitle, titleFontSize } from './nodeTitle';
+import { nodeTitle } from './nodeTitle';
 import { RefusalPill } from './RefusalPill';
 import { ZoomPan } from './ZoomPan';
 import { type View, zoomAt } from './zoom';
@@ -226,7 +228,6 @@ export function NodeEditor({
     if (narrow && selId) setSheetOpen(true);
   }, [selId, narrow]);
   const colorOf = (n: GNode) => (tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--ap-text-muted)');
-  const headInk = tone === 'colored' ? 'var(--ap-chart-ink)' : 'var(--ap-text)';
 
   const tryConnect = (from: PinRef, to: PinRef) => {
     const r = connect(g, from, to, `e${Date.now().toString(36)}`);
@@ -606,6 +607,14 @@ export function NodeEditor({
                 setWireTo(null);
               }}
             >
+              <defs>
+                {(Object.keys(KIND_COLOR) as Kind[]).map((kind) => (
+                  <linearGradient key={kind} id={`apc-head-${kind}`} x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stopColor={KIND_COLOR[kind]} stopOpacity={0.55} />
+                    <stop offset="1" stopColor={KIND_COLOR[kind]} stopOpacity={0.06} />
+                  </linearGradient>
+                ))}
+              </defs>
               <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
                 {(g.groups ?? []).map((grp) => {
                   const members = g.nodes.filter((n) => grp.members.includes(n.id));
@@ -801,27 +810,63 @@ export function NodeEditor({
                         }
                       />
                       <path
-                        d={`M0,${HEAD_H}V8Q0,0 8,0H${cardW - 8}Q${cardW},0 ${cardW},8V${HEAD_H}Z`}
-                        fill={colorOf(n)}
-                        opacity={tone === 'colored' ? 0.9 : 0.25}
+                        d={`M0,${HEAD_H}V10Q0,0 10,0H${cardW - 10}Q${cardW},0 ${cardW},10V${HEAD_H}Z`}
+                        fill={tone === 'colored' ? `url(#apc-head-${n.kind})` : 'var(--ap-border)'}
+                        opacity={tone === 'colored' ? 1 : 0.35}
                       />
-                      <foreignObject x={8} y={5} width={16} height={16} pointerEvents="none">
-                        <KindIcon size={16} color={headInk} aria-hidden="true" />
+                      <line
+                        x1={0}
+                        x2={cardW}
+                        y1={HEAD_H}
+                        y2={HEAD_H}
+                        stroke="var(--ap-border)"
+                        strokeWidth={1}
+                      />
+                      <rect
+                        x={8}
+                        y={(HEAD_H - 22) / 2}
+                        width={22}
+                        height={22}
+                        rx={6}
+                        fill={colorOf(n)}
+                        opacity={0.22}
+                      />
+                      <foreignObject
+                        x={11}
+                        y={(HEAD_H - 16) / 2}
+                        width={16}
+                        height={16}
+                        pointerEvents="none"
+                      >
+                        <KindIcon size={16} color={colorOf(n)} aria-hidden="true" />
                       </foreignObject>
                       <text
-                        x={30}
-                        y={17}
+                        x={TITLE_X}
+                        y={HEAD_H / 2 + 4.5}
                         className="apc-ink"
-                        style={{ fontWeight: 600, fontSize: titleFontSize(view.k), fill: headInk }}
+                        style={{
+                          fontWeight: 700,
+                          fontSize: 13,
+                          fill: 'var(--ap-text)',
+                        }}
                       >
-                        {nodeTitle(n.label, view.k, cardW)}
+                        {nodeTitle(n.label, cardW)}
                       </text>
+                      <circle
+                        cx={cardW - 14}
+                        cy={HEAD_H / 2}
+                        r={4.5}
+                        fill={statusColor(runStatus)}
+                        className={runStatus === 'running' ? 'apc-pulse' : undefined}
+                      >
+                        <title>{t(statusLabelKey(runStatus))}</title>
+                      </circle>
                       {n.inputs.map((p, i) => (
                         <text
                           key={`i${p}`}
-                          x={12}
-                          y={HEAD_H + i * 18 + 13}
-                          fontSize={10.5}
+                          x={16}
+                          y={HEAD_H + i * ROW + ROW / 2 + 4}
+                          fontSize={11.5}
                           fill="var(--ap-text-muted)"
                         >
                           {p}
@@ -830,9 +875,9 @@ export function NodeEditor({
                       {n.outputs.map((p, i) => (
                         <text
                           key={`o${p}`}
-                          x={cardW - 12}
-                          y={HEAD_H + i * 18 + 13}
-                          fontSize={10.5}
+                          x={cardW - 16}
+                          y={HEAD_H + i * ROW + ROW / 2 + 4}
+                          fontSize={11.5}
                           fill="var(--ap-text-muted)"
                           textAnchor="end"
                         >
@@ -845,8 +890,8 @@ export function NodeEditor({
                           d={pinShapePath(
                             typeShape(pinType(n, 'in', i)),
                             0,
-                            HEAD_H + i * 18 + 9,
-                            6,
+                            HEAD_H + i * ROW + ROW / 2,
+                            6.5,
                           )}
                           fill={pending ? 'var(--ap-accent)' : typeColor(pinType(n, 'in', i))}
                           stroke={ringOf(pinIssue.get(`${n.id}:in:${i}`)) ?? 'var(--ap-bg)'}
@@ -882,8 +927,8 @@ export function NodeEditor({
                           d={pinShapePath(
                             typeShape(pinType(n, 'out', i)),
                             cardW,
-                            HEAD_H + i * 18 + 9,
-                            6,
+                            HEAD_H + i * ROW + ROW / 2,
+                            6.5,
                           )}
                           fill={
                             pending?.node === n.id && pending.pin === i
