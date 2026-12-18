@@ -15,8 +15,8 @@
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
+- Builder: Shift-click or Ctrl-click adds blocks to a selection, Ctrl+A selects all, and Delete, arrow keys, Ctrl+D and dragging act on the whole group. The layers panel shows each block's kind as an icon, and double-click renames a layer.
   fr: Dans le Constructeur, Maj-clic ou Ctrl-clic ajoute des blocs à la sélection, Ctrl+A sélectionne tout, et Supprimer, les flèches, Ctrl+D et le glissement agissent sur tout le groupe. Le panneau des calques montre le type de chaque bloc par une icône, et un double-clic renomme un calque.
-
 
 - The node editor has a File menu (new, export as JSON or SVG, import JSON with a check and a confirm before replacing the graph) and an Edit menu (undo, redo, select all, duplicate, delete), with icons and keyboard navigation.
   fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.
