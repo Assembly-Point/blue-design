@@ -5,7 +5,7 @@
  * data from the app and reports selections back, so it never owns the records.
  * What it implements: Gantt draws one row per task, a bar from its start to its end, filled to its
  * progress. A ruler row on top shows an ISO date every 7 days, and a line marks today when today is
- * inside the range, with a faint column behind it. The day width is continuous: the wheel or a
+ * inside the range, with a faint column behind it. The day width is continuous: ctrl plus wheel or a
  * pinch zooms around the pointer or the fingers, the zoom buttons step it, and Fit shows the whole
  * range. The presets (day, week, month) jump to a fixed width, and ctrl plus wheel steps through
  * them. The level lives in the URL as ?zoom=. Dragging empty space (or the middle button) pans the
@@ -132,8 +132,6 @@ const NARROW_ROW = 44;
 /** Height of the occupancy strip above the rows. */
 const OCCUPANCY_H = 40;
 const NARROW_TITLE = 20;
-/** Zoom per wheel unit (exponential, so the steps feel even at any width). */
-const WHEEL_ZOOM = 0.002;
 /** Factor applied by the zoom in and zoom out buttons. */
 const BUTTON_ZOOM = 1.25;
 
@@ -327,28 +325,21 @@ export function Gantt({
     return () => observer.disconnect();
   }, [scroller]);
 
-  // Wheel zooms around the pointer. Ctrl plus wheel steps through the presets. Horizontal
-  // swipes and Shift plus wheel keep their normal scrolling. While the rows overflow vertically,
-  // a plain wheel scrolls them instead, so the pinned ruler stays put and the rows stay reachable.
+  // Ctrl plus wheel zooms around the pointer, one preset per step. A plain wheel is never taken
+  // over: it scrolls the rows (when they overflow) or the page, so it cannot trap the page scroll.
   // Attached natively so preventDefault works.
   useEffect(() => {
     const el = scroller;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
-      if (e.shiftKey || e.deltaY === 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (!e.ctrlKey && el.scrollHeight > el.clientHeight) return;
+      if (!e.ctrlKey || e.deltaY === 0) return;
       e.preventDefault();
       const anchorX = e.clientX - el.getBoundingClientRect().left;
-      if (e.ctrlKey) {
-        const i = GANTT_ZOOMS.indexOf(zoomForPx(live.current.dayWidth));
-        // Wheel up zooms in, which means a more detailed level (lower index).
-        const j = Math.min(GANTT_ZOOMS.length - 1, Math.max(0, i + (e.deltaY < 0 ? -1 : 1)));
-        const next = GANTT_ZOOMS[j];
-        if (next && j !== i) zoomTo(pxPerDay(next), anchorX);
-        return;
-      }
-      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1;
-      zoomTo(live.current.dayWidth * Math.exp(-e.deltaY * unit * WHEEL_ZOOM), anchorX);
+      const i = GANTT_ZOOMS.indexOf(zoomForPx(live.current.dayWidth));
+      // Wheel up zooms in, which means a more detailed level (lower index).
+      const j = Math.min(GANTT_ZOOMS.length - 1, Math.max(0, i + (e.deltaY < 0 ? -1 : 1)));
+      const next = GANTT_ZOOMS[j];
+      if (next && j !== i) zoomTo(pxPerDay(next), anchorX);
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     // Two fingers zoom around their midpoint; one finger keeps the browser's own scrolling.

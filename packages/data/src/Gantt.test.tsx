@@ -52,6 +52,13 @@ describe('Gantt zoom', () => {
     fireEvent.wheel(scroller, { ctrlKey: true, deltaY: -100 });
     expect(new URL(window.location.href).searchParams.get('zoom')).toBe('day');
   });
+
+  it('leaves a plain wheel to the page scroll, so it is not prevented', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const scroller = document.querySelector('.overflow-x-auto') as HTMLElement;
+    const handled = fireEvent.wheel(scroller, { deltaY: 100 });
+    expect(handled).toBe(true);
+  });
 });
 
 describe('Gantt bars', () => {
