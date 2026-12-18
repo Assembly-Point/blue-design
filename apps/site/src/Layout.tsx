@@ -250,14 +250,15 @@ export function Layout() {
           </div>
         )}
       />
-      {/* The footer floats over the bottom of the page column; the page scrolls underneath and keeps clear of it. */}
-      <div inert={open || undefined} className="relative flex min-w-0 flex-1 flex-col">
-        <main className="min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px)+1rem)] md:pt-10 md:pb-24">
+      {/* The footer sits in the column flow, so the page always scrolls above it whatever its height. */}
+      <div inert={open || undefined} className="flex min-w-0 flex-1 flex-col">
+        <main className="min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-6 md:pt-10 md:pb-10">
           <div className="mx-auto max-w-[72rem]">
             <Outlet />
           </div>
         </main>
-        <div className="absolute inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-10 md:bottom-0">
+        {/* Phones: the fixed MobileNav bar covers the bottom, so the footer reserves its height. */}
+        <div className="shrink-0 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
           <Footer
             lang={locale === 'fr' ? 'fr' : 'en'}
             healthUrl="/design/api/health"
