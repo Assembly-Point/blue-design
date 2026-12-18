@@ -10,7 +10,10 @@ const MESSAGES: Record<string, { fr: string; en: string }> = {
     fr: 'Déclenchez une commande ou une notification selon un horaire ou un changement de données.',
     en: 'Run a command or send a notification on a schedule or when data changes.',
   },
-  'Automations.Rules.Empty': { fr: 'Aucune règle pour l’instant.', en: 'No rules yet.' },
+  'Automations.Rules.Empty': {
+    fr: 'Aucune règle pour l’instant. Créez la première pour l’exécuter selon un horaire.',
+    en: 'No rules yet. Create your first one to run it on a schedule.',
+  },
   'Automations.Rule.New': { fr: 'Nouvelle règle', en: 'New rule' },
   'Automations.Rule.Name': { fr: 'Nom', en: 'Name' },
   'Automations.Rule.Enabled': { fr: 'Activée', en: 'Enabled' },

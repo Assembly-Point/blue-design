@@ -10,6 +10,7 @@ import {
   Database,
   Flag,
   Loader,
+  PanelBottomOpen,
   Plus,
   Trash2,
   TriangleAlert,
@@ -56,6 +57,7 @@ import { gridStyle } from './NodeGrid';
 import { NodeInspector } from './NodeInspector';
 import { AddNodePanel, ContextMenu, type MenuItem } from './NodeMenus';
 import { HEAD_H, KIND_COLOR, Minimap } from './NodeMinimap';
+import { NodeSheet, useNarrow } from './NodeSheet';
 import { NodeToolbar } from './NodeToolbar';
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
 import { typeColor } from './nodeStyle';
@@ -93,6 +95,7 @@ export function NodeEditor({
   initial,
   tone = 'calm',
   readOnly = false,
+  plainWheel = false,
   height = 360,
   library = [],
   issues,
@@ -108,6 +111,8 @@ export function NodeEditor({
   initial: Graph;
   tone?: EditorTone;
   readOnly?: boolean;
+  /** The plain wheel zooms the graph instead of scrolling the page; Ctrl+wheel always zooms. */
+  plainWheel?: boolean;
   height?: number;
   /** Kinds the add-node popup offers. Empty means the add action is disabled. */
   library?: LibraryItem[];
@@ -192,6 +197,13 @@ export function NodeEditor({
   const ringOf = (i: ValidationIssue | undefined) =>
     i ? (i.level === 'error' ? 'var(--ap-danger)' : 'var(--ap-warn)') : undefined;
   const selNode = sel.size === 1 ? byId.get([...sel][0] ?? '') : undefined;
+  const narrow = useNarrow();
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const selId = selNode?.id;
+  // Selecting a node on a phone opens its inspector sheet.
+  useEffect(() => {
+    if (narrow && selId) setSheetOpen(true);
+  }, [selId, narrow]);
   const colorOf = (n: GNode) => (tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--ap-text-muted)');
   const headInk = tone === 'colored' ? 'var(--ap-chart-ink)' : 'var(--ap-text)';
 
@@ -459,6 +471,7 @@ export function NodeEditor({
       <ZoomPan
         label={t('Charts.NodeEditor.Graph.Label')}
         zoomed
+        plainWheel={plainWheel}
         className="overflow-hidden rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-bg)]"
         onZoom={(f, ax, ay) => setView((v) => zoomAt(v, ax * size.width, ay * height, f))}
         onPan={(dx, dy) =>
@@ -969,6 +982,38 @@ export function NodeEditor({
       g.edges.some(
         (e) => e.id === i.edge && (e.from.node === selNode.id || e.to.node === selNode.id),
       ));
+  const inspectorBody = (
+    <NodeInspector
+      node={selNode}
+      issues={problems.filter(touchesSel)}
+      status={selNode ? status?.[selNode.id] : undefined}
+    />
+  );
+  // Phones: the canvas takes the full width and the inspector opens as a bottom sheet.
+  if (narrow)
+    return (
+      <div className="flex flex-col gap-1.5">
+        {canvas}
+        <div className="flex justify-end">
+          <button
+            type="button"
+            aria-expanded={sheetOpen}
+            onClick={() => setSheetOpen(true)}
+            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-transparent px-3 text-sm text-[var(--ap-text)]"
+          >
+            <PanelBottomOpen size={16} aria-hidden="true" />
+            {t('Charts.NodeEditor.Inspector.Open')}
+          </button>
+        </div>
+        <NodeSheet
+          open={sheetOpen}
+          title={t('Charts.NodeEditor.Inspector.Title')}
+          onClose={() => setSheetOpen(false)}
+        >
+          {inspectorBody}
+        </NodeSheet>
+      </div>
+    );
   return (
     <SplitPane
       id="node-editor-inspector"
@@ -976,13 +1021,7 @@ export function NodeEditor({
       min={45}
       max={85}
       start={canvas}
-      end={
-        <NodeInspector
-          node={selNode}
-          issues={problems.filter(touchesSel)}
-          status={selNode ? status?.[selNode.id] : undefined}
-        />
-      }
+      end={inspectorBody}
     />
   );
 }

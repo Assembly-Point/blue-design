@@ -42,6 +42,14 @@ export function demoRoutes(root: AnyRoute) {
       lazyRouteComponent(() => import('./PagerDemo').then((m) => ({ default: m.PagerDemo }))),
     ),
     lazy(
+      '/demo/wizard',
+      lazyRouteComponent(() => import('./WizardDemo').then((m) => ({ default: m.WizardDemo }))),
+    ),
+    lazy(
+      '/demo/progress',
+      lazyRouteComponent(() => import('./ProgressDemo').then((m) => ({ default: m.ProgressDemo }))),
+    ),
+    lazy(
       '/demo/lightbox',
       lazyRouteComponent(() => import('./LightboxDemo').then((m) => ({ default: m.LightboxDemo }))),
     ),
