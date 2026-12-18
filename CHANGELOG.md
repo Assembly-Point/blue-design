@@ -18,6 +18,8 @@
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
+- The keyboard demo lights every key you press, including the function row, the navigation keys, the Windows and menu keys, and the key above Tab, and held keys show their colour again.
+  fr: La démo du clavier allume chaque touche que vous pressez, y compris la rangée de fonctions, les touches de navigation, les touches Windows et menu, et la touche au-dessus de Tab, et les touches maintenues reprennent leur couleur.
 - The node editor has a File menu (new, export as JSON or SVG, import JSON with a check and a confirm before replacing the graph) and an Edit menu (undo, redo, select all, duplicate, delete), with icons and keyboard navigation.
   fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.
 - Side menu labels take their width from the row, so a label can no longer collapse to nothing next to its icon on some phones.
