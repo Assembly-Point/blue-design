@@ -150,6 +150,48 @@ export function parseGanttZoom(value: string | null): GanttZoom {
   return (GANTT_ZOOMS as readonly string[]).includes(value ?? '') ? (value as GanttZoom) : 'week';
 }
 
+/** Widest a day column may get when zoomed in, in pixels. */
+export const GANTT_MAX_DAY_PX = 80;
+
+/** Pixels per day that fit the whole range into the visible width. Zero until the chart is measured. */
+export function fitDayPx(visibleWidth: number, days: number): number {
+  return visibleWidth > 0 && days > 0 ? visibleWidth / days : 0;
+}
+
+/** Clamps a day width between the fit width (the whole range stays visible) and the maximum. */
+export function clampDayPx(px: number, fit: number): number {
+  return Math.min(GANTT_MAX_DAY_PX, Math.max(fit, px));
+}
+
+/**
+ * The scroll position that keeps the day under `anchorX` (pixels from the left of the scroller)
+ * at the same spot after the day width changes from `fromPx` to `toPx`.
+ */
+export function anchoredScrollLeft(
+  scrollLeft: number,
+  anchorX: number,
+  labelWidth: number,
+  fromPx: number,
+  toPx: number,
+): number {
+  const dayAtAnchor = (scrollLeft + anchorX - labelWidth) / fromPx;
+  return dayAtAnchor * toPx + labelWidth - anchorX;
+}
+
+/** The preset zoom level whose day width is closest to `px` (compared on a log scale). */
+export function zoomForPx(px: number): GanttZoom {
+  let best: GanttZoom = GANTT_ZOOMS[0] ?? 'day';
+  let bestDistance = Infinity;
+  for (const zoom of GANTT_ZOOMS) {
+    const distance = Math.abs(Math.log(px / PX_PER_DAY[zoom]));
+    if (distance < bestDistance) {
+      best = zoom;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}
+
 /** Column index of today inside the range, or -1 when today is outside it. */
 export function todayIndex(range: { start: Date; days: number }, today: Date): number {
   const day = daysBetween(range.start, today);

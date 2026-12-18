@@ -40,6 +40,9 @@ export const dataMessages = registerCatalog(
       'Data.Gantt.Keys':
         'Glissez pour déplacer, bords pour redimensionner. Flèches pour déplacer, Maj + flèches pour redimensionner',
       'Data.Gantt.Zoom.Label': 'Échelle',
+      'Data.Gantt.Zoom.In': 'Zoomer',
+      'Data.Gantt.Zoom.Out': 'Dézoomer',
+      'Data.Gantt.Zoom.Fit': 'Tout afficher',
       'Data.Queue.Label': 'File d’attente',
       'Data.Queue.Running.Label': 'En cours',
       'Data.Queue.Waiting.Label': 'En attente',
@@ -133,6 +136,9 @@ export const dataMessages = registerCatalog(
       'Data.Gantt.Keys':
         'Drag to move, drag the edges to resize. Arrows move, Shift + arrows resize',
       'Data.Gantt.Zoom.Label': 'Zoom',
+      'Data.Gantt.Zoom.In': 'Zoom in',
+      'Data.Gantt.Zoom.Out': 'Zoom out',
+      'Data.Gantt.Zoom.Fit': 'Fit all',
       'Data.Queue.Label': 'Queue',
       'Data.Queue.Running.Label': 'Running',
       'Data.Queue.Waiting.Label': 'Waiting',
