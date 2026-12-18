@@ -30,6 +30,8 @@
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
+- The licences table shows what each package does, and each column can be sorted (the sort stays in the link).
+  fr: Le tableau des licences présente ce que fait chaque paquet, et chaque colonne se trie (le tri reste dans le lien).
 - The mouse wheel zooms the graph demo, no Ctrl key needed; Ctrl+wheel and pinch still work.
   fr: La molette de la souris zoome dans la démo de graphe, sans besoin de la touche Ctrl; Ctrl+molette et le pincement fonctionnent toujours.
 
