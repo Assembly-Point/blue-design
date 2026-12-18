@@ -1,6 +1,7 @@
 // biome-ignore-all lint/a11y/noStaticElementInteractions: wires and the canvas take right-click for their menus; their keys live on the pins and ZoomPan
-import { Copy, Plus, Trash2, Unlink } from 'lucide-react';
+
 import { SplitPane } from '@apds/ui';
+import { Copy, Plus, Trash2, Unlink } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
 import {
@@ -32,8 +33,8 @@ import {
   wirePath,
 } from './graphModel';
 import { useResizeObserver } from './hooks';
-import { AddNodePanel, ContextMenu, type MenuItem } from './NodeMenus';
 import { NodeInspector } from './NodeInspector';
+import { AddNodePanel, ContextMenu, type MenuItem } from './NodeMenus';
 import { HEAD_H, KIND_COLOR, Minimap } from './NodeMinimap';
 import { NodeToolbar } from './NodeToolbar';
 import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
@@ -200,7 +201,7 @@ export function NodeEditor({
     : g.nodes;
   const nodeById = (id: string) => (drag ? nodes.find((n) => n.id === id) : byId.get(id));
 
-  const localPos =(cx: number, cy: number): Point => {
+  const localPos = (cx: number, cy: number): Point => {
     const r = ref.current?.getBoundingClientRect();
     return { x: cx - (r?.left ?? 0), y: cy - (r?.top ?? 0) };
   };
