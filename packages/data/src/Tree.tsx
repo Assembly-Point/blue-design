@@ -24,7 +24,7 @@ import {
   LockOpen,
   Search,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useDataT } from './catalog';
 import { IconButton } from './table-parts';
 import {
@@ -42,7 +42,10 @@ export interface TreeProps {
   nodes: TreeNode[];
   onChange: (nodes: TreeNode[]) => void;
   selectedId?: string | null;
-  onSelect?: (id: string) => void;
+  /** Gets the row's click event too, so a caller can read Shift or Ctrl for multi-select. */
+  onSelect?: (id: string, e?: React.MouseEvent) => void;
+  /** When set, double-clicking a row's label edits it inline; the new label is passed here. */
+  onRename?: (id: string, label: string) => void;
   /** outline: indented list, toggles on the right. layers: toggles on the left, guide lines, grip handles. */
   variant?: 'outline' | 'layers';
 }
@@ -54,6 +57,7 @@ export function Tree({
   onChange,
   selectedId = null,
   onSelect,
+  onRename,
   variant = 'outline',
 }: TreeProps) {
   const t = useDataT();
@@ -61,6 +65,8 @@ export function Tree({
     () => new Set(expandableIds(nodes)),
   );
   const [filter, setFilter] = useState('');
+  const [editing, setEditing] = useState<{ id: string; value: string } | null>(null);
+  const editDone = useRef(false);
   const [drag, setDrag] = useState<string | null>(null);
   const [drop, setDrop] = useState<{ id: string; pos: DropPosition } | null>(null);
   const rows = useMemo(() => visibleRows(nodes, expanded, filter), [nodes, expanded, filter]);
@@ -73,6 +79,16 @@ export function Tree({
       if (!n.delete(id)) n.add(id);
       return n;
     });
+
+  /** Ends an inline rename once (Enter, Escape or blur), saving the label only when it changed. */
+  const finishRename = (save: boolean, current: string) => {
+    if (editDone.current || !editing) return;
+    editDone.current = true;
+    const { id, value } = editing;
+    setEditing(null);
+    const next = value.trim();
+    if (save && onRename && next && next !== current) onRename(id, next);
+  };
 
   const onKey = (e: React.KeyboardEvent, index: number) => {
     const row = rows[index];
@@ -206,9 +222,16 @@ export function Tree({
               aria-selected={selected}
               aria-expanded={r.hasChildren ? r.open : undefined}
               tabIndex={selected || (!selectedId && i === 0) ? 0 : -1}
-              draggable={!r.node.locked && !r.inheritedLocked}
+              draggable={!r.node.locked && !r.inheritedLocked && editing?.id !== id}
               onKeyDown={(e) => onKey(e, i)}
-              onClick={() => onSelect?.(id)}
+              onClick={(e) => onSelect?.(id, e)}
+              onDoubleClick={(e) => {
+                // Only the label renames: double-clicking an eye, lock or chevron does not.
+                if (!onRename || !(e.target as HTMLElement).closest('[data-rename-label]')) return;
+                e.stopPropagation();
+                editDone.current = false;
+                setEditing({ id, value: r.node.label });
+              }}
               onDragStart={(e) => {
                 e.dataTransfer.setData('text/plain', id);
                 setDrag(id);
@@ -266,7 +289,36 @@ export function Tree({
               {layers && (
                 <GripVertical className="size-4 shrink-0 cursor-grab text-mute" aria-hidden />
               )}
-              <span className="flex-1 truncate">{r.node.label}</span>
+              {editing?.id === id ? (
+                <input
+                  // biome-ignore lint/a11y/noAutofocus: the field opens because the person asked to rename this row
+                  autoFocus
+                  aria-label={r.node.label}
+                  value={editing.value}
+                  onChange={(e) => setEditing({ id, value: e.target.value })}
+                  onClick={(e) => e.stopPropagation()}
+                  onDoubleClick={(e) => e.stopPropagation()}
+                  onKeyDown={(e) => {
+                    e.stopPropagation();
+                    if (e.key === 'Enter') finishRename(true, r.node.label);
+                    else if (e.key === 'Escape') finishRename(false, r.node.label);
+                  }}
+                  onBlur={() => finishRename(true, r.node.label)}
+                  className="min-w-0 flex-1 bg-transparent text-sm outline-none border-b border-acc"
+                />
+              ) : (
+                <span data-rename-label className="flex min-w-0 flex-1 items-center gap-1.5">
+                  {r.node.icon && (
+                    <span className="inline-flex shrink-0 text-mute" aria-hidden>
+                      {r.node.icon}
+                    </span>
+                  )}
+                  <span className="truncate">{r.node.label}</span>
+                  {r.node.detail && (
+                    <span className="truncate text-xs text-mute">{r.node.detail}</span>
+                  )}
+                </span>
+              )}
               {!layers && toggles(r)}
             </div>
           );
