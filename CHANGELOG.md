@@ -1,5 +1,7 @@
 # Changelog
 
+- Skeleton placeholders for grids of tiles, forms and detail pages are ready for views that load those shapes.
+  fr: Des squelettes de chargement pour les grilles de vignettes, les formulaires et les pages de détail sont disponibles pour les vues qui chargent ces mises en page.
 - The new page picker offers a Card Studio page: a template list, a preview, and width, height, depth and angle fields in millimetres.
   fr: Le choix de nouvelle page propose une page Card Studio : une liste de modèles, un aperçu et des champs de largeur, hauteur, profondeur et angle en millimètres.
 - The volume sliders and mute buttons show a speaker that follows the level, from muted to three sound lines.
