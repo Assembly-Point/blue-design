@@ -10,7 +10,7 @@
 - [x] Add icons to every core `<Button>` found (filter chips first)
 - [x] Add icons to plain `<button>` pickers and dialog actions (radio dot for chosen/not chosen)
 - [x] Wire the check into scripts/check.mjs, add a unit test
-- [ ] RulesPage: its 5 buttons are fixed by the automations-ui branch; run `--update` after that merges
+- [x] RulesPage dialog buttons (automations-ui merged first), baseline refreshed
 
 ## Decisions
 
@@ -32,4 +32,4 @@ Every labelled button now carries an icon. A check keeps new buttons from shippi
 
 ## Retro
 
-Duration: long (context ran out once); Verified how: tsc, vitest on touched packages (693 passed), scripts/check.mjs, Playwright screenshots of the filter chips, Settings > Appearance and the mixer, runtime audit 159 to 102 (rest: Comparisons look-alikes, dot icons drawn in CSS, data cells); Wasted time on: scanner first used the TS parser API that TS 7 lacks; Faster next time: run the runtime audit once at the start; Perfect? no; Follow-up: refresh the baseline after automations-ui merges, native French check.
+Duration: long (context ran out once); Verified how: tsc, vitest on touched packages (693 passed), scripts/check.mjs, Playwright screenshots of the filter chips, Settings > Appearance and the mixer, runtime audit 159 to 102 (rest: Comparisons look-alikes, dot icons drawn in CSS, data cells); Wasted time on: scanner first used the TS parser API that TS 7 lacks; Faster next time: run the runtime audit once at the start; Perfect? no; Follow-up: native French check. Breadcrumbs.tsx stays in the baseline (its button holds a prebuilt `body` with the icon, which the scan cannot see).

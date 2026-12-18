@@ -8,7 +8,7 @@
 import { registry } from '@blue-design/commands';
 import { toasts } from '@blue-design/feedback';
 import { Button, Dialog, EmptyState, Switch } from '@blue-design/ui';
-import { History, ListChecks, Play, Plus, Trash2, Zap } from 'lucide-react';
+import { Check, History, ListChecks, Play, Plus, Trash2, X, Zap } from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';
 import { type AutoLang, t } from './i18n';
 import { type Action, type LogEntry, parseRule, type Rule, type Trigger } from './model';
@@ -300,10 +300,16 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
         title={t('Automations.Rule.New', lang)}
         footer={
           <>
-            <Button variant="ghost" onClick={() => setCreating(false)}>
+            <Button
+              variant="ghost"
+              icon={<X size={14} aria-hidden />}
+              onClick={() => setCreating(false)}
+            >
               {t('Automations.Rule.Cancel', lang)}
             </Button>
-            <Button onClick={create}>{t('Automations.Rule.Save', lang)}</Button>
+            <Button icon={<Check size={14} aria-hidden />} onClick={create}>
+              {t('Automations.Rule.Save', lang)}
+            </Button>
           </>
         }
       >
