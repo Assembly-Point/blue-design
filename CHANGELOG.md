@@ -1,5 +1,8 @@
 # Changelog
 
+- The selection box in the builder follows its block when the content above it or inside it changes size, so it no longer sits on empty space.
+  fr: Le cadre de sélection du constructeur suit son bloc quand le contenu au-dessus ou à l’intérieur change de taille, au lieu de rester sur un espace vide.
+
 - On a laptop or desktop the graph canvas fills the height left under the toolbar, with the dock under it (at least 480 px); phones keep their size.
   fr: Sur ordinateur, le canevas du graphe remplit la hauteur restante sous la barre d’outils, avec le panneau du bas dessous (480 px minimum); les téléphones gardent leur taille.
 
