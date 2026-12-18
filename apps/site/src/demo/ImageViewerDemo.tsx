@@ -13,7 +13,13 @@ import { useState } from 'react';
 import { L } from '../farm/domain';
 import { Ds } from '../farm/xray';
 import { PHOTOS, photoUrl } from './farmPhotos';
+import { type DemoBox, type DemoLayerId, PHOTO_BOXES } from './imageViewerBoxes';
 import { usePlayMediaT } from './playMedia.i18n';
+
+/** The boxes of one layer on one photo: each photo carries only the objects it really shows. */
+function boxesOn(photoId: string | undefined, layer: DemoLayerId): DemoBox[] {
+  return (photoId && PHOTO_BOXES[photoId]?.[layer]) || [];
+}
 
 /** Viewer with the eight harvest photos and three detection layers, to check the toolbar and the toggles. */
 export function ImageViewerDemo() {
@@ -42,29 +48,19 @@ export function ImageViewerDemo() {
               id: 'berries',
               label: t('Play.Viewer.Layer.Berries'),
               count: 112,
-              boxes: [
-                { x: 0.21, y: 0.46, w: 0.16, h: 0.2 },
-                { x: 0.31, y: 0.43, w: 0.11, h: 0.15 },
-                { x: 0.4, y: 0.53, w: 0.18, h: 0.24 },
-                { x: 0.52, y: 0.64, w: 0.13, h: 0.17 },
-                { x: 0.12, y: 0.72, w: 0.13, h: 0.17 },
-                { x: 0.34, y: 0.68, w: 0.14, h: 0.19 },
-              ],
+              boxes: boxesOn(current?.id, 'berries'),
             },
             {
               id: 'bees',
               label: t('Play.Viewer.Layer.Bees'),
               count: 2,
-              boxes: [{ x: 0.7, y: 0.12, w: 0.14, h: 0.1 }],
+              boxes: boxesOn(current?.id, 'bees'),
             },
             {
               id: 'spots',
               label: t('Play.Viewer.Layer.Spots'),
               count: 6,
-              boxes: [
-                { x: 0.02, y: 0.8, w: 0.2, h: 0.12 },
-                { x: 0.8, y: 0.7, w: 0.16, h: 0.14 },
-              ],
+              boxes: boxesOn(current?.id, 'spots'),
             },
           ]}
         />
