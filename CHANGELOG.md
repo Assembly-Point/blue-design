@@ -7,6 +7,9 @@
   fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
 ## 2026-12-18
 
+- Multi-line text fields get the same single focus ring as other fields, and in economy mode every field keeps a visible keyboard focus outline.
+  fr: Les champs de texte à plusieurs lignes ont le même contour de focus unique que les autres champs, et en mode économie chaque champ garde un contour de focus visible au clavier.
+
 - On phones, the queue titles wrap instead of being cut off, the background job stats sit in a compact 2-column grid, and the grouped table scrolls sideways with its first column pinned so every column is reachable.
   fr: Sur téléphone, les titres de la file d’attente passent à la ligne au lieu d’être coupés, les statistiques des tâches en arrière-plan restent en grille compacte, et le tableau regroupé défile latéralement avec sa première colonne fixée pour atteindre toutes les colonnes.
 

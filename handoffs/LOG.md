@@ -56,3 +56,4 @@
 2026-12-18 impl-68: tests for packages/commands domActions and useHistory, commands functions coverage 52.75 to 59.13 so the CI gate passes again; packages/commands/src/domActions.test.tsx, packages/commands/src/useHistory.test.tsx, handoffs/LOG.md
 2026-12-18 claude: fixed the 7 Biome lint warnings that failed CI lint on main (noUnusedVariables, noNonNullAssertion, useDomNodeTextContent); packages/data/src/demos/componentDemos.tsx, packages/systems/src/assistant/composerKeys.test.ts, scripts/shot.mjs, handoffs/LOG.md
 2026-12-18 claude: Bleuet revamp (menu, farm pages, 3D berries, pie tables, docs), see handoffs/2026-12-18-0446-claude-bleuet-revamp.md
+  2026-12-18 claude: Textarea double focus ring fixed; economy mode (no box-shadow) now draws an accent outline on .blue-design-field so Input/Textarea keep keyboard focus: packages/ui/src/Textarea.tsx, effects.css, CHANGELOG.md
