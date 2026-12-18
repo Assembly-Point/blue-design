@@ -86,9 +86,46 @@ export function codeHostingTemplate(t: Translate): Project {
     repo('notes-cours', t, 'Builder.Templates.CodeHosting.Repo.Three.Note'),
   ]);
 
+  /** Folder and file names are data, so they are not translated; the labels around them are. */
+  const files = box(
+    { as: 'section', padding: 12, radius: 10, background: 'panel', border: true, width: '280px' },
+    [
+      stack({ direction: 'column', gap: 6 }, [
+        text(t, 'Builder.Templates.CodeHosting.Files.Title', {
+          as: 'h3',
+          size: 'md',
+          weight: '600',
+        }),
+        ...['src/', 'public/', 'docs/', 'package.json', 'README.md'].map((name) =>
+          makeNode('text', { text: name, as: 'span', size: 'sm', tone: 'mute' }),
+        ),
+      ]),
+    ],
+  );
+
+  const readme = box(
+    { as: 'article', padding: 16, radius: 10, background: 'panel', border: true },
+    [
+      stack({ direction: 'column', gap: 8 }, [
+        text(t, 'Builder.Templates.CodeHosting.Readme.Title', {
+          as: 'h3',
+          size: 'md',
+          weight: '600',
+        }),
+        text(t, 'Builder.Templates.CodeHosting.Readme.Body', { as: 'p', size: 'sm' }),
+      ]),
+    ],
+  );
+
+  const overview = stack({ direction: 'row', align: 'flex-start', gap: 16, wrap: true }, [
+    files,
+    readme,
+  ]);
+
   const body = stack({ direction: 'column', gap: 16, padding: 24 }, [
     tabs,
     list,
+    overview,
     text(t, 'Builder.Templates.CodeHosting.Footer', { as: 'p', size: 'sm', tone: 'mute' }),
   ]);
 

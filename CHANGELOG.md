@@ -2,12 +2,17 @@
 
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
+- The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
+  fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.
 
 - The new page picker offers a chess page: an 8 by 8 board, game tabs and a side panel.
   fr: Le choix de nouvelle page propose une page d’échecs : un plateau 8 × 8, des onglets de partie et un panneau latéral.
 
 - Pages that load data show a skeleton of their layout instead of a plain "Loading" line, and a refresh keeps the content on screen (dimmed, with the same rows). The motion stops for reduced motion.
   fr: Les pages qui chargent des données affichent un squelette de leur mise en page au lieu d’une simple ligne « Chargement », et un rafraîchissement garde le contenu à l’écran (légèrement estompé). L’animation s’arrête si le mouvement réduit est activé.
+- Timeline charts can show an occupancy strip above the rows: how many tasks run on each day, with the peak and its day on hover and for screen readers.
+  fr: Les échéanciers peuvent afficher une bande d’occupation au-dessus des lignes : le nombre de tâches en cours chaque jour, avec le pic et son jour au survol et pour les lecteurs d’écran.
+
 - Appearance has two new choices, Animations (follow the system or reduced) and Density (comfortable or compact). Both are remembered on this device.
   fr: L’apparence propose deux nouveaux choix, Animations (selon le système ou réduites) et Densité (confortable ou compacte). Ils sont gardés sur cet appareil.
 
@@ -41,6 +46,8 @@
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
+- Builder: Shift-click or Ctrl-click adds blocks to a selection, Ctrl+A selects all, and Delete, arrow keys, Ctrl+D and dragging act on the whole group. The layers panel shows each block's kind as an icon, and double-click renames a layer.
+  fr: Dans le Constructeur, Maj-clic ou Ctrl-clic ajoute des blocs à la sélection, Ctrl+A sélectionne tout, et Supprimer, les flèches, Ctrl+D et le glissement agissent sur tout le groupe. Le panneau des calques montre le type de chaque bloc par une icône, et un double-clic renomme un calque.
 - The licences table shows what each package does, and each column can be sorted (the sort stays in the link).
   fr: Le tableau des licences présente ce que fait chaque paquet, et chaque colonne se trie (le tri reste dans le lien).
 - The mouse wheel zooms the graph demo, no Ctrl key needed; Ctrl+wheel and pinch still work.
