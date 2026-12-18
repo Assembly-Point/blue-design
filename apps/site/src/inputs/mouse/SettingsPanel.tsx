@@ -24,6 +24,36 @@ import {
 /** Colours offered next to "text colour": bright on dark, still readable on light. */
 export const SWATCHES = ['#e8590c', '#f08c00', '#2f9e44', '#1c7ed6', '#7048e8', '#d6336c'] as const;
 
+const SMOOTH_KEYS = {
+  off: 'Mouse.Smooth.Off',
+  ema: 'Mouse.Smooth.Ema',
+  average: 'Mouse.Smooth.Average',
+  oneEuro: 'Mouse.Smooth.OneEuro',
+  string: 'Mouse.Smooth.String',
+} as const;
+const INTERP_KEYS = {
+  off: 'Mouse.Interp.Off',
+  linear: 'Mouse.Interp.Linear',
+  quadratic: 'Mouse.Interp.Quadratic',
+  catmull: 'Mouse.Interp.Catmull',
+} as const;
+const PREDICT_KEYS = {
+  off: 'Mouse.Predict.Off',
+  velocity: 'Mouse.Predict.Velocity',
+  acceleration: 'Mouse.Predict.Acceleration',
+  native: 'Mouse.Predict.Native',
+} as const;
+const WIDTH_KEYS = {
+  fixed: 'Mouse.WidthBy.Fixed',
+  pressure: 'Mouse.WidthBy.Pressure',
+  speed: 'Mouse.WidthBy.Speed',
+} as const;
+const PRESET_KEYS = {
+  raw: 'Mouse.Preset.Raw',
+  smooth: 'Mouse.Preset.Smooth',
+  ink: 'Mouse.Preset.Ink',
+} as const;
+
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <details open className="group rounded-blue-design-sm border border-line bg-panel">
@@ -81,7 +111,7 @@ export const SettingsPanel = memo(function SettingsPanel({
   onPreset,
   onReset,
 }: Props) {
-  const t = useMouseT();
+  const m = useMouseT();
   const colorId = useId();
   const opt = <T extends string>(ids: readonly T[], key: (id: T) => string) =>
     ids.map((id) => ({ id, label: key(id) }));
@@ -89,11 +119,11 @@ export const SettingsPanel = memo(function SettingsPanel({
   const pct = (v: number) => `${Math.round(v * 100)} %`;
 
   return (
-    <div role="group" aria-label={t('Mouse.Settings.Label')} className="flex flex-col gap-3">
+    <div role="group" aria-label={m('Mouse.Settings.Label')} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         {PRESET_IDS.map((id) => (
           <Button key={id} variant="secondary" onClick={() => onPreset(id)}>
-            {t(`Mouse.Preset.${id === 'raw' ? 'Raw' : id === 'smooth' ? 'Smooth' : 'Ink'}`)}
+            {m(PRESET_KEYS[id])}
           </Button>
         ))}
         <Button
@@ -101,14 +131,14 @@ export const SettingsPanel = memo(function SettingsPanel({
           icon={<RotateCcw className="size-4" aria-hidden />}
           onClick={onReset}
         >
-          {t('Mouse.Reset.Action')}
+          {m('Mouse.Reset.Action')}
         </Button>
       </div>
 
-      <Group title={t('Mouse.Group.Brush')}>
+      <Group title={m('Mouse.Group.Brush')}>
         <div className="flex flex-col gap-1">
           <span id={colorId} className="text-sm font-medium">
-            {t('Mouse.Color')}
+            {m('Mouse.Color')}
           </span>
           <div role="radiogroup" aria-labelledby={colorId} className="flex flex-wrap gap-2">
             {(['auto', ...SWATCHES] as const).map((c) => (
@@ -117,8 +147,8 @@ export const SettingsPanel = memo(function SettingsPanel({
                 type="button"
                 role="radio"
                 aria-checked={s.color === c}
-                aria-label={c === 'auto' ? t('Mouse.Color.Auto') : c}
-                title={c === 'auto' ? t('Mouse.Color.Auto') : c}
+                aria-label={c === 'auto' ? m('Mouse.Color.Auto') : c}
+                title={c === 'auto' ? m('Mouse.Color.Auto') : c}
                 onClick={() => onChange({ color: c })}
                 className="size-8 cursor-pointer rounded-full border-2 border-line aria-checked:border-accent-solid aria-checked:ring-2 aria-checked:ring-accent-solid/40"
                 style={{ background: c === 'auto' ? 'currentColor' : c }}
@@ -127,7 +157,7 @@ export const SettingsPanel = memo(function SettingsPanel({
           </div>
         </div>
         <Slider
-          label={t('Mouse.Size')}
+          label={m('Mouse.Size')}
           min={RANGES.size[0]}
           max={RANGES.size[1]}
           value={s.size}
@@ -135,7 +165,7 @@ export const SettingsPanel = memo(function SettingsPanel({
           onChange={(size) => onChange({ size })}
         />
         <Slider
-          label={t('Mouse.Opacity')}
+          label={m('Mouse.Opacity')}
           min={RANGES.opacity[0]}
           max={RANGES.opacity[1]}
           step={0.05}
@@ -144,16 +174,14 @@ export const SettingsPanel = memo(function SettingsPanel({
           onChange={(opacity) => onChange({ opacity })}
         />
         <Choice
-          label={t('Mouse.WidthBy')}
+          label={m('Mouse.WidthBy')}
           value={s.widthBy}
-          options={opt(WIDTH_KINDS, (k) =>
-            t(`Mouse.WidthBy.${k === 'fixed' ? 'Fixed' : k === 'pressure' ? 'Pressure' : 'Speed'}`),
-          )}
+          options={opt(WIDTH_KINDS, (k) => m(WIDTH_KEYS[k]))}
           onChange={(widthBy) => onChange({ widthBy })}
         />
         {s.widthBy !== 'fixed' && (
           <Slider
-            label={t('Mouse.WidthMin')}
+            label={m('Mouse.WidthMin')}
             min={RANGES.widthMin[0]}
             max={RANGES.widthMin[1]}
             step={0.05}
@@ -164,20 +192,16 @@ export const SettingsPanel = memo(function SettingsPanel({
         )}
       </Group>
 
-      <Group title={t('Mouse.Group.Smoothing')}>
+      <Group title={m('Mouse.Group.Smoothing')}>
         <Choice
-          label={t('Mouse.Smooth.Kind')}
+          label={m('Mouse.Smooth.Kind')}
           value={s.smooth}
-          options={opt(SMOOTH_KINDS, (k) =>
-            t(
-              `Mouse.Smooth.${{ off: 'Off', ema: 'Ema', average: 'Average', oneEuro: 'OneEuro', string: 'String' }[k]}`,
-            ),
-          )}
+          options={opt(SMOOTH_KINDS, (k) => m(SMOOTH_KEYS[k]))}
           onChange={(smooth) => onChange({ smooth })}
         />
         {(s.smooth === 'ema' || s.smooth === 'average' || s.smooth === 'string') && (
           <Slider
-            label={t('Mouse.Smooth.Amount')}
+            label={m('Mouse.Smooth.Amount')}
             min={0}
             max={1}
             step={0.05}
@@ -189,7 +213,7 @@ export const SettingsPanel = memo(function SettingsPanel({
         {s.smooth === 'oneEuro' && (
           <>
             <Slider
-              label={t('Mouse.Smooth.MinCutoff')}
+              label={m('Mouse.Smooth.MinCutoff')}
               min={RANGES.minCutoff[0]}
               max={RANGES.minCutoff[1]}
               step={0.05}
@@ -198,7 +222,7 @@ export const SettingsPanel = memo(function SettingsPanel({
               onChange={(minCutoff) => onChange({ minCutoff })}
             />
             <Slider
-              label={t('Mouse.Smooth.Beta')}
+              label={m('Mouse.Smooth.Beta')}
               min={RANGES.beta[0]}
               max={RANGES.beta[1]}
               step={0.001}
@@ -210,20 +234,16 @@ export const SettingsPanel = memo(function SettingsPanel({
         )}
       </Group>
 
-      <Group title={t('Mouse.Group.Interpolation')}>
+      <Group title={m('Mouse.Group.Interpolation')}>
         <Choice
-          label={t('Mouse.Interp.Kind')}
+          label={m('Mouse.Interp.Kind')}
           value={s.interp}
-          options={opt(INTERP_KINDS, (k) =>
-            t(
-              `Mouse.Interp.${{ off: 'Off', linear: 'Linear', quadratic: 'Quadratic', catmull: 'Catmull' }[k]}`,
-            ),
-          )}
+          options={opt(INTERP_KINDS, (k) => m(INTERP_KEYS[k]))}
           onChange={(interp) => onChange({ interp })}
         />
         {s.interp !== 'off' && (
           <Slider
-            label={t('Mouse.Interp.Spacing')}
+            label={m('Mouse.Interp.Spacing')}
             min={RANGES.spacing[0]}
             max={RANGES.spacing[1]}
             step={0.5}
@@ -234,21 +254,17 @@ export const SettingsPanel = memo(function SettingsPanel({
         )}
       </Group>
 
-      <Group title={t('Mouse.Group.Prediction')}>
+      <Group title={m('Mouse.Group.Prediction')}>
         <Choice
-          label={t('Mouse.Predict.Kind')}
+          label={m('Mouse.Predict.Kind')}
           value={s.predict}
-          options={opt(PREDICT_KINDS, (k) =>
-            t(
-              `Mouse.Predict.${{ off: 'Off', velocity: 'Velocity', acceleration: 'Acceleration', native: 'Native' }[k]}`,
-            ),
-          )}
+          options={opt(PREDICT_KINDS, (k) => m(PREDICT_KEYS[k]))}
           onChange={(predict) => onChange({ predict })}
         />
         {(s.predict === 'velocity' || s.predict === 'acceleration') && (
           <>
             <Slider
-              label={t('Mouse.Predict.Lookahead')}
+              label={m('Mouse.Predict.Lookahead')}
               min={RANGES.lookahead[0]}
               max={RANGES.lookahead[1]}
               step={4}
@@ -257,7 +273,7 @@ export const SettingsPanel = memo(function SettingsPanel({
               onChange={(lookahead) => onChange({ lookahead })}
             />
             <Slider
-              label={t('Mouse.Predict.Damping')}
+              label={m('Mouse.Predict.Damping')}
               min={0}
               max={1}
               step={0.05}
@@ -269,29 +285,29 @@ export const SettingsPanel = memo(function SettingsPanel({
         )}
       </Group>
 
-      <Group title={t('Mouse.Group.Capture')}>
+      <Group title={m('Mouse.Group.Capture')}>
         <Checkbox
-          label={t('Mouse.Capture.Coalesced')}
+          label={m('Mouse.Capture.Coalesced')}
           checked={s.coalesced}
-          onChange={(e) => onChange({ coalesced: e.target.checked })}
+          onChange={(v) => onChange({ coalesced: v })}
         />
       </Group>
 
-      <Group title={t('Mouse.Group.Overlays')}>
+      <Group title={m('Mouse.Group.Overlays')}>
         <Checkbox
-          label={t('Mouse.Overlay.Raw')}
+          label={m('Mouse.Overlay.Raw')}
           checked={s.showRaw}
-          onChange={(e) => onChange({ showRaw: e.target.checked })}
+          onChange={(v) => onChange({ showRaw: v })}
         />
         <Checkbox
-          label={t('Mouse.Overlay.Control')}
+          label={m('Mouse.Overlay.Control')}
           checked={s.showControl}
-          onChange={(e) => onChange({ showControl: e.target.checked })}
+          onChange={(v) => onChange({ showControl: v })}
         />
         <Checkbox
-          label={t('Mouse.Overlay.Prediction')}
+          label={m('Mouse.Overlay.Prediction')}
           checked={s.showPrediction}
-          onChange={(e) => onChange({ showPrediction: e.target.checked })}
+          onChange={(v) => onChange({ showPrediction: v })}
         />
       </Group>
     </div>

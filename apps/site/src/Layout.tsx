@@ -29,6 +29,7 @@ import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
 import { NAV, navLabel, navTree } from './nav';
 import { OnboardingGate } from './Onboarding';
+import { SiteContextMenu } from './SiteContextMenu';
 
 /** Pages on the phone bottom bar; the others wait in the More sheet. */
 const MOBILE_PINNED = ['/elements', '/components', '/roadmap', '/wiki'];
@@ -290,6 +291,7 @@ export function Layout() {
         onSelect={(id) => void navigate({ to: id })}
         maxBar={4}
       />
+      <SiteContextMenu />
       <PaletteHost
         items={commands}
         placeholder={t('Site.Search.Placeholder')}

@@ -12,3 +12,4 @@
 - git: repo had pull.ff=only, so GitHub Desktop pull failed on diverged main; removed it, pull.rebase=false (merge). If it returns: git config --unset-all pull.ff
 - 2026-12-18 claude: run `npm ci` first in a fresh cloud session; `npx biome` before it fetches a wrong package.
 - 2026-12-18 claude: before writing a parser or test for a file format, read two real files and the template first (I saw `Perfect? no;` and still wrote the test with a colon). Edit with Edit/Write, never python or heredocs (AGENTS.md section 9).
+- 2026-12-18 claude: a menu hidden with `visibility:hidden` until positioned cannot take focus, so autofocus on mount silently fails in a real browser (jsdom hides this); use opacity 0. Seed localStorage `apds.onboarding.v1` = {"done":true} before screenshots of any page.

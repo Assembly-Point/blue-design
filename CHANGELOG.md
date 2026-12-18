@@ -1,5 +1,12 @@
 # Changelog
 
+- Mouse page: press and drag to draw, with smoothing (exponential, moving average, 1 Euro, lazy string), interpolation (linear, quadratic, Catmull-Rom), prediction (velocity, acceleration, browser), width by pressure or speed, an eraser, undo and redo, PNG export, live speed, event rate and line lag, and every setting saved on your device.
+  fr: Page Souris : appuyez et glissez pour dessiner, avec lissage (exponentiel, moyenne glissante, filtre 1 euro, corde paresseuse), interpolation (linéaire, quadratique, Catmull-Rom), prédiction (vitesse, accélération, navigateur), largeur selon la pression ou la vitesse, gomme, annuler et rétablir, export PNG, vitesse, cadence d’événements et retard du trait en direct, et tous les réglages gardés sur votre appareil.
+- Right-click opens a Blue Design menu everywhere: on a link, an image, a text field, selected text or the page itself (back, forward, reload, search, go to, theme, language). Shift + right-click keeps the browser menu.
+  fr: Le clic droit ouvre un menu Blue Design partout : sur un lien, une image, un champ de texte, du texte sélectionné ou la page elle-même (précédent, suivant, actualiser, recherche, aller à, thème, langue). Maj + clic droit garde le menu du navigateur.
+- Context menus now take keyboard focus when they open, so arrows and Escape work right away.
+  fr: Les menus contextuels prennent le focus clavier à l’ouverture : les flèches et Échap fonctionnent tout de suite.
+
 - The new page picker offers a Card Studio page: a template list, a preview, and width, height, depth and angle fields in millimetres.
   fr: Le choix de nouvelle page propose une page Card Studio : une liste de modèles, un aperçu et des champs de largeur, hauteur, profondeur et angle en millimètres.
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.

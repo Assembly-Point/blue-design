@@ -34,7 +34,8 @@ export const inputsMessages = registerCatalog(
       'Inputs.Keyboard.Space': 'Espace',
       'Inputs.Mouse.Title': 'Souris et pavé tactile',
       'Inputs.Mouse.Short': 'Position, clics et défilement.',
-      'Inputs.Mouse.Lead': 'Bougez, cliquez et faites défiler dans la zone.',
+      'Inputs.Mouse.Lead':
+        'Appuyez et glissez pour dessiner. Réglez le lissage, l’interpolation et la prédiction, puis comparez.',
       'Inputs.Mouse.Area': 'Zone de test',
       'Inputs.Mouse.Position': 'Position',
       'Inputs.Mouse.Buttons': 'Boutons',
@@ -119,7 +120,8 @@ export const inputsMessages = registerCatalog(
       'Inputs.Keyboard.Space': 'Space',
       'Inputs.Mouse.Title': 'Mouse and trackpad',
       'Inputs.Mouse.Short': 'Position, clicks and scrolling.',
-      'Inputs.Mouse.Lead': 'Move, click and scroll inside the area.',
+      'Inputs.Mouse.Lead':
+        'Press and drag to draw. Tune smoothing, interpolation and prediction, then compare.',
       'Inputs.Mouse.Area': 'Test area',
       'Inputs.Mouse.Position': 'Position',
       'Inputs.Mouse.Buttons': 'Buttons',

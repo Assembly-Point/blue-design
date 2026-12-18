@@ -94,7 +94,9 @@ function FloatingInner({ items, x, y, onClose, opener, title }: ContextMenuProps
         left: pos.x,
         top: pos.y,
         zIndex: 2000,
-        visibility: pos.ready ? 'visible' : 'hidden',
+        // Not visibility:hidden: a browser will not focus a hidden element, and the menu focuses its first row on mount.
+        opacity: pos.ready ? 1 : 0,
+        pointerEvents: pos.ready ? undefined : 'none',
       }}
     >
       <MenuList items={items} onClose={onClose} label={title} />

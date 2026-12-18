@@ -263,7 +263,11 @@ export const DrawCanvas = forwardRef<DrawHandle, Props>(function DrawCanvas(
 
   const onDown = (e: RPointerEvent<HTMLDivElement>) => {
     const eraserEnd = e.pointerType === 'pen' && (e.buttons & 32) === 32;
-    if (e.button !== 0 && !eraserEnd) return; // the right button opens the menu, the middle one does nothing
+    info.current = { buttons: e.buttons, type: e.pointerType };
+    if (e.button !== 0 && !eraserEnd) {
+      schedule();
+      return;
+    } // the right button opens the menu, the middle one does nothing
     e.currentTarget.setPointerCapture(e.pointerId);
     e.currentTarget.focus({ preventScroll: true });
     const s = eraserEnd ? { ...cfg.current, tool: 'eraser' as const } : cfg.current;

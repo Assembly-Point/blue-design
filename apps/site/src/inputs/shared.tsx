@@ -16,14 +16,17 @@ export function InputsPage({
   title,
   lead,
   children,
+  wide,
 }: {
   title: string;
   lead: string;
   children: ReactNode;
+  /** A page with a side panel needs more than the reading width. */
+  wide?: boolean;
 }) {
   const t = useInputsT();
   return (
-    <div className="flex max-w-4xl flex-col gap-5">
+    <div className={`flex flex-col gap-5 ${wide ? 'max-w-6xl' : 'max-w-4xl'}`}>
       <Link
         to="/demo/inputs"
         className="inline-flex w-fit items-center gap-1.5 text-sm text-mute hover:underline"
