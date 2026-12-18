@@ -1,5 +1,8 @@
 # Changelog
 
+- Data lists have a "needs attention" view: rows grouped under one heading with a count and a group action, select-all, shift-click range selection, and a bulk action bar.
+  fr: Les listes de données ont une vue « À traiter » : des lignes regroupées sous un titre avec un compte et une action de groupe, tout sélectionner, sélection par plage avec Maj-clic et une barre d'actions groupées.
+
 - Keyboard focus shows a clear accent outline on every control, including in economy mode.
   fr: Le focus au clavier affiche maintenant un contour d'accent net sur chaque contrôle, même en mode économie.
 - On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.

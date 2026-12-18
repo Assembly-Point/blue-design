@@ -79,6 +79,7 @@ export {
 } from './queue-model';
 export { SheetTable } from './SheetTable';
 export { Tree, type TreeProps } from './Tree';
+export { groupRows, type TriageAction, TriageList, type TriageListProps } from './TriageList';
 export * from './table-model';
 export { SortHeader } from './table-parts';
 export * from './tree-model';

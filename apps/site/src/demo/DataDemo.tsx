@@ -12,8 +12,10 @@ import {
   MindMap,
   Queue,
   type QueueItem,
+  TriageList,
 } from '@apds/data';
 import { useLocale } from '@apds/i18n';
+import { RotateCcw, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -23,6 +25,12 @@ const DOC_KEY = 'apds:demo:document';
 registerKey({ key: DOC_KEY, version: 1, label: 'Demo documents', fallback: null, format: 'json' });
 
 const base = import.meta.env.BASE_URL;
+
+interface TriageJob {
+  id: string;
+  cause: 'timeout' | 'quota';
+  title: string;
+}
 
 interface PhotoRow {
   id: string;
@@ -53,6 +61,18 @@ const TASK_OWNERS = ['Alex', 'Sam', 'Noor', 'Wren'];
 export function DataDemo() {
   const t = useDemosT();
   const { locale } = useLocale();
+
+  const [resolved, setResolved] = useState<string[]>([]);
+  const triageJobs = useMemo<TriageJob[]>(
+    () => [
+      { id: 'export', cause: 'timeout', title: t('Demo.Data.Triage.Job.Export') },
+      { id: 'sync', cause: 'timeout', title: t('Demo.Data.Triage.Job.Sync') },
+      { id: 'render', cause: 'quota', title: t('Demo.Data.Triage.Job.Render') },
+      { id: 'backup', cause: 'quota', title: t('Demo.Data.Triage.Job.Backup') },
+    ],
+    [t],
+  );
+  const resolve = (rows: TriageJob[]) => setResolved((prev) => [...prev, ...rows.map((r) => r.id)]);
 
   const tasks = useMemo(
     () => [
@@ -334,6 +354,39 @@ export function DataDemo() {
               ? { tone: 'ok', label: t('Demo.Data.Photos.Status.Done') }
               : { tone: 'warn', label: t('Demo.Data.Photos.Status.Busy') }
           }
+        />
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Triage.Title')}</h2>
+        <TriageList<TriageJob>
+          id="demo-triage"
+          rows={triageJobs.filter((j) => !resolved.includes(j.id))}
+          rowId={(j) => j.id}
+          groupOf={(j) => j.cause}
+          groupLabel={(k) =>
+            k === 'quota' ? t('Demo.Data.Triage.Group.Quota') : t('Demo.Data.Triage.Group.Timeout')
+          }
+          title={(j) => j.title}
+          bulkActions={[
+            {
+              id: 'retry',
+              label: t('Demo.Data.Triage.Retry.Action'),
+              icon: <RotateCcw className="size-4" aria-hidden />,
+              onRun: resolve,
+            },
+            {
+              id: 'cancel',
+              label: t('Demo.Data.Triage.Cancel.Action'),
+              icon: <X className="size-4" aria-hidden />,
+              onRun: resolve,
+            },
+          ]}
+          groupAction={{
+            id: 'retry-group',
+            label: t('Demo.Data.Triage.RetryGroup.Action'),
+            icon: <RotateCcw className="size-4" aria-hidden />,
+            onRun: resolve,
+          }}
         />
       </section>
       <Documents
