@@ -46,3 +46,4 @@
   2026-12-18 claude: buttons left-align icon and label (justify-start with a label, centred when icon-only) so the icon does not move when the label changes: packages/ui/src/Button.tsx, CHANGELOG.md
   2026-12-18 claude: Input focus showed two rings (global accent outline on the inner input poking past the box plus the pearl halo); inner input is now blue-design-bare: packages/ui/src/Input.tsx, CHANGELOG.md
   2026-12-18 claude: feedback and shell Btn (Copy for AI, Copied) shrank on label change; now use useButtonLabelFit (exported from ui) and left-align: packages/feedback/src/ui.tsx, packages/shell/src/parts.tsx, shell.css, packages/ui/src/index.ts, CHANGELOG.md
+- 2026-12-18 claude: fix: rename volumeIcon.ts to volumeLevel.ts (case clash broke Deploy on the Windows runner after #134); packages/ui/src/volumeLevel.ts, index.ts, VolumeIcon.tsx

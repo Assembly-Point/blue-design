@@ -83,7 +83,8 @@ export function Button({
         onClick?.(e);
       }}
       className={cn(
-        'relative inline-flex items-center gap-2 rounded-blue-design-sm border px-3 py-1.5 text-sm font-medium',
+        // whitespace-nowrap: a label takes more width before it ever takes a second line.
+        'relative inline-flex items-center gap-2 rounded-blue-design-sm border px-3 py-1.5 text-sm font-medium whitespace-nowrap',
         // Icon and label start at the left edge: when the label changes (Send, then Sending) or the
         // width is locked to the longest label, the icon stays put. Icon-only buttons stay centred.
         hasLabel ? 'justify-start text-left' : 'justify-center',
@@ -104,11 +105,7 @@ export function Button({
       ) : (
         icon
       )}
-      {hasLabel && (
-        <span ref={labelRef} className="min-w-0">
-          {children}
-        </span>
-      )}
+      {hasLabel && <span ref={labelRef}>{children}</span>}
     </button>
   );
 }

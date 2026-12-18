@@ -4,8 +4,8 @@
  * Where it lives: packages/ui, next to Skeleton.tsx. A view picks the preset that matches what it
  * is about to show, so the loading state has the same layout as the content and nothing jumps.
  *
- * What it gives you: SkeletonText, SkeletonAvatar, SkeletonCard, SkeletonList, SkeletonTable and
- * SkeletonPage. Each group presets wrap their blocks in Skeleton.Group and are read once by screen
+ * What it gives you: SkeletonText, SkeletonAvatar, SkeletonCard, SkeletonList, SkeletonTable,
+ * SkeletonPage, SkeletonGrid, SkeletonForm and SkeletonDetail. Each group presets wrap their blocks in Skeleton.Group and are read once by screen
  * readers under `label` (defaults to "Loading content" in the page language).
  *
  * Worth knowing: the presets only draw shapes. The real content replaces them when data arrives;
@@ -170,6 +170,92 @@ export function SkeletonPage({ blocks = 3, label, className }: SkeletonPageProps
       {Array.from({ length: blocks }, (_, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: static decorative list
         <CardBlocks key={i} />
+      ))}
+    </Skeleton.Group>
+  );
+}
+
+export interface SkeletonGridProps {
+  /** Number of tiles. */
+  tiles?: number;
+  label?: string;
+  className?: string;
+}
+
+/** A grid of picture tiles, the shape of a gallery or a set of project cards. */
+export function SkeletonGrid({ tiles = 6, label, className }: SkeletonGridProps) {
+  const name = useLabel(label);
+  return (
+    <Skeleton.Group
+      label={name}
+      className={cn('grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-3', className)}
+    >
+      {Array.from({ length: tiles }, (_, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: static decorative grid
+        <div key={i} data-skeleton="tile" className="flex flex-col gap-2">
+          <Skeleton height="auto" className="aspect-[8/5]" />
+          <Skeleton height="0.875rem" width="75%" />
+          <Skeleton height="0.75rem" width="45%" />
+        </div>
+      ))}
+    </Skeleton.Group>
+  );
+}
+
+export interface SkeletonFormProps {
+  /** Number of labelled fields above the buttons. */
+  fields?: number;
+  label?: string;
+  className?: string;
+}
+
+/** A form: labelled fields and a row of buttons. */
+export function SkeletonForm({ fields = 3, label, className }: SkeletonFormProps) {
+  const name = useLabel(label);
+  return (
+    <Skeleton.Group label={name} className={cn('gap-5', className)}>
+      {Array.from({ length: fields }, (_, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: static decorative list
+        <div key={i} data-skeleton="field" className="flex flex-col gap-2">
+          <Skeleton height="0.75rem" width="25%" />
+          <Skeleton height="2.5rem" />
+        </div>
+      ))}
+      <div className="flex gap-2">
+        <Skeleton height="2.5rem" width="7rem" />
+        <Skeleton height="2.5rem" width="5rem" />
+      </div>
+    </Skeleton.Group>
+  );
+}
+
+export interface SkeletonDetailProps {
+  label?: string;
+  className?: string;
+}
+
+/** A detail page: a large picture with a title and actions, then two sections of text. */
+export function SkeletonDetail({ label, className }: SkeletonDetailProps) {
+  const name = useLabel(label);
+  return (
+    <Skeleton.Group label={name} className={cn('gap-6', className)}>
+      <div className="flex items-center gap-4">
+        <Skeleton width="6rem" height="6rem" className="shrink-0 rounded-blue-design" />
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <Skeleton height="1.5rem" width="55%" />
+          <Skeleton height="0.875rem" width="35%" />
+        </div>
+      </div>
+      <div className="flex gap-2">
+        <Skeleton height="2.25rem" width="7rem" />
+        <Skeleton height="2.25rem" width="5rem" />
+      </div>
+      {['first', 'second'].map((section) => (
+        <div key={section} className="flex flex-col gap-2 border-t border-line pt-4">
+          <Skeleton height="1rem" width="30%" />
+          <Skeleton height="0.875rem" />
+          <Skeleton height="0.875rem" width="85%" />
+        </div>
       ))}
     </Skeleton.Group>
   );
