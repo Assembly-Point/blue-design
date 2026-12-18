@@ -44,3 +44,4 @@
   2026-12-18 claude: phone footer links (status, commit) had text at the top of their 44px box, off the dot/icon; inline-flex items-center: packages/ui/src/Footer.tsx, CHANGELOG.md
 - 2026-12-18 claude: side panel label spans now use flex-1 so their width does not depend on measuring their own text (packages/ui/src/SidePanel.tsx, CHANGELOG.md). The blank drawer labels on iPhone were never reproduced, so confirm on the phone after deploy; if they still go blank, send a screenshot taken right after the language change.
 - 2026-12-18 claude: fix: rename volumeIcon.ts to volumeLevel.ts (case clash broke Deploy on the Windows runner after #134); packages/ui/src/volumeLevel.ts, index.ts, VolumeIcon.tsx
+- 2026-12-18 claude: all sounds moved into the Table de sons as square pads; Essayez keeps only the mixer: apps/site/src/Audio.tsx, CHANGELOG.md
