@@ -11,7 +11,19 @@ export {
   useBackdrop,
 } from './backdrop';
 export { Checkbox, type CheckboxProps } from './Checkbox';
+export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
 export { ColorPicker, type ColorPickerProps } from './ColorPicker';
+export {
+  type ChessPosition,
+  type Piece,
+  type PieceColor,
+  type PieceKind,
+  parseFen,
+  pieceGlyph,
+  START_FEN,
+  squareIndex,
+  squareName,
+} from './chessFen';
 export { type CopyState, copyText, useCopy } from './clipboard';
 export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
