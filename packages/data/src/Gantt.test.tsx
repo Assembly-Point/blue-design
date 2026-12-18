@@ -160,6 +160,15 @@ describe('Gantt phone layout', () => {
     expect(document.querySelector('[data-cue="start"]')).not.toBeNull();
     expect(document.querySelector('[data-cue="end"]')).toBeNull();
   });
+
+  it('drops the end fade when the content narrows without a scroll event', () => {
+    setLayout({ client: 390, scroll: 1000 });
+    const { rerender } = render(<Gantt tasks={tasks} labels={labels} />);
+    expect(document.querySelector('[data-cue="end"]')).not.toBeNull();
+    setLayout({ client: 390, scroll: 390 });
+    rerender(<Gantt tasks={tasks} labels={labels} />);
+    expect(document.querySelector('[data-cue="end"]')).toBeNull();
+  });
 });
 
 describe('Gantt sections, sort and filter', () => {

@@ -165,6 +165,10 @@ function readCue(el: HTMLElement): Cue {
   };
 }
 
+function sameCue(a: Cue, b: Cue): boolean {
+  return a.start === b.start && a.end === b.end;
+}
+
 /** Writes the zoom level into the URL without a navigation, so a link restores the view. */
 function writeZoomToUrl(zoom: GanttZoom): void {
   const url = new URL(window.location.href);
@@ -329,6 +333,12 @@ export function Gantt({
     if (el && pendingScroll.current !== null) {
       el.scrollLeft = pendingScroll.current;
       pendingScroll.current = null;
+    }
+    // Zoom, filters and collapsed sections change the content width without a scroll or resize
+    // on the scroller, so the fade is re-read after every commit (no-op when unchanged).
+    if (el) {
+      const next = readCue(el);
+      setCue((prev) => (sameCue(prev, next) ? prev : next));
     }
   });
 
