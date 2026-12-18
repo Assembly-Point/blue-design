@@ -1,5 +1,7 @@
 # Changelog
 
+- On phones the node graph toolbar wraps onto more lines instead of running off the screen: Undo and Redo stay reachable, every toolbar button is 44 px tall, and the workflow name field grows with the screen (its full name shows in a tooltip).
+  fr: Sur téléphone, la barre d’outils du graphe de nœuds passe à la ligne au lieu de déborder : Annuler et Rétablir restent accessibles, chaque bouton fait 44 px de haut, et le champ du nom du flux s’élargit (son nom complet s’affiche dans une info-bulle).
 - The node graph's bottom panel can be resized, its problems jump to the node they are about (selected and centred), and its tabs are 44 px tall on phones.
   fr: Le panneau du bas du graphe de nœuds se redimensionne, chaque problème mène au nœud concerné (sélectionné et centré), et ses onglets font 44 px de haut sur téléphone.
 - The node graph's bottom panel has a History tab: each undo step is listed, and clicking Go back to this step restores that graph. The open tab is kept in the URL (dock=).
