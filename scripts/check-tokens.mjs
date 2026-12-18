@@ -17,6 +17,8 @@ const ALIAS_FILE = 'packages/ui/src/theme.css';
 const HEX_ALLOW = [
   /^packages\/three\/src\//,
   /^packages\/ui\/src\/Outline\.tsx$/,
+  // The Card Studio mark is a brand logo: its paint is the content, as the 3D scenes are.
+  /^packages\/ui\/src\/SplashMark3D\.tsx$/,
   /^packages\/data\/src\/(demos|Inspector)\.tsx$/,
 ];
 const files = [];
