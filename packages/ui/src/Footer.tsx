@@ -1,6 +1,7 @@
 import { ChevronUp, GitCommitHorizontal, Hammer, Tag } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useState } from 'react';
 import { cn } from './cn';
+import { type FooterJob, FooterJobs } from './FooterJobs';
 import {
   type HealthReply,
   type Lang,
@@ -151,6 +152,8 @@ export interface FooterProps {
   links?: FooterLink[];
   /** Extra content on the right, e.g. a language switcher. */
   actions?: ReactNode;
+  /** Running jobs: shows a count pill with a progress bar; click opens the list. Hidden when empty. */
+  jobs?: FooterJob[];
   className?: string;
 }
 
@@ -210,6 +213,7 @@ export function Footer({
   lang = 'en',
   links,
   actions,
+  jobs,
   className,
 }: FooterProps) {
   const injected = readBuildInfo();
@@ -380,6 +384,7 @@ export function Footer({
         )}
       </span>
       <span className="ml-auto flex shrink-0 flex-nowrap items-center gap-x-4 gap-y-2 sm:flex-wrap">
+        {jobs && jobs.length > 0 && <FooterJobs jobs={jobs} lang={lang} />}
         {links?.map((l) => (
           <a
             key={l.href}
