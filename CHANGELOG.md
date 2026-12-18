@@ -1,4 +1,5 @@
 # Changelog
+
 - Gantt bars can hold stages (for example dough, bake, pack): each stage fills its share of the bar, labelled inside it, with a legend under the chart.
   fr: Les barres du Gantt peuvent contenir des étapes (par exemple pâte, cuisson, emballage) : chaque étape occupe sa part de la barre, est nommée à l’intérieur, avec une légende sous le graphique.
 
