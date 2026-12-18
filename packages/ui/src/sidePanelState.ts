@@ -10,6 +10,9 @@
  * order list, and moveBefore() computes the new order after a drag. PANEL_LIMITS holds the
  * width rules (180 to 440 px, default 256, rail 56), and clampWidth() enforces them.
  *
+ * Which page is current is not saved: activeLeafId() finds the best matching leaf for a path and
+ * trailIds() lists the sections above it, so the panel can open only the section that holds the page.
+ *
  * Worth knowing: an id that changes loses the saved layout, so keep it stable. Items not in
  * the saved order keep their original position.
  */
@@ -24,14 +27,14 @@ export interface SidePanelNode {
   href?: string;
   /** A node with children is a collapsible section. */
   children?: SidePanelNode[];
+  /** With children: a small caps caption over its items instead of a folder. It never folds. */
+  heading?: boolean;
 }
 
 export interface PanelState {
   /** Width in px. */
   width: number;
   collapsed: boolean;
-  /** Ids of sections folded shut. */
-  closed: string[];
   /** Ids hidden by the person. */
   hidden: string[];
   /** Sibling order, keyed by parent id ('' for the root). */
@@ -51,7 +54,6 @@ const panelKey = registerKey<Partial<PanelState> | null>({
 const EMPTY: PanelState = {
   width: PANEL_LIMITS.default,
   collapsed: false,
-  closed: [],
   hidden: [],
   order: {},
 };
@@ -65,7 +67,6 @@ function load(id: string): PanelState {
     return {
       width: clampWidth(Number(raw.width) || PANEL_LIMITS.default),
       collapsed: !!raw.collapsed,
-      closed: Array.isArray(raw.closed) ? raw.closed : [],
       hidden: Array.isArray(raw.hidden) ? raw.hidden : [],
       order: raw.order && typeof raw.order === 'object' ? raw.order : {},
     };
@@ -106,4 +107,46 @@ export function moveBefore(siblings: string[], id: string, beforeId: string | nu
   const at = beforeId ? rest.indexOf(beforeId) : -1;
   rest.splice(at < 0 ? rest.length : at, 0, id);
   return rest;
+}
+
+const clean = (path: string): string => {
+  const p = path
+    .replace(/^\/design(?=\/|$)/, '')
+    .replace(/[?#].*$/, '')
+    .replace(/\/+$/, '');
+  return p || '/';
+};
+
+/** Every leaf with a link, depth first. */
+function leaves(nodes: readonly SidePanelNode[]): SidePanelNode[] {
+  return nodes.flatMap((n) => (n.children ? leaves(n.children) : n.href ? [n] : []));
+}
+
+/**
+ * The leaf that owns `current`: the longest link that is the path itself or one of its parents
+ * (so /wiki/themes still lights up Wiki). The home link matches only the home page.
+ */
+export function activeLeafId(nodes: readonly SidePanelNode[], current: string | undefined) {
+  if (current === undefined) return undefined;
+  const here = clean(current);
+  let best: SidePanelNode | undefined;
+  for (const n of leaves(nodes)) {
+    const href = n.href as string;
+    if (href.startsWith('/design/')) continue;
+    const hit = href === '/' ? here === '/' : here === href || here.startsWith(`${href}/`);
+    if (hit && (!best || href.length > (best.href as string).length)) best = n;
+  }
+  return best?.id;
+}
+
+/** Ids of the sections above the leaf `leafId`, outermost first. */
+export function trailIds(nodes: readonly SidePanelNode[], leafId: string | undefined): string[] {
+  if (!leafId) return [];
+  for (const n of nodes) {
+    if (!n.children) continue;
+    if (n.children.some((c) => c.id === leafId && !c.children)) return [n.id];
+    const below = trailIds(n.children, leafId);
+    if (below.length) return [n.id, ...below];
+  }
+  return [];
 }

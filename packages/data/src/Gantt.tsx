@@ -5,7 +5,7 @@
  * data from the app and reports selections back, so it never owns the records.
  * What it implements: Gantt draws one row per task, a bar from its start to its end, filled to its
  * progress. A ruler row on top shows an ISO date every 7 days, and a line marks today when today is
- * inside the range, with a faint column behind it. The day width is continuous: the wheel or a
+ * inside the range, with a faint column behind it. The day width is continuous: ctrl plus wheel or a
  * pinch zooms around the pointer or the fingers, the zoom buttons step it, and Fit shows the whole
  * range. The presets (day, week, month) jump to a fixed width, and ctrl plus wheel steps through
  * them. The level lives in the URL as ?zoom=. Dragging empty space (or the middle button) pans the
@@ -17,6 +17,8 @@
  * change is reported through onChangeTask on drop (or on each key press), never on every pointer
  * move, so the app saves once per edit. Each bar is a button: a click or Enter selects the task
  * through onSelectTask, and a tooltip shows its title, dates and progress on hover or focus.
+ * Up and Down move the focus to the same part (title or bar) of the row above or below. The ruler
+ * and the occupancy strip are pinned to the top of the chart, which scrolls vertically past 70vh.
  * Gotcha: with no tasks it shows the empty label instead of an empty chart. Zoom steps are
  * discrete, not animated.
  */
@@ -130,8 +132,6 @@ const NARROW_ROW = 44;
 /** Height of the occupancy strip above the rows. */
 const OCCUPANCY_H = 40;
 const NARROW_TITLE = 20;
-/** Zoom per wheel unit (exponential, so the steps feel even at any width). */
-const WHEEL_ZOOM = 0.002;
 /** Factor applied by the zoom in and zoom out buttons. */
 const BUTTON_ZOOM = 1.25;
 
@@ -325,25 +325,21 @@ export function Gantt({
     return () => observer.disconnect();
   }, [scroller]);
 
-  // Wheel zooms around the pointer. Ctrl plus wheel steps through the presets. Horizontal
-  // swipes and Shift plus wheel keep their normal scrolling. Attached natively so preventDefault works.
+  // Ctrl plus wheel zooms around the pointer, one preset per step. A plain wheel is never taken
+  // over: it scrolls the rows (when they overflow) or the page, so it cannot trap the page scroll.
+  // Attached natively so preventDefault works.
   useEffect(() => {
     const el = scroller;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
-      if (e.shiftKey || e.deltaY === 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (!e.ctrlKey || e.deltaY === 0) return;
       e.preventDefault();
       const anchorX = e.clientX - el.getBoundingClientRect().left;
-      if (e.ctrlKey) {
-        const i = GANTT_ZOOMS.indexOf(zoomForPx(live.current.dayWidth));
-        // Wheel up zooms in, which means a more detailed level (lower index).
-        const j = Math.min(GANTT_ZOOMS.length - 1, Math.max(0, i + (e.deltaY < 0 ? -1 : 1)));
-        const next = GANTT_ZOOMS[j];
-        if (next && j !== i) zoomTo(pxPerDay(next), anchorX);
-        return;
-      }
-      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1;
-      zoomTo(live.current.dayWidth * Math.exp(-e.deltaY * unit * WHEEL_ZOOM), anchorX);
+      const i = GANTT_ZOOMS.indexOf(zoomForPx(live.current.dayWidth));
+      // Wheel up zooms in, which means a more detailed level (lower index).
+      const j = Math.min(GANTT_ZOOMS.length - 1, Math.max(0, i + (e.deltaY < 0 ? -1 : 1)));
+      const next = GANTT_ZOOMS[j];
+      if (next && j !== i) zoomTo(pxPerDay(next), anchorX);
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     // Two fingers zoom around their midpoint; one finger keeps the browser's own scrolling.
@@ -461,8 +457,32 @@ export function Gantt({
     }
   };
 
+  // Up and Down move the focus to the same part of the neighbouring row: a section header, a
+  // title or a bar. Rows are tagged data-gantt-row, parts data-gantt-part.
+  const moveRowFocus = (from: HTMLElement, delta: number) => {
+    const rows = Array.from(
+      scrollRef.current?.querySelectorAll<HTMLElement>('[data-gantt-row]') ?? [],
+    );
+    const row =
+      rows[rows.indexOf(from.closest<HTMLElement>('[data-gantt-row]') as HTMLElement) + delta];
+    if (!row) return;
+    const part = from.dataset.ganttPart === 'bar' ? 'bar' : 'title';
+    const target = row.matches('button')
+      ? row
+      : row.querySelector<HTMLElement>(`[data-gantt-part="${part}"]`);
+    target?.focus();
+  };
+
+  const onRowArrow = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return false;
+    e.preventDefault();
+    moveRowFocus(e.currentTarget, e.key === 'ArrowDown' ? 1 : -1);
+    return true;
+  };
+
   // Left collapses an open section, Right expands a closed one. Enter and Space come from the button.
   const onSectionKey = (e: KeyboardEvent<HTMLElement>, row: { name: string; open: boolean }) => {
+    if (onRowArrow(e)) return;
     if ((e.key === 'ArrowLeft' && row.open) || (e.key === 'ArrowRight' && !row.open)) {
       e.preventDefault();
       toggleGroup(row.name);
@@ -470,6 +490,7 @@ export function Gantt({
   };
 
   const onBarKey = (e: KeyboardEvent<HTMLElement>, id: string) => {
+    if (onRowArrow(e)) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     const base = tasks.find((task) => task.id === id);
     if (!base || !onChangeTask) return;
@@ -543,78 +564,83 @@ export function Gantt({
             // Stops the Windows auto-scroll cursor from appearing on a middle click.
             if (e.button === 1) e.preventDefault();
           }}
-          className="overflow-x-auto rounded-blue-design border border-line bg-panel"
+          className="max-h-[70vh] overflow-x-auto overflow-y-auto rounded-blue-design border border-line bg-panel"
         >
           <div className="relative" style={{ width: labelW + width, minWidth: '100%' }}>
-            <div className="flex border-b border-line" style={{ height: ROW }} aria-hidden="true">
-              {narrow ? null : (
-                <div
-                  className="sticky left-0 z-10 h-full shrink-0 bg-panel"
-                  style={{ width: LABEL_W }}
-                />
-              )}
-              <div className="relative h-full text-xs text-muted" style={{ width }}>
-                {ticks.map((tick) => (
-                  <span
-                    key={tick.label}
-                    className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap border-s border-line ps-1"
-                    style={{ left: tick.offset }}
-                  >
-                    {tick.label}
-                  </span>
-                ))}
-              </div>
-            </div>
-            {peak > 0 && range ? (
-              <div className="flex border-b border-line" style={{ height: OCCUPANCY_H }}>
+            {/* The ruler and the occupancy strip stay pinned to the top while the rows scroll. */}
+            <div className="sticky top-0 z-30 bg-panel">
+              <div className="flex border-b border-line" style={{ height: ROW }} aria-hidden="true">
                 {narrow ? null : (
                   <div
-                    className="sticky left-0 z-10 flex h-full shrink-0 items-center bg-panel px-2 text-xs text-muted"
+                    className="sticky left-0 z-10 h-full shrink-0 bg-panel"
                     style={{ width: LABEL_W }}
-                  >
-                    {t('Data.Gantt.Occupancy.Label')}
-                  </div>
+                  />
                 )}
-                <div
-                  role="img"
-                  aria-label={t('Data.Gantt.Occupancy.Peak', {
-                    peak,
-                    date: ganttDayIso(range.start, peakIndex),
-                  })}
-                  className="relative h-full"
-                  style={{ width }}
-                >
-                  {counts.map((count, i) =>
-                    count > 0 ? (
-                      <div
-                        // biome-ignore lint/suspicious/noArrayIndexKey: columns are fixed day positions
-                        key={i}
-                        title={t('Data.Gantt.Occupancy.Count', {
-                          count,
-                          date: ganttDayIso(range.start, i),
-                        })}
-                        className="absolute bottom-0 bg-acc/70 hover:bg-acc"
-                        style={{
-                          left: i * dayWidth,
-                          width: Math.max(1, dayWidth - 1),
-                          height: `${(count / peak) * 100}%`,
-                        }}
-                      />
-                    ) : null,
-                  )}
+                <div className="relative h-full text-xs text-muted" style={{ width }}>
+                  {ticks.map((tick) => (
+                    <span
+                      key={tick.label}
+                      className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap border-s border-line ps-1"
+                      style={{ left: tick.offset }}
+                    >
+                      {tick.label}
+                    </span>
+                  ))}
                 </div>
               </div>
-            ) : null}
+              {peak > 0 && range ? (
+                <div className="flex border-b border-line" style={{ height: OCCUPANCY_H }}>
+                  {narrow ? null : (
+                    <div
+                      className="sticky left-0 z-10 flex h-full shrink-0 items-center bg-panel px-2 text-xs text-muted"
+                      style={{ width: LABEL_W }}
+                    >
+                      {t('Data.Gantt.Occupancy.Label')}
+                    </div>
+                  )}
+                  <div
+                    role="img"
+                    aria-label={t('Data.Gantt.Occupancy.Peak', {
+                      peak,
+                      date: ganttDayIso(range.start, peakIndex),
+                    })}
+                    className="relative h-full"
+                    style={{ width }}
+                  >
+                    {counts.map((count, i) =>
+                      count > 0 ? (
+                        <div
+                          // biome-ignore lint/suspicious/noArrayIndexKey: columns are fixed day positions
+                          key={i}
+                          title={t('Data.Gantt.Occupancy.Count', {
+                            count,
+                            date: ganttDayIso(range.start, i),
+                          })}
+                          className="absolute bottom-0 bg-acc/70 hover:bg-acc"
+                          style={{
+                            left: i * dayWidth,
+                            width: Math.max(1, dayWidth - 1),
+                            height: `${(count / peak) * 100}%`,
+                          }}
+                        />
+                      ) : null,
+                    )}
+                  </div>
+                </div>
+              ) : null}
+            </div>
             {rows.map((row) => {
               if (row.kind === 'section') {
                 return (
                   <button
                     key={`section-${row.name}`}
                     type="button"
+                    data-gantt-row=""
+                    data-gantt-part="section"
                     aria-expanded={row.open}
                     onClick={() => toggleGroup(row.name)}
                     onKeyDown={(e) => onSectionKey(e, row)}
-                    className="sticky left-0 flex w-full items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10"
+                    className="sticky left-0 flex w-full items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc"
                     style={{ height: ROW }}
                   >
                     {row.open ? (
@@ -634,16 +660,19 @@ export function Gantt({
               return (
                 <div
                   key={b.id}
+                  data-gantt-row=""
                   className={`flex border-b border-line ${narrow ? 'flex-col' : 'items-center'}`}
                   style={{ height: narrow ? NARROW_ROW : ROW }}
                 >
                   <button
                     type="button"
+                    data-gantt-part="title"
                     onClick={() => onSelectTask?.(b.id)}
+                    onKeyDown={onRowArrow}
                     className={
                       narrow
-                        ? 'sticky left-0 z-10 block shrink-0 truncate bg-panel px-2 text-start text-sm leading-5 hover:underline'
-                        : 'sticky left-0 z-10 flex h-full shrink-0 items-center truncate bg-panel px-2 text-start text-sm hover:underline'
+                        ? 'sticky left-0 z-10 block shrink-0 break-words bg-panel px-2 text-start text-sm leading-5 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc'
+                        : 'sticky left-0 z-10 flex h-full shrink-0 items-center break-words bg-panel px-2 text-start text-sm leading-tight hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc'
                     }
                     style={{
                       width: narrow ? viewport : LABEL_W,
@@ -666,6 +695,7 @@ export function Gantt({
                     >
                       <button
                         type="button"
+                        data-gantt-part="bar"
                         aria-label={barLabel(b)}
                         aria-describedby={`gantt-tip-${b.id}`}
                         aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"
@@ -677,7 +707,7 @@ export function Gantt({
                         onPointerCancel={endDrag}
                         onKeyDown={(e) => onBarKey(e, b.id)}
                         style={{ minHeight: 0 }}
-                        className={`block h-full w-full overflow-hidden rounded-blue-design ${fill[b.tone]} opacity-80 ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
+                        className={`block h-full w-full overflow-hidden rounded-blue-design ${fill[b.tone]} opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
                       >
                         <div
                           className="h-full bg-fg/30"

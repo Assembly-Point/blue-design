@@ -1,5 +1,5 @@
 import { useT } from './catalog';
-import { bounds, type Graph, type Kind, nodeHeight, nodeWidth } from './graphModel';
+import { bounds, type Graph, HEAD, type Kind, nodeHeight, nodeWidth } from './graphModel';
 import { seriesColor } from './palette';
 import type { View } from './zoom';
 
@@ -9,7 +9,7 @@ export const KIND_COLOR: Record<Kind, string> = {
   output: seriesColor(1),
 };
 
-export const HEAD_H = 26;
+export const HEAD_H = HEAD;
 
 export function Minimap({
   graph,

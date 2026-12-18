@@ -11,7 +11,7 @@
  * Worth knowing: it is a display component only. Nothing here is needed by the apps at
  * runtime, so it can be left out of a production bundle without side effects.
  */
-import { Palette } from 'lucide-react';
+import { Circle, CircleDot, Palette } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from './cn';
 import { SPINNER_CURSOR, SPINNER_KINDS, Spinner, type SpinnerTone } from './Spinner';
@@ -39,6 +39,7 @@ export function SpinnerGallery({ size = 56 }: { size?: number }) {
                 : 'border-line text-mute hover:border-acc hover:bg-acc/10 hover:text-fg active:bg-acc/20',
             )}
           >
+            {tone === t ? <CircleDot size={14} aria-hidden /> : <Circle size={14} aria-hidden />}
             {t}
           </button>
         ))}

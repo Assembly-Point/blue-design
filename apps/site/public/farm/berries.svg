@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+<title>A cluster of blueberries</title>
+<defs>
+<radialGradient id="ripe" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#a6b3ee"/><stop offset="0.3" stop-color="#4a5bb0"/><stop offset="1" stop-color="#1b2257"/></radialGradient>
+<radialGradient id="turning" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#e9a9bf"/><stop offset="0.5" stop-color="#9a4a7c"/><stop offset="1" stop-color="#4b2a66"/></radialGradient>
+<radialGradient id="green" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#dcefae"/><stop offset="1" stop-color="#6a9a45"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63a95c"/><stop offset="1" stop-color="#2d683a"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f4"/><stop offset="1" stop-color="#f6efd2"/></linearGradient>
+<path id="crown" d="M0 -9 L5 -2 L13 -5 L8 2 L12 10 L3 6 L0 14 L-3 6 L-12 10 L-8 2 L-13 -5 L-5 -2 Z" fill="#12183a" opacity="0.85"/>
+<path id="leafShape" d="M0 0 C40 -48 120 -52 160 0 C120 52 40 48 0 0 Z" fill="url(#leaf)"/>
+</defs>
+<rect width="800" height="600" fill="#cfe6d6"/>
+<circle cx="660" cy="110" r="72" fill="#fff6d6" opacity="0.75"/>
+<path d="M-20 120 C200 170 360 150 520 250 S760 380 830 520" fill="none" stroke="#6b4a2f" stroke-width="16" stroke-linecap="round"/>
+<g transform="translate(120 150) rotate(18) scale(1)"><use href="#leafShape"/><path d="M0 0 L150 0" stroke="#2d683a" stroke-width="3" opacity="0.45"/></g><g transform="translate(470 232) rotate(-38) scale(0.9)"><use href="#leafShape"/><path d="M0 0 L150 0" stroke="#2d683a" stroke-width="3" opacity="0.45"/></g><g transform="translate(610 330) rotate(52) scale(1.05)"><use href="#leafShape"/><path d="M0 0 L150 0" stroke="#2d683a" stroke-width="3" opacity="0.45"/></g>
+<g stroke="#6b4a2f" stroke-width="5" fill="none" stroke-linecap="round"><path d="M240 160 Q252 230 232 290"/><path d="M330 178 Q372 250 392 332"/><path d="M420 215 Q408 300 452 372"/><path d="M500 262 Q540 330 560 390"/><path d="M300 170 Q290 215 296 250"/></g>
+<circle cx="232" cy="340" r="62" fill="url(#ripe)"/><use href="#crown" transform="translate(232 309) scale(1.033)"/><ellipse cx="210.3" cy="316.44" rx="18.599999999999998" ry="10.540000000000001" fill="#fff" opacity="0.3" transform="rotate(-35 210.3 316.44)"/><circle cx="292" cy="290" r="44" fill="url(#ripe)"/><use href="#crown" transform="translate(292 268) scale(0.733)"/><ellipse cx="276.6" cy="273.28" rx="13.2" ry="7.48" fill="#fff" opacity="0.3" transform="rotate(-35 276.6 273.28)"/><circle cx="400" cy="392" r="68" fill="url(#ripe)"/><use href="#crown" transform="translate(400 358) scale(1.133)"/><ellipse cx="376.2" cy="366.16" rx="20.4" ry="11.56" fill="#fff" opacity="0.3" transform="rotate(-35 376.2 366.16)"/><circle cx="470" cy="440" r="52" fill="url(#turning)"/><use href="#crown" transform="translate(470 414) scale(0.867)"/><ellipse cx="451.8" cy="420.24" rx="15.6" ry="8.84" fill="#fff" opacity="0.3" transform="rotate(-35 451.8 420.24)"/><circle cx="566" cy="448" r="46" fill="url(#green)"/><ellipse cx="549.9" cy="430.52" rx="13.799999999999999" ry="7.82" fill="#fff" opacity="0.3" transform="rotate(-35 549.9 430.52)"/><circle cx="330" cy="490" r="56" fill="url(#ripe)"/><use href="#crown" transform="translate(330 462) scale(0.933)"/><ellipse cx="310.4" cy="468.72" rx="16.8" ry="9.520000000000001" fill="#fff" opacity="0.3" transform="rotate(-35 310.4 468.72)"/><circle cx="150" cy="480" r="48" fill="url(#ripe)"/><use href="#crown" transform="translate(150 456) scale(0.800)"/><ellipse cx="133.2" cy="461.76" rx="14.399999999999999" ry="8.16" fill="#fff" opacity="0.3" transform="rotate(-35 133.2 461.76)"/>
+<rect y="548" width="800" height="52" fill="#5f9a6f" opacity="0.5"/>
+</svg>

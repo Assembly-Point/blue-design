@@ -1,5 +1,18 @@
-import { Button, cn } from '@blue-design/ui';
-import { Activity, ArrowRightToLine, AudioLines, Mic, Music, Volume2, VolumeX } from 'lucide-react';
+import { Button, cn, Slider } from '@blue-design/ui';
+import {
+  Activity,
+  ArrowRightToLine,
+  AudioLines,
+  Circle,
+  CircleDot,
+  Mic,
+  Music,
+  Timer,
+  Undo2,
+  Volume2,
+  VolumeX,
+  Warehouse,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import { type Lang, type MsgKey, t } from './catalog';
 import { EqEditor } from './EqEditor';
@@ -27,6 +40,9 @@ export const EFFECT_KEY: Record<'reverb' | 'echo', MsgKey> = {
   echo: 'Audio.Mixer.Echo.Label',
 };
 
+/** Formats a slider value as a percent, the unit every mixer slider uses. */
+export const percent = (v: number) => `${v}%`;
+
 export const vertical = { writingMode: 'vertical-lr', direction: 'rtl' } as const;
 
 export function Strip({
@@ -42,7 +58,7 @@ export function Strip({
   const c = s[channel];
   const label = t(CHANNEL_KEY[channel], lang);
   return (
-    <div className="flex w-24 flex-col items-center gap-2 rounded-blue-design-sm border border-line bg-bg p-2">
+    <div className="flex w-28 flex-col items-center gap-2 rounded-blue-design-sm border border-line bg-bg p-2">
       <span className="flex items-center gap-1 text-xs font-medium">
         {ICONS[channel]}
         {label}
@@ -81,11 +97,14 @@ export function Strip({
           </button>
           {([0, 1] as const).map((i) => (
             <label key={i} className="flex w-full flex-col text-[10px] text-mute">
-              <span className="flex justify-between">
-                <span>
-                  {t('Audio.Mixer.Send.Label', lang)} {i ? 'B' : 'A'}
+              <span className="flex items-start justify-between gap-1">
+                <span className="flex min-w-0 items-center gap-1">
+                  <AudioLines className="size-3 shrink-0" aria-hidden />
+                  <span className="min-w-0 break-words">
+                    {t('Audio.Mixer.Send.Label', lang)} {i ? 'B' : 'A'}
+                  </span>
                 </span>
-                <span className="tabular-nums">{Math.round(c.send[i] * 100)}%</span>
+                <span className="shrink-0 tabular-nums">{Math.round(c.send[i] * 100)}%</span>
               </span>
               <input
                 type="range"
@@ -117,46 +136,6 @@ export function Strip({
   );
 }
 
-export function Slider({
-  label,
-  value,
-  min,
-  max,
-  step,
-  unit,
-  vert,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  unit?: string;
-  vert?: boolean;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <label className={cn('flex items-center gap-2 text-xs', vert && 'flex-col')}>
-      <span className="w-14 text-mute">{label}</span>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        style={vert ? vertical : undefined}
-        className={cn('cursor-pointer accent-acc', vert ? 'h-24 w-5' : 'w-32')}
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
-      <span className="w-14 tabular-nums">
-        {value}
-        {unit}
-      </span>
-    </label>
-  );
-}
-
 export function Seg<T extends string>({
   value,
   options,
@@ -179,9 +158,11 @@ export function Seg<T extends string>({
           onClick={() => onChange(o.id)}
           className={cn(
             'cursor-pointer border-0 px-2.5 py-1 text-xs transition-colors',
+            'inline-flex items-center gap-1',
             value === o.id ? 'bg-acc-solid text-acc-fg' : 'bg-bg text-fg hover:bg-fg/10',
           )}
         >
+          {value === o.id ? <CircleDot size={12} aria-hidden /> : <Circle size={12} aria-hidden />}
           {o.label}
         </button>
       ))}
@@ -218,6 +199,14 @@ export function SendPanel({
           onChange={(effect) => set({ effect })}
         />
         <Slider
+          className="min-w-44 flex-1"
+          icon={
+            send.effect === 'reverb' ? (
+              <Warehouse className="size-4" />
+            ) : (
+              <Timer className="size-4" />
+            )
+          }
           label={t(
             send.effect === 'reverb' ? 'Audio.Mixer.Room.Label' : 'Audio.Mixer.Time.Label',
             lang,
@@ -226,16 +215,18 @@ export function SendPanel({
           min={0}
           max={100}
           step={1}
-          unit="%"
+          format={percent}
           onChange={(v) => set({ size: v / 100 })}
         />
         <Slider
+          className="min-w-44 flex-1"
+          icon={<Undo2 className="size-4" />}
           label={t('Audio.Mixer.ReturnLevel.Label', lang)}
           value={Math.round(send.level * 100)}
           min={0}
           max={100}
           step={1}
-          unit="%"
+          format={percent}
           onChange={(v) => set({ level: v / 100 })}
         />
       </div>

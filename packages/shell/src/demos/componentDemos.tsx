@@ -10,7 +10,7 @@
  */
 
 import { I18nProvider, type Locale } from '@blue-design/i18n/core';
-import { BarChart3, Settings as Cog, FileText, Home, Users } from 'lucide-react';
+import { BarChart3, Settings as Cog, FileText, Home, Play, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CreditsCarousel, CreditsRoll, Licenses } from '../About';
 import { type Bus, MixerList, MixerStrips, useMixer } from '../AudioMixer';
@@ -219,6 +219,7 @@ export const DemoSplash = () => {
       title="Blue Design" // i18n-ignore
       logo={
         <button type="button" onClick={() => setReady(true)}>
+          <Play size={14} aria-hidden />
           {t('Shell.Demo.Splash.Ready.Action')}
         </button>
       }

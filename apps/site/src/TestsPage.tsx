@@ -11,6 +11,7 @@
 import { cn, SkeletonPage } from '@blue-design/ui';
 import { RotateCw } from 'lucide-react';
 import { ConsolePanel } from './ConsolePanel';
+import { useProjectT } from './catalog.project';
 import { useTestResults } from './data';
 import { useSiteT } from './i18n';
 import { PlaywrightReport } from './TestsPlaywright';
@@ -18,6 +19,7 @@ import { PlaywrightReport } from './TestsPlaywright';
 /** /tests: passing and failing tests, with the build they ran on, then Playwright and the console. */
 export function Tests() {
   const t = useSiteT();
+  const farm = useProjectT();
   const q = useTestResults();
 
   if (q.isPending) {
@@ -26,6 +28,7 @@ export function Tests() {
   if (q.isError || !q.data) {
     return (
       <div className="flex flex-col gap-3">
+        <p className="max-w-[48rem] text-mute">{farm('Site.Farm.Tests.Lead')}</p>
         <p className="text-mute">{t('Site.Tests.Empty')}</p>
         <button
           type="button"
@@ -56,6 +59,7 @@ export function Tests() {
             {t('Site.Tests.Build.Label', { build })} · {t('Site.Tests.Ran.Label', { ran: when })}
           </p>
         </header>
+        <p className="max-w-[48rem] text-mute">{farm('Site.Farm.Tests.Lead')}</p>
         <p>
           <span className="text-ok">{t('Site.Tests.Passing.Label', { n: passed })}</span> ·{' '}
           <span className={failed ? 'text-bad' : 'text-mute'}>

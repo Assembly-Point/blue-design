@@ -2,6 +2,7 @@ import '@fontsource-variable/lexend';
 
 export { Alert, type AlertProps, type AlertTone } from './Alert';
 export { Badge, type BadgeProps, type BadgeTone, type BadgeVariant } from './Badge';
+export { Breadcrumbs, type BreadcrumbsProps, type Crumb } from './Breadcrumbs';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
 export {
   BACKDROP_DEFAULTS,
@@ -10,6 +11,8 @@ export {
   backdropVars,
   useBackdrop,
 } from './backdrop';
+export { type CrumbRole, crumbRole, findTrail } from './breadcrumbs-model';
+export { useButtonLabelFit } from './buttonLabel';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
 export { ColorPicker, type ColorPickerProps } from './ColorPicker';
@@ -49,6 +52,7 @@ export { Lightbox, type LightboxProps } from './Lightbox';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
 export { LoadingView, type LoadingViewProps } from './LoadingView';
 export { type LoadPhase, type LoadState, resolveLoadPhase, useLastValue } from './loadPhase';
+export { MoveList, type MoveListProps, type MoveListTook } from './MoveList';
 export { Outline, type OutlineProps } from './Outline';
 export { Pager, type PagerProps } from './Pager';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
@@ -73,7 +77,12 @@ export {
 export * from './progress-eta';
 export { ripple, sparkleBurst } from './ripple';
 export { Shimmer, type ShimmerProps } from './Shimmer';
-export { SidePanel, type SidePanelNode, type SidePanelProps } from './SidePanel';
+export {
+  SidePanel,
+  type SidePanelLinkProps,
+  type SidePanelNode,
+  type SidePanelProps,
+} from './SidePanel';
 export { Skeleton, type SkeletonGroupProps, type SkeletonProps } from './Skeleton';
 export { SkeletonGallery } from './SkeletonGallery';
 export {
@@ -81,6 +90,12 @@ export {
   type SkeletonAvatarProps,
   SkeletonCard,
   type SkeletonCardProps,
+  SkeletonDetail,
+  type SkeletonDetailProps,
+  SkeletonForm,
+  type SkeletonFormProps,
+  SkeletonGrid,
+  type SkeletonGridProps,
   SkeletonList,
   type SkeletonListProps,
   SkeletonPage,
@@ -108,11 +123,15 @@ export {
 } from './SplashScreen';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { Switch, type SwitchProps } from './Switch';
+export { activeLeafId } from './sidePanelState';
 export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';
 export { Textarea, type TextareaProps } from './Textarea';
 export { ThemeToggle } from './ThemeToggle';
 export { useFlip } from './useFlip';
+export { useReducedMotion } from './useReducedMotion';
+export { VolumeIcon, type VolumeIconProps } from './VolumeIcon';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';
+export { type VolumeIconName, volumeIconName } from './volumeLevel';
 export { Webcam, type WebcamProps } from './Webcam';
 export {
   Wizard,

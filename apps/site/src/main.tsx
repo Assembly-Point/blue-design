@@ -16,6 +16,7 @@ import {
   startAdaptive,
 } from '@blue-design/adaptive';
 import { startAutomations } from '@blue-design/automations';
+import { AppContextMenu } from '@blue-design/commands';
 import { I18nProvider } from '@blue-design/i18n';
 import { setUpdateWaiting } from '@blue-design/shell';
 import { setParticleQuality } from '@blue-design/ui';
@@ -24,6 +25,7 @@ import { RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { installConsoleBuffer } from './debugLog';
+import { restoreXray } from './farm/xray';
 import { router } from './router';
 import { startShowIds } from './showIds';
 import { registerServiceWorker } from './sw-register';
@@ -32,6 +34,8 @@ import './styles.css';
 
 installConsoleBuffer(console);
 startShowIds();
+// A saved design lens is on before the first paint of the page.
+restoreXray();
 startAdaptive();
 startAutomations();
 connectAdaptiveToFeedback();
@@ -47,6 +51,7 @@ if (root) {
         <QueryClientProvider client={queryClient}>
           <ShortcutSyncMount />
           <RouterProvider router={router} />
+          <AppContextMenu />
         </QueryClientProvider>
       </I18nProvider>
     </StrictMode>,

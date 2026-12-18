@@ -2,18 +2,77 @@
 
 - Mouse page: press and drag to draw, with smoothing (exponential, moving average, 1 Euro, lazy string), interpolation (linear, quadratic, Catmull-Rom), prediction (velocity, acceleration, browser), width by pressure or speed, an eraser, undo and redo, PNG export, live speed, event rate and line lag, and every setting saved on your device.
   fr: Page Souris : appuyez et glissez pour dessiner, avec lissage (exponentiel, moyenne glissante, filtre 1 euro, corde paresseuse), interpolation (linéaire, quadratique, Catmull-Rom), prédiction (vitesse, accélération, navigateur), largeur selon la pression ou la vitesse, gomme, annuler et rétablir, export PNG, vitesse, cadence d’événements et retard du trait en direct, et tous les réglages gardés sur votre appareil.
+- Data tables show a facet picker for each column with a few values (status, owner, city) and a chip per active filter, with Clear filters. Picked filters stay after a reload and show the matching row count.
+  fr: Les tableaux de données affichent un sélecteur de facette pour chaque colonne à quelques valeurs (statut, responsable, ville) et une puce par filtre actif, avec Effacer les filtres. Les filtres choisis restent après un rechargement et le nombre de lignes correspondantes s’affiche.
+
+- The start-up splash shows the Card Studio mark: a card that folds open and shuts on a loop, instead of the plain logo box. The motion stops for reduced motion.
+  fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
+## 2026-12-18
+
+- Multi-line text fields get the same single focus ring as other fields, and in economy mode every field keeps a visible keyboard focus outline.
+  fr: Les champs de texte à plusieurs lignes ont le même contour de focus unique que les autres champs, et en mode économie chaque champ garde un contour de focus visible au clavier.
+
+- On phones, the queue titles wrap instead of being cut off, the background job stats sit in a compact 2-column grid, and the grouped table scrolls sideways with its first column pinned so every column is reachable.
+  fr: Sur téléphone, les titres de la file d’attente passent à la ligne au lieu d’être coupés, les statistiques des tâches en arrière-plan restent en grille compacte, et le tableau regroupé défile latéralement avec sa première colonne fixée pour atteindre toutes les colonnes.
+
+- The Inspector has a star rating (hover previews, keys 1 to 5 set it, 0 clears it) and a footer where Save is the primary action, on the right, with Revert and the item stepper on the left.
+  fr: L'inspecteur a une cote en étoiles (survol pour prévisualiser, touches 1 à 5 pour la régler, 0 pour l'effacer) et un pied de page où Enregistrer est l'action principale, à droite, avec Rétablir et le sélecteur d'élément à gauche.
+- The Gantt date ruler and occupancy strip stay pinned at the top while the rows scroll, Up and Down move the keyboard focus between rows, and a plain wheel scrolls the rows when they overflow (ctrl plus wheel still zooms).
+  fr: La règle des dates et la bande d’occupation du diagramme de Gantt restent épinglées en haut pendant le défilement des lignes, les flèches Haut et Bas déplacent le focus clavier entre les lignes, et la molette fait défiler les lignes quand elles débordent (ctrl plus molette zoome toujours).
+- The Pause/Resume button in background jobs keeps its width when toggled, and Gantt task names wrap instead of being cut off.
+  fr: Le bouton Mettre en pause/Reprendre des tâches en arrière-plan garde la même largeur, et les noms de tâches du diagramme de Gantt passent à la ligne au lieu d'être coupés.
+- Every catalog variant has its own preview page (/design/demo/variant/<id>/) and the index at /design/demo/variants/ lists them by package with a search; a variant that cannot render shows a note instead of blanking the page.
+  fr: Chaque variante du catalogue a sa propre page d’aperçu (/design/demo/variant/<id>/) et l’index /design/demo/variants/ les liste par paquet avec une recherche; une variante qui ne peut pas s’afficher montre une note au lieu de vider la page.
+
+- The whole site is now Bleuet, a tool for growing blueberries that is built with the design system it presents: the 3D demos show berries, bushes and orchards, the tables are about baking blueberry pies, the kanban has Biscuit the dog tasting batch 12, and the new left menu has two calm groups (the farm tool and Blue Design) with only the current section open. Turn on the design lens to see which component works where. Old /demo addresses now redirect to /app.
+  fr: Tout le site est maintenant Bleuet, un outil pour cultiver le bleuet bâti avec le système de design qu’il présente : les démos 3D montrent des baies, des buissons et des vergers, les tableaux portent sur la cuisson des tartes aux bleuets, le kanban a Biscuit, le chien, qui goûte le lot 12, et le nouveau menu de gauche a deux groupes sobres (l’outil de la ferme et Blue Design) où seule la section courante est ouverte. Activez la loupe de design pour voir quel composant travaille où. Les anciennes adresses /demo redirigent vers /app.
+- The handbook now reads as the manual of Bleuet: rule one (Biscuit tastes every batch) opens the Wiki, the developer docs and the field journal, each topic is told through the farm with copyable code and a live example, and the blog has six release and field notes with topic filters.
+  fr: Le manuel est maintenant celui de Bleuet : la règle numéro un (Biscuit goûte chaque lot) ouvre le wiki, la documentation et le journal de champ, chaque sujet est raconté par la ferme avec du code à copier et un exemple en direct, et le blogue compte six notes de version et de champ avec des filtres par sujet.
+- Every slider now has an icon, and long labels (like "Réverbération") wrap instead of overlapping the slider; on phones the slider track stays thin.
+  fr: Chaque curseur a maintenant une icône, et les longs libellés (comme « Réverbération ») passent à la ligne au lieu de chevaucher le curseur; sur téléphone, la piste du curseur reste fine.
+- Mini charts (sparklines) show the value on hover, touch or keyboard: a vertical line, a dot on the line and the number.
+  fr: Les mini-graphiques affichent la valeur au survol, au toucher ou au clavier : une ligne verticale, un point sur la courbe et le nombre.
+- Hovering a slice of a donut chart dims the other legend entries, and hovering a legend entry highlights its slice.
+  fr: Survoler une part d’un graphique en anneau estompe les autres entrées de la légende, et survoler une entrée de la légende met sa part en valeur.
+- Every labelled button now carries an icon: the Issues and GitHub filter chips, dialog actions, the Settings pickers (style, size, animations, density, units), the audio mixer, graphics and 3D quality pickers and more. A check keeps new buttons from shipping without one.
+  fr: Chaque bouton avec une étiquette porte maintenant une icône : les filtres des démos Issues et GitHub, les actions des fenêtres, les choix des réglages (style, taille, animations, densité, unités), le mélangeur audio, la qualité graphique et 3D, et plus encore. Une vérification empêche d'ajouter un bouton sans icône.
+- Skeleton placeholders for grids of tiles, forms and detail pages are ready for views that load those shapes.
+  fr: Des squelettes de chargement pour les grilles de vignettes, les formulaires et les pages de détail sont disponibles pour les vues qui chargent ces mises en page.
+- The particles page shows a warning banner at the top when your device asks for reduced motion, since the effects will not render properly there.
+  fr: La page Particules affiche une bannière d’avertissement en haut quand votre appareil demande de réduire les mouvements, car les effets ne s’y afficheront pas correctement.
+- New Breadcrumbs component: every page shows where it lives (Design, Layers) with one click back to each place, the tree and the builder inspector show the path to the selection, and on a phone the middle places fold to their icons.
+  fr: Nouveau composant Fil d’Ariane : chaque page montre où elle se trouve (Design, Couches) avec un clic pour revenir à chaque niveau, l’arborescence et l’inspecteur du concepteur montrent le chemin jusqu’à la sélection, et sur téléphone les niveaux du milieu se réduisent à leur icône.
 
 - The new page picker offers a Card Studio page: a template list, a preview, and width, height, depth and angle fields in millimetres.
   fr: Le choix de nouvelle page propose une page Card Studio : une liste de modèles, un aperçu et des champs de largeur, hauteur, profondeur et angle en millimètres.
+- The volume sliders and mute buttons show a speaker that follows the level, from muted to three sound lines.
+  fr: Les curseurs de volume et les boutons muet affichent un haut-parleur qui suit le niveau, de muet à trois lignes de son.
+- Audio page: every sound (open, close, success, error, bounce, notify:success) is now a pad in the Table de sons, and the pads are square.
+  fr: Page Audio : tous les sons (open, close, success, error, bounce, notify:success) sont maintenant des tampons dans la Table de sons, et les tampons sont carrés.
+- The colour picker gains an eyedropper (where the browser supports it) and a row of recent colours, kept per picker.
+  fr: Le sélecteur de couleur ajoute une pipette (là où le navigateur la prend en charge) et une rangée de couleurs récentes, gardée par sélecteur.
+
+- The chess page shows the move list (numbered pairs), the pieces each side took and the game status beside the board.
+  fr: La page d’échecs affiche la liste des coups (paires numérotées), les pièces prises de chaque côté et l’état de la partie à côté de l’échiquier.
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
 - Buttons, tabs and menu triggers keep their label and icon on one line instead of wrapping.
   fr: Les boutons, onglets et déclencheurs de menu gardent leur libellé et leur icône sur une seule ligne au lieu de passer à la ligne.
+- Right-clicking anywhere in the app now opens a menu with the usual commands (copy, paste, open link, save image, print), grouped under small titles like in Card Studio. Shift + right-click still shows the browser menu.
+  fr: Un clic droit n’importe où dans l’application ouvre maintenant un menu avec les commandes habituelles (copier, coller, ouvrir le lien, enregistrer l’image, imprimer), regroupées sous de petits titres comme dans Card Studio. Maj + clic droit affiche toujours le menu du navigateur.
 
 - The chess page highlights only the moves the rules allow for a selected piece.
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
 - The timeline groups tasks into collapsible sections, sorts them by start, end or title, filters by text and colour, and indents subtasks under their parent.
   fr: L’échéancier regroupe les tâches en sections repliables, les trie par début, fin ou titre, les filtre par texte et couleur, et indente les sous-tâches sous leur parent.
+- The Automations page is redesigned like Blue List's: a header with the active count, Rules and Run log tabs, starting templates that open the new rule dialog filled in, and rule cards that show the trigger and the action as nodes.
+  fr: La page Automatisations est refaite à la manière de Blue List : en-tête avec le nombre de règles actives, onglets Règles et Journal, modèles de départ qui ouvrent la fenêtre de nouvelle règle déjà remplie, et cartes de règle qui montrent le déclencheur et l’action sous forme de nœuds.
+- Dead links are fixed: the Audio and Visual builder cards on the section pages, the "Details" links on the home page, the version chip (now opens a new Changelog page), and the commit link in the footer.
+  fr: Les liens morts sont corrigés : les cartes Audio et Éditeur visuel des pages de section, les liens « Détails » de la page d’accueil, la pastille de version (elle ouvre maintenant une page Journal des changements) et le lien de commit du pied de page.
+- Graph nodes have a new look: a colored header with an icon tile and a status dot, bigger typed pins and labels, and cards sized to their title so nothing is cut or overlaps.
+  fr: Les nœuds du graphe ont un nouveau style : en-tête coloré avec une pastille d’icône et un point d’état, broches typées et libellés plus grands, et des cartes dimensionnées selon leur titre pour que rien ne soit coupé ni ne se chevauche.
+- The Inspector gets collapsible sections with expand all and collapse all, a star rating (keys 1 to 5 set it, 0 clears it), and a footer with Revert, previous and next item, an unsaved marker and Apply changes on the right.
+  fr: L’inspecteur ajoute des sections repliables avec « Tout déplier » et « Tout replier », une note en étoiles (touches 1 à 5, 0 pour effacer), et un pied avec Rétablir, élément précédent et suivant, un indicateur « Modifié » et Appliquer les modifications à droite.
 
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.
@@ -63,6 +122,17 @@
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
+- The small buttons in error panels and settings (Copy for AI, then Copied) keep their width and icon position when the label changes, instead of shrinking.
+  fr: Les petits boutons des panneaux d’erreur et des réglages (Copier pour l’IA, puis Copié) gardent leur largeur et la position de leur icône quand le texte change, au lieu de rétrécir.
+
+- Text fields show one clean focus ring around the whole box; the extra green lines inside it are gone.
+  fr: Les champs de texte affichent un seul contour de focus propre autour de toute la boîte; les lignes vertes en trop à l’intérieur ont disparu.
+
+- Buttons keep their icon and label at the left edge, so the icon no longer shifts when the label changes (for example Send, then Sending).
+  fr: Les boutons gardent leur icône et leur texte à gauche, donc l’icône ne bouge plus quand le texte change (par exemple Envoyer, puis Envoi en cours).
+
+- The image viewer's toolbar icons are larger and easier to see.
+  fr: Les icônes de la barre d’outils de la visionneuse sont plus grandes et plus faciles à voir.
 - Builder: Shift-click or Ctrl-click adds blocks to a selection, Ctrl+A selects all, and Delete, arrow keys, Ctrl+D and dragging act on the whole group. The layers panel shows each block's kind as an icon, and double-click renames a layer.
   fr: Dans le Constructeur, Maj-clic ou Ctrl-clic ajoute des blocs à la sélection, Ctrl+A sélectionne tout, et Supprimer, les flèches, Ctrl+D et le glissement agissent sur tout le groupe. Le panneau des calques montre le type de chaque bloc par une icône, et un double-clic renomme un calque.
 - The licences table shows what each package does, and each column can be sorted (the sort stays in the link).

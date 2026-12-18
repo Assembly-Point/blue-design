@@ -1,11 +1,11 @@
 /**
- * MiniUnityDemo.tsx: the Mini Unity page, a small editor with a 3D scene, a hierarchy and an inspector.
+ * MiniUnityDemo.tsx: the row simulator (Mini Unity), a small editor with a 3D bush row, a hierarchy and an inspector.
  *
  * Where it lives: apps/site/src/demo, route /demo/mini-unity (registered in demo/routes.tsx).
- * What it does: the objects sit in a 3D view. Play starts the physics, and Stop puts every object back
- * where it was before Play (like Unity: changes made while playing are dropped). A click in the view
- * or a row in the hierarchy selects an object, and the inspector edits it. The three panes are
- * resizable with SplitPane and stack on a phone.
+ * What it does: a row of bushes, ripening berries and two bees sit in a 3D view. Run starts the physics
+ * (berries drop, bees bounce), and Stop puts every object back where it was before (like Unity: changes made
+ * while playing are dropped). A click in the view or a row in the hierarchy selects an object, and the
+ * inspector edits it. The three panes are resizable with SplitPane and stack on a phone.
  * Gotcha: the simulation mutates its own copy of the scene (`sim.live`). `sim.edit` keeps the copy from
  * before Play, and Stop restores it. The 3D view reads positions each frame; the React tree only
  * refreshes ten times a second while playing, to keep the inspector values current.
@@ -20,20 +20,21 @@ import {
 } from '@blue-design/three';
 import { Button, SplitPane } from '@blue-design/ui';
 import { OrbitControls } from '@react-three/drei';
-import { Box, Layers, Play, Square } from 'lucide-react';
+import { Bug, Grape, Layers, type LucideIcon, Play, Sprout, Square } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useSiteT } from '../i18n';
+import { Ds } from '../farm/xray';
 import {
   applyInspectorChange,
   createDemoScene,
   inspectorSections,
   inspectorValues,
-  isStaticObject,
+  type SceneKind,
   type SceneObject,
 } from './miniUnityScene';
+import { usePlayGameT } from './playGame.i18n';
 
-/** A key of the site catalog, so a typo in a label key fails the typecheck. */
-type SiteMessageKey = Parameters<ReturnType<typeof useSiteT>>[0];
+/** A key of the catalog, so a typo in a label key fails the typecheck. */
+type PlayKey = Parameters<ReturnType<typeof usePlayGameT>>[0];
 
 interface Sim {
   live: SceneObject[];
@@ -41,29 +42,45 @@ interface Sim {
   edit: SceneObject[] | null;
 }
 
-const FIELD_LABEL: Record<string, SiteMessageKey> = {
-  'section.general': 'Site.MiniUnity.Section.General',
-  'section.transform': 'Site.MiniUnity.Section.Transform',
-  'section.physics': 'Site.MiniUnity.Section.Physics',
-  name: 'Site.MiniUnity.Field.Name',
-  color: 'Site.MiniUnity.Field.Color',
-  px: 'Site.MiniUnity.Field.Px',
-  py: 'Site.MiniUnity.Field.Py',
-  pz: 'Site.MiniUnity.Field.Pz',
-  sx: 'Site.MiniUnity.Field.Sx',
-  sy: 'Site.MiniUnity.Field.Sy',
-  sz: 'Site.MiniUnity.Field.Sz',
-  mass: 'Site.MiniUnity.Field.Mass',
-  bounce: 'Site.MiniUnity.Field.Bounce',
+const FIELD_LABEL: Record<string, PlayKey> = {
+  'section.general': 'Play.Unity.Section.General',
+  'section.transform': 'Play.Unity.Section.Transform',
+  'section.physics': 'Play.Unity.Section.Physics',
+  name: 'Play.Unity.Field.Name',
+  color: 'Play.Unity.Field.Color',
+  px: 'Play.Unity.Field.Px',
+  py: 'Play.Unity.Field.Py',
+  pz: 'Play.Unity.Field.Pz',
+  sx: 'Play.Unity.Field.Sx',
+  sy: 'Play.Unity.Field.Sy',
+  sz: 'Play.Unity.Field.Sz',
+  mass: 'Play.Unity.Field.Mass',
+  bounce: 'Play.Unity.Field.Bounce',
+};
+
+const KIND_ICON: Record<SceneKind, LucideIcon> = {
+  ground: Layers,
+  bush: Sprout,
+  berry: Grape,
+  bee: Bug,
+};
+
+const KIND_TAG: Record<SceneKind, PlayKey> = {
+  ground: 'Play.Unity.Tag.Ground',
+  bush: 'Play.Unity.Tag.Bush',
+  berry: 'Play.Unity.Tag.Berry',
+  bee: 'Play.Unity.Tag.Bee',
 };
 
 export default function MiniUnityDemo() {
-  const t = useSiteT();
+  const t = usePlayGameT();
   const [sim] = useState<Sim>(() => ({
     live: createDemoScene({
-      floor: t('Site.MiniUnity.Object.Floor'),
-      platform: t('Site.MiniUnity.Object.Platform'),
-      crate: (n) => t('Site.MiniUnity.Object.Crate', { n }),
+      floor: t('Play.Unity.Object.Floor'),
+      bed: t('Play.Unity.Object.Bed'),
+      bush: (n) => t('Play.Unity.Object.Bush', { n }),
+      berry: (n) => t('Play.Unity.Object.Berry', { n }),
+      bee: (n) => t('Play.Unity.Object.Bee', { n }),
     }),
     edit: null,
   }));
@@ -91,21 +108,21 @@ export default function MiniUnityDemo() {
     refresh();
   };
 
-  const label = (key: string) => t(FIELD_LABEL[key] ?? 'Site.MiniUnity.Field.Name');
+  const label = (key: string) => t(FIELD_LABEL[key] ?? 'Play.Unity.Field.Name');
   const selected = sim.live.find((o) => o.id === selectedId) ?? null;
   const rows: HierarchyRow[] = sim.live.map((o) => ({
     id: o.id,
     label: o.name,
-    icon: isStaticObject(o) ? Layers : Box,
+    icon: KIND_ICON[o.kind],
     tone: o.color,
-    meta: isStaticObject(o) ? t('Site.MiniUnity.Tag.Static') : t('Site.MiniUnity.Tag.Dynamic'),
+    meta: t(KIND_TAG[o.kind]),
   }));
   const colors = Object.fromEntries(sim.live.map((o) => [o.id, o.color]));
 
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="m-0 mr-auto text-xl font-semibold">{t('Site.Demo.Page.MiniUnity.Title')}</h1>
+        <h1 className="m-0 mr-auto text-xl font-semibold">{t('Play.Unity.Title')}</h1>
         <span
           role="status"
           className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-mute"
@@ -114,44 +131,44 @@ export default function MiniUnityDemo() {
             aria-hidden
             className={playing ? 'size-2 rounded-full bg-acc' : 'size-2 rounded-full bg-mute'}
           />
-          {playing ? t('Site.MiniUnity.Status.Playing') : t('Site.MiniUnity.Status.Editing')}
+          {playing ? t('Play.Unity.Status.Playing') : t('Play.Unity.Status.Editing')}
         </span>
         {playing ? (
           <Button variant="secondary" icon={<Square size={16} />} onClick={stop}>
-            {t('Site.MiniUnity.Stop.Action')}
+            {t('Play.Unity.Stop.Action')}
           </Button>
         ) : (
           <Button variant="primary" icon={<Play size={16} />} onClick={play}>
-            {t('Site.MiniUnity.Play.Action')}
+            {t('Play.Unity.Play.Action')}
           </Button>
         )}
       </div>
 
-      <div className="h-[min(74vh,720px)] min-h-[520px] overflow-hidden rounded-blue-design border border-line bg-bg">
+      <div className="overflow-x-clip rounded-blue-design border border-line bg-bg p-3 md:h-[min(74vh,720px)] md:min-h-[520px]">
         <SplitPane
           id="mini-unity-outer"
-          className="h-full"
+          className="h-full md:grid-rows-[minmax(0,1fr)]"
           defaultSize={30}
           min={18}
           max={42}
           start={
-            <div className="h-[34vh] md:h-full">
+            <Ds name="Hierarchy" className="h-[34vh] md:h-full md:min-h-0">
               <Hierarchy items={rows} selectedId={selectedId} onSelect={setSelectedId} />
-            </div>
+            </Ds>
           }
           end={
             <SplitPane
               id="mini-unity-inner"
-              className="h-full"
+              className="h-full md:grid-rows-[minmax(0,1fr)]"
               defaultSize={70}
               min={45}
               max={82}
               start={
-                <div className="relative h-full min-h-[360px]">
+                <Ds name="Scene" className="relative h-[52vh] min-h-[320px] md:h-full md:min-h-0">
                   <Scene
                     className="absolute inset-0"
                     camera={{ position: [10, 7.5, 12], fov: 40 }}
-                    label={t('Site.MiniUnity.Scene.Label')}
+                    label={t('Play.Unity.Scene.Label')}
                     displayLayers
                     layers={layers}
                     onLayersChange={setLayers}
@@ -167,19 +184,21 @@ export default function MiniUnityDemo() {
                     </PickerProvider>
                     <OrbitControls makeDefault />
                   </Scene>
-                </div>
+                </Ds>
               }
               end={
-                <Inspector
-                  key={selected?.id ?? 'none'}
-                  sections={selected ? inspectorSections(label) : []}
-                  values={selected ? inspectorValues(selected) : {}}
-                  onChange={(_section, key, value) => {
-                    if (!selected) return;
-                    applyInspectorChange(selected, key, value);
-                    refresh();
-                  }}
-                />
+                <Ds name="Inspector" className="min-h-[280px] md:h-full md:min-h-0">
+                  <Inspector
+                    key={selected?.id ?? 'none'}
+                    sections={selected ? inspectorSections(label) : []}
+                    values={selected ? inspectorValues(selected) : {}}
+                    onChange={(_section, key, value) => {
+                      if (!selected) return;
+                      applyInspectorChange(selected, key, value);
+                      refresh();
+                    }}
+                  />
+                </Ds>
               }
             />
           }

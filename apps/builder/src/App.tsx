@@ -222,7 +222,7 @@ export function App() {
       <Footer
         className="ab-footer"
         healthUrl="/design/api/health"
-        commitUrl="https://github.com/AldeRoberge/apds/commit/"
+        commitUrl="https://github.com/Assembly-Point/apds/commit/"
       />
       {menu && <ContextMenu menu={menu} onClose={closeMenu} />}
       <TemplatePicker open={templates} onClose={() => setTemplates(false)} />

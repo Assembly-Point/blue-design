@@ -1,36 +1,61 @@
-import { Button, Lightbox } from '@blue-design/ui';
-import { Maximize2 } from 'lucide-react';
+/**
+ * LightboxDemo.tsx: the harvest album, a grid of photos where a click opens one in the Lightbox.
+ *
+ * Where it lives: apps/site/src/demo, route /demo/lightbox.
+ * What it does: eight blueberry illustrations (farmPhotos.ts) as thumbnails with captions. A click opens the
+ * photo in the Lightbox popup: zoom, pan and keys work as on any photo.
+ * Gotcha: the Lightbox shows one image at a time; the open photo is remembered by id so closing and opening
+ * another one never shows the wrong picture.
+ */
+import { useLocale } from '@blue-design/i18n';
+import { Lightbox } from '@blue-design/ui';
 import { useState } from 'react';
-import { useSiteT } from '../i18n';
+import { L } from '../farm/domain';
+import { Ds } from '../farm/xray';
+import { PHOTOS, photoUrl } from './farmPhotos';
+import { usePlayMediaT } from './playMedia.i18n';
 
-/** A sample diagram as an SVG data URL: no network, and it stays sharp at any zoom. */
-const DIAGRAM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#16202a"/><g fill="none" stroke="#7CF2C4" stroke-width="6"><polygon points="260,90 380,160 380,300 260,370 140,300 140,160"/><polygon points="540,90 660,160 660,300 540,370 420,300 420,160"/></g><g fill="#7CF2C4"><circle cx="260" cy="230" r="26"/><circle cx="540" cy="230" r="26"/></g></svg>`;
-const DIAGRAM_SRC = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(DIAGRAM_SVG)}`;
-
-/** A button that opens the lightbox on a sample diagram, to check zoom, pan and keys. */
+/** A grid of harvest photos that open in the lightbox, to check zoom, pan and keys. */
 export function LightboxDemo() {
-  const t = useSiteT();
-  const [open, setOpen] = useState(false);
+  const t = usePlayMediaT();
+  const { locale } = useLocale();
+  const [openId, setOpenId] = useState<string | null>(null);
+  const open = PHOTOS.find((p) => p.id === openId);
   return (
-    <div className="flex max-w-3xl flex-col gap-5">
-      <h1 className="m-0 text-3xl font-bold">{t('Site.Demo.Page.Lightbox.Title')}</h1>
-      <p className="m-0 text-sm text-mute">{t('Site.Demo.Lightbox.Intro')}</p>
-      <div>
-        <Button
-          variant="secondary"
-          icon={<Maximize2 className="size-4" />}
-          onClick={() => setOpen(true)}
-        >
-          {t('Site.Demo.Lightbox.Open.Action')}
-        </Button>
+    <div className="flex max-w-4xl flex-col gap-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h1 className="m-0 text-3xl font-bold">{t('Play.Album.Title')}</h1>
+        <span className="text-sm text-mute">{t('Play.Album.Count', { n: PHOTOS.length })}</span>
       </div>
-      <Lightbox
-        open={open}
-        onClose={() => setOpen(false)}
-        src={DIAGRAM_SRC}
-        alt={t('Site.Demo.Lightbox.Image.Alt')}
-        title={t('Site.Demo.Page.Lightbox.Title')}
-      />
+      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 md:grid-cols-4">
+        {PHOTOS.map((photo) => (
+          <li key={photo.id} className="min-w-0">
+            <button
+              type="button"
+              aria-label={t('Play.Album.Open.Action', { title: L(photo.caption, locale) })}
+              onClick={() => setOpenId(photo.id)}
+              className="flex w-full flex-col gap-2 whitespace-normal break-words rounded-blue-design border border-line bg-transparent p-2 text-left hover:bg-fg/10"
+            >
+              <img
+                src={photoUrl(photo.file)}
+                alt={L(photo.alt, locale)}
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-blue-design-sm object-cover"
+              />
+              <span className="text-xs text-mute">{L(photo.caption, locale)}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <Ds name="Lightbox">
+        <Lightbox
+          open={open !== undefined}
+          onClose={() => setOpenId(null)}
+          src={open ? photoUrl(open.file) : ''}
+          alt={open ? L(open.alt, locale) : ''}
+          title={open ? L(open.caption, locale) : t('Play.Album.Title')}
+        />
+      </Ds>
     </div>
   );
 }

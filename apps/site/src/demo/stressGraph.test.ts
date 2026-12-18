@@ -12,6 +12,11 @@ describe('stressGraph', () => {
     expect(stressGraph(100, 7).edges).not.toEqual(stressGraph(100, 8).edges);
   });
 
+  it('names every node as a row of the orchard, in the language of the page', () => {
+    expect(stressGraph(3).nodes.map((n) => n.label)).toEqual(['Row 001', 'Row 002', 'Row 003']);
+    expect(stressGraph(1, 1, 'Rangée').nodes[0]?.label).toBe('Rangée 001');
+  });
+
   it('wires about 130 links for 100 nodes, all to earlier columns, with no dangling ends', () => {
     const g = stressGraph(100);
     expect(g.edges.length).toBeGreaterThanOrEqual(120);

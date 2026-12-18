@@ -121,8 +121,8 @@ function Slider({
   return (
     <label className="flex items-center gap-3 text-sm">
       <span className="flex w-36 shrink-0 items-center gap-2 text-mute">
-        {icon}
-        {label}
+        <span className="shrink-0">{icon}</span>
+        <span className="min-w-0 break-words">{label}</span>
       </span>
       <input
         type="range"

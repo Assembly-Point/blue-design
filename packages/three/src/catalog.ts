@@ -1,5 +1,5 @@
 /**
- * catalog.ts: the French and English strings of the 3D package (viewport, quality panel, scene, demos)
+ * catalog.ts: the French and English strings of the 3D package (viewport, quality panel, blueberry demos, variants)
  *
  * Context: declared with defineMessages from @blue-design/i18n and registered for the parity test.
  * Components read text with useT(); the quality tier names are looked up through TIER_KEY.
@@ -36,6 +36,62 @@ export const threeMessages = registerCatalog(
       'Three.Quality.Lowered.Status': 'Qualité réduite à {tier}',
       'Three.Quality.Undo.Action': 'Annuler',
       'Three.Demo.Picker.Label': 'Sélecteur',
+      'Three.Page.Title': '3D',
+      'Three.Demo.Scene.Label': 'Une grappe de bleuets',
+      'Three.Hero.Bush.Label': 'Un bleuetier qui tourne lentement',
+      'Three.Hero.Pie.Label': 'Une tarte aux bleuets qui se monte et cuit',
+      'Three.Hero.Orchard.Label': 'Champs hexagonaux de la ferme',
+      'Three.Demo.Orchard.Label': 'Rangées de bleuetiers',
+      'Three.Demo.Viewport.Label': 'Un bleuetier et sa caisse',
+      'Three.Demo.Map.Label': 'Les champs de la ferme, extrudés selon le rendement',
+      'Three.Demo.Material.Label': 'Matériaux de la ferme',
+      'Three.Spinner.Label': 'Bleuet en rotation',
+      'Three.Ripeness.Label': 'Maturité',
+      'Three.Ripeness.Green': 'Verte',
+      'Three.Ripeness.Red': 'Rouge',
+      'Three.Ripeness.Blue': 'Bleue',
+      'Three.Material.Berry.Label': 'Peau du bleuet',
+      'Three.Material.Leaf.Label': 'Feuille',
+      'Three.Material.Soil.Label': 'Sol acide',
+      'Three.Material.Crust.Label': 'Pâte à tarte',
+      'Three.Material.Crate.Label': 'Caisse en bois',
+      'Three.Crate.Bluecrop.Name': 'Caisse Bluecrop',
+      'Three.Crate.Duke.Name': 'Caisse Duke',
+      'Three.Crate.Liberty.Name': 'Caisse Liberty',
+      'Three.Demo.Pot.Name': 'Bleuetier en pot',
+      'Three.Demo.Picked.Crate': '{name} : {kg} kg',
+      'Three.Demo.Picked.None': 'Aucune sélection',
+      'Three.Map.Unit': 't',
+      'Three.Variant.ScenePlain.Name': 'Grappe',
+      'Three.Variant.ScenePlain.Note':
+        'Une scène simple éclairée par les jetons, qui se met en pause hors écran et respecte le mouvement réduit. Le curseur fait mûrir la grappe.',
+      'Three.Variant.HeroBush.Name': 'Bleuetier',
+      'Three.Variant.HeroBush.Note':
+        'Un bleuetier sur sa butte de terre. Les baies passent du vert au rouge puis au bleu profond, chacune à son rythme, et les feuilles bougent au vent.',
+      'Three.Variant.HeroPie.Name': 'Tarte aux bleuets',
+      'Three.Variant.HeroPie.Note':
+        'Les baies tombent dans la croûte, le treillis se pose lanière par lanière, puis la pâte dore. Une boucle de douze secondes.',
+      'Three.Variant.HeroOrchard.Name': 'Champs hexagonaux',
+      'Three.Variant.HeroOrchard.Note':
+        'Un patchwork de champs : plus le rendement est riche, plus le prisme est haut et bleu. Les champs riches mûrissent en premier.',
+      'Three.Variant.Viewport.Name': 'Fenêtre avec grille',
+      'Three.Variant.Viewport.Note':
+        'Orbite, panoramique, zoom, cube de vue, grille. F ajuste au contenu, G affiche la grille.',
+      'Three.Variant.Picker.Name': 'Sélection par contour',
+      'Three.Variant.Picker.Note':
+        'Des caisses de bleuets et un plant en pot. Le survol trace un contour discret, la sélection un contour d’accent.',
+      'Three.Variant.Map.Name': 'Carte des champs',
+      'Three.Variant.Map.Note':
+        'Les six champs de la ferme extrudés selon le rendement de la saison, plantés de bleuetiers qui mûrissent selon l’état du champ. Aucun réseau.',
+      'Three.Variant.Material.Name': 'Matériaux de la ferme',
+      'Three.Variant.Material.Note':
+        'Peau du bleuet, feuille, sol acide, pâte à tarte et caisse en bois, générés dans le navigateur, sans fichier image.',
+      'Three.Variant.Orchard.Name': 'Rangées de bleuetiers',
+      'Three.Variant.Orchard.Note':
+        'Des milliers de bleuetiers en deux maillages instanciés. Le niveau de qualité éclaircit les rangées, le vent est calculé par la carte graphique.',
+      'Three.Variant.Quality.Name': 'Comparaison de qualité',
+      'Three.Variant.Quality.Note':
+        'Bas et Ultra côte à côte sur le même plateau tournant : ombres, occlusion, anticrénelage et textures.',
     },
     {
       'Three.Viewport.Label': '3D viewport. F fits to content, G toggles the grid.',
@@ -64,6 +120,62 @@ export const threeMessages = registerCatalog(
       'Three.Quality.Lowered.Status': 'Quality lowered to {tier}',
       'Three.Quality.Undo.Action': 'Undo',
       'Three.Demo.Picker.Label': 'Picker',
+      'Three.Page.Title': '3D',
+      'Three.Demo.Scene.Label': 'A cluster of blueberries',
+      'Three.Hero.Bush.Label': 'A blueberry bush, slowly turning',
+      'Three.Hero.Pie.Label': 'A blueberry pie assembling and baking',
+      'Three.Hero.Orchard.Label': 'Hexagonal fields of the farm',
+      'Three.Demo.Orchard.Label': 'Rows of blueberry bushes',
+      'Three.Demo.Viewport.Label': 'A blueberry bush and its crate',
+      'Three.Demo.Map.Label': 'The farm’s fields, extruded by yield',
+      'Three.Demo.Material.Label': 'Farm materials',
+      'Three.Spinner.Label': 'Spinning blueberry',
+      'Three.Ripeness.Label': 'Ripeness',
+      'Three.Ripeness.Green': 'Green',
+      'Three.Ripeness.Red': 'Red',
+      'Three.Ripeness.Blue': 'Blue',
+      'Three.Material.Berry.Label': 'Berry skin',
+      'Three.Material.Leaf.Label': 'Leaf',
+      'Three.Material.Soil.Label': 'Acid soil',
+      'Three.Material.Crust.Label': 'Pie crust',
+      'Three.Material.Crate.Label': 'Wooden crate',
+      'Three.Crate.Bluecrop.Name': 'Bluecrop crate',
+      'Three.Crate.Duke.Name': 'Duke crate',
+      'Three.Crate.Liberty.Name': 'Liberty crate',
+      'Three.Demo.Pot.Name': 'Potted bush',
+      'Three.Demo.Picked.Crate': '{name}: {kg} kg',
+      'Three.Demo.Picked.None': 'Nothing selected',
+      'Three.Map.Unit': 't',
+      'Three.Variant.ScenePlain.Name': 'Cluster',
+      'Three.Variant.ScenePlain.Note':
+        'A plain scene lit by the tokens that pauses offscreen and respects reduced motion. The slider ripens the cluster.',
+      'Three.Variant.HeroBush.Name': 'Bush',
+      'Three.Variant.HeroBush.Note':
+        'A blueberry bush on its mound of soil. Berries go from green to red to deep blue, each at its own pace, and the leaves move in the wind.',
+      'Three.Variant.HeroPie.Name': 'Blueberry pie',
+      'Three.Variant.HeroPie.Note':
+        'Berries drop into the crust, the lattice goes on strip by strip, then the dough turns golden. A twelve second loop.',
+      'Three.Variant.HeroOrchard.Name': 'Hex fields',
+      'Three.Variant.HeroOrchard.Note':
+        'A patchwork of fields: the richer the yield, the taller and bluer the prism. Rich fields ripen first.',
+      'Three.Variant.Viewport.Name': 'Viewport with grid',
+      'Three.Variant.Viewport.Note':
+        'Orbit, pan, zoom, view cube, grid. F fits to content, G toggles the grid.',
+      'Three.Variant.Picker.Name': 'Outline picking',
+      'Three.Variant.Picker.Note':
+        'Crates of berries and a potted bush. Hover draws a muted outline, selection an accent outline.',
+      'Three.Variant.Map.Name': 'Field map',
+      'Three.Variant.Map.Note':
+        'The farm’s six fields extruded by season yield and planted with bushes that ripen with the state of each field. No network.',
+      'Three.Variant.Material.Name': 'Farm materials',
+      'Three.Variant.Material.Note':
+        'Berry skin, leaf, acid soil, pie crust and a wooden crate, generated in the browser with no image file.',
+      'Three.Variant.Orchard.Name': 'Orchard rows',
+      'Three.Variant.Orchard.Note':
+        'Thousands of bushes in two instanced meshes. The quality tier thins the rows and the graphics card computes the wind.',
+      'Three.Variant.Quality.Name': 'Quality comparison',
+      'Three.Variant.Quality.Note':
+        'Low and Ultra side by side on the same turntable: shadows, occlusion, antialiasing and textures.',
     },
   ),
 );

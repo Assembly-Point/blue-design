@@ -7,7 +7,18 @@ const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.
 const n = (count: number, k: number) => Math.max(1, Math.round(count * k));
 
 const PEARL = ['#ff9ad5', '#ffd29a', '#fff59a', '#9affc8', '#9ad5ff', '#c59aff'];
-const FESTIVE = ['#ff5d8f', '#ffb13b', '#ffe14d', '#4ddf9a', '#4db8ff', '#a78bff'];
+// A finished harvest rains berries: deep blue, indigo, waxy blue-grey and a few green and red ones still ripening.
+const BERRY = [
+  '#2c3e8f',
+  '#3b4fb0',
+  '#27306b',
+  '#5a6fc4',
+  '#7f8fd0',
+  '#8fa3c0',
+  '#c2475c',
+  '#6fae4f',
+];
+const BEE = ['#ffcf24', '#f5b800', '#ffe066'];
 const EMBER = ['#ff7a1a', '#ffa83d', '#ffd36b', '#ff4d2e'];
 const SNOW = ['#a9d4ff', '#d3e9ff', '#8fc0f2'];
 
@@ -58,6 +69,8 @@ function rocket(e: ParticleEngine, x: number, targetY: number, k: number) {
 }
 
 function confettiPiece(e: ParticleEngine, x: number, y: number, vx: number, vy: number) {
+  // Mostly berries, with the odd green leaf from the bush.
+  const isLeaf = Math.random() < 0.12;
   e.add({
     x,
     y,
@@ -67,13 +80,30 @@ function confettiPiece(e: ParticleEngine, x: number, y: number, vx: number, vy: 
     drag: 1.7,
     life: rand(2.4, 3.6),
     size: rand(7, 12),
-    shape: Math.random() < 0.2 ? 'circle' : 'rect',
+    shape: isLeaf ? 'leaf' : 'circle',
     flip: true,
     rot: rand(0, 6.28),
     vr: rand(-6, 6),
     sway: rand(10, 40),
     swayF: rand(2, 5),
-    color: pick(FESTIVE),
+    color: isLeaf ? '#4f9a4a' : pick(BERRY),
+  });
+}
+
+/** One bee: a small gold dot with a fast, wide wobble so the swarm reads as buzzing, not drifting. */
+function bee(e: ParticleEngine, x: number, y: number, vx: number, vy: number, life: number) {
+  e.add({
+    x,
+    y,
+    vx,
+    vy,
+    drag: 0.6,
+    life,
+    size: rand(3.5, 5.5),
+    sway: rand(22, 48),
+    swayF: rand(4, 8),
+    shape: 'circle',
+    color: pick(BEE),
   });
 }
 
@@ -86,12 +116,13 @@ export type ClassicPreset =
   | 'bubbles'
   | 'hearts'
   | 'stardust'
-  | 'fireflies';
+  | 'fireflies'
+  | 'bees';
 
 export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
   sparkle: {
-    label: 'Sparkle',
-    use: 'A small win: saved, copied, done.',
+    label: 'Dew',
+    use: 'Morning dew on the berries: a small win, saved, done.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(16, k); i++) {
         const a = (i / n(16, k)) * Math.PI * 2 + rand(0, 0.5);
@@ -115,8 +146,8 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
     },
   },
   confetti: {
-    label: 'Confetti',
-    use: 'A finished task, a milestone, a win.',
+    label: 'Harvest confetti',
+    use: 'A finished harvest: blueberries rain down.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(80, k); i++) {
         const a = -Math.PI / 2 + rand(-0.9, 0.9);
@@ -131,8 +162,8 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
     },
   },
   fireworks: {
-    label: 'Fireworks',
-    use: 'A launch, a big moment, a new year.',
+    label: 'Blueberry festival',
+    use: 'Fireworks for the festival, a launch, a big moment.',
     burst(e, x, y, k) {
       explode(e, x, y, k, rand(0, 360), 80);
     },
@@ -142,8 +173,8 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
     },
   },
   snow: {
-    label: 'Snow',
-    use: 'Winter, calm, a quiet empty state.',
+    label: 'Frost',
+    use: 'Frost on the buds: the 2 degree alert, and a quiet empty state.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(26, k); i++) {
         const a = rand(0, 6.28);
@@ -181,8 +212,8 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
     },
   },
   embers: {
-    label: 'Embers',
-    use: 'Warmth, heat, something burning bright.',
+    label: 'Smudge pots',
+    use: 'Orchard heaters that keep frost off the flowers.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(30, k); i++) {
         e.add({
@@ -223,8 +254,8 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
     },
   },
   bubbles: {
-    label: 'Bubbles',
-    use: 'Light, playful, water or soap.',
+    label: 'Sprinkler mist',
+    use: 'Irrigation mist over the rows: light, playful, water.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(14, k); i++) {
         e.add({
@@ -262,8 +293,8 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
     },
   },
   hearts: {
-    label: 'Hearts',
-    use: 'Thanks, love, favourite.',
+    label: 'Thank you',
+    use: 'A kind word from a buyer, a favourite pie.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(14, k); i++) {
         e.add({
@@ -306,8 +337,8 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
     },
   },
   stardust: {
-    label: 'Stardust',
-    use: 'A trail that follows the pointer.',
+    label: 'Scout trail',
+    use: 'A trail that follows the scout through the rows.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(3, k); i++) {
         e.add({
@@ -330,7 +361,7 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
   },
   fireflies: {
     label: 'Fireflies',
-    use: 'Night, calm, something alive.',
+    use: 'Dusk in the rows: calm, something alive.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(6, k); i++) {
         const a = rand(0, 6.28);
@@ -370,6 +401,18 @@ export const CLASSIC_PRESETS: Record<ClassicPreset, PresetDef> = {
           color: pick(['#f3ff7a', '#b8ff7a']),
         });
       },
+    },
+  },
+  bees: {
+    label: 'Bees',
+    use: 'A swarm of rented bees pollinating the field.',
+    burst(e, x, y, k) {
+      for (let i = 0; i < n(14, k); i++) bee(e, x, y, rand(-90, 90), rand(-90, 90), rand(2, 3.4));
+    },
+    ambient: {
+      rate: (w, h) => (w * h) / 60000,
+      warm: 8,
+      spawn: (e, w, h) => bee(e, rand(0, w), rand(0, h), rand(-30, 30), rand(-20, 20), rand(5, 9)),
     },
   },
 };

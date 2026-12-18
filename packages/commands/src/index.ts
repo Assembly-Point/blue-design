@@ -13,7 +13,9 @@
  * Gotcha: this file only re-exports, so importing it has no side effects.
  */
 
+export { AppContextMenu, type AppContextMenuProps, type ContextMark } from './AppContextMenu';
 export { AI_MODE_ID, type AskAi, aiMode, aiSource } from './aiMode';
+export { type AppMenuActions, type AppMenuHit, appMenu } from './appMenu';
 export type { ContextMenuProps, ContextTrigger } from './ContextMenu';
 export { FloatingMenu, Kbd, KebabMenu, MenuList, SheetMenu, useContextMenu } from './ContextMenu';
 export { editDistance, fold, fuzzyMatch, highlightRuns, rank } from './fuzzy';

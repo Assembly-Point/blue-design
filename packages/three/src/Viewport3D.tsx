@@ -76,6 +76,8 @@ export interface Viewport3DProps extends Omit<SceneProps, 'children'> {
   /** A textured studio floor under the content. Kept out of the fit-to-content bounds. */
   floor?: StudioFloorProps;
   height?: number | string;
+  /** Room around the content when it fits to the view: above 1 leaves air, below 1 crops tight (default 1.3). */
+  fitMargin?: number;
 }
 
 /**
@@ -89,6 +91,7 @@ export function Viewport3D({
   qualityPanel = true,
   floor,
   height = 360,
+  fitMargin = 1.3,
   ...scene
 }: Viewport3DProps) {
   const t = useT();
@@ -118,7 +121,7 @@ export function Viewport3D({
       }}
     >
       <Scene {...scene}>
-        <Bounds fit clip observe margin={1.3}>
+        <Bounds fit clip observe margin={fitMargin}>
           <FitBridge register={register} />
           {children}
         </Bounds>

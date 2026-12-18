@@ -66,6 +66,7 @@ export function PickerProvider({
         position={[0, -0.01, 0]}
         rotation={[-Math.PI / 2, 0, 0]}
         visible={false}
+        userData={{ apdsKeep: true }}
         onClick={() => value.select(null)}
       >
         <planeGeometry args={[200, 200]} />
@@ -129,7 +130,7 @@ export function Pickable({
           isSel || isHover ? (
             <SelectionOutline
               color={isSel ? tokens.acc : tokens.mute}
-              thickness={isSel ? 0.05 : 0.03}
+              thickness={isSel ? 4 : 2.5}
             />
           ) : null,
         )}
@@ -141,15 +142,10 @@ export function Pickable({
 
 /**
  * Outline for the mesh it is placed inside. Use directly in a mesh when you do not need
- * the full Pickable wrapper.
+ * the full Pickable wrapper. `thickness` is in screen pixels (drei's Outlines with screenspace off:
+ * the old 0.05 default was a twentieth of a pixel, so no outline showed at all).
  */
-export function SelectionOutline({
-  color,
-  thickness = 0.05,
-}: {
-  color: string;
-  thickness?: number;
-}) {
+export function SelectionOutline({ color, thickness = 3 }: { color: string; thickness?: number }) {
   return <Outlines thickness={thickness} color={color} screenspace={false} angle={Math.PI} />;
 }
 

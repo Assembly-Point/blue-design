@@ -7,8 +7,10 @@ const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.
 const n = (count: number, k: number) => Math.max(1, Math.round(count * k));
 
 const BALLOON = ['#ff5d8f', '#ffb13b', '#ffe14d', '#4ddf9a', '#4db8ff', '#a78bff'];
-const PETAL = ['#ffc2d6', '#ffd6e4', '#ffb0c8', '#fff0f5'];
-const LEAF = ['#d9531e', '#e8892b', '#f2b134', '#a63d1b', '#c9772b'];
+// Blueberry flowers are white bells with a pink blush.
+const PETAL = ['#fff4f6', '#ffe3ea', '#ffd0dc', '#ffffff'];
+// Blueberry foliage turns crimson in autumn, with a little amber at the edge of the field.
+const LEAF = ['#b3202f', '#c93a2b', '#d9531e', '#a63d1b', '#e8892b'];
 const GLOW = ['#ff7a1a', '#a35cff', '#7a3dff', '#ff9a3d'];
 
 function riseBalloon(
@@ -95,8 +97,8 @@ function leaf(
 
 export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
   balloons: {
-    label: 'Balloons',
-    use: 'Birthdays and celebrations.',
+    label: 'Market day',
+    use: 'Balloons at the farm stand on market day.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(5, k); i++)
         riseBalloon(e, x, y, rand(-70, 70), rand(-260, -120), rand(2.6, 4));
@@ -111,8 +113,8 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
     },
   },
   streamers: {
-    label: 'Streamers',
-    use: 'Party popper: a launch, a welcome.',
+    label: 'Pie contest',
+    use: 'Streamers for the pie contest and a warm welcome.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(46, k); i++) {
         const a = -Math.PI / 2 + rand(-0.75, 0.75);
@@ -151,8 +153,8 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
     },
   },
   petals: {
-    label: 'Petals',
-    use: 'Spring, calm, a gentle thank you.',
+    label: 'Blossom',
+    use: 'Blueberry blossom in spring: the bushes are in flower.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(26, k); i++) {
         const a = rand(0, 6.28);
@@ -170,8 +172,8 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
     },
   },
   leaves: {
-    label: 'Leaves',
-    use: 'Autumn, harvest, a warm slow page.',
+    label: 'Red leaves',
+    use: 'Autumn: the bushes turn crimson and the season is over.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(20, k); i++) {
         const a = rand(0, 6.28);
@@ -189,8 +191,8 @@ export const OCCASION_PRESETS: Record<OccasionPreset, PresetDef> = {
     },
   },
   spooky: {
-    label: 'Spooky',
-    use: 'Halloween: glowing dusk with bats.',
+    label: 'Halloween pies',
+    use: 'Dusk with bats over the orchard, pumpkin and blueberry pies.',
     burst(e, x, y, k) {
       for (let i = 0; i < n(7, k); i++) {
         const a = rand(0, 6.28);

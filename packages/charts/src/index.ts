@@ -37,7 +37,7 @@ export { PerfPanel, type PerfPanelProps } from './PerfPanel';
 export { heatColor, markerFor, seriesColor } from './palette';
 export * from './perf';
 export * from './quality';
-export { levelFor, Meter, Sparkline, StatTile, sparkPoints } from './Stat';
+export { levelFor, Meter, Sparkline, StatTile, sparkIndexAt, sparkPoints } from './Stat';
 export * from './scale';
 export { type Cell, nextSort, type SortDir, sortRows } from './sort';
 export type { Datum, Series, XYData } from './types';

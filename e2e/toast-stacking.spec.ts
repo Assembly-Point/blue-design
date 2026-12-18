@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 // Identical toasts stack into one with a (n) count; a different one stays separate.
 test('identical toasts stack into one with a count', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/design/demo/');
+  await page.goto('/design/app/operations');
 
   const toasts = page.locator('[aria-live="polite"]').getByRole('status');
   // The Notifications section holds the level buttons; scope to it, since 'info' also names another button.

@@ -1,10 +1,11 @@
 import type { Item } from '@blue-design/core/schemas';
 import { useSyncedQuery } from '@blue-design/system-client';
-import { Button, cn, Input, useFlip } from '@blue-design/ui';
+import { Alert, Button, cn, EmptyState, Input, useFlip } from '@blue-design/ui';
 import {
   CheckCircle2,
   Circle,
   CloudUpload,
+  Leaf,
   Pencil,
   Plus,
   RefreshCw,
@@ -16,7 +17,9 @@ import {
   X,
 } from 'lucide-react';
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { useAppT } from './catalog.app';
+import { Ds } from '../farm/xray';
+import { useFieldT } from './catalog.field';
+import { seedRows } from './pickingList';
 import { SaveBackup } from './SaveBackup';
 import { itemsStore, useItems } from './store';
 import { UndoQueue } from './undoQueue';
@@ -33,7 +36,7 @@ function useServerSync() {
 }
 
 function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void }) {
-  const t = useAppT();
+  const t = useFieldT();
   const pending = useItems((s) => s.outbox.some((op) => op.id === item.id));
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(item.title);
@@ -52,7 +55,7 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
   const save = () => {
     const text = draft.trim();
     if (!text) {
-      setError(t('Demo.Sync.Field.Required.Error'));
+      setError(t('Demo.Picking.Field.Required.Error'));
       return;
     }
     if (text !== item.title) itemsStore.getState().update(item.id, { title: text });
@@ -75,7 +78,9 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
         variant="ghost"
         className="px-1.5"
         aria-label={
-          item.done ? t('Demo.Sync.Item.MarkNotDone.Label') : t('Demo.Sync.Item.MarkDone.Label')
+          item.done
+            ? t('Demo.Picking.Item.MarkNotDone.Label')
+            : t('Demo.Picking.Item.MarkDone.Label')
         }
         icon={
           item.done ? (
@@ -91,7 +96,7 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
           <Input
             ref={input}
             className="min-w-0 flex-1"
-            label={t('Demo.Sync.Item.EditTitle.Label')}
+            label={t('Demo.Picking.Item.EditTitle.Label')}
             value={draft}
             error={error || undefined}
             onChange={(e) => {
@@ -103,14 +108,14 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
           <Button
             variant="primary"
             className="px-1.5"
-            aria-label={t('Demo.Sync.Item.Save.Label')}
+            aria-label={t('Demo.Picking.Item.Save.Label')}
             icon={<Save className="size-4" />}
             onClick={save}
           />
           <Button
             variant="ghost"
             className="px-1.5"
-            aria-label={t('Demo.Sync.Item.Cancel.Label')}
+            aria-label={t('Demo.Picking.Item.Cancel.Label')}
             icon={<X className="size-4" />}
             onClick={() => setEditing(false)}
           />
@@ -119,37 +124,43 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
         <>
           <button
             type="button"
-            title={t('Demo.Sync.Item.Edit.Tooltip')}
+            title={t('Demo.Picking.Item.Edit.Tooltip')}
             onClick={start}
             className={cn(
               'flex-1 cursor-text break-words border-0 bg-transparent p-0 text-left text-inherit',
-              item.done && 'text-mute line-through',
+              item.done && 'text-mute',
             )}
           >
             {item.title}
           </button>
+          {item.done && (
+            <Leaf
+              className="size-4 shrink-0 text-ok"
+              aria-label={t('Demo.Picking.Item.Picked.Label')}
+            />
+          )}
           {pending && (
             <span
               className="flex items-center gap-1 text-xs text-warn"
-              title={t('Demo.Sync.Item.Pending.Tooltip')}
+              title={t('Demo.Picking.Item.Pending.Tooltip')}
               role="status"
             >
               <CloudUpload className="size-4" aria-hidden />
-              {t('Demo.Sync.Item.Pending.Label')}
-              <span className="sr-only">{t('Demo.Sync.Item.Pending.Tooltip')}</span>
+              {t('Demo.Picking.Item.Pending.Label')}
+              <span className="sr-only">{t('Demo.Picking.Item.Pending.Tooltip')}</span>
             </span>
           )}
           <Button
             variant="ghost"
             className="px-1.5"
-            aria-label={t('Demo.Sync.Item.Edit.Label', { title: item.title })}
+            aria-label={t('Demo.Picking.Item.Edit.Label', { title: item.title })}
             icon={<Pencil className="size-4" />}
             onClick={start}
           />
           <Button
             variant="ghost"
             className="px-1.5"
-            aria-label={t('Demo.Sync.Item.Delete.Label', { title: item.title })}
+            aria-label={t('Demo.Picking.Item.Delete.Label', { title: item.title })}
             icon={<Trash2 className="size-4" />}
             onClick={() => onDelete(item)}
           />
@@ -161,7 +172,7 @@ function Row({ item, onDelete }: { item: Item; onDelete: (item: Item) => void })
 
 export function SyncDemo() {
   useServerSync();
-  const t = useAppT();
+  const t = useFieldT();
   const [title, setTitle] = useState('');
   const [addError, setAddError] = useState('');
   const [hidden, setHidden] = useState<Set<string>>(new Set());
@@ -213,11 +224,19 @@ export function SyncDemo() {
     setUndoable(null);
   };
 
+  const seed = () => {
+    for (const rowTitle of seedRows((row, field) =>
+      t('Demo.Picking.Seed.Row.Title', { row, field }),
+    )) {
+      itemsStore.getState().add({ title: rowTitle, done: false });
+    }
+  };
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const text = title.trim();
     if (!text) {
-      setAddError(t('Demo.Sync.Field.Required.Error'));
+      setAddError(t('Demo.Picking.Field.Required.Error'));
       return;
     }
     setAddError('');
@@ -227,57 +246,81 @@ export function SyncDemo() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="m-0 text-3xl font-bold tracking-tight">{t('Demo.Sync.Title')}</h1>
+      <h1 className="m-0 text-3xl font-bold tracking-tight">{t('Demo.Picking.Title')}</h1>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-blue-design border border-line bg-panel p-3 text-sm">
-        <Button
-          variant={online ? 'secondary' : 'danger'}
-          icon={online ? <Wifi className="size-4" /> : <WifiOff className="size-4" />}
-          onClick={() => itemsStore.getState().setOnline(!online)}
-        >
-          {online ? t('Demo.Sync.Network.Online.Label') : t('Demo.Sync.Network.Offline.Label')}
-        </Button>
-        <Button
-          icon={<RefreshCw className="size-4" />}
-          onClick={() => void itemsStore.getState().refresh()}
-          disabled={!online}
-        >
-          {t('Demo.Sync.Refresh.Action')}
-        </Button>
-        <span className="text-mute">
-          {t('Demo.Sync.Queue.Count', { n: queued })}
-          {lastSyncedAt &&
-            ` · ${t('Demo.Sync.Synced.Label', { time: new Date(lastSyncedAt).toLocaleTimeString() })}`}
-        </span>
-        {lastError && <span className="text-bad">{lastError}</span>}
-      </div>
+      <Ds name="Alert">
+        <Alert tone="info" title={t('Demo.Picking.Rules.Title')}>
+          {t('Demo.Picking.Rules.Body')}
+        </Alert>
+      </Ds>
 
-      <SaveBackup />
+      <Ds name="Button">
+        <div className="flex flex-wrap items-center gap-3 rounded-blue-design border border-line bg-panel p-3 text-sm">
+          <Button
+            variant={online ? 'secondary' : 'danger'}
+            icon={online ? <Wifi className="size-4" /> : <WifiOff className="size-4" />}
+            onClick={() => itemsStore.getState().setOnline(!online)}
+          >
+            {online
+              ? t('Demo.Picking.Network.Online.Label')
+              : t('Demo.Picking.Network.Offline.Label')}
+          </Button>
+          <Button
+            icon={<RefreshCw className="size-4" />}
+            onClick={() => void itemsStore.getState().refresh()}
+            disabled={!online}
+          >
+            {t('Demo.Picking.Refresh.Action')}
+          </Button>
+          <span className="text-mute">
+            {t('Demo.Picking.Queue.Count', { n: queued })}
+            {lastSyncedAt &&
+              ` · ${t('Demo.Picking.Synced.Label', { time: new Date(lastSyncedAt).toLocaleTimeString() })}`}
+          </span>
+          {lastError && <span className="text-bad">{lastError}</span>}
+        </div>
+      </Ds>
 
-      <form onSubmit={submit} className="flex flex-wrap items-start gap-2 sm:flex-nowrap">
-        <Input
-          className="flex-1"
-          label={t('Demo.Sync.Add.Item.Label')}
-          placeholder={t('Demo.Sync.Add.Item.Placeholder')}
-          value={title}
-          error={addError || undefined}
-          onChange={(e) => {
-            setTitle(e.target.value);
-            setAddError('');
-          }}
-        />
-        <Button
-          type="submit"
-          variant="primary"
-          className="mt-6 max-sm:w-full"
-          icon={<Plus className="size-4" />}
-        >
-          {t('Demo.Sync.Add.Action')}
-        </Button>
-      </form>
+      <Ds name="BackupPanel">
+        <SaveBackup />
+      </Ds>
+
+      <Ds name="Input">
+        <form onSubmit={submit} className="flex flex-wrap items-start gap-2 sm:flex-nowrap">
+          <Input
+            className="flex-1"
+            label={t('Demo.Picking.Add.Item.Label')}
+            placeholder={t('Demo.Picking.Add.Item.Placeholder')}
+            value={title}
+            error={addError || undefined}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              setAddError('');
+            }}
+          />
+          <Button
+            type="submit"
+            variant="primary"
+            className="mt-6 max-sm:w-full"
+            icon={<Plus className="size-4" />}
+          >
+            {t('Demo.Picking.Add.Action')}
+          </Button>
+        </form>
+      </Ds>
 
       {list.length === 0 ? (
-        <p className="text-mute">{t('Demo.Sync.List.Empty')}</p>
+        <Ds name="EmptyState">
+          <EmptyState
+            icon={<Leaf aria-hidden className="size-6" />}
+            title={t('Demo.Picking.List.Empty')}
+            action={{
+              label: t('Demo.Picking.Seed.Action'),
+              icon: <Plus aria-hidden className="size-4" />,
+              onClick: seed,
+            }}
+          />
+        </Ds>
       ) : (
         <ul ref={listRef} className="relative m-0 list-none p-0">
           {list.map((item) => (
@@ -293,10 +336,10 @@ export function SyncDemo() {
         >
           <Trash2 className="size-4 shrink-0 text-mute" aria-hidden />
           <span className="min-w-0 break-words">
-            {t('Demo.Sync.Undo.Title', { title: undoable.title })}
+            {t('Demo.Picking.Undo.Title', { title: undoable.title })}
           </span>
           <Button variant="primary" icon={<Undo2 className="size-4" />} onClick={undoDelete}>
-            {t('Demo.Sync.Undo.Action')}
+            {t('Demo.Picking.Undo.Action')}
           </Button>
         </div>
       )}

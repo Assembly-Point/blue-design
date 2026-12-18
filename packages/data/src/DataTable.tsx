@@ -13,6 +13,7 @@
 import { Rows3 } from 'lucide-react';
 import { useState } from 'react';
 import { useDataT } from './catalog';
+import { FacetBar } from './FacetBar';
 import { virtualWindow } from './table-model';
 import {
   ColumnMenu,
@@ -46,32 +47,35 @@ export function TableToolbar<T>({
 }) {
   const t = useDataT();
   return (
-    <div className="flex items-center gap-2 pb-2">
-      <SearchBox value={table.query} onChange={table.setQuery} />
-      {table.groupModes.length > 0 && (
-        <label className="flex items-center gap-1 text-xs whitespace-nowrap text-mute">
-          <Rows3 aria-hidden size={14} />
-          <span className="sr-only sm:not-sr-only">{t('Data.Table.GroupBy.Label')}</span>
-          <select
-            value={table.groupId}
-            onChange={(e) => table.setGroupId(e.currentTarget.value)}
-            className="rounded-blue-design border border-line bg-bg px-1.5 py-1 text-xs text-fg"
-          >
-            <option value="none">{t('Data.Table.GroupBy.None')}</option>
-            {table.groupModes.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      <span className="hidden text-xs whitespace-nowrap text-mute sm:inline" aria-live="polite">
-        {count} rows
-      </span>
-      {extra}
-      <ColumnMenu table={table} />
-    </div>
+    <>
+      <div className="flex items-center gap-2 pb-2">
+        <SearchBox value={table.query} onChange={table.setQuery} />
+        {table.groupModes.length > 0 && (
+          <label className="flex items-center gap-1 text-xs whitespace-nowrap text-mute">
+            <Rows3 aria-hidden size={14} />
+            <span className="sr-only sm:not-sr-only">{t('Data.Table.GroupBy.Label')}</span>
+            <select
+              value={table.groupId}
+              onChange={(e) => table.setGroupId(e.currentTarget.value)}
+              className="rounded-blue-design border border-line bg-bg px-1.5 py-1 text-xs text-fg"
+            >
+              <option value="none">{t('Data.Table.GroupBy.None')}</option>
+              {table.groupModes.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <span className="hidden text-xs whitespace-nowrap text-mute sm:inline" aria-live="polite">
+          {count} rows
+        </span>
+        {extra}
+        <ColumnMenu table={table} />
+      </div>
+      <FacetBar table={table} />
+    </>
   );
 }
 
@@ -94,7 +98,10 @@ export function DataTable<T>(props: DataTableProps<T>) {
         // biome-ignore lint/a11y/noNoninteractiveTabindex: scroll region must be keyboard reachable
         tabIndex={0}
       >
-        <table className="w-full border-collapse text-sm" style={{ tableLayout: 'fixed' }}>
+        <table
+          className="w-full border-collapse text-sm"
+          style={{ tableLayout: 'fixed', minWidth: span * 120 }}
+        >
           <thead className="sticky top-0 z-10">
             <tr>
               {table.visible.map((c) => (
@@ -106,6 +113,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
                   width={table.widthOf(c)}
                   onResize={(w) => table.resize(c.id, w)}
                   draggable
+                  pinned={c.id === table.visible[0]?.id}
                   onDropOn={(from) => table.reorder(from, table.prefs.order.indexOf(c.id))}
                 />
               ))}
@@ -137,7 +145,10 @@ export function DataTable<T>(props: DataTableProps<T>) {
                   data-index={win.start + i}
                 >
                   {table.visible.map((c) => (
-                    <td key={c.id} className="truncate px-3 py-1.5">
+                    <td
+                      key={c.id}
+                      className={`truncate px-3 py-1.5 ${c.id === table.visible[0]?.id ? 'sticky left-0 bg-bg' : ''}`}
+                    >
                       <EditableCell
                         editable={!!c.editable && !!onEdit}
                         value={String(c.accessor(item.row) ?? '')}

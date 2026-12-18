@@ -159,7 +159,7 @@ export function ImageViewer({
       >
         <Button
           variant="ghost"
-          icon={<ChevronLeft className="size-4" />}
+          icon={<ChevronLeft className="size-6" />}
           aria-label={t('Data.Viewer.Previous.Action')}
           title={`${t('Data.Viewer.Previous.Action')} (←)`}
           disabled={total < 2}
@@ -173,7 +173,7 @@ export function ImageViewer({
         </span>
         <Button
           variant="ghost"
-          icon={<ChevronRight className="size-4" />}
+          icon={<ChevronRight className="size-6" />}
           aria-label={t('Data.Viewer.Next.Action')}
           title={`${t('Data.Viewer.Next.Action')} (→)`}
           disabled={total < 2}
@@ -182,28 +182,28 @@ export function ImageViewer({
         <span className="mx-1 h-5 w-px bg-line" aria-hidden="true" />
         <Button
           variant="ghost"
-          icon={<ZoomOut className="size-4" />}
+          icon={<ZoomOut className="size-6" />}
           aria-label={t('Data.Viewer.ZoomOut.Action')}
           title={`${t('Data.Viewer.ZoomOut.Action')} (-)`}
           onClick={() => zoom('out')}
         />
         <Button
           variant="ghost"
-          icon={<Maximize2 className="size-4" />}
+          icon={<Maximize2 className="size-6" />}
           aria-label={t('Data.Viewer.Fit.Action')}
           title={`${t('Data.Viewer.Fit.Action')} (0)`}
           onClick={fit}
         />
         <Button
           variant="ghost"
-          icon={<span className="text-xs font-semibold">1:1</span>}
+          icon={<span className="text-sm font-semibold">1:1</span>}
           aria-label={t('Data.Viewer.Actual.Action')}
           title={`${t('Data.Viewer.Actual.Action')} (1)`}
           onClick={actual}
         />
         <Button
           variant="ghost"
-          icon={<ZoomIn className="size-4" />}
+          icon={<ZoomIn className="size-6" />}
           aria-label={t('Data.Viewer.ZoomIn.Action')}
           title={`${t('Data.Viewer.ZoomIn.Action')} (+)`}
           onClick={() => zoom('in')}
@@ -214,14 +214,14 @@ export function ImageViewer({
         <span className="mx-1 h-5 w-px bg-line" aria-hidden="true" />
         <Button
           variant="ghost"
-          icon={<RotateCcw className="size-4" />}
+          icon={<RotateCcw className="size-6" />}
           aria-label={t('Data.Viewer.RotateLeft.Action')}
           title={`${t('Data.Viewer.RotateLeft.Action')} (Maj+R)`}
           onClick={() => rotate(-1)}
         />
         <Button
           variant="ghost"
-          icon={<RotateCw className="size-4" />}
+          icon={<RotateCw className="size-6" />}
           aria-label={t('Data.Viewer.RotateRight.Action')}
           title={`${t('Data.Viewer.RotateRight.Action')} (R)`}
           onClick={() => rotate(1)}
@@ -230,7 +230,7 @@ export function ImageViewer({
           variant="ghost"
           pearl={showInfo}
           aria-pressed={showInfo}
-          icon={<Info className="size-4" />}
+          icon={<Info className="size-6" />}
           aria-label={t('Data.Viewer.Info.Action')}
           title={`${t('Data.Viewer.Info.Action')} (I)`}
           onClick={() => setShowInfo((s) => !s)}
@@ -239,7 +239,7 @@ export function ImageViewer({
           variant="ghost"
           pearl={playing}
           aria-pressed={playing}
-          icon={playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+          icon={playing ? <Pause className="size-6" /> : <Play className="size-6" />}
           aria-label={playing ? t('Data.Viewer.Pause.Action') : t('Data.Viewer.Play.Action')}
           title={`${playing ? t('Data.Viewer.Pause.Action') : t('Data.Viewer.Play.Action')} (Espace)`}
           disabled={total < 2}
@@ -247,7 +247,7 @@ export function ImageViewer({
         />
         <Button
           variant="ghost"
-          icon={<Download className="size-4" />}
+          icon={<Download className="size-6" />}
           aria-label={t('Data.Viewer.Download.Action')}
           title={t('Data.Viewer.Download.Action')}
           disabled={!current}

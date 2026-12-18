@@ -5,24 +5,34 @@
  * need is re-exported below, so a file inside the package can move without breaking an app.
  *
  * What it gives you, grouped: the scene and its lights and effects (Scene, Lighting, Effects), the
- * objects (heroes, MapExtrusion, StudioFloor, the picker), the quality system (hooks, QualityPanel
+ * blueberry objects (Blueberry, BlueberryBush, OrchardRows, PieHero, HarvestCrate, the heroes, MapExtrusion),
+ * the floor and the picker, the quality system (hooks, QualityPanel
  * and its tiers), the geometry helpers (geo) and the perf overlay (stats).
  *
  * Worth knowing: add new exports here. demos.tsx is deliberately left out, because production code
  * must not depend on demo data. variants is exported for the wiki only.
  */
+export * from './anim';
 export * from './applyLayers';
+export * from './Blueberry';
+export * from './BlueberryBush';
+export * from './berries';
+export * from './bushModel';
+export { useT as useThreeT } from './catalog';
 export type { DisplayLayerBarProps } from './DisplayLayerBar';
 export { DisplayLayerBar } from './DisplayLayerBar';
 export * from './displayLayers';
 export * from './Effects';
 export * from './geo';
+export * from './HarvestCrate';
 export * from './heroes';
 export * from './hooks';
 export * from './Lighting';
 export { MapExtrusion } from './MapExtrusion';
+export * from './OrchardRows';
 export * from './PhysicsBodies';
 export * from './Picker';
+export * from './PieHero';
 export * from './physics';
 export * from './QualityPanel';
 export * from './quality';

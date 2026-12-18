@@ -27,7 +27,7 @@ test('a weak device switches to economy with a top-right toast, and Undo restore
         : (get as (n: string) => unknown).call(this, name);
     };
   });
-  await page.goto('/design/demo/');
+  await page.goto('/design/app/operations');
   const html = page.locator('html');
   await expect(html).not.toHaveAttribute('data-perf', 'economy');
 

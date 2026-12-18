@@ -1,4 +1,3 @@
-import { EconomyButton } from '@blue-design/adaptive';
 import {
   aiMode,
   aiSource,
@@ -6,35 +5,34 @@ import {
   PaletteHost,
   type PaletteItem,
 } from '@blue-design/commands';
-import { NotificationBell, ToastHost } from '@blue-design/feedback';
+import { ToastHost } from '@blue-design/feedback';
 import { useLocale } from '@blue-design/i18n';
 import { Meta, pageMeta } from '@blue-design/meta';
-import { BuildBanner, BuildCi, MobileNav, type NavItem, SwUpdateBanner } from '@blue-design/shell';
+import { BuildBanner, MobileNav, type NavItem, SwUpdateBanner } from '@blue-design/shell';
 import { BlueLightFilter } from '@blue-design/tokens';
-import {
-  Button,
-  cn,
-  Dialog,
-  Footer,
-  LanguageSwitcher,
-  SidePanel,
-  ThemeToggle,
-} from '@blue-design/ui';
-import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
-import { Menu, Newspaper, Search, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { activeLeafId, Button, Dialog, Footer, ThemeToggle } from '@blue-design/ui';
+import { Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
+import { Menu, Newspaper, Play, Search, X } from 'lucide-react';
+import { cloneElement, type ReactElement, useEffect, useRef, useState } from 'react';
 import { type AiPreview, makeAiAsk } from './AiPalette';
+import { BrandMark } from './BrandMark';
 import { postText, SITE_POSTS } from './blog-posts';
-import { DEMO_PAGES, demoHref } from './demoPages';
+import { SiteCrumbs } from './crumbs';
+import { LensButton } from './farm/LensButton';
 import { useSiteT } from './i18n';
-import { NAV, navLabel, navTree } from './nav';
-import { OnboardingGate } from './Onboarding';
-
-/** Pages on the phone bottom bar; the others wait in the More sheet. */
-const MOBILE_PINNED = ['/elements', '/components', '/roadmap', '/wiki'];
-
-import { pageEntries } from './paletteEntries';
+import { NAV, navLabel, navLeaves, navTree } from './nav';
+import { type NavItemKey, navText } from './navItems.i18n';
+import { farmEntries, pageEntries } from './paletteEntries';
+import { SiteMenu } from './SiteMenu';
 import { matchesShortcut } from './shortcutStore';
+
+/** Pages on the phone bottom bar, with a one word label that fits; every other page waits in the More sheet. */
+const MOBILE_PINNED: Record<string, NavItemKey> = {
+  '/': 'Nav.Short.Dashboard.Label',
+  '/app/orchard': 'Nav.Short.Orchard.Label',
+  '/app/kitchen': 'Nav.Short.Kitchen.Label',
+  '/app/buyers': 'Nav.Short.Buyers.Label',
+};
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 const menuButton = () => document.getElementById('site-menu');
@@ -102,17 +100,32 @@ export function Layout() {
     };
   }, [open]);
 
-  const tree = navTree(t, locale === 'fr' ? 'fr' : 'en');
-  /** Phone bottom bar: the four most used pages, the rest of NAV in the More sheet. */
-  const mobileItems: NavItem[] = NAV.map((n) => ({
-    id: n.to,
-    label: navLabel(t, n),
-    icon: <n.Icon className="size-5" aria-hidden />,
-    pinned: MOBILE_PINNED.includes(n.to),
+  const lang = locale === 'fr' ? 'fr' : 'en';
+  const tree = navTree(t, lang);
+  /** Phone bottom bar: the four pages a grower opens most, every other page of the menu in the More sheet. */
+  const mobileItems: NavItem[] = navLeaves(tree).map((leaf) => ({
+    id: leaf.href ?? leaf.id,
+    label: MOBILE_PINNED[leaf.href ?? leaf.id]
+      ? navText(lang, MOBILE_PINNED[leaf.href ?? leaf.id] as NavItemKey)
+      : leaf.label,
+    icon: cloneElement(leaf.icon as ReactElement<{ className?: string }>, { className: 'size-5' }),
+    pinned: (leaf.href ?? leaf.id) in MOBILE_PINNED,
   }));
-  const activePath = path.replace(/\/+$/, '') || '/';
+  const activePath = activeLeafId(tree, path) ?? '';
+  /** The builder is a separate app: a plain navigation, not a router one. */
+  const goTo = (id: string) => {
+    if (id.startsWith('/design/')) window.location.assign(id);
+    else void navigate({ to: id });
+  };
 
   const commands: PaletteItem[] = [
+    ...farmEntries(lang).map((e) => ({
+      id: e.to,
+      label: e.label,
+      icon: e.icon,
+      keywords: e.keywords,
+      run: () => void navigate({ to: e.to }),
+    })),
     ...pageEntries(t).map((e) => ({
       id: e.to,
       label: e.label,
@@ -136,12 +149,6 @@ export function Layout() {
       icon: n.Icon,
       run: () => void navigate({ to: n.to }),
     })),
-    ...DEMO_PAGES.map((p) => ({
-      id: demoHref(p),
-      label: `${t('Site.Demo.Label')}: ${t(p.key as never)}`,
-      icon: p.Icon,
-      run: () => void navigate({ to: demoHref(p) }),
-    })),
   ];
 
   return (
@@ -157,19 +164,19 @@ export function Layout() {
           aria-controls="site-nav"
           onClick={() => setOpen((o) => !o)}
         />
-        <span className="flex items-center gap-2.5 whitespace-nowrap font-semibold">
-          <i className="block size-4.5 shrink-0 rounded-full bg-acc" />
-          <span className="max-[420px]:sr-only">Blue Design{/* i18n-ignore: brand name */}</span>
+        <span className="flex items-center gap-2 whitespace-nowrap font-semibold">
+          <BrandMark />
+          <span className="max-[380px]:sr-only">{navText(lang, 'Nav.Farm.Group.Label')}</span>
         </span>
-        <span className="ml-auto flex items-center gap-1">
+        {/* The right edge is kept free for the floating build pill; language and economy sit in the drawer. */}
+        <span className="ml-auto flex items-center gap-1 pr-[4.5rem]">
           <Button
             variant="ghost"
             icon={<Search className="size-4" />}
             aria-label={t('Site.Search.Open.Action')}
             onClick={openCommandPalette}
           />
-          <EconomyButton />
-          <LanguageSwitcher variant="toggle" />
+          <LensButton compact />
           <ThemeToggle labels={themeLabels} />
         </span>
       </header>
@@ -185,91 +192,12 @@ export function Layout() {
           }}
         />
       )}
-      <SidePanel
-        id="site"
-        navId="site-nav"
-        navRef={drawer}
-        ariaLabel={t('Site.Menu.Label')}
-        nodes={tree}
-        labels={{
-          collapse: t('Site.Panel.Collapse.Label'),
-          expand: t('Site.Panel.Expand.Label'),
-          resize: t('Site.Panel.Resize.Label'),
-          customize: t('Site.Panel.Customize.Label'),
-          done: t('Site.Panel.Done.Action'),
-          reset: t('Site.Panel.Reset.Action'),
-          hide: t('Site.Panel.Hide.Label'),
-          show: t('Site.Panel.Show.Label'),
-          up: t('Site.Panel.Up.Label'),
-          down: t('Site.Panel.Down.Label'),
-        }}
-        className={cn(
-          'fixed bottom-0 left-0 z-20 transition-transform',
-          'top-(--ap-bar) md:static md:top-auto md:translate-x-0',
-          open ? 'translate-x-0' : 'max-md:invisible -translate-x-full',
-        )}
-        renderLink={(n, { className, children }) =>
-          n.href?.startsWith('/design/') ? (
-            <a href={n.href} className={className} title={n.label}>
-              {children}
-            </a>
-          ) : (
-            <Link to={n.href ?? '/'} className={className} title={n.label}>
-              {children}
-            </Link>
-          )
-        }
-        header={(rail) => (
-          <div
-            className={cn(
-              'hidden items-center gap-2.5 px-2.5 pt-1 pb-4 font-semibold md:flex',
-              rail && 'justify-center px-0',
-            )}
-          >
-            <i className="block size-4.5 shrink-0 rounded-full bg-acc" />
-            {!rail && 'Blue Design'}
-          </div>
-        )}
-        footer={(rail) => (
-          <div
-            className={cn(
-              'hidden flex-wrap items-center gap-1.5 px-1.5 pb-2 md:flex',
-              rail && 'flex-col px-0',
-            )}
-          >
-            <ThemeToggle labels={themeLabels} />
-            <BuildCi lang={locale} />
-            <EconomyButton />
-            <NotificationBell />
-            <LanguageSwitcher variant="toggle" />
-            <button
-              type="button"
-              onClick={openCommandPalette}
-              aria-label={rail ? t('Site.Search.Label') : undefined}
-              aria-keyshortcuts="Control+K"
-              className="flex cursor-pointer items-center gap-1.5 rounded-blue-design-sm border-0 bg-transparent px-2 py-1.5 text-xs text-mute hover:bg-fg/10"
-            >
-              <Search className="size-3.5" aria-hidden />
-              {!rail && (
-                <>
-                  {t('Site.Search.Label')}
-                  <kbd className="pointer-coarse:hidden">
-                    {'Ctrl+K' /* i18n-ignore: key name */}
-                  </kbd>
-                </>
-              )}
-            </button>
-          </div>
-        )}
-      />
+      <SiteMenu tree={tree} current={path} open={open} navRef={drawer} />
       {/* The footer sits in the column flow, so the page always scrolls above it whatever its height. */}
       <div inert={open || undefined} className="flex min-w-0 flex-1 flex-col">
-        {/* Desktop top-right switch: the phone header has its own copy above. */}
-        <div className="hidden shrink-0 justify-end px-[clamp(20px,5vw,72px)] pt-3 md:flex">
-          <ThemeToggle labels={themeLabels} />
-        </div>
         <main className="min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-6 md:pt-10 md:pb-10">
           <div className="mx-auto max-w-[72rem]">
+            <SiteCrumbs tree={tree} path={path} />
             <Outlet />
           </div>
         </main>
@@ -278,18 +206,13 @@ export function Layout() {
           <Footer
             lang={locale === 'fr' ? 'fr' : 'en'}
             healthUrl="/design/api/health"
-            commitUrl="https://github.com/AldeRoberge/apds/commit/"
+            commitUrl="https://github.com/Assembly-Point/apds/commit/"
             changelogHref="/design/changelog"
             statusHref="/design/status"
           />
         </div>
       </div>
-      <MobileNav
-        items={mobileItems}
-        active={activePath}
-        onSelect={(id) => void navigate({ to: id })}
-        maxBar={4}
-      />
+      <MobileNav items={mobileItems} active={activePath} onSelect={goTo} maxBar={4} />
       <PaletteHost
         items={commands}
         placeholder={t('Site.Search.Placeholder')}
@@ -312,10 +235,15 @@ export function Layout() {
         title={t('Site.Ai.Preview.Title')}
         footer={
           <>
-            <Button variant="ghost" onClick={() => setAiPreview(null)}>
+            <Button
+              variant="ghost"
+              icon={<X size={14} aria-hidden />}
+              onClick={() => setAiPreview(null)}
+            >
               {t('Site.Ai.Preview.Cancel.Action')}
             </Button>
             <Button
+              icon={<Play size={14} aria-hidden />}
               onClick={() => {
                 aiPreview?.run();
                 setAiPreview(null);
@@ -331,7 +259,6 @@ export function Layout() {
       </Dialog>
       <BuildBanner lang={locale} />
       <SwUpdateBanner />
-      <OnboardingGate />
       <ToastHost />
       <BlueLightFilter />
     </div>

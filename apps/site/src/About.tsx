@@ -11,10 +11,12 @@
  */
 import { Button, cn, Switch } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
-import { Award, Download, FileText, Info, Palette } from 'lucide-react';
+import { ArrowLeft, Award, Download, FileText, Info, Palette } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { renderSvgToPng, saveBlob } from './brandPng';
+import { useAboutT } from './catalog.about';
 import { useVersion } from './data';
+import { CREW, DOGFOOD } from './farm/domain';
 import { useSiteT } from './i18n';
 import { LicensesList } from './LicensesList';
 import { DEV_TAPS, setDevMode, useLabs } from './labs';
@@ -31,6 +33,7 @@ const Lead = ({ children }: { children: ReactNode }) => (
 
 export function AboutIndex() {
   const t = useSiteT();
+  const ta = useAboutT();
   const tl = useLabsT();
   const labs = useLabs();
   const version = useVersion();
@@ -68,6 +71,46 @@ export function AboutIndex() {
     <>
       <H1>{t('Site.About.Title')}</H1>
       <Lead>{t('Site.About.Description')}</Lead>
+      <div className="mb-9 grid max-w-[60rem] gap-6 md:grid-cols-2">
+        <section>
+          <h2 className="mb-2 mt-0 text-xl font-semibold">{ta('Site.About.Story.Title')}</h2>
+          <p className="m-0 text-mute">{ta('Site.About.Story.Text')}</p>
+        </section>
+        <section>
+          <h2 className="mb-2 mt-0 text-xl font-semibold">{ta('Site.About.Product.Title')}</h2>
+          <p className="m-0 text-mute">{ta('Site.About.Product.Text')}</p>
+        </section>
+      </div>
+      <section className="mb-9" aria-labelledby="about-team">
+        <h2 id="about-team" className="mb-1 mt-0 text-xl font-semibold">
+          {ta('Site.About.Team.Title')}
+        </h2>
+        <p className="m-0 mb-4 text-mute">{ta('Site.About.Team.Text')}</p>
+        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3.5 p-0">
+          {CREW.map((name) => (
+            <li
+              key={name}
+              className="flex items-start gap-3 rounded-blue-design border border-line bg-panel p-4"
+            >
+              <span
+                className="flex size-10 shrink-0 items-center justify-center rounded-full bg-acc/15 font-semibold text-acc"
+                aria-hidden
+              >
+                {name.charAt(0)}
+              </span>
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-semibold">{name}</span>
+                <span className="text-sm text-mute">{ta(`Site.About.Team.${name}.Role`)}</span>
+                {name === DOGFOOD.dog && (
+                  <span className="mt-1 text-sm text-mute">
+                    {ta('Site.About.Team.Biscuit.Note')}
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3.5">
         {sections.map(({ to, label, text, Icon }) => (
           <Link
@@ -120,10 +163,23 @@ const BUILT_WITH = [
 
 export function Credits() {
   const t = useSiteT();
+  const ta = useAboutT();
   return (
     <>
       <H1>{t('Site.About.Credits.Title')}</H1>
       <Lead>{t('Site.About.Credits.Description')}</Lead>
+      <section className="mb-7">
+        <h2 className="mb-2 text-xl font-semibold">{ta('Site.About.Credits.Farm.Title')}</h2>
+        <ul className="m-0 pl-5">
+          {CREW.map((name) => (
+            <li key={name} className="mb-1.5">
+              {name}
+              <span className="text-mute"> · {ta(`Site.About.Team.${name}.Role`)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mb-0 mt-3 max-w-[48rem] text-mute">{ta('Site.About.Credits.Farm.Thanks')}</p>
+      </section>
       <section className="mb-7">
         <h2 className="mb-2 text-xl font-semibold">{t('Site.About.Credits.Design.Title')}</h2>
         <ul className="m-0 pl-5">
@@ -225,7 +281,11 @@ export function Licenses() {
       <p className="m-0 mb-4 text-mute">{t('Site.About.Licenses.Third.Description')}</p>
       <LicensesList />
       <div className="mt-6">
-        <Button variant="ghost" onClick={() => window.history.back()}>
+        <Button
+          variant="ghost"
+          icon={<ArrowLeft size={14} aria-hidden />}
+          onClick={() => window.history.back()}
+        >
           {t('Site.Back.Action')}
         </Button>
       </div>

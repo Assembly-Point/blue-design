@@ -18,6 +18,9 @@ import type { LoadState } from './loadPhase';
 import {
   SkeletonAvatar,
   SkeletonCard,
+  SkeletonDetail,
+  SkeletonForm,
+  SkeletonGrid,
   SkeletonList,
   SkeletonPage,
   SkeletonTable,
@@ -79,6 +82,21 @@ export function SkeletonGallery() {
         <Sample className="sm:col-span-2">
           <LoadingView state={state} skeleton={<SkeletonPage blocks={2} />}>
             {real('Page content')}
+          </LoadingView>
+        </Sample>
+        <Sample className="sm:col-span-2">
+          <LoadingView state={state} skeleton={<SkeletonGrid tiles={4} />}>
+            {real('Grid content')}
+          </LoadingView>
+        </Sample>
+        <Sample>
+          <LoadingView state={state} skeleton={<SkeletonForm fields={2} />}>
+            {real('Form content')}
+          </LoadingView>
+        </Sample>
+        <Sample>
+          <LoadingView state={state} skeleton={<SkeletonDetail />}>
+            {real('Detail content')}
           </LoadingView>
         </Sample>
       </div>
