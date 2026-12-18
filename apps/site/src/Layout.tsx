@@ -25,6 +25,7 @@ import { Menu, Newspaper, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { type AiPreview, makeAiAsk } from './AiPalette';
 import { postText, SITE_POSTS } from './blog-posts';
+import { SiteCrumbs } from './crumbs';
 import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
 import { NAV, navLabel, navTree } from './nav';
@@ -271,6 +272,7 @@ export function Layout() {
         </div>
         <main className="min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-6 md:pt-10 md:pb-10">
           <div className="mx-auto max-w-[72rem]">
+            <SiteCrumbs tree={tree} path={path} />
             <Outlet />
           </div>
         </main>

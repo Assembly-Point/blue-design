@@ -14,6 +14,7 @@ import {
   Slider,
   Switch,
   useCopy,
+  VolumeIcon,
   VVD_ICON_NAMES,
   VvdIcon,
 } from '@blue-design/ui';
@@ -30,6 +31,7 @@ export function SliderSwitchDemo() {
     <div className="flex w-full max-w-md flex-col gap-4">
       <Slider
         label={t('Demo.Ui.Slider.Volume.Label')}
+        icon={<VolumeIcon value={volume} muted={!on} />}
         value={volume}
         onChange={setVolume}
         format={(v) => `${v}%`}

@@ -116,6 +116,7 @@ export function DataDemo() {
       {
         id: 'design',
         title: t('Demo.Data.Timeline.Task.Design.Title'),
+        section: t('Demo.Data.Timeline.Section.Plan'),
         start: '2026-12-21',
         end: '2026-12-23',
         progress: 1,
@@ -124,12 +125,23 @@ export function DataDemo() {
       {
         id: 'build',
         title: t('Demo.Data.Timeline.Task.Build.Title'),
+        section: t('Demo.Data.Timeline.Section.Plan'),
         start: '2026-12-23',
         end: '2027-01-06',
         progress: 0.4,
       },
       {
+        id: 'copy',
+        title: t('Demo.Data.Timeline.Task.Copy.Title'),
+        section: t('Demo.Data.Timeline.Section.Plan'),
+        parent: 'build',
+        start: '2026-12-28',
+        end: '2026-12-31',
+        progress: 0.2,
+      },
+      {
         id: 'ship',
+        section: t('Demo.Data.Timeline.Section.Release'),
         title: t('Demo.Data.Timeline.Task.Ship.Title'),
         start: '2027-01-07',
         progress: 0,

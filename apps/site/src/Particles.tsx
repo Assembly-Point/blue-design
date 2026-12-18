@@ -18,10 +18,12 @@ import {
   Particles,
   type ParticlesHandle,
   particles,
+  Slider,
 } from '@blue-design/ui';
-import { Check, PartyPopper, Wand2 } from 'lucide-react';
+import { Check, PartyPopper, Sparkles, Wand2 } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
 import { useLandingT } from './catalog.landing';
+import { MotionRequiredBanner } from './MotionRequiredBanner';
 
 const H2 = ({ children }: { children: ReactNode }) => (
   <h2 className="mt-9 mb-1 text-xl font-semibold">{children}</h2>
@@ -38,6 +40,7 @@ export function ParticlesPage() {
 
   return (
     <>
+      <MotionRequiredBanner />
       <h1 className="m-0 mb-1.5 text-[clamp(28px,4vw,40px)] font-bold tracking-tight">
         {t('Site.Particles.Title')}
       </h1>
@@ -95,18 +98,17 @@ export function ParticlesPage() {
           >
             {done ? t('Site.Particles.Screen.Done') : t('Site.Particles.Screen.Action')}
           </Button>
-          <label className="flex min-w-48 flex-1 items-center gap-2 text-sm text-mute">
-            {t('Site.Particles.Amount')}
-            <input
-              type="range"
-              min={0.4}
-              max={2}
-              step={0.1}
-              value={intensity}
-              onChange={(e) => setIntensity(Number(e.target.value))}
-              className="flex-1"
-            />
-          </label>
+          <Slider
+            className="min-w-48 flex-1"
+            icon={<Sparkles className="size-4" />}
+            label={t('Site.Particles.Amount')}
+            value={intensity}
+            min={0.4}
+            max={2}
+            step={0.1}
+            format={(v) => `×${v.toFixed(1)}`}
+            onChange={setIntensity}
+          />
         </div>
       </div>
     </>

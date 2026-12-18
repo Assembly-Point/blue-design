@@ -14,8 +14,15 @@ const build = (id: string) => {
 };
 
 describe('page templates', () => {
-  it('lists a blank page first, then the code hosting and chess pages', () => {
-    expect(TEMPLATES.map((t) => t.id)).toEqual(['blank', 'code-hosting', 'chess']);
+  it('lists a blank page first, then the code hosting, chess and card studio pages', () => {
+    expect(TEMPLATES.map((t) => t.id)).toEqual(['blank', 'code-hosting', 'chess', 'card-studio']);
+  });
+
+  it('gives the card studio page one number field for each design size, in millimetres', () => {
+    const fields = all(build('card-studio').root).filter((n) => n.type === 'input');
+    const numbers = fields.filter((n) => n.props.type === 'number');
+    expect(numbers.map((n) => n.props.name)).toEqual(['width', 'height', 'depth', 'angle']);
+    expect(numbers.map((n) => n.props.placeholder)).toEqual(['105', '85', '35', '90']);
   });
 
   it('draws the chess board as 64 cells in an 8 by 8 grid, with 32 starting pieces', () => {

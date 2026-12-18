@@ -12,7 +12,7 @@
  * Worth knowing: Escape closes the popover and stops there, so a Dialog around the picker
  * stays open. A press outside the popover closes it too.
  */
-import { Pipette } from 'lucide-react';
+import { Palette, Pipette } from 'lucide-react';
 import { type KeyboardEvent, type PointerEvent, useEffect, useId, useRef, useState } from 'react';
 import { useUiT } from './catalog';
 import { cn } from './cn';
@@ -191,6 +191,7 @@ export function ColorPicker({
             />
           </div>
           <Slider
+            icon={<Palette className="size-4" />}
             label={t('Ui.ColorPicker.Hue.Label')}
             value={hue}
             min={0}

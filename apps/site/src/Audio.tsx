@@ -27,10 +27,24 @@ const Code = ({ children }: { children: string }) => (
   </pre>
 );
 
-// The drum rack pads at the top of the page: the four UI sounds that every button and switch makes.
-const SOUNDBOARD = ['click', 'tap', 'toggleOn', 'toggleOff'];
+// Every sound the page can play, as drum rack pads. Plain names go to audio.play, the last one is an event.
+const SOUNDBOARD = [
+  'click',
+  'tap',
+  'toggleOn',
+  'toggleOff',
+  'open',
+  'close',
+  'success',
+  'error',
+  'bounce',
+];
 
-const SOUNDS = ['open', 'close', 'success', 'error', 'bounce'];
+const NOTIFY_EVENT = 'notify:success';
+
+// Square pads: icon over label, a fixed 7rem so every row lines up.
+const PAD =
+  'size-28 min-w-0 flex-col justify-center gap-2 px-1! text-center [overflow-wrap:anywhere]';
 
 // Bus and event names are identifiers from @blue-design/audio: only the descriptions are translated.
 const BUSES = [
@@ -60,43 +74,30 @@ export function Audio() {
       <Lead>{t('Site.Audio.Description')}</Lead>
 
       <H2>{t('Site.Audio.Soundboard.Title')}</H2>
-      <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {SOUNDBOARD.map((n) => (
-            <Button
-              key={n}
-              data-sfx="off"
-              className="justify-center"
-              icon={<Waves className="size-4" />}
-              onClick={() => audio.play(n, {})}
-            >
-              {n}
-            </Button>
-          ))}
-        </div>
+      <div className="grid grid-cols-[repeat(auto-fill,7rem)] justify-center gap-2 sm:justify-start rounded-blue-design border border-line bg-panel p-5">
+        {SOUNDBOARD.map((n) => (
+          <Button
+            key={n}
+            data-sfx="off"
+            className={PAD}
+            icon={<Waves className="size-6" />}
+            onClick={() => audio.play(n, n === 'bounce' ? { pitch: 4 } : {})}
+          >
+            {n}
+          </Button>
+        ))}
+        <Button
+          variant="primary"
+          className={PAD}
+          icon={<Music className="size-6" />}
+          onClick={() => audio.emit(NOTIFY_EVENT)}
+        >
+          {NOTIFY_EVENT}
+        </Button>
       </div>
 
       <H2>{t('Site.Audio.Try.Title')}</H2>
       <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
-        <div className="flex flex-wrap gap-2">
-          {SOUNDS.map((n) => (
-            <Button
-              key={n}
-              data-sfx="off"
-              icon={<Waves className="size-4" />}
-              onClick={() => audio.play(n, n === 'bounce' ? { pitch: 4 } : {})}
-            >
-              {n}
-            </Button>
-          ))}
-          <Button
-            variant="primary"
-            icon={<Music className="size-4" />}
-            onClick={() => audio.emit('notify:success')}
-          >
-            notify:success
-          </Button>
-        </div>
         <AudioMixer lang={locale === 'fr' ? 'fr' : 'en'} />
       </div>
 

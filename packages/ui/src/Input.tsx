@@ -53,7 +53,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             id={inputId}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${inputId}-err` : undefined}
-            className="min-w-0 flex-1 border-0 bg-transparent py-1.5 text-sm text-fg outline-none placeholder:text-mute disabled:opacity-50"
+            // blue-design-bare: the field box draws the focus ring; without it the global focus outline
+            // also wraps this inner input and pokes out past the box edges as green lines.
+            className="blue-design-bare min-w-0 flex-1 border-0 bg-transparent py-1.5 text-sm text-fg outline-none placeholder:text-mute disabled:opacity-50"
             {...rest}
           />
           {trailing}

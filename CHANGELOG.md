@@ -2,10 +2,40 @@
 
 - The side panel starts folded and splits into Components, Screens, Documentation and Project. Each package on the Components page has a Documentation popup.
   fr: Le panneau latéral démarre replié et se divise en Composants, Écrans, Documentation et Projet. Chaque paquet de la page Composants a une fenêtre de documentation.
+## 2026-12-18
+
+- The Pause/Resume button in background jobs keeps its width when toggled, and Gantt task names wrap instead of being cut off.
+  fr: Le bouton Mettre en pause/Reprendre des tâches en arrière-plan garde la même largeur, et les noms de tâches du diagramme de Gantt passent à la ligne au lieu d'être coupés.
+- Every slider now has an icon, and long labels (like "Réverbération") wrap instead of overlapping the slider; on phones the slider track stays thin.
+  fr: Chaque curseur a maintenant une icône, et les longs libellés (comme « Réverbération ») passent à la ligne au lieu de chevaucher le curseur; sur téléphone, la piste du curseur reste fine.
+- Mini charts (sparklines) show the value on hover, touch or keyboard: a vertical line, a dot on the line and the number.
+  fr: Les mini-graphiques affichent la valeur au survol, au toucher ou au clavier : une ligne verticale, un point sur la courbe et le nombre.
+- Hovering a slice of a donut chart dims the other legend entries, and hovering a legend entry highlights its slice.
+  fr: Survoler une part d’un graphique en anneau estompe les autres entrées de la légende, et survoler une entrée de la légende met sa part en valeur.
+- Skeleton placeholders for grids of tiles, forms and detail pages are ready for views that load those shapes.
+  fr: Des squelettes de chargement pour les grilles de vignettes, les formulaires et les pages de détail sont disponibles pour les vues qui chargent ces mises en page.
+- The particles page shows a warning banner at the top when your device asks for reduced motion, since the effects will not render properly there.
+  fr: La page Particules affiche une bannière d’avertissement en haut quand votre appareil demande de réduire les mouvements, car les effets ne s’y afficheront pas correctement.
+- New Breadcrumbs component: every page shows where it lives (Design, Layers) with one click back to each place, the tree and the builder inspector show the path to the selection, and on a phone the middle places fold to their icons.
+  fr: Nouveau composant Fil d’Ariane : chaque page montre où elle se trouve (Design, Couches) avec un clic pour revenir à chaque niveau, l’arborescence et l’inspecteur du concepteur montrent le chemin jusqu’à la sélection, et sur téléphone les niveaux du milieu se réduisent à leur icône.
+
+- The new page picker offers a Card Studio page: a template list, a preview, and width, height, depth and angle fields in millimetres.
+  fr: Le choix de nouvelle page propose une page Card Studio : une liste de modèles, un aperçu et des champs de largeur, hauteur, profondeur et angle en millimètres.
+- The volume sliders and mute buttons show a speaker that follows the level, from muted to three sound lines.
+  fr: Les curseurs de volume et les boutons muet affichent un haut-parleur qui suit le niveau, de muet à trois lignes de son.
+- Audio page: every sound (open, close, success, error, bounce, notify:success) is now a pad in the Table de sons, and the pads are square.
+  fr: Page Audio : tous les sons (open, close, success, error, bounce, notify:success) sont maintenant des tampons dans la Table de sons, et les tampons sont carrés.
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
+- Buttons, tabs and menu triggers keep their label and icon on one line instead of wrapping.
+  fr: Les boutons, onglets et déclencheurs de menu gardent leur libellé et leur icône sur une seule ligne au lieu de passer à la ligne.
+- Right-clicking anywhere in the app now opens a menu with the usual commands (copy, paste, open link, save image, print), grouped under small titles like in Card Studio. Shift + right-click still shows the browser menu.
+  fr: Un clic droit n’importe où dans l’application ouvre maintenant un menu avec les commandes habituelles (copier, coller, ouvrir le lien, enregistrer l’image, imprimer), regroupées sous de petits titres comme dans Card Studio. Maj + clic droit affiche toujours le menu du navigateur.
+
 - The chess page highlights only the moves the rules allow for a selected piece.
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
+- The timeline groups tasks into collapsible sections, sorts them by start, end or title, filters by text and colour, and indents subtasks under their parent.
+  fr: L’échéancier regroupe les tâches en sections repliables, les trie par début, fin ou titre, les filtre par texte et couleur, et indente les sous-tâches sous leur parent.
 
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.
@@ -55,6 +85,17 @@
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
+- The small buttons in error panels and settings (Copy for AI, then Copied) keep their width and icon position when the label changes, instead of shrinking.
+  fr: Les petits boutons des panneaux d’erreur et des réglages (Copier pour l’IA, puis Copié) gardent leur largeur et la position de leur icône quand le texte change, au lieu de rétrécir.
+
+- Text fields show one clean focus ring around the whole box; the extra green lines inside it are gone.
+  fr: Les champs de texte affichent un seul contour de focus propre autour de toute la boîte; les lignes vertes en trop à l’intérieur ont disparu.
+
+- Buttons keep their icon and label at the left edge, so the icon no longer shifts when the label changes (for example Send, then Sending).
+  fr: Les boutons gardent leur icône et leur texte à gauche, donc l’icône ne bouge plus quand le texte change (par exemple Envoyer, puis Envoi en cours).
+
+- The image viewer's toolbar icons are larger and easier to see.
+  fr: Les icônes de la barre d’outils de la visionneuse sont plus grandes et plus faciles à voir.
 - Builder: Shift-click or Ctrl-click adds blocks to a selection, Ctrl+A selects all, and Delete, arrow keys, Ctrl+D and dragging act on the whole group. The layers panel shows each block's kind as an icon, and double-click renames a layer.
   fr: Dans le Constructeur, Maj-clic ou Ctrl-clic ajoute des blocs à la sélection, Ctrl+A sélectionne tout, et Supprimer, les flèches, Ctrl+D et le glissement agissent sur tout le groupe. Le panneau des calques montre le type de chaque bloc par une icône, et un double-clic renomme un calque.
 - The licences table shows what each package does, and each column can be sorted (the sort stays in the link).

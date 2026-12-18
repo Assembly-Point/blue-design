@@ -2,6 +2,7 @@ import '@fontsource-variable/lexend';
 
 export { Alert, type AlertProps, type AlertTone } from './Alert';
 export { Badge, type BadgeProps, type BadgeTone, type BadgeVariant } from './Badge';
+export { Breadcrumbs, type BreadcrumbsProps, type Crumb } from './Breadcrumbs';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
 export {
   BACKDROP_DEFAULTS,
@@ -10,6 +11,8 @@ export {
   backdropVars,
   useBackdrop,
 } from './backdrop';
+export { type CrumbRole, crumbRole, findTrail } from './breadcrumbs-model';
+export { useButtonLabelFit } from './buttonLabel';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
 export { ColorPicker, type ColorPickerProps } from './ColorPicker';
@@ -81,6 +84,12 @@ export {
   type SkeletonAvatarProps,
   SkeletonCard,
   type SkeletonCardProps,
+  SkeletonDetail,
+  type SkeletonDetailProps,
+  SkeletonForm,
+  type SkeletonFormProps,
+  SkeletonGrid,
+  type SkeletonGridProps,
   SkeletonList,
   type SkeletonListProps,
   SkeletonPage,
@@ -112,7 +121,10 @@ export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } fro
 export { Textarea, type TextareaProps } from './Textarea';
 export { ThemeToggle } from './ThemeToggle';
 export { useFlip } from './useFlip';
+export { useReducedMotion } from './useReducedMotion';
+export { VolumeIcon, type VolumeIconProps } from './VolumeIcon';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';
+export { type VolumeIconName, volumeIconName } from './volumeLevel';
 export { Webcam, type WebcamProps } from './Webcam';
 export {
   Wizard,

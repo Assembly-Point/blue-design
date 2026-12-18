@@ -259,8 +259,8 @@
     "solid": true,
     "circled": true,
     "els": [
-      ["path", "d=\"M4 9h4l5-4v14l-5-4H4z\"", "s"],
-      ["path", "d=\"M16.5 9a4 4 0 0 1 0 6\"", ""]
+      ["path", "d=\"M2 9h4l5-4v14l-5-4H2z\"", "s"],
+      ["path", "d=\"M14.5 9.5a3.5 3.5 0 0 1 0 5\"", ""]
     ]
   },
   "camera": {
@@ -858,7 +858,7 @@
     "aliases": ["mute"],
     "solid": true,
     "circled": false,
-    "els": [["path", "d=\"M4 9h4l5-4v14l-5-4H4z\"", "s"], ["path", "d=\"m17 9 5 6m0-6-5 6\"", ""]]
+    "els": [["path", "d=\"M2 9h4l5-4v14l-5-4H2z\"", "s"], ["path", "d=\"m15 9 5 6m0-6-5 6\"", ""]]
   },
   "message-square": {
     "tags": ["chat", "comment"],
@@ -3243,8 +3243,22 @@
     "solid": true,
     "circled": false,
     "els": [
-      ["path", "d=\"M4 9h4l5-4v14l-5-4H4z\"", "s"],
-      ["path", "d=\"M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11\"", ""]
+      ["path", "d=\"M2 9h4l5-4v14l-5-4H2z\"", "s"],
+      ["path", "d=\"M14.5 9.5a3.5 3.5 0 0 1 0 5M17 7a7 7 0 0 1 0 10\"", ""]
+    ]
+  },
+  "volume-max": {
+    "tags": ["sound", "loudest", "speaker", "audio", "full"],
+    "aliases": [],
+    "solid": true,
+    "circled": false,
+    "els": [
+      ["path", "d=\"M2 9h4l5-4v14l-5-4H2z\"", "s"],
+      [
+        "path",
+        "d=\"M14.5 9.5a3.5 3.5 0 0 1 0 5M17 7a7 7 0 0 1 0 10M19.5 4.5a10.5 10.5 0 0 1 0 15\"",
+        ""
+      ]
     ]
   },
   "landmark": {

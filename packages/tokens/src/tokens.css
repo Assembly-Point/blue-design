@@ -165,6 +165,15 @@
   font-size: 130%;
 }
 
+/* Controls take more width before they take a second line: a label never wraps under its icon or
+   chevron. In the base layer with zero specificity, so a component that really holds a paragraph
+   opts back in with Tailwind's whitespace-normal (or white-space: normal). */
+@layer base {
+  :where(button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], summary) {
+    white-space: nowrap;
+  }
+}
+
 body {
   background: var(--ap-bg);
   color: var(--ap-text);
