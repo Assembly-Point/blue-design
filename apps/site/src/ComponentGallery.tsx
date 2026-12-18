@@ -143,7 +143,11 @@ export function ComponentGallery() {
         onClose={() => setDoc(null)}
         title={doc?.pkg ?? ''}
         footer={
-          <Button variant="primary" onClick={() => setDoc(null)}>
+          <Button
+            variant="primary"
+            icon={<Check className="size-4" aria-hidden />}
+            onClick={() => setDoc(null)}
+          >
             {site('Site.Panel.Done.Action')}
           </Button>
         }
