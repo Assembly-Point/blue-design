@@ -196,7 +196,7 @@ export function NodeFileMenu({
             </button>
             <button
               type="button"
-              className="apc-focus rounded-[var(--ap-radius-md)] bg-[var(--ap-accent)] px-3 py-1.5 text-sm text-[var(--ap-accent-contrast,#000)]"
+              className="apc-focus rounded-[var(--ap-radius-md)] bg-[var(--ap-accent)] px-3 py-1.5 text-sm text-[var(--ap-bg)]"
               onClick={() => {
                 if (pending) onReplace(pending);
                 setPending(null);
