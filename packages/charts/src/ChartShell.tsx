@@ -46,30 +46,50 @@ export function MarkerGlyph({
   );
 }
 
-/** Legend whose entries are toggle buttons; hidden series are dimmed. Not shown for one series. */
+/** Opacity of a legend entry that is not the active one while another entry is active. */
+export const LEGEND_DIM = 0.4;
+
+/**
+ * Legend whose entries are toggle buttons; hidden series are dimmed. Not shown for one series.
+ * Linked highlight: `active` is the id the chart is pointing at (a slice, bar or series). Every
+ * other entry dims, and pointing at an entry calls `onActive` so the chart can dim its marks too.
+ */
 export function Legend({
   items,
   hidden,
   onToggle,
+  active,
+  onActive,
 }: {
   items: LegendItem[];
   hidden?: Set<string>;
   onToggle?: (id: string) => void;
+  active?: string | null;
+  onActive?: (id: string | null) => void;
 }) {
   if (items.length < 2) return null;
   return (
     <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0">
       {items.map((it, i) => {
         const off = hidden?.has(it.id);
+        const dimmed = active != null && active !== it.id;
         return (
-          <li key={it.id}>
+          // The handlers sit on the li: a disabled button (no onToggle) fires no pointer events.
+          <li
+            key={it.id}
+            data-dimmed={dimmed || undefined}
+            onPointerEnter={() => onActive?.(it.id)}
+            onPointerLeave={() => onActive?.(null)}
+            onFocus={() => onActive?.(it.id)}
+            onBlur={() => onActive?.(null)}
+          >
             <button
               type="button"
               aria-pressed={!off}
               disabled={!onToggle}
               onClick={() => onToggle?.(it.id)}
-              className="apc-focus inline-flex items-center gap-1.5 rounded px-1 py-0.5 text-xs text-[var(--ap-text)] hover:bg-[var(--ap-border)]"
-              style={{ opacity: off ? 0.45 : 1 }}
+              className="apc-focus inline-flex items-center gap-1.5 rounded px-1 py-0.5 text-xs text-[var(--ap-text)] transition-opacity duration-150 hover:bg-[var(--ap-border)] motion-reduce:transition-none"
+              style={{ opacity: off ? 0.45 : dimmed ? LEGEND_DIM : 1 }}
             >
               <MarkerGlyph index={i} color={it.color} />
               {it.name}
