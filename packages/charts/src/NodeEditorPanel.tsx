@@ -52,7 +52,12 @@ export interface NodeEditorPanelProps {
    * Phones: only the tab strip shows under the canvas. A tab opens its body as a sheet over the
    * canvas; tapping the open tab again or the close button collapses it.
    */
-  sheet?: { open: boolean; onOpenChange: (open: boolean) => void };
+  sheet?: {
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+    /** Tallest the sheet may be, in px: the room above the strip when the canvas is short. */
+    maxPx?: number;
+  };
 }
 
 /** Nodes in run order when the graph has one, else in the order they were added. */
@@ -149,6 +154,7 @@ export function NodeEditorPanel({
               ? 'absolute inset-x-0 bottom-full z-10 h-[50vh] overflow-y-auto border-t border-line bg-[var(--ap-bg)] p-3 shadow-lg'
               : 'max-h-60 overflow-y-auto p-3'
           }
+          style={sheet?.maxPx ? { maxHeight: sheet.maxPx } : undefined}
         >
           {tab === 'problems' &&
             (issues.length === 0 ? (
