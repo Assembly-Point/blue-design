@@ -3,6 +3,8 @@
 - The picking list's sync errors and the speed slider (on the mouse page and the tokens showcase) now read in French on French pages: « Le serveur a répondu 404 », « Vitesse » instead of « Speed ».
   fr: Les erreurs de synchronisation de la liste de cueillette et le curseur de vitesse (page souris et vitrine des jetons) s’affichent maintenant en français sur les pages françaises : « Le serveur a répondu 404 », « Vitesse » au lieu de « Speed ».
 
+- The notifications panel opens next to the bell and stays fully on screen, including when the bell sits in the side menu.
+  fr: Le panneau des notifications s’ouvre à côté de la cloche et reste entièrement à l’écran, même quand la cloche est dans le menu latéral.
 - The row count in data tables reads "6 rows" in English and "6 lignes" in French (singular for one row, "Aucune ligne" for none) instead of staying in English.
   fr: Le compte de lignes des tableaux de données affiche « 6 lignes » en français (singulier pour une ligne, « Aucune ligne » pour aucune) au lieu de rester en anglais.
 - Gantt bars can hold stages (for example dough, bake, pack): each stage fills its share of the bar, labelled inside it, with a legend under the chart.
