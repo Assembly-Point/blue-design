@@ -31,6 +31,7 @@ export {
   type PanelTab,
 } from './NodeEditorPanel';
 export { NodeInspector } from './NodeInspector';
+export { useNarrow } from './NodeSheet';
 export { WorkflowBar, type WorkflowBarProps } from './NodeToolbar';
 export { type NodeRunStatus, statusLabelKey } from './nodeStatus';
 export { PerfPanel, type PerfPanelProps } from './PerfPanel';

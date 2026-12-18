@@ -174,7 +174,10 @@ export function NodeEditor({
     if (!target) return;
     setSel(new Set([target.id]));
     setSelEdge(null);
-    setView((v) => ({ ...v, x: size.width / 2 - target.x * v.k, y: height / 2 - target.y * v.k }));
+    // Centre the card, not its top-left corner: the middle of the card lands in the middle of the canvas.
+    const cx = target.x + nodeWidth(target.label) / 2;
+    const cy = target.y + nodeHeight(target) / 2;
+    setView((v) => ({ ...v, x: size.width / 2 - cx * v.k, y: height / 2 - cy * v.k }));
   }, [focus, g, height, size.width]);
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 });
   const [sel, setSel] = useState<Set<string>>(() => new Set());

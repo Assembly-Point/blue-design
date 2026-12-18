@@ -25,6 +25,27 @@ const issues: ValidationIssue[] = [
 ];
 
 describe('NodeEditorPanel', () => {
+  it('phone sheet: a closed dock shows no body, a tab opens it, the open tab again closes it', () => {
+    const onOpenChange = vi.fn();
+    const { rerender } = render(
+      <NodeEditorPanel graph={graph} issues={issues} sheet={{ open: false, onOpenChange }} />,
+    );
+    expect(screen.queryByRole('tabpanel')).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: /Journaux/ }));
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    rerender(
+      <NodeEditorPanel
+        graph={graph}
+        issues={issues}
+        tab="logs"
+        sheet={{ open: true, onOpenChange }}
+      />,
+    );
+    expect(screen.getByRole('tabpanel')).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: /Journaux/ }));
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+
   it('shows the number of problems on the Problems tab', () => {
     render(<NodeEditorPanel graph={graph} issues={issues} />);
     expect(screen.getByRole('tab', { name: /Problèmes/ }).textContent).toContain('2');
