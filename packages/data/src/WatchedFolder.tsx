@@ -15,7 +15,7 @@ import { Button, Switch } from '@blue-design/ui';
 import { Copy, FolderOpen, RefreshCw } from 'lucide-react';
 import { useId } from 'react';
 import { useDataT } from './catalog';
-import { INTERVAL_OPTIONS, truncateMiddle } from './watched-folder-model';
+import { INTERVAL_OPTIONS, splitPathTail } from './watched-folder-model';
 
 export interface WatchedFolderProps {
   path: string;
@@ -89,10 +89,17 @@ export function WatchedFolder({
 
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className="min-w-0 flex-1 truncate rounded-apds-sm border border-line bg-bg px-2 py-1 font-mono text-xs text-fg"
+          className="flex min-w-0 flex-1 rounded-apds-sm border border-line bg-bg px-2 py-1 font-mono text-xs text-fg"
           title={hasPath ? path : undefined}
         >
-          {hasPath ? truncateMiddle(path) : t('Data.Watched.Path.Empty')}
+          {hasPath ? (
+            <>
+              <span className="min-w-0 truncate">{splitPathTail(path).head}</span>
+              <span className="shrink-0 whitespace-nowrap">{splitPathTail(path).tail}</span>
+            </>
+          ) : (
+            t('Data.Watched.Path.Empty')
+          )}
         </span>
         <Button
           variant="ghost"
