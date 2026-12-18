@@ -1,11 +1,11 @@
 /**
  * variants.ts: the variants of every spec, offered to the Vetos page and the gallery.
  *
- * Where it lives: @apds/specs. The @apds/variants glob picks this file up with no wiring, so a
+ * Where it lives: @blue-design/specs. The @blue-design/variants glob picks this file up with no wiring, so a
  * variant written once in a spec shows up on the Vetos page. Variants are generated, never listed
  * by hand here.
  */
-import type { VariantMeta } from '@apds/variants';
+import type { VariantMeta } from '@blue-design/variants';
 import { BUILTIN_SPECS } from './builtin';
 import { specToReact } from './react';
 

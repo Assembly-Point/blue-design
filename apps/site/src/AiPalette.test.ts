@@ -1,4 +1,4 @@
-import type { PaletteItem } from '@apds/commands';
+import type { PaletteItem } from '@blue-design/commands';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { type AiPreview, makeAiAsk } from './AiPalette';
 

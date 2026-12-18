@@ -1,7 +1,7 @@
 /**
- * ChartShell.tsx: the frame every APDS chart sits in, plus its legend and marker glyphs.
+ * ChartShell.tsx: the frame every Blue Design chart sits in, plus its legend and marker glyphs.
  *
- * Context: each chart in @apds/charts (XYChart, BarChart, Donut, Heatmap...) is wrapped in
+ * Context: each chart in @blue-design/charts (XYChart, BarChart, Donut, Heatmap...) is wrapped in
  * ChartShell so they all look and behave alike: a figure with a caption, an optional legend, the
  * chart itself, and an optional data table hidden behind a button.
  * What it implements: ChartShell (the figure and the table toggle), Legend (toggle buttons that

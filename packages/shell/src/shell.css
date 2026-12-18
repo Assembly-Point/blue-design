@@ -1,4 +1,4 @@
-/* APDS shell. Tokens only: --ap-* with fallbacks. Mobile first. */
+/* Blue Design shell. Tokens only: --ap-* with fallbacks. Mobile first. */
 .aps {
   --_bg: var(--ap-bg, var(--ap-bg));
   --_panel: var(--ap-surface);
@@ -376,6 +376,12 @@
   cursor: pointer;
   padding: 0;
   transition: background-color 120ms;
+}
+/* Invisible hit area: 44 px tall on a 28 px track. */
+.aps-switch::before {
+  content: "";
+  position: absolute;
+  inset: -8px -2px;
 }
 .aps-switch::after {
   content: "";

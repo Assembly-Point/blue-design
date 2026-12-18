@@ -1,4 +1,4 @@
-# APDS Worker
+# Blue Design Worker
 
 Hono on Cloudflare Workers, Zod via `@hono/zod-openapi`, D1, KV. OpenAPI at `/design/api/openapi.json`, Scalar docs at `/design/api/docs`.
 

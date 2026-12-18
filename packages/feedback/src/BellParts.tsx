@@ -1,4 +1,4 @@
-import { highlightRuns } from '@apds/commands';
+import { highlightRuns } from '@blue-design/commands';
 import { ExternalLink, Mail, MailOpen, X } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
 import type { Lang, MsgKey } from './catalog';

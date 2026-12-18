@@ -1,6 +1,6 @@
 // biome-ignore-all lint/a11y/noStaticElementInteractions: wires and the canvas take right-click for their menus; their keys live on the pins and ZoomPan
 
-import { SplitPane } from '@apds/ui';
+import { SplitPane } from '@blue-design/ui';
 import {
   Circle,
   CircleCheck,
@@ -51,6 +51,7 @@ import {
   wirePath,
 } from './graphModel';
 import { useResizeObserver } from './hooks';
+import { NodeFileMenu } from './NodeFileMenu';
 import { gridStyle } from './NodeGrid';
 import { NodeInspector } from './NodeInspector';
 import { AddNodePanel, ContextMenu, type MenuItem } from './NodeMenus';
@@ -426,6 +427,29 @@ export function NodeEditor({
         canUndo={hist.past.length > 0}
         canRedo={hist.future.length > 0}
         status={pending ? t('Charts.NodeEditor.Status.Pending') : msg ? t(msg) : runStatus}
+        leading={
+          readOnly ? null : (
+            <NodeFileMenu
+              graph={g}
+              hasSelection={sel.size > 0}
+              canUndo={hist.past.length > 0}
+              canRedo={hist.future.length > 0}
+              onUndo={doUndo}
+              onRedo={doRedo}
+              onSelectAll={() => {
+                setSel(new Set(g.nodes.map((n) => n.id)));
+                setSelEdge(null);
+              }}
+              onDuplicate={() => sel.size && paste(copySelection(g, sel), 24)}
+              onDelete={del}
+              onReplace={(next) => {
+                setSel(new Set());
+                setSelEdge(null);
+                change(next);
+              }}
+            />
+          )
+        }
       />
       {!readOnly && (
         <p className="hidden text-xs text-[var(--ap-text-muted)] sm:block">

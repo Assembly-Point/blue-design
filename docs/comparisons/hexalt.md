@@ -1,14 +1,14 @@
-# Hexalt vs APDS (scout 2026-12-17-scout-hexalt-vs-apds)
+# Hexalt vs Blue Design (scout 2026-12-17-scout-hexalt-vs-apds)
 
 Reference: `C:\Users\demersa\Documents\GitHub\Hexalt-1` (Next.js, port 3000, up during scout). The /rules manual is the strongest reusable piece: a paged rules booklet, not a game UI (the /play 3D table is WebGL and timed out in headless shots, so it is not compared).
 
 Screenshots: `C:\Users\demersa\Documents\GitHub\apds-parity\tmp\parity\2026-12-17-scout-hexalt-vs-apds\` (ref-home.png, ref-home-m.png, ref-home-dark.png, apds-home.png, apds-home-m.png). ref-play.png missing: /play timed out.
 
-Reference shows a 404 on a resource on every page load (harmless, but noted). The APDS mobile shot hit `ERR_INSUFFICIENT_RESOURCES` and "Failed to fetch" on load: APDS live site is not stable under headless mobile load.
+Reference shows a 404 on a resource on every page load (harmless, but noted). The Blue Design mobile shot hit `ERR_INSUFFICIENT_RESOURCES` and "Failed to fetch" on load: Blue Design live site is not stable under headless mobile load.
 
 ## Capability table
 
-| capability | reference (Hexalt /rules) | APDS | gap |
+| capability | reference (Hexalt /rules) | Blue Design | gap |
 | --- | --- | --- | --- |
 | Paged booklet viewer (first, prev, next, last, page n of N) | Yes: toolbar with `«  ‹  Page 1  ›  »` | No paged reader component in `packages/ui` or `packages/data` | high |
 | Loading state with progress and time estimate | "Preparing the diagrams 0/29, estimating time left, you can read the pages while it runs" | `Progress.tsx` exists, no ETA text, no "read while loading" pattern | med |
@@ -16,10 +16,10 @@ Reference shows a 404 on a resource on every page load (harmless, but noted). Th
 | Rule index and search | `RulesV2RuleIndex`, `rules-v2-search.tsx` | `SearchBox` in commands and data; no index/TOC component | med |
 | Diagram lightbox | `rules-diagram-lightbox.css`, `RulesDiagrams.tsx` | No lightbox component | med |
 | Phone layout with pinch zoom (min 0.25, max 5) | `RulesV2MobileFeed.tsx`, viewport settings in `rules/page.tsx` | Layout is responsive; no paged phone feed | med |
-| Print mode | `RulesV2PrintClient.tsx`, print CSS, `RulesPrintTool.tsx` | None found | low (not needed for APDS day one) |
-| Link previews (og / twitter, per-page metadata) | `metadata` in `rules/page.tsx` | `packages/meta` `<Meta>` helper exists | parity (APDS has it) |
-| Light and dark | Dark main view; `prefers-color-scheme` light variant | APDS full light/dark, skins | parity |
-| Desktop visual polish | Dense, themed, print-grade cover art | Clean cards, Lexend, theme follow | APDS calm, reference richer: low |
+| Print mode | `RulesV2PrintClient.tsx`, print CSS, `RulesPrintTool.tsx` | None found | low (not needed for Blue Design day one) |
+| Link previews (og / twitter, per-page metadata) | `metadata` in `rules/page.tsx` | `packages/meta` `<Meta>` helper exists | parity (Blue Design has it) |
+| Light and dark | Dark main view; `prefers-color-scheme` light variant | Blue Design full light/dark, skins | parity |
+| Desktop visual polish | Dense, themed, print-grade cover art | Clean cards, Lexend, theme follow | Blue Design calm, reference richer: low |
 
 ## Reference files to port from
 
@@ -31,7 +31,7 @@ Reference shows a 404 on a resource on every page load (harmless, but noted). Th
 - `src/components/print/RulesV2MobileFeed.tsx` (phone layout)
 - `src/components/print/RulesDiagramCaptureProgress.test.tsx` (progress wording and counts)
 
-## APDS files on the other side
+## Blue Design files on the other side
 
 - `packages/ui/src/Progress.tsx`, `packages/ui/src/Dialog.tsx`, `packages/ui/src/Tabs.tsx`, `packages/ui/src/SplitPane.tsx`
 - `packages/commands/src/SearchBox.tsx`
@@ -41,7 +41,7 @@ Reference shows a 404 on a resource on every page load (harmless, but noted). Th
 
 ## Verdict
 
-Biggest gap: no paged document or booklet viewer in APDS (high). Rules manual, Blue List-style help and any printable doc will need it. Second: a shared SearchBox exists twice (commands and data); unify before adding a third. Third: diagram lightbox and a progress-with-ETA pattern.
+Biggest gap: no paged document or booklet viewer in Blue Design (high). Rules manual, Blue List-style help and any printable doc will need it. Second: a shared SearchBox exists twice (commands and data); unify before adding a third. Third: diagram lightbox and a progress-with-ETA pattern.
 
 ## Suggested implement tasks (filed separately)
 

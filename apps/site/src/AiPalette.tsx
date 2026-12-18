@@ -5,7 +5,7 @@
  * until the person presses Run. A 503 from the Worker becomes a disabled row, not an error.
  * Gotcha: the key lives only on the Worker. This file never sees it.
  */
-import type { AskAi, PaletteItem } from '@apds/commands';
+import type { AskAi, PaletteItem } from '@blue-design/commands';
 
 export interface AiPreview {
   label: string;

@@ -1,4 +1,4 @@
-import { cn } from '@apds/ui';
+import { cn } from '@blue-design/ui';
 import { useMemo, useRef, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 import { outline } from './workModel';

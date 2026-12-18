@@ -13,7 +13,7 @@ import {
   type Locale,
   registerCatalog,
   translate,
-} from '@apds/i18n/core';
+} from '@blue-design/i18n/core';
 
 export type Lang = Locale;
 

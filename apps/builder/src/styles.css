@@ -1,7 +1,7 @@
 /* biome-ignore-all lint/style/noDescendingSpecificity: chrome rules are grouped by component, not by specificity */
 @import "tailwindcss";
-@import "@apds/tokens/tokens.css";
-@import "@apds/ui/theme.css";
+@import "@blue-design/tokens/tokens.css";
+@import "@blue-design/ui/theme.css";
 @source "../../../packages/ui/src";
 @source "../../../packages/data/src/Tree.tsx";
 @source "../../../packages/data/src/table-parts.tsx";

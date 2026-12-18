@@ -9,7 +9,7 @@
  * Gotcha: only ids are stored, never labels or actions, so a renamed command still matches.
  */
 
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 export const RECENT_KEY = 'apds:palette-recent';
 export const RECENT_MAX = 8;
 

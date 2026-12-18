@@ -1,5 +1,5 @@
 {
-  "name": "@apds/automations",
+  "name": "@blue-design/automations",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -10,11 +10,11 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@apds/commands": "*",
-    "@apds/core": "*",
-    "@apds/feedback": "*",
-    "@apds/i18n": "*",
-    "@apds/ui": "*",
+    "@blue-design/commands": "*",
+    "@blue-design/core": "*",
+    "@blue-design/feedback": "*",
+    "@blue-design/i18n": "*",
+    "@blue-design/ui": "*",
     "lucide-react": "^1.94.0",
     "zod": "^4.6.6"
   },

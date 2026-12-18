@@ -1,5 +1,5 @@
 // Vite helper: spread into `define` so <Footer> can show the build version, time and commit.
-//   import { buildDefines } from '@apds/ui/build-info';  define: { ...buildDefines() }
+//   import { buildDefines } from '@blue-design/ui/build-info';  define: { ...buildDefines() }
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
@@ -23,8 +23,8 @@ export function buildDefines(packageJson) {
   }
   const commit = (process.env.GITHUB_SHA || git('rev-parse HEAD')).slice(0, 7);
   return {
-    __APDS_VERSION__: JSON.stringify(version ?? ''),
-    __APDS_BUILD_TIME__: JSON.stringify(new Date().toISOString()),
-    __APDS_COMMIT__: JSON.stringify(commit),
+    __BLUE_DESIGN_VERSION__: JSON.stringify(version ?? ''),
+    __BLUE_DESIGN_BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+    __BLUE_DESIGN_COMMIT__: JSON.stringify(commit),
   };
 }

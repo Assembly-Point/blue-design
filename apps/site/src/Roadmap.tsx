@@ -1,5 +1,5 @@
 /**
- * Roadmap.tsx: the public /roadmap page, what is done, in progress, next and later for APDS.
+ * Roadmap.tsx: the public /roadmap page, what is done, in progress, next and later for Blue Design.
  *
  * Where it lives: apps/site/src, the /roadmap route. The data comes from site/roadmap.json through data.ts.
  * Problem: visitors and teammates ask "is X coming?" constantly. One honest, always-current list
@@ -9,7 +9,7 @@
  * Gotcha: a failed load shows an error with a retry button, never an empty list that looks like
  * nothing is planned.
  */
-import { Button } from '@apds/ui';
+import { Button } from '@blue-design/ui';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { usePagesT } from './catalog.pages';

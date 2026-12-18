@@ -1,6 +1,6 @@
 /**
  * BatteryLeaf.tsx: the economy mode mark, a battery with a leaf inside
- * This small SVG icon is how APDS shows that a page has switched to economy mode.
+ * This small SVG icon is how Blue Design shows that a page has switched to economy mode.
  * Economy mode is the lighter setting every app can fall back to on a weak device (see the adaptive performance section of the wiki).
  * It is a plain React component, so it inherits colour and size from its parent like any lucide icon.
  * Panel.tsx, EconomyBadge.tsx and the mode picker all reuse it, so the leaf looks the same everywhere.

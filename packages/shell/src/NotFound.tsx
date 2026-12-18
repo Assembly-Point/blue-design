@@ -1,4 +1,4 @@
-import { rank } from '@apds/commands';
+import { rank } from '@blue-design/commands';
 import { Compass } from 'lucide-react';
 import type { ReactNode } from 'react';
 

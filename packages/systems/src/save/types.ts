@@ -1,7 +1,7 @@
 /**
  * types.ts: the vocabulary of the save system (where a document is saved, and in what state)
  *
- * Context: the same document can be saved in several places: this browser (local), the APDS cloud
+ * Context: the same document can be saved in several places: this browser (local), the Blue Design cloud
  * (cloud), and a person's Google Drive (drive). Each place reports its own state, and the status line
  * must summarise them honestly. These types name those places and states, and describe what a save
  * target must do, so any app can plug a new place in.

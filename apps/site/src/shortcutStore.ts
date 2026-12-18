@@ -6,7 +6,7 @@
  * Gotcha: matchesShortcut reads the store at call time, so a global listener never re-subscribes.
  * Ctrl and Cmd are the same key here (Cmd+K on a Mac), so one binding works on every system.
  */
-import { localAdapter } from '@apds/core/storage';
+import { localAdapter } from '@blue-design/core/storage';
 import { useSyncExternalStore } from 'react';
 
 export type ShortcutAction = 'palette';

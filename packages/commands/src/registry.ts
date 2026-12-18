@@ -1,7 +1,7 @@
 /**
  * registry.ts: the one list of commands every menu, palette and shortcut reads from
  *
- * Context: in an APDS app, "Save", "Undo" or "Open settings" can be reached from a menu, the
+ * Context: in a Blue Design app, "Save", "Undo" or "Open settings" can be reached from a menu, the
  * Ctrl+K palette, a keyboard shortcut and the cheat sheet. Instead of wiring each place by hand,
  * every action is declared once here as a CommandDef (id, label in fr and en, icon, default
  * shortcut, scope, and a run function), and all those surfaces read this registry.

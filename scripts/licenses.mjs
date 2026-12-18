@@ -4,7 +4,7 @@
  * Where it lives: scripts/, called by build.mjs after the site build (dist/design/licenses.json).
  * Problem: the licences page must list the real third-party notices, never a list typed by hand.
  * What it does: reads node_modules/<name>/package.json (and @scope/<name>) and keeps name, version
- * and license. Workspace links (symlinks such as @apds/ui) are skipped: they are this project.
+ * and license. Workspace links (symlinks such as @blue-design/ui) are skipped: they are this project.
  * Gotcha: reads only what is installed, so run it after npm ci. A package with no license field
  * is listed as "UNKNOWN" instead of being dropped, so the gap is visible.
  */

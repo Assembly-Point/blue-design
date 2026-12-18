@@ -33,7 +33,9 @@ test('a weak device switches to economy with a top-right toast, and Undo restore
 
   await page.getByRole('button', { name: 'Weak device' }).click();
   await expect(html).toHaveAttribute('data-perf', 'economy');
-  await expect(page.locator('.apds-econ:not(.apds-econ--icon)').first()).toBeVisible();
+  await expect(
+    page.locator('.blue-design-econ:not(.blue-design-econ--icon)').first(),
+  ).toBeVisible();
 
   const toast = page
     .locator('[aria-live="polite"]')

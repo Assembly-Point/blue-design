@@ -1,7 +1,7 @@
 /**
  * PerfPanel.tsx: the live performance panel: frame rate, a frame timeline, and where time goes.
  *
- * Context: APDS apps can show a performance panel so developers and curious users can see whether
+ * Context: Blue Design apps can show a performance panel so developers and curious users can see whether
  * the app is smooth. It is part of the performance work described in the adaptive mode, and it is
  * shown on the demo pages and in the apps' settings.
  * What it implements: PerfPanel displays the summary KPIs (fps, average, 95th percentile, worst

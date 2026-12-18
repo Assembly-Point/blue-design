@@ -5,7 +5,7 @@ import {
   registerDatabase,
   registerKey,
   setDefaultAdapter,
-} from '@apds/core/storage';
+} from '@blue-design/core/storage';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { buildExport, wipeAll } from './data-ops';
 

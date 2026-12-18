@@ -34,7 +34,7 @@ export function LicensesList() {
         {t('Site.About.Licenses.Count', { n: packages.length })} ·{' '}
         {t('Site.About.Licenses.Generated', { date: new Date(generated).toLocaleString() })}
       </p>
-      <div className="overflow-x-auto rounded-apds border border-line">
+      <div className="overflow-x-auto rounded-blue-design border border-line">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="bg-panel">

@@ -1,7 +1,12 @@
-import { idbKeyValue } from '@apds/core/storage';
-import { useLocale } from '@apds/i18n';
-import { registerUnsavedGuard } from '@apds/shell';
-import { BackupPanel, createCloudTarget, createIdbTarget, createSaveManager } from '@apds/systems';
+import { idbKeyValue } from '@blue-design/core/storage';
+import { useLocale } from '@blue-design/i18n';
+import { registerUnsavedGuard } from '@blue-design/shell';
+import {
+  BackupPanel,
+  createCloudTarget,
+  createIdbTarget,
+  createSaveManager,
+} from '@blue-design/systems';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { itemsStore } from './store';
 

@@ -7,7 +7,7 @@
  * The file has no browser or React code, so the rules can be tested in plain Node.
  * Add a setting here first, then its default in DEFAULT_SETTINGS, then its clamp in sanitize.
  */
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 
 export type BusName = 'sfx' | 'music' | 'narrator';
 export type MixerChannel = 'main' | BusName;

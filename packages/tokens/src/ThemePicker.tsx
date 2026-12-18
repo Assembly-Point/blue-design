@@ -2,8 +2,8 @@
  * ThemePicker.tsx: the Appearance control where a person picks the skin, the light or dark mode,
  * the text size, the units and the look of the picker itself.
  *
- * Context: this is the "Appearance" section of Settings in every APDS app (Settings.tsx renders it
- * through @apds/tokens). The choices apply everywhere at once, because they set attributes on
+ * Context: this is the "Appearance" section of Settings in every Blue Design app (Settings.tsx renders it
+ * through @blue-design/tokens). The choices apply everywhere at once, because they set attributes on
  * <html> that the token CSS reads.
  * What it implements: ThemePicker groups the controls (skin, mode, scale, units) and offers three
  * looks for the picker, chips, a list or swatches, chosen by PickerVariant. Each choice is a button
@@ -12,7 +12,7 @@
  * Gotcha: the labels come from catalog.ts, so a new option needs its French and English text there.
  */
 
-import type { Locale } from '@apds/i18n/core';
+import type { Locale } from '@blue-design/i18n/core';
 import type { ComponentType, ReactNode } from 'react';
 import { ColorCustomizer } from './ColorCustomizer';
 import { type MessageKey, useTokensT } from './catalog';

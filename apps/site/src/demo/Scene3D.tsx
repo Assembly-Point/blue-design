@@ -1,9 +1,9 @@
-import { variants } from '@apds/three';
+import { variants } from '@blue-design/three';
 import { useState } from 'react';
 
 const initial = () => new URLSearchParams(window.location.search).get('v');
 
-/** The 3D page: every @apds/three variant on the new lighting, shadow, AO and quality rig. */
+/** The 3D page: every @blue-design/three variant on the new lighting, shadow, AO and quality rig. */
 export default function Scene3D() {
   const [id, setId] = useState(() => {
     const v = initial();
@@ -26,7 +26,7 @@ export default function Scene3D() {
             type="button"
             aria-pressed={v.id === id}
             onClick={() => pick(v.id)}
-            className={`rounded-apds border px-3 py-1 text-sm ${
+            className={`rounded-blue-design border px-3 py-1 text-sm ${
               v.id === id
                 ? 'border-acc-solid bg-acc-solid text-acc-fg'
                 : 'border-line bg-panel text-fg'

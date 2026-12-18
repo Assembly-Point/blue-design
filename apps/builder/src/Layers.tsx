@@ -1,16 +1,16 @@
 /**
- * Layers.tsx: the page hierarchy, shown with the shared Tree (layers variant) from @apds/data.
+ * Layers.tsx: the page hierarchy, shown with the shared Tree (layers variant) from @blue-design/data.
  *
  * Where it lives: apps/builder/src, the top of the right column, above the Inspector.
  * Problem: the designer must see what is on the page, what is inside what, and reorder it without
- * leaving the panel. A home-made list drifted from the rest of APDS, so this reuses the shared Tree.
+ * leaving the panel. A home-made list drifted from the rest of Blue Design, so this reuses the shared Tree.
  * What it does: turns the page tree (BNode) into the flat list Tree wants, and turns every change
  * (drag to reorder or nest, eye, lock) back into a new page tree committed through the store, so
  * undo and redo cover it. Selection is shared with the canvas. Right click opens the context menu.
  * Gotcha: a node dropped inside something that is not a container is refused, and a node moved
  * under a parent loses its free position (only top-level nodes are positioned freely).
  */
-import { Tree, type TreeNode } from '@apds/data';
+import { Tree, type TreeNode } from '@blue-design/data';
 import { Layers as LayersIcon } from 'lucide-react';
 import { useMemo } from 'react';
 import { useT } from './catalog';

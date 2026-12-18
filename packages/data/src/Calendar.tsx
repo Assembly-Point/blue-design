@@ -1,7 +1,7 @@
 /**
  * Calendar.tsx: a month or week calendar that shows dated items from the app.
  *
- * Context: @apds/data is the package of data views for APDS apps (tables, kanban, gantt, mind map,
+ * Context: @blue-design/data is the package of data views for Blue Design apps (tables, kanban, gantt, mind map,
  * tree, inspector). This calendar is the dated view: the same BoardItem list that drives the
  * kanban can be shown by day here. Apps pass the items in; the calendar does not store anything.
  * What it implements: Calendar switches between a month grid and a week strip, moves backwards and
@@ -12,7 +12,7 @@
  * Gotcha: dates are plain ISO strings (YYYY-MM-DD) and the weeks start on weekStart (Monday by
  * default), so timezone shifts cannot move an item to another day.
  */
-import { Button, Dialog } from '@apds/ui';
+import { Button, Dialog } from '@blue-design/ui';
 import { CalendarDays, CalendarRange, ChevronLeft, ChevronRight, CircleDot, X } from 'lucide-react';
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import {
@@ -161,7 +161,7 @@ export function Calendar({
         role="grid"
         aria-label={t('Data.Calendar.Grid.Label')}
         onKeyDown={onGridKeyDown}
-        className="grid grid-cols-7 gap-px overflow-hidden rounded-apds border border-line bg-line"
+        className="grid grid-cols-7 gap-px overflow-hidden rounded-blue-design border border-line bg-line"
       >
         <div role="row" className="contents">
           {(weeks[0] ?? []).map((d) => (
@@ -212,7 +212,7 @@ export function Calendar({
                       type="button"
                       tabIndex={-1}
                       onClick={() => openItem(it)}
-                      className="flex cursor-pointer items-center gap-1 truncate rounded-apds-sm border-0 bg-fg/5 px-1 py-0.5 text-left text-[11px] text-fg hover:bg-acc/20"
+                      className="flex cursor-pointer items-center gap-1 truncate rounded-blue-design-sm border-0 bg-fg/5 px-1 py-0.5 text-left text-[11px] text-fg hover:bg-acc/20"
                     >
                       <span
                         className={cx('size-1.5 shrink-0 rounded-full', dot[it.tone ?? 'acc'])}

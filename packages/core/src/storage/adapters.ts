@@ -1,5 +1,5 @@
 /**
- * adapters.ts: the only place in APDS that touches localStorage or sessionStorage
+ * adapters.ts: the only place in Blue Design that touches localStorage or sessionStorage
  *
  * An adapter is a Storage-shaped object whose writes never throw. Private mode, blocked storage and a
  * full quota fall back to an in-memory copy, so the app keeps working for the session, and the problem

@@ -67,7 +67,7 @@ export function GamepadInput() {
                     // Button positions are fixed by the controller, so the index is the key.
                     // biome-ignore lint/suspicious/noArrayIndexKey: fixed positions
                     key={i}
-                    className="relative h-8 overflow-hidden rounded-apds-sm border border-line bg-surface"
+                    className="relative h-8 overflow-hidden rounded-blue-design-sm border border-line bg-surface"
                   >
                     <span
                       className="absolute inset-y-0 left-0 bg-accent-solid"

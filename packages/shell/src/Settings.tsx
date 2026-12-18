@@ -1,19 +1,19 @@
 /**
- * Settings.tsx: the Settings window of every APDS app, with its sections and a search box.
+ * Settings.tsx: the Settings window of every Blue Design app, with its sections and a search box.
  *
  * Context: each app has one place where people change how it looks, speaks and behaves. This is
  * that place, the same in every app, so a user who learns it in one app knows it in the next. It
  * is opened from the app chrome (see Layout.tsx) and reached by URL under /settings/*.
  * What it implements: SettingsWindow shows the sections (appearance, performance, language,
  * shortcuts, data, experimental, debug, about) as a side list on wide screens and as tabs on
- * phones. Each section is built from the parts already in the shell and from @apds/tokens and
- * @apds/adaptive. A search box filters every setting (searchSettings), and arrow keys move between
+ * phones. Each section is built from the parts already in the shell and from @blue-design/tokens and
+ * @blue-design/adaptive. A search box filters every setting (searchSettings), and arrow keys move between
  * sections. settingsIndex builds the searchable list from the message table.
  * Gotcha: the section is kept in the URL, so a link to a section opens it directly.
  */
-import { BatteryLeaf, PerformanceSettings } from '@apds/adaptive';
-import type { Locale } from '@apds/i18n/core';
-import { ThemePicker } from '@apds/tokens';
+import { BatteryLeaf, PerformanceSettings } from '@blue-design/adaptive';
+import type { Locale } from '@blue-design/i18n/core';
+import { ThemePicker } from '@blue-design/tokens';
 import {
   Bug,
   Database,
@@ -46,7 +46,7 @@ import {
   type SettingEntry,
   searchSettings,
 } from './settings-nav';
-import '@apds/adaptive/adaptive.css';
+import '@blue-design/adaptive/adaptive.css';
 import './shell.css';
 
 const ICONS: Record<SectionId, ReactNode> = {

@@ -54,7 +54,7 @@ function Countdown({ t, paused }: { t: Toast; paused?: boolean }) {
       className="absolute inset-x-0 bottom-0 h-0.5 origin-left"
       style={{
         background: levelColor[t.level],
-        animation: `apds-countdown ${t.ms}ms linear forwards`,
+        animation: `blue-design-countdown ${t.ms}ms linear forwards`,
         animationPlayState: paused ? 'paused' : 'running',
       }}
     />
@@ -67,22 +67,22 @@ function Pulse({ t }: { t: Toast }) {
   return (
     <span
       aria-hidden
-      className="apds-pulse pointer-events-none absolute inset-0 rounded-lg"
+      className="blue-design-pulse pointer-events-none absolute inset-0 rounded-lg"
       style={{ background: levelColor[t.level] }}
     />
   );
 }
 
 const css = `
-@keyframes apds-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-@keyframes apds-pulse{from{opacity:.35}to{opacity:0}}
-.apds-pulse{animation:apds-pulse 700ms ease-out both}
-@media (prefers-reduced-motion:reduce){.apds-pulse{display:none}}
-@keyframes apds-toast-in{from{opacity:0;transform:translateX(1.5rem)}to{opacity:1;transform:none}}
-@keyframes apds-toast-in-top{from{opacity:0;transform:translateY(-1rem)}to{opacity:1;transform:none}}
-.apds-toast{animation:apds-toast-in 220ms cubic-bezier(.2,.8,.2,1) both}
-@media (max-width:639px){.apds-toast{animation-name:apds-toast-in-top}}
-@media (prefers-reduced-motion:reduce){.apds-toast{animation:none}}
+@keyframes blue-design-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes blue-design-pulse{from{opacity:.35}to{opacity:0}}
+.blue-design-pulse{animation:blue-design-pulse 700ms ease-out both}
+@media (prefers-reduced-motion:reduce){.blue-design-pulse{display:none}}
+@keyframes blue-design-toast-in{from{opacity:0;transform:translateX(1.5rem)}to{opacity:1;transform:none}}
+@keyframes blue-design-toast-in-top{from{opacity:0;transform:translateY(-1rem)}to{opacity:1;transform:none}}
+.blue-design-toast{animation:blue-design-toast-in 220ms cubic-bezier(.2,.8,.2,1) both}
+@media (max-width:639px){.blue-design-toast{animation-name:blue-design-toast-in-top}}
+@media (prefers-reduced-motion:reduce){.blue-design-toast{animation:none}}
 `;
 
 /**
@@ -165,7 +165,7 @@ export function ToastHost({
             role={t.level === 'error' ? 'alert' : 'status'}
             className={cx(
               surface,
-              'apds-toast pointer-events-auto relative flex min-w-64 w-full items-start gap-3 overflow-hidden rounded-lg p-3 shadow-lg sm:w-80 sm:max-w-[92vw]',
+              'blue-design-toast pointer-events-auto relative flex min-w-64 w-full items-start gap-3 overflow-hidden rounded-lg p-3 shadow-lg sm:w-80 sm:max-w-[92vw]',
             )}
           >
             <Pulse key={t.count} t={t} />

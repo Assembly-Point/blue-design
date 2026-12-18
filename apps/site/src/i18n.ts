@@ -1,4 +1,4 @@
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n';
 
 /** Wiki chrome strings. French is the source; English must keep the same keys. */
 export const siteMessages = registerCatalog(
@@ -26,7 +26,7 @@ export const siteMessages = registerCatalog(
       'Site.History.Compare.Left': 'Version A',
       'Site.History.Compare.Right': 'Version B',
       'Site.History.Restore.Action': 'Restaurer cette version',
-      'Site.History.Restored.Title': 'Version restaurée',
+      'Site.History.Restored.Title': 'Version précédente de {subject} restaurée',
       'Site.History.Undo.Action': 'Annuler',
       'Site.Search.Open.Action': 'Rechercher des pages',
       'Site.Search.Label': 'Rechercher',
@@ -130,6 +130,11 @@ export const siteMessages = registerCatalog(
         'Branchez votre microphone, voyez son niveau et envoyez-le au principal avec de la réverbération.',
       'Site.Audio.Microphone.Link': 'Page du microphone',
       'Site.Demo.Page.Camera.Title': 'Caméra',
+      'Site.Demo.Page.ChessBoard.Title': 'Échiquier',
+      'Site.Demo.Chess.Flip.Action': 'Retourner',
+      'Site.Demo.Chess.Start.Title': 'Position de départ',
+      'Site.Demo.Chess.Italian.Title': 'Partie italienne, après 3...Bc5',
+      'Site.Demo.Chess.Endgame.Title': 'Finale roi et pion',
       'Site.Demo.Page.Pager.Title': 'Pages',
       'Site.Demo.Page.Lightbox.Title': 'Image agrandie',
       'Site.Demo.Lightbox.Intro':
@@ -245,24 +250,24 @@ export const siteMessages = registerCatalog(
       'Site.Back.Action': 'Retour',
       'Site.About.Title': 'À propos',
       'Site.About.Description':
-        'Assembly Point Design System : qui l’a fait, à quoi il ressemble et sur quoi il repose.',
+        'Blue Design : qui l’a fait, à quoi il ressemble et sur quoi il repose.',
       'Site.About.Card.Credits.Title': 'Crédits',
       'Site.About.Card.Credits.Description':
-        'Les personnes, les outils et les ressources derrière APDS.',
+        'Les personnes, les outils et les ressources derrière Blue Design.',
       'Site.About.Card.Brand.Title': 'Marque',
       'Site.About.Card.Brand.Description': 'Le symbole, les couleurs et leur usage.',
       'Site.About.Card.Licenses.Title': 'Licences',
       'Site.About.Card.Licenses.Description': 'L’état de la licence et les avis des tiers.',
       'Site.About.Credits.Title': 'Crédits',
       'Site.About.Credits.Description':
-        'Les personnes, les outils et les ressources qui font APDS.',
+        'Les personnes, les outils et les ressources qui font Blue Design.',
       'Site.About.Credits.Design.Title': 'Conception et direction',
       'Site.About.Credits.Built.Title': 'Construit avec',
       'Site.About.Brand.Title': 'Marque',
       'Site.About.Brand.Description':
         'Le symbole est un cercle : le point. Les couleurs viennent des jetons de thème, donc elles suivent le mode clair, le mode sombre et l’habillage choisi.',
       'Site.About.Brand.Name': 'Assembly Point',
-      'Site.About.Brand.Subtitle': 'Design System (APDS)',
+      'Site.About.Brand.Subtitle': 'Design System (Blue Design)',
       'Site.About.Brand.Colours.Title': 'Couleurs',
       'Site.About.Brand.Download.Action': 'Télécharger le symbole (SVG)',
       'Site.About.Brand.Download.Png': 'Télécharger le symbole (PNG)',
@@ -284,7 +289,7 @@ export const siteMessages = registerCatalog(
       'Site.About.Licenses.Description':
         'La licence de ce projet et les avis des paquets qu’il livre.',
       'Site.About.Licenses.Empty':
-        'APDS n’a pas encore de licence publiée. Tant qu’il n’en a pas, tous les droits sont réservés à son auteur.',
+        'Blue Design n’a pas encore de licence publiée. Tant qu’il n’en a pas, tous les droits sont réservés à son auteur.',
       'Site.About.Licenses.Third.Title': 'Avis des tiers',
       'Site.About.Licenses.Third.Description':
         'Chaque dépendance garde sa propre licence. La liste complète est dans le fichier de verrouillage et dans le dossier de chaque paquet.',
@@ -297,7 +302,7 @@ export const siteMessages = registerCatalog(
         'Comment le système de design fonctionne, et comment construire avec lui.',
       'Site.Docs.Topics.Title': 'Sujets',
       'Site.Docs.Api.Label': 'Référence interactive de l’API :',
-      'Site.Onboarding.Welcome.Title': 'Bienvenue dans APDS',
+      'Site.Onboarding.Welcome.Title': 'Bienvenue dans Blue Design',
       'Site.Onboarding.Welcome.Body': 'Choisissez la langue de la visite.',
       'Site.Onboarding.Theme.Title': 'Choisissez un thème',
       'Site.Onboarding.Theme.Body': 'Vous pourrez le changer en tout temps.',
@@ -342,7 +347,7 @@ export const siteMessages = registerCatalog(
       'Site.History.Compare.Left': 'Version A',
       'Site.History.Compare.Right': 'Version B',
       'Site.History.Restore.Action': 'Restore this version',
-      'Site.History.Restored.Title': 'Version restored',
+      'Site.History.Restored.Title': 'Restored the earlier version of {subject}',
       'Site.History.Undo.Action': 'Undo',
       'Site.Search.Open.Action': 'Search pages',
       'Site.Search.Label': 'Search',
@@ -446,6 +451,11 @@ export const siteMessages = registerCatalog(
         'Plug in your microphone, watch its level and send it to the master with reverb.',
       'Site.Audio.Microphone.Link': 'Microphone page',
       'Site.Demo.Page.Camera.Title': 'Camera',
+      'Site.Demo.Page.ChessBoard.Title': 'Chessboard',
+      'Site.Demo.Chess.Flip.Action': 'Flip',
+      'Site.Demo.Chess.Start.Title': 'Starting position',
+      'Site.Demo.Chess.Italian.Title': 'Italian game after 3...Bc5',
+      'Site.Demo.Chess.Endgame.Title': 'King and pawn ending',
       'Site.Demo.Page.Pager.Title': 'Pages',
       'Site.Demo.Page.Lightbox.Title': 'Enlarged image',
       'Site.Demo.Lightbox.Intro':
@@ -558,23 +568,22 @@ export const siteMessages = registerCatalog(
       'Site.Nav.Settings.Label': 'Settings',
       'Site.Back.Action': 'Back',
       'Site.About.Title': 'About',
-      'Site.About.Description':
-        'Assembly Point Design System: who made it, how it looks, and what it is built on.',
+      'Site.About.Description': 'Blue Design: who made it, how it looks, and what it is built on.',
       'Site.About.Card.Credits.Title': 'Credits',
-      'Site.About.Card.Credits.Description': 'The people, tools and assets behind APDS.',
+      'Site.About.Card.Credits.Description': 'The people, tools and assets behind Blue Design.',
       'Site.About.Card.Brand.Title': 'Brand',
       'Site.About.Card.Brand.Description': 'The mark, the colours and how to use them.',
       'Site.About.Card.Licenses.Title': 'Licences',
       'Site.About.Card.Licenses.Description': 'The licence status and third-party notices.',
       'Site.About.Credits.Title': 'Credits',
-      'Site.About.Credits.Description': 'The people, tools and assets that make APDS.',
+      'Site.About.Credits.Description': 'The people, tools and assets that make Blue Design.',
       'Site.About.Credits.Design.Title': 'Design and direction',
       'Site.About.Credits.Built.Title': 'Built with',
       'Site.About.Brand.Title': 'Brand',
       'Site.About.Brand.Description':
         'The mark is a circle: the point. Colours come from the theme tokens, so they follow light, dark and the skin you pick.',
       'Site.About.Brand.Name': 'Assembly Point',
-      'Site.About.Brand.Subtitle': 'Design System (APDS)',
+      'Site.About.Brand.Subtitle': 'Design System (Blue Design)',
       'Site.About.Brand.Colours.Title': 'Colours',
       'Site.About.Brand.Download.Action': 'Download the mark (SVG)',
       'Site.About.Brand.Download.Png': 'Download the mark (PNG)',
@@ -595,7 +604,7 @@ export const siteMessages = registerCatalog(
       'Site.About.Licenses.Description':
         'The licence of this project and the notices of the packages it ships.',
       'Site.About.Licenses.Empty':
-        'APDS does not have a published licence yet. Until one is chosen, all rights are reserved by its author.',
+        'Blue Design does not have a published licence yet. Until one is chosen, all rights are reserved by its author.',
       'Site.About.Licenses.Third.Title': 'Third-party notices',
       'Site.About.Licenses.Third.Description':
         'Each dependency keeps its own licence. The full list is in the lockfile and in each package folder.',
@@ -608,7 +617,7 @@ export const siteMessages = registerCatalog(
         'How the design system works under the hood, and how to build with it.',
       'Site.Docs.Topics.Title': 'Topics',
       'Site.Docs.Api.Label': 'Interactive API reference:',
-      'Site.Onboarding.Welcome.Title': 'Welcome to APDS',
+      'Site.Onboarding.Welcome.Title': 'Welcome to Blue Design',
       'Site.Onboarding.Welcome.Body': 'Choose the language for the tour.',
       'Site.Onboarding.Theme.Title': 'Pick a theme',
       'Site.Onboarding.Theme.Body': 'You can change it at any time.',

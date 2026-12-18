@@ -1,4 +1,4 @@
-import { useLocale } from '@apds/i18n';
+import { useLocale } from '@blue-design/i18n';
 import type { Lang } from './docTopics';
 
 /** The language for long, bilingual content: French unless the reader chose English. */

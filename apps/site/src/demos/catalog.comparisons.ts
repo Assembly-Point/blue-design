@@ -3,10 +3,10 @@
  * shadcn/ui lookalikes) shown on the Comparisons page.
  * Library names, component names and a competitor's own variant names (Primary, Solid, Outline...) stay
  * in English on purpose: the point is to show their look. Everything else is translated here.
- * Keys follow the APDS standard (packages/i18n README): a PascalCase path from the page to the text.
+ * Keys follow the Blue Design standard (packages/i18n README): a PascalCase path from the page to the text.
  */
 
-import { createI18n, defineMessages, registerCatalog } from '@apds/i18n/core';
+import { createI18n, defineMessages, registerCatalog } from '@blue-design/i18n/core';
 
 export const comparisonDemoMessages = registerCatalog(
   'site.comparisonDemos',

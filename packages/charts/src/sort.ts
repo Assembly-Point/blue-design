@@ -2,7 +2,7 @@
  * sort.ts: pure sorting rules for the tables that sit behind the charts.
  *
  * Context: DataTable.tsx lets the user sort the numbers behind a chart. The rules live here so
- * that every table in @apds/charts sorts the same way and the rules can be tested alone.
+ * that every table in @blue-design/charts sorts the same way and the rules can be tested alone.
  * What it implements: the Cell and SortDir types, sortRows (a stable sort by one column: numbers
  * compare as numbers, text compares naturally, so "item 2" comes before "item 10"), and nextSort
  * (the click cycle: a new column sorts ascending, the same column flips direction).

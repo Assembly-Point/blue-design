@@ -1,6 +1,6 @@
 # Study 01: Folding (Card Studio) and Cards
 
-Read-only study for the Assembly Point Design System (APDS). Nothing in the source repos was changed.
+Read-only study for the Blue Design. Nothing in the source repos was changed.
 
 Sources:
 - Folding (Card Studio, vanilla TS): `C:\Users\demersa\Documents\GitHub\Folding\v6\` (`src/ui/`, `css/`, `src/i18n/`). Other `Folding-*` worktrees ignored.
@@ -285,11 +285,11 @@ Paths below are relative to `v6\` (Folding) or `src\` (Cards) unless absolute.
 - Radii in use: 4px (43), 6px (36), 999px (17), 8px (16), 3px (15), `var(--radius)` (12)
 - Inconsistency: `--p-accent: var(--accent-solid, #3f6544)` falls back to a green, while the palette accent is indigo.
 
-**Clash to decide in APDS:** Folding accent is blue (#2f81f7), Cards accent is indigo (#4f46e5). Radii differ (6px vs 4/5/8px).
+**Clash to decide in Blue Design:** Folding accent is blue (#2f81f7), Cards accent is indigo (#4f46e5). Radii differ (6px vs 4/5/8px).
 
 ---
 
-## Best elements to extract into APDS (ranked)
+## Best elements to extract into Blue Design (ranked)
 
 1. **Skin model with contrast audit** (Folding `settings.ts` SKINS, `skins.css` pattern, `themespage.ts` `auditContrast`). Palette variables plus shape variables, with a chip preview that uses real colours.
 2. **Context-menu rules as pure data and tests** (Folding `main-context-menu-rules.ts`; Cards `editor/contextMenu.ts` menu builders and `ui/ContextMenu.tsx` keyboard model).
@@ -300,7 +300,7 @@ Paths below are relative to `v6\` (Folding) or `src\` (Cards) unless absolute.
 7. **Named undo steps in tooltips** (Folding `store-core.ts` `undoLabel`).
 8. **Recovery banner built from DOM, not HTML** (Folding `recoverybanner.ts`).
 9. **Backup warning before replace** (Cards `app/BackupPanel.tsx`).
-10. **Roadmap data model with status and evidence** (Cards `roadmap/roadmapData.ts`), useful for the APDS roadmap page.
+10. **Roadmap data model with status and evidence** (Cards `roadmap/roadmapData.ts`), useful for the Blue Design roadmap page.
 11. **Typed i18n keys with lazy dictionaries** (Folding `i18n/index.ts`).
 12. **Mm storage with display-only units** (Folding `settings.ts` units rule).
 

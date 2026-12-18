@@ -6,13 +6,13 @@
  *
  * What it gives you: InboxFilter (level, unread only, free-text query), noFilter as the empty
  * filter, isFiltered() to show a "filters on" hint, and filterInbox() which returns the rows to
- * display, grouped in InboxGroup blocks. The free-text query uses fuzzyMatch from @apds/commands,
+ * display, grouped in InboxGroup blocks. The free-text query uses fuzzyMatch from @blue-design/commands,
  * so a typo still finds the notification.
  *
  * Worth knowing: the filter is applied to the list as given, never to the store itself, so
  * clearing a filter never loses a notification.
  */
-import { fuzzyMatch } from '@apds/commands';
+import { fuzzyMatch } from '@blue-design/commands';
 import type { Lang } from './catalog';
 import { msg } from './catalog';
 import type { Level, Notification } from './store';

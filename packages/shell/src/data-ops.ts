@@ -1,7 +1,7 @@
 /**
  * data-ops.ts: the logic behind "export all my data" and "delete all my data".
  *
- * Context: users own their data in an APDS app, and the Data section of Settings lets them take it
+ * Context: users own their data in a Blue Design app, and the Data section of Settings lets them take it
  * out or wipe it. The dialogs in DataDialogs.tsx call the functions here, so the rules can be
  * tested without the screen.
  * What it implements: DataSource (a named reader for one part of the app's data), buildExport (reads
@@ -19,7 +19,7 @@ import {
   localAdapter,
   type RegistryExport,
   sessionAdapter,
-} from '@apds/core/storage';
+} from '@blue-design/core/storage';
 
 export interface DataSource {
   /** Shown in the export file and the delete confirmation. */
@@ -31,7 +31,7 @@ export interface ExportFile {
   app: string;
   exportedAt: string;
   data: Record<string, unknown>;
-  /** Every key and database registered in @apds/core storage, so nothing stored is left out. */
+  /** Every key and database registered in @blue-design/core storage, so nothing stored is left out. */
   registered?: RegistryExport;
 }
 

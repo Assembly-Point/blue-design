@@ -10,7 +10,7 @@
  * React-free: components read it through useMic in MicrophonePanel.tsx.
  */
 
-import { listDevices, type MediaDevice, mediaSupported, openStream } from '@apds/core/media';
+import { listDevices, type MediaDevice, mediaSupported, openStream } from '@blue-design/core/media';
 import type { AudioEngine } from './engine';
 import { makeImpulse, roomSeconds } from './engineParts';
 

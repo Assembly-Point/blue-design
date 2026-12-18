@@ -1,7 +1,7 @@
 /**
  * index.ts: public entry point of the map system (an interactive map with layers and a selected event)
  *
- * Context: an APDS app that shows places imports the map from '@apds/systems'. The app passes its
+ * Context: a Blue Design app that shows places imports the map from '@blue-design/systems'. The app passes its
  * events and categories in, and the map takes care of drawing, selecting and sharing the view.
  * What it exposes: the map screen (MapShell) and the pure map model (model), with the event and layer
  * types, the layer diff, the event picking, the neighbour lookup for previous and next, and the URL helpers.

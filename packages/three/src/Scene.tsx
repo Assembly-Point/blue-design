@@ -1,5 +1,5 @@
 /**
- * Scene.tsx: the 3D canvas every APDS 3D view is built on.
+ * Scene.tsx: the 3D canvas every Blue Design 3D view is built on.
  *
  * Where it lives: packages/three, the entry point most apps use. Hero visuals, viewers and demos
  * all render a Scene and place their objects inside it.
@@ -102,7 +102,7 @@ export interface SceneProps {
 }
 
 /**
- * The canvas wrapper every APDS 3D piece uses: quality tier, shadows, post effects (AO, SMAA, bloom),
+ * The canvas wrapper every Blue Design 3D piece uses: quality tier, shadows, post effects (AO, SMAA, bloom),
  * reduced motion, offscreen pause, context-lost recovery, token-driven lighting.
  * Fills its parent (give the parent a height).
  */

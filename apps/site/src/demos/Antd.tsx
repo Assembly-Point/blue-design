@@ -1,33 +1,41 @@
 /**
- * Antd.tsx: the Ant Design comparison demo, APDS controls set next to a lookalike in the Ant Design style.
+ * Antd.tsx: the Ant Design comparison demo, Blue Design controls set next to a lookalike in the Ant Design style.
  *
  * Where it lives: apps/site/src/demos, shown in the Comparisons page through LiveDemos and Pair.
  * Problem: "we look the same as Ant Design" is a claim readers should test, not trust. This page
- * puts the real APDS button, menu, dialog and input beside a look-alike so the gap is visible.
+ * puts the real Blue Design button, menu, dialog and input beside a look-alike so the gap is visible.
  * What it does: builds rows of paired examples (buttons, menus, a modal) using the shared LookParts
  * helpers and the Ant-styled CSS, and notes which library each lookalike imitates.
  * Gotcha: the Ant look is an approximation written for this demo, not the Ant library. Do not
  * ship its CSS in an app.
  */
-import { Button, Dropdown, Input } from '@apds/ui';
+import { Button, Dropdown, Input } from '@blue-design/ui';
 import { Check, Copy, Pencil, Plus } from 'lucide-react';
 import { useState } from 'react';
 import './antd-look.css';
 import { Chakra } from './Chakra';
 import { useComparisonT } from './catalog.comparisons';
-import { ApdsModal, LookMenu, LookModal, LookSwitch } from './LookParts';
+import { BlueDesignModal, LookMenu, LookModal, LookSwitch } from './LookParts';
 import { Pair as BasePair } from './Pair';
 
 function A({
   title,
-  apds,
+  blueDesign,
   other,
 }: {
   title: string;
-  apds: React.ReactNode;
+  blueDesign: React.ReactNode;
   other: React.ReactNode;
 }) {
-  return <BasePair title={title} apds={apds} other={other} name="Ant Design" themeClass="antd" />;
+  return (
+    <BasePair
+      title={title}
+      blueDesign={blueDesign}
+      other={other}
+      name="Ant Design"
+      themeClass="antd"
+    />
+  );
 }
 
 export function Antd() {
@@ -39,7 +47,7 @@ export function Antd() {
       <p className="m-0 mb-4 text-sm text-mute">{t('Site.Comparisons.Look.Note')}</p>
       <A
         title={t('Site.Comparisons.Demo.Button.Title')}
-        apds={
+        blueDesign={
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" icon={<Plus className="size-4" />}>
               Primary
@@ -78,7 +86,7 @@ export function Antd() {
       />
       <A
         title={t('Site.Comparisons.Demo.Input.Title')}
-        apds={
+        blueDesign={
           <Input
             label={t('Site.Comparisons.Demo.Input.Username.Label')}
             placeholder={t('Site.Comparisons.Demo.Input.Username.Placeholder')}
@@ -100,7 +108,7 @@ export function Antd() {
       />
       <A
         title={t('Site.Comparisons.Demo.DropdownMenu.Title')}
-        apds={
+        blueDesign={
           <Dropdown
             label={t('Site.Comparisons.Demo.Actions.Label')}
             items={[
@@ -124,7 +132,7 @@ export function Antd() {
       />
       <A
         title={t('Site.Comparisons.Demo.Modal.Title')}
-        apds={<ApdsModal />}
+        blueDesign={<BlueDesignModal />}
         other={
           <LookModal
             p="antd"
@@ -139,7 +147,7 @@ export function Antd() {
       />
       <A
         title={t('Site.Comparisons.Demo.Switch.Title')}
-        apds={
+        blueDesign={
           <div className="flex items-center gap-3">
             <Button
               variant={on ? 'primary' : 'secondary'}

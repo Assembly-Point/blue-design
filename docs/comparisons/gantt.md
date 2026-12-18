@@ -1,4 +1,4 @@
-# Comparison: Gantt (phototech vs APDS)
+# Comparison: Gantt (phototech vs Blue Design)
 
 Task: 2026-12-17-scout-gantt-phototech-vs-apds. Scout: scout-5. Date: 2026-12-17.
 
@@ -12,7 +12,7 @@ The phototech "Gantt" is a live pipeline monitor, not a planning chart. It sits 
 
 Reference was NOT shot live: `launch.bat` was started at about 23:10 and port 7777 never answered (`TCP connect ... failed`). Evidence is code-only for now. Screenshots `ref-*.png` are missing; a re-scout must add them.
 
-## What APDS has
+## What Blue Design has
 
 - `packages/data/src/Gantt.tsx`: one row per task, day columns at fixed `dayWidth` (24 px), bar filled to `progress`, four tones (acc, ok, warn, bad), sticky 180 px label button, `role="img"` bar with percent in aria-label, empty label. Horizontal scroll.
 - `packages/data/src/gantt-model.ts`: `ganttRange`, `ganttBars`, `daysBetween`. Tested in `gantt-model.test.ts`.
@@ -21,7 +21,7 @@ Reference was NOT shot live: `launch.bat` was started at about 23:10 and port 77
 
 ## Table
 
-| Capability | Reference (phototech) | APDS | Gap |
+| Capability | Reference (phototech) | Blue Design | Gap |
 | --- | --- | --- | --- |
 | Time axis / date ruler | 90 s ruler, ticks every 15 s, "maintenant" | none: no dates, no ticks | high |
 | Today / now marker | "maintenant" end of ruler | none | high |
@@ -40,12 +40,12 @@ Reference was NOT shot live: `launch.bat` was started at about 23:10 and port 77
 
 ## Verdict
 
-APDS Gantt is not yet at parity for the reference's day-one behaviour: a user of the phototech chart reads time from the ruler and sees "now". APDS shows bars with no axis. High gap: time axis and now marker. Medium gaps: zoom, segments, hover, bar keyboard selection, large-data check.
+Blue Design Gantt is not yet at parity for the reference's day-one behaviour: a user of the phototech chart reads time from the ruler and sees "now". Blue Design shows bars with no axis. High gap: time axis and now marker. Medium gaps: zoom, segments, hover, bar keyboard selection, large-data check.
 
 ## Files
 
 - phototech: `vvd-photo-metadata/src/vvd_photo/web/static/app.js` (5698-5910), `style.css` (5909+)
-- APDS: `apds/packages/data/src/Gantt.tsx`, `gantt-model.ts`, `gantt-model.test.ts`, `apps/site/src/demo/DataDemo.tsx`
+- Blue Design: `apds/packages/data/src/Gantt.tsx`, `gantt-model.ts`, `gantt-model.test.ts`, `apps/site/src/demo/DataDemo.tsx`
 
 ## Implement tasks filed
 

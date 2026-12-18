@@ -1,4 +1,4 @@
-# APDS synthesis of the app studies
+# Blue Design synthesis of the app studies
 
 Sources: docs/studies/01 to 04 (first pass) and w01 to w20 (second pass). Paths below are relative to each source repo. Claims come from the reports; none were re-run. Items marked UNVERIFIED are flagged as such in the reports.
 Layers: element = single control, component = composed widget, system = cross-cutting model or whole page.
@@ -104,7 +104,7 @@ Each line needs a yes/no from Alex before it ships as default.
 
 1. Token namespaces: F `--bg/--p1/--acc`, B `--tp-*` plus per-view `--cal-*/--gantt-*/--kb-*`, A `--bg/--fg` and `--c1/--c2`, P `--bg-base/--accent-primary`, VM `--vvd-*`. Proposal: one `--ap-*` set, skins override only that. Veto if you want to keep any app's names.
 2. Dark-first or light-first. F, Ch, A, AP "Night panel" are dark-first; M uses `light-dark()`; AP "Quiet light" is light-first. Proposal: both, via `light-dark()`, default follows the OS.
-3. Accent: F `#2f81f7`, AP `#7CF2C4` (night) or `#0b6b4c` (light), P orange `#e08a4f`. Needs one APDS default and a skin list.
+3. Accent: F `#2f81f7`, AP `#7CF2C4` (night) or `#0b6b4c` (light), P orange `#e08a4f`. Needs one Blue Design default and a skin list.
 4. Number of skins. F has 6+, P has 7 (names borrow other vendors' design languages), A has 9 with joke names. Proposal: 4 to 5 skins with plain names; drop the joke names. Veto list: which of Biseau retro, Vitre, Rayures fines, Studio doux, Aeroform, Prism, Bloom, Frost survive.
 5. Corner style: square 0 px retro (F Win98, B retro, P aero 3 px) against rounded (radii 6/10/16 in F, 999 px pills in H). Pick a default radius scale (F's 6/10/16 is the only written one).
 6. Confirm pattern: inline typed-word (F, B), native `confirm` (C), modal (S ConfirmSheet). Owner rule says undo instead of confirm for reversible actions; irreversible ones need a confirm. Proposal: undo snackbar for reversible, inline confirm for irreversible, modal only when others are affected.
@@ -117,12 +117,12 @@ Each line needs a yes/no from Alex before it ships as default.
 13. Splash: Ch winking knight with sound, H kiosk splash 1400 ms, B honest boot loader. Proposal: boot loader shown only after a delay, skippable.
 14. Voice chat: P Orville voice (not in B; B has prompt text only). Out of core unless you ask.
 15. Maps: P has Leaflet 2D only; IM mixes Leaflet markup with MapLibre code (broken); VM has MapLibre 2D plus three.js 3D. Proposal: MapLibre + R3F, ignore IM code, take its panel and timeline design.
-16. 3D: only H (R3F-style sim) and VM have real 3D; Ch is a CPU ray-caster. APDS 3D demo should come from H and VM, not Ch.
+16. 3D: only H (R3F-style sim) and VM have real 3D; Ch is a CPU ray-caster. Blue Design 3D demo should come from H and VM, not Ch.
 17. Data fetching: B globals on `window`, F imperative DOM, S React. Proposal: React + TanStack Query + Zustand per the stack you set; no globals. (Earlier note: apps are not all vanilla; F and B are vanilla, S and C are React.)
 18. Mono font: AP defines `--mono` as Lexend. Owner rule says mono only for ids, paths, versions. Needs a mono family choice.
 19. Naming: do not reuse "statut" (B: Trello categories), "dock" (F: two meanings), "inspector" (F: two UIs).
 20. Third-party design names in P themes ("Aeroform", "Frost Finder", "98's Desktop"): rename before publishing (not checked by a lawyer).
-21. Brand and licence: vvd-icons is private (`@vvd/icons` 0.1.0) and its MIGRATING.md says do not edit it in parallel; APDS must consume it, and icon gaps go back as a separate PR.
+21. Brand and licence: vvd-icons is private (`@vvd/icons` 0.1.0) and its MIGRATING.md says do not edit it in parallel; Blue Design must consume it, and icon gaps go back as a separate PR.
 22. Direct OSM tiles in P and no attribution seen; decide the basemap provider.
 
 ## 4. Recurring owner frustrations as default rules
@@ -161,7 +161,7 @@ Taken from `~/.claude/CLAUDE.md`, AGENTS.md, assembly-point rules and the W19 no
 5. Cloudflare Workers as first class: B and M workers read; no shared Hono + Zod + Drizzle + D1 template, no OpenAPI/Scalar, no OpenTelemetry anywhere. B has a 2.4 KB `openapi.json` only.
 6. Roadmap votes against abuse: voter id in localStorage (B); no rate limit or auth tie-in studied.
 7. Security page contents: AP `security/index.html` and B `security-ui.js` read; no session or device list exists in any app (B flaw 5). Needs a server session index.
-8. Google sign-in: AP, M, B each implement it differently (hidden real button trick in AP; PKCE in M and B). Which one is the APDS reference is undecided; no account-chooser or consent-revoke UX studied.
+8. Google sign-in: AP, M, B each implement it differently (hidden real button trick in AP; PKCE in M and B). Which one is the Blue Design reference is undecided; no account-chooser or consent-revoke UX studied.
 9. Third-party status data: B probes 14 services with 60 s cache; no history, no incidents, no uptime bars in any app.
 10. Accessibility audit: no study covered focus order, contrast checks beyond F `auditContrast`, screen reader testing, or the canvas alternatives (L graph has none).
 11. Density and spacing scale across apps (W20 listed as not studied); typography scale only from F DESIGN.md.
@@ -170,7 +170,7 @@ Taken from `~/.claude/CLAUDE.md`, AGENTS.md, assembly-point rules and the W19 no
 14. Print stylesheets and reports: only PR studied.
 15. Testing components: B gym page named but not read in depth; no visual-regression study.
 16. Desktop (Electron) variants: none studied.
-17. Landing/marketing pages and the APDS builder UI itself (drag-and-drop to HTML export): no source app has one.
+17. Landing/marketing pages and the Blue Design builder UI itself (drag-and-drop to HTML export): no source app has one.
 18. 3D Card Studio / Hexalt visuals: H quality panel read, scene code (`HexBoard3D.tsx`, `play-reactor.tsx`) not studied for a reusable pattern. Card Studio 3D (F `#pane-3d`) not read.
 19. Performance budgets and bundle size per component.
 20. Not studied in depth: AP galaxy and spectrogram, WA `live-globe`, PR ownership graph, B notes view, P entities graph internals.

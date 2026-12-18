@@ -6,7 +6,7 @@
  * with a square that tilts to match the phone. iOS asks for permission first, so the button comes first.
  * Gotcha: laptops usually have no motion sensor, so the page says so instead of waiting forever.
  */
-import { Button } from '@apds/ui';
+import { Button } from '@blue-design/ui';
 import { Smartphone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useInputsT } from './i18n';
@@ -105,7 +105,7 @@ export function SensorsInput() {
             ) : (
               <div
                 aria-hidden
-                className="size-28 rounded-apds border-2 border-accent-solid bg-accent-soft transition-transform duration-100"
+                className="size-28 rounded-blue-design border-2 border-accent-solid bg-accent-soft transition-transform duration-100"
                 style={{
                   transform: `perspective(400px) rotateX(${Math.max(-60, Math.min(60, pitch - 90)) * -0.5}deg) rotateY(${Math.max(-60, Math.min(60, tilt)) * 0.5}deg)`,
                 }}

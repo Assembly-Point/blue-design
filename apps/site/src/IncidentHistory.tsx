@@ -1,5 +1,5 @@
 /**
- * IncidentHistory.tsx: the list of recent outages of the services APDS depends on, with their times.
+ * IncidentHistory.tsx: the list of recent outages of the services Blue Design depends on, with their times.
  *
  * Where it lives: apps/site/src, shown under the services list on the Status page.
  * Problem: a service list shows only the state right now. Visitors also need to know when things broke last.
@@ -7,7 +7,7 @@
  * them across services and lists the newest first, with the start and end time in the reader's locale.
  * Gotcha: an empty list shows a sentence, never a blank area. Times are shown in the user's time zone.
  */
-import { cn } from '@apds/ui';
+import { cn } from '@blue-design/ui';
 import { useSiteT } from './i18n';
 import { useServiceStatus } from './systemApi';
 import { useLang } from './useLang';

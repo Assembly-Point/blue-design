@@ -1,7 +1,7 @@
 /**
  * ContextMenu.tsx: the right-click, long-press and three-dot menus, drawn in three shapes
  *
- * Context: APDS promises right-click menus on desktop and a comfortable equivalent on touch. The
+ * Context: Blue Design promises right-click menus on desktop and a comfortable equivalent on touch. The
  * same list of actions (from the command registry, see logic.ts) must open as a floating menu at
  * the pointer, as a bottom sheet on a phone, or as a visible three-dot button for people who
  * cannot discover a right-click. This file draws all three from the same MenuItem list.

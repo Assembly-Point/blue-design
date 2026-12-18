@@ -1,7 +1,7 @@
 /**
  * quality.ts: graphics quality settings for 3D and canvas charts, with an automatic choice.
  *
- * Context: APDS apps run on phones and laptops alike, so the same scene needs different render
+ * Context: Blue Design apps run on phones and laptops alike, so the same scene needs different render
  * costs. GraphicsQuality.tsx shows these settings to the user, and the PerfPanel can step them
  * down automatically (see advisor.ts).
  * Problem it solves: pick a sensible default with no user action, while letting the user override

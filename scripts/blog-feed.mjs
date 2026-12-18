@@ -16,7 +16,7 @@ export const ORIGIN = 'https://alderoberge.com';
 /** The site app (wiki, docs, demos at /design). Other apps pass their own description to writeBlogFeed. */
 export const SITE_APP = {
   base: '/design',
-  title: 'Blogue APDS',
+  title: 'Blogue Blue Design',
   description: 'Notes de version, tutoriels et nouvelles.',
   language: 'fr-CA',
   posts: '/apps/site/src/blog-posts.ts',

@@ -4,11 +4,11 @@
  * Where it lives: apps/site/src, registered as the not-found component in router.tsx.
  * Problem: a typo or an old link should land somewhere useful, not on a dead end.
  * What it does: takes the path that was asked for, ranks the pages in NAV by how close their label is
- * (rank from @apds/commands), and shows the top three guesses. With no guess it lists every page.
+ * (rank from @blue-design/commands), and shows the top three guesses. With no guess it lists every page.
  * Gotcha: the guesses come from NAV, so a page missing from NAV never shows up as a suggestion.
  */
-import { rank } from '@apds/commands';
-import { Button } from '@apds/ui';
+import { rank } from '@blue-design/commands';
+import { Button } from '@blue-design/ui';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { Compass } from 'lucide-react';
 import { usePagesT } from './catalog.pages';

@@ -1,4 +1,4 @@
-import { Heatmap, XYChart } from '@apds/charts';
+import { Heatmap, XYChart } from '@blue-design/charts';
 import { useState } from 'react';
 import { type ComparisonKey, useComparisonT } from './catalog.comparisons';
 import { Pair } from './Pair';
@@ -156,7 +156,7 @@ export function ShadcnData2() {
         title={t('Site.Comparisons.Demo.Heat.Pair.Title')}
         name={NAME}
         themeClass={THEME}
-        apds={
+        blueDesign={
           <Heatmap
             title={t('Site.Comparisons.Demo.Heat.Title')}
             grid={grid}
@@ -169,7 +169,7 @@ export function ShadcnData2() {
         title={t('Site.Comparisons.Demo.Line.Pair.Title')}
         name={NAME}
         themeClass={THEME}
-        apds={
+        blueDesign={
           <XYChart
             kind="line"
             data={{

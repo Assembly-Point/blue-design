@@ -5,7 +5,7 @@
  * Ctrl+E shortcut). preview.ts reuses exportHtml for the live preview.
  * Problem: the same page must come out as a standalone HTML file that needs no builder, and as
  * JSON that the builder can open again later without losing anything.
- * What it does: exportHtml() writes a full HTML document with the APDS token stylesheet (tokens.ts)
+ * What it does: exportHtml() writes a full HTML document with the Blue Design token stylesheet (tokens.ts)
  * and each node rendered by its toHtml. exportJson() and importJson() round-trip the project
  * through model.ts. download() saves a string as a file in the browser.
  * Gotcha: the HTML output is the source of truth for what visitors see, so any change to an
@@ -40,7 +40,7 @@ export function exportHtml(p: Project): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.name)}</title>
-<meta name="description" content="${esc(p.name)}, built with the APDS builder.">
+<meta name="description" content="${esc(p.name)}, built with the Blue Design builder.">
 <meta property="og:title" content="${esc(p.name)}">
 <meta property="og:type" content="website">
 <style>

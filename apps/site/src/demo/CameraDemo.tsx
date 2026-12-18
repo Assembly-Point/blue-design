@@ -1,4 +1,4 @@
-import { Webcam } from '@apds/ui';
+import { Webcam } from '@blue-design/ui';
 import { useState } from 'react';
 import { useSiteT } from '../i18n';
 
@@ -25,7 +25,7 @@ export function CameraDemo() {
                 key={src.slice(-32)}
                 src={src}
                 alt=""
-                className="h-24 rounded-apds-sm border border-line"
+                className="h-24 rounded-blue-design-sm border border-line"
               />
             ))}
           </div>

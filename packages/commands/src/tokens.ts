@@ -1,7 +1,7 @@
 /**
- * tokens.ts: the colours, radii and base styles the command UI uses, read from the APDS design tokens
+ * tokens.ts: the colours, radii and base styles the command UI uses, read from the Blue Design design tokens
  *
- * Context: the palette, menus and history panel are drawn by this package, not by @apds/ui, so
+ * Context: the palette, menus and history panel are drawn by this package, not by @blue-design/ui, so
  * they need to look like the rest of the app without importing its components. They read the same
  * --ap-* CSS variables that the design system defines, so a skin or a dark-mode switch restyles
  * them automatically.

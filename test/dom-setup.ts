@@ -36,7 +36,7 @@ if (!window.matchMedia) {
     }) as MediaQueryList;
 }
 Element.prototype.scrollIntoView ??= () => {};
-// jsdom has no Web Animations API; the timescale module in @apds/tokens walks document.getAnimations() on import.
+// jsdom has no Web Animations API; the timescale module in @blue-design/tokens walks document.getAnimations() on import.
 (document as { getAnimations?: () => Animation[] }).getAnimations ??= () => [];
 // Ripples and fades call Element.animate, which jsdom lacks: a finished-at-once stand-in is enough here.
 (Element.prototype as { animate?: unknown }).animate ??= () => ({

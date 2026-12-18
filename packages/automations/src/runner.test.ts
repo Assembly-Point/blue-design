@@ -82,7 +82,7 @@ describe('data triggers', () => {
     expect(t.ran).toEqual(['file.save']);
   });
 
-  it('ignores other keys and APDS automation keys', () => {
+  it('ignores other keys and Blue Design automation keys', () => {
     const t = setup([data]);
     expect(t.runner.onDataChange('other.key')).toHaveLength(0);
     expect(t.runner.onDataChange('apds.automations.log')).toHaveLength(0);

@@ -5,7 +5,7 @@
  * localStorage themselves. The keys are still registered here, so "export all my data" and "delete
  * all my data" cover them once an app wires those modules to the shared storage adapter.
  */
-import { registerKey } from '@apds/core/storage';
+import { registerKey } from '@blue-design/core/storage';
 import { ONBOARDING_DONE_KEY, ONBOARDING_SESSION_KEY } from './onboarding/coldStart';
 import { PROFILE_KEY } from './profile/model';
 

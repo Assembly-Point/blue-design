@@ -7,7 +7,7 @@
  * offers (text/plain, text/html, image/png...) and shows a pasted image.
  * Gotcha: writeText can be refused outside a secure page or without a user gesture; the page then says so.
  */
-import { Button } from '@apds/ui';
+import { Button } from '@blue-design/ui';
 import { Check, Copy } from 'lucide-react';
 import { type ClipboardEvent, useEffect, useState } from 'react';
 import { useInputsT } from './i18n';
@@ -73,7 +73,7 @@ export function ClipboardInput() {
           contentEditable
           suppressContentEditableWarning
           onPaste={onPaste}
-          className="min-h-40 whitespace-pre-wrap rounded-apds-sm border border-line bg-surface p-3 text-sm outline-none focus-visible:border-accent-solid"
+          className="min-h-40 whitespace-pre-wrap rounded-blue-design-sm border border-line bg-surface p-3 text-sm outline-none focus-visible:border-accent-solid"
         >
           {''}
         </div>
@@ -81,7 +81,7 @@ export function ClipboardInput() {
           <img
             src={image}
             alt={t('Inputs.Clipboard.Image')}
-            className="max-h-60 w-fit rounded-apds-sm border border-line"
+            className="max-h-60 w-fit rounded-blue-design-sm border border-line"
           />
         )}
       </Stage>
@@ -94,7 +94,7 @@ export function ClipboardInput() {
             {types.map((type) => (
               <li
                 key={type}
-                className="rounded-apds-sm border border-line bg-surface px-2 py-1 text-xs tabular-nums"
+                className="rounded-blue-design-sm border border-line bg-surface px-2 py-1 text-xs tabular-nums"
               >
                 {type}
               </li>

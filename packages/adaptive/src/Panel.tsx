@@ -71,14 +71,14 @@ export function ModeSwitch({ compact = false }: { compact?: boolean }) {
   const label = (p: PerfPref) =>
     p === 'auto' ? msg('Adaptive.Panel.Mode.Auto.Title', lang) : modeName(p, lang);
   return (
-    <fieldset className="apds-adp__seg">
-      <legend className="apds-adp__sr">{msg('Adaptive.Panel.Mode.Label', lang)}</legend>
+    <fieldset className="blue-design-adp__seg">
+      <legend className="blue-design-adp__sr">{msg('Adaptive.Panel.Mode.Label', lang)}</legend>
       {PREFS.map((p) => (
-        <label key={p} className="apds-adp__btn" title={compact ? label(p) : undefined}>
+        <label key={p} className="blue-design-adp__btn" title={compact ? label(p) : undefined}>
           <input
             type="radio"
             name="apds-perf-pref"
-            className="apds-adp__sr"
+            className="blue-design-adp__sr"
             checked={s.pref === p}
             onChange={() => c.setPref(p)}
           />
@@ -96,11 +96,11 @@ export function DeviceSimulator() {
   const lang = currentLang();
   const c = getAdaptive();
   return (
-    <fieldset className="apds-adp__actions apds-adp__bare">
-      <legend className="apds-adp__sr">{msg('Adaptive.Panel.Simulate.Label', lang)}</legend>
+    <fieldset className="blue-design-adp__actions blue-design-adp__bare">
+      <legend className="blue-design-adp__sr">{msg('Adaptive.Panel.Simulate.Label', lang)}</legend>
       <button
         type="button"
-        className="apds-adp__btn apds-adp__btn--line"
+        className="blue-design-adp__btn blue-design-adp__btn--line"
         aria-pressed={s.simulated}
         onClick={() => c.simulate(WEAK_DEVICE)}
       >
@@ -109,7 +109,7 @@ export function DeviceSimulator() {
       </button>
       <button
         type="button"
-        className="apds-adp__btn apds-adp__btn--line"
+        className="blue-design-adp__btn blue-design-adp__btn--line"
         aria-pressed={!s.simulated}
         onClick={() => c.simulate(null)}
       >
@@ -125,14 +125,14 @@ export function UndoStrip() {
   const lang = currentLang();
   if (!s.undo) return null;
   return (
-    <div className="apds-adp__undo" role="status">
+    <div className="blue-design-adp__undo" role="status">
       <ModeIcon mode={s.undo.to} size={16} />
       <span>
         {msg('Adaptive.Panel.Undo.Switched.Title', lang)} {modeName(s.undo.to, lang).toLowerCase()}
       </span>
       <button
         type="button"
-        className="apds-adp__btn apds-adp__btn--line"
+        className="blue-design-adp__btn blue-design-adp__btn--line"
         onClick={() => getAdaptive().undoAuto()}
       >
         <Undo2 size={16} aria-hidden />
@@ -146,12 +146,12 @@ export function SignalList() {
   const s = useAdaptive();
   const lang = currentLang();
   return (
-    <ul className="apds-adp__list" aria-label={msg('Adaptive.Panel.Signals.Title', lang)}>
+    <ul className="blue-design-adp__list" aria-label={msg('Adaptive.Panel.Signals.Title', lang)}>
       {s.recommendation.signals.map((g) => (
-        <li key={g.id} className="apds-adp__row">
-          <span className="apds-adp__dot" data-level={level(g)} aria-hidden />
+        <li key={g.id} className="blue-design-adp__row">
+          <span className="blue-design-adp__dot" data-level={level(g)} aria-hidden />
           <span>{signalName(g.id, lang)}</span>
-          <span className="apds-adp__mute">{valueText(g, lang)}</span>
+          <span className="blue-design-adp__mute">{valueText(g, lang)}</span>
         </li>
       ))}
     </ul>
@@ -163,12 +163,12 @@ export function EffectToggles() {
   const lang = currentLang();
   const c = getAdaptive();
   return (
-    <fieldset className="apds-adp__bare">
-      <legend className="apds-adp__sr">{msg('Adaptive.Panel.Effects.Title', lang)}</legend>
+    <fieldset className="blue-design-adp__bare">
+      <legend className="blue-design-adp__sr">{msg('Adaptive.Panel.Effects.Title', lang)}</legend>
       {EFFECT_KEYS.map((k) => {
         const Icon = EFFECT_ICON[k];
         return (
-          <label key={k} className="apds-adp__toggle">
+          <label key={k} className="blue-design-adp__toggle">
             <input
               type="checkbox"
               checked={s.effects[k]}
@@ -188,21 +188,21 @@ export function WhyList() {
   const lang = currentLang();
   const reasons = s.recommendation.reasons;
   return (
-    <details className="apds-adp__why">
+    <details className="blue-design-adp__why">
       <summary>
         <Activity size={16} aria-hidden />
         {msg('Adaptive.Panel.Why.Title', lang)}
       </summary>
       {s.pref !== 'auto' && (
-        <p className="apds-adp__mute">{msg('Adaptive.Panel.Why.ByYou.Description', lang)}</p>
+        <p className="blue-design-adp__mute">{msg('Adaptive.Panel.Why.ByYou.Description', lang)}</p>
       )}
       {reasons.length === 0 ? (
-        <p className="apds-adp__mute">{msg('Adaptive.Panel.Why.Empty', lang)}</p>
+        <p className="blue-design-adp__mute">{msg('Adaptive.Panel.Why.Empty', lang)}</p>
       ) : (
-        <ul className="apds-adp__list">
+        <ul className="blue-design-adp__list">
           {reasons.map((r) => (
-            <li key={r.id} className="apds-adp__row">
-              <span className="apds-adp__dot" data-level={level(r)} aria-hidden />
+            <li key={r.id} className="blue-design-adp__row">
+              <span className="blue-design-adp__dot" data-level={level(r)} aria-hidden />
               <span>{reasonText(r, lang)}</span>
             </li>
           ))}
@@ -216,7 +216,7 @@ export function Fps() {
   const s = useAdaptive();
   const lang = currentLang();
   return (
-    <span className="apds-adp__mute" aria-live="off">
+    <span className="blue-design-adp__mute" aria-live="off">
       {msg('Adaptive.Panel.Fps.Label', lang)}:{' '}
       {s.frames ? Math.round(s.frames.fps) : msg('Adaptive.Panel.Fps.Measuring.Loading', lang)}
     </span>
@@ -227,13 +227,13 @@ export function Heading() {
   const s = useAdaptive();
   const lang = currentLang();
   return (
-    <div className="apds-adp__head">
-      <span className="apds-adp__icon">
+    <div className="blue-design-adp__head">
+      <span className="blue-design-adp__icon">
         <ModeIcon mode={s.mode} size={22} />
       </span>
       <div>
         <h3>{modeName(s.mode, lang)}</h3>
-        <div className="apds-adp__sub">
+        <div className="blue-design-adp__sub">
           {s.pref === 'auto'
             ? msg('Adaptive.Panel.Heading.ChosenAuto.Description', lang)
             : msg('Adaptive.Panel.Heading.ChosenByYou.Description', lang)}
@@ -249,7 +249,11 @@ export function AdaptivePerformancePanel({ simulator = false }: { simulator?: bo
   const s = useAdaptive();
   const lang = currentLang();
   return (
-    <section className="apds-adp" data-mode={s.mode} aria-label={msg('Adaptive.Panel.Title', lang)}>
+    <section
+      className="blue-design-adp"
+      data-mode={s.mode}
+      aria-label={msg('Adaptive.Panel.Title', lang)}
+    >
       <Heading />
       <UndoStrip />
       <ModeSwitch />
@@ -259,10 +263,10 @@ export function AdaptivePerformancePanel({ simulator = false }: { simulator?: bo
       <h4>{msg('Adaptive.Panel.Effects.Title', lang)}</h4>
       <EffectToggles />
       <WhyList />
-      <div className="apds-adp__actions">
+      <div className="blue-design-adp__actions">
         <button
           type="button"
-          className="apds-adp__btn apds-adp__btn--line"
+          className="blue-design-adp__btn blue-design-adp__btn--line"
           onClick={() => getAdaptive().reset()}
         >
           <RotateCcw size={16} aria-hidden />

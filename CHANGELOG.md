@@ -1,7 +1,22 @@
 # Changelog
 
+- Toasts now say what they are about, for example "Performance switched to balanced".
+  fr: Les notifications disent maintenant de quoi il s’agit, par exemple « Performance : passage au mode équilibré ».
+- On phones the footer is a single compact line; build time, commit and links are in its details panel.
+  fr: Sur téléphone, le pied de page tient sur une seule ligne compacte; l’heure de compilation, la révision et les liens sont dans son panneau de détails.
+- The design system is now called Blue Design, everywhere in the wiki, demo, builder, link previews and docs.
+  fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
+## 2026-12-18
+
+- The node editor has a File menu (new, export as JSON or SVG, import JSON with a check and a confirm before replacing the graph) and an Edit menu (undo, redo, select all, duplicate, delete), with icons and keyboard navigation.
+  fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.
+- Side menu labels take their width from the row, so a label can no longer collapse to nothing next to its icon on some phones.
+  fr: Les libellés du menu latéral prennent leur largeur de la ligne : un libellé ne peut plus disparaître à côté de son icône sur certains téléphones.
+
 - The image viewer has a floating toolbar: previous and next with a counter, zoom in, zoom out, fit, actual size, rotate, info, slideshow, download, and detection layer checkboxes with counts. Every button has an icon and a shortcut in its tooltip.
   fr: La visionneuse d’image a une barre d’outils flottante : image précédente et suivante avec un compteur, agrandir, réduire, ajuster, taille réelle, pivoter, informations, diaporama, télécharger, et des cases de détection avec leur nombre. Chaque bouton a une icône et son raccourci dans l’info-bulle.
+- The chess board component (FEN position, last-move highlight, flip, coordinates, arrow-key focus on squares) is in the components library, with a demo at /design/demo/chess-board.
+  fr: Le composant échiquier (position FEN, surlignage du dernier coup, retournement, coordonnées, focus aux flèches sur les cases) est dans la bibliothèque, avec une démo à /design/demo/chess-board.
 
 - Data lists have a "needs attention" view: rows grouped under one heading with a count and a group action, select-all, shift-click range selection, and a bulk action bar.
   fr: Les listes de données ont une vue « À traiter » : des lignes regroupées sous un titre avec un compte et une action de groupe, tout sélectionner, sélection par plage avec Maj-clic et une barre d'actions groupées.
@@ -10,10 +25,20 @@
   fr: Les visiteurs déconnectés n'obtiennent plus d'erreur 401 pour la synchro des raccourcis à chaque page, pour que les vraies erreurs de la console restent visibles.
 - Keyboard focus shows a clear accent outline on every control, including in economy mode.
   fr: Le focus au clavier affiche maintenant un contour d'accent net sur chaque contrôle, même en mode économie.
+- On phones, the footer's status dot and commit icon line up with their text instead of sitting below it.
+  fr: Sur téléphone, le point d’état et l’icône de révision du pied de page s’alignent avec leur texte au lieu de se trouver plus bas.
+
+- On phones, on/off switches keep their pill shape instead of turning into a big circle with a lost dot; the tap area stays 44 px.
+  fr: Sur téléphone, les interrupteurs gardent leur forme de pilule au lieu de devenir un gros cercle avec un point perdu; la zone tactile reste de 44 px.
+- The button press wave now belongs to the Aero-style skins (Glass and Retro bevel): glowing rings that bounce off the edges, with a second wave trailing. Every other skin gets one calm fade instead.
+  fr: L’onde au clic des boutons est réservée aux thèmes de style Aero (Verre et Biseau rétro) : des anneaux lumineux qui rebondissent sur les bords, suivis d’une seconde onde. Les autres thèmes ont un seul fondu doux.
+
 - On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.
   fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.
 - Node cards grow to fit their title, so "Load photos" and "Remove duplicates" read in full at the fit zoom on desktop; the sample workflow is spaced to match.
   fr: Les cartes de nœuds s’élargissent pour leur titre : « Charger les photos » et « Retirer les doublons » se lisent en entier au zoom d’ajustement sur ordinateur; le graphe exemple est espacé en conséquence.
+- The language button no longer shrinks or cuts its label ("E...") after you switch language.
+  fr: Le bouton de langue ne rétrécit plus et ne coupe plus son texte (« E… ») après un changement de langue.
 
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
   fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.

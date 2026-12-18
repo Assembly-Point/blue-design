@@ -1,5 +1,5 @@
 /**
- * UiBasicsDemo.tsx: small live demos for @apds/ui pieces the Showcase did not cover yet.
+ * UiBasicsDemo.tsx: small live demos for @blue-design/ui pieces the Showcase did not cover yet.
  *
  * Where it lives: apps/demo, each export is one Section of the Showcase. Covers Slider, Switch,
  * ListeningOrb, VvdIcon and the copy-to-clipboard hook. (SidePanel is shown by the real app
@@ -16,7 +16,7 @@ import {
   useCopy,
   VVD_ICON_NAMES,
   VvdIcon,
-} from '@apds/ui';
+} from '@blue-design/ui';
 import { Check, ClipboardCopy, Mic, MicOff } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useDemosT } from './catalog.demos';

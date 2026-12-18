@@ -5,7 +5,7 @@
  * Context: the bindings live in shortcutStore.ts and are read by the global listeners, so a change
  * applies at once. Esc cancels a recording, so Esc itself cannot be bound.
  */
-import { Button } from '@apds/ui';
+import { Button } from '@blue-design/ui';
 import { Keyboard, RotateCcw, Undo2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useShortcutT } from '../shortcutI18n';

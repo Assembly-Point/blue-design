@@ -4,7 +4,7 @@
  * Where it lives: apps/site/src. Used by LabsSettings.tsx, DeveloperTools.tsx and About.tsx.
  * Gotcha: keep both languages on the same keys. Brand and library names are not translated.
  */
-import { createI18n, defineMessages } from '@apds/i18n';
+import { createI18n, defineMessages } from '@blue-design/i18n';
 
 export const labsMessages = defineMessages(
   {
