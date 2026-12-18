@@ -1,5 +1,13 @@
 import { localAdapter, registerKey } from '@apds/core/storage';
-import { Documents, Gantt, MindMap, Queue, type QueueItem } from '@apds/data';
+import {
+  CardGrid,
+  type Column,
+  Documents,
+  Gantt,
+  MindMap,
+  Queue,
+  type QueueItem,
+} from '@apds/data';
 import { useMemo, useState } from 'react';
 import { useDemosT } from './catalog.demos';
 
@@ -8,7 +16,18 @@ import { useDemosT } from './catalog.demos';
 const DOC_KEY = 'apds:demo:document';
 registerKey({ key: DOC_KEY, version: 1, label: 'Demo documents', fallback: null, format: 'json' });
 
-/** Sample data for the timeline, the mind map and one autosaved document. */
+const base = import.meta.env.BASE_URL;
+
+interface PhotoRow {
+  id: string;
+  title: string;
+  date: string;
+  image: string;
+  duration: string;
+  done: boolean;
+}
+
+/** Sample data for the timeline, the mind map, the photo cards and one autosaved document. */
 export function DataDemo() {
   const t = useDemosT();
 
@@ -55,6 +74,52 @@ export function DataDemo() {
       { id: 'build', title: t('Demo.Data.Map.Topic.Build.Title'), parent: 'project' },
       { id: 'spec', title: t('Demo.Data.Map.Topic.Spec.Title'), parent: 'plan' },
       { id: 'test', title: t('Demo.Data.Map.Topic.Test.Title'), parent: 'build' },
+    ],
+    [t],
+  );
+
+  const photos = useMemo<PhotoRow[]>(
+    () => [
+      {
+        id: 'one',
+        title: t('Demo.Data.Photos.Item.One.Title'),
+        date: '2026-12-14',
+        image: `${base}og/demo-poster.png`,
+        duration: '0:14',
+        done: true,
+      },
+      {
+        id: 'two',
+        title: t('Demo.Data.Photos.Item.Two.Title'),
+        date: '2026-12-15',
+        image: `${base}og/home-poster.png`,
+        duration: '0:18',
+        done: true,
+      },
+      {
+        id: 'three',
+        title: t('Demo.Data.Photos.Item.Three.Title'),
+        date: '2026-12-16',
+        image: `${base}og/wiki-poster.png`,
+        duration: '3',
+        done: false,
+      },
+      {
+        id: 'four',
+        title: t('Demo.Data.Photos.Item.Four.Title'),
+        date: '2026-12-17',
+        image: `${base}og/builder-poster.png`,
+        duration: '1',
+        done: false,
+      },
+    ],
+    [t],
+  );
+
+  const photoColumns = useMemo<Column<PhotoRow>[]>(
+    () => [
+      { id: 'title', header: t('Demo.Data.Photos.Col.Title'), accessor: (r) => r.title },
+      { id: 'date', header: t('Demo.Data.Photos.Col.Date'), accessor: (r) => r.date },
     ],
     [t],
   );
@@ -109,6 +174,26 @@ export function DataDemo() {
         <MindMap
           nodes={nodes}
           labels={{ title: t('Demo.Data.Map.Title'), empty: t('Demo.Data.Map.Empty') }}
+        />
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium text-fg">{t('Demo.Data.Photos.Title')}</h2>
+        <CardGrid
+          id="demo-photos"
+          rows={photos}
+          columns={photoColumns}
+          rowId={(r) => r.id}
+          urlSync={false}
+          selectable
+          media={(r) => (
+            <img src={r.image} alt="" loading="lazy" className="size-full object-cover" />
+          )}
+          badge={(r) => r.duration}
+          status={(r) =>
+            r.done
+              ? { tone: 'ok', label: t('Demo.Data.Photos.Status.Done') }
+              : { tone: 'warn', label: t('Demo.Data.Photos.Status.Busy') }
+          }
         />
       </section>
       <Documents

@@ -13,7 +13,7 @@
  * the table, and the URL and saved preferences keep working unchanged.
  */
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
-import { type KeyboardEvent, type MouseEvent, useRef, useState } from 'react';
+import { type KeyboardEvent, type MouseEvent, type ReactNode, useRef, useState } from 'react';
 import { useDataT } from './catalog';
 import {
   EMPTY_SELECTION,
@@ -35,7 +35,20 @@ export interface CardGridProps<T> extends DataTableProps<T> {
   onOpen?: (row: T) => void;
   /** Called with the selected row ids, in display order, after every change. */
   onSelectionChange?: (ids: string[]) => void;
+  /** Thumbnail at the top of the card (an image or any node). Cards without it stay text only. */
+  media?: (row: T) => ReactNode;
+  /** Small label over the thumbnail's top-right corner, e.g. a duration or a count. */
+  badge?: (row: T) => ReactNode;
+  /** Status dot before the title. The label is read by screen readers, not shown. */
+  status?: (row: T) => CardStatus | undefined;
 }
+
+export interface CardStatus {
+  tone: 'acc' | 'ok' | 'warn' | 'bad';
+  label: string;
+}
+
+const DOT = { acc: 'bg-acc', ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad' } as const;
 
 const GRID_KEYS: readonly string[] = [
   'ArrowLeft',
@@ -58,7 +71,7 @@ function columnCount(list: HTMLElement | null): number {
 export function CardGrid<T>(props: CardGridProps<T>) {
   const t = useDataT();
   const table = useDataTable(props);
-  const { rowId, selectable = false, onOpen, onSelectionChange } = props;
+  const { rowId, selectable = false, onOpen, onSelectionChange, media, badge, status } = props;
   const emptyText = props.emptyText ?? t('Data.Cards.Empty');
   const [first, ...rest] = table.visible;
   const sortable = table.ordered.filter((c) => c.sortable !== false);
@@ -152,6 +165,7 @@ export function CardGrid<T>(props: CardGridProps<T>) {
           const id = rowId(row);
           const selected = sel.selected.includes(id);
           const isFocus = sel.focus === id || (sel.focus === null && ordered[0] === id);
+          const st = status?.(row);
           return (
             <li
               key={id}
@@ -170,9 +184,28 @@ export function CardGrid<T>(props: CardGridProps<T>) {
                     onDoubleClick: onOpen ? () => onOpen(row) : undefined,
                   }
                 : {})}
-              className="rounded-apds border border-line bg-panel p-3 transition-colors hover:border-acc aria-selected:border-acc aria-selected:ring-1 aria-selected:ring-acc focus-visible:outline-2 focus-visible:outline-acc"
+              className="overflow-hidden rounded-apds border border-line bg-panel p-3 transition-colors hover:border-acc aria-selected:border-acc aria-selected:ring-1 aria-selected:ring-acc focus-visible:outline-2 focus-visible:outline-acc"
             >
-              {first && <div className="truncate font-semibold">{cellContent(first, row)}</div>}
+              {media && (
+                <div className="relative -mx-3 -mt-3 mb-3 aspect-video overflow-hidden bg-line">
+                  {media(row)}
+                  {badge && (
+                    <span className="absolute top-2 right-2 rounded-apds-sm bg-bg px-1.5 py-0.5 text-xs text-fg">
+                      {badge(row)}
+                    </span>
+                  )}
+                </div>
+              )}
+              {first && (
+                <div className="flex min-w-0 items-center gap-2">
+                  {st && (
+                    <span className={`size-2 shrink-0 rounded-full ${DOT[st.tone]}`}>
+                      <span className="sr-only">{st.label}</span>
+                    </span>
+                  )}
+                  <div className="truncate font-semibold">{cellContent(first, row)}</div>
+                </div>
+              )}
               <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
                 {rest.map((c) => (
                   <div key={c.id} className="contents">
