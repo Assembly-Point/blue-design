@@ -166,6 +166,11 @@
     border-color 120ms,
     color 120ms;
 }
+/* Icon and label start at the left edge so the icon never moves when the label changes. */
+.aps-btn[data-labelled] {
+  justify-content: flex-start;
+  text-align: left;
+}
 .aps-btn:hover {
   border-color: var(--_acc);
   color: var(--_acc);

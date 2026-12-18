@@ -9,7 +9,9 @@
  * The Settings window, About and SecurityPanel all import these parts.
  * Gotcha: Btn is for icon-led actions. Icon-only buttons must set aria-label, as its prop note says.
  */
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { useLocale } from '@blue-design/i18n/core';
+import { useButtonLabelFit } from '@blue-design/ui';
+import { type ButtonHTMLAttributes, type ReactNode, useRef } from 'react';
 
 type Tone = 'danger' | 'primary';
 
@@ -23,9 +25,16 @@ export interface BtnProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 
 }
 
 export function Btn({ icon, label, tone, active, className, type = 'button', ...rest }: BtnProps) {
+  // Keeps the width when the label changes (Copy for AI, then Copied) so the button never shrinks.
+  const { locale } = useLocale();
+  const boxRef = useRef<HTMLButtonElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  useButtonLabelFit(boxRef, labelRef, locale);
   return (
     <button
+      ref={boxRef}
       type={type}
+      data-labelled={label ? '' : undefined}
       className={`aps-btn ${className ?? ''}`}
       data-tone={tone}
       data-active={active || undefined}
@@ -33,7 +42,7 @@ export function Btn({ icon, label, tone, active, className, type = 'button', ...
       {...rest}
     >
       {icon}
-      {label && <span>{label}</span>}
+      {label && <span ref={labelRef}>{label}</span>}
     </button>
   );
 }

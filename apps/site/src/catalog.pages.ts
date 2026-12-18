@@ -53,7 +53,7 @@ export const pagesMessages = registerCatalog(
       'Site.Gallery.Popup.Cancel.Action': 'Annuler',
       'Site.Gallery.Packages.Title': 'Où vit chaque composant',
       'Site.Gallery.Ui.What':
-        'Bouton, liste déroulante, champ, interrupteur, curseur, fenêtre, panneau latéral, panneaux redimensionnables, barre de progression, écran de démarrage avec étapes, verre, zone de dépôt de fichiers',
+        'Bouton, liste déroulante, champ, interrupteur, curseur, fenêtre, panneau latéral, panneaux redimensionnables, fil d’Ariane, barre de progression, écran de démarrage avec étapes, verre, zone de dépôt de fichiers',
       'Site.Gallery.Demo.Action': 'Lancer dans la démo',
       'Site.Roadmap.Updated.Description': 'Mise à jour : {date}',
       'Site.Roadmap.Load.Error': 'La feuille de route ne s’est pas chargée.',
@@ -221,7 +221,7 @@ export const pagesMessages = registerCatalog(
       'Site.Gallery.Packages.Title': 'Where each component lives',
       'Site.Gallery.Demo.Action': 'Run it in the demo',
       'Site.Gallery.Ui.What':
-        'Button, Dropdown, Input, Switch, Slider, Dialog, SidePanel, SplitPane, Spinner, Splash screen with loading steps, Glass, file drop zone',
+        'Button, Dropdown, Input, Switch, Slider, Dialog, SidePanel, SplitPane, Breadcrumbs, Spinner, Splash screen with loading steps, Glass, file drop zone',
       'Site.Roadmap.Updated.Description': 'Updated {date}',
       'Site.Roadmap.Load.Error': 'The roadmap did not load.',
       'Site.Roadmap.Filter.All.Label': 'All',

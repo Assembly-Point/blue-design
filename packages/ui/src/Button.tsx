@@ -12,7 +12,8 @@
  *
  * Worth knowing: a button without children is icon-only, so it needs an aria-label. Each
  * press calls ripple() from ripple.ts: mouse clicks ripple from the pointer, keyboard presses
- * ripple from the centre. A label that changes (Copy for AI, then Copied) keeps the button's
+ * ripple from the centre. Icon and label are left-aligned, so the icon never moves when the label
+ * changes (icon-only buttons stay centred). A label that changes (Copy for AI, then Copied) keeps the button's
  * width, and a longer label widens it once: text is never cut, see buttonLabel.ts.
  */
 
@@ -83,7 +84,10 @@ export function Button({
       }}
       className={cn(
         // whitespace-nowrap: a label takes more width before it ever takes a second line.
-        'relative inline-flex items-center justify-center gap-2 rounded-blue-design-sm border px-3 py-1.5 text-sm font-medium whitespace-nowrap',
+        'relative inline-flex items-center gap-2 rounded-blue-design-sm border px-3 py-1.5 text-sm font-medium whitespace-nowrap',
+        // Icon and label start at the left edge: when the label changes (Send, then Sending) or the
+        // width is locked to the longest label, the icon stays put. Icon-only buttons stay centred.
+        hasLabel ? 'justify-start text-left' : 'justify-center',
         'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
         // pointer-events-none: a disabled button gets no hover, press or ripple, so it never looks clickable.
         'disabled:pointer-events-none disabled:opacity-50',

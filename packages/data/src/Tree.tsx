@@ -11,6 +11,8 @@
  * functions in tree-model.ts, so they are tested without rendering.
  * Gotcha: the component reports the new node list through onChange and stores nothing itself.
  */
+
+import { Breadcrumbs } from '@blue-design/ui';
 import {
   ChevronDown,
   ChevronRight,
@@ -181,29 +183,22 @@ export function Tree({
           onClick={() => setExpanded(toggleAll(nodes, expanded))}
         />
       </div>
-      <nav
-        aria-label={t('Data.Tree.Breadcrumb.Label')}
-        className="flex min-h-6 flex-wrap items-center gap-1 pb-2 text-xs text-mute"
-      >
+      <div className="min-h-6 pb-2">
         {selectedId ? (
-          breadcrumb(nodes, selectedId).map((n, i, a) => (
-            <span key={n.id} className="inline-flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => onSelect?.(n.id)}
-                className="cursor-pointer hover:text-acc"
-              >
-                {n.label}
-              </button>
-              {i < a.length - 1 && <ChevronRight className="size-3" aria-hidden />}
-            </span>
-          ))
+          <Breadcrumbs
+            label={t('Data.Tree.Breadcrumb.Label')}
+            items={breadcrumb(nodes, selectedId).map((n) => ({
+              id: n.id,
+              label: n.label,
+              onSelect: () => onSelect?.(n.id),
+            }))}
+          />
         ) : (
-          <span className="inline-flex items-center gap-1">
+          <span className="inline-flex items-center gap-1 text-xs text-mute">
             <Layers className="size-3" aria-hidden /> Nothing selected
           </span>
         )}
-      </nav>
+      </div>
       <div
         role="tree"
         aria-label={t('Data.Tree.Hierarchy.Label')}

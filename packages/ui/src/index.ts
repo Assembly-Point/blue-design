@@ -2,6 +2,7 @@ import '@fontsource-variable/lexend';
 
 export { Alert, type AlertProps, type AlertTone } from './Alert';
 export { Badge, type BadgeProps, type BadgeTone, type BadgeVariant } from './Badge';
+export { Breadcrumbs, type BreadcrumbsProps, type Crumb } from './Breadcrumbs';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
 export {
   BACKDROP_DEFAULTS,
@@ -10,6 +11,8 @@ export {
   backdropVars,
   useBackdrop,
 } from './backdrop';
+export { type CrumbRole, crumbRole, findTrail } from './breadcrumbs-model';
+export { useButtonLabelFit } from './buttonLabel';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
 export { ColorPicker, type ColorPickerProps } from './ColorPicker';
