@@ -480,9 +480,11 @@
 
 - The visual builder is now linked from the side panel and has a way back to the wiki. It also got a clearer layout: panels you can resize by dragging, the Layers hierarchy on the right (the shared tree, with drag to reorder or nest), a name tag and quick actions on the selected block, Ctrl+X to cut, Ctrl+G to wrap, Tab to move between layers, a note after every add, copy or paste, and new blocks land where you drop them.
   fr: L’éditeur visuel est maintenant lié depuis le panneau latéral et offre un retour au wiki. Mise en page plus claire : panneaux redimensionnables par glisser, hiérarchie des calques à droite (l’arbre partagé, avec glisser pour réordonner ou imbriquer), étiquette et actions rapides sur le bloc sélectionné, Ctrl+X pour couper, Ctrl+G pour regrouper, Tab pour passer d’un calque à l’autre, une note après chaque ajout, copie ou collage, et les nouveaux blocs arrivent là où vous les déposez.
+  fr: L’éditeur visuel est maintenant lié depuis le panneau latéral et offre un retour au wiki. Mise en page plus claire : panneaux redimensionnables par glisser, hiérarchie des calques à droite (l’arbre partagé, avec glisser pour réordonner ou imbriquer), étiquette et actions rapides sur le bloc sélectionné, Ctrl+X pour couper, Ctrl+G pour regrouper, Tab pour passer d’un calque à l’autre, une note après chaque ajout, copie ou collage, et les nouveaux blocs arrivent là où vous les déposez.
 - Every side panel folder is now a page: click it to see its contents as cards and unfold it.
   fr: Chaque dossier du panneau latéral est maintenant une page : un clic affiche son contenu en cartes et le déplie.
   fr: Chaque dossier du panneau latÃ©ral est maintenant une page : un clic affiche son contenu en cartes et le dÃ©plie.
+  fr: Chaque dossier du panneau latéral est maintenant une page : un clic affiche son contenu en cartes et le déplie.
 
 - The Philosophy and Systems pages are gone: the Components page shows the live components, and system progress (with its progress bars) now lives on the Roadmap. Old links still work.
   fr: Les pages Philosophie et SystÃ¨mes nâ€™existent plus : la page Composants montre les composants en direct, et lâ€™avancement des systÃ¨mes (avec ses barres) est maintenant dans la feuille de route. Les anciens liens fonctionnent toujours.
