@@ -44,6 +44,7 @@ export const DEMO_PAGES: DemoPage[] = [
   { slug: 'camera', key: 'Site.Demo.Page.Camera.Title', Icon: Camera },
   { slug: 'pager', key: 'Site.Demo.Page.Pager.Title', Icon: BookOpen },
   { slug: 'lightbox', key: 'Site.Demo.Page.Lightbox.Title', Icon: Maximize2 },
+  { slug: 'image-viewer', key: 'Site.Demo.Page.ImageViewer.Title', Icon: Maximize2 },
   { slug: 'inputs', key: 'Site.Demo.Page.Inputs.Title', Icon: Keyboard },
   { slug: 'data', key: 'Site.Demo.Page.Data.Title', Icon: Database },
   { slug: 'settings', key: 'Site.Demo.Page.Settings.Title', Icon: Settings },

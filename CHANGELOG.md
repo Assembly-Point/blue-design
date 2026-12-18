@@ -4,6 +4,8 @@
 
 - The node editor has a File menu (new, export as JSON or SVG, import JSON with a check and a confirm before replacing the graph) and an Edit menu (undo, redo, select all, duplicate, delete), with icons and keyboard navigation.
   fr: L'éditeur de nœuds a un menu Fichier (nouveau, exporter en JSON ou SVG, importer un JSON vérifié avec confirmation avant de remplacer le graphe) et un menu Édition (annuler, rétablir, tout sélectionner, dupliquer, supprimer), avec icônes et navigation au clavier.
+- The image viewer has a floating toolbar: previous and next with a counter, zoom in, zoom out, fit, actual size, rotate, info, slideshow, download, and detection layer checkboxes with counts. Every button has an icon and a shortcut in its tooltip.
+  fr: La visionneuse d’image a une barre d’outils flottante : image précédente et suivante avec un compteur, agrandir, réduire, ajuster, taille réelle, pivoter, informations, diaporama, télécharger, et des cases de détection avec leur nombre. Chaque bouton a une icône et son raccourci dans l’info-bulle.
 
 - Data lists have a "needs attention" view: rows grouped under one heading with a count and a group action, select-all, shift-click range selection, and a bulk action bar.
   fr: Les listes de données ont une vue « À traiter » : des lignes regroupées sous un titre avec un compte et une action de groupe, tout sélectionner, sélection par plage avec Maj-clic et une barre d'actions groupées.
