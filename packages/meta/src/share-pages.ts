@@ -133,6 +133,12 @@ const PAGE_COPY: Record<string, PageCopy> = {
     'Les changements de l’Blue Design, dans l’ordre où ils ont été faits.',
     'Blue Design changes, in the order they were made.',
   ),
+  changelog: page(
+    'Journal des changements',
+    'Changelog',
+    'Les nouveautés de Blue Design, version après version.',
+    'What is new in Blue Design, release by release.',
+  ),
   about: page(
     'À propos',
     'About',
@@ -210,6 +216,12 @@ const PAGE_COPY: Record<string, PageCopy> = {
     'Section layers',
     'Les couches de l’Blue Design : éléments, composants.',
     'The Blue Design layers: elements and components.',
+  ),
+  'section/audio': page(
+    'Section · Audio',
+    'Section audio',
+    'Les pages audio de Blue Design : sons, voix et micro.',
+    'The Blue Design audio pages: sounds, voice and microphone.',
   ),
   'section/reference': page(
     'Section · Référence',

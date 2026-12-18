@@ -16,6 +16,7 @@ import { Audio } from './Audio';
 import { Automations } from './Automations';
 import { Blog } from './Blog';
 import { BlogPostPage } from './BlogPost';
+import { Changelog } from './Changelog';
 import { Comparisons } from './Comparisons';
 import { DeveloperToolsPage } from './DeveloperTools';
 import { Docs, Wiki } from './Docs';
@@ -37,7 +38,7 @@ import { Status } from './Status';
 import { Tests } from './TestsPage';
 import { Urls } from './Urls';
 
-const SECTION_IDS = ['design', 'layers', 'reference', 'project', 'help', 'settings'];
+const SECTION_IDS = ['design', 'layers', 'audio', 'reference', 'project', 'help', 'settings'];
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });
 
@@ -73,6 +74,7 @@ const routeTree = rootRoute.addChildren([
   page('/wiki', Wiki),
   page('/docs', Docs),
   page('/blog', Blog),
+  page('/changelog', Changelog),
   page('/blog/$slug', BlogPostPage),
   ...SECTION_IDS.map((id) => page(`/section/${id}`, () => <SectionPage id={id} />)),
   ...demoRoutes(rootRoute),

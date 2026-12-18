@@ -35,6 +35,7 @@ export const ROUTES = {
     'settings/onboarding',
     'section/design',
     'section/layers',
+    'section/audio',
     'section/reference',
     'section/project',
     'section/help',
@@ -50,6 +51,7 @@ export const ROUTES = {
     'docs/contributing',
     // Keep in step with SITE_POSTS in apps/site/src/blog-posts.ts (one static page per post).
     'blog',
+    'changelog',
     'blog/welcome',
     // The live demos are part of the same app.
     'demo',

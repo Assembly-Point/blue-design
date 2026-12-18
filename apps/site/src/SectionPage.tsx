@@ -28,16 +28,26 @@ export function SectionPage({ id }: { id: string }) {
         {node.label}
       </h1>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3.5">
-        {node.children?.map((c) => (
-          <Link
-            key={c.id}
-            to={c.href ?? '/'}
-            className="flex items-center gap-3 rounded-blue-design border border-line bg-panel p-[18px] font-semibold text-fg no-underline hover:border-acc"
-          >
-            <span className="text-acc">{c.icon}</span>
-            {c.label}
-          </Link>
-        ))}
+        {node.children?.map((c) => {
+          const cls =
+            'flex items-center gap-3 rounded-blue-design border border-line bg-panel p-[18px] font-semibold text-fg no-underline hover:border-acc';
+          const inner = (
+            <>
+              <span className="text-acc">{c.icon}</span>
+              {c.label}
+            </>
+          );
+          // A full /design/... address is another app (the builder): a plain anchor, because the router adds /design itself.
+          return c.href?.startsWith('/design/') ? (
+            <a key={c.id} href={c.href} className={cls}>
+              {inner}
+            </a>
+          ) : (
+            <Link key={c.id} to={c.href ?? '/'} className={cls}>
+              {inner}
+            </Link>
+          );
+        })}
       </div>
     </>
   );
