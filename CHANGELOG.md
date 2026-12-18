@@ -1,5 +1,8 @@
 # Changelog
 
+- The new page picker offers a Card Studio page: a template list, a preview, and width, height, depth and angle fields in millimetres.
+  fr: Le choix de nouvelle page propose une page Card Studio : une liste de modèles, un aperçu et des champs de largeur, hauteur, profondeur et angle en millimètres.
+
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.
 
