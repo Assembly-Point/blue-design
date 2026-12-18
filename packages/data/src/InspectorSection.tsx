@@ -127,6 +127,7 @@ export function InspectorFooter({
       </span>
       <Button
         variant="primary"
+        className="ml-auto"
         icon={<Check className="size-4" aria-hidden />}
         onClick={onSave}
         disabled={!dirty}

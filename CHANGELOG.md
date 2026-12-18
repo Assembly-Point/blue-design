@@ -4,6 +4,8 @@
   fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
 ## 2026-12-18
 
+- The Inspector has a star rating (hover previews, keys 1 to 5 set it, 0 clears it) and a footer where Save is the primary action, on the right, with Revert and the item stepper on the left.
+  fr: L'inspecteur a une cote en étoiles (survol pour prévisualiser, touches 1 à 5 pour la régler, 0 pour l'effacer) et un pied de page où Enregistrer est l'action principale, à droite, avec Rétablir et le sélecteur d'élément à gauche.
 - The Pause/Resume button in background jobs keeps its width when toggled, and Gantt task names wrap instead of being cut off.
   fr: Le bouton Mettre en pause/Reprendre des tâches en arrière-plan garde la même largeur, et les noms de tâches du diagramme de Gantt passent à la ligne au lieu d'être coupés.
 - Every catalog variant has its own preview page (/design/demo/variant/<id>/) and the index at /design/demo/variants/ lists them by package with a search; a variant that cannot render shows a note instead of blanking the page.
