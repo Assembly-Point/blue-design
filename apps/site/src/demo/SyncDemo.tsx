@@ -183,6 +183,15 @@ export function SyncDemo() {
   const queued = useItems((s) => s.outbox.length);
   const lastError = useItems((s) => s.lastError);
   const lastSyncedAt = useItems((s) => s.lastSyncedAt);
+  // The sync engine reports English messages from core; the picking page shows them in the page language.
+  const serverStatus = lastError?.match(/^Server answered (\d+)$/)?.[1];
+  const errorText = !lastError
+    ? null
+    : serverStatus
+      ? t('Demo.Picking.Error.Server', { status: serverStatus })
+      : lastError === 'Network unreachable'
+        ? t('Demo.Picking.Error.Network')
+        : lastError;
 
   const list = Object.values(items)
     .filter((i) => !hidden.has(i.id))
@@ -277,7 +286,7 @@ export function SyncDemo() {
             {lastSyncedAt &&
               ` · ${t('Demo.Picking.Synced.Label', { time: new Date(lastSyncedAt).toLocaleTimeString() })}`}
           </span>
-          {lastError && <span className="text-bad">{lastError}</span>}
+          {errorText && <span className="text-bad">{errorText}</span>}
         </div>
       </Ds>
 
