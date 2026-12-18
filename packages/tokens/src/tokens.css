@@ -212,6 +212,22 @@ html.ap-theme-fade[data-skin] *::after {
   }
 }
 
+/* The person's own motion choice (Appearance), on top of the OS setting. */
+:root[data-motion="reduce"] {
+  --ap-theme-fade-dur: 0ms;
+  --ap-dur-fast: 0ms;
+  --ap-dur: 0ms;
+  --ap-dur-slow: 0ms;
+}
+
+/* Compact density tightens the spacing scale; comfortable (the default) keeps the values above. */
+:root[data-density="compact"] {
+  --ap-space-3: 0.5rem;
+  --ap-space-4: 0.75rem;
+  --ap-space-5: 1.25rem;
+  --ap-space-6: 1.5rem;
+}
+
 /* Scrollbars: standards first (Firefox, Chrome 121+), WebKit pseudo-elements as the detailed layer */
 * {
   scrollbar-width: var(--ap-scrollbar-width);
