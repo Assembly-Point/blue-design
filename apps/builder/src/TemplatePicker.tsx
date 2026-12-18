@@ -9,7 +9,7 @@
  * Gotcha: the popup uses Dialog from @blue-design/ui, so it traps focus and closes on Escape.
  */
 import { Dialog } from '@blue-design/ui';
-import { FilePlus2, GitBranch, type LucideIcon } from 'lucide-react';
+import { Crown, FilePlus2, GitBranch, type LucideIcon } from 'lucide-react';
 import { useT } from './catalog';
 import { useBuilder } from './store';
 import { type PageTemplate, TEMPLATES } from './templates';
@@ -17,6 +17,7 @@ import { type PageTemplate, TEMPLATES } from './templates';
 const ICON: Record<string, LucideIcon> = {
   blank: FilePlus2,
   'code-hosting': GitBranch,
+  chess: Crown,
 };
 
 interface Props {

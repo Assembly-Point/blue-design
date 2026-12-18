@@ -1,5 +1,8 @@
 # Changelog
 
+- The new page picker offers a chess page: an 8 by 8 board, game tabs and a side panel.
+  fr: Le choix de nouvelle page propose une page d’échecs : un plateau 8 × 8, des onglets de partie et un panneau latéral.
+
 - Appearance has two new choices, Animations (follow the system or reduced) and Density (comfortable or compact). Both are remembered on this device.
   fr: L’apparence propose deux nouveaux choix, Animations (selon le système ou réduites) et Densité (confortable ou compacte). Ils sont gardés sur cet appareil.
 
