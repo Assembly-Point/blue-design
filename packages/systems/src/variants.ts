@@ -13,6 +13,7 @@ import { automationVariants } from './automations/variants';
 import type { VariantMeta } from './kit';
 import { mapVariants } from './map/variants';
 import { onboardingVariants } from './onboarding/variants';
+import { printVariants } from './print/variants';
 import { profileVariants } from './profile/variants';
 import { saveVariants } from './save/variants';
 
@@ -24,4 +25,5 @@ export const variants: VariantMeta[] = [
   ...mapVariants,
   ...onboardingVariants,
   ...profileVariants,
+  ...printVariants,
 ];

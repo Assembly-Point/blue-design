@@ -3,6 +3,7 @@ import { Button, Input } from '@apds/ui';
 import { CirclePlus, Disc3, Mic, MicOff, Music2, Trash2, Waves } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LOOP_BPM, sampleLoopUrl, setupDemoSounds } from './audioSamples';
+import { useAppT } from './catalog.app';
 
 const SOUNDS = [
   'click',
@@ -35,21 +36,15 @@ interface Ball {
   flash: number;
 }
 
-const NARRATION = {
-  en: [
-    'Welcome to the A P D S audio demo.',
-    'Sound effects, music and narration each have their own fader, and the main fader rules them all.',
-    'Turn on rhythm sync, and watch the bounces fall in time with the beat.',
-  ],
-  fr: [
-    "Bienvenue dans la démo audio d'A P D S.",
-    'Les effets, la musique et la narration ont chacun leur curseur, et le curseur principal les commande tous.',
-    'Activez la synchro rythmique, et les rebonds tomberont en mesure avec le rythme.',
-  ],
-};
+const NARRATION_KEYS = [
+  'Demo.Audio.Narration.Welcome.Text',
+  'Demo.Audio.Narration.Fader.Text',
+  'Demo.Audio.Narration.Sync.Text',
+] as const;
 
 function BouncingBalls() {
   const audio = getAudio();
+  const t = useAppT();
   const canvas = useRef<HTMLCanvasElement>(null);
   const balls = useRef<Ball[]>([]);
   const [count, setCount] = useState(5);
@@ -153,17 +148,21 @@ function BouncingBalls() {
           disabled={count >= 8}
           onClick={() => setCount((c) => Math.min(8, c + 1))}
         >
-          Ball
+          {t('Demo.Audio.Balls.Add.Action')}
         </Button>
         <Button
           icon={<Trash2 className="size-4" />}
           disabled={count <= 1}
           onClick={() => setCount((c) => Math.max(1, c - 1))}
         >
-          Ball
+          {t('Demo.Audio.Balls.Remove.Action')}
         </Button>
         <span className="text-xs text-mute tabular-nums">{count}</span>
-        <span className="ml-auto flex gap-1.5" role="img" aria-label="Beat">
+        <span
+          className="ml-auto flex gap-1.5"
+          role="img"
+          aria-label={t('Demo.Audio.Balls.Beat.Label')}
+        >
           {[0, 1, 2, 3].map((i) => (
             <i
               key={i}
@@ -175,7 +174,7 @@ function BouncingBalls() {
       <canvas
         ref={canvas}
         className="h-56 w-full rounded-apds-sm border border-line bg-bg"
-        aria-label="Bouncing balls"
+        aria-label={t('Demo.Audio.Balls.Canvas.Label')}
       />
     </div>
   );
@@ -183,6 +182,9 @@ function BouncingBalls() {
 
 function Narration() {
   const audio = getAudio();
+  const t = useAppT();
+  const tFr = useAppT('fr');
+  const tEn = useAppT('en');
   const [speaking, setSpeaking] = useState(false);
   const [line, setLine] = useState('');
   const [fr, setFr] = useState(false);
@@ -201,8 +203,9 @@ function Narration() {
 
   const narrate = () => {
     if (!audio.music.playing) audio.music.start();
-    for (const text of NARRATION[fr ? 'fr' : 'en']) {
-      void audio.narrator.speak(text, { lang: fr ? 'fr-CA' : 'en-US' });
+    const tr = fr ? tFr : tEn;
+    for (const key of NARRATION_KEYS) {
+      void audio.narrator.speak(tr(key), { lang: fr ? 'fr-CA' : 'en-US' });
     }
   };
 
@@ -215,7 +218,9 @@ function Narration() {
           disabled={!audio.narrator.supported}
           onClick={speaking ? () => audio.narrator.stop() : narrate}
         >
-          {speaking ? 'Stop narrator' : 'Narrate'}
+          {speaking
+            ? t('Demo.Audio.Narration.Stop.Action')
+            : t('Demo.Audio.Narration.Start.Action')}
         </Button>
         <label className="flex cursor-pointer items-center gap-1.5 text-xs">
           <input
@@ -224,11 +229,11 @@ function Narration() {
             checked={fr}
             onChange={(e) => setFr(e.target.checked)}
           />
-          Français
+          {t('Demo.Audio.Narration.French.Label')}
         </label>
       </div>
       <p className="m-0 min-h-10 text-sm text-mute" aria-live="polite">
-        {audio.narrator.supported ? line : 'Speech synthesis is not available in this browser.'}
+        {audio.narrator.supported ? line : t('Demo.Audio.Narration.Unsupported.Text')}
       </p>
     </div>
   );
@@ -237,6 +242,7 @@ function Narration() {
 function Music() {
   const audio = getAudio();
   const s = useAudioSettings();
+  const t = useAppT();
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Button
@@ -246,10 +252,10 @@ function Music() {
           audio.update({});
         }}
       >
-        Sample loop ({LOOP_BPM} bpm)
+        {t('Demo.Audio.Music.Sample.Action', { bpm: LOOP_BPM })}
       </Button>
       <span className="text-xs text-mute">
-        Generated music follows {s.bpm} bpm; a sample sets its own tempo.
+        {t('Demo.Audio.Music.Tempo.Description', { bpm: s.bpm })}
       </span>
     </div>
   );
@@ -257,6 +263,7 @@ function Music() {
 
 export default function AudioDemo() {
   const audio = getAudio();
+  const t = useAppT();
   const [uiSounds, setUiSounds] = useState(true);
   const [typed, setTyped] = useState('');
   useEffect(() => setupDemoSounds(audio), [audio]);
@@ -265,23 +272,23 @@ export default function AudioDemo() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="m-0 text-3xl font-bold tracking-tight">Audio</h1>
+      <h1 className="m-0 text-3xl font-bold tracking-tight">{t('Demo.Audio.Title')}</h1>
 
       <section className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
-        <h2 className="m-0 text-lg font-semibold">Mixer</h2>
+        <h2 className="m-0 text-lg font-semibold">{t('Demo.Audio.Mixer.Title')}</h2>
         <AudioMixer />
       </section>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 min-[1100px]:grid-cols-2">
         <section className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
-          <h2 className="m-0 text-lg font-semibold">Bouncing balls</h2>
+          <h2 className="m-0 text-lg font-semibold">{t('Demo.Audio.Balls.Title')}</h2>
           <BouncingBalls />
           <Music />
         </section>
         <section className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-5">
-          <h2 className="m-0 text-lg font-semibold">Narrator</h2>
+          <h2 className="m-0 text-lg font-semibold">{t('Demo.Audio.Narrator.Title')}</h2>
           <Narration />
-          <h2 className="m-0 mt-2 text-lg font-semibold">Interface sounds</h2>
+          <h2 className="m-0 mt-2 text-lg font-semibold">{t('Demo.Audio.Sounds.Title')}</h2>
           <label className="flex cursor-pointer items-center gap-1.5 text-sm">
             <input
               type="checkbox"
@@ -289,13 +296,13 @@ export default function AudioDemo() {
               checked={uiSounds}
               onChange={(e) => setUiSounds(e.target.checked)}
             />
-            Clicks, hovers, scrolling and typing make sound
+            {t('Demo.Audio.Sounds.Toggle.Label')}
           </label>
           <Input
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
-            label="Type to hear keys"
-            placeholder="Type here"
+            label={t('Demo.Audio.Keys.Input.Label')}
+            placeholder={t('Demo.Audio.Keys.Input.Placeholder')}
           />
           <div className="flex max-h-24 flex-wrap gap-2 overflow-auto rounded-apds-sm border border-line p-2">
             {SOUNDS.map((n) => (
@@ -315,7 +322,7 @@ export default function AudioDemo() {
             icon={<Music2 className="size-4" />}
             onClick={() => audio.emit('notify:success')}
           >
-            Emit notify:success
+            {t('Demo.Audio.Sounds.Emit.Action')}
           </Button>
         </section>
       </div>

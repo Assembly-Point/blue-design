@@ -12,10 +12,11 @@
  */
 import { useEffect, useState } from 'react';
 import { BarChart } from '../BarChart';
+import { useT } from '../catalog';
 import { Donut } from '../Donut';
 import { ForceGraph } from '../ForceGraph';
 import { GraphicsQuality } from '../GraphicsQuality';
-import type { Graph } from '../graphModel';
+import type { Graph, LibraryItem } from '../graphModel';
 import { Heatmap } from '../Heatmap';
 import { Map2D } from '../Map2D';
 import type { MapRegion } from '../map2dModel';
@@ -23,7 +24,7 @@ import { useChartMotion } from '../motion';
 import { NodeEditor } from '../NodeEditor';
 import { PerfPanel } from '../PerfPanel';
 import type { FrameRecord } from '../perf';
-import { DEFAULT_PREFS, type GfxPrefs } from '../quality';
+import { DEFAULT_PREFS, type GfxPrefs, probeTier } from '../quality';
 import { Meter, Sparkline, StatTile } from '../Stat';
 import type { Datum, XYData } from '../types';
 import { XYChart, type XYKind } from '../XYChart';
@@ -43,27 +44,35 @@ export function demoSeries(): XYData {
   const mk = (base: number, amp: number) =>
     xs.map((i) => Math.round(base + amp * Math.sin(i / 5) + r() * amp * 0.6));
   return {
-    title: 'Visits per hour',
+    title: '', // the title is translated by XYDemo
     xs,
     xLabel: (x) => `${String(Math.round(x) % 24).padStart(2, '0')}:00`,
     series: [
-      { id: 'web', name: 'Web', values: mk(120, 40) },
-      { id: 'app', name: 'App', values: mk(80, 30) },
-      { id: 'api', name: 'API', values: mk(40, 20) },
+      { id: 'web', name: 'Web', values: mk(120, 40) }, // i18n-ignore
+      { id: 'app', name: 'App', values: mk(80, 30) }, // i18n-ignore
+      { id: 'api', name: 'API', values: mk(40, 20) }, // i18n-ignore
     ],
   };
 }
 
-export const demoBars: Datum[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((l, i) => ({
+export const demoBars: Datum[] = [
+  'Mon', // i18n-ignore
+  'Tue', // i18n-ignore
+  'Wed', // i18n-ignore
+  'Thu', // i18n-ignore
+  'Fri', // i18n-ignore
+  'Sat', // i18n-ignore
+  'Sun', // i18n-ignore
+].map((l, i) => ({
   id: l,
   label: l,
   value: [420, 510, 480, 620, 700, 380, 260][i] ?? 0,
 }));
 export const demoShare: Datum[] = [
-  { id: 'a', label: 'Direct', value: 48 },
-  { id: 'b', label: 'Search', value: 31 },
-  { id: 'c', label: 'Social', value: 14 },
-  { id: 'd', label: 'Other', value: 7 },
+  { id: 'a', label: 'Direct', value: 48 }, // i18n-ignore
+  { id: 'b', label: 'Search', value: 31 }, // i18n-ignore
+  { id: 'c', label: 'Social', value: 14 }, // i18n-ignore
+  { id: 'd', label: 'Other', value: 7 }, // i18n-ignore
 ];
 export function demoGrid(): number[][] {
   const r = rng(3);
@@ -77,23 +86,36 @@ export function demoGrid(): number[][] {
 
 const xyData = demoSeries();
 export function XYDemo({ kind }: { kind: XYKind }) {
-  return <XYChart data={xyData} kind={kind} />;
+  const t = useT();
+  return <XYChart data={{ ...xyData, title: t('Charts.Demo.XY.Title') }} kind={kind} />;
 }
-export const BarsDemo = () => <BarChart title="Orders per weekday" data={demoBars} />;
-export const DonutDemo = ({ half }: { half?: boolean }) => (
-  <Donut title="Traffic sources" data={demoShare} half={half} />
-);
+export function BarsDemo() {
+  const t = useT();
+  return <BarChart title={t('Charts.Demo.Bars.Title')} data={demoBars} />;
+}
+export const DonutDemo = ({ half }: { half?: boolean }) => {
+  const t = useT();
+  return <Donut title={t('Charts.Demo.Donut.Title')} data={demoShare} half={half} />;
+};
 const heatGrid = demoGrid();
-export const HeatDemo = ({ variant }: { variant: 'cells' | 'dots' }) => (
-  <Heatmap title="Activity by day and hour" grid={heatGrid} variant={variant} unit=" events" />
-);
+export function HeatDemo({ variant }: { variant: 'cells' | 'dots' }) {
+  const t = useT();
+  return (
+    <Heatmap
+      title={t('Charts.Demo.Heat.Title')}
+      grid={heatGrid}
+      variant={variant}
+      unit={t('Charts.Demo.Heat.Unit')}
+    />
+  );
+}
 
 /** Sample outlines only (four plain boxes, not real borders). Real maps load outlines from a repo file. */
 const demoRegions: MapRegion[] = [
-  { id: 'north', name: 'North', value: 42, rings: [box(-80, 50, -70, 55)] },
-  { id: 'east', name: 'East', value: 17, rings: [box(-70, 45, -60, 50)] },
-  { id: 'west', name: 'West', value: 96, rings: [box(-80, 40, -70, 45)] },
-  { id: 'south', name: 'South', value: 63, rings: [box(-70, 40, -60, 45)] },
+  { id: 'north', name: 'North', value: 42, rings: [box(-80, 50, -70, 55)] }, // i18n-ignore
+  { id: 'east', name: 'East', value: 17, rings: [box(-70, 45, -60, 50)] }, // i18n-ignore
+  { id: 'west', name: 'West', value: 96, rings: [box(-80, 40, -70, 45)] }, // i18n-ignore
+  { id: 'south', name: 'South', value: 63, rings: [box(-70, 40, -60, 45)] }, // i18n-ignore
 ];
 function box(w: number, s: number, e: number, n: number): [number, number][] {
   return [
@@ -103,26 +125,57 @@ function box(w: number, s: number, e: number, n: number): [number, number][] {
     [w, n],
   ];
 }
-export const MapDemo = () => (
-  <Map2D title="Sample regions by value" regions={demoRegions} unit="%" />
-);
+export function MapDemo() {
+  const t = useT();
+  return <Map2D title={t('Charts.Demo.Map.Title')} regions={demoRegions} unit="%" />;
+}
 
 export function StatsDemo({ meters }: { meters?: boolean }) {
+  const t = useT();
   const r = rng(11);
   const trend = Array.from({ length: 20 }, (_, i) => 50 + i + r() * 12);
   if (meters)
     return (
       <div className="flex max-w-sm flex-col gap-3">
-        <Meter label="CPU" value={42} warn={70} bad={90} format={(v) => `${v}%`} />
-        <Meter label="Memory" value={78} warn={70} bad={90} format={(v) => `${v}%`} />
-        <Meter label="Disk" value={94} warn={70} bad={90} format={(v) => `${v}%`} />
+        <Meter
+          label={t('Charts.Demo.Meters.Cpu.Label')}
+          value={42}
+          warn={70}
+          bad={90}
+          format={(v) => `${v}%`}
+        />
+        <Meter
+          label={t('Charts.Demo.Meters.Memory.Label')}
+          value={78}
+          warn={70}
+          bad={90}
+          format={(v) => `${v}%`}
+        />
+        <Meter
+          label={t('Charts.Demo.Meters.Disk.Label')}
+          value={94}
+          warn={70}
+          bad={90}
+          format={(v) => `${v}%`}
+        />
       </div>
     );
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <StatTile label="Active users" value="1,284" delta={6.4} trend={trend} />
-      <StatTile label="Error rate" value="0.8" unit="%" delta={12.1} deltaGoodWhen="down" />
-      <Sparkline values={trend} area label="Trend, rising" />
+      <StatTile
+        label={t('Charts.Demo.Stats.Users.Label')}
+        value="1,284"
+        delta={6.4}
+        trend={trend}
+      />
+      <StatTile
+        label={t('Charts.Demo.Stats.Errors.Label')}
+        value="0.8"
+        unit="%"
+        delta={12.1}
+        deltaGoodWhen="down"
+      />
+      <Sparkline values={trend} area label={t('Charts.Demo.Stats.Trend.Label')} />
     </div>
   );
 }
@@ -147,8 +200,9 @@ export function makeFrame(t: number, load: number, r: () => number): FrameRecord
 }
 
 export function PerfDemo({ variant }: { variant: 'full' | 'compact' }) {
-  const LADDER = ['high', 'medium', 'low'];
-  const [level, setLevel] = useState('high');
+  const t = useT();
+  const LADDER = ['high', 'medium', 'low']; // i18n-ignore
+  const [level, setLevel] = useState('high'); // i18n-ignore
   const [frames, setFrames] = useState<FrameRecord[]>([]);
   const { pollMs } = useChartMotion();
   const every = pollMs(120);
@@ -162,7 +216,9 @@ export function PerfDemo({ variant }: { variant: 'full' | 'compact' }) {
   }, [level, every]);
   return (
     <div className="flex flex-col gap-2">
-      <p className="m-0 text-xs text-[var(--ap-text-muted)]">Quality: {level}</p>
+      <p className="m-0 text-xs text-[var(--ap-text-muted)]">
+        {t('Charts.Demo.Perf.Quality.Label', { level })}
+      </p>
       <PerfPanel
         frames={frames}
         variant={variant}
@@ -178,12 +234,7 @@ export function QualityDemo({ variant }: { variant: 'full' | 'simple' }) {
   const [prefs, setPrefs] = useState<GfxPrefs>(DEFAULT_PREFS);
   return (
     <div className="max-w-md">
-      <GraphicsQuality
-        prefs={prefs}
-        onChange={setPrefs}
-        probed={{ tier: 'medium', reason: 'default for this device' }}
-        variant={variant}
-      />
+      <GraphicsQuality prefs={prefs} onChange={setPrefs} probed={probeTier({})} variant={variant} />
     </div>
   );
 }
@@ -192,7 +243,7 @@ export const demoGraph: Graph = {
   nodes: [
     {
       id: 'src',
-      label: 'Load photos',
+      label: 'Load photos', // i18n-ignore
       kind: 'source',
       x: 0,
       y: 40,
@@ -201,7 +252,7 @@ export const demoGraph: Graph = {
     },
     {
       id: 'meta',
-      label: 'Read metadata',
+      label: 'Read metadata', // i18n-ignore
       kind: 'process',
       x: 230,
       y: 0,
@@ -210,7 +261,7 @@ export const demoGraph: Graph = {
     },
     {
       id: 'geo',
-      label: 'Geocode',
+      label: 'Geocode', // i18n-ignore
       kind: 'process',
       x: 470,
       y: 0,
@@ -219,7 +270,7 @@ export const demoGraph: Graph = {
     },
     {
       id: 'thumb',
-      label: 'Thumbnails',
+      label: 'Thumbnails', // i18n-ignore
       kind: 'process',
       x: 230,
       y: 140,
@@ -228,7 +279,7 @@ export const demoGraph: Graph = {
     },
     {
       id: 'out',
-      label: 'Write library',
+      label: 'Write library', // i18n-ignore
       kind: 'output',
       x: 710,
       y: 70,
@@ -245,35 +296,50 @@ export const demoGraph: Graph = {
   ],
 };
 
+// App names are brands and sample data: not translated.
 const names = [
-  'Hexalt',
-  'Calendar',
-  'Assembly',
-  'Chess',
-  'Lexique',
-  'Storage',
-  'Blue List',
-  'Press',
-  'Maps',
-  'Mixer',
+  'Hexalt', // i18n-ignore
+  'Calendar', // i18n-ignore
+  'Assembly', // i18n-ignore
+  'Chess', // i18n-ignore
+  'Lexique', // i18n-ignore
+  'Storage', // i18n-ignore
+  'Blue List', // i18n-ignore
+  'Press', // i18n-ignore
+  'Maps', // i18n-ignore
+  'Mixer', // i18n-ignore
 ];
 const forceNodes = names.map((label, i) => ({ id: label, label, group: i % 4 }));
 const forceLinks = [
-  ['Hexalt', 'Assembly'],
-  ['Calendar', 'Assembly'],
-  ['Chess', 'Assembly'],
-  ['Lexique', 'Assembly'],
-  ['Storage', 'Blue List'],
-  ['Storage', 'Press'],
-  ['Maps', 'Calendar'],
-  ['Mixer', 'Hexalt'],
-  ['Blue List', 'Assembly'],
-  ['Press', 'Lexique'],
+  ['Hexalt', 'Assembly'], // i18n-ignore
+  ['Calendar', 'Assembly'], // i18n-ignore
+  ['Chess', 'Assembly'], // i18n-ignore
+  ['Lexique', 'Assembly'], // i18n-ignore
+  ['Storage', 'Blue List'], // i18n-ignore
+  ['Storage', 'Press'], // i18n-ignore
+  ['Maps', 'Calendar'], // i18n-ignore
+  ['Mixer', 'Hexalt'], // i18n-ignore
+  ['Blue List', 'Assembly'], // i18n-ignore
+  ['Press', 'Lexique'], // i18n-ignore
 ].map(([source, target]) => ({ source: source ?? '', target: target ?? '' }));
 
-export const ForceDemo = ({ view }: { view: 'graph' | 'list' }) => (
-  <ForceGraph title="App relations" nodes={forceNodes} links={forceLinks} defaultView={view} />
-);
+export function ForceDemo({ view }: { view: 'graph' | 'list' }) {
+  const t = useT();
+  return (
+    <ForceGraph
+      title={t('Charts.Demo.Force.Title')}
+      nodes={forceNodes}
+      links={forceLinks}
+      defaultView={view}
+    />
+  );
+}
+const demoLibrary: LibraryItem[] = [
+  { kind: 'source', label: 'Source', category: 'Input', inputs: [], outputs: ['out'] },
+  { kind: 'process', label: 'Filter', category: 'Transform', inputs: ['in'], outputs: ['out'] },
+  { kind: 'process', label: 'Merge', category: 'Transform', inputs: ['a', 'b'], outputs: ['out'] },
+  { kind: 'output', label: 'Export', category: 'Output', inputs: ['in'], outputs: [] },
+];
 export const EditorDemo = ({ tone }: { tone: 'calm' | 'colored' }) => (
-  <NodeEditor initial={demoGraph} tone={tone} />
+  <NodeEditor initial={demoGraph} tone={tone} library={demoLibrary} />
 );

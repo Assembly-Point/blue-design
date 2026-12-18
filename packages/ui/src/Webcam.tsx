@@ -15,15 +15,21 @@ import { Button } from './Button';
 import { useUiT } from './catalog';
 import { cn } from './cn';
 
+async function isListed(id: string): Promise<boolean> {
+  return (await listDevices('videoinput')).some((d) => d.deviceId === id);
+}
+
 export interface WebcamProps {
   /** Called with the live stream when the camera opens, and with null when it closes. */
   onStream?: (stream: MediaStream | null) => void;
   /** Called with a PNG data URL when the user takes a snapshot. */
   onSnapshot?: (dataUrl: string) => void;
+  /** A camera the user chose before (remembered by the app). If it is gone, the default camera is used. */
+  savedDeviceId?: string;
   className?: string;
 }
 
-export function Webcam({ onStream, onSnapshot, className }: WebcamProps) {
+export function Webcam({ onStream, onSnapshot, savedDeviceId, className }: WebcamProps) {
   const t = useUiT();
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
@@ -31,7 +37,8 @@ export function Webcam({ onStream, onSnapshot, className }: WebcamProps) {
   const [state, setState] = useState<'idle' | 'starting' | 'live' | 'error'>('idle');
   const [error, setError] = useState('');
   const [devices, setDevices] = useState<MediaDevice[]>([]);
-  const [deviceId, setDeviceId] = useState('');
+  const [deviceId, setDeviceId] = useState(savedDeviceId ?? '');
+  const [savedMissing, setSavedMissing] = useState(false);
   const [mirror, setMirror] = useState(true);
 
   const stop = useCallback(() => {
@@ -50,8 +57,13 @@ export function Webcam({ onStream, onSnapshot, className }: WebcamProps) {
       setState('starting');
       setError('');
       try {
+        // A remembered camera that is no longer connected falls back to the default camera.
+        let wanted = id;
+        const missing = !!id && id === savedDeviceId && !(await isListed(id));
+        if (missing) wanted = '';
+        setSavedMissing(missing);
         const s = await openStream({
-          video: { ...(id ? { deviceId: { exact: id } } : {}), width: 1280, height: 720 },
+          video: { ...(wanted ? { deviceId: { exact: wanted } } : {}), width: 1280, height: 720 },
         });
         if (mine !== run.current) {
           for (const tr of s.getTracks()) tr.stop();
@@ -59,7 +71,7 @@ export function Webcam({ onStream, onSnapshot, className }: WebcamProps) {
         }
         stream.current = s;
         if (video.current) video.current.srcObject = s;
-        setDeviceId(s.getVideoTracks()[0]?.getSettings().deviceId ?? id);
+        setDeviceId(s.getVideoTracks()[0]?.getSettings().deviceId ?? wanted);
         setState('live');
         onStream?.(s);
         setDevices(await listDevices('videoinput'));
@@ -70,7 +82,7 @@ export function Webcam({ onStream, onSnapshot, className }: WebcamProps) {
         }
       }
     },
-    [onStream, stop],
+    [onStream, savedDeviceId, stop],
   );
 
   useEffect(() => () => stop(), [stop]);
@@ -98,7 +110,6 @@ export function Webcam({ onStream, onSnapshot, className }: WebcamProps) {
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       <div className="relative aspect-video overflow-hidden rounded-apds border border-line bg-bg">
-        {/* biome-ignore lint/a11y/useMediaCaption: a live camera preview has no audio track and no captions */}
         <video
           ref={video}
           autoPlay
@@ -134,12 +145,17 @@ export function Webcam({ onStream, onSnapshot, className }: WebcamProps) {
         />
         <select
           aria-label={t('Ui.Webcam.Input.Label')}
-          value={deviceId}
+          value={savedMissing && savedDeviceId ? savedDeviceId : deviceId}
           disabled={!live || devices.length < 2}
           onChange={(e) => void start(e.target.value)}
           className="min-w-0 max-w-full flex-1 rounded-apds-sm border border-line bg-panel px-2 py-1.5 text-sm"
         >
           {!devices.length && <option value="">{t('Ui.Webcam.Default.Label')}</option>}
+          {savedMissing && savedDeviceId && (
+            <option value={savedDeviceId} disabled>
+              {t('Ui.Webcam.Saved.NotFound')}
+            </option>
+          )}
           {devices.map((d) => (
             <option key={d.deviceId} value={d.deviceId}>
               {d.label}
@@ -147,6 +163,7 @@ export function Webcam({ onStream, onSnapshot, className }: WebcamProps) {
           ))}
         </select>
       </div>
+      {savedMissing && <p className="m-0 text-sm text-mute">{t('Ui.Webcam.Saved.Hint')}</p>}
       {state === 'error' && (
         <p role="alert" className="m-0 text-sm text-bad">
           {error}

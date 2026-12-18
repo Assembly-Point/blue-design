@@ -12,7 +12,7 @@
  * GanttBar.offset counts days from the range start, and span is at least 1 day.
  */
 /** Pure Gantt geometry: day offsets and bar spans. No React import. */
-import { parseIso } from './board-model';
+import { addDays, isoDate, parseIso } from './board-model';
 
 export interface GanttTask {
   id: string;
@@ -61,6 +61,32 @@ export function ganttRange(tasks: readonly GanttTask[]): { start: Date; days: nu
   return { start, days: daysBetween(start, end) + 1 };
 }
 
+/** Which end of a bar a resize drags: its first day or its last day. */
+export type BarEdge = 'start' | 'end';
+
+/** Shift a task by whole days, keeping its length. Zero days returns the same task object. */
+export function moveBar(task: GanttTask, days: number): GanttTask {
+  const n = Math.round(days);
+  if (n === 0 || !Number.isFinite(n)) return task;
+  const next: GanttTask = { ...task, start: isoDate(addDays(parseIso(task.start), n)) };
+  if (task.end) next.end = isoDate(addDays(parseIso(task.end), n));
+  return next;
+}
+
+/** Drag one edge by whole days. The other edge stays put and the bar never shrinks below one day. */
+export function resizeBar(task: GanttTask, edge: BarEdge, days: number): GanttTask {
+  const n = Math.round(days);
+  if (n === 0 || !Number.isFinite(n)) return task;
+  const start = parseIso(task.start);
+  const end = parseIso(task.end ?? task.start);
+  if (edge === 'start') {
+    const moved = addDays(start, n);
+    return { ...task, start: isoDate(moved.getTime() > end.getTime() ? end : moved) };
+  }
+  const moved = addDays(end, n);
+  return { ...task, end: isoDate(moved.getTime() < start.getTime() ? start : moved) };
+}
+
 export function ganttBars(tasks: readonly GanttTask[], rangeStart: Date): GanttBar[] {
   return tasks.map((t) => {
     const s = parseIso(t.start);
@@ -74,4 +100,111 @@ export function ganttBars(tasks: readonly GanttTask[], rangeStart: Date): GanttB
       tone: t.tone ?? 'acc',
     };
   });
+}
+
+export interface GanttTick {
+  /** Pixels from the left edge of the timeline. */
+  offset: number;
+  /** ISO date of the day, YYYY-MM-DD. */
+  label: string;
+}
+
+/** Local YYYY-MM-DD, so a date never shifts by a day across time zones. */
+function isoOf(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** A tick every `stepDays` (7 by default) across the range, starting on the range start. */
+export function ganttTicks(
+  range: { start: Date; days: number },
+  dayWidth: number,
+  stepDays = 7,
+): GanttTick[] {
+  const ticks: GanttTick[] = [];
+  for (let day = 0; day < range.days; day += stepDays) {
+    const date = new Date(
+      range.start.getFullYear(),
+      range.start.getMonth(),
+      range.start.getDate() + day,
+    );
+    ticks.push({ offset: day * dayWidth, label: isoOf(date) });
+  }
+  return ticks;
+}
+
+export type GanttZoom = 'day' | 'week' | 'month';
+
+/** Zoom levels from the most detailed to the most compact. */
+export const GANTT_ZOOMS: readonly GanttZoom[] = ['day', 'week', 'month'];
+
+const PX_PER_DAY: Record<GanttZoom, number> = { day: 40, week: 16, month: 6 };
+
+/** Pixels per day column at a zoom level. Strictly shrinks from day to month. */
+export function pxPerDay(zoom: GanttZoom): number {
+  return PX_PER_DAY[zoom];
+}
+
+/** Reads a zoom level from the URL, falling back to week for anything unknown. */
+export function parseGanttZoom(value: string | null): GanttZoom {
+  return (GANTT_ZOOMS as readonly string[]).includes(value ?? '') ? (value as GanttZoom) : 'week';
+}
+
+/** Widest a day column may get when zoomed in, in pixels. */
+export const GANTT_MAX_DAY_PX = 80;
+
+/** Pixels per day that fit the whole range into the visible width. Zero until the chart is measured. */
+export function fitDayPx(visibleWidth: number, days: number): number {
+  return visibleWidth > 0 && days > 0 ? visibleWidth / days : 0;
+}
+
+/** Clamps a day width between the fit width (the whole range stays visible) and the maximum. */
+export function clampDayPx(px: number, fit: number): number {
+  return Math.min(GANTT_MAX_DAY_PX, Math.max(fit, px));
+}
+
+/**
+ * The scroll position that keeps the day under `anchorX` (pixels from the left of the scroller)
+ * at the same spot after the day width changes from `fromPx` to `toPx`.
+ */
+export function anchoredScrollLeft(
+  scrollLeft: number,
+  anchorX: number,
+  labelWidth: number,
+  fromPx: number,
+  toPx: number,
+): number {
+  const dayAtAnchor = (scrollLeft + anchorX - labelWidth) / fromPx;
+  return dayAtAnchor * toPx + labelWidth - anchorX;
+}
+
+/** The preset zoom level whose day width is closest to `px` (compared on a log scale). */
+export function zoomForPx(px: number): GanttZoom {
+  let best: GanttZoom = GANTT_ZOOMS[0] ?? 'day';
+  let bestDistance = Infinity;
+  for (const zoom of GANTT_ZOOMS) {
+    const distance = Math.abs(Math.log(px / PX_PER_DAY[zoom]));
+    if (distance < bestDistance) {
+      best = zoom;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}
+
+/** Column index of today inside the range, or -1 when today is outside it. */
+export function todayIndex(range: { start: Date; days: number }, today: Date): number {
+  const day = daysBetween(range.start, today);
+  return day < 0 || day >= range.days ? -1 : day;
+}
+
+/** Pixels from the left edge to today's column, or null when today is outside the range. */
+export function ganttTodayOffset(
+  range: { start: Date; days: number },
+  today: Date,
+  dayWidth: number,
+): number | null {
+  const day = daysBetween(range.start, today);
+  if (day < 0 || day >= range.days) return null;
+  return day * dayWidth;
 }

@@ -1,0 +1,243 @@
+/* APDS effects: the outline, shimmer, pearl and liquid glass surfaces. Import after theme.css: @import "@apds/ui/effects.css"; */
+@property --ap-outline-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --ap-pearl-stops: #ff9ad5, #ffd29a, #fff59a, #9affc8, #9ad5ff, #c59aff, #ff9ad5;
+  --ap-pearl: conic-gradient(from var(--ap-outline-angle), var(--ap-pearl-stops));
+}
+
+/* Ripple: rings are drawn by ripple.ts inside a clipped layer */
+.apds-ripple-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.apds-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 3px solid currentColor;
+  box-shadow:
+    0 0 14px currentColor,
+    inset 0 0 14px currentColor;
+  pointer-events: none;
+}
+
+/* Sparkle: a four-point star */
+.apds-spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  background: linear-gradient(135deg, #fff, #ffd6f2);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 3px #ff9ad5);
+}
+
+/* Outline: one canvas drawn by Outline.tsx (turning pearl ring, voice ripples, sparkles) */
+.apds-outline {
+  position: relative;
+  border-radius: var(--ap-radius-sm);
+}
+.apds-outline-canvas {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+@keyframes apds-outline-spin {
+  to {
+    --ap-outline-angle: 360deg;
+  }
+}
+
+/* Pearl: a soft iridescent surface with a gloss sweep on hover */
+.apds-pearl {
+  position: relative;
+  color: #2a2540;
+  background: linear-gradient(120deg, #fdfbff, #e9e4f5 28%, #fbe9f2 52%, #e3f1fb 76%, #fdfbff);
+  background-size: 220% 100%;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(120, 100, 170, 0.18),
+    0 1px 8px rgba(197, 154, 255, 0.35);
+  transition:
+    background-position 700ms var(--ap-ease),
+    box-shadow var(--ap-dur);
+}
+.apds-pearl:hover {
+  background-position: 100% 0;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(120, 100, 170, 0.18),
+    0 2px 14px rgba(255, 154, 213, 0.5);
+}
+
+/* Surfaces (panels, popups, menus) are solid by default. The glass skin turns them into liquid glass:
+   blur, a bright rim and a highlight that follows the pointer. The skin is the only switch. */
+.apds-glass,
+.apds-glass-surface {
+  color: var(--ap-text);
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border);
+}
+.apds-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--ap-radius-md) + 6px);
+  --mx: 30%;
+  --my: 0%;
+}
+[data-skin="glass"] .apds-glass,
+[data-skin="glass"] .apds-glass-surface {
+  --ap-glass-alpha: 35%;
+  color: var(--ap-text);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 40%),
+    color-mix(in srgb, var(--ap-surface) var(--ap-glass-alpha), transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 32px rgba(10, 8, 30, 0.25);
+}
+/* Popups (dialogs, menus) stay more opaque so text is always readable. */
+[data-skin="glass"] .apds-glass-surface {
+  --ap-glass-alpha: 62%;
+}
+[data-skin="glass"] .apds-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    220px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.4),
+    transparent 70%
+  );
+  transition: opacity var(--ap-dur);
+}
+
+/* Shimmer: a pearl glint passes over text */
+.apds-shimmer {
+  color: transparent;
+  background:
+    linear-gradient(100deg, var(--ap-text) 38%, #ff9ad5 46%, #9ad5ff 54%, var(--ap-text) 62%) 100% 0
+    / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: apds-shimmer 3.6s ease-in-out infinite;
+}
+@keyframes apds-shimmer {
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Pearl focus ring: keyboard focus on any control draws a soft pearl halo (unlayered, so it wins over utilities). */
+:is(
+  button,
+  a[href],
+  select,
+  textarea,
+  summary,
+  [role="menuitem"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible:not(.apds-bare),
+.apds-field:focus-within:has(:focus-visible) {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--ap-bg),
+    0 0 0 4px #c59aff,
+    0 0 12px 3px rgba(255, 154, 213, 0.55),
+    0 0 22px 6px rgba(154, 213, 255, 0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, a[href], [role="menuitem"]) {
+    transition-property: color, background-color, border-color, box-shadow;
+  }
+}
+
+/* Listening orb: --lvl (0 to 1) is set every frame by ListeningOrb; the glow and core swell with it. */
+.apds-orb {
+  --lvl: 0;
+  position: relative;
+  flex: none;
+  border-radius: 9999px;
+}
+.apds-orb::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  border-radius: inherit;
+  background: var(--ap-pearl);
+  filter: blur(22px);
+  opacity: calc(var(--lvl) * 0.9);
+  transform: scale(calc(0.8 + var(--lvl) * 0.5));
+  animation: apds-outline-spin 7s linear infinite;
+}
+.apds-orb-core {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 32% 26%, #fff 0, rgba(255, 255, 255, 0.55) 14%, transparent 38%),
+    radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.35), transparent 45%), var(--ap-pearl);
+  box-shadow:
+    inset 0 -8px 18px rgba(80, 60, 140, 0.28),
+    inset 0 2px 6px rgba(255, 255, 255, 0.7);
+  filter: saturate(0.45) brightness(0.92);
+  opacity: 0.7;
+  transform: scale(calc(1 + var(--lvl) * 0.16));
+  transition:
+    filter 500ms var(--ap-ease),
+    opacity 500ms var(--ap-ease);
+}
+.apds-orb[data-on="true"] > .apds-orb-core {
+  filter: none;
+  opacity: 1;
+  animation: apds-outline-spin 7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .apds-orb::before,
+  .apds-orb[data-on="true"] > .apds-orb-core {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apds-shimmer {
+    animation: none;
+  }
+}
+
+/* Rim highlight: a 1px light edge, brightest at the top-left, on every APDS button. */
+button.relative:not(.apds-bare)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0) 62%,
+    rgba(255, 255, 255, 0.3)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}

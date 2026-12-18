@@ -92,3 +92,122 @@
   --ap-border-width: 2px;
   --ap-shadow-md: 0 6px 0 light-dark(#ffc2dc, #54305e);
 }
+
+/* Arctic: Nord palette, cool blue-greys with frost accents */
+[data-skin="arctic"] {
+  --ap-scrollbar-track: light-dark(#e5e9f0, #2e3440);
+  --ap-scrollbar-thumb: light-dark(#c3ccda, #4c566a);
+  --ap-scrollbar-thumb-hover: light-dark(#9aa5b8, #5e6a80);
+  --ap-radius-md: 8px;
+  --ap-bg: light-dark(#eceff4, #2e3440);
+  --ap-surface: light-dark(#ffffff, #3b4252);
+  --ap-surface-2: light-dark(#e5e9f0, #434c5e);
+  --ap-border: light-dark(#d8dee9, #4c566a);
+  --ap-border-strong: light-dark(#9aa5b8, #5e6a80);
+  --ap-text: light-dark(#2e3440, #eceff4);
+  --ap-text-muted: light-dark(#4c566a, #aeb8c9);
+  --ap-accent: light-dark(#5e81ac, #88c0d0);
+  --ap-accent-solid: light-dark(#5e81ac, #5e81ac);
+  --ap-accent-text: light-dark(#ffffff, #2e3440);
+  --ap-accent-soft: light-dark(#dfe8f2, #3d4f63);
+  --ap-focus: light-dark(#5e81ac, #88c0d0);
+  --ap-ok: light-dark(#4f7a3c, #a3be8c);
+  --ap-warn: light-dark(#8a5f16, #ebcb8b);
+  --ap-danger: light-dark(#bf616a, #d27f87);
+  --ap-info: light-dark(#5e81ac, #81a1c1);
+}
+
+/* Sable: Solarized palette, warm paper in light mode, deep teal in dark */
+[data-skin="sable"] {
+  --ap-scrollbar-track: light-dark(#eee8d5, #073642);
+  --ap-scrollbar-thumb: light-dark(#c9c1a8, #2a5562);
+  --ap-scrollbar-thumb-hover: light-dark(#93a1a1, #586e75);
+  --ap-radius-md: 6px;
+  --ap-bg: light-dark(#fdf6e3, #002b36);
+  --ap-surface: light-dark(#fffdf6, #073642);
+  --ap-surface-2: light-dark(#eee8d5, #0d3a47);
+  --ap-border: light-dark(#e0d9c3, #164b58);
+  --ap-border-strong: light-dark(#93a1a1, #586e75);
+  --ap-text: light-dark(#073642, #eee8d5);
+  --ap-text-muted: light-dark(#586e75, #93a1a1);
+  --ap-accent: light-dark(#1f6fa8, #2aa198);
+  --ap-accent-solid: light-dark(#1f6fa8, #2aa198);
+  --ap-accent-text: #ffffff;
+  --ap-accent-soft: light-dark(#dde8ec, #0b4a4f);
+  --ap-focus: light-dark(#cb4b16, #b58900);
+  --ap-ok: light-dark(#6d7d00, #859900);
+  --ap-warn: light-dark(#8a6400, #b58900);
+  --ap-danger: light-dark(#dc322f, #e0605d);
+  --ap-info: light-dark(#1f6fa8, #268bd2);
+}
+
+/* Violet: Dracula palette, purple accents on a dusk background */
+[data-skin="violet"] {
+  --ap-scrollbar-track: light-dark(#ebe9f3, #282a36);
+  --ap-scrollbar-thumb: light-dark(#c5c1da, #44475a);
+  --ap-scrollbar-thumb-hover: light-dark(#9d98b8, #6272a4);
+  --ap-bg: light-dark(#f4f3f8, #282a36);
+  --ap-surface: light-dark(#ffffff, #343746);
+  --ap-surface-2: light-dark(#ebe9f3, #44475a);
+  --ap-border: light-dark(#d6d3e3, #4d5066);
+  --ap-border-strong: light-dark(#9d98b8, #6272a4);
+  --ap-text: light-dark(#282a36, #f8f8f2);
+  --ap-text-muted: light-dark(#5b5f7a, #b4b9d6);
+  --ap-accent: light-dark(#7c4dd6, #bd93f9);
+  --ap-accent-solid: light-dark(#7c4dd6, #bd93f9);
+  --ap-accent-text: light-dark(#ffffff, #282a36);
+  --ap-accent-soft: light-dark(#ece4fb, #44396a);
+  --ap-focus: light-dark(#0b7fa0, #8be9fd);
+  --ap-ok: light-dark(#17703a, #50fa7b);
+  --ap-warn: light-dark(#8a5a00, #ffb86c);
+  --ap-danger: light-dark(#c62828, #ff5555);
+  --ap-info: light-dark(#0b7fa0, #8be9fd);
+}
+
+/* Rosé: Rosé Pine palette (Dawn for light, Main for dark), soft rose accents */
+[data-skin="rose"] {
+  --ap-scrollbar-track: light-dark(#f2e9e1, #1f1d2e);
+  --ap-scrollbar-thumb: light-dark(#dfdad9, #393552);
+  --ap-scrollbar-thumb-hover: light-dark(#9893a5, #6e6a86);
+  --ap-radius-md: 12px;
+  --ap-bg: light-dark(#faf4ed, #191724);
+  --ap-surface: light-dark(#fffaf3, #1f1d2e);
+  --ap-surface-2: light-dark(#f2e9e1, #26233a);
+  --ap-border: light-dark(#dfdad9, #393552);
+  --ap-border-strong: light-dark(#9893a5, #6e6a86);
+  --ap-text: light-dark(#575279, #e0def4);
+  --ap-text-muted: light-dark(#797593, #908caa);
+  --ap-accent: light-dark(#b4637a, #ebbcba);
+  --ap-accent-solid: light-dark(#b4637a, #ebbcba);
+  --ap-accent-text: light-dark(#ffffff, #191724);
+  --ap-accent-soft: light-dark(#f4e1e3, #3a2a35);
+  --ap-focus: light-dark(#286983, #9ccfd8);
+  --ap-ok: light-dark(#286983, #9ccfd8);
+  --ap-warn: light-dark(#9a6418, #f6c177);
+  --ap-danger: light-dark(#b4637a, #eb6f92);
+  --ap-info: light-dark(#286983, #9ccfd8);
+}
+
+/* Forêt: Gruvbox palette, warm earth tones with green accents */
+[data-skin="foret"] {
+  --ap-scrollbar-track: light-dark(#ebdbb2, #32302f);
+  --ap-scrollbar-thumb: light-dark(#c9b99a, #504945);
+  --ap-scrollbar-thumb-hover: light-dark(#a89984, #665c54);
+  --ap-radius-md: 4px;
+  --ap-bg: light-dark(#fbf1c7, #282828);
+  --ap-surface: light-dark(#fdf7d9, #32302f);
+  --ap-surface-2: light-dark(#ebdbb2, #3c3836);
+  --ap-border: light-dark(#d5c4a1, #504945);
+  --ap-border-strong: light-dark(#a89984, #665c54);
+  --ap-text: light-dark(#3c3836, #ebdbb2);
+  --ap-text-muted: light-dark(#665c54, #a89984);
+  --ap-accent: light-dark(#79740e, #b8bb26);
+  --ap-accent-solid: light-dark(#79740e, #b8bb26);
+  --ap-accent-text: light-dark(#ffffff, #282828);
+  --ap-accent-soft: light-dark(#e4e4b4, #3d4220);
+  --ap-focus: light-dark(#076678, #83a598);
+  --ap-ok: light-dark(#79740e, #b8bb26);
+  --ap-warn: light-dark(#9a6212, #fabd2f);
+  --ap-danger: light-dark(#9d0006, #fb4934);
+  --ap-info: light-dark(#076678, #83a598);
+}

@@ -1,62 +1,156 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+// biome-ignore-all lint/a11y/noStaticElementInteractions: wires and the canvas take right-click for their menus; their keys live on the pins and ZoomPan
+
+import { SplitPane } from '@apds/ui';
 import {
+  Circle,
+  CircleCheck,
+  CircleX,
+  Cog,
+  Copy,
+  Database,
+  Flag,
+  Loader,
+  Plus,
+  Trash2,
+  TriangleAlert,
+  Unlink,
+} from 'lucide-react';
+import type { ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ChartsMsgKey, useT } from './catalog';
+import {
+  BODY_H,
+  bounds,
   commit,
   connect,
+  copySelection,
   detailAt,
   fitView,
   type GNode,
   type Graph,
   history,
+  insertOnEdge,
+  type Kind,
+  type LibraryItem,
   moveNode,
   NODE_W,
   nodeHeight,
   type PinRef,
+  pasteGraph,
   pinPos,
+  pinType,
+  rectFromCorners,
   redo,
   removeEdge,
   removeNodes,
+  selectInRect,
+  typesMatch,
   undo,
+  type ValidationIssue,
+  validateGraph,
   wirePath,
 } from './graphModel';
 import { useResizeObserver } from './hooks';
+import { gridStyle } from './NodeGrid';
+import { NodeInspector } from './NodeInspector';
+import { AddNodePanel, ContextMenu, type MenuItem } from './NodeMenus';
 import { HEAD_H, KIND_COLOR, Minimap } from './NodeMinimap';
 import { NodeToolbar } from './NodeToolbar';
+import { issueLabelKey, type NodeRunStatus, statusColor, statusLabelKey } from './nodeStatus';
+import { typeColor } from './nodeStyle';
 import { ZoomPan } from './ZoomPan';
 import { type View, zoomAt } from './zoom';
 
 export type EditorTone = 'calm' | 'colored';
 
+const KIND_ICON: Record<Kind, typeof Database> = { source: Database, process: Cog, output: Flag };
+const STATUS_ICON: Record<NodeRunStatus, typeof Circle> = {
+  idle: Circle,
+  running: Loader,
+  done: CircleCheck,
+  failed: CircleX,
+};
+
+/** What a right-click landed on. */
+type MenuTarget =
+  | { kind: 'canvas' }
+  | { kind: 'node'; id: string }
+  | { kind: 'edge'; id: string }
+  | { kind: 'pin'; node: string; pin: number; side: 'in' | 'out' };
+
+type Point = { x: number; y: number };
+
 /**
  * Node graph viewer/editor. Pan (drag), zoom (Ctrl+wheel, pinch, + / -), pins and wires,
  * minimap, loop-safe connections, semantic zoom (dot, title, full) and undo/redo.
  * Keyboard: Tab between nodes and pins, Enter on an output then an input to wire, Delete removes,
- * Ctrl+Z / Ctrl+Y history. `readOnly` makes it a viewer.
+ * Ctrl+Z / Ctrl+Y history, / adds a node from `library`. Right-click (or double-click the empty
+ * canvas) opens the actions popups. `readOnly` makes it a viewer.
  */
 export function NodeEditor({
   initial,
   tone = 'calm',
   readOnly = false,
   height = 360,
+  library = [],
+  issues,
+  renderBody,
   onChange,
+  status,
+  inspector = false,
+  onRun,
+  onRunNode,
+  onStop,
+  runStatus = '',
 }: {
   initial: Graph;
   tone?: EditorTone;
   readOnly?: boolean;
   height?: number;
+  /** Kinds the add-node popup offers. Empty means the add action is disabled. */
+  library?: LibraryItem[];
+  /** Problems from validateGraph; a node with one shows a warning badge. */
+  issues?: ValidationIssue[];
+  /** Thumbnail or custom content for the node body. Replaces the preview line when given. */
+  renderBody?: (n: GNode) => ReactNode;
   onChange?: (g: Graph) => void;
+  /** Run state per node id. Shown as a coloured outline and a text label on the node. */
+  status?: Record<string, NodeRunStatus>;
+  /** Show a resizable side panel for the selected node. */
+  inspector?: boolean;
+  /** Run controls show only for the handlers given. */
+  onRun?: () => void;
+  onRunNode?: () => void;
+  onStop?: () => void;
+  /** Already translated run state, shown in the toolbar when no edit message is up. */
+  runStatus?: string;
 }) {
+  const t = useT();
   const [hist, setHist] = useState(() => history(initial));
   const g = hist.present;
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 });
-  const [sel, setSel] = useState<string | null>(null);
+  const [sel, setSel] = useState<Set<string>>(() => new Set());
   const [selEdge, setSelEdge] = useState<string | null>(null);
+  /** Shift-drag rubber band on empty canvas; `base` is the selection it adds to. */
+  const [marquee, setMarquee] = useState<{
+    x0: number;
+    y0: number;
+    x1: number;
+    y1: number;
+    base: Set<string>;
+  } | null>(null);
+  const clip = useRef<Graph | null>(null);
+  const pasteCount = useRef(0);
   const [pending, setPending] = useState<PinRef | null>(null);
-  const [msg, setMsg] = useState('');
+  /** Last action message, kept as a catalog key so it follows the language. */
+  const [msg, setMsg] = useState<ChartsMsgKey | null>(null);
   const [drag, setDrag] = useState<{ id: string; dx: number; dy: number; g0: Graph } | null>(null);
   const [wireTo, setWireTo] = useState<{ x: number; y: number } | null>(null);
   const fitted = useRef(false);
   const dragStart = useRef({ px: 0, py: 0 });
+  const [menu, setMenu] = useState<(Point & { world: Point; target: MenuTarget }) | null>(null);
+  const [adder, setAdder] = useState<(Point & { at: Point; onWire?: string }) | null>(null);
   const change = (next: Graph) => {
     setHist((h) => commit(h, next));
     onChange?.(next);
@@ -71,6 +165,13 @@ export function NodeEditor({
   }, [size.width]);
 
   const detail = detailAt(view.k);
+  /** Problems to show: the issues prop when given, else the validator's result for this graph. */
+  const problems = useMemo(() => issues ?? validateGraph(g), [issues, g]);
+  const issueByNode = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const i of problems) if (i.node) counts.set(i.node, (counts.get(i.node) ?? 0) + 1);
+    return counts;
+  }, [problems]);
   const byId = useMemo(() => new Map(g.nodes.map((n) => [n.id, n])), [g.nodes]);
   const toWorld = (cx: number, cy: number) => {
     const r = ref.current?.getBoundingClientRect();
@@ -79,23 +180,60 @@ export function NodeEditor({
       y: (cy - (r?.top ?? 0) - view.y) / view.k,
     };
   };
+  /** Pin rings: key `node:in|out:pin`. Node-level problems (no pin) ring the whole node. */
+  const pinIssue = new Map<string, ValidationIssue>();
+  const nodeIssue = new Map<string, ValidationIssue>();
+  for (const i of problems) {
+    if (i.node && i.pin !== undefined) pinIssue.set(`${i.node}:in:${i.pin}`, i);
+    else if (i.node && (!nodeIssue.has(i.node) || i.level === 'error')) nodeIssue.set(i.node, i);
+  }
+  const ringOf = (i: ValidationIssue | undefined) =>
+    i ? (i.level === 'error' ? 'var(--ap-danger)' : 'var(--ap-warn)') : undefined;
+  const selNode = sel.size === 1 ? byId.get([...sel][0] ?? '') : undefined;
   const colorOf = (n: GNode) => (tone === 'colored' ? KIND_COLOR[n.kind] : 'var(--ap-text-muted)');
+  const headInk = tone === 'colored' ? 'var(--ap-chart-ink)' : 'var(--ap-text)';
 
   const tryConnect = (from: PinRef, to: PinRef) => {
     const r = connect(g, from, to, `e${Date.now().toString(36)}`);
     if (r.ok) {
       change(r.graph);
-      setMsg('Connected');
-    } else setMsg(r.reason);
+      setMsg('Charts.NodeEditor.Status.Connected');
+    } else setMsg(r.reasonKey);
     setPending(null);
     setWireTo(null);
   };
   const del = () => {
     if (readOnly) return;
     if (selEdge) change(removeEdge(g, selEdge));
-    else if (sel) change(removeNodes(g, new Set([sel])));
-    setSel(null);
+    else if (sel.size) change(removeNodes(g, sel));
+    setSel(new Set());
     setSelEdge(null);
+  };
+  /** Stores the selection in the editor's clipboard; returns false when nothing is selected. */
+  const copy = () => {
+    if (!sel.size) return false;
+    clip.current = copySelection(g, sel);
+    return true;
+  };
+  /** Pastes the clipboard offset from where it was copied and selects the new nodes. */
+  const paste = (fromClip: Graph | null, offset = 24) => {
+    if (readOnly || !fromClip || fromClip.nodes.length === 0) return;
+    pasteCount.current += 1;
+    const stamp = `${Date.now().toString(36)}${pasteCount.current}`;
+    const r = pasteGraph(g, fromClip, offset, offset, (kind, i) => `${kind[0]}${stamp}_${i}`);
+    change(r.graph);
+    setSel(new Set(r.ids));
+    setSelEdge(null);
+  };
+  const selectNode = (id: string, additive: boolean) => {
+    setSelEdge(null);
+    setSel((s) => {
+      if (!additive) return s.has(id) && s.size > 1 ? s : new Set([id]);
+      const next = new Set(s);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   };
   const doUndo = () => {
     setHist(undo);
@@ -114,17 +252,187 @@ export function NodeEditor({
     : g.nodes;
   const nodeById = (id: string) => (drag ? nodes.find((n) => n.id === id) : byId.get(id));
 
-  ('apc-focus inline-flex h-7 w-7 items-center justify-center rounded text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40');
-  return (
+  const localPos = (cx: number, cy: number): Point => {
+    const r = ref.current?.getBoundingClientRect();
+    return { x: cx - (r?.left ?? 0), y: cy - (r?.top ?? 0) };
+  };
+  const openMenu = (
+    ev: { clientX: number; clientY: number; preventDefault: () => void },
+    target: MenuTarget,
+  ) => {
+    ev.preventDefault();
+    if (readOnly) return;
+    setAdder(null);
+    setMenu({
+      ...localPos(ev.clientX, ev.clientY),
+      world: toWorld(ev.clientX, ev.clientY),
+      target,
+    });
+  };
+  const openAdderAt = (p: Point, at: Point, onWire?: string) => {
+    setMenu(null);
+    setAdder({ ...p, at, onWire });
+  };
+  const openAdderCenter = () => {
+    const cx = size.width / 2;
+    const cy = height / 2;
+    openAdderAt({ x: cx, y: cy }, { x: (cx - view.x) / view.k, y: (cy - view.y) / view.k });
+  };
+  const edgeMid = (e: Graph['edges'][number]): Point | null => {
+    const a = byId.get(e.from.node);
+    const b = byId.get(e.to.node);
+    if (!a || !b) return null;
+    const p = pinPos(a, 'out', e.from.pin);
+    const q = pinPos(b, 'in', e.to.pin);
+    return { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+  };
+  const addNodeAt = (item: LibraryItem, at: Point, onWire?: string) => {
+    const id = `n${Date.now().toString(36)}`;
+    const node: GNode = {
+      id,
+      label: item.label,
+      kind: item.kind,
+      x: Math.round(at.x - NODE_W / 2),
+      y: Math.round(at.y - HEAD_H),
+      inputs: item.inputs,
+      outputs: item.outputs,
+    };
+    setAdder(null);
+    if (!onWire) {
+      change({ ...g, nodes: [...g.nodes, node] });
+      setMsg('Charts.NodeEditor.Status.Added');
+      return;
+    }
+    const r = insertOnEdge(g, onWire, node, [`e${id}a`, `e${id}b`]);
+    if (r.ok) {
+      change(r.graph);
+      setMsg('Charts.NodeEditor.Status.Added');
+    } else setMsg(r.reasonKey);
+  };
+  const runMenu = (id: string) => {
+    const m = menu;
+    setMenu(null);
+    if (!m || readOnly) return;
+    const target = m.target;
+    if (target.kind === 'canvas' && id === 'add') openAdderAt({ x: m.x, y: m.y }, m.world);
+    if (target.kind === 'node') {
+      const src = byId.get(target.id);
+      if (!src) return;
+      if (id === 'duplicate')
+        change({
+          ...g,
+          nodes: [
+            ...g.nodes,
+            { ...src, id: `n${Date.now().toString(36)}`, x: src.x + 24, y: src.y + 24 },
+          ],
+        });
+      if (id === 'delete') {
+        change(removeNodes(g, new Set([src.id])));
+        setSel(new Set());
+      }
+    }
+    if (target.kind === 'edge') {
+      const e = g.edges.find((x) => x.id === target.id);
+      const mid = e && edgeMid(e);
+      if (id === 'insert' && mid) openAdderAt({ x: m.x, y: m.y }, mid, target.id);
+      if (id === 'deleteWire') change(removeEdge(g, target.id));
+    }
+    if (target.kind === 'pin' && id === 'disconnect') {
+      const hit = (node: string, pin: number) => node === target.node && pin === target.pin;
+      change({
+        ...g,
+        edges: g.edges.filter((e) =>
+          target.side === 'out' ? !hit(e.from.node, e.from.pin) : !hit(e.to.node, e.to.pin),
+        ),
+      });
+    }
+  };
+  const menuFor = (target: MenuTarget): MenuItem[] => {
+    if (target.kind === 'canvas')
+      return [
+        {
+          id: 'add',
+          label: t('Charts.NodeEditor.Action.Add.Label'),
+          icon: <Plus size={14} />,
+          disabled: library.length === 0,
+        },
+      ];
+    if (target.kind === 'node')
+      return [
+        {
+          id: 'duplicate',
+          label: t('Charts.NodeEditor.Action.Duplicate.Label'),
+          icon: <Copy size={14} />,
+        },
+        {
+          id: 'delete',
+          label: t('Charts.NodeEditor.Action.Delete.Label'),
+          icon: <Trash2 size={14} />,
+          danger: true,
+        },
+      ];
+    if (target.kind === 'edge')
+      return [
+        {
+          id: 'insert',
+          label: t('Charts.NodeEditor.Action.InsertOnWire.Label'),
+          icon: <Plus size={14} />,
+          disabled: library.length === 0,
+        },
+        {
+          id: 'deleteWire',
+          label: t('Charts.NodeEditor.Action.DeleteWire.Label'),
+          icon: <Trash2 size={14} />,
+          danger: true,
+        },
+      ];
+    const wired = g.edges.some((e) =>
+      target.side === 'out'
+        ? e.from.node === target.node && e.from.pin === target.pin
+        : e.to.node === target.node && e.to.pin === target.pin,
+    );
+    return [
+      {
+        id: 'disconnect',
+        label: t('Charts.NodeEditor.Action.Disconnect.Label'),
+        icon: <Unlink size={14} />,
+        disabled: !wired,
+      },
+    ];
+  };
+  const menuLabelKey = (target: MenuTarget) =>
+    target.kind === 'canvas'
+      ? 'Charts.NodeEditor.Menu.Canvas.Label'
+      : target.kind === 'node'
+        ? 'Charts.NodeEditor.Menu.Node.Label'
+        : target.kind === 'edge'
+          ? 'Charts.NodeEditor.Menu.Wire.Label'
+          : 'Charts.NodeEditor.Menu.Pin.Label';
+
+  const canvas = (
     <div className="flex flex-col gap-1.5">
       <NodeToolbar
-        {...{ readOnly, onZoom: zoomBy, onFit: fit, onUndo: doUndo, onRedo: doRedo }}
+        {...{
+          readOnly,
+          onZoom: zoomBy,
+          onFit: fit,
+          onUndo: doUndo,
+          onRedo: doRedo,
+          onRun,
+          onRunNode,
+          onStop,
+        }}
         canUndo={hist.past.length > 0}
         canRedo={hist.future.length > 0}
-        status={pending ? 'Pick an input pin to finish the wire (Esc cancels)' : msg}
+        status={pending ? t('Charts.NodeEditor.Status.Pending') : msg ? t(msg) : runStatus}
       />
+      {!readOnly && (
+        <p className="text-xs text-[var(--ap-text-muted)]">
+          {t('Charts.NodeEditor.Shortcuts.Hint')}
+        </p>
+      )}
       <ZoomPan
-        label="Node graph"
+        label={t('Charts.NodeEditor.Graph.Label')}
         zoomed
         className="overflow-hidden rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-bg)]"
         onZoom={(f, ax, ay) => setView((v) => zoomAt(v, ax * size.width, ay * height, f))}
@@ -142,6 +450,28 @@ export function NodeEditor({
           if (e.key === 'Escape') {
             setPending(null);
             setWireTo(null);
+            setSel(new Set());
+            setMenu(null);
+            setAdder(null);
+            return true;
+          }
+          if (mod && k === 'a') {
+            setSel(new Set(g.nodes.map((n) => n.id)));
+            setSelEdge(null);
+            return true;
+          }
+          if (mod && (k === 'c' || k === 'd') && !readOnly) {
+            // Ctrl+D duplicates the selection without touching the clipboard.
+            if (k === 'c') copy();
+            else if (sel.size) paste(copySelection(g, sel), 24);
+            return true;
+          }
+          if (mod && k === 'v' && !readOnly) {
+            paste(clip.current);
+            return true;
+          }
+          if (e.key === '/' && !readOnly) {
+            openAdderCenter();
             return true;
           }
           if (mod && !readOnly && (k === 'z' || k === 'y')) {
@@ -152,44 +482,102 @@ export function NodeEditor({
           return false;
         }}
       >
-        <div ref={ref} className="relative w-full" style={{ height }}>
+        <div ref={ref} className="relative w-full" style={{ height, ...gridStyle(view) }}>
           {size.width > 0 && (
             <svg
               className="apc-svg block select-none"
               width={size.width}
               height={height}
               role="group"
-              aria-label={`${g.nodes.length} nodes, ${g.edges.length} wires`}
-              onPointerDown={() => {
-                setSel(null);
+              aria-label={t('Charts.NodeEditor.Summary.Label', {
+                nodes: g.nodes.length,
+                wires: g.edges.length,
+              })}
+              onPointerDown={(e) => {
+                if (e.shiftKey && !readOnly) {
+                  // Shift-drag on empty canvas draws a rubber band; plain drag still pans.
+                  e.stopPropagation();
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  const p = toWorld(e.clientX, e.clientY);
+                  setSelEdge(null);
+                  setMarquee({ x0: p.x, y0: p.y, x1: p.x, y1: p.y, base: new Set(sel) });
+                  return;
+                }
+                setSel(new Set());
                 setSelEdge(null);
+                setMenu(null);
+                setAdder(null);
               }}
-              onPointerMove={(e) => pending && setWireTo(toWorld(e.clientX, e.clientY))}
+              onDoubleClick={(e) => {
+                if (readOnly || e.target !== e.currentTarget) return;
+                openAdderAt(localPos(e.clientX, e.clientY), toWorld(e.clientX, e.clientY));
+              }}
+              onContextMenu={(e) => openMenu(e, { kind: 'canvas' })}
+              onPointerMove={(e) => {
+                if (marquee) {
+                  const p = toWorld(e.clientX, e.clientY);
+                  const r = rectFromCorners(marquee.x0, marquee.y0, p.x, p.y);
+                  setMarquee({ ...marquee, x1: p.x, y1: p.y });
+                  setSel(new Set([...marquee.base, ...selectInRect(g.nodes, r)]));
+                  return;
+                }
+                if (pending) setWireTo(toWorld(e.clientX, e.clientY));
+              }}
               onPointerUp={() => {
+                setMarquee(null);
                 setPending(null);
                 setWireTo(null);
               }}
             >
               <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
+                {(g.groups ?? []).map((grp) => {
+                  const members = g.nodes.filter((n) => grp.members.includes(n.id));
+                  if (members.length === 0) return null;
+                  const bb = bounds(members);
+                  const pad = 16;
+                  return (
+                    <g key={grp.id}>
+                      <rect
+                        x={bb.x - pad}
+                        y={bb.y - pad - 22}
+                        width={bb.w + pad * 2}
+                        height={bb.h + pad * 2 + 22}
+                        rx={10}
+                        fill="var(--ap-accent)"
+                        fillOpacity={0.06}
+                        stroke="var(--ap-border)"
+                        strokeDasharray={6 / view.k}
+                        strokeWidth={1 / view.k}
+                      />
+                      <text
+                        x={bb.x - pad + 8}
+                        y={bb.y - pad - 8}
+                        fontSize={12 / view.k}
+                        fill="var(--ap-text-muted)"
+                      >
+                        {grp.label}
+                      </text>
+                    </g>
+                  );
+                })}
                 {g.edges.map((e) => {
                   const a = nodeById(e.from.node);
                   const b = nodeById(e.to.node);
                   if (!a || !b) return null;
                   const d = wirePath(pinPos(a, 'out', e.from.pin), pinPos(b, 'in', e.to.pin));
                   const on = selEdge === e.id;
+                  const sent = pinType(a, 'out', e.from.pin);
+                  const broken = !typesMatch(sent, pinType(b, 'in', e.to.pin));
                   return (
                     <g key={e.id}>
                       <path
                         d={d}
                         fill="none"
                         stroke={
-                          on
-                            ? 'var(--ap-accent)'
-                            : tone === 'colored'
-                              ? KIND_COLOR[a.kind]
-                              : 'var(--ap-text-muted)'
+                          on ? 'var(--ap-accent)' : broken ? 'var(--ap-danger)' : typeColor(sent)
                         }
                         strokeWidth={(on ? 3 : 2) / Math.max(0.6, view.k)}
+                        strokeDasharray={broken ? '6 4' : undefined}
                       />
                       <path
                         d={d}
@@ -199,7 +587,12 @@ export function NodeEditor({
                         onPointerDown={(ev) => {
                           ev.stopPropagation();
                           setSelEdge(e.id);
-                          setSel(null);
+                          setSel(new Set());
+                        }}
+                        onContextMenu={(ev) => {
+                          ev.stopPropagation();
+                          setSelEdge(e.id);
+                          openMenu(ev, { kind: 'edge', id: e.id });
                         }}
                       />
                     </g>
@@ -217,9 +610,21 @@ export function NodeEditor({
                     strokeWidth={2 / view.k}
                   />
                 )}
+                {marquee && (
+                  <rect
+                    x={Math.min(marquee.x0, marquee.x1)}
+                    y={Math.min(marquee.y0, marquee.y1)}
+                    width={Math.abs(marquee.x1 - marquee.x0)}
+                    height={Math.abs(marquee.y1 - marquee.y0)}
+                    fill="var(--ap-accent)"
+                    fillOpacity={0.12}
+                    stroke="var(--ap-accent)"
+                    strokeWidth={1 / view.k}
+                  />
+                )}
                 {nodes.map((n) => {
                   const h = nodeHeight(n);
-                  const on = sel === n.id;
+                  const on = sel.has(n.id);
                   if (detail === 'dot')
                     return (
                       <circle
@@ -233,26 +638,44 @@ export function NodeEditor({
                         tabIndex={0}
                         aria-label={n.label}
                         className="apc-focus"
+                        onContextMenu={(ev) => {
+                          ev.stopPropagation();
+                          setSel(new Set([n.id]));
+                          openMenu(ev, { kind: 'node', id: n.id });
+                        }}
                         onPointerDown={(ev) => {
                           ev.stopPropagation();
-                          setSel(n.id);
+                          selectNode(n.id, ev.shiftKey);
                         }}
                       />
                     );
+                  const KindIcon = KIND_ICON[n.kind];
+                  const runStatus = status?.[n.id] ?? n.status ?? 'idle';
+                  const StatusIcon = STATUS_ICON[runStatus];
+                  const issueCount = issueByNode.get(n.id) ?? 0;
                   return (
                     <g
                       key={n.id}
                       transform={`translate(${n.x} ${n.y})`}
                       tabIndex={0}
                       role="button"
-                      aria-label={`${n.label}, ${n.kind}. ${n.inputs.length} inputs, ${n.outputs.length} outputs.`}
+                      aria-label={t('Charts.NodeEditor.Node.Label', {
+                        label: n.label,
+                        kind: n.kind,
+                        inputs: n.inputs.length,
+                        outputs: n.outputs.length,
+                      })}
                       className="apc-focus"
-                      onFocus={() => setSel(n.id)}
+                      onFocus={() => setSel(new Set([n.id]))}
+                      onContextMenu={(ev) => {
+                        ev.stopPropagation();
+                        setSel(new Set([n.id]));
+                        openMenu(ev, { kind: 'node', id: n.id });
+                      }}
                       onPointerDown={(ev) => {
                         ev.stopPropagation();
-                        setSel(n.id);
-                        setSelEdge(null);
-                        if (readOnly) return;
+                        selectNode(n.id, ev.shiftKey);
+                        if (ev.shiftKey || readOnly) return;
                         ev.currentTarget.setPointerCapture(ev.pointerId);
                         const start = toWorld(ev.clientX, ev.clientY);
                         setDrag({ id: n.id, dx: n.x, dy: n.y, g0: g });
@@ -280,54 +703,76 @@ export function NodeEditor({
                         height={h}
                         rx={8}
                         fill="var(--ap-surface)"
-                        stroke={on ? 'var(--ap-accent)' : 'var(--ap-border)'}
-                        strokeWidth={on ? 2 : 1}
+                        stroke={
+                          ringOf(nodeIssue.get(n.id)) ??
+                          (status?.[n.id] === 'failed'
+                            ? statusColor('failed')
+                            : on
+                              ? 'var(--ap-accent)'
+                              : 'var(--ap-border)')
+                        }
+                        strokeWidth={
+                          on || nodeIssue.has(n.id) || status?.[n.id] === 'failed' ? 2 : 1
+                        }
                       />
                       <path
                         d={`M0,${HEAD_H}V8Q0,0 8,0H${NODE_W - 8}Q${NODE_W},0 ${NODE_W},8V${HEAD_H}Z`}
                         fill={colorOf(n)}
                         opacity={tone === 'colored' ? 0.9 : 0.25}
                       />
+                      <foreignObject x={8} y={5} width={16} height={16} pointerEvents="none">
+                        <KindIcon size={16} color={headInk} aria-hidden="true" />
+                      </foreignObject>
                       <text
-                        x={10}
+                        x={30}
                         y={17}
                         className="apc-ink"
-                        style={{
-                          fontWeight: 600,
-                          fill: tone === 'colored' ? 'var(--ap-chart-ink)' : undefined,
-                        }}
+                        style={{ fontWeight: 600, fill: headInk }}
                       >
                         {n.label}
                       </text>
-                      {detail === 'full' &&
-                        n.inputs.map((p, i) => (
-                          <text key={`i${p}`} x={12} y={HEAD_H + 8 + i * 18 + 9}>
-                            {p}
-                          </text>
-                        ))}
-                      {detail === 'full' &&
-                        n.outputs.map((p, i) => (
-                          <text
-                            key={`o${p}`}
-                            x={NODE_W - 12}
-                            y={HEAD_H + 8 + i * 18 + 9}
-                            textAnchor="end"
-                          >
-                            {p}
-                          </text>
-                        ))}
+                      {n.inputs.map((p, i) => (
+                        <text
+                          key={`i${p}`}
+                          x={12}
+                          y={HEAD_H + i * 18 + 13}
+                          fontSize={10.5}
+                          fill="var(--ap-text-muted)"
+                        >
+                          {p}
+                        </text>
+                      ))}
+                      {n.outputs.map((p, i) => (
+                        <text
+                          key={`o${p}`}
+                          x={NODE_W - 12}
+                          y={HEAD_H + i * 18 + 13}
+                          fontSize={10.5}
+                          fill="var(--ap-text-muted)"
+                          textAnchor="end"
+                        >
+                          {p}
+                        </text>
+                      ))}
                       {n.inputs.map((p, i) => (
                         <circle
                           key={`ip${p}`}
                           cx={0}
                           cy={HEAD_H + i * 18 + 9}
                           r={6}
-                          fill={pending ? 'var(--ap-accent)' : 'var(--ap-bg)'}
-                          stroke="var(--ap-text-muted)"
-                          strokeWidth={1.5}
+                          fill={pending ? 'var(--ap-accent)' : typeColor(pinType(n, 'in', i))}
+                          stroke={ringOf(pinIssue.get(`${n.id}:in:${i}`)) ?? 'var(--ap-bg)'}
+                          strokeWidth={pinIssue.has(`${n.id}:in:${i}`) ? 3 : 1.5}
                           tabIndex={readOnly ? -1 : 0}
                           role="button"
-                          aria-label={`${n.label} input ${p}`}
+                          onContextMenu={(ev) => {
+                            ev.stopPropagation();
+                            openMenu(ev, { kind: 'pin', node: n.id, pin: i, side: 'in' });
+                          }}
+                          aria-label={t('Charts.NodeEditor.Pin.Input.Label', {
+                            node: n.label,
+                            pin: p,
+                          })}
                           className="apc-focus"
                           onPointerDown={(ev) => ev.stopPropagation()}
                           onPointerUp={() => pending && tryConnect(pending, { node: n.id, pin: i })}
@@ -337,7 +782,17 @@ export function NodeEditor({
                               tryConnect(pending, { node: n.id, pin: i });
                             }
                           }}
-                        />
+                        >
+                          {pinIssue.has(`${n.id}:in:${i}`) && (
+                            <title>
+                              {t(
+                                issueLabelKey(
+                                  pinIssue.get(`${n.id}:in:${i}`)?.code ?? 'isolated-node',
+                                ),
+                              )}
+                            </title>
+                          )}
+                        </circle>
                       ))}
                       {n.outputs.map((p, i) => (
                         <circle
@@ -348,13 +803,20 @@ export function NodeEditor({
                           fill={
                             pending?.node === n.id && pending.pin === i
                               ? 'var(--ap-accent)'
-                              : 'var(--ap-text-muted)'
+                              : typeColor(pinType(n, 'out', i))
                           }
                           stroke="var(--ap-bg)"
                           strokeWidth={1.5}
                           tabIndex={readOnly ? -1 : 0}
                           role="button"
-                          aria-label={`${n.label} output ${p}. Enter to start a wire.`}
+                          onContextMenu={(ev) => {
+                            ev.stopPropagation();
+                            openMenu(ev, { kind: 'pin', node: n.id, pin: i, side: 'out' });
+                          }}
+                          aria-label={t('Charts.NodeEditor.Pin.Output.Label', {
+                            node: n.label,
+                            pin: p,
+                          })}
                           className="apc-focus"
                           onPointerDown={(ev) => {
                             ev.stopPropagation();
@@ -371,6 +833,69 @@ export function NodeEditor({
                           }}
                         />
                       ))}
+                      <line
+                        x1={0}
+                        x2={NODE_W}
+                        y1={h - BODY_H}
+                        y2={h - BODY_H}
+                        stroke="var(--ap-border)"
+                        strokeWidth={1}
+                      />
+                      {renderBody ? (
+                        <foreignObject
+                          x={8}
+                          y={h - BODY_H + 4}
+                          width={NODE_W - 16}
+                          height={BODY_H - 26}
+                        >
+                          {renderBody(n)}
+                        </foreignObject>
+                      ) : (
+                        n.preview && (
+                          <text
+                            x={10}
+                            y={h - BODY_H + 16}
+                            fontSize={10.5}
+                            fill="var(--ap-text-muted)"
+                          >
+                            {n.preview}
+                          </text>
+                        )
+                      )}
+                      <g transform={`translate(8 ${h - 21})`}>
+                        <rect
+                          width={80}
+                          height={15}
+                          rx={7.5}
+                          fill={statusColor(runStatus)}
+                          fillOpacity={0.15}
+                        />
+                        <foreignObject x={3} y={1.5} width={12} height={12} pointerEvents="none">
+                          <StatusIcon
+                            size={12}
+                            color={statusColor(runStatus)}
+                            className={runStatus === 'running' ? 'apc-spin' : undefined}
+                            aria-hidden="true"
+                          />
+                        </foreignObject>
+                        <text x={19} y={11} fontSize={10} fill={statusColor(runStatus)}>
+                          {t(statusLabelKey(runStatus))}
+                        </text>
+                      </g>
+                      {issueCount > 0 && (
+                        <g transform={`translate(${NODE_W - 8} -8)`}>
+                          <title>{t('Charts.NodeEditor.Issue.Count', { count: issueCount })}</title>
+                          <circle
+                            r={9}
+                            fill="var(--ap-danger)"
+                            stroke="var(--ap-bg)"
+                            strokeWidth={2}
+                          />
+                          <foreignObject x={-6} y={-6} width={12} height={12} pointerEvents="none">
+                            <TriangleAlert size={12} color="var(--ap-bg)" aria-hidden="true" />
+                          </foreignObject>
+                        </g>
+                      )}
                     </g>
                   );
                 })}
@@ -387,8 +912,51 @@ export function NodeEditor({
               }
             />
           )}
+          {menu && (
+            <ContextMenu
+              x={menu.x}
+              y={menu.y}
+              label={t(menuLabelKey(menu.target))}
+              items={menuFor(menu.target)}
+              onPick={runMenu}
+              onClose={() => setMenu(null)}
+            />
+          )}
+          {adder && (
+            <AddNodePanel
+              x={adder.x}
+              y={adder.y}
+              library={library}
+              onPick={(item) => addNodeAt(item, adder.at, adder.onWire)}
+              onClose={() => setAdder(null)}
+            />
+          )}
         </div>
       </ZoomPan>
     </div>
+  );
+  // Same tree shape whether or not a node is selected, so the canvas is not remounted on select.
+  if (!inspector) return canvas;
+  const touchesSel = (i: ValidationIssue) =>
+    selNode !== undefined &&
+    (i.node === selNode.id ||
+      g.edges.some(
+        (e) => e.id === i.edge && (e.from.node === selNode.id || e.to.node === selNode.id),
+      ));
+  return (
+    <SplitPane
+      id="node-editor-inspector"
+      defaultSize={72}
+      min={45}
+      max={85}
+      start={canvas}
+      end={
+        <NodeInspector
+          node={selNode}
+          issues={problems.filter(touchesSel)}
+          status={selNode ? status?.[selNode.id] : undefined}
+        />
+      }
+    />
   );
 }

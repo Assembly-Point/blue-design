@@ -11,6 +11,7 @@
  * inherits the APDS colours and the comparison is no longer fair.
  */
 import type { ReactNode } from 'react';
+import { useLibraryOn } from '../LibraryPicker';
 
 /** One demo row: the real APDS component on the left, a lookalike of another system on the right.
  *  `themeClass` is the lookalike's root CSS class: it must set its own background and colour. */
@@ -27,6 +28,8 @@ export function Pair({
   name: string;
   themeClass: string;
 }) {
+  const on = useLibraryOn(name);
+  if (!on) return null;
   return (
     <section className="mb-6">
       <h3 className="m-0 mb-2 text-base font-semibold">{title}</h3>

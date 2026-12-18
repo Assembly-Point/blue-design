@@ -8,6 +8,8 @@
  * SITE_POSTS array, newest first. postText picks the text for the reader's language.
  * Gotcha: a post needs both languages. The French is the source, so write it first.
  */
+import { parseBlogMarkdown } from './blog-markdown';
+
 /** Language of a post's text. French is the source; English follows the same shape. */
 export type PostLang = 'fr' | 'en';
 
@@ -27,8 +29,8 @@ export interface SitePost {
   text: Record<PostLang, PostText>;
 }
 
-/** Site blog posts, newest first. Add a post here; the page and the feed both read this list. */
-export const SITE_POSTS: SitePost[] = [
+/** Posts written in TypeScript (the original form). Markdown posts in content/blog are merged into SITE_POSTS. */
+const CODE_POSTS: SitePost[] = [
   {
     slug: 'welcome',
     date: '2026-12-17',
@@ -53,6 +55,22 @@ export const SITE_POSTS: SitePost[] = [
     },
   },
 ];
+
+/** Markdown posts: content/blog/<slug>.md, read at build time (see blog-markdown.ts for the format). */
+const MARKDOWN_SOURCES = import.meta.glob('../../../content/blog/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const MARKDOWN_POSTS: SitePost[] = Object.entries(MARKDOWN_SOURCES).map(([file, source]) =>
+  parseBlogMarkdown(source, file.slice(file.lastIndexOf('/') + 1).replace(/\.md$/, '')),
+);
+
+/** Site blog posts, newest first. Add a post in content/blog or CODE_POSTS; the page and the feed both read this list. */
+export const SITE_POSTS: SitePost[] = [...CODE_POSTS, ...MARKDOWN_POSTS].sort((a, b) =>
+  a.date < b.date ? 1 : a.date > b.date ? -1 : 0,
+);
 
 /** The text of a post in the reader's language, falling back to French. */
 export function postText(post: SitePost, lang: PostLang): PostText {

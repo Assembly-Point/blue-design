@@ -1,0 +1,51 @@
+/**
+ * i18n.ts: the Automations UI text, in Québec French and English, keyed Area.Section.Item.
+ * Gotcha: every key exists in both languages; t() falls back to the key itself so a miss is visible.
+ */
+export type AutoLang = 'fr' | 'en';
+
+const MESSAGES: Record<string, { fr: string; en: string }> = {
+  'Automations.Page.Title': { fr: 'Automatisations', en: 'Automations' },
+  'Automations.Page.Intro': {
+    fr: 'Déclenchez une commande ou une notification selon un horaire ou un changement de données.',
+    en: 'Run a command or send a notification on a schedule or when data changes.',
+  },
+  'Automations.Rules.Empty': { fr: 'Aucune règle pour l’instant.', en: 'No rules yet.' },
+  'Automations.Rule.New': { fr: 'Nouvelle règle', en: 'New rule' },
+  'Automations.Rule.Name': { fr: 'Nom', en: 'Name' },
+  'Automations.Rule.Enabled': { fr: 'Activée', en: 'Enabled' },
+  'Automations.Rule.Delete': { fr: 'Supprimer', en: 'Delete' },
+  'Automations.Rule.Deleted': { fr: 'Règle supprimée', en: 'Rule deleted' },
+  'Automations.Rule.Undo': { fr: 'Annuler', en: 'Undo' },
+  'Automations.Rule.Save': { fr: 'Enregistrer', en: 'Save' },
+  'Automations.Rule.Cancel': { fr: 'Annuler', en: 'Cancel' },
+  'Automations.Rule.Test': { fr: 'Essai', en: 'Test run' },
+  'Automations.Trigger.Kind': { fr: 'Déclencheur', en: 'Trigger' },
+  'Automations.Trigger.Schedule': { fr: 'Horaire', en: 'On a schedule' },
+  'Automations.Trigger.Data': { fr: 'Changement de données', en: 'On a data change' },
+  'Automations.Trigger.Mode': { fr: 'Mode', en: 'Mode' },
+  'Automations.Trigger.Interval': { fr: 'Toutes les N minutes', en: 'Every N minutes' },
+  'Automations.Trigger.Daily': { fr: 'Chaque jour à', en: 'Daily at' },
+  'Automations.Trigger.Minutes': { fr: 'Minutes', en: 'Minutes' },
+  'Automations.Trigger.Time': { fr: 'Heure (HH:MM)', en: 'Time (HH:MM)' },
+  'Automations.Trigger.Key': { fr: 'Clé de stockage', en: 'Storage key' },
+  'Automations.Trigger.Prefix': { fr: 'Préfixe de clé', en: 'Key prefix' },
+  'Automations.Action.Kind': { fr: 'Action', en: 'Action' },
+  'Automations.Action.Command': { fr: 'Lancer une commande', en: 'Run a command' },
+  'Automations.Action.Notify': { fr: 'Notifier', en: 'Notify' },
+  'Automations.Action.CommandId': { fr: 'Identifiant de commande', en: 'Command id' },
+  'Automations.Action.Title': { fr: 'Titre', en: 'Title' },
+  'Automations.Action.Body': { fr: 'Message', en: 'Message' },
+  'Automations.Log.Title': { fr: 'Journal', en: 'Run log' },
+  'Automations.Log.Empty': { fr: 'Aucune exécution.', en: 'No runs yet.' },
+  'Automations.Log.Ok': { fr: 'Réussi', en: 'OK' },
+  'Automations.Log.Error': { fr: 'Erreur', en: 'Error' },
+  'Automations.Error.Invalid': { fr: 'Règle invalide', en: 'Invalid rule' },
+};
+
+export function t(key: string, lang: AutoLang): string {
+  const m = MESSAGES[key];
+  return m ? m[lang] : key;
+}
+
+export const automationKeys = Object.keys(MESSAGES);

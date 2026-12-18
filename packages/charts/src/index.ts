@@ -24,6 +24,9 @@ export { Map2D } from './Map2D';
 export { type MapRegion, type ProjectedRegion, projectRegions } from './map2dModel';
 export { type ChartMotion, useChartMotion } from './motion';
 export { type EditorTone, NodeEditor } from './NodeEditor';
+export { NodeInspector } from './NodeInspector';
+export { WorkflowBar, type WorkflowBarProps } from './NodeToolbar';
+export { type NodeRunStatus, statusLabelKey } from './nodeStatus';
 export { PerfPanel, type PerfPanelProps } from './PerfPanel';
 export { heatColor, markerFor, seriesColor } from './palette';
 export * from './perf';
@@ -32,6 +35,16 @@ export { levelFor, Meter, Sparkline, StatTile, sparkPoints } from './Stat';
 export * from './scale';
 export { type Cell, nextSort, type SortDir, sortRows } from './sort';
 export type { Datum, Series, XYData } from './types';
+export {
+  createWorkflowStore,
+  type ImportErrorCode,
+  type ImportResult,
+  isGraph,
+  type KeyValue,
+  WORKFLOW_STORAGE_KEY,
+  type Workflow as GraphWorkflow,
+  type WorkflowStore,
+} from './workflowStore';
 export { XYChart, type XYKind } from './XYChart';
 export { ZoomPan, type ZoomPanHandlers } from './ZoomPan';
 export * from './zoom';

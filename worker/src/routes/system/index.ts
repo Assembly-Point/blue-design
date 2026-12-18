@@ -11,8 +11,10 @@ import { OpenAPIHono } from '@hono/zod-openapi';
 import type { SystemEnv } from '../../lib/system/env';
 import { scheduledStatus } from '../../lib/system/status';
 import { accountRouter } from './account';
+import { accountDeleteRouter } from './account-delete';
 import { authRouter } from './auth';
 import type { SysEnv } from './helpers';
+import { meDataRouter } from './me-data';
 import { roadmapRouter } from './roadmap';
 import { statusRouter } from './status';
 
@@ -20,6 +22,8 @@ import { statusRouter } from './status';
 export const systemRoutes = new OpenAPIHono<SysEnv>();
 systemRoutes.route('/', authRouter);
 systemRoutes.route('/', accountRouter);
+systemRoutes.route('/', accountDeleteRouter);
+systemRoutes.route('/', meDataRouter);
 systemRoutes.route('/', roadmapRouter);
 systemRoutes.route('/', statusRouter);
 

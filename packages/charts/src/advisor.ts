@@ -28,7 +28,10 @@ export interface Advice {
   from: string;
   to: string;
   at: number;
+  /** English text, kept for callers without the catalog; the UI formats fps and seconds itself. */
   reason: string;
+  fps: number;
+  seconds: number;
 }
 
 export class QualityAdvisor {
@@ -68,11 +71,14 @@ export class QualityAdvisor {
     this.idx += 1;
     this.lastApplied = now;
     this.lowSince = null;
+    const seconds = Math.round(this.o.sustainMs / 1000);
     this.last = {
       from,
       to: this.level,
       at: now,
-      reason: `${Math.round(fps)} fps for ${Math.round(this.o.sustainMs / 1000)} s`,
+      reason: `${Math.round(fps)} fps for ${seconds} s`,
+      fps: Math.round(fps),
+      seconds,
     };
     return this.last;
   }

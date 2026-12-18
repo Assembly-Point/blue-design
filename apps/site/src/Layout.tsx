@@ -1,18 +1,30 @@
 import { EconomyButton } from '@apds/adaptive';
-import { openCommandPalette, PaletteHost, type PaletteItem } from '@apds/commands';
+import {
+  aiMode,
+  aiSource,
+  openCommandPalette,
+  PaletteHost,
+  type PaletteItem,
+} from '@apds/commands';
 import { NotificationBell, ToastHost } from '@apds/feedback';
 import { useLocale } from '@apds/i18n';
-import { BuildBanner, BuildCi } from '@apds/shell';
+import { Meta, pageMeta } from '@apds/meta';
+import { BuildBanner, BuildCi, MobileNav, type NavItem, SwUpdateBanner } from '@apds/shell';
 import { BlueLightFilter } from '@apds/tokens';
-import { Button, cn, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
+import { Button, cn, Dialog, Footer, LanguageSwitcher, SidePanel, ThemeToggle } from '@apds/ui';
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
 import { Menu, Newspaper, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { type AiPreview, makeAiAsk } from './AiPalette';
 import { postText, SITE_POSTS } from './blog-posts';
 import { DEMO_PAGES, demoHref } from './demoPages';
 import { useSiteT } from './i18n';
 import { NAV, navLabel, navTree } from './nav';
 import { OnboardingGate } from './Onboarding';
+
+/** Pages on the phone bottom bar; the others wait in the More sheet. */
+const MOBILE_PINNED = ['/elements', '/components', '/roadmap', '/wiki'];
+
 import { pageEntries } from './paletteEntries';
 import { matchesShortcut } from './shortcutStore';
 
@@ -23,19 +35,18 @@ const matchesPalette = (e: KeyboardEvent) => matchesShortcut(e, 'palette');
 
 export function Layout() {
   const [open, setOpen] = useState(false);
+  const [aiPreview, setAiPreview] = useState<AiPreview | null>(null);
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const drawer = useRef<HTMLElement>(null);
   const t = useSiteT();
   const { locale } = useLocale();
 
+  // Closes the drawer on each route change. The title and og/twitter tags come from <Meta> below.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: path is the trigger, not a value read
   useEffect(() => {
     setOpen(false);
-    const current = NAV.find((n) => n.to === (path.replace(/\/+$/, '') || '/'));
-    const demo = DEMO_PAGES.find((p) => demoHref(p) === (path.replace(/\/+$/, '') || '/'));
-    const name = demo ? t(demo.key as never) : current && navLabel(t, current);
-    document.title = name ? `APDS · ${name}` : 'Assembly Point Design System';
-  }, [path, t]);
+  }, [path]);
 
   // The drawer is a modal on phones: Escape closes it, focus stays inside, and it follows the screen size.
   useEffect(() => {
@@ -79,7 +90,15 @@ export function Layout() {
     };
   }, [open]);
 
-  const tree = navTree(t);
+  const tree = navTree(t, locale === 'fr' ? 'fr' : 'en');
+  /** Phone bottom bar: the four most used pages, the rest of NAV in the More sheet. */
+  const mobileItems: NavItem[] = NAV.map((n) => ({
+    id: n.to,
+    label: navLabel(t, n),
+    icon: <n.Icon className="size-5" aria-hidden />,
+    pinned: MOBILE_PINNED.includes(n.to),
+  }));
+  const activePath = path.replace(/\/+$/, '') || '/';
 
   const commands: PaletteItem[] = [
     ...pageEntries(t).map((e) => ({
@@ -115,6 +134,7 @@ export function Layout() {
 
   return (
     <div className="flex h-dvh">
+      <Meta {...pageMeta('/design', path.replace(/^\/design/, '') || '/', locale)} />
       <header className="fixed inset-x-0 top-0 z-30 flex h-(--ap-bar) items-center gap-2 border-b border-line bg-panel px-3 md:hidden">
         <Button
           id="site-menu"
@@ -127,7 +147,7 @@ export function Layout() {
         />
         <span className="flex items-center gap-2.5 font-semibold">
           <i className="block size-4.5 rounded-full bg-acc" />
-          APDS
+          APDS{/* i18n-ignore: brand name */}
         </span>
         <span className="ml-auto flex items-center gap-1">
           <Button
@@ -213,40 +233,88 @@ export function Layout() {
             <button
               type="button"
               onClick={openCommandPalette}
-              aria-label={rail ? t('Site.Search.Label') : `${t('Site.Search.Label')} Ctrl+K`}
+              aria-label={rail ? t('Site.Search.Label') : undefined}
+              aria-keyshortcuts="Control+K"
               className="flex cursor-pointer items-center gap-1.5 rounded-apds-sm border-0 bg-transparent px-2 py-1.5 text-xs text-mute hover:bg-fg/10"
             >
               <Search className="size-3.5" aria-hidden />
               {!rail && (
                 <>
                   {t('Site.Search.Label')}
-                  <kbd className="pointer-coarse:hidden">Ctrl+K</kbd>
+                  <kbd className="pointer-coarse:hidden">
+                    {'Ctrl+K' /* i18n-ignore: key name */}
+                  </kbd>
                 </>
               )}
             </button>
           </div>
         )}
       />
-      <main
-        inert={open || undefined}
-        className="min-w-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-10 md:pt-10"
-      >
-        <div className="mx-auto max-w-[72rem]">
-          <Outlet />
+      {/* The footer sits in the column flow, so the page always scrolls above it whatever its height. */}
+      <div inert={open || undefined} className="flex min-w-0 flex-1 flex-col">
+        <main className="min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-6 md:pt-10 md:pb-10">
+          <div className="mx-auto max-w-[72rem]">
+            <Outlet />
+          </div>
+        </main>
+        {/* Phones: the fixed MobileNav bar covers the bottom, so the footer reserves its height. */}
+        <div className="shrink-0 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
           <Footer
-            className="mt-12"
             lang={locale === 'fr' ? 'fr' : 'en'}
             healthUrl="/design/api/health"
             commitUrl="https://github.com/AldeRoberge/apds/commit/"
+            changelogHref="/design/changelog"
+            statusHref="/design/status"
           />
         </div>
-      </main>
+      </div>
+      <MobileNav
+        items={mobileItems}
+        active={activePath}
+        onSelect={(id) => void navigate({ to: id })}
+        maxBar={4}
+      />
       <PaletteHost
         items={commands}
         placeholder={t('Site.Search.Placeholder')}
         shortcut={matchesPalette}
+        modes={[aiMode(t('Site.Ai.Mode'))]}
+        sources={[
+          aiSource(
+            makeAiAsk(commands, setAiPreview, {
+              disabled: t('Site.Ai.Disabled.Label'),
+              disabledHint: t('Site.Ai.Disabled.Hint'),
+              error: t('Site.Ai.Error.Label'),
+            }),
+            t('Site.Ai.Mode'),
+          ),
+        ]}
       />
+      <Dialog
+        open={aiPreview !== null}
+        onClose={() => setAiPreview(null)}
+        title={t('Site.Ai.Preview.Title')}
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setAiPreview(null)}>
+              {t('Site.Ai.Preview.Cancel.Action')}
+            </Button>
+            <Button
+              onClick={() => {
+                aiPreview?.run();
+                setAiPreview(null);
+              }}
+            >
+              {t('Site.Ai.Preview.Run.Action')}
+            </Button>
+          </>
+        }
+      >
+        <p className="font-medium">{aiPreview?.label}</p>
+        <p className="text-mute">{aiPreview?.explanation}</p>
+      </Dialog>
       <BuildBanner lang={locale} />
+      <SwUpdateBanner />
       <OnboardingGate />
       <ToastHost />
       <BlueLightFilter />

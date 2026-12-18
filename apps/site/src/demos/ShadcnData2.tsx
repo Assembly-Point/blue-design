@@ -1,10 +1,19 @@
 import { Heatmap, XYChart } from '@apds/charts';
 import { useState } from 'react';
+import { type ComparisonKey, useComparisonT } from './catalog.comparisons';
 import { Pair } from './Pair';
 
 const NAME = 'shadcn/ui';
 const THEME = 'sh';
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const DAYS: ComparisonKey[] = [
+  'Site.Comparisons.Demo.Day.Mon.Label',
+  'Site.Comparisons.Demo.Day.Tue.Label',
+  'Site.Comparisons.Demo.Day.Wed.Label',
+  'Site.Comparisons.Demo.Day.Thu.Label',
+  'Site.Comparisons.Demo.Day.Fri.Label',
+  'Site.Comparisons.Demo.Day.Sat.Label',
+  'Site.Comparisons.Demo.Day.Sun.Label',
+];
 
 /** Deterministic sample grid: busy office hours on weekdays. */
 const grid: number[][] = DAYS.map((_, d) =>
@@ -16,14 +25,18 @@ const grid: number[][] = DAYS.map((_, d) =>
 const peak = Math.max(...grid.flat());
 
 function ShHeat() {
-  const [hover, setHover] = useState('Hover a cell');
+  const t = useComparisonT();
+  const [hover, setHover] = useState<string | null>(null);
+  const title = t('Site.Comparisons.Demo.Heat.Title');
   return (
     <div className="sh-d-card">
-      <p className="sh-d-title">Activity by day and hour</p>
-      <p className="sh-mute m-0 mb-2 text-xs">{hover}</p>
+      <p className="sh-d-title">{title}</p>
+      <p className="sh-mute m-0 mb-2 text-xs">
+        {hover ?? t('Site.Comparisons.Demo.Heat.Hover.Hint')}
+      </p>
       <div
         role="img"
-        aria-label="Activity by day and hour"
+        aria-label={title}
         className="grid gap-px"
         style={{ gridTemplateColumns: 'repeat(24, 1fr)' }}
       >
@@ -34,7 +47,13 @@ function ShHeat() {
               // biome-ignore lint/suspicious/noArrayIndexKey: fixed grid
               key={`${d}-${h}`}
               onMouseEnter={() =>
-                setHover(`${DAYS[d]} ${String(h).padStart(2, '0')}:00, ${v} events`)
+                setHover(
+                  t('Site.Comparisons.Demo.Heat.Cell.Label', {
+                    day: t(DAYS[d] ?? 'Site.Comparisons.Demo.Day.Mon.Label'),
+                    hour: String(h).padStart(2, '0'),
+                    n: v,
+                  }),
+                )
               }
               className="aspect-square rounded-[2px]"
               style={{ background: '#2563eb', opacity: 0.08 + 0.92 * (v / peak) }}
@@ -49,9 +68,23 @@ function ShHeat() {
 const xs = Array.from({ length: 12 }, (_, i) => i);
 const web = [120, 135, 128, 150, 162, 158, 175, 190, 184, 205, 220, 232];
 const app = [80, 84, 92, 88, 101, 110, 106, 118, 125, 122, 134, 140];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS: ComparisonKey[] = [
+  'Site.Comparisons.Demo.Month.Jan.Label',
+  'Site.Comparisons.Demo.Month.Feb.Label',
+  'Site.Comparisons.Demo.Month.Mar.Label',
+  'Site.Comparisons.Demo.Month.Apr.Label',
+  'Site.Comparisons.Demo.Month.May.Label',
+  'Site.Comparisons.Demo.Month.Jun.Label',
+  'Site.Comparisons.Demo.Month.Jul.Label',
+  'Site.Comparisons.Demo.Month.Aug.Label',
+  'Site.Comparisons.Demo.Month.Sep.Label',
+  'Site.Comparisons.Demo.Month.Oct.Label',
+  'Site.Comparisons.Demo.Month.Nov.Label',
+  'Site.Comparisons.Demo.Month.Dec.Label',
+];
 
 function ShLine() {
+  const t = useComparisonT();
   const [i, setI] = useState<number | null>(null);
   const w = 320;
   const h = 140;
@@ -59,16 +92,23 @@ function ShLine() {
   const py = (v: number) => h - ((v - 60) / 190) * h;
   const path = (vs: number[]) =>
     vs.map((v, k) => `${k ? 'L' : 'M'}${px(k).toFixed(1)},${py(v).toFixed(1)}`).join('');
+  const title = t('Site.Comparisons.Demo.Line.Title');
   return (
     <div className="sh-d-card">
-      <p className="sh-d-title">Visits per month</p>
+      <p className="sh-d-title">{title}</p>
       <p className="sh-mute m-0 mb-2 text-xs">
-        {i === null ? 'Hover the chart' : `${MONTHS[i]}: Web ${web[i]}, App ${app[i]}`}
+        {i === null
+          ? t('Site.Comparisons.Demo.Line.Hover.Hint')
+          : t('Site.Comparisons.Demo.Line.Value', {
+              month: t(MONTHS[i] ?? 'Site.Comparisons.Demo.Month.Jan.Label'),
+              web: web[i] ?? 0,
+              app: app[i] ?? 0,
+            })}
       </p>
       <svg
         viewBox={`0 0 ${w} ${h + 18}`}
         role="img"
-        aria-label="Visits per month, Web and App lines"
+        aria-label={t('Site.Comparisons.Demo.Line.Aria')}
         className="w-full"
       >
         {[0, 1, 2, 3].map((g) => (
@@ -100,7 +140,7 @@ function ShLine() {
         ))}
         {[0, 3, 6, 9, 11].map((k) => (
           <text key={k} className="sh-d-axis" x={px(k)} y={h + 14} textAnchor="middle">
-            {MONTHS[k]}
+            {t(MONTHS[k] ?? 'Site.Comparisons.Demo.Month.Jan.Label')}
           </text>
         ))}
       </svg>
@@ -109,29 +149,36 @@ function ShLine() {
 }
 
 export function ShadcnData2() {
+  const t = useComparisonT();
   return (
     <>
       <Pair
-        title="Heatmap"
+        title={t('Site.Comparisons.Demo.Heat.Pair.Title')}
         name={NAME}
         themeClass={THEME}
-        apds={<Heatmap title="Activity by day and hour" grid={grid} unit=" events" />}
+        apds={
+          <Heatmap
+            title={t('Site.Comparisons.Demo.Heat.Title')}
+            grid={grid}
+            unit={t('Site.Comparisons.Demo.Heat.Unit')}
+          />
+        }
         other={<ShHeat />}
       />
       <Pair
-        title="Line chart"
+        title={t('Site.Comparisons.Demo.Line.Pair.Title')}
         name={NAME}
         themeClass={THEME}
         apds={
           <XYChart
             kind="line"
             data={{
-              title: 'Visits per month',
+              title: t('Site.Comparisons.Demo.Line.Title'),
               xs,
-              xLabel: (x) => MONTHS[Math.round(x)] ?? '',
+              xLabel: (x) => t(MONTHS[Math.round(x)] ?? 'Site.Comparisons.Demo.Month.Jan.Label'),
               series: [
                 { id: 'web', name: 'Web', values: web },
-                { id: 'app', name: 'App', values: app },
+                { id: 'app', name: t('Site.Comparisons.Demo.Series.App.Label'), values: app },
               ],
             }}
           />

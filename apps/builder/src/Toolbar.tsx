@@ -32,6 +32,7 @@ import {
   Undo2,
 } from 'lucide-react';
 import { useRef } from 'react';
+import { type MsgKey, useT } from './catalog';
 import { downloadHtml, downloadJson, importJson } from './export';
 import { type Device, emptyProject } from './model';
 import { openPreview } from './preview';
@@ -39,6 +40,23 @@ import { useBuilder } from './store';
 import { SKINS } from './tokens';
 
 const DEVICE_ICON = { mobile: Smartphone, tablet: Tablet, desktop: Monitor } as const;
+const DEVICE_KEY: Record<Device, { label: MsgKey; tooltip: MsgKey }> = {
+  mobile: {
+    label: 'Builder.Toolbar.Frame.Mobile.Label',
+    tooltip: 'Builder.Toolbar.Frame.Mobile.Tooltip',
+  },
+  tablet: {
+    label: 'Builder.Toolbar.Frame.Tablet.Label',
+    tooltip: 'Builder.Toolbar.Frame.Tablet.Tooltip',
+  },
+  desktop: {
+    label: 'Builder.Toolbar.Frame.Desktop.Label',
+    tooltip: 'Builder.Toolbar.Frame.Desktop.Tooltip',
+  },
+};
+const BRAND = 'Builder'; // i18n-ignore
+const FORMAT_JSON = 'JSON'; // i18n-ignore
+const FORMAT_HTML = 'HTML'; // i18n-ignore
 
 interface Props {
   onHelp: () => void;
@@ -48,29 +66,30 @@ interface Props {
 export function Toolbar({ onHelp, onNotice }: Props) {
   const { project, device, setDevice, undo, redo, past, future, meta, saved, load } = useBuilder();
   const file = useRef<HTMLInputElement>(null);
+  const t = useT();
 
   const onImport = async (f: File | undefined) => {
     if (!f) return;
     const r = importJson(await f.text());
     if (r.ok) {
       load(r.project);
-      onNotice(`Imported ${r.project.name}`);
-    } else onNotice(`Import failed: ${r.error}`);
+      onNotice(t('Builder.Notice.Imported', { name: r.project.name }));
+    } else onNotice(t('Builder.Notice.ImportFailed', { error: r.error }));
     if (file.current) file.current.value = '';
   };
 
   const SavedIcon = saved === 'saving' ? Loader2 : saved === 'error' ? CloudOff : Check;
 
   return (
-    <header className="ab-toolbar" role="toolbar" aria-label="Builder">
-      <a className="ab-brand" href="/design/" title="Back to the APDS wiki">
-        <PaletteIcon size={16} aria-hidden /> Builder
+    <header className="ab-toolbar" role="toolbar" aria-label={t('Builder.Toolbar.Label')}>
+      <a className="ab-brand" href="/design/" title={t('Builder.Toolbar.Back.Title')}>
+        <PaletteIcon size={16} aria-hidden /> {BRAND}
       </a>
       <div className="ab-group-btns">
         <button
           type="button"
-          aria-label="Undo"
-          title="Undo (Ctrl+Z)"
+          aria-label={t('Builder.Toolbar.Undo.Label')}
+          title={t('Builder.Toolbar.Undo.Tooltip')}
           onClick={undo}
           disabled={!past.length}
         >
@@ -78,25 +97,24 @@ export function Toolbar({ onHelp, onNotice }: Props) {
         </button>
         <button
           type="button"
-          aria-label="Redo"
-          title="Redo (Ctrl+Shift+Z)"
+          aria-label={t('Builder.Toolbar.Redo.Label')}
+          title={t('Builder.Toolbar.Redo.Tooltip')}
           onClick={redo}
           disabled={!future.length}
         >
           <Redo2 size={16} aria-hidden />
         </button>
       </div>
-      {/* biome-ignore lint/a11y/useSemanticElements: a flex toolbar group, fieldset would need resets */}
-      <div className="ab-group-btns" role="group" aria-label="Frame size">
+      <div className="ab-group-btns" role="group" aria-label={t('Builder.Toolbar.Frame.Label')}>
         {(Object.keys(DEVICE_ICON) as Device[]).map((d) => {
           const I = DEVICE_ICON[d];
           return (
             <button
               type="button"
               key={d}
-              aria-label={`${d} frame`}
+              aria-label={t(DEVICE_KEY[d].label)}
               aria-pressed={device === d}
-              title={`${d} frame`}
+              title={t(DEVICE_KEY[d].tooltip)}
               onClick={() => setDevice(d)}
             >
               <I size={16} aria-hidden />
@@ -107,8 +125,12 @@ export function Toolbar({ onHelp, onNotice }: Props) {
       <div className="ab-group-btns">
         <button
           type="button"
-          aria-label={project.theme === 'dark' ? 'Switch to light' : 'Switch to dark'}
-          title="Light or dark"
+          aria-label={
+            project.theme === 'dark'
+              ? t('Builder.Toolbar.Theme.Light.Label')
+              : t('Builder.Toolbar.Theme.Dark.Label')
+          }
+          title={t('Builder.Toolbar.Theme.Tooltip')}
           onClick={() => meta({ theme: project.theme === 'dark' ? 'light' : 'dark' })}
         >
           {project.theme === 'dark' ? (
@@ -120,7 +142,7 @@ export function Toolbar({ onHelp, onNotice }: Props) {
         <label className="ab-select">
           <PaletteIcon size={14} aria-hidden />
           <select
-            aria-label="Skin"
+            aria-label={t('Builder.Toolbar.Skin.Label')}
             value={project.skin}
             onChange={(e) => meta({ skin: e.target.value as typeof project.skin })}
           >
@@ -133,15 +155,19 @@ export function Toolbar({ onHelp, onNotice }: Props) {
       <span className="ab-spacer" />
       <span className="ab-saved" role="status" data-state={saved}>
         <SavedIcon size={14} aria-hidden className={saved === 'saving' ? 'spin' : undefined} />
-        {saved === 'saving' ? 'Saving' : saved === 'error' ? 'Not saved' : 'Saved locally'}
+        {saved === 'saving'
+          ? t('Builder.Toolbar.Status.Saving')
+          : saved === 'error'
+            ? t('Builder.Toolbar.Status.Error')
+            : t('Builder.Toolbar.Status.Saved')}
       </span>
       <div className="ab-group-btns">
         <button
           type="button"
-          aria-label="New page"
-          title="New page"
+          aria-label={t('Builder.Toolbar.NewPage.Label')}
+          title={t('Builder.Toolbar.NewPage.Tooltip')}
           onClick={() => {
-            if (window.confirm('Start a new page? Undo can bring this one back.')) {
+            if (window.confirm(t('Builder.Toolbar.NewPage.Confirm'))) {
               useBuilder.getState().commit(emptyProject());
               useBuilder.getState().select(null);
             }
@@ -151,8 +177,8 @@ export function Toolbar({ onHelp, onNotice }: Props) {
         </button>
         <button
           type="button"
-          aria-label="Import JSON"
-          title="Import JSON"
+          aria-label={t('Builder.Toolbar.Import.Label')}
+          title={t('Builder.Toolbar.Import.Tooltip')}
           onClick={() => file.current?.click()}
         >
           <FileUp size={16} aria-hidden />
@@ -167,32 +193,32 @@ export function Toolbar({ onHelp, onNotice }: Props) {
         />
         <button
           type="button"
-          aria-label="Export JSON"
-          title="Export JSON"
+          aria-label={t('Builder.Toolbar.ExportJson.Label')}
+          title={t('Builder.Toolbar.ExportJson.Tooltip')}
           onClick={() => downloadJson(project)}
         >
-          <Code2 size={16} aria-hidden /> JSON
+          <Code2 size={16} aria-hidden /> {FORMAT_JSON}
         </button>
         <button
           type="button"
-          aria-label="Export HTML"
-          title="Export HTML (Ctrl+E)"
+          aria-label={t('Builder.Toolbar.ExportHtml.Label')}
+          title={t('Builder.Toolbar.ExportHtml.Tooltip')}
           onClick={() => downloadHtml(project)}
         >
-          <FileDown size={16} aria-hidden /> HTML
+          <FileDown size={16} aria-hidden /> {FORMAT_HTML}
         </button>
         <button
           type="button"
-          aria-label="Open preview"
-          title="Live preview (Ctrl+Shift+P)"
-          onClick={() => !openPreview() && onNotice('Allow popups to open the preview')}
+          aria-label={t('Builder.Toolbar.Preview.Label')}
+          title={t('Builder.Toolbar.Preview.Tooltip')}
+          onClick={() => !openPreview() && onNotice(t('Builder.Notice.PopupBlocked'))}
         >
-          <ExternalLink size={16} aria-hidden /> Preview
+          <ExternalLink size={16} aria-hidden /> {t('Builder.Toolbar.Preview.Action')}
         </button>
         <button
           type="button"
-          aria-label="Keyboard shortcuts"
-          title="Shortcuts (?)"
+          aria-label={t('Builder.Toolbar.Shortcuts.Label')}
+          title={t('Builder.Toolbar.Shortcuts.Tooltip')}
           onClick={onHelp}
         >
           <Keyboard size={16} aria-hidden />

@@ -12,6 +12,7 @@ import { Loader2, SkipForward } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useT } from './catalog';
 import { Btn } from './parts';
+import { isWarmStart, markStarted } from './session-start';
 import { splashBarPercent } from './splash-math';
 import './shell.css';
 
@@ -37,6 +38,10 @@ export function Splash({
   const t = useT();
   const [late, setLate] = useState(false);
   const [skipped, setSkipped] = useState(false);
+  const [warm] = useState(isWarmStart);
+  useEffect(() => {
+    markStarted();
+  }, []);
   useEffect(() => {
     const id = setTimeout(() => setLate(true), delayMs);
     return () => clearTimeout(id);
@@ -47,7 +52,7 @@ export function Splash({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [late]);
-  if (ready || skipped || !late) return null;
+  if (warm || ready || skipped || !late) return null;
   return (
     <div className="aps aps-splash" role="status" aria-label={t('Shell.Loading.Label')}>
       {logo}

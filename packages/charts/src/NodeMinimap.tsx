@@ -1,3 +1,4 @@
+import { useT } from './catalog';
 import { bounds, type Graph, type Kind, NODE_W, nodeHeight } from './graphModel';
 import { seriesColor } from './palette';
 import type { View } from './zoom';
@@ -21,6 +22,7 @@ export function Minimap({
   size: { width: number; height: number };
   onGo: (wx: number, wy: number) => void;
 }) {
+  const t = useT();
   const b = bounds(graph.nodes);
   const pad = 40;
   const W = 132;
@@ -30,19 +32,28 @@ export function Minimap({
   const oy = -b.y + pad + (H / s - b.h - pad * 2) / 2;
   const vx = -view.x / view.k;
   const vy = -view.y / view.k;
+  const goFrom = (el: SVGSVGElement, clientX: number, clientY: number) => {
+    const r = el.getBoundingClientRect();
+    onGo((clientX - r.left) / s - ox, (clientY - r.top) / s - oy);
+  };
   return (
     <svg
       width={W}
       height={H}
       role="img"
-      aria-label="Minimap. Click to move the view."
-      className="absolute bottom-2 right-2 rounded border border-[var(--ap-border)] bg-[var(--ap-bg)]"
-      style={{ opacity: 0.92 }}
+      aria-label={t('Charts.NodeEditor.Minimap.Label')}
+      className="absolute cursor-pointer touch-none rounded border border-[var(--ap-border)] bg-[var(--ap-bg)]"
+      style={{ opacity: 0.92, right: 8, bottom: 8 }}
       onPointerDown={(e) => {
         e.stopPropagation();
-        const r = e.currentTarget.getBoundingClientRect();
-        onGo((e.clientX - r.left) / s - ox, (e.clientY - r.top) / s - oy);
+        e.currentTarget.setPointerCapture(e.pointerId);
+        goFrom(e.currentTarget, e.clientX, e.clientY);
       }}
+      onPointerMove={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId))
+          goFrom(e.currentTarget, e.clientX, e.clientY);
+      }}
+      onPointerUp={(e) => e.currentTarget.releasePointerCapture(e.pointerId)}
     >
       {graph.nodes.map((n) => (
         <rect

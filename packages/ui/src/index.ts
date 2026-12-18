@@ -1,5 +1,6 @@
 import '@fontsource-variable/lexend';
 
+export { Alert, type AlertProps, type AlertTone } from './Alert';
 export { Badge, type BadgeProps, type BadgeTone, type BadgeVariant } from './Badge';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
 export {
@@ -9,6 +10,8 @@ export {
   backdropVars,
   useBackdrop,
 } from './backdrop';
+export { Checkbox, type CheckboxProps } from './Checkbox';
+export { ColorPicker, type ColorPickerProps } from './ColorPicker';
 export { type CopyState, copyText, useCopy } from './clipboard';
 export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
@@ -30,7 +33,8 @@ export {
   type SwitcherVariant,
 } from './LanguageSwitcher';
 export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOrb';
-export { MagicOutline, type MagicOutlineProps } from './MagicOutline';
+export { Outline, type OutlineProps } from './Outline';
+export { Pager, type PagerProps } from './Pager';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
 export { Progress, type ProgressProps } from './Progress';
 export {
@@ -40,6 +44,7 @@ export {
   type PromptProps,
   type PromptTone,
 } from './Prompt';
+export * from './pager-model';
 export { particles } from './particleApi';
 export { setParticleQuality } from './particleEngine';
 export { PARTICLE_PRESETS, type ParticlePreset, PRESETS as PARTICLE_DEFS } from './particlePresets';
@@ -50,7 +55,9 @@ export {
   type PredictionOptions,
 } from './prediction';
 export { ripple, sparkleBurst } from './ripple';
+export { Shimmer, type ShimmerProps } from './Shimmer';
 export { SidePanel, type SidePanelNode, type SidePanelProps } from './SidePanel';
+export { Skeleton, type SkeletonGroupProps, type SkeletonProps } from './Skeleton';
 export { Slider, type SliderProps } from './Slider';
 export {
   SPINNER_CURSOR,
@@ -61,9 +68,16 @@ export {
   type SpinnerTone,
 } from './Spinner';
 export { SpinnerGallery } from './SpinnerGallery';
+export {
+  SplashScreen,
+  type SplashScreenProps,
+  type SplashStep,
+  type SplashStepState,
+} from './SplashScreen';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { Switch, type SwitchProps } from './Switch';
 export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';
+export { Textarea, type TextareaProps } from './Textarea';
 export { ThemeToggle } from './ThemeToggle';
 export { useFlip } from './useFlip';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';

@@ -10,6 +10,7 @@
  * level) and topoOrder (a run order for the flow, or null when it has a cycle).
  * Gotcha: every function returns a new graph and never mutates the one it gets, so history works.
  */
+import type { NodeRunStatus } from './nodeStatus';
 /** Pure node-graph model: connect rules, cycle check, history, geometry. */
 
 export type Kind = 'source' | 'process' | 'output';
@@ -21,6 +22,19 @@ export interface GNode {
   y: number;
   inputs: string[];
   outputs: string[];
+  /** Optional pin type per input / output index. A missing type is 'any' and matches everything. */
+  inTypes?: string[];
+  outTypes?: string[];
+  /** Run state, used when the editor's status record has no entry for this node. Missing means idle. */
+  status?: NodeRunStatus;
+  /** One line of preview text shown in the node body. */
+  preview?: string;
+}
+/** A named set of nodes, drawn as one frame. A node belongs to at most one group. */
+export interface Group {
+  id: string;
+  label: string;
+  members: string[];
 }
 export interface PinRef {
   node: string;
@@ -34,14 +48,25 @@ export interface GEdge {
 export interface Graph {
   nodes: GNode[];
   edges: GEdge[];
+  groups?: Group[];
 }
 
+/** Type of a pin, 'any' when the node does not declare one. */
+export function pinType(n: GNode, side: 'in' | 'out', pin: number): string {
+  return (side === 'out' ? n.outTypes : n.inTypes)?.[pin] ?? 'any';
+}
+/** Two pin types connect when equal or when either side is 'any'. */
+export const typesMatch = (out: string, input: string) =>
+  out === input || out === 'any' || input === 'any';
+
 export const NODE_W = 150;
-const HEAD = 26;
+export const HEAD = 26;
 const ROW = 18;
+/** Body strip under the pins: preview text on top, status badge below. */
+export const BODY_H = 44;
 
 export const nodeHeight = (n: GNode) =>
-  HEAD + Math.max(1, n.inputs.length, n.outputs.length) * ROW + 8;
+  HEAD + Math.max(1, n.inputs.length, n.outputs.length) * ROW + 8 + BODY_H;
 
 /** World position of a pin's connection point. */
 export function pinPos(n: GNode, side: 'in' | 'out', pin: number) {
@@ -65,29 +90,183 @@ export function wouldCycle(g: Graph, fromNode: string, toNode: string): boolean 
   return false;
 }
 
-export type ConnectResult = { ok: true; graph: Graph } | { ok: false; reason: string };
+/** Message keys for refused wires; `reason` is the English text, `reasonKey` the catalog key. */
+export type ConnectReasonKey =
+  | 'Charts.NodeEditor.Error.Unknown'
+  | 'Charts.NodeEditor.Error.Direction'
+  | 'Charts.NodeEditor.Error.Duplicate'
+  | 'Charts.NodeEditor.Error.Type'
+  | 'Charts.NodeEditor.Error.Loop';
+
+export type ConnectResult =
+  { ok: true; graph: Graph } | { ok: false; reason: string; reasonKey: ConnectReasonKey };
 
 /** Connect an output pin to an input pin. An input holds one wire: a new one replaces the old. */
 export function connect(g: Graph, from: PinRef, to: PinRef, id = `e${Date.now()}`): ConnectResult {
   const a = g.nodes.find((n) => n.id === from.node);
   const b = g.nodes.find((n) => n.id === to.node);
-  if (!a || !b) return { ok: false, reason: 'Unknown node' };
+  if (!a || !b)
+    return { ok: false, reason: 'Unknown node', reasonKey: 'Charts.NodeEditor.Error.Unknown' };
   if (from.pin >= a.outputs.length || to.pin >= b.inputs.length)
-    return { ok: false, reason: 'Wires go from an output to an input' };
+    return {
+      ok: false,
+      reason: 'Wires go from an output to an input',
+      reasonKey: 'Charts.NodeEditor.Error.Direction',
+    };
   if (g.edges.some((e) => same(e.from, from) && same(e.to, to)))
-    return { ok: false, reason: 'Already connected' };
+    return {
+      ok: false,
+      reason: 'Already connected',
+      reasonKey: 'Charts.NodeEditor.Error.Duplicate',
+    };
+  if (!typesMatch(pinType(a, 'out', from.pin), pinType(b, 'in', to.pin)))
+    return {
+      ok: false,
+      reason: 'Pin types do not match',
+      reasonKey: 'Charts.NodeEditor.Error.Type',
+    };
   const rest = g.edges.filter((e) => !same(e.to, to));
   if (wouldCycle({ ...g, edges: rest }, from.node, to.node))
-    return { ok: false, reason: 'That would create a loop' };
+    return {
+      ok: false,
+      reason: 'That would create a loop',
+      reasonKey: 'Charts.NodeEditor.Error.Loop',
+    };
   return { ok: true, graph: { ...g, edges: [...rest, { id, from, to }] } };
 }
 const same = (a: PinRef, b: PinRef) => a.node === b.node && a.pin === b.pin;
 
 export function removeNodes(g: Graph, ids: Set<string>): Graph {
-  return {
+  const next: Graph = {
     nodes: g.nodes.filter((n) => !ids.has(n.id)),
     edges: g.edges.filter((e) => !ids.has(e.from.node) && !ids.has(e.to.node)),
   };
+  if (g.groups) next.groups = pruneGroups(g.groups, (m) => !ids.has(m));
+  return next;
+}
+
+/** Keep only members that pass `keep`, and drop groups left empty. */
+function pruneGroups(groups: Group[], keep: (member: string) => boolean): Group[] {
+  return groups
+    .map((grp) => ({ ...grp, members: grp.members.filter(keep) }))
+    .filter((grp) => grp.members.length > 0);
+}
+
+/**
+ * Put nodes into a new group. Unknown and duplicate ids are ignored; a node already in another
+ * group moves to the new one. Returns the graph unchanged when no known node is selected.
+ */
+export function groupNodes(g: Graph, ids: string[], label: string, id = `g${Date.now()}`): Graph {
+  const known = new Set(g.nodes.map((n) => n.id));
+  const members = [...new Set(ids)].filter((m) => known.has(m));
+  if (members.length === 0) return g;
+  const taken = new Set(members);
+  const others = pruneGroups(g.groups ?? [], (m) => !taken.has(m));
+  return { ...g, groups: [...others, { id, label, members }] };
+}
+
+/** Dissolve a group; its nodes stay where they are. */
+export function ungroup(g: Graph, groupId: string): Graph {
+  if (!g.groups?.some((grp) => grp.id === groupId)) return g;
+  return { ...g, groups: g.groups.filter((grp) => grp.id !== groupId) };
+}
+
+export type IssueCode =
+  | 'missing-node'
+  | 'bad-pin'
+  | 'type-mismatch'
+  | 'cycle'
+  | 'unwired-input'
+  | 'isolated-node'
+  | 'stale-group-member';
+
+export interface ValidationIssue {
+  code: IssueCode;
+  level: 'error' | 'warn';
+  /** English fallback; the UI translates from `code`. */
+  message: string;
+  node?: string;
+  pin?: number;
+  edge?: string;
+}
+
+/** Problems in a graph, errors first. Loaded data can break rules that connect() enforces. */
+export function validateGraph(g: Graph): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  const byId = new Map(g.nodes.map((n) => [n.id, n]));
+  const wired = new Set<string>();
+  for (const e of g.edges) {
+    const a = byId.get(e.from.node);
+    const b = byId.get(e.to.node);
+    if (!a || !b) {
+      const bad = a ? e.to.node : e.from.node;
+      issues.push({
+        code: 'missing-node',
+        level: 'error',
+        message: `Wire ${e.id} points to a missing node (${bad})`,
+        edge: e.id,
+        node: bad,
+      });
+      continue;
+    }
+    wired.add(a.id);
+    wired.add(b.id);
+    if (e.from.pin >= a.outputs.length || e.to.pin >= b.inputs.length) {
+      issues.push({
+        code: 'bad-pin',
+        level: 'error',
+        message: `Wire ${e.id} uses a pin that does not exist`,
+        edge: e.id,
+        node: e.from.pin >= a.outputs.length ? a.id : b.id,
+      });
+      continue;
+    }
+    if (!typesMatch(pinType(a, 'out', e.from.pin), pinType(b, 'in', e.to.pin))) {
+      issues.push({
+        code: 'type-mismatch',
+        level: 'error',
+        message: `${a.label} sends a different type than ${b.label} expects`,
+        edge: e.id,
+        node: b.id,
+        pin: e.to.pin,
+      });
+    }
+  }
+  if (topoOrder(g) === null)
+    issues.push({ code: 'cycle', level: 'error', message: 'The flow has a loop' });
+  for (const n of g.nodes) {
+    if (n.kind !== 'source')
+      n.inputs.forEach((_, pin) => {
+        if (!g.edges.some((e) => e.to.node === n.id && e.to.pin === pin))
+          issues.push({
+            code: 'unwired-input',
+            level: 'warn',
+            message: `${n.label} has an input with no wire`,
+            node: n.id,
+            pin,
+          });
+      });
+    if (!wired.has(n.id))
+      issues.push({
+        code: 'isolated-node',
+        level: 'warn',
+        message: `${n.label} is not connected to anything`,
+        node: n.id,
+      });
+  }
+  for (const grp of g.groups ?? [])
+    for (const m of grp.members)
+      if (!byId.has(m))
+        issues.push({
+          code: 'stale-group-member',
+          level: 'warn',
+          message: `Group ${grp.label} lists a node that no longer exists`,
+          node: m,
+        });
+  return [
+    ...issues.filter((i) => i.level === 'error'),
+    ...issues.filter((i) => i.level === 'warn'),
+  ];
 }
 export const removeEdge = (g: Graph, id: string): Graph => ({
   ...g,
@@ -162,4 +341,124 @@ export function topoOrder(g: Graph): string[] | null {
       }
   }
   return out.length === g.nodes.length ? out : null;
+}
+
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Rectangle from two opposite corners, whichever way the drag went. */
+export const rectFromCorners = (x0: number, y0: number, x1: number, y1: number): Rect => ({
+  x: Math.min(x0, x1),
+  y: Math.min(y0, y1),
+  w: Math.abs(x1 - x0),
+  h: Math.abs(y1 - y0),
+});
+
+/** Ids of the nodes that touch the marquee rectangle (a node box overlapping it at all). */
+export function selectInRect(nodes: GNode[], r: Rect): Set<string> {
+  const out = new Set<string>();
+  for (const n of nodes) {
+    const h = nodeHeight(n);
+    if (n.x <= r.x + r.w && n.x + NODE_W >= r.x && n.y <= r.y + r.h && n.y + h >= r.y)
+      out.add(n.id);
+  }
+  return out;
+}
+
+/**
+ * Copy of the selected nodes plus the wires that join two selected nodes. Wires leaving the
+ * selection are not copied.
+ */
+export function copySelection(g: Graph, ids: Set<string>): Graph {
+  return {
+    nodes: g.nodes.filter((n) => ids.has(n.id)),
+    edges: g.edges.filter((e) => ids.has(e.from.node) && ids.has(e.to.node)),
+  };
+}
+
+/**
+ * Adds a clipboard subgraph to `g` with every node and wire given a new id (via `mkId`) and
+ * shifted by (dx, dy). Wires that point at a node outside the clipboard are dropped.
+ * Returns the new graph and the ids of the pasted nodes, so the caller can select them.
+ */
+export function pasteGraph(
+  g: Graph,
+  clip: Graph,
+  dx: number,
+  dy: number,
+  mkId: (kind: 'node' | 'edge', index: number) => string,
+): { graph: Graph; ids: string[] } {
+  const remap = new Map<string, string>();
+  const nodes = clip.nodes.map((n, i) => {
+    const id = mkId('node', i);
+    remap.set(n.id, id);
+    return { ...n, id, x: n.x + dx, y: n.y + dy };
+  });
+  const edges = clip.edges
+    .filter((e) => remap.has(e.from.node) && remap.has(e.to.node))
+    .map((e, i) => ({
+      id: mkId('edge', i),
+      from: { node: remap.get(e.from.node) as string, pin: e.from.pin },
+      to: { node: remap.get(e.to.node) as string, pin: e.to.pin },
+    }));
+  return {
+    graph: { nodes: [...g.nodes, ...nodes], edges: [...g.edges, ...edges] },
+    ids: nodes.map((n) => n.id),
+  };
+}
+
+/** One entry of the add-node library: what a node kind looks like before it is placed. */
+export interface LibraryItem {
+  kind: Kind;
+  label: string;
+  category: string;
+  inputs: string[];
+  outputs: string[];
+}
+
+const foldText = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+/** Entries whose label or category contains every word of the query (case and accents ignored). */
+export function filterLibrary<T extends Pick<LibraryItem, 'label' | 'category'>>(
+  items: T[],
+  query: string,
+): T[] {
+  const words = foldText(query).split(/\s+/).filter(Boolean);
+  if (words.length === 0) return items;
+  return items.filter((it) => {
+    const hay = foldText(`${it.label} ${it.category}`);
+    return words.every((w) => hay.includes(w));
+  });
+}
+
+/**
+ * Put `node` on the wire `edgeId`: source -> node input 0, node output 0 -> old target.
+ * Refuses when the node has no input or no output, or when either new wire is not allowed.
+ */
+export function insertOnEdge(
+  g: Graph,
+  edgeId: string,
+  node: GNode,
+  ids: [string, string],
+): ConnectResult {
+  const e = g.edges.find((x) => x.id === edgeId);
+  if (!e)
+    return { ok: false, reason: 'Unknown node', reasonKey: 'Charts.NodeEditor.Error.Unknown' };
+  if (node.inputs.length === 0 || node.outputs.length === 0)
+    return {
+      ok: false,
+      reason: 'Wires go from an output to an input',
+      reasonKey: 'Charts.NodeEditor.Error.Direction',
+    };
+  const base: Graph = {
+    nodes: [...g.nodes, node],
+    edges: g.edges.filter((x) => x.id !== edgeId),
+  };
+  const into = connect(base, e.from, { node: node.id, pin: 0 }, ids[0]);
+  if (!into.ok) return into;
+  return connect(into.graph, { node: node.id, pin: 0 }, e.to, ids[1]);
 }

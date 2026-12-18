@@ -1,25 +1,40 @@
 /**
- * blog-feed.mjs: writes the blog's RSS feed (rss.xml) from the site's posts.
+ * blog-feed.mjs: writes an app's blog feed (rss.xml) from that app's posts.
  *
  * Problem: readers follow a blog in a feed reader, so the feed must exist as a static file after the build.
- * What it does: loads SITE_POSTS and buildRss through Vite's SSR loader, so the TypeScript sources run as
- * they are (no copy of the post list), and writes rss.xml into the given folder.
- * Gotcha: the feed is French (the source language). Vite is closed again right after, even on error.
+ * What it does: feedOptions(app) turns an app description (base path, title, language, post module) into the
+ * options buildRss needs, so every app gets its own feed at `${base}/blog/rss.xml`. writeBlogFeed loads the
+ * posts and buildRss through Vite's SSR loader, so the TypeScript sources run as they are, and writes rss.xml.
+ * Gotcha: SITE_APP (the wiki at /design) is the only app with posts today. Vite is closed again right after, even on error.
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 
-const FEED = {
+export const ORIGIN = 'https://alderoberge.com';
+
+/** The site app (wiki, docs, demos at /design). Other apps pass their own description to writeBlogFeed. */
+export const SITE_APP = {
+  base: '/design',
   title: 'Blogue APDS',
-  origin: 'https://alderoberge.com',
-  blogPath: '/design/blog',
   description: 'Notes de version, tutoriels et nouvelles.',
   language: 'fr-CA',
+  posts: '/apps/site/src/blog-posts.ts',
 };
 
-/** Writes `${outDir}/rss.xml` and returns its path. */
-export async function writeBlogFeed(outDir) {
+/** The buildRss options for one app: its blog lives at `${base}/blog`. */
+export function feedOptions(app, origin = ORIGIN) {
+  return {
+    title: app.title,
+    origin,
+    blogPath: `${app.base}/blog`,
+    description: app.description,
+    language: app.language,
+  };
+}
+
+/** Writes `${outDir}/rss.xml` for the given app and returns its path. */
+export async function writeBlogFeed(outDir, app = SITE_APP) {
   const server = await createServer({
     configFile: false,
     root: process.cwd(),
@@ -28,11 +43,11 @@ export async function writeBlogFeed(outDir) {
     server: { middlewareMode: true, hmr: false, ws: false },
   });
   try {
-    const posts = await server.ssrLoadModule('/apps/site/src/blog-posts.ts');
+    const posts = await server.ssrLoadModule(app.posts);
     const feed = await server.ssrLoadModule('/packages/shell/src/blog.ts');
     const xml = feed.buildRss(
       posts.SITE_POSTS.map((p) => posts.toFeedPost(p)),
-      FEED,
+      feedOptions(app),
     );
     mkdirSync(outDir, { recursive: true });
     const file = `${outDir}/rss.xml`;

@@ -9,7 +9,7 @@
  */
 import { propRows, type SpecState } from '@apds/core';
 import { useLocale } from '@apds/i18n';
-import { BUILTIN_SPECS, specToReact } from '@apds/specs';
+import { BUILTIN_SPECS, localizedSpecCopy, specToReact } from '@apds/specs';
 import { useSiteT } from './i18n';
 
 const STATES: SpecState[] = ['empty', 'loading', 'error', 'disabled'];
@@ -24,6 +24,7 @@ export function SpecCatalog({ layer }: { layer: 'element' | 'component' | 'syste
   const t = useSiteT();
   const { locale } = useLocale();
   const specs = BUILTIN_SPECS.filter((s) => s.layer === layer);
+  const lang = locale === 'fr' ? 'fr' : 'en';
   if (!specs.length) return null;
   return (
     <section aria-labelledby={`catalogue-${layer}`} className="mt-10">
@@ -33,66 +34,73 @@ export function SpecCatalog({ layer }: { layer: 'element' | 'component' | 'syste
       <a className="text-sm text-acc underline" href="/design/components.json">
         {t('Site.Catalogue.Json.Label')}
       </a>
-      <div className="mt-4 grid gap-4">
-        {specs.map((spec) => (
-          <article key={spec.id} className="rounded-apds border border-line bg-panel p-5">
-            <h3 className="font-semibold">
-              {spec.name} <code className="text-xs text-mute">{spec.id}</code>
-            </h3>
-            <p className="mb-3 text-mute">{spec.wiki[locale === 'fr' ? 'fr' : 'en']}</p>
-            <h4 className="mb-2 text-sm font-semibold">{t('Site.Catalogue.Variants.Title')}</h4>
-            <div className="mb-4 flex flex-wrap items-center gap-3">
-              {spec.variants.map((v) => (
-                <figure key={v.id} className="m-0 flex flex-col items-start gap-1" title={v.note}>
-                  {specToReact(spec, v.props as Record<string, unknown>)}
-                  <figcaption className="text-xs text-mute">{v.name}</figcaption>
-                </figure>
-              ))}
-            </div>
-            <h4 className="mb-2 text-sm font-semibold">{t('Site.Catalogue.Props.Title')}</h4>
-            <div className="mb-4 overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead>
-                  <tr className="text-mute">
-                    <th scope="col">{t('Site.Catalogue.Name.Label')}</th>
-                    <th scope="col">{t('Site.Catalogue.Type.Label')}</th>
-                    <th scope="col">{t('Site.Catalogue.Default.Label')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {propRows(spec).map((r) => (
-                    <tr key={r.name} className="border-t border-line">
-                      <td className="pr-3">
-                        <code>{r.name}</code>
-                      </td>
-                      <td className="pr-3">{r.type}</td>
-                      <td>
-                        <code>{String(r.default)}</code>
-                      </td>
+      <div className="mt-4 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
+        {specs.map((spec) => {
+          const copy = localizedSpecCopy(spec, lang);
+          return (
+            <article key={spec.id} className="min-w-0 rounded-apds border border-line bg-panel p-5">
+              <h3 className="font-semibold">
+                {spec.name} <code className="text-xs text-mute">{spec.id}</code>
+              </h3>
+              <p className="mb-3 text-mute">{spec.wiki[locale === 'fr' ? 'fr' : 'en']}</p>
+              <h4 className="mb-2 text-sm font-semibold">{t('Site.Catalogue.Variants.Title')}</h4>
+              <div className="mb-4 flex flex-wrap items-center gap-3">
+                {spec.variants.map((v) => (
+                  <figure
+                    key={v.id}
+                    className="m-0 flex flex-col items-start gap-1"
+                    title={copy.variantNote(v.id, v.note)}
+                  >
+                    {specToReact(spec, v.props as Record<string, unknown>)}
+                    <figcaption className="text-xs text-mute">{v.name}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <h4 className="mb-2 text-sm font-semibold">{t('Site.Catalogue.Props.Title')}</h4>
+              <div className="mb-4 overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="text-mute">
+                      <th scope="col">{t('Site.Catalogue.Name.Label')}</th>
+                      <th scope="col">{t('Site.Catalogue.Type.Label')}</th>
+                      <th scope="col">{t('Site.Catalogue.Default.Label')}</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <h4 className="mb-2 text-sm font-semibold">{t('Site.Catalogue.States.Title')}</h4>
-            <dl className="mb-4 grid gap-x-3 text-sm sm:grid-cols-[8rem_1fr]">
-              {STATES.map((s) => (
-                <div key={s} className="contents">
-                  <dt className="text-mute">{t(`Site.State.${STATE_NAME[s]}`)}</dt>
-                  <dd className="m-0">{spec.states[s]}</dd>
-                </div>
-              ))}
-            </dl>
-            <h4 className="mb-2 text-sm font-semibold">
-              {t('Site.Catalogue.Accessibility.Title')}
-            </h4>
-            <ul className="m-0 list-disc pl-5 text-sm">
-              {spec.a11y.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
+                  </thead>
+                  <tbody>
+                    {propRows(spec).map((r) => (
+                      <tr key={r.name} className="border-t border-line">
+                        <td className="pr-3">
+                          <code>{r.name}</code>
+                        </td>
+                        <td className="pr-3">{r.type}</td>
+                        <td>
+                          <code>{String(r.default)}</code>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <h4 className="mb-2 text-sm font-semibold">{t('Site.Catalogue.States.Title')}</h4>
+              <dl className="mb-4 grid gap-x-3 text-sm sm:grid-cols-[8rem_1fr]">
+                {STATES.map((s) => (
+                  <div key={s} className="contents">
+                    <dt className="text-mute">{t(`Site.State.${STATE_NAME[s]}`)}</dt>
+                    <dd className="m-0">{copy.states[s]}</dd>
+                  </div>
+                ))}
+              </dl>
+              <h4 className="mb-2 text-sm font-semibold">
+                {t('Site.Catalogue.Accessibility.Title')}
+              </h4>
+              <ul className="m-0 list-disc pl-5 text-sm">
+                {copy.a11y.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

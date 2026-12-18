@@ -4,13 +4,61 @@
  * Context: a view of @apds/data for projects and schedules. Like the other views it takes plain
  * data from the app and reports selections back, so it never owns the records.
  * What it implements: Gantt draws one row per task, a bar from its start to its end, filled to its
- * progress. The positions come from gantt-model.ts (ganttRange and ganttBars), so the geometry is
- * tested apart from the drawing. Labels are passed in, so the component follows the app's language.
- * Gotcha: with no tasks it shows the empty label instead of an empty chart.
+ * progress. A ruler row on top shows an ISO date every 7 days, and a line marks today when today is
+ * inside the range, with a faint column behind it. The day width is continuous: the wheel or a
+ * pinch zooms around the pointer or the fingers, the zoom buttons step it, and Fit shows the whole
+ * range. The presets (day, week, month) jump to a fixed width, and ctrl plus wheel steps through
+ * them. The level lives in the URL as ?zoom=. Dragging empty space (or the middle button) pans the
+ * chart; bars and buttons keep their own clicks. The positions and zoom maths come from
+ * gantt-model.ts, so they are tested apart from the drawing. Labels are passed in, so the
+ * component follows the app's language.
+ * Bars can be dragged to move them, or by their first or last edge to resize, snapping to whole
+ * days. The keyboard does the same: arrows move a focused bar, Shift plus arrows resize it. The
+ * change is reported through onChangeTask on drop (or on each key press), never on every pointer
+ * move, so the app saves once per edit. Each bar is a button: a click or Enter selects the task
+ * through onSelectTask, and a tooltip shows its title, dates and progress on hover or focus.
+ * Gotcha: with no tasks it shows the empty label instead of an empty chart. Zoom steps are
+ * discrete, not animated.
  */
-import { useMemo } from 'react';
+import {
+  CalendarDays,
+  CalendarRange,
+  type LucideIcon,
+  Maximize2,
+  Sun,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
+import {
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useDataT } from './catalog';
-import { type GanttTask, ganttBars, ganttRange } from './gantt-model';
+import {
+  anchoredScrollLeft,
+  type BarEdge,
+  clampDayPx,
+  fitDayPx,
+  GANTT_MAX_DAY_PX,
+  GANTT_ZOOMS,
+  type GanttTask,
+  type GanttZoom,
+  ganttBars,
+  ganttRange,
+  ganttTicks,
+  moveBar,
+  parseGanttZoom,
+  pxPerDay,
+  resizeBar,
+  todayIndex,
+  zoomForPx,
+} from './gantt-model';
 
 export interface GanttLabels {
   title: string;
@@ -19,57 +67,492 @@ export interface GanttLabels {
 
 export interface GanttProps {
   tasks: GanttTask[];
-  /** Pixels per day column. */
-  dayWidth?: number;
   labels?: GanttLabels;
   onSelectTask?: (id: string) => void;
+  /** Called once when a drag ends or a key moves a bar, with the task's new dates. */
+  onChangeTask?: (task: GanttTask) => void;
+}
+
+/** A drag in progress: the task as it was, and as it would be if dropped now. */
+interface Drag {
+  id: string;
+  mode: 'move' | BarEdge;
+  x0: number;
+  base: GanttTask;
+  task: GanttTask;
+}
+
+/** A pan in progress, started on empty space or with the middle button. */
+interface Pan {
+  id: number;
+  x: number;
+  y: number;
+  left: number;
+  top: number;
+  active: boolean;
 }
 
 const fill = { acc: 'bg-acc', ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad' } as const;
+const ZOOM_ICON: Record<GanttZoom, LucideIcon> = {
+  day: Sun,
+  week: CalendarRange,
+  month: CalendarDays,
+};
+const ZOOM_LABEL = {
+  day: 'Data.Gantt.Zoom.Day',
+  week: 'Data.Gantt.Zoom.Week',
+  month: 'Data.Gantt.Zoom.Month',
+} as const satisfies Record<GanttZoom, string>;
 const ROW = 36;
 const LABEL_W = 180;
+/** Below this width the label sits above its bar instead of in a sticky column. */
+export const GANTT_NARROW_PX = 600;
+/** Narrow row: the title line (20 px) above the bar track (24 px). */
+const NARROW_ROW = 44;
+const NARROW_TITLE = 20;
+/** Zoom per wheel unit (exponential, so the steps feel even at any width). */
+const WHEEL_ZOOM = 0.002;
+/** Factor applied by the zoom in and zoom out buttons. */
+const BUTTON_ZOOM = 1.25;
+
+/** Which edges of the timeline still hide columns, for the fade cue. */
+interface Cue {
+  start: boolean;
+  end: boolean;
+}
+
+function readCue(el: HTMLElement): Cue {
+  return {
+    start: el.scrollLeft > 1,
+    end: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
+  };
+}
+
+/** Writes the zoom level into the URL without a navigation, so a link restores the view. */
+function writeZoomToUrl(zoom: GanttZoom): void {
+  const url = new URL(window.location.href);
+  url.searchParams.set('zoom', zoom);
+  window.history.replaceState(window.history.state, '', url);
+}
+
+/** Edge fade that tells the reader more of the timeline is hidden on that side. */
+function Fade({ side }: { side: 'start' | 'end' }) {
+  const toward = side === 'end' ? 'to left' : 'to right';
+  return (
+    <div
+      aria-hidden="true"
+      data-cue={side}
+      className={`pointer-events-none absolute inset-y-0 z-20 w-8 ${side === 'end' ? 'end-0' : 'start-0'}`}
+      style={{ background: `linear-gradient(${toward}, var(--ap-surface), transparent)` }}
+    />
+  );
+}
 
 /** Timeline of tasks. One row per task, one column per day, horizontal scroll on phones. */
-export function Gantt({ tasks, dayWidth = 24, labels: labelsProp, onSelectTask }: GanttProps) {
+export function Gantt({ tasks, labels: labelsProp, onSelectTask, onChangeTask }: GanttProps) {
   const t = useDataT();
   const labels = labelsProp ?? { title: t('Data.Gantt.Title'), empty: t('Data.Gantt.Empty') };
-  const range = useMemo(() => ganttRange(tasks), [tasks]);
-  const bars = useMemo(() => (range ? ganttBars(tasks, range.start) : []), [tasks, range]);
+  const [dayPx, setDayPx] = useState<number>(() =>
+    pxPerDay(parseGanttZoom(new URLSearchParams(window.location.search).get('zoom'))),
+  );
+  // Width of the scroller (label column included). Zero until measured, which reads as narrow.
+  const [viewport, setViewport] = useState(0);
+  const [cue, setCue] = useState<Cue>({ start: false, end: false });
+  const [drag, setDrag] = useState<Drag | null>(null);
+  const narrow = viewport < GANTT_NARROW_PX;
+  const labelW = narrow ? 0 : LABEL_W;
+  const visibleWidth = Math.max(0, viewport - labelW);
+  // The scroller is in state too, so the listeners below attach when it mounts (it is absent with no tasks).
+  const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const attachScroller = useCallback((el: HTMLDivElement | null) => {
+    scrollRef.current = el;
+    setScroller(el);
+  }, []);
+  const pan = useRef<Pan | null>(null);
+  const pendingScroll = useRef<number | null>(null);
+  const shown = useMemo(
+    () => (drag ? tasks.map((task) => (task.id === drag.id ? drag.task : task)) : tasks),
+    [tasks, drag],
+  );
+  const range = useMemo(() => ganttRange(shown), [shown]);
+  const days = range?.days ?? 0;
+  const fit = fitDayPx(visibleWidth, days);
+  const dayWidth = clampDayPx(dayPx, fit);
+  const zoom = zoomForPx(dayWidth);
+  // Event handlers attached once read the latest values from here.
+  const live = useRef({ dayWidth, fit, days, labelW });
+  live.current = { dayWidth, fit, days, labelW };
+  const bars = useMemo(() => (range ? ganttBars(shown, range.start) : []), [shown, range]);
+  // Keep labels at least 100 px apart: weekly ticks at month zoom would collide.
+  const tickStep = dayWidth * 7 < 100 ? 28 : 7;
+  const ticks = useMemo(
+    () => (range ? ganttTicks(range, dayWidth, tickStep) : []),
+    [range, dayWidth, tickStep],
+  );
+  const today = range ? todayIndex(range, new Date()) : -1;
+
+  // Zooms to `next` (clamped), keeping the day under `anchorX` in place once the DOM has grown.
+  // It reads only refs and state setters, so it is stable and safe to use in the listeners.
+  const zoomTo = useCallback((next: number, anchorX: number) => {
+    const { dayWidth: from, fit: minimum, days: count, labelW: label } = live.current;
+    const target = clampDayPx(next, minimum);
+    const el = scrollRef.current;
+    if (el && from > 0 && count > 0) {
+      pendingScroll.current = anchoredScrollLeft(el.scrollLeft, anchorX, label, from, target);
+    }
+    setDayPx(target);
+    writeZoomToUrl(zoomForPx(target));
+  }, []);
+
+  // The middle of the visible chart, the anchor for buttons and presets.
+  const centre = () => (scrollRef.current?.clientWidth ?? 0) / 2;
+
+  const zoomToPreset = (level: GanttZoom) => zoomTo(pxPerDay(level), centre());
+
+  // Once the wider or narrower columns are in the DOM, restore the scroll that keeps the anchor fixed.
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (el && pendingScroll.current !== null) {
+      el.scrollLeft = pendingScroll.current;
+      pendingScroll.current = null;
+    }
+  });
+
+  // The fit width follows the window and the chart's own size.
+  useEffect(() => {
+    if (!scroller) return;
+    const measure = () => {
+      setViewport(scroller.clientWidth);
+      setCue(readCue(scroller));
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(scroller);
+    return () => observer.disconnect();
+  }, [scroller]);
+
+  // Wheel zooms around the pointer. Ctrl plus wheel steps through the presets. Horizontal
+  // swipes and Shift plus wheel keep their normal scrolling. Attached natively so preventDefault works.
+  useEffect(() => {
+    const el = scroller;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (e.shiftKey || e.deltaY === 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const anchorX = e.clientX - el.getBoundingClientRect().left;
+      if (e.ctrlKey) {
+        const i = GANTT_ZOOMS.indexOf(zoomForPx(live.current.dayWidth));
+        // Wheel up zooms in, which means a more detailed level (lower index).
+        const j = Math.min(GANTT_ZOOMS.length - 1, Math.max(0, i + (e.deltaY < 0 ? -1 : 1)));
+        const next = GANTT_ZOOMS[j];
+        if (next && j !== i) zoomTo(pxPerDay(next), anchorX);
+        return;
+      }
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1;
+      zoomTo(live.current.dayWidth * Math.exp(-e.deltaY * unit * WHEEL_ZOOM), anchorX);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    // Two fingers zoom around their midpoint; one finger keeps the browser's own scrolling.
+    let pinch: { distance: number; width: number } | null = null;
+    const spread = (a: Touch, b: Touch) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    const onTouchStart = (e: TouchEvent) => {
+      const [a, b] = Array.from(e.touches);
+      pinch = a && b ? { distance: spread(a, b), width: live.current.dayWidth } : null;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const [a, b] = Array.from(e.touches);
+      if (!pinch?.distance || !a || !b) return;
+      e.preventDefault();
+      const middle = (a.clientX + b.clientX) / 2;
+      zoomTo(
+        (pinch.width * spread(a, b)) / pinch.distance,
+        middle - el.getBoundingClientRect().left,
+      );
+    };
+    const onTouchEnd = () => {
+      pinch = null;
+    };
+    el.addEventListener('touchstart', onTouchStart, { passive: true });
+    el.addEventListener('touchmove', onTouchMove, { passive: false });
+    el.addEventListener('touchend', onTouchEnd, { passive: true });
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      el.removeEventListener('touchstart', onTouchStart);
+      el.removeEventListener('touchmove', onTouchMove);
+      el.removeEventListener('touchend', onTouchEnd);
+    };
+  }, [scroller, zoomTo]);
+
   if (!range) {
     return <p className="text-sm text-muted">{labels.empty}</p>;
   }
   const width = range.days * dayWidth;
+  const barDates = (id: string) => {
+    const task = shown.find((item) => item.id === id);
+    return task ? `${task.start} / ${task.end ?? task.start}` : '';
+  };
+  const barLabel = (bar: { id: string; title: string; progress: number }) =>
+    `${bar.title}, ${barDates(bar.id)}, ${Math.round(bar.progress * 100)}%`;
+  const atMax = dayWidth >= GANTT_MAX_DAY_PX;
+  const atFit = dayWidth <= fit;
+
+  const startDrag = (e: ReactPointerEvent<HTMLElement>, id: string, mode: Drag['mode']) => {
+    const base = tasks.find((task) => task.id === id);
+    if (!base || !onChangeTask) return;
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDrag({ id, mode, x0: e.clientX, base, task: base });
+  };
+
+  const moveDrag = (e: ReactPointerEvent<HTMLElement>) => {
+    if (!drag) return;
+    const days = Math.round((e.clientX - drag.x0) / dayWidth);
+    const task =
+      drag.mode === 'move' ? moveBar(drag.base, days) : resizeBar(drag.base, drag.mode, days);
+    if (task !== drag.task) setDrag({ ...drag, task });
+  };
+
+  const endDrag = () => {
+    if (!drag) return;
+    if (drag.task !== drag.base) onChangeTask?.(drag.task);
+    setDrag(null);
+  };
+
+  // Middle button always pans. The left button pans only from empty space, so bars and buttons keep their clicks.
+  const onPanStart = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    const middle = e.button === 1;
+    const target = e.target as Element;
+    if (!middle && (e.button !== 0 || target.closest('button, [role="button"], a'))) return;
+    if (middle) e.preventDefault();
+    const el = e.currentTarget;
+    pan.current = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      left: el.scrollLeft,
+      top: el.scrollTop,
+      active: false,
+    };
+  };
+
+  const onPanMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const current = pan.current;
+    if (!current || e.pointerId !== current.id) return;
+    const dx = e.clientX - current.x;
+    const dy = e.clientY - current.y;
+    if (!current.active) {
+      if (Math.abs(dx) + Math.abs(dy) <= 4) return;
+      current.active = true;
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Capture is best effort: the pan still follows the pointer while it stays over the chart.
+      }
+    }
+    e.currentTarget.scrollLeft = current.left - dx;
+    e.currentTarget.scrollTop = current.top - dy;
+  };
+
+  const onPanEnd = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!pan.current || e.pointerId !== pan.current.id) return;
+    pan.current = null;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  };
+
+  const onBarKey = (e: KeyboardEvent<HTMLElement>, id: string) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const base = tasks.find((task) => task.id === id);
+    if (!base || !onChangeTask) return;
+    const days = e.key === 'ArrowRight' ? 1 : -1;
+    const task = e.shiftKey ? resizeBar(base, 'end', days) : moveBar(base, days);
+    e.preventDefault();
+    if (task !== base) onChangeTask(task);
+  };
+
+  const zoomButton = (label: string, Icon: LucideIcon, onClick: () => void, disabled: boolean) => (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="flex items-center rounded-apds border border-line p-1 text-muted hover:text-fg disabled:opacity-40"
+    >
+      <Icon className="size-4" aria-hidden="true" />
+    </button>
+  );
+
   return (
-    <section aria-label={labels.title} className="text-fg">
-      <div className="overflow-x-auto rounded-apds border border-line bg-panel">
-        <div className="relative" style={{ width: LABEL_W + width, minWidth: '100%' }}>
-          {bars.map((b) => (
-            <div
-              key={b.id}
-              className="flex items-center border-b border-line"
-              style={{ height: ROW }}
-            >
+    <section aria-label={labels.title} className="flex flex-col gap-2 text-fg">
+      <div className="flex flex-wrap items-center gap-1 self-end">
+        {zoomButton(
+          t('Data.Gantt.Zoom.Out'),
+          ZoomOut,
+          () => zoomTo(dayWidth / BUTTON_ZOOM, centre()),
+          atFit,
+        )}
+        {zoomButton(
+          t('Data.Gantt.Zoom.In'),
+          ZoomIn,
+          () => zoomTo(dayWidth * BUTTON_ZOOM, centre()),
+          atMax,
+        )}
+        {zoomButton(t('Data.Gantt.Zoom.Fit'), Maximize2, () => zoomTo(fit, 0), fit === 0 || atFit)}
+        <div role="group" aria-label={t('Data.Gantt.Zoom.Label')} className="flex gap-1">
+          {GANTT_ZOOMS.map((level) => {
+            const Icon = ZOOM_ICON[level];
+            const active = level === zoom;
+            return (
               <button
+                key={level}
                 type="button"
-                onClick={() => onSelectTask?.(b.id)}
-                className="sticky left-0 z-10 flex h-full shrink-0 items-center truncate bg-panel px-2 text-start text-sm hover:underline"
-                style={{ width: LABEL_W }}
+                aria-pressed={active}
+                onClick={() => zoomToPreset(level)}
+                className={`flex items-center gap-1 rounded-apds border border-line px-2 py-1 text-xs ${
+                  active ? 'bg-acc/20 text-fg' : 'text-muted hover:text-fg'
+                }`}
               >
-                {b.title}
+                <Icon className="size-4" aria-hidden="true" />
+                {t(ZOOM_LABEL[level])}
               </button>
-              <div className="relative h-full" style={{ width }}>
+            );
+          })}
+        </div>
+      </div>
+      <div className="relative">
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer pan only; the bars are the keyboard-operable part */}
+        <div
+          ref={attachScroller}
+          onScroll={(e) => setCue(readCue(e.currentTarget))}
+          onPointerDown={onPanStart}
+          onPointerMove={onPanMove}
+          onPointerUp={onPanEnd}
+          onPointerCancel={onPanEnd}
+          onMouseDown={(e) => {
+            // Stops the Windows auto-scroll cursor from appearing on a middle click.
+            if (e.button === 1) e.preventDefault();
+          }}
+          className="overflow-x-auto rounded-apds border border-line bg-panel"
+        >
+          <div className="relative" style={{ width: labelW + width, minWidth: '100%' }}>
+            <div className="flex border-b border-line" style={{ height: ROW }} aria-hidden="true">
+              {narrow ? null : (
                 <div
-                  className={`absolute top-2 h-5 overflow-hidden rounded-apds ${fill[b.tone]} opacity-80`}
-                  style={{ left: b.offset * dayWidth, width: b.span * dayWidth - 2 }}
-                  role="img"
-                  aria-label={`${b.title} ${Math.round(b.progress * 100)}%`}
-                >
-                  <div className="h-full bg-fg/30" style={{ width: `${b.progress * 100}%` }} />
-                </div>
+                  className="sticky left-0 z-10 h-full shrink-0 bg-panel"
+                  style={{ width: LABEL_W }}
+                />
+              )}
+              <div className="relative h-full text-xs text-muted" style={{ width }}>
+                {ticks.map((tick) => (
+                  <span
+                    key={tick.label}
+                    className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap border-s border-line ps-1"
+                    style={{ left: tick.offset }}
+                  >
+                    {tick.label}
+                  </span>
+                ))}
               </div>
             </div>
-          ))}
+            {bars.map((b) => (
+              <div
+                key={b.id}
+                className={`flex border-b border-line ${narrow ? 'flex-col' : 'items-center'}`}
+                style={{ height: narrow ? NARROW_ROW : ROW }}
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectTask?.(b.id)}
+                  className={
+                    narrow
+                      ? 'sticky left-0 z-10 block shrink-0 truncate bg-panel px-2 text-start text-sm leading-5 hover:underline'
+                      : 'sticky left-0 z-10 flex h-full shrink-0 items-center truncate bg-panel px-2 text-start text-sm hover:underline'
+                  }
+                  style={{
+                    width: narrow ? viewport : LABEL_W,
+                    height: narrow ? NARROW_TITLE : undefined,
+                    // Inline, because the touch rule (unlayered, min-height 44 px on buttons) beats min-h-0.
+                    minHeight: narrow ? 0 : undefined,
+                  }}
+                >
+                  {b.title}
+                </button>
+                <div
+                  className={narrow ? 'relative min-h-0 flex-1' : 'relative h-full'}
+                  style={{ width }}
+                >
+                  <div
+                    className={`group absolute ${narrow ? 'top-0.5' : 'top-2'} h-5`}
+                    style={{ left: b.offset * dayWidth, width: b.span * dayWidth - 2 }}
+                  >
+                    <button
+                      type="button"
+                      aria-label={barLabel(b)}
+                      aria-describedby={`gantt-tip-${b.id}`}
+                      aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"
+                      title={onChangeTask ? t('Data.Gantt.Keys') : undefined}
+                      onClick={() => onSelectTask?.(b.id)}
+                      onPointerDown={(e) => startDrag(e, b.id, 'move')}
+                      onPointerMove={moveDrag}
+                      onPointerUp={endDrag}
+                      onPointerCancel={endDrag}
+                      onKeyDown={(e) => onBarKey(e, b.id)}
+                      style={{ minHeight: 0 }}
+                      className={`block h-full w-full overflow-hidden rounded-apds ${fill[b.tone]} opacity-80 ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
+                    >
+                      <div className="h-full bg-fg/30" style={{ width: `${b.progress * 100}%` }} />
+                      {onChangeTask ? (
+                        <>
+                          <div
+                            aria-hidden="true"
+                            onPointerDown={(e) => startDrag(e, b.id, 'start')}
+                            className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize"
+                          />
+                          <div
+                            aria-hidden="true"
+                            onPointerDown={(e) => startDrag(e, b.id, 'end')}
+                            className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize"
+                          />
+                        </>
+                      ) : null}
+                    </button>
+                    <span
+                      id={`gantt-tip-${b.id}`}
+                      role="tooltip"
+                      className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-apds border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
+                    >
+                      <span className="block font-medium">{b.title}</span>
+                      <span className="block text-muted">{barDates(b.id)}</span>
+                      <span className="block text-muted">{`${Math.round(b.progress * 100)}%`}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+            {today >= 0 && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 bottom-0 bg-acc/10"
+                style={{ left: labelW + today * dayWidth, width: dayWidth }}
+              />
+            )}
+            {today >= 0 && (
+              <div
+                role="img"
+                aria-label={t('Data.Gantt.Today.Label')}
+                className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-bad"
+                style={{ left: labelW + today * dayWidth }}
+              />
+            )}
+          </div>
         </div>
+        {cue.start && <Fade side="start" />}
+        {cue.end && <Fade side="end" />}
       </div>
     </section>
   );

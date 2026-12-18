@@ -44,11 +44,30 @@ export {
   type SectionSpec,
 } from './fields';
 export { Gantt, type GanttLabels, type GanttProps } from './Gantt';
-export { type GanttBar, type GanttTask, ganttBars, ganttRange } from './gantt-model';
+export {
+  type BarEdge,
+  type GanttBar,
+  type GanttTask,
+  ganttBars,
+  ganttRange,
+  moveBar,
+  resizeBar,
+} from './gantt-model';
+export { Hierarchy, type HierarchyProps, type HierarchyRow } from './Hierarchy';
+export * from './hierarchy-model';
 export { FieldControl, Inspector, type InspectorProps } from './Inspector';
 export { Kanban, type KanbanColumn, type KanbanProps } from './Kanban';
 export { MindMap, type MindMapLabels, type MindMapProps } from './MindMap';
 export { layoutMindMap, type MindNode, type MindPlaced } from './mindmap-model';
+export { Queue, type QueueProps, type QueueState } from './Queue';
+export {
+  cancelQueueItem,
+  moveQueueItem,
+  partitionQueue,
+  type QueueItem,
+  type QueuePartition,
+  type QueueStatus,
+} from './queue-model';
 export { SheetTable } from './SheetTable';
 export { Tree, type TreeProps } from './Tree';
 export * from './table-model';

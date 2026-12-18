@@ -15,6 +15,15 @@
  */
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { DisplayLayerApplier } from './applyLayers';
+import { useT } from './catalog';
+import { DisplayLayerBar } from './DisplayLayerBar';
+import {
+  type DisplayLayers,
+  effectiveAo,
+  toggleLayer as flipLayer,
+  type LayerKey,
+} from './displayLayers';
 import { Effects, needsComposer } from './Effects';
 import { EnvCtx, type SceneEnv, useSceneEnv } from './env';
 import { useInView, useQuality, useReducedMotion, useSceneTokens } from './hooks';
@@ -24,6 +33,7 @@ import type { QualityTier } from './quality';
 import { ADVISOR_START, advise } from './qualityPrefs';
 import { applyAutoDowngrade, useQualityState } from './qualityStore';
 import { StatsOverlay, StatsProbe, useStatsState } from './stats';
+import { useDisplayLayers } from './useDisplayLayers';
 
 export type { SceneEnv };
 export { useSceneEnv };
@@ -84,6 +94,11 @@ export interface SceneProps {
   style?: React.CSSProperties;
   /** Use the built-in <Lighting> rig. */
   lights?: boolean;
+  /** Show the 3D display layer buttons (textures, X-ray, wireframe, scene, lights, shadows, AO). */
+  displayLayers?: boolean;
+  /** Controlled display layers. Without it the scene keeps its own state. */
+  layers?: DisplayLayers;
+  onLayersChange?: (next: DisplayLayers) => void;
 }
 
 /**
@@ -101,15 +116,25 @@ export function Scene({
   className,
   style,
   lights = true,
+  displayLayers = false,
+  layers,
+  onLayersChange,
 }: SceneProps) {
   const host = useRef<HTMLDivElement>(null);
   const tokens = useSceneTokens();
   const quality = useQuality(qualitySetting);
+  const [ownLayers, , setOwnLayers] = useDisplayLayers();
+  const layerState = layers ?? ownLayers;
+  const setLayerState = onLayersChange ?? setOwnLayers;
+  const toggleLayerKey = (key: LayerKey) => setLayerState(flipLayer(layerState, key));
+  // AO is a post pass: the quality tier decides whether the chain exists, the layer decides whether it draws.
+  const effQuality = { ...quality, ao: effectiveAo(layerState, quality.ao) };
   const { prefs } = useQualityState();
   const reducedMotion = useReducedMotion();
   const inView = useInView(host);
   const [generation, setGeneration] = useState(0);
   const [lost, setLost] = useState(false);
+  const t = useT();
   const [perf, setPerf] = useStatsState();
 
   const onCreated = useCallback(({ gl }: { gl: { domElement: HTMLCanvasElement } }) => {
@@ -129,7 +154,7 @@ export function Scene({
 
   const active = inView && !lost;
   const env: SceneEnv = { tokens, quality, reducedMotion, active };
-  const post = !transparent && needsComposer(quality);
+  const post = !transparent && needsComposer(effQuality);
   const auto = qualitySetting === 'auto';
   // An explicit preset is the player's choice: the advisor only steps in while the preset is Auto.
   const advisor = auto && prefs.preset === 'auto';
@@ -160,13 +185,31 @@ export function Scene({
           {!transparent && <color attach="background" args={[tokens.bg]} />}
           {lights && <Lighting />}
           {children}
+          <DisplayLayerApplier layers={layerState} shadowsAllowed={quality.shadows} />
           <ShadowSync enabled={quality.shadows} />
-          {post && <Effects quality={quality} exposure={tokens.dark ? 1 : 0.9} />}
+          {post && <Effects quality={effQuality} exposure={tokens.dark ? 1 : 0.9} />}
           {advisor && <FpsAdvisor tier={quality.tier} active={active} />}
           {stats && <StatsProbe onStats={setPerf} />}
         </EnvCtx.Provider>
       </Canvas>
       {stats && <StatsOverlay stats={perf} />}
+      {displayLayers && (
+        <div
+          style={{
+            position: 'absolute',
+            right: 8,
+            bottom: 8,
+            zIndex: 2,
+            maxWidth: 'calc(100% - 16px)',
+          }}
+        >
+          <DisplayLayerBar
+            layers={layerState}
+            onToggle={toggleLayerKey}
+            unavailable={{ ao: !quality.ao, shadows: !quality.shadows }}
+          />
+        </div>
+      )}
       {auto && <QualityToast />}
       {lost && (
         <div
@@ -180,7 +223,7 @@ export function Scene({
             font: '13px system-ui, sans-serif',
           }}
         >
-          Restoring the 3D view
+          {t('Three.Scene.Restoring.Loading')}
         </div>
       )}
     </div>

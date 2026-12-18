@@ -12,6 +12,7 @@
  */
 import { RotateCcw } from 'lucide-react';
 import { useId } from 'react';
+import { type ChartsMsgKey, useT } from './catalog';
 import {
   DEFAULT_PREFS,
   FPS_CAPS,
@@ -19,10 +20,17 @@ import {
   type GfxSettings,
   isDefaultPrefs,
   type Preset,
+  type Probe,
   RESOLUTIONS,
   resolveQuality,
   type Tier,
 } from './quality';
+
+const TIER_KEY: Record<Tier, ChartsMsgKey> = {
+  low: 'Charts.Graphics.Preset.Low.Label',
+  medium: 'Charts.Graphics.Preset.Medium.Label',
+  high: 'Charts.Graphics.Preset.High.Label',
+};
 
 function Segmented<T extends string | number | boolean>({
   label,
@@ -49,7 +57,6 @@ function Segmented<T extends string | number | boolean>({
         {options.map((o) => {
           const on = o.value === value;
           return (
-            // biome-ignore lint/a11y/useSemanticElements: styled segmented radio
             <button
               key={String(o.value)}
               type="button"
@@ -89,69 +96,82 @@ export function GraphicsQuality({
 }: {
   prefs: GfxPrefs;
   onChange: (p: GfxPrefs) => void;
-  probed: { tier: Tier; reason: string };
+  probed: Probe;
   variant?: 'full' | 'simple';
 }) {
+  const t = useT();
   const r = resolveQuality(prefs, probed);
   const set = <K extends keyof GfxSettings>(k: K, v: 'auto' | GfxSettings[K]) =>
     onChange({ ...prefs, overrides: { ...prefs.overrides, [k]: v } });
+  const auto = t('Charts.Graphics.Auto.Label');
   const toggles: Array<{ key: 'antialias' | 'shadows' | 'effects'; label: string }> = [
-    { key: 'antialias', label: 'Smooth edges' },
-    { key: 'shadows', label: 'Shadows' },
-    { key: 'effects', label: 'Effects' },
+    { key: 'antialias', label: t('Charts.Graphics.Edges.Label') },
+    { key: 'shadows', label: t('Charts.Graphics.Shadows.Label') },
+    { key: 'effects', label: t('Charts.Graphics.Effects.Label') },
   ];
+  const tierName = t(TIER_KEY[probed.tier]);
   return (
     <section
-      aria-label="Graphics quality"
+      aria-label={t('Charts.Graphics.Panel.Label')}
       className="flex flex-col gap-3 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
     >
       <Segmented<Preset>
-        label="Quality"
+        label={t('Charts.Graphics.Quality.Label')}
         value={prefs.preset}
         options={[
-          { value: 'auto', label: `Auto (${probed.tier})` },
-          { value: 'low', label: 'Low' },
-          { value: 'medium', label: 'Medium' },
-          { value: 'high', label: 'High' },
+          { value: 'auto', label: t('Charts.Graphics.Preset.Auto.Label', { tier: tierName }) },
+          { value: 'low', label: t('Charts.Graphics.Preset.Low.Label') },
+          { value: 'medium', label: t('Charts.Graphics.Preset.Medium.Label') },
+          { value: 'high', label: t('Charts.Graphics.Preset.High.Label') },
         ]}
         onChange={(preset) => onChange({ ...prefs, preset })}
       />
       <p role="status" className="m-0 text-xs text-[var(--ap-text-muted)]">
-        {r.reason}, {r.settings.antialias ? 'smooth edges' : 'no smoothing'},{' '}
-        {r.settings.shadows ? 'shadows on' : 'shadows off'}
-        {r.overridden.length > 0 && `, ${r.overridden.length} custom`}
+        {t('Charts.Graphics.Status.Line', {
+          reason: r.reasonKey ? t(r.reasonKey) : r.reason,
+          edges: r.settings.antialias
+            ? t('Charts.Graphics.Edges.Smooth')
+            : t('Charts.Graphics.Edges.Raw'),
+          shadows: r.settings.shadows
+            ? t('Charts.Graphics.Shadows.On')
+            : t('Charts.Graphics.Shadows.Off'),
+          count: r.overridden.length,
+        })}
       </p>
       {variant === 'full' && (
         <>
           <Segmented<'auto' | number>
-            label="Resolution"
+            label={t('Charts.Graphics.Resolution.Label')}
             value={prefs.overrides.resolution}
             options={[
-              autoOpt<number>('Auto'),
+              autoOpt<number>(auto),
               ...RESOLUTIONS.map((v) => ({ value: v, label: `${v}x` })),
             ]}
             onChange={(v) => set('resolution', v)}
           />
           <Segmented<'auto' | number>
-            label="Frame cap"
+            label={t('Charts.Graphics.FrameCap.Label')}
             value={prefs.overrides.fpsCap}
             options={[
-              autoOpt<number>('Auto'),
-              ...FPS_CAPS.map((v) => ({ value: v, label: v === 0 ? 'None' : String(v) })),
+              autoOpt<number>(auto),
+              ...FPS_CAPS.map((v) => ({
+                value: v,
+                label: v === 0 ? t('Charts.Graphics.FrameCap.None') : String(v),
+              })),
             ]}
             onChange={(v) => set('fpsCap', v)}
           />
-          {toggles.map((t) => (
+          {toggles.map((tg) => (
             <Segmented<'auto' | boolean>
-              key={t.key}
-              label={t.label}
-              value={prefs.overrides[t.key]}
+              key={tg.key}
+              label={tg.label}
+              value={prefs.overrides[tg.key]}
               options={[
-                autoOpt<boolean>('Auto'),
-                { value: true, label: 'On' },
-                { value: false, label: 'Off' },
+                autoOpt<boolean>(auto),
+                { value: true, label: t('Charts.Graphics.On.Label') },
+                { value: false, label: t('Charts.Graphics.Off.Label') },
               ]}
-              onChange={(v) => set(t.key, v)}
+              onChange={(v) => set(tg.key, v)}
             />
           ))}
         </>
@@ -163,7 +183,7 @@ export function GraphicsQuality({
         className="apc-focus inline-flex items-center gap-1.5 self-start rounded px-2 py-1 text-xs text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40"
       >
         <RotateCcw size={12} aria-hidden="true" />
-        Reset
+        {t('Charts.Graphics.Reset.Action')}
       </button>
     </section>
   );

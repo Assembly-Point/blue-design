@@ -10,6 +10,7 @@
       "!.wrangler",
       "!site",
       "!docs",
+      "!handoffs",
       "!apps/*/index.html",
       "!worker/migrations/meta",
       "!playwright-report",

@@ -12,17 +12,29 @@
 import { Button } from '@apds/ui';
 import { ChevronRight, ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
-import { type RoadmapItem, type RoadmapStatus, useRoadmap } from './data';
+import { usePagesT } from './catalog.pages';
+import { type RoadmapItem, type RoadmapStatus, roadmapTitle, useRoadmap } from './data';
+import { useSiteT } from './i18n';
+import { useLang } from './useLang';
 
 /** A task. A leaf has a status; a parent is the sum of its children. Lives in site/roadmap.json as `c`. */
 interface Task {
   t: string;
+  fr?: string;
   s?: RoadmapStatus;
   c?: Task[];
 }
 type Item = RoadmapItem & { c?: Task[] };
 
 const GROUPS = ['Systems', 'App shell'];
+/** Display names of GROUPS: the group ids stay as data, only the heading is translated. */
+const GROUP_TITLE: Record<
+  string,
+  'Site.Systems.Group.Systems.Title' | 'Site.Systems.Group.Shell.Title'
+> = {
+  Systems: 'Site.Systems.Group.Systems.Title',
+  'App shell': 'Site.Systems.Group.Shell.Title',
+};
 const COLOR = {
   done: 'text-ok',
   doing: 'text-acc',
@@ -97,6 +109,8 @@ function Row({
   toggle: (id: string) => void;
 }) {
   const n = count(task, fallback);
+  const lang = useLang();
+  const title = roadmapTitle(task, lang);
   const pad = { paddingLeft: `${depth * 1.25}rem` };
   if (!task.c?.length) {
     const s = task.s ?? fallback;
@@ -107,7 +121,7 @@ function Row({
       >
         <span className="w-4 shrink-0" />
         <span className={`mt-px w-14 shrink-0 text-xs ${COLOR[s]}`}>{s}</span>
-        <span className="min-w-0 flex-1">{task.t}</span>
+        <span className="min-w-0 flex-1">{title}</span>
       </li>
     );
   }
@@ -126,10 +140,10 @@ function Row({
           className={`size-4 shrink-0 transition-transform ${isOpen ? 'rotate-90' : ''}`}
         />
         <span className={`min-w-0 flex-1 basis-48 ${depth === 0 ? 'font-medium' : 'text-sm'}`}>
-          {task.t}
+          {title}
         </span>
         <span className="flex basis-full items-center gap-2.5 pl-[1.625rem] sm:basis-64 sm:pl-0">
-          <Bar n={n} label={task.t} />
+          <Bar n={n} label={title} />
           <span className="w-9 shrink-0 text-right text-xs tabular-nums text-mute">{pct(n)}%</span>
           <span className="w-12 shrink-0 text-right text-xs tabular-nums text-mute">
             {n.done}/{n.total}
@@ -155,7 +169,7 @@ function Row({
   );
 }
 
-const asTask = (i: Item): Task => ({ t: i.t, s: i.s, c: i.c });
+const asTask = (i: Item): Task => ({ t: i.t, fr: i.fr, s: i.s, c: i.c });
 
 function initialOpen(): Set<string> {
   const v = new URLSearchParams(window.location.search).get('open');
@@ -163,6 +177,8 @@ function initialOpen(): Set<string> {
 }
 
 export function SystemsProgress() {
+  const t = usePagesT();
+  const site = useSiteT();
   const { data, isPending, isError } = useRoadmap();
   const [open, setOpen] = useState(initialOpen);
 
@@ -216,60 +232,67 @@ export function SystemsProgress() {
     return ids;
   };
 
-  if (isPending) return <p className="text-mute">Loading</p>;
-  if (isError || !data) return <p className="text-bad">Could not load the roadmap.</p>;
+  if (isPending) return <p className="text-mute">{site('Site.State.Loading')}</p>;
+  if (isError || !data) return <p className="text-bad">{t('Site.Systems.Load.Error')}</p>;
 
   return (
     <>
       <div className="mb-6 rounded-apds border border-line bg-panel p-4">
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-          <strong className="text-lg">Overall {pct(all)}%</strong>
+          <strong className="text-lg">{t('Site.Systems.Overall.Title', { pct: pct(all) })}</strong>
           <span className="text-sm text-mute">
-            {all.done} done, {all.doing} in progress, {all.total - all.done - all.doing} to do
+            {t('Site.Systems.Counts.Description', {
+              done: all.done,
+              doing: all.doing,
+              todo: all.total - all.done - all.doing,
+            })}
           </span>
         </div>
-        <Bar n={all} label="Overall progress" />
+        <Bar n={all} label={t('Site.Systems.Progress.Label')} />
         <div className="mt-3 flex flex-wrap gap-2">
           <Button
             icon={<ChevronsUpDown className="size-4" />}
             onClick={() => commit(new Set(parentIds()))}
           >
-            Expand all
+            {t('Site.Systems.ExpandAll.Action')}
           </Button>
           <Button icon={<ChevronsDownUp className="size-4" />} onClick={() => commit(new Set())}>
-            Collapse all
+            {t('Site.Systems.CollapseAll.Action')}
           </Button>
         </div>
       </div>
-      {groups.map(({ g, tops, total }) => (
-        <section key={g} className="mb-8">
-          <div className="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <h2 className="m-0 text-xl font-semibold">{g}</h2>
-            <span className="flex min-w-48 flex-1 basis-64 items-center gap-2.5">
-              <Bar n={total} label={`${g} progress`} />
-              <span className="w-9 shrink-0 text-right text-xs tabular-nums text-mute">
-                {pct(total)}%
+      {groups.map(({ g, tops, total }) => {
+        const title = t(GROUP_TITLE[g] ?? 'Site.Systems.Group.Systems.Title');
+        return (
+          <section key={g} className="mb-8">
+            <div className="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <h2 className="m-0 text-xl font-semibold">{title}</h2>
+              <span className="flex min-w-48 flex-1 basis-64 items-center gap-2.5">
+                <Bar n={total} label={t('Site.Systems.Group.Progress.Label', { group: title })} />
+                <span className="w-9 shrink-0 text-right text-xs tabular-nums text-mute">
+                  {pct(total)}%
+                </span>
+                <span className="w-12 shrink-0 text-right text-xs tabular-nums text-mute">
+                  {total.done}/{total.total}
+                </span>
               </span>
-              <span className="w-12 shrink-0 text-right text-xs tabular-nums text-mute">
-                {total.done}/{total.total}
-              </span>
-            </span>
-          </div>
-          <ul className="m-0 list-none p-0">
-            {tops.map(({ i, task }, k) => (
-              <Row
-                key={i.t}
-                task={{ ...task, s: statusOf(count(task, i.s), i.s) }}
-                id={`${g}.${k}`}
-                depth={0}
-                fallback={i.s}
-                open={open}
-                toggle={toggle}
-              />
-            ))}
-          </ul>
-        </section>
-      ))}
+            </div>
+            <ul className="m-0 list-none p-0">
+              {tops.map(({ i, task }, k) => (
+                <Row
+                  key={i.t}
+                  task={{ ...task, s: statusOf(count(task, i.s), i.s) }}
+                  id={`${g}.${k}`}
+                  depth={0}
+                  fallback={i.s}
+                  open={open}
+                  toggle={toggle}
+                />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </>
   );
 }

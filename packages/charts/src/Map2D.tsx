@@ -13,6 +13,7 @@
 // biome-ignore-all lint/a11y: SVG regions carry explicit roles, labels and keyboard handlers
 import { useMemo, useState } from 'react';
 import { ChartShell } from './ChartShell';
+import { useT } from './catalog';
 import { type MapRegion, projectRegions } from './map2dModel';
 import { heatColor } from './palette';
 
@@ -21,13 +22,11 @@ import { heatColor } from './palette';
  * Regions are focusable with the keyboard; hover or focus shows the name and value.
  * Pass the data in (no network). Shapes are plain [lon, lat] rings.
  */
-/** Table column titles. Apps pass translated labels (charts do not read the app language). */
+/** Table column titles. Optional: without them the catalog text in the page language is used. */
 export interface Map2DLabels {
   region: string;
   value: string;
 }
-
-export const MAP2D_LABELS_EN: Map2DLabels = { region: 'Region', value: 'Value' };
 
 export function Map2D({
   title,
@@ -35,7 +34,7 @@ export function Map2D({
   unit = '',
   width = 600,
   height = 400,
-  labels = MAP2D_LABELS_EN,
+  labels,
 }: {
   title: string;
   regions: MapRegion[];
@@ -44,6 +43,11 @@ export function Map2D({
   height?: number;
   labels?: Map2DLabels;
 }) {
+  const t = useT();
+  const columnLabels = labels ?? {
+    region: t('Charts.Map.Region.Label'),
+    value: t('Charts.Map.Value.Label'),
+  };
   const shapes = useMemo(() => projectRegions(regions, width, height), [regions, width, height]);
   const [hot, setHot] = useState<string | null>(null);
   const current = shapes.find((s) => s.id === hot);
@@ -53,8 +57,8 @@ export function Map2D({
       title={title}
       table={{
         columns: [
-          { key: 'name', label: labels.region },
-          { key: 'value', label: labels.value, numeric: true },
+          { key: 'name', label: columnLabels.region },
+          { key: 'value', label: columnLabels.value, numeric: true },
         ],
         rows: regions.map((r) => ({ name: r.name, value: `${r.value}${unit}` })),
       }}
@@ -75,7 +79,8 @@ export function Map2D({
               stroke={hot === s.id ? 'var(--ap-text)' : 'var(--ap-border)'}
               strokeWidth={hot === s.id ? 2 : 1}
               tabIndex={0}
-              aria-label={`${s.name}: ${s.value}${unit}`}
+              role="img"
+              aria-label={t('Charts.Map.Area.Label', { name: s.name, value: s.value, unit })}
               onPointerEnter={() => setHot(s.id)}
               onPointerLeave={() => setHot(null)}
               onFocus={() => setHot(s.id)}

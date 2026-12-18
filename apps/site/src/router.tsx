@@ -13,6 +13,7 @@ import { createRootRoute, createRoute, createRouter } from '@tanstack/react-rout
 import { AboutIndex, Brand, Credits, Licenses } from './About';
 import { AppearanceSettingsPage } from './AppearanceSettings';
 import { Audio } from './Audio';
+import { Automations } from './Automations';
 import { Blog } from './Blog';
 import { BlogPostPage } from './BlogPost';
 import { Comparisons } from './Comparisons';
@@ -21,12 +22,14 @@ import { Docs, Wiki } from './Docs';
 import { TopicPage } from './DocTopicPage';
 import { demoRoutes } from './demo/routes';
 import { ALL_TOPICS, topicPath } from './docTopics';
+import { History } from './History';
 import { LabsSettingsPage } from './LabsSettings';
+import { Landing } from './Landing';
 import { Layout } from './Layout';
-import { Magic } from './Magic';
 import { Microphone } from './Microphone';
 import { NotFound } from './NotFound';
-import { OnboardingSettingsPage } from './Onboarding';
+import { OnboardingPage, OnboardingSettingsPage } from './Onboarding';
+import { ParticlesPage } from './Particles';
 import { Components, Elements } from './pages';
 import { Roadmap } from './Roadmap';
 import { SectionPage } from './SectionPage';
@@ -42,10 +45,10 @@ const page = (path: string, component: () => React.JSX.Element) =>
   createRoute({ getParentRoute: () => rootRoute, path, component });
 
 const routeTree = rootRoute.addChildren([
-  page('/', Elements),
+  page('/', Landing),
   page('/elements', Elements),
   page('/components', Components),
-  page('/magic', Magic),
+  page('/particles', ParticlesPage),
   page('/audio', Audio),
   page('/audio/microphone', Microphone),
   page('/roadmap', Roadmap),
@@ -53,6 +56,8 @@ const routeTree = rootRoute.addChildren([
   page('/tests', Tests),
   page('/urls', Urls),
   page('/comparisons', Comparisons),
+  page('/history', History),
+  page('/automations', Automations),
   page('/about', AboutIndex),
   page('/about/credits', Credits),
   page('/about/brand', Brand),
@@ -61,6 +66,9 @@ const routeTree = rootRoute.addChildren([
   page('/settings/audio', () => <AudioSettingsPage />),
   page('/settings/experimental', LabsSettingsPage),
   page('/about/developer', DeveloperToolsPage),
+  page('/onboarding', () => <OnboardingPage step={0} />),
+  page('/onboarding/theme', () => <OnboardingPage step={1} />),
+  page('/onboarding/tour', () => <OnboardingPage step={2} />),
   page('/settings/onboarding', () => <OnboardingSettingsPage />),
   page('/wiki', Wiki),
   page('/docs', Docs),

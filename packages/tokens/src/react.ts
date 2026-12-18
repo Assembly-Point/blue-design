@@ -12,6 +12,7 @@
 import { localAdapter } from '@apds/core/storage';
 import { useCallback, useSyncExternalStore } from 'react';
 import { type BlueFilter, filterOpacity } from './blueFilter';
+import { applyCustomStyle } from './customColors';
 import { createThemeStore, type Mode, resolveMode, type Store, type ThemeState } from './theme';
 import { installTimescale } from './timescale';
 import { createUnitsStore, type UnitsState } from './units';
@@ -25,6 +26,12 @@ export const themeStore: Store<ThemeState> = createThemeStore(
 );
 export const unitsStore: Store<UnitsState> = createUnitsStore(storage);
 if (browser) installTimescale();
+if (browser) {
+  // Custom colours go into a <style> element, written before React renders so the page never shows a stale set.
+  const syncCustom = () => applyCustomStyle(document, themeStore.get().custom);
+  syncCustom();
+  themeStore.subscribe(syncCustom);
+}
 
 function useStore<T>(store: Store<T>): T {
   return useSyncExternalStore(store.subscribe, store.get, store.get);

@@ -16,6 +16,7 @@ import { Info, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Canvas } from './Canvas';
 import { ContextMenu, type MenuState } from './ContextMenu';
+import { type MsgKey, useT } from './catalog';
 import { downloadHtml } from './export';
 import { Inspector } from './Inspector';
 import { Layers } from './Layers';
@@ -30,23 +31,35 @@ import { tokenVars } from './tokens';
 /** Fills the body and gives the panes a height to scroll in. */
 const SPLIT = 'h-full md:[grid-template-rows:minmax(0,1fr)]';
 
-export const SHORTCUTS: [string, string][] = [
-  ['Ctrl+Z', 'Undo'],
-  ['Ctrl+Shift+Z or Ctrl+Y', 'Redo'],
-  ['Delete or Backspace', 'Delete selection'],
-  ['Ctrl+D', 'Duplicate'],
-  ['Ctrl+C, Ctrl+X, Ctrl+V', 'Copy, cut and paste'],
-  ['Ctrl+G', 'Wrap in a stack'],
-  ['Ctrl+A', 'Select the first layer'],
-  ['Tab, Shift+Tab', 'Select next or previous layer'],
-  ['Arrow keys', 'Nudge 1px (Shift: 8px)'],
-  ['[ and ]', 'Send backward, bring forward'],
-  ['Escape', 'Deselect'],
-  ['Ctrl+E', 'Export HTML'],
-  ['Ctrl+Shift+P', 'Open live preview'],
-  ['Right click', 'Context menu'],
-  ['?', 'This list'],
+export const SHORTCUTS: [string, MsgKey][] = [
+  ['Ctrl+Z', 'Builder.Shortcuts.Undo.Label'],
+  ['Ctrl+Shift+Z or Ctrl+Y', 'Builder.Shortcuts.Redo.Label'],
+  ['Delete or Backspace', 'Builder.Shortcuts.DeleteSelection.Label'],
+  ['Ctrl+D', 'Builder.Shortcuts.Duplicate.Label'],
+  ['Ctrl+C, Ctrl+X, Ctrl+V', 'Builder.Shortcuts.CopyPaste.Label'],
+  ['Ctrl+G', 'Builder.Shortcuts.WrapStack.Label'],
+  ['Ctrl+A', 'Builder.Shortcuts.SelectFirst.Label'],
+  ['Tab, Shift+Tab', 'Builder.Shortcuts.SelectNext.Label'],
+  ['Arrow keys', 'Builder.Shortcuts.Nudge.Label'],
+  ['Ctrl+wheel or pinch', 'Builder.Shortcuts.Zoom.Label'],
+  ['Ctrl+= , Ctrl+- , Ctrl+0, Ctrl+1', 'Builder.Shortcuts.ZoomKeys.Label'],
+  ['Space+drag or middle button', 'Builder.Shortcuts.Pan.Label'],
+  ['Drag a handle', 'Builder.Shortcuts.Resize.Label'],
+  ['[ and ]', 'Builder.Shortcuts.Order.Label'],
+  ['Escape', 'Builder.Shortcuts.Deselect.Label'],
+  ['Ctrl+E', 'Builder.Shortcuts.ExportHtml.Label'],
+  ['Ctrl+Shift+P', 'Builder.Shortcuts.Preview.Label'],
+  ['Right click', 'Builder.Shortcuts.ContextMenu.Label'],
+  ['?', 'Builder.Shortcuts.Help.Label'],
 ];
+
+/** Key names that are words, not key codes, so they follow the language. */
+const KEY_NAME: Record<string, MsgKey> = {
+  'Arrow keys': 'Builder.Shortcuts.Arrows.Keys',
+  'Right click': 'Builder.Shortcuts.RightClick.Keys',
+};
+const zoomEvent = (how: string) =>
+  window.dispatchEvent(new CustomEvent('ab-zoom', { detail: how }));
 
 const flat = (ns: BNode[]): BNode[] => ns.flatMap((n) => [n, ...flat(n.children)]);
 
@@ -64,6 +77,10 @@ function useShortcuts(onHelp: () => void) {
       else if (mod && k === 'y') st.redo();
       else if (mod && k === 'd' && sel) st.duplicate(sel);
       else if (mod && k === 'c' && sel) st.copy(sel);
+      else if (mod && (k === '=' || k === '+')) zoomEvent('in');
+      else if (mod && (k === '-' || k === '_')) zoomEvent('out');
+      else if (mod && k === '0') zoomEvent('reset');
+      else if (mod && k === '1') zoomEvent('fit');
       else if (mod && k === 'x' && sel) st.cut(sel);
       else if (mod && k === 'v') st.paste();
       else if (mod && k === 'g' && sel) st.wrapInStack(sel);
@@ -135,6 +152,7 @@ export function App() {
   const [help, setHelp] = useState(false);
   const notice = useBuilder((s) => s.notice);
   const setNotice = useBuilder((s) => s.say);
+  const t = useT();
   const toggleHelp = useCallback(() => setHelp((h) => !h), []);
   const closeMenu = useCallback(() => setMenu(null), []);
 
@@ -214,16 +232,16 @@ export function App() {
         <div
           className="ab-modal"
           role="dialog"
-          aria-label="Keyboard shortcuts"
+          aria-label={t('Builder.Shortcuts.Dialog.Label')}
           onPointerDown={() => setHelp(false)}
         >
           <div className="ab-card" onPointerDown={(e) => e.stopPropagation()}>
             <header>
-              <strong>Keyboard shortcuts</strong>
+              <strong>{t('Builder.Shortcuts.Title')}</strong>
               <button
                 type="button"
                 className="ab-icon-btn"
-                aria-label="Close"
+                aria-label={t('Builder.Shortcuts.Close.Label')}
                 onClick={() => setHelp(false)}
               >
                 <X size={14} aria-hidden />
@@ -233,9 +251,9 @@ export function App() {
               {SHORTCUTS.map(([k, d]) => (
                 <div key={k}>
                   <dt>
-                    <kbd>{k}</kbd>
+                    <kbd>{KEY_NAME[k] ? t(KEY_NAME[k]) : k}</kbd>
                   </dt>
-                  <dd>{d}</dd>
+                  <dd>{t(d)}</dd>
                 </div>
               ))}
             </dl>

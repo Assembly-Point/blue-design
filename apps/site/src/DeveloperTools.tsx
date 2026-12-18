@@ -8,28 +8,15 @@
  * What it does: the debug panel copies a snapshot of the state. The log viewer shows the entries
  * from debugLog.ts, newest first, with a copy and a clear button. The level filter is the
  * experimental log-levels flag.
- * Gotcha: console output is captured from the first time this page opens, not from page load.
+ * Gotcha: console output is captured from page load (main.tsx installs the buffer once). Do not
+ * install it again here, or every entry would be logged twice.
  */
 import { Badge, Button, Switch } from '@apds/ui';
 import { Link } from '@tanstack/react-router';
-import { useEffect, useState, useSyncExternalStore } from 'react';
-import {
-  consoleBuffer,
-  entriesToText,
-  installConsoleBuffer,
-  LOG_LEVELS,
-  type LogLevel,
-} from './debugLog';
+import { useState, useSyncExternalStore } from 'react';
+import { consoleBuffer, entriesToText, LOG_LEVELS, type LogLevel } from './debugLog';
 import { setShowIds, useLabs } from './labs';
 import { useLabsT } from './labs.i18n';
-
-let captureInstalled = false;
-/** Wraps the console once, so the log viewer has something to show. */
-function ensureCapture(): void {
-  if (captureInstalled || typeof console === 'undefined') return;
-  captureInstalled = true;
-  installConsoleBuffer(console);
-}
 
 const H2 = ({ children }: { children: string }) => (
   <h2 className="mb-2 mt-7 text-xl font-semibold">{children}</h2>
@@ -50,10 +37,6 @@ export function DeveloperToolsPage() {
     () => consoleBuffer.entries(),
   );
   const [level, setLevel] = useState<LogLevel | 'all'>('all');
-
-  useEffect(() => {
-    if (labs.devMode) ensureCapture();
-  }, [labs.devMode]);
 
   if (!labs.devMode) {
     return (
