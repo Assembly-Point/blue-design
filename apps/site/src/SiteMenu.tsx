@@ -87,13 +87,11 @@ export function SiteMenu({
               'hidden items-center gap-2.5 rounded-blue-design-sm px-2.5 font-semibold text-fg no-underline md:flex',
               rail && 'justify-center px-0',
             )}
-            aria-label={navText(lang, 'Nav.Farm.Group.Label')}
+            aria-label={navText(lang, 'Nav.Brand.Label')}
           >
             <BrandMark className="size-6" />
             {!rail && (
-              <span className="text-lg tracking-tight">
-                {navText(lang, 'Nav.Farm.Group.Label')}
-              </span>
+              <span className="text-lg tracking-tight">{navText(lang, 'Nav.Brand.Label')}</span>
             )}
           </Link>
           <button

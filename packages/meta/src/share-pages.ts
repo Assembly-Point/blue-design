@@ -17,14 +17,14 @@ import type { MetaInput } from './schema.js';
 import { PAGE_COPY, type PageCopy, type ShareLang, SITE_DESCRIPTION } from './share-copy.js';
 
 export const SITE_ORIGIN = 'https://alderoberge.com';
-export const SHARE_APP = 'Bleuet';
+export const SHARE_APP = 'Blue Design';
 
 export type { ShareLang };
 
 const LOCALE: Record<ShareLang, string> = { fr: 'fr_CA', en: 'en_CA' };
 const THEME_COLOR = '#0e1226';
 
-/** The share card colours of Bleuet: a deep blueberry night, so a pasted link looks like the product and not like a generic card. */
+/** The share card colours of Blue Design: a deep blueberry night, so a pasted link looks like the product and not like a generic card. */
 export const BERRY_CARD_COLORS = {
   bg: '#0e1226',
   panel: '#171c3a',
@@ -112,7 +112,7 @@ export function webManifest(base: string): string {
   const root = base.replace(/\/+$/, '');
   return `${JSON.stringify(
     {
-      name: 'Bleuet',
+      name: 'Blue Design',
       short_name: SHARE_APP,
       start_url: `${root}/`,
       scope: `${root}/`,

@@ -108,7 +108,7 @@ export const REDIRECTS = [
   ['/design/systems', '/design/roadmap'],
   ['/design/url-structure', '/design/urls'],
   ['/design/url-structure/', '/design/urls'],
-  // The live demos became the farm pages of Bleuet. Keep apps/site/src/demo/routes.tsx (LEGACY_REDIRECTS) in step.
+  // The live demos became the screen pages of the site. Keep apps/site/src/demo/routes.tsx (LEGACY_REDIRECTS) in step.
   ['/design/demo', '/design/app/operations'],
   ['/design/demo/', '/design/app/operations'],
   ['/design/demo/sync', '/design/app/picking'],

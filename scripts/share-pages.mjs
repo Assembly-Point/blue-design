@@ -3,7 +3,7 @@
  * build.mjs calls writeSharePages after it writes one index.html per route, so each page file is rewritten here.
  * The head tags come from buildMeta and the card from renderPoster through svgToPng, both in packages/meta/src,
  * loaded through Vite so the TypeScript sources run as they do in the app.
- * The cards use the Bleuet blueberry colours (BERRY_CARD_COLORS), so a pasted link looks like the product.
+ * The cards use the Blue Design colours (BERRY_CARD_COLORS), so a pasted link looks like the product.
  * The old head tags of the page (title, description, canonical, og:*, twitter:*) are removed first, so the
  * page carries exactly one set. Cards go to dist/<base>/og/<slug>.png, the URL the tags point to.
  */

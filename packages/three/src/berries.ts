@@ -9,7 +9,7 @@
  * fictional farm, see below), fieldFeatures() (the fields as map polygons), orchardLayout() (rows of bushes)
  * and the pie timeline helpers.
  * Worth knowing: a package must not import from an app, so FARM_FIELDS copies the numbers of
- * apps/site/src/farm/domain.ts (Ferme Bleuet, Saint-Félicien). Update both together. No WebGL here, so
+ * apps/site/src/farm/domain.ts (the sample farm, Saint-Félicien). Update both together. No WebGL here, so
  * the file is unit tested.
  */
 import { type GeoFeature, hexPatch } from './geo';

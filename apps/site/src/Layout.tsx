@@ -28,10 +28,10 @@ import { matchesShortcut } from './shortcutStore';
 
 /** Pages on the phone bottom bar, with a one word label that fits; every other page waits in the More sheet. */
 const MOBILE_PINNED: Record<string, NavItemKey> = {
-  '/': 'Nav.Short.Dashboard.Label',
-  '/app/orchard': 'Nav.Short.Orchard.Label',
-  '/app/kitchen': 'Nav.Short.Kitchen.Label',
-  '/app/buyers': 'Nav.Short.Buyers.Label',
+  '/': 'Nav.Short.Home.Label',
+  '/app/orchard': 'Nav.Short.Scene.Label',
+  '/app/kitchen': 'Nav.Short.Data.Label',
+  '/app/buyers': 'Nav.Short.Mail.Label',
 };
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
@@ -166,7 +166,7 @@ export function Layout() {
         />
         <span className="flex items-center gap-2 whitespace-nowrap font-semibold">
           <BrandMark />
-          <span className="max-[380px]:sr-only">{navText(lang, 'Nav.Farm.Group.Label')}</span>
+          <span className="max-[380px]:sr-only">{navText(lang, 'Nav.Brand.Label')}</span>
         </span>
         {/* The right edge is kept free for the floating build pill; language and economy sit in the drawer. */}
         <span className="ml-auto flex items-center gap-1 pr-[4.5rem]">

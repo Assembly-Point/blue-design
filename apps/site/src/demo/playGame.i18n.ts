@@ -1,5 +1,5 @@
 /**
- * playGame.i18n.ts: the strings of the row simulator (Mini Unity) and of Berry chess. French is the source.
+ * playGame.i18n.ts: the strings of the 3D scene editor (Mini Unity) and of the chess board. French is the source.
  *
  * Where it lives: apps/site/src/demo. Used by MiniUnityDemo.tsx, miniUnityScene.ts callers and ChessBoardDemo.tsx.
  * Gotcha: keep both languages on the same keys. Variety and field names come from farm/domain.ts, not here.
@@ -10,12 +10,12 @@ const NB = '\u00A0';
 
 export const playGameMessages = defineMessages(
   {
-    'Play.Unity.Title': 'Simulateur de rangée',
+    'Play.Unity.Title': 'Scène 3D : simulateur de rangée',
     'Play.Unity.Status.Editing': 'Édition',
     'Play.Unity.Status.Playing': 'Simulation en cours',
     'Play.Unity.Play.Action': 'Lancer la simulation',
     'Play.Unity.Stop.Action': 'Arrêter et remettre en place',
-    'Play.Unity.Scene.Label': 'Rangée de bleuetiers en 3D',
+    'Play.Unity.Scene.Label': 'Scène 3D : rangée de bleuetiers',
     'Play.Unity.Object.Floor': 'Sol de la rangée',
     'Play.Unity.Object.Bed': 'Plate-bande',
     'Play.Unity.Object.Bush': 'Bleuetier {n}',
@@ -38,7 +38,7 @@ export const playGameMessages = defineMessages(
     'Play.Unity.Field.Sz': 'Profondeur',
     'Play.Unity.Field.Mass': 'Masse (kg)',
     'Play.Unity.Field.Bounce': 'Rebond',
-    'Play.Chess.Title': 'Échecs aux bleuets',
+    'Play.Chess.Title': 'Plateau d’échecs : thème bleuets',
     'Play.Chess.Flip.Action': 'Retourner le plateau',
     'Play.Chess.Legend': `Blancs${NB}: les Duke (tôt et fiables). Noirs${NB}: les Étourneaux (ils piquent les baies).`,
     'Play.Chess.Start.Title': 'Le verger se range',
@@ -50,12 +50,12 @@ export const playGameMessages = defineMessages(
       'Un roi et un pion contre un roi. Comme le dernier bleuetier de la Butte.',
   },
   {
-    'Play.Unity.Title': 'Row simulator',
+    'Play.Unity.Title': '3D scene: row simulator',
     'Play.Unity.Status.Editing': 'Editing',
     'Play.Unity.Status.Playing': 'Simulation running',
     'Play.Unity.Play.Action': 'Run the simulation',
     'Play.Unity.Stop.Action': 'Stop and put everything back',
-    'Play.Unity.Scene.Label': 'Blueberry row in 3D',
+    'Play.Unity.Scene.Label': '3D scene: blueberry row',
     'Play.Unity.Object.Floor': 'Row soil',
     'Play.Unity.Object.Bed': 'Raised bed',
     'Play.Unity.Object.Bush': 'Bush {n}',
@@ -78,7 +78,7 @@ export const playGameMessages = defineMessages(
     'Play.Unity.Field.Sz': 'Depth',
     'Play.Unity.Field.Mass': 'Mass (kg)',
     'Play.Unity.Field.Bounce': 'Bounce',
-    'Play.Chess.Title': 'Berry chess',
+    'Play.Chess.Title': 'Chess board: blueberry theme',
     'Play.Chess.Flip.Action': 'Flip the board',
     'Play.Chess.Legend':
       'White: the Dukes (early and reliable). Black: the Starlings (they peck the berries).',

@@ -1,5 +1,7 @@
 # Changelog
 
+- The site is Blue Design again, organised around components: the menu is Design system, Screens and Reference, every page title names the component or pattern it shows, and the blueberry farm stays only as the sample data. The home page lists the design workflow (styles, elements, components, screens) with live components that explain themselves.
+  fr: Le site redevient Blue Design et s’organise autour des composants : le menu se divise en Système de design, Écrans et Référence, chaque titre de page nomme le composant ou le motif présenté, et la bleuetière ne reste que comme données d’exemple. La page d’accueil présente le flux de conception (styles, éléments, composants, écrans) avec des composants en direct qui s’expliquent eux-mêmes.
 - The row count in data tables reads "6 rows" in English and "6 lignes" in French (singular for one row, "Aucune ligne" for none) instead of staying in English.
   fr: Le compte de lignes des tableaux de données affiche « 6 lignes » en français (singulier pour une ligne, « Aucune ligne » pour aucune) au lieu de rester en anglais.
 - Gantt bars can hold stages (for example dough, bake, pack): each stage fills its share of the bar, labelled inside it, with a legend under the chart.

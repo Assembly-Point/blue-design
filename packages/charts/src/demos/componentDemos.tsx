@@ -4,7 +4,7 @@
  * Context: the chart kit of @blue-design/charts is documented on the wiki and the demo app, and those
  * pages need real-looking, repeatable examples. This file supplies them, so a screenshot or a
  * test always shows the same numbers.
- * What it implements: a seeded random generator (rng) and fixed sample data about the Ferme Bleuet blueberry
+ * What it implements: a seeded random generator (rng) and fixed sample data about a fictional blueberry
  * farm (kilos picked per hour, pies baked per weekday, kilos per buyer, a picking heat grid, field yields, an
  * irrigation graph), plus one small component per chart (XYDemo, BarsDemo, DonutDemo, HeatDemo, StatsDemo,
  * PerfDemo, QualityDemo, EditorDemo, ForceDemo). variants.ts lists these demos as the named variants.

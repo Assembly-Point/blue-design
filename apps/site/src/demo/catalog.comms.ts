@@ -1,5 +1,5 @@
 /**
- * catalog.comms.ts: French and English text of the buyer inbox, the planting log, the pest tracker and the Berry Sage.
+ * catalog.comms.ts: French and English text of the mail inbox, the version history, the issue tracker and the chat assistant.
  * Keys follow the Blue Design standard (packages/i18n README): a PascalCase path from the screen to the text.
  * Sample data (mails, commits, tickets, assistant answers) lives next to its logic and is not listed here.
  */
@@ -10,12 +10,12 @@ export const commsMessages = registerCatalog(
   'demo.comms',
   defineMessages(
     {
-      'Demo.Inbox.Title': 'Boîte des acheteurs',
+      'Demo.Inbox.Title': 'Boîte courriel',
       'Demo.Inbox.Sample.Label': 'Données d’exemple',
       'Demo.Inbox.Count': '{count, plural, one {# courriel} other {# courriels}}',
       'Demo.Inbox.Search.Label': 'Chercher dans les courriels',
       'Demo.Inbox.Search.Placeholder': 'Un acheteur, une variété, une facture',
-      'Demo.Inbox.List.Label': 'Courriels des acheteurs',
+      'Demo.Inbox.List.Label': 'Liste des courriels',
       'Demo.Inbox.List.Empty': 'Aucun courriel ne correspond.',
       'Demo.Inbox.Unread.Label': 'non lu',
       'Demo.Inbox.Replied.Label': 'répondu',
@@ -39,12 +39,12 @@ export const commsMessages = registerCatalog(
       'Demo.Inbox.Reply.Sent.Title': 'Réponse envoyée à {buyer}',
       'Demo.Inbox.Reply.Sent.Body': 'Exemple seulement : rien n’a quitté cette page.',
 
-      'Demo.Planting.Title': 'Registre de plantation',
+      'Demo.Planting.Title': 'Historique de versions',
       'Demo.Planting.Sample.Label': 'Données d’exemple',
       'Demo.Planting.Branches.Title': 'Branches',
       'Demo.Planting.Branches.All.Action': 'Tous les champs',
       'Demo.Planting.Branches.Bushes.Label': '{count, plural, one {# plant} other {# plants}}',
-      'Demo.Planting.Tabs.Label': 'Historique de plantation',
+      'Demo.Planting.Tabs.Label': 'Historique des versions',
       'Demo.Planting.Tabs.Commits.Label': 'Commits',
       'Demo.Planting.Tabs.Pulls.Label': 'Demandes de fusion',
       'Demo.Planting.Commits.Empty': 'Aucun commit sur cette branche.',
@@ -58,7 +58,7 @@ export const commsMessages = registerCatalog(
       'Demo.Planting.State.Open.Label': 'ouverte',
       'Demo.Planting.State.Merged.Label': 'fusionnée',
       'Demo.Planting.State.Closed.Label': 'fermée',
-      'Demo.Planting.Diff.Title': 'Carte des rangées',
+      'Demo.Planting.Diff.Title': 'Diff visuel : carte des rangées',
       'Demo.Planting.Diff.Empty':
         'Choisissez un commit ou une demande pour voir sa carte des rangées.',
       'Demo.Planting.Diff.Map.Label':
@@ -70,7 +70,7 @@ export const commsMessages = registerCatalog(
       'Demo.Planting.Diff.Kept.Label':
         '{count, plural, one {# rangée inchangée} other {# rangées inchangées}}',
 
-      'Demo.Pests.Title': 'Ravageurs et maladies',
+      'Demo.Pests.Title': 'Suivi de tickets',
       'Demo.Pests.Count': '{count, plural, one {# signalement} other {# signalements}}',
       'Demo.Pests.Search.Label': 'Chercher un signalement',
       'Demo.Pests.Search.Placeholder': 'Un ravageur, un champ',
@@ -89,12 +89,12 @@ export const commsMessages = registerCatalog(
       'Demo.Pests.Done.Label': '{id} est réglé',
       'Demo.Pests.Empty': 'Aucun signalement ne correspond.',
 
-      'Demo.Sage.Title': 'Le Sage des bleuets',
+      'Demo.Sage.Title': 'Assistant conversationnel',
       'Demo.Sage.Intro.Description':
-        'Posez une question sur la ferme. Les réponses viennent des données de Ferme Bleuet, sans réseau.',
+        'Un assistant qui cite sa source : questions suggérées, état de réflexion, saisie au clavier ou à la voix. Les réponses viennent de données fictives (une bleuetière), sans réseau.',
       'Demo.Sage.Suggestions.Label': 'Questions suggérées',
-      'Demo.Sage.Thinking.Loading': 'Le Sage consulte les registres',
-      'Demo.Sage.Input.Label': 'Posez une question au Sage',
+      'Demo.Sage.Thinking.Loading': 'L’assistant consulte les données',
+      'Demo.Sage.Input.Label': 'Posez une question à l’assistant',
       'Demo.Sage.Input.Placeholder': 'Quand récolte-t-on les Duke?',
       'Demo.Sage.Input.Listening.Placeholder': 'Écoute en cours',
       'Demo.Sage.Send.Label': 'Envoyer',
@@ -109,12 +109,12 @@ export const commsMessages = registerCatalog(
       'Demo.Sage.Source.None.Label': 'aucune',
     },
     {
-      'Demo.Inbox.Title': 'Buyer inbox',
+      'Demo.Inbox.Title': 'Mail inbox',
       'Demo.Inbox.Sample.Label': 'Sample data',
       'Demo.Inbox.Count': '{count, plural, one {# mail} other {# mails}}',
       'Demo.Inbox.Search.Label': 'Search the mails',
       'Demo.Inbox.Search.Placeholder': 'A buyer, a variety, an invoice',
-      'Demo.Inbox.List.Label': 'Buyer mails',
+      'Demo.Inbox.List.Label': 'Mail list',
       'Demo.Inbox.List.Empty': 'No mail matches.',
       'Demo.Inbox.Unread.Label': 'unread',
       'Demo.Inbox.Replied.Label': 'replied',
@@ -138,12 +138,12 @@ export const commsMessages = registerCatalog(
       'Demo.Inbox.Reply.Sent.Title': 'Reply sent to {buyer}',
       'Demo.Inbox.Reply.Sent.Body': 'Sample only: nothing left this page.',
 
-      'Demo.Planting.Title': 'Planting log',
+      'Demo.Planting.Title': 'Version history',
       'Demo.Planting.Sample.Label': 'Sample data',
       'Demo.Planting.Branches.Title': 'Branches',
       'Demo.Planting.Branches.All.Action': 'All fields',
       'Demo.Planting.Branches.Bushes.Label': '{count, plural, one {# bush} other {# bushes}}',
-      'Demo.Planting.Tabs.Label': 'Planting history',
+      'Demo.Planting.Tabs.Label': 'Version history',
       'Demo.Planting.Tabs.Commits.Label': 'Commits',
       'Demo.Planting.Tabs.Pulls.Label': 'Pull requests',
       'Demo.Planting.Commits.Empty': 'No commit on this branch.',
@@ -157,7 +157,7 @@ export const commsMessages = registerCatalog(
       'Demo.Planting.State.Open.Label': 'open',
       'Demo.Planting.State.Merged.Label': 'merged',
       'Demo.Planting.State.Closed.Label': 'closed',
-      'Demo.Planting.Diff.Title': 'Row map',
+      'Demo.Planting.Diff.Title': 'Visual diff: row map',
       'Demo.Planting.Diff.Empty': 'Pick a commit or a pull request to see its row map.',
       'Demo.Planting.Diff.Map.Label':
         'Row map of {field}: {added} rows planted, {removed} removed, {kept} unchanged',
@@ -168,7 +168,7 @@ export const commsMessages = registerCatalog(
       'Demo.Planting.Diff.Kept.Label':
         '{count, plural, one {# row unchanged} other {# rows unchanged}}',
 
-      'Demo.Pests.Title': 'Pests and diseases',
+      'Demo.Pests.Title': 'Issue tracker',
       'Demo.Pests.Count': '{count, plural, one {# sighting} other {# sightings}}',
       'Demo.Pests.Search.Label': 'Search a sighting',
       'Demo.Pests.Search.Placeholder': 'A pest, a field',
@@ -187,12 +187,12 @@ export const commsMessages = registerCatalog(
       'Demo.Pests.Done.Label': '{id} is resolved',
       'Demo.Pests.Empty': 'No sighting matches.',
 
-      'Demo.Sage.Title': 'The Berry Sage',
+      'Demo.Sage.Title': 'Chat assistant',
       'Demo.Sage.Intro.Description':
-        'Ask a question about the farm. Answers come from the Ferme Bleuet data, with no network.',
+        'An assistant that cites its source: suggested questions, a thinking state, keyboard or voice input. Answers come from fictional data (a blueberry farm), with no network.',
       'Demo.Sage.Suggestions.Label': 'Suggested questions',
-      'Demo.Sage.Thinking.Loading': 'The Sage is checking the ledgers',
-      'Demo.Sage.Input.Label': 'Ask the Sage a question',
+      'Demo.Sage.Thinking.Loading': 'The assistant is checking the data',
+      'Demo.Sage.Input.Label': 'Ask the assistant a question',
       'Demo.Sage.Input.Placeholder': 'When do we harvest Duke?',
       'Demo.Sage.Input.Listening.Placeholder': 'Listening',
       'Demo.Sage.Send.Label': 'Send',

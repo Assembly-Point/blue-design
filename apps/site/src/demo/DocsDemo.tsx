@@ -1,5 +1,5 @@
 /**
- * DocsDemo.tsx: the Documents demo, the grower's handbook of Ferme Bleuet as an editable document.
+ * DocsDemo.tsx: the Documents demo, a sample handbook (blueberry farm) as an editable document.
  *
  * Where it lives: apps/site/src/demo, the /demo/docs route (and the Documents card of the farm pages).
  * Problem: the handbook says it is written with the components it describes. This page proves it: the
@@ -36,7 +36,7 @@ const temp = `${classic?.tempC ?? 205}`;
 
 const SEED = {
   fr: `# Manuel du cultivateur
-Ferme Bleuet, Saint-Félicien. Ce texte est un vrai document : modifiez-le, le plan suit.
+Texte d’exemple (une bleuetière à Saint-Félicien). C’est un vrai document : modifiez-le, le plan suit.
 
 ## Règle numéro un
 Biscuit goûte une baie de chaque lot avant l’expédition (voir l’encadré plus haut). Un lot qui ne passe pas Biscuit ne part pas.
@@ -56,7 +56,7 @@ Si une alerte sonne, confirmez le champ et la durée, puis lancez l’aspersion.
 La tarte classique demande ${pie} g de baies, ${bake} minutes à ${temp} °C.
 `,
   en: `# Grower’s handbook
-Ferme Bleuet, Saint-Félicien. This text is a real document: edit it and the outline follows.
+Sample text (a blueberry farm in Saint-Félicien). It is a real document: edit it and the outline follows.
 
 ## Rule one
 Biscuit tastes one berry from every batch before it ships (see the callout above). A batch that does not pass Biscuit does not leave.

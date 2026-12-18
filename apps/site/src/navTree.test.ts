@@ -19,7 +19,7 @@ describe('menu labels', () => {
     expect(parityIssues(navItemMessages)).toEqual([]);
   });
 
-  it('names every farm page and its search words in both languages', () => {
+  it('names every example screen and its search words in both languages', () => {
     for (const lang of ['fr', 'en'] as const) {
       for (const p of DEMO_PAGES) {
         expect(navText(lang, p.key).length).toBeGreaterThan(0);
@@ -33,8 +33,8 @@ describe('navTree', () => {
   for (const lang of ['fr', 'en'] as const) {
     const tree = navTree(t(lang), lang);
 
-    it(`has two calm groups, at most three levels deep (${lang})`, () => {
-      expect(tree.map((g) => g.id)).toEqual(['farm', 'design']);
+    it(`has three calm groups, at most three levels deep (${lang})`, () => {
+      expect(tree.map((g) => g.id)).toEqual(['layers', 'farm', 'design']);
       expect(tree.every((g) => g.heading)).toBe(true);
       // group, section, page
       expect(Math.max(...tree.map(depth))).toBe(3);
@@ -55,8 +55,12 @@ describe('navTree', () => {
       }
     });
 
-    it(`names the groups Bleuet and Blue Design (${lang})`, () => {
-      expect(tree.map((g) => g.label)).toEqual(['Bleuet', 'Blue Design']);
+    it(`names the groups Design system, Screens and Reference (${lang})`, () => {
+      expect(tree.map((g) => g.label)).toEqual(
+        lang === 'fr'
+          ? ['Système de design', 'Écrans', 'Référence']
+          : ['Design system', 'Screens', 'Reference'],
+      );
     });
   }
 
@@ -73,7 +77,7 @@ function flat(nodes: SidePanelNode[]): SidePanelNode[] {
   return nodes.flatMap((n) => (n.children ? [n, ...flat(n.children)] : []));
 }
 
-describe('farm page addresses', () => {
+describe('example screen addresses', () => {
   it('lists every new address in routes.mjs', () => {
     for (const p of DEMO_PAGES) expect(routes.has(p.to.replace(/^\//, ''))).toBe(true);
   });

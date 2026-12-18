@@ -1,13 +1,13 @@
 /**
- * SpecCatalog.tsx: the wiki's element reference, generated from the specs and shown with the farm's own content.
+ * SpecCatalog.tsx: the wiki's element reference, generated from the specs and shown with sample data.
  *
  * Where it lives: apps/site, shown under Elements (and under Components when specs of that layer exist).
  * Problem: the wiki used to list components by hand, so it drifted from the builder; and placeholder text
  * ("Button", "Label") made the reference feel like a dummy.
  * What it does: reads BUILTIN_SPECS from @blue-design/specs and draws, per spec, a DocSection: on the left the
- * description, props table, states and accessibility notes; on the right every variant running with blueberry
- * words (see gallery/specFarm.tsx), in the visitor's language.
- * Gotcha: add or change a component in packages/specs, never here; add its farm words in gallery/specFarm.tsx.
+ * description, props table, states and accessibility notes; on the right every variant running with fictional
+ * blueberry data (see gallery/specFarm.tsx), in the visitor's language.
+ * Gotcha: add or change a component in packages/specs, never here; add its sample data in gallery/specFarm.tsx.
  */
 import { propRows, type SpecState } from '@blue-design/core';
 import { useLocale } from '@blue-design/i18n';

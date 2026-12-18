@@ -1,11 +1,11 @@
 /**
- * domain.ts: the one fictional blueberry farm every page, demo and table of the site is about.
+ * domain.ts: the one fictional blueberry farm that supplies the sample data of every demo and table of the site.
  *
  * Where it lives: apps/site/src/farm. Read by the demos, the tables, the kanban, the docs and the dashboard.
- * Problem: the product is a joke that must feel real. If each page invented its own farm, the numbers and
- * names would disagree and the illusion would break.
- * What it does: one source of truth for the farm (Ferme Bleuet, Lac-Saint-Jean), its fields, varieties,
- * tasks, pies, buyers and the dogfooding joke. Text is a {fr, en} pair; pick one with `L(text, lang)`.
+ * Problem: demos need believable data. If each page invented its own farm, the numbers and names would
+ * disagree from one component to the next.
+ * What it does: one source of truth for the sample farm (Ferme Bleuet, Lac-Saint-Jean), its fields, varieties,
+ * tasks, pies, buyers and the dogfooding sample. Text is a {fr, en} pair; pick one with `L(text, lang)`.
  * Gotcha: this is demo data, never loaded from a server. Add to it, do not fork it in a page.
  */
 
@@ -19,18 +19,18 @@ export const L = (t: Text, lang: Lang): string => t[lang];
 
 export const FARM = {
   name: 'Ferme Bleuet',
-  product: 'Bleuet',
+  product: 'Blue Design',
   town: 'Saint-Félicien, Lac-Saint-Jean',
   founded: 1987,
   hectares: 14.2,
   motto: {
-    fr: 'Cultivé avec amour, conçu avec Blue Design.',
-    en: 'Grown with love, built with Blue Design.',
+    fr: 'Les données de démonstration viennent d’une bleuetière fictive.',
+    en: 'The demo data comes from a fictional blueberry farm.',
   } satisfies Text,
-  /** The meta joke in one line: the tool that grows blueberries is built with its own design system. */
+  /** The dogfooding idea in one line: the site is built with the system it presents. */
   meta: {
-    fr: 'Cet outil est fait avec le système qu’il présente. Chaque composant que vous voyez travaille vraiment ici.',
-    en: 'This tool is built with the system it presents. Every component you see is doing real work here.',
+    fr: 'Ce site est fait avec le système qu’il présente. Chaque composant que vous voyez travaille vraiment ici.',
+    en: 'This site is built with the system it presents. Every component you see is doing real work here.',
   } satisfies Text,
 } as const;
 
@@ -214,7 +214,7 @@ export interface FarmTask {
 
 export const CREW = ['Gilles', 'Marie-Ève', 'Noor', 'Wren', 'Biscuit'] as const;
 
-/** The dogfooding joke: we feed the dog our own blueberries, so the product is tested in production. */
+/** Dogfooding sample data: a kanban task and card about tasting batch 12, plus the docs paragraph. */
 export const DOGFOOD = {
   dog: 'Biscuit',
   title: {
@@ -228,8 +228,8 @@ export const DOGFOOD = {
   } satisfies Text,
   /** Longer paragraph for the docs. */
   docs: {
-    fr: 'Règle numéro un de ce guide : utilisez votre propre produit. Chez nous, ça veut dire que Biscuit, notre chien, reçoit une baie de chaque lot avant l’expédition. S’il la mange en remuant la queue, le lot part. S’il la recrache, on ouvre un billet. (Les bleuets sont sans danger pour les chiens, en petite quantité. Le dogfooding de logiciel, lui, reste à vos risques.)',
-    en: 'Rule number one of this handbook: use your own product. Here that means Biscuit, our dog, gets one berry from every batch before it ships. If he eats it wagging his tail, the batch goes out. If he spits it out, we open a ticket. (Blueberries are safe for dogs in small amounts. Software dogfooding remains at your own risk.)',
+    fr: 'Règle numéro un de ce guide : utilisez votre propre produit. Blue Design est fait avec Blue Design : chaque composant de ce site travaille vraiment sur la page que vous lisez, donc chaque défaut se voit tout de suite. Les données de démonstration sont fictives (une bleuetière).',
+    en: 'Rule number one of this handbook: use your own product. Blue Design is built with Blue Design: every component on this site does real work on the page you are reading, so every flaw shows right away. The demo data is fictional (a blueberry farm).',
   } satisfies Text,
 } as const;
 

@@ -1,9 +1,9 @@
 /**
- * Dashboard.tsx: the Ferme Bleuet overview, the page that shows the design system doing real work.
+ * Dashboard.tsx: the dashboard composition demo, a page that shows the design system doing real work.
  *
  * Where it lives: apps/site/src/farm. Embedded by the landing page (about 1000 px wide) and usable on a phone.
- * Problem: the product is a farm tool built with Blue Design, so its main screen has to be a believable
- * farm dashboard made only of design-system components.
+ * Problem: a dashboard is the densest screen a design system has to carry, so it has to be a believable
+ * one made only of design-system components. The sample data is a fictional blueberry farm.
  * What it does: KPI tiles, yield by field, soil pH and moisture, the weather strip with frost risk, harvest
  * progress with its end date, the next tasks and the buyers. Each widget sits in <Ds name=...> so the
  * design lens (xray.tsx) shows which component it is.

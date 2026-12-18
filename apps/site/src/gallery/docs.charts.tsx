@@ -287,6 +287,10 @@ export const CHART_DOCS = [
       fr: 'Des barres avec valeurs, survol au clavier et tableau de données équivalent pour les lecteurs d’écran.',
       en: 'Bars with values, keyboard hover and an equivalent data table for screen readers.',
     },
+    use: {
+      fr: 'Pour comparer des quantités entre catégories. Pour une évolution dans le temps, utilisez XYChart.',
+      en: 'To compare quantities across categories. For change over time, use XYChart.',
+    },
     props: [
       ['title', 'string'],
       ['data', 'Datum[]'],
@@ -304,6 +308,10 @@ export const CHART_DOCS = [
     what: {
       fr: 'Un anneau de parts, avec légende et version demi-cercle.',
       en: 'A ring of shares, with a legend and a half-circle version.',
+    },
+    use: {
+      fr: 'Pour des parts d’un tout, avec peu de catégories. Au-delà de six parts, préférez des barres.',
+      en: 'For parts of a whole, with few categories. Beyond six parts, prefer bars.',
     },
     props: [
       ['title', 'string'],
@@ -329,6 +337,10 @@ export const CHART_DOCS = [
       fr: 'Lignes ou aires sur une échelle partagée, zoom, légende et tableau accessible.',
       en: 'Lines or areas on a shared scale, with zoom, a legend and an accessible table.',
     },
+    use: {
+      fr: 'Pour des séries qui évoluent dans le temps. Pour comparer des catégories, utilisez BarChart.',
+      en: 'For series that change over time. To compare categories, use BarChart.',
+    },
     props: [
       ['data', 'XYData'],
       ['kind', "'line' | 'area'", "'line'"],
@@ -352,6 +364,10 @@ export const CHART_DOCS = [
       fr: 'Une grille jour par heure colorée selon l’intensité, avec résumé du pic.',
       en: 'A day-by-hour grid coloured by intensity, with a summary of the peak.',
     },
+    use: {
+      fr: 'Pour repérer un motif sur deux axes (jour et heure, par exemple). Pour des valeurs exactes, ajoutez le tableau.',
+      en: 'To spot a pattern on two axes (day and hour, for example). For exact values, add the table.',
+    },
     props: [
       ['title', 'string'],
       ['grid', 'number[][]'],
@@ -373,6 +389,10 @@ export const CHART_DOCS = [
     what: {
       fr: 'Une courbe minuscule sans axes, avec point de survol et flèches du clavier.',
       en: 'A tiny line with no axes, with a hover point and arrow keys.',
+    },
+    use: {
+      fr: 'Pour montrer une tendance dans un espace minuscule, à côté d’un chiffre. Sans axes : jamais seule pour une décision.',
+      en: 'To show a trend in a tiny space, next to a number. It has no axes, so never use it alone for a decision.',
     },
     props: [
       ['values', 'number[]'],
@@ -398,6 +418,10 @@ export const CHART_DOCS = [
       fr: 'Un chiffre clé avec variation (bonne ou mauvaise selon le sens) et petite tendance.',
       en: 'A key number with a change (good or bad depending on direction) and a small trend.',
     },
+    use: {
+      fr: 'Pour un chiffre clé en haut d’un tableau de bord. Pour plusieurs valeurs à comparer, utilisez un tableau.',
+      en: 'For a key number at the top of a dashboard. For several values to compare, use a table.',
+    },
     props: [
       ['label', 'string'],
       ['value', 'string | number'],
@@ -419,6 +443,10 @@ export const CHART_DOCS = [
     what: {
       fr: 'Une jauge avec seuils d’avertissement et de danger, annoncés par icône et par texte.',
       en: 'A gauge with warning and danger thresholds, announced by icon and by text.',
+    },
+    use: {
+      fr: 'Pour une valeur dans une plage connue, avec des seuils. Pour l’avancement d’une tâche, utilisez Progress.',
+      en: 'For a value within a known range, with thresholds. For task progress, use Progress.',
     },
     props: [
       ['label', 'string'],
@@ -442,6 +470,10 @@ export const CHART_DOCS = [
     what: {
       fr: 'Une carte de régions colorées selon une valeur, avec tableau équivalent.',
       en: 'A map of regions coloured by a value, with an equivalent table.',
+    },
+    use: {
+      fr: 'Pour comparer des régions selon une valeur. Pour des positions exactes, utilisez une vraie carte.',
+      en: 'To compare regions by a value. For exact positions, use a real map.',
     },
     props: [
       ['title', 'string'],
@@ -467,6 +499,10 @@ export const CHART_DOCS = [
       fr: 'Un graphe de nœuds qui s’organise tout seul, avec une vue en liste équivalente.',
       en: 'A node graph that arranges itself, with an equivalent list view.',
     },
+    use: {
+      fr: 'Pour explorer un réseau de liens dont la forme compte. Pour éditer le graphe, utilisez NodeEditor.',
+      en: 'To explore a network whose shape matters. To edit the graph, use NodeEditor.',
+    },
     props: [
       ['title', 'string'],
       ['nodes', 'FNode[]'],
@@ -490,6 +526,10 @@ export const CHART_DOCS = [
       fr: 'Un éditeur de graphe de nœuds : fils, broches typées, mini-carte, zoom et annuler-rétablir.',
       en: 'A node-graph editor: wires, typed pins, minimap, zoom and undo-redo.',
     },
+    use: {
+      fr: 'Pour construire un flux ou un circuit en reliant des nœuds. Pour seulement le regarder, utilisez ForceGraph.',
+      en: 'To build a flow or circuit by linking nodes. To only look at it, use ForceGraph.',
+    },
     props: [
       ['initial', 'Graph'],
       ['readOnly', 'boolean', 'false'],
@@ -512,6 +552,10 @@ export const CHART_DOCS = [
     what: {
       fr: 'La santé de l’affichage : images par seconde, pires images et baisse auto de la qualité.',
       en: 'Rendering health: frames per second, worst frames and automatic quality lowering.',
+    },
+    use: {
+      fr: 'Pour surveiller la fluidité d’une vue lourde (3D, graphiques) et suivre la baisse automatique de qualité.',
+      en: 'To watch the smoothness of a heavy view (3D, charts) and follow the automatic quality drop.',
     },
     props: [
       ['frames', 'FrameRecord[]'],

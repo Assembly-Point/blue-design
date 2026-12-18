@@ -1,12 +1,12 @@
 /**
- * particleLabels.ts: the name and the farm use of every particle preset, in French and English.
+ * particleLabels.ts: the name of every particle effect and what it is good for in an interface, in French and English.
  *
  * Where it lives: apps/site/src/farm, read by the Particles page. The preset ids belong to
- * @blue-design/ui and stay stable; only the words and what each effect means on the farm change here.
- * Problem: the ui package ships English labels only, and a generic "Snow" says nothing about frost
- * alerts. Each preset needs a name a farmer would use and a job in Bleuet.
+ * @blue-design/ui and stay stable; only the words change here.
+ * Problem: the ui package ships English labels only. Each preset needs a label that names the effect and
+ * one sentence on the interface state it suits.
  * What it does: one entry per preset id. `Record<ParticlePreset, ...>` makes a new preset in the ui
- * package fail the typecheck until it gets a farm meaning here.
+ * package fail the typecheck until it gets a label and a use here.
  * Gotcha: this is data, like domain.ts, so it is not in a message catalog.
  */
 import type { ParticlePreset } from '@blue-design/ui';
@@ -14,7 +14,7 @@ import type { Text } from './domain';
 
 interface PresetText {
   label: Text;
-  /** What the effect means in Bleuet, one sentence. */
+  /** What the effect is good for in an interface, one sentence. */
   use: Text;
 }
 
@@ -25,126 +25,126 @@ const P = (labelFr: string, labelEn: string, useFr: string, useEn: string): Pres
 
 export const PARTICLE_TEXT: Record<ParticlePreset, PresetText> = {
   dust: P(
-    'Pollen',
-    'Pollen',
-    'Le pollen flotte dans la lumière dorée : les abeilles sont au travail dans le champ.',
-    'Pollen drifts in golden light: the bees are at work in the field.',
+    'Poussière',
+    'Dust',
+    'Des grains lents dans la lumière. Une ambiance douce pour un fond de héros ou une page calme.',
+    'Slow grains drifting in the light. A soft mood for a hero background or a calm page.',
   ),
   petals: P(
-    'Floraison',
-    'Blossom',
-    'Les clochettes blanches du bleuetier tombent au printemps. Affiché quand un champ passe à « en fleurs ».',
-    'White bells fall from the bushes in spring. Shown when a field turns to flowering.',
+    'Pétales',
+    'Petals',
+    'Des pétales qui tombent. Marque un changement d’état positif, comme un champ qui passe à « en fleurs » dans les données fictives.',
+    'Falling petals. Marks a positive change of state, such as a field turning to flowering in the sample data.',
   ),
   snow: P(
-    'Gel',
-    'Frost',
-    'Le gel sur les bourgeons. Accompagne l’alerte à 2 degrés, et sert aussi d’état vide calme.',
-    'Frost on the buds. Goes with the 2 degree alert, and doubles as a calm empty state.',
+    'Neige',
+    'Snow',
+    'Des flocons qui tombent. Accompagne une alerte de froid, et sert aussi d’état vide calme.',
+    'Falling flakes. Goes with a cold alert, and doubles as a calm empty state.',
   ),
   rain: P(
     'Pluie',
     'Rain',
-    'Une bonne pluie sur les rangs : l’irrigation peut attendre.',
-    'A soaking rain on the rows: irrigation can wait.',
+    'Des gouttes en diagonale. Un état d’attente ou de chargement qui reste lisible.',
+    'Slanted drops. A waiting or loading state that stays readable.',
   ),
   bees: P(
     'Abeilles',
     'Bees',
-    'Un essaim de ruches louées qui butine. Chaque ruche compte pour la pollinisation.',
-    'A swarm of rented hives foraging. Every hive counts toward pollination.',
+    'Un essaim qui se déplace en boucles. Montre une activité en cours, par exemple une synchronisation.',
+    'A swarm moving in loops. Shows ongoing activity, such as a sync.',
   ),
   confetti: P(
-    'Confettis de bleuets',
-    'Blueberry confetti',
-    'Une récolte terminée : des bleuets pleuvent. Part quand vous confirmez une récolte.',
-    'A finished harvest: blueberries rain down. Fires when you confirm a harvest.',
+    'Confettis',
+    'Confetti',
+    'Une pluie de confettis colorés. Part quand une action importante réussit, comme une récolte confirmée dans les données fictives.',
+    'A shower of coloured confetti. Fires when an important action succeeds, such as a confirmed harvest in the sample data.',
   ),
   sparkle: P(
-    'Rosée',
-    'Dew',
-    'La rosée du matin sur les baies. Une petite victoire : lot enregistré, texte copié.',
-    'Morning dew on the berries. A small win: batch saved, text copied.',
+    'Étincelles',
+    'Sparkle',
+    'De petites étincelles. Une petite victoire : enregistrement réussi, texte copié.',
+    'Small sparks. A small win: saved, text copied.',
   ),
   fireworks: P(
-    'Festival du bleuet',
-    'Blueberry festival',
-    'Feux d’artifice pour le festival, un lancement, un grand moment.',
-    'Fireworks for the festival, a launch, a big moment.',
+    'Feux d’artifice',
+    'Fireworks',
+    'Des gerbes qui éclatent. Réservé à un grand moment : un lancement, un jalon.',
+    'Bursts that explode. Kept for a big moment: a launch, a milestone.',
   ),
   embers: P(
-    'Pots à feu',
-    'Smudge pots',
-    'Les chaufferettes de verger qui gardent le gel loin des fleurs.',
-    'Orchard heaters that keep the frost off the flowers.',
+    'Braises',
+    'Embers',
+    'Des braises qui montent. Une chaleur ou une urgence douce, sans alarme.',
+    'Embers rising. Warmth or a gentle urgency, without an alarm.',
   ),
   bubbles: P(
-    'Brume d’arrosage',
-    'Sprinkler mist',
-    'La brume des arroseurs sur les rangs : léger, joueur, de l’eau.',
-    'Sprinkler mist over the rows: light, playful, water.',
+    'Bulles',
+    'Bubbles',
+    'Des bulles qui montent. Léger et joueur, pour un état de fond ou un remerciement discret.',
+    'Rising bubbles. Light and playful, for a background state or a quiet thank-you.',
   ),
   hearts: P(
-    'Merci',
-    'Thank you',
-    'Un mot gentil d’un acheteur, une tarte favorite.',
-    'A kind word from a buyer, a favourite pie.',
+    'Cœurs',
+    'Hearts',
+    'Des cœurs qui s’élèvent. Un merci, un favori, un compliment reçu.',
+    'Rising hearts. A thank-you, a favourite, a compliment received.',
   ),
   stardust: P(
-    'Piste du dépisteur',
-    'Scout trail',
-    'Une traînée qui suit le dépisteur dans les rangs. Suit votre pointeur.',
-    'A trail that follows the scout through the rows. It follows your pointer.',
+    'Poussière d’étoiles',
+    'Stardust',
+    'Une traînée qui suit le pointeur. Aucun état à communiquer : un retour visuel du geste.',
+    'A trail that follows the pointer. Carries no state: visual feedback for the gesture.',
   ),
   fireflies: P(
     'Lucioles',
     'Fireflies',
-    'Le soir dans les rangs : calme, quelque chose de vivant.',
-    'Dusk in the rows: calm, something alive.',
+    'Des points lumineux qui clignotent. Un fond calme où quelque chose reste vivant.',
+    'Blinking points of light. A calm background where something stays alive.',
   ),
   balloons: P(
-    'Jour de marché',
-    'Market day',
-    'Des ballons au kiosque de la ferme, un jour de marché.',
-    'Balloons at the farm stand on market day.',
+    'Ballons',
+    'Balloons',
+    'Des ballons qui montent. Une célébration légère, par exemple l’ouverture d’un événement.',
+    'Rising balloons. A light celebration, such as an event opening.',
   ),
   streamers: P(
-    'Concours de tartes',
-    'Pie contest',
-    'Des serpentins pour le concours de tartes et un accueil chaleureux.',
-    'Streamers for the pie contest and a warm welcome.',
+    'Serpentins',
+    'Streamers',
+    'Des serpentins qui se déroulent. Un accueil chaleureux ou la fin d’un concours.',
+    'Unrolling streamers. A warm welcome or the end of a contest.',
   ),
   leaves: P(
-    'Feuilles rouges',
-    'Red leaves',
-    'L’automne : les bleuetiers rougissent et la saison est finie.',
-    'Autumn: the bushes turn crimson and the season is over.',
+    'Feuilles',
+    'Leaves',
+    'Des feuilles rouges qui tombent. Un changement de saison ou la fin d’un cycle.',
+    'Falling red leaves. A change of season or the end of a cycle.',
   ),
   spooky: P(
-    'Tartes d’Halloween',
-    'Halloween pies',
-    'Le crépuscule et ses chauves-souris sur le verger, tarte à la citrouille et aux bleuets.',
-    'Dusk with bats over the orchard, pumpkin and blueberry pies.',
+    'Chauves-souris',
+    'Bats',
+    'Un crépuscule peuplé de chauves-souris. Pour un thème saisonnier, comme l’Halloween.',
+    'A dusk with bats. For a seasonal theme, such as Halloween.',
   ),
   shootingStars: P(
-    'Perséides',
-    'Perseids',
-    'Des étoiles filantes sur le champ, une nuit claire d’août.',
-    'Shooting stars over the field on a clear August night.',
+    'Étoiles filantes',
+    'Shooting stars',
+    'Des traits lumineux dans un ciel de nuit. Un moment rare, un vœu.',
+    'Streaks of light across a night sky. A rare moment, a wish.',
   ),
   aurora: P(
-    'Aurores boréales',
-    'Northern lights',
-    'Une aurore au-dessus du lac Saint-Jean, nuit calme dans les rangs.',
-    'Aurora over Lac-Saint-Jean, a quiet night in the rows.',
+    'Aurore boréale',
+    'Aurora',
+    'Des rubans de lumière qui ondulent. Un fond lent et apaisant pour un thème de nuit.',
+    'Rippling ribbons of light. A slow, soothing background for a night theme.',
   ),
   lightning: P(
-    'Alerte d’orage',
-    'Storm warning',
-    'Une cellule orageuse au radar : rentrez les cueilleurs.',
-    'A storm cell on the radar: bring the pickers in.',
+    'Éclairs',
+    'Lightning',
+    'Des éclairs brefs. Une alerte forte : à réserver aux états graves.',
+    'Short flashes. A strong alert: keep it for severe states.',
   ),
 };
 
-/** The six effects the farm leans on every week, shown first. The rest follow in the picker. */
+/** The six effects the demos use most, shown first. The rest follow in the picker. */
 export const FARM_FIRST: ParticlePreset[] = ['dust', 'petals', 'snow', 'rain', 'bees', 'confetti'];

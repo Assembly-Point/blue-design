@@ -142,8 +142,8 @@ export function farmEntries(lang: 'fr' | 'en'): PageEntry[] {
   return [
     {
       to: '/',
-      label: navText(lang, 'Nav.Dashboard.Label'),
-      keywords: words(navText(lang, 'Nav.Dashboard.Keywords')),
+      label: navText(lang, 'Nav.Home.Label'),
+      keywords: words(navText(lang, 'Nav.Home.Keywords')),
       icon: LayoutDashboard,
     },
     ...DEMO_PAGES.map((p) => ({

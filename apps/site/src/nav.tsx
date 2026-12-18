@@ -5,39 +5,41 @@
  * Problem: the same pages appear in several menus. If each menu kept its own list, they would drift
  * apart and some pages would go missing from one of them.
  * What it does: NAV is the flat list of design system pages with their labels and paths. navTree builds the menu
- * from it and from the farm pages in demoPages.ts: two groups, "Bleuet" (the farm tool) and "Blue Design" (the
- * design system it is built with), each holding a few sections of pages. Nesting stops at two levels.
- * Gotcha: add a page to NAV (design system) or DEMO_PAGES (farm), not to a menu. Every menu then picks it up.
+ * from it and from the example screens in demoPages.ts: three groups, "Design system" (the components, first),
+ * "Screens" (examples built from them, named after the component they show) and "Reference" (docs, project,
+ * settings). Nesting stops at two levels. The sample data on the screens is about blueberries; the names are not.
+ * Gotcha: add a page to NAV (design system) or DEMO_PAGES (screens), not to a menu. Every menu then picks it up.
  */
 import type { SidePanelNode } from '@blue-design/ui';
 import {
   Activity,
-  Armchair,
+  AppWindow,
   Blocks,
   BookOpen,
   Circle,
-  ClipboardList,
   Code2,
   Compass,
+  Database,
   FlaskConical,
   FolderTree,
+  Gamepad2,
   GraduationCap,
   History as HistoryIcon,
   Info,
+  Layers,
   LayoutDashboard,
   LayoutTemplate,
   ListChecks,
   Mic,
+  Monitor,
   Newspaper,
   Palette,
   Scale,
   Settings,
   Sparkles,
-  Sprout,
   Square,
   Users,
   Volume2,
-  Wheat,
   Zap,
 } from 'lucide-react';
 import { DEMO_PAGES, demoHref, type FarmSection } from './demoPages';
@@ -65,12 +67,12 @@ export const NAV = [
 export const navLabel = (t: (key: never) => string, n: (typeof NAV)[number]): string =>
   (t as unknown as (key: string) => string)(n.key);
 
-/** Menu sections of the farm group, in order, with their icon. */
-const FARM_SECTIONS: { id: FarmSection; key: NavItemKey; Icon: typeof Sprout }[] = [
-  { id: 'grow', key: 'Nav.Section.Grow.Label', Icon: Sprout },
-  { id: 'harvest', key: 'Nav.Section.Harvest.Label', Icon: Wheat },
-  { id: 'office', key: 'Nav.Section.Office.Label', Icon: ClipboardList },
-  { id: 'play', key: 'Nav.Section.Play.Label', Icon: Armchair },
+/** Menu sections of the example screens group, in order, with their icon. */
+const SCREEN_SECTIONS: { id: FarmSection; key: NavItemKey; Icon: typeof Circle }[] = [
+  { id: 'grow', key: 'Nav.Section.Grow.Label', Icon: Layers },
+  { id: 'harvest', key: 'Nav.Section.Harvest.Label', Icon: Database },
+  { id: 'office', key: 'Nav.Section.Office.Label', Icon: AppWindow },
+  { id: 'play', key: 'Nav.Section.Play.Label', Icon: Gamepad2 },
 ];
 
 const icon = (Icon: typeof Circle) => <Icon className="size-4 shrink-0" aria-hidden />;
@@ -116,43 +118,49 @@ export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanel
     heading = false,
   ): SidePanelNode => ({ id, label, children, heading, href: `/section/${id}`, icon: icon(Icon) });
 
-  const farm: SidePanelNode = section(
-    'farm',
-    n('Nav.Farm.Group.Label'),
-    Sprout,
+  // The design system comes first: the components are the product, the screens are examples built from them.
+  const system: SidePanelNode = section(
+    'layers',
+    n('Nav.Section.Layers.Label'),
+    Blocks,
     [
-      page('/', n('Nav.Dashboard.Label'), LayoutDashboard),
-      ...FARM_SECTIONS.map((s) =>
-        section(
-          s.id,
-          n(s.key),
-          s.Icon,
-          DEMO_PAGES.filter((p) => p.section === s.id).map((p) => ({
-            id: p.to,
-            label: n(p.key),
-            href: demoHref(p),
-            icon: icon(p.Icon),
-          })),
-        ),
-      ),
+      page('/', n('Nav.Home.Label'), LayoutDashboard),
+      nav('/elements'),
+      nav('/components'),
+      nav('/particles'),
+      nav('/audio'),
+      nav('/audio/microphone'),
+      // A separate app: the side panel links it with a plain anchor (see Layout renderLink).
+      page('/design/builder/', tr('Site.Nav.Builder.Label'), LayoutTemplate),
     ],
     true,
   );
 
-  const design: SidePanelNode = section(
+  const screens: SidePanelNode = section(
+    'farm',
+    n('Nav.Farm.Group.Label'),
+    Monitor,
+    SCREEN_SECTIONS.map((s) =>
+      section(
+        s.id,
+        n(s.key),
+        s.Icon,
+        DEMO_PAGES.filter((p) => p.section === s.id).map((p) => ({
+          id: p.to,
+          label: n(p.key),
+          href: demoHref(p),
+          icon: icon(p.Icon),
+        })),
+      ),
+    ),
+    true,
+  );
+
+  const reference: SidePanelNode = section(
     'design',
     n('Nav.Design.Group.Label'),
-    Sparkles,
+    BookOpen,
     [
-      section('layers', n('Nav.Section.Layers.Label'), Blocks, [
-        nav('/elements'),
-        nav('/components'),
-        nav('/particles'),
-        nav('/audio'),
-        nav('/audio/microphone'),
-        // A separate app: the side panel links it with a plain anchor (see Layout renderLink).
-        page('/design/builder/', tr('Site.Nav.Builder.Label'), LayoutTemplate),
-      ]),
       section('help', n('Nav.Section.Help.Label'), GraduationCap, [
         nav('/wiki'),
         nav('/docs'),
@@ -181,7 +189,7 @@ export function navTree(t: (key: never) => string, lang: Lang = 'en'): SidePanel
     ],
     true,
   );
-  return [farm, design];
+  return [system, screens, reference];
 }
 
 /** Every page of the menu, in order: the phone More sheet and the palette read this flat list. */

@@ -1,10 +1,10 @@
 /**
- * Showcase.tsx: the demo front page, the design system's components at work on the blueberry farm.
+ * Showcase.tsx: the demo front page, a gallery of the design system's components at work.
  *
  * Where it lives: apps/site/src/demo, the /design/demo page. Each Section shows one component (or a few that
- * belong together) doing a real chore of Ferme Bleuet: watering, harvesting field 3, approving batch 12.
+ * belong together) doing a sample chore of the blueberry farm: watering, harvesting field 3, approving batch 12.
  * Problem: a component gallery proves the parts exist; it does not prove they work together. Here they
- * are used the way the Bleuet app uses them, and each sits in a <Ds> frame so the design lens can name it.
+ * are used the way an app uses them, and each sits in a <Ds> frame so the design lens can name it.
  * Gotcha: the notifications and the harvest dialog really fire (bell, toasts, blueberry confetti).
  */
 import { announce } from '@blue-design/feedback';

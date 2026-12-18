@@ -338,6 +338,10 @@ export const SYSTEM_DOCS = [
       fr: 'Un champ de recherche thématisé, avec cible tactile de 44 px, pour les listes et les palettes.',
       en: 'A themed search field with a 44 px touch target, for lists and palettes.',
     },
+    use: {
+      fr: 'Pour filtrer une liste ou alimenter une palette. Pour une recherche globale, utilisez Palette.',
+      en: 'To filter a list or feed a palette. For a global search, use Palette.',
+    },
     props: [
       ['value', 'string'],
       ['onChange', '(value: string) => void'],
@@ -358,6 +362,10 @@ export const SYSTEM_DOCS = [
       fr: 'La palette de commandes Ctrl+K : recherche floue, mode IA, récents et raccourcis.',
       en: 'The Ctrl+K command palette: fuzzy search, AI mode, recents and shortcuts.',
     },
+    use: {
+      fr: 'Pour atteindre n’importe quelle page ou action au clavier. Toute action importante devrait y figurer.',
+      en: 'To reach any page or action by keyboard. Every important action should appear in it.',
+    },
     props: [
       ['variant', 'PaletteVariantId', "'spotlight'"],
       ['shortcut', '(e: KeyboardEvent) => boolean'],
@@ -366,8 +374,8 @@ export const SYSTEM_DOCS = [
     states: ['empty', 'loading'],
     app: '/',
     where: {
-      fr: 'Sauter à n’importe quelle page ou action de Bleuet.',
-      en: 'Jump to any page or action of Bleuet.',
+      fr: 'Aller à n’importe quelle page ou action de l’exemple.',
+      en: 'Jump to any page or action of the sample.',
     },
     Demo: PaletteDemo,
   }),
@@ -378,6 +386,10 @@ export const SYSTEM_DOCS = [
     what: {
       fr: 'Un menu d’actions : bouton à trois points, clic droit ou appui long, avec raccourcis et sous-menus.',
       en: 'An action menu: three-dot button, right-click or long press, with shortcuts and submenus.',
+    },
+    use: {
+      fr: 'Pour regrouper les actions secondaires d’une ligne ou d’une carte. Les actions principales restent visibles.',
+      en: 'To group the secondary actions of a row or a card. Primary actions stay visible.',
     },
     props: [
       ['items', 'MenuItem[]'],
@@ -398,6 +410,10 @@ export const SYSTEM_DOCS = [
       fr: 'Une touche ou une combinaison, écrite pour le système de la personne (Ctrl ou Cmd).',
       en: 'A key or combination, written for the person’s system (Ctrl or Cmd).',
     },
+    use: {
+      fr: 'Pour écrire un raccourci dans un texte, un menu ou une info-bulle. Montre Cmd sur Mac, Ctrl ailleurs.',
+      en: 'To write a shortcut in a text, a menu or a tooltip. Shows Cmd on Mac, Ctrl elsewhere.',
+    },
     props: [['combo', 'string']],
     app: '/app/profile',
     where: {
@@ -413,6 +429,10 @@ export const SYSTEM_DOCS = [
     what: {
       fr: 'Les messages brefs : Annuler sur une action réversible, pause au survol, une seule pile.',
       en: 'Short messages: Undo on a reversible action, pause on hover, one stack.',
+    },
+    use: {
+      fr: 'Pour confirmer un geste ou en offrir l’annulation. Un message important qui doit rester utilise Alert.',
+      en: 'To confirm an action or offer to undo it. An important message that must stay uses Alert.',
     },
     props: [
       ['variant', "'toast' | 'undo' | 'rail'", "'toast'"],
@@ -436,6 +456,10 @@ export const SYSTEM_DOCS = [
       fr: 'Une cloche avec compteur et boîte de réception : recherche, filtres, lu et non lu.',
       en: 'A bell with a count and an inbox: search, filters, read and unread.',
     },
+    use: {
+      fr: 'Pour garder une trace des avis passés, lus ou non. Pas pour les erreurs qui bloquent le travail.',
+      en: 'To keep a record of past notices, read or unread. Not for errors that block work.',
+    },
     props: [
       ['variant', "'popover' | 'panel'", "'popover'"],
       ['store', 'NotificationStore'],
@@ -456,6 +480,10 @@ export const SYSTEM_DOCS = [
     what: {
       fr: 'Un bouton qui gère l’attente, le succès, l’échec avec reprise et l’annulation.',
       en: 'A button that handles waiting, success, failure with retry, and cancel.',
+    },
+    use: {
+      fr: 'Pour un geste qui prend du temps et peut échouer. Montre l’attente, le succès ou l’échec avec reprise.',
+      en: 'For an action that takes time and can fail. Shows waiting, success or failure with retry.',
     },
     props: [
       ['action', '(signal: AbortSignal) => Promise<T>'],
@@ -479,6 +507,10 @@ export const SYSTEM_DOCS = [
       fr: 'Une confirmation sur place, avec un mot à taper pour les gestes sans retour.',
       en: 'A confirmation in place, with a word to type for gestures with no way back.',
     },
+    use: {
+      fr: 'Pour confirmer un geste destructif sur place. Pour un geste qui touche d’autres personnes, utilisez ConfirmSheet.',
+      en: 'To confirm a destructive action in place. For an action that affects other people, use ConfirmSheet.',
+    },
     props: [
       ['label', 'string'],
       ['message', 'ReactNode'],
@@ -500,6 +532,10 @@ export const SYSTEM_DOCS = [
     what: {
       fr: 'Une confirmation en fenêtre, pour ce qui touche d’autres personnes.',
       en: 'A confirmation in a popup, for what affects other people.',
+    },
+    use: {
+      fr: 'Pour confirmer un geste lourd de conséquences, avec son effet décrit. Un geste léger se défait avec Annuler.',
+      en: 'To confirm a high consequence action, with its effect described. A light action is undone with Undo.',
     },
     props: [
       ['open', 'boolean'],
@@ -524,6 +560,10 @@ export const SYSTEM_DOCS = [
       fr: 'Une fenêtre qui monte du bas sur téléphone ou s’affiche au centre, avec focus géré.',
       en: 'A popup that slides up on phones or shows centred, with managed focus.',
     },
+    use: {
+      fr: 'Pour un contenu secondaire qui monte du bas sur téléphone et s’affiche au centre ailleurs.',
+      en: 'For secondary content that rises from the bottom on a phone and shows centred elsewhere.',
+    },
     props: [
       ['open', 'boolean'],
       ['onClose', '() => void'],
@@ -546,6 +586,10 @@ export const SYSTEM_DOCS = [
       fr: 'Une erreur lisible avec « Copier pour l’IA » (erreur, route, version) et reprise.',
       en: 'A readable error with “Copy for AI” (error, route, build) and retry.',
     },
+    use: {
+      fr: 'Pour une erreur qui empêche d’afficher une vue. Dites ce qui s’est passé, puis offrez la reprise et la copie du rapport.',
+      en: 'For an error that prevents a view from showing. Say what happened, then offer retry and copying the report.',
+    },
     props: [
       ['error', 'unknown'],
       ['title', 'string'],
@@ -566,6 +610,10 @@ export const SYSTEM_DOCS = [
     what: {
       fr: 'Une bande ou une pastille qui apparaît hors ligne et compte les changements en attente.',
       en: 'A strip or pill that shows when offline and counts pending changes.',
+    },
+    use: {
+      fr: 'Pour dire qu’il n’y a plus de réseau, que le travail continue et combien de changements attendent.',
+      en: 'To say the network is gone, that work continues and how many changes are waiting.',
     },
     props: [
       ['queue', 'PendingQueue<T>'],
@@ -588,6 +636,10 @@ export const SYSTEM_DOCS = [
     what: {
       fr: 'Une scène 3D (React Three Fiber) avec éclairage, sélection, grille, panneau de qualité adaptative et carte extrudée.',
       en: 'A 3D scene (React Three Fiber) with lighting, picking, a grid, an adaptive quality panel and an extruded map.',
+    },
+    use: {
+      fr: 'Pour une scène 3D interactive. Prévoyez toujours un équivalent texte et laissez le niveau de qualité s’adapter.',
+      en: 'For an interactive 3D scene. Always provide a text equivalent and let the quality tier adapt.',
     },
     props: [
       ['quality', "'auto' | QualityTier", "'auto'"],

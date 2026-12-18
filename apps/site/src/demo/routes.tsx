@@ -1,9 +1,9 @@
 /**
- * routes.tsx: the farm pages (the former live demos) as routes of the one app, under /app, plus the redirects
+ * routes.tsx: the demo pages (the former live demos) as routes of the one app, under /app, plus the redirects
  * from their old /demo addresses.
  *
- * Problem: the demos used to live under /demo with component names. Bleuet shows them as the pages of a farm
- * tool, so each has a real-feeling address, and every old link and bookmark must keep working.
+ * Problem: the demos used to live under /demo with component names. Blue Design shows them as the pages of an app
+ * (sample data: a blueberry farm), so each has a real-feeling address, and every old link and bookmark must keep working.
  * What it does: returns the /app routes for the root route (heavy pages load lazily), and one redirect route per
  * old /demo address that sends the visitor to the new one, keeping the query string.
  * Gotcha: a new page needs a route here, an entry in demoPages.ts, lines in scripts/routes.mjs (ROUTES and

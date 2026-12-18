@@ -339,6 +339,10 @@ export const NAVIGATION_DOCS = [
       fr: 'Des onglets soulignés, avec flèches au clavier, icône et compte facultatifs.',
       en: 'Underlined tabs with arrow-key support and optional icon and count.',
     },
+    use: {
+      fr: 'Pour passer entre des vues sœurs d’une même page, sans la quitter. Pour des étapes ordonnées, utilisez Wizard.',
+      en: 'To switch between sibling views of one page without leaving it. For ordered steps, use Wizard.',
+    },
     props: [
       ['tabs', 'LineTabItem[]'],
       ['value', 'string'],
@@ -360,6 +364,10 @@ export const NAVIGATION_DOCS = [
       fr: 'Le fil d’Ariane de chaque page : où vous êtes et comment remonter.',
       en: 'The breadcrumb trail of every page: where you are and how to go back up.',
     },
+    use: {
+      fr: 'Pour situer la page dans une hiérarchie de plus de deux niveaux. Pas sur une page de premier niveau.',
+      en: 'To place a page in a hierarchy of more than two levels. Not on a top level page.',
+    },
     props: [
       ['items', 'Crumb[]'],
       ['size', "'default' | 'title'", "'default'"],
@@ -376,6 +384,10 @@ export const NAVIGATION_DOCS = [
     what: {
       fr: 'Des pages à tourner : boutons, flèches du clavier et position annoncée.',
       en: 'Pages to turn: buttons, arrow keys and an announced position.',
+    },
+    use: {
+      fr: 'Pour parcourir un contenu en pages séquentielles. Pour une longue liste qui se charge à mesure, préférez le défilement.',
+      en: 'To browse content in sequential pages. For a long list that loads as you go, prefer scrolling.',
     },
     props: [
       ['pages', 'number'],
@@ -397,6 +409,10 @@ export const NAVIGATION_DOCS = [
     what: {
       fr: 'Un assistant par étapes, avec validation, étapes facultatives et confirmation avant d’abandonner.',
       en: 'A step-by-step flow with validation, optional steps and a confirmation before quitting.',
+    },
+    use: {
+      fr: 'Pour une tâche en étapes ordonnées, avec validation à chaque étape. Pour quelques champs, un seul formulaire suffit.',
+      en: 'For a task in ordered steps, with validation at each step. For a few fields, one form is enough.',
     },
     props: [
       ['steps', 'WizardStepDef[]'],
@@ -421,6 +437,10 @@ export const NAVIGATION_DOCS = [
       fr: 'Deux sections redimensionnables : séparateur à glisser, flèches, double-clic pour réinitialiser.',
       en: 'Two resizable sections: drag the divider, use the arrows, double-click to reset.',
     },
+    use: {
+      fr: 'Pour deux sections côte à côte dont la taille dépend de la personne (liste et détail, inspecteur). Chaque section d’une page redimensionnable l’utilise.',
+      en: 'For two sections side by side whose size depends on the person (list and detail, inspector). Every resizable section of a page uses it.',
+    },
     props: [
       ['start', 'ReactNode'],
       ['end', 'ReactNode'],
@@ -444,6 +464,10 @@ export const NAVIGATION_DOCS = [
       fr: 'Le menu latéral : arbre de pages, recherche, pliable, mémorisé, tiroir sur téléphone.',
       en: 'The side menu: page tree, search, collapsible, remembered, a drawer on phones.',
     },
+    use: {
+      fr: 'Pour la navigation principale d’une application. Sur téléphone, il devient un tiroir.',
+      en: 'For the main navigation of an app. On a phone it becomes a drawer.',
+    },
     props: [
       ['nodes', 'SidePanelNode[]'],
       ['labels', 'SidePanelLabels'],
@@ -459,11 +483,15 @@ export const NAVIGATION_DOCS = [
       fr: 'Le bouton clair, sombre ou système.',
       en: 'The light, dark or system button.',
     },
+    use: {
+      fr: 'Pour laisser choisir clair, sombre ou système. À placer dans l’en-tête et dans les réglages.',
+      en: 'To let people pick light, dark or system. Place it in the header and in settings.',
+    },
     props: [['labels', 'ThemeToggleLabels']],
     app: '/app/profile',
     where: {
-      fr: 'Clair pour le champ, sombre pour le soir.',
-      en: 'Light for the field, dark for the evening.',
+      fr: 'Clair, sombre ou système.',
+      en: 'Light, dark or system.',
     },
     Demo: ThemeDemo,
   }),
@@ -473,6 +501,10 @@ export const NAVIGATION_DOCS = [
     what: {
       fr: 'Le changement de langue : bascule, liste ou segments.',
       en: 'The language switch: toggle, dropdown or segments.',
+    },
+    use: {
+      fr: 'Pour changer la langue de l’interface. Le choix est mémorisé et chaque langue s’écrit dans sa propre langue.',
+      en: 'To change the interface language. The choice is remembered and each language is written in itself.',
     },
     props: [
       ['variant', "'toggle' | 'dropdown' | 'segmented'", "'toggle'"],
@@ -489,6 +521,10 @@ export const NAVIGATION_DOCS = [
     what: {
       fr: 'Agrandit une image dans une fenêtre, avec zoom, déplacement et clavier.',
       en: 'Enlarges an image in a popup, with zoom, pan and keyboard control.',
+    },
+    use: {
+      fr: 'Pour agrandir une image sans quitter la page. Pour l’examiner en détail, utilisez ImageViewer.',
+      en: 'To enlarge an image without leaving the page. To inspect it in detail, use ImageViewer.',
     },
     props: [
       ['open', 'boolean'],
@@ -512,6 +548,10 @@ export const NAVIGATION_DOCS = [
       fr: 'Un échiquier accessible à partir d’une notation FEN, avec dernier coup et inversion.',
       en: 'An accessible chessboard from a FEN string, with last move and flip.',
     },
+    use: {
+      fr: 'Pour afficher ou jouer une partie à partir d’une notation FEN. Montre un composant de jeu entièrement accessible.',
+      en: 'To show or play a game from a FEN notation. A fully accessible game component.',
+    },
     props: [
       ['fen', 'string'],
       ['lastMove', 'ChessMove | null'],
@@ -519,7 +559,10 @@ export const NAVIGATION_DOCS = [
       ['label', 'string'],
     ],
     app: '/app/chess',
-    where: { fr: 'La partie de la pause-café de l’équipe.', en: 'The crew’s coffee-break game.' },
+    where: {
+      fr: 'Une partie en cours, à partir d’une notation FEN.',
+      en: 'A game in progress, from a FEN notation.',
+    },
     Demo: ChessDemo,
   }),
   doc({
@@ -528,6 +571,10 @@ export const NAVIGATION_DOCS = [
     what: {
       fr: 'Un aperçu de caméra avec choix de l’appareil, miroir et photo. S’allume seulement sur demande.',
       en: 'A camera preview with device choice, mirror and snapshot. It only starts on request.',
+    },
+    use: {
+      fr: 'Pour capturer une photo ou une image en direct. La caméra ne s’allume que sur demande explicite.',
+      en: 'To capture a photo or a live image. The camera only turns on on explicit request.',
     },
     props: [
       ['onStream', '(stream: MediaStream | null) => void'],
@@ -549,6 +596,10 @@ export const NAVIGATION_DOCS = [
     what: {
       fr: 'Une toile transparente d’effets : pluie, confettis, abeilles. Respecte le mouvement réduit.',
       en: 'A transparent canvas of effects: rain, confetti, bees. Respects reduced motion.',
+    },
+    use: {
+      fr: 'Pour un effet décoratif bref (pluie, confettis). Désactivé quand le mouvement réduit est demandé.',
+      en: 'For a brief decorative effect (rain, confetti). Off when reduced motion is requested.',
     },
     props: [
       ['preset', 'ParticlePreset', "'sparkle'"],
