@@ -155,7 +155,7 @@ export function ImageViewer({
       <div
         role="toolbar"
         aria-label={t('Data.Viewer.Toolbar.Label')}
-        className="flex flex-wrap items-center gap-2"
+        className="flex flex-nowrap items-center gap-2 overflow-x-auto [&>*]:shrink-0 sm:flex-wrap"
       >
         <Button
           variant="ghost"
