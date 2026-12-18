@@ -164,7 +164,8 @@
   [role="menuitem"],
   [tabindex]:not([tabindex="-1"])
 ):focus-visible:not(.blue-design-bare),
-.blue-design-field:focus-within:has(:focus-visible) {
+.blue-design-field:focus-within:has(:focus-visible),
+textarea.blue-design-field:focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
   box-shadow:
@@ -172,6 +173,12 @@
     0 0 0 4px #c59aff,
     0 0 12px 3px rgba(255, 154, 213, 0.55),
     0 0 22px 6px rgba(154, 213, 255, 0.35);
+}
+/* Economy mode removes every box-shadow, and with it the halo of a field: draw the accent outline on the field box instead, so keyboard focus stays visible. */
+:root[data-perf-shadows="off"] .blue-design-field:focus-within:has(:focus-visible),
+:root[data-perf-shadows="off"] textarea.blue-design-field:focus-visible {
+  outline: 2px solid var(--ap-accent) !important;
+  outline-offset: 2px !important;
 }
 @media (prefers-reduced-motion: no-preference) {
   :is(button, a[href], [role="menuitem"]) {
