@@ -43,6 +43,30 @@ const MESSAGES: Record<string, { fr: string; en: string }> = {
   'Automations.Log.Empty': { fr: 'Aucune exécution.', en: 'No runs yet.' },
   'Automations.Log.Ok': { fr: 'Réussi', en: 'OK' },
   'Automations.Log.Error': { fr: 'Erreur', en: 'Error' },
+  'Automations.Tab.Rules': { fr: 'Règles', en: 'Rules' },
+  'Automations.Active.Label': { fr: 'actives', en: 'active' },
+  'Automations.Templates.Title': { fr: 'Modèles', en: 'Templates' },
+  'Automations.Template.Morning': {
+    fr: 'Chaque matin, m’envoyer une notification',
+    en: 'Every morning, send me a notification',
+  },
+  'Automations.Template.Morning.Notify': { fr: 'Bonjour !', en: 'Good morning!' },
+  'Automations.Template.Break': {
+    fr: 'Toutes les 30 minutes, me rappeler de faire une pause',
+    en: 'Every 30 minutes, remind me to take a break',
+  },
+  'Automations.Template.Break.Notify': { fr: 'Faites une pause', en: 'Take a break' },
+  'Automations.Template.Data': {
+    fr: 'Quand une donnée change, me prévenir',
+    en: 'When saved data changes, notify me',
+  },
+  'Automations.Template.Data.Notify': { fr: 'Une donnée a changé', en: 'Saved data changed' },
+  'Automations.Template.Command': {
+    fr: 'Chaque jour, lancer une commande',
+    en: 'Every day, run a command',
+  },
+  'Automations.Rule.LastRun': { fr: 'Dernière exécution', en: 'Last run' },
+  'Automations.Rule.NeverRun': { fr: 'Jamais exécutée', en: 'Never ran' },
   'Automations.Error.Invalid': { fr: 'Règle invalide', en: 'Invalid rule' },
 };
 

@@ -14,6 +14,15 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
 });
 
+describe('Gantt task labels', () => {
+  it('wrap instead of cropping, so a short name like Design is never cut off', () => {
+    render(<Gantt tasks={tasks} labels={labels} />);
+    const label = screen.getByRole('button', { name: 'Design' });
+    expect(label.className).toContain('break-words');
+    expect(label.className).not.toContain('truncate');
+  });
+});
+
 describe('Gantt occupancy strip', () => {
   it('is hidden by default', () => {
     render(<Gantt tasks={tasks} labels={labels} />);

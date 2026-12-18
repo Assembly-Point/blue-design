@@ -4,6 +4,8 @@
   fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
 ## 2026-12-18
 
+- The Pause/Resume button in background jobs keeps its width when toggled, and Gantt task names wrap instead of being cut off.
+  fr: Le bouton Mettre en pause/Reprendre des tâches en arrière-plan garde la même largeur, et les noms de tâches du diagramme de Gantt passent à la ligne au lieu d'être coupés.
 - Every slider now has an icon, and long labels (like "Réverbération") wrap instead of overlapping the slider; on phones the slider track stays thin.
   fr: Chaque curseur a maintenant une icône, et les longs libellés (comme « Réverbération ») passent à la ligne au lieu de chevaucher le curseur; sur téléphone, la piste du curseur reste fine.
 - Mini charts (sparklines) show the value on hover, touch or keyboard: a vertical line, a dot on the line and the number.
@@ -14,6 +16,9 @@
   fr: Des squelettes de chargement pour les grilles de vignettes, les formulaires et les pages de détail sont disponibles pour les vues qui chargent ces mises en page.
 - The particles page shows a warning banner at the top when your device asks for reduced motion, since the effects will not render properly there.
   fr: La page Particules affiche une bannière d’avertissement en haut quand votre appareil demande de réduire les mouvements, car les effets ne s’y afficheront pas correctement.
+- New Breadcrumbs component: every page shows where it lives (Design, Layers) with one click back to each place, the tree and the builder inspector show the path to the selection, and on a phone the middle places fold to their icons.
+  fr: Nouveau composant Fil d’Ariane : chaque page montre où elle se trouve (Design, Couches) avec un clic pour revenir à chaque niveau, l’arborescence et l’inspecteur du concepteur montrent le chemin jusqu’à la sélection, et sur téléphone les niveaux du milieu se réduisent à leur icône.
+
 - The new page picker offers a Card Studio page: a template list, a preview, and width, height, depth and angle fields in millimetres.
   fr: Le choix de nouvelle page propose une page Card Studio : une liste de modèles, un aperçu et des champs de largeur, hauteur, profondeur et angle en millimètres.
 - The volume sliders and mute buttons show a speaker that follows the level, from muted to three sound lines.
@@ -31,6 +36,8 @@
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
 - The timeline groups tasks into collapsible sections, sorts them by start, end or title, filters by text and colour, and indents subtasks under their parent.
   fr: L’échéancier regroupe les tâches en sections repliables, les trie par début, fin ou titre, les filtre par texte et couleur, et indente les sous-tâches sous leur parent.
+- The Automations page is redesigned like Blue List's: a header with the active count, Rules and Run log tabs, starting templates that open the new rule dialog filled in, and rule cards that show the trigger and the action as nodes.
+  fr: La page Automatisations est refaite à la manière de Blue List : en-tête avec le nombre de règles actives, onglets Règles et Journal, modèles de départ qui ouvrent la fenêtre de nouvelle règle déjà remplie, et cartes de règle qui montrent le déclencheur et l’action sous forme de nœuds.
 
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.
