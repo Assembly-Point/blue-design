@@ -44,8 +44,20 @@ export interface CardDetailProps {
 
 export function CardDetail({ item, columnTitle, onSave, onClose }: CardDetailProps) {
   const t = useDataT();
-  const [saved, setSaved] = useState<CardDraft>(() => draftOf(item));
-  const [draft, setDraft] = useState<CardDraft>(saved);
+  const snapshot = draftOf(item);
+  const [base, setBase] = useState<CardDraft>(snapshot);
+  const [saved, setSaved] = useState<CardDraft>(snapshot);
+  const [draft, setDraft] = useState<CardDraft>(snapshot);
+  // The board changed under the panel (Undo, or a bulk action): show the card as it now is.
+  if (
+    base.title !== snapshot.title ||
+    base.notes !== snapshot.notes ||
+    base.labels !== snapshot.labels
+  ) {
+    setBase(snapshot);
+    setSaved(snapshot);
+    setDraft(snapshot);
+  }
   const dirty =
     draft.title !== saved.title || draft.notes !== saved.notes || draft.labels !== saved.labels;
 

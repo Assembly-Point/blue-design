@@ -1,4 +1,6 @@
 # Changelog
+- Kanban: the card detail panel now shows the card as it is after an Undo, so an old draft no longer hides the restored title.
+  fr: Tableau kanban : le panneau de détail montre la carte telle qu'elle est après un Annuler ; un brouillon périmé ne cache plus le titre restauré.
 - Kanban: click or Enter on a card opens a detail panel (docked beside the board on desktop, a full-width sheet on phones) where you edit its title, notes and labels; Escape or Close returns to the card. Shift or Ctrl/Cmd click picks several cards: a bar moves them to a column, deletes them or clears the selection, and one Undo reverts the whole change.
   fr: Tableau kanban : un clic ou la touche Entrée sur une carte ouvre un panneau de détail (à côté du tableau sur ordinateur, en feuille pleine largeur sur téléphone) pour modifier son titre, ses notes et ses étiquettes ; Échap ou Fermer revient à la carte. Maj ou Ctrl/Cmd-clic choisit plusieurs cartes : une barre les déplace vers une colonne, les supprime ou vide la sélection, et un seul Annuler défait tout.
 

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { BoardItem } from './board-model';
 import { Kanban, type KanbanColumn } from './Kanban';
+import { CardDetail } from './KanbanDetail';
 
 const columns: KanbanColumn[] = [
   { id: 'todo', title: 'À faire' },
@@ -34,6 +35,27 @@ const cardOf = (title: string) => {
   if (!el) throw new Error(`no card ${title}`);
   return el;
 };
+
+describe('CardDetail follows the card', () => {
+  it('shows the restored title when the board changes under the panel', () => {
+    const card: BoardItem = { id: 'a', title: 'Semer', column: 'todo' };
+    const onSave = vi.fn();
+    const { rerender } = render(
+      <CardDetail item={card} columnTitle="À faire" onSave={onSave} onClose={() => {}} />,
+    );
+    fireEvent.change(screen.getByDisplayValue('Semer'), { target: { value: 'Semer plus' } });
+    rerender(
+      <CardDetail
+        item={{ ...card, title: 'Semer tôt' }}
+        columnTitle="À faire"
+        onSave={onSave}
+        onClose={() => {}}
+      />,
+    );
+    expect(screen.getByDisplayValue('Semer tôt')).toBeTruthy();
+    expect(screen.queryByDisplayValue('Semer plus')).toBeNull();
+  });
+});
 
 describe('Kanban card detail and selection', () => {
   it('a click opens the card in the detail panel', () => {
