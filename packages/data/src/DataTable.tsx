@@ -10,19 +10,13 @@
  * Gotcha: rows are fixed-height (ROW_H, 36 px), which is what makes the windowing cheap. A taller
  * row will misplace the scroll window, so keep cell content on one line or wrap inside the height.
  */
+import { SearchBox } from '@blue-design/commands';
 import { Rows3 } from 'lucide-react';
 import { useState } from 'react';
 import { useDataT } from './catalog';
 import { FacetBar } from './FacetBar';
 import { virtualWindow } from './table-model';
-import {
-  ColumnMenu,
-  cellContent,
-  EditableCell,
-  GroupToggle,
-  SearchBox,
-  SortHeader,
-} from './table-parts';
+import { ColumnMenu, cellContent, EditableCell, GroupToggle, SortHeader } from './table-parts';
 import { type DataTableProps, type DataTableState, useDataTable } from './use-data-table';
 
 export const ROW_H = 36;
@@ -49,7 +43,14 @@ export function TableToolbar<T>({
   return (
     <>
       <div className="flex items-center gap-2 pb-2">
-        <SearchBox value={table.query} onChange={table.setQuery} />
+        <div className="min-w-0 flex-1">
+          <SearchBox
+            value={table.query}
+            onChange={table.setQuery}
+            placeholder={t('Data.Table.Search.Placeholder')}
+            label={t('Data.Table.Search.Label')}
+          />
+        </div>
         {table.groupModes.length > 0 && (
           <label className="flex items-center gap-1 text-xs whitespace-nowrap text-mute">
             <Rows3 aria-hidden size={14} />

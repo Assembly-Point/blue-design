@@ -19,6 +19,13 @@
   --ap-board-dark: light-dark(#7d8a9c, #222b38);
   --ap-board-piece-white: light-dark(#ffffff, #f4f7fb);
   --ap-board-piece-black: light-dark(#14181f, #0a0d12);
+  /* Shared progress page (ShareList): a note's paper, ink and yellow, the same in every skin */
+  --ap-note-accent: light-dark(#e0a800, #ffd60a);
+  --ap-note-track: light-dark(#c9c6bd, #5a5a5e);
+  --ap-note-paper: light-dark(#fffdf7, #1c1c1e);
+  --ap-note-ink: light-dark(#1c1c1e, #f2f2f7);
+  --ap-note-mute: light-dark(#8a877f, #98989f);
+  --ap-note-line: light-dark(#ebe7dc, #2c2c2e);
   --ap-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
   --ap-focus: light-dark(#0969da, #79b8ff);
   --ap-ok: light-dark(#1a7f37, #3fb950);
@@ -235,6 +242,14 @@ html.ap-theme-fade[data-skin] *::after {
   --ap-space-4: 0.75rem;
   --ap-space-5: 1.25rem;
   --ap-space-6: 1.5rem;
+}
+
+/* SearchBox draws its own clear button, so hide the browser's duplicate one there only.
+   Other search fields have no clear button of their own and keep the native one. */
+input[type="search"][data-search-box]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }
 
 /* Scrollbars: standards first (Firefox, Chrome 121+), WebKit pseudo-elements as the detailed layer */

@@ -250,6 +250,15 @@ export function anchoredScrollLeft(
   return dayAtAnchor * toPx + labelWidth - anchorX;
 }
 
+/**
+ * The scroll position that puts the content pixel `x` about a third from the left of the viewport,
+ * clamped to the scrollable range. It opens the timeline on today.
+ */
+export function thirdScrollLeft(x: number, viewWidth: number, contentWidth: number): number {
+  const max = Math.max(0, contentWidth - viewWidth);
+  return Math.min(max, Math.max(0, x - viewWidth / 3));
+}
+
 /** The preset zoom level whose day width is closest to `px` (compared on a log scale). */
 export function zoomForPx(px: number): GanttZoom {
   let best: GanttZoom = GANTT_ZOOMS[0] ?? 'day';

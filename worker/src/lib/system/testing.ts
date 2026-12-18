@@ -49,7 +49,12 @@ export async function fakeEnv(extra: Partial<SystemEnv> = {}): Promise<SystemEnv
   const mod = 'node:sqlite';
   const { DatabaseSync } = (await import(mod)) as { DatabaseSync: new (p: string) => SqliteDb };
   const db = new DatabaseSync(':memory:');
-  for (const file of ['0010_system_routes.sql', '0110_docs.sql', '0111_doc_versions.sql']) {
+  for (const file of [
+    '0010_system_routes.sql',
+    '0110_docs.sql',
+    '0111_doc_versions.sql',
+    '0130_shares.sql',
+  ]) {
     db.exec(
       readFileSync(
         fileURLToPath(new URL(`../../../migrations/${file}`, import.meta.url).href),

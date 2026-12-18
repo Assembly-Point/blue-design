@@ -64,6 +64,7 @@ import {
   pxPerDay,
   resizeBar,
   segmentLegend,
+  thirdScrollLeft,
   todayIndex,
   zoomForPx,
 } from './gantt-model';
@@ -341,6 +342,30 @@ export function Gantt({
       setCue((prev) => (sameCue(prev, next) ? prev : next));
     }
   });
+
+  // Opens the timeline on today, a third from the left, until the reader scrolls or pans it.
+  // Any zoom or resize re-applies that opening position while the reader has not moved it.
+  const touched = useRef(false);
+  useEffect(() => {
+    const el = scroller;
+    if (!el) return;
+    const mark = () => {
+      touched.current = true;
+    };
+    el.addEventListener('wheel', mark, { passive: true });
+    el.addEventListener('pointerdown', mark);
+    el.addEventListener('keydown', mark);
+    return () => {
+      el.removeEventListener('wheel', mark);
+      el.removeEventListener('pointerdown', mark);
+      el.removeEventListener('keydown', mark);
+    };
+  }, [scroller]);
+  useLayoutEffect(() => {
+    const el = scroller;
+    if (!el || touched.current || today < 0 || dayWidth <= 0) return;
+    el.scrollLeft = thirdScrollLeft(labelW + today * dayWidth, el.clientWidth, el.scrollWidth);
+  }, [scroller, dayWidth, today, labelW]);
 
   // The fit width follows the window and the chart's own size.
   useEffect(() => {

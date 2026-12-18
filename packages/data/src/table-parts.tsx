@@ -4,7 +4,7 @@
  * Context: DataTable, CardGrid and SheetTable are assembled from the same pieces, so the buttons,
  * headers and cells look and behave the same in every table of a Blue Design app.
  * What it implements: SortHeader (a sortable column header with aria-sort and keyboard focus),
- * IconButton (an icon-only button), SearchBox, a ColumnMenu to show, hide and reorder columns,
+ * IconButton (an icon-only button), a ColumnMenu to show, hide and reorder columns,
  * GroupToggle (open or close a group), EditableCell (click to edit a value in place), and cellContent
  * (how a value is shown, including links).
  * Gotcha: DataTable, CardGrid and SheetTable all import these parts, so a change here changes
@@ -20,12 +20,10 @@ import {
   Eye,
   EyeOff,
   RotateCcw,
-  Search,
 } from 'lucide-react';
 import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
-  type Ref,
   useEffect,
   useRef,
   useState,
@@ -159,32 +157,6 @@ export function IconButton({
     >
       {icon}
     </button>
-  );
-}
-
-export function SearchBox({
-  value,
-  onChange,
-  inputRef,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  inputRef?: Ref<HTMLInputElement>;
-}) {
-  const t = useDataT();
-  return (
-    <label className="flex min-w-0 flex-1 items-center gap-2 rounded-blue-design-sm border border-line bg-bg px-2.5 focus-within:border-acc">
-      <Search className="size-4 shrink-0 text-mute" aria-hidden />
-      <input
-        ref={inputRef}
-        type="search"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={t('Data.Table.Search.Placeholder')}
-        aria-label={t('Data.Table.Search.Label')}
-        className="w-full bg-transparent py-1.5 text-sm text-fg outline-none"
-      />
-    </label>
   );
 }
 

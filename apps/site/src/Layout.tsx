@@ -50,7 +50,22 @@ const menuButton = () => document.getElementById('site-menu');
 /** Module level so the palette's listener is set up once; it reads the saved binding on each press. */
 const matchesPalette = (e: KeyboardEvent) => matchesShortcut(e, 'palette');
 
+/** Public share links (/share?v=) read like a note on a phone: no site menu, footer or palette around them. */
+const BARE = /^(\/design)?\/share\/?$/;
+
 export function Layout() {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  if (BARE.test(path))
+    return (
+      <>
+        <Outlet />
+        <ToastHost />
+      </>
+    );
+  return <SiteLayout />;
+}
+
+function SiteLayout() {
   const [open, setOpen] = useState(false);
   const [aiPreview, setAiPreview] = useState<AiPreview | null>(null);
   const navigate = useNavigate();

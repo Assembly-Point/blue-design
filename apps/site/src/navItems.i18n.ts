@@ -73,6 +73,9 @@ export const navItemMessages = defineMessages(
     'Nav.Sage.Keywords': 'assistant, ia, questions, clavardage, sage, ai, chat',
     'Nav.Journal.Label': 'Documents',
     'Nav.Journal.Keywords': 'documents, notes, éditeur, journal, docs, notes, editor',
+    'Nav.Share.Label': 'Vues partagées',
+    'Nav.Share.Keywords':
+      'partager, lien public, avancement, tâches, projets, share, public link, progress, tasks, projects',
     'Nav.Profile.Label': 'Réglages de compte',
     'Nav.Profile.Keywords': 'réglages, profil, compte, ferme, settings, profile, account, farm',
     'Nav.Soundscapes.Label': 'Sons et ambiances',
@@ -152,6 +155,9 @@ export const navItemMessages = defineMessages(
     'Nav.Sage.Keywords': 'assistant, ia, questions, clavardage, sage, ai, chat',
     'Nav.Journal.Label': 'Documents',
     'Nav.Journal.Keywords': 'documents, notes, éditeur, journal, docs, notes, editor',
+    'Nav.Share.Label': 'Shared views',
+    'Nav.Share.Keywords':
+      'partager, lien public, avancement, tâches, projets, share, public link, progress, tasks, projects',
     'Nav.Profile.Label': 'Account settings',
     'Nav.Profile.Keywords': 'réglages, profil, compte, ferme, settings, profile, account, farm',
     'Nav.Soundscapes.Label': 'Sound and ambience',

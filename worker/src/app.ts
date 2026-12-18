@@ -20,6 +20,7 @@ import { files } from './routes/files';
 import { health } from './routes/health';
 import { items } from './routes/items';
 import { push } from './routes/push';
+import { shares } from './routes/shares';
 import { systemRoutes } from './routes/system';
 
 export const BASE = '/design/api';
@@ -37,6 +38,7 @@ app.route('/items', items);
 app.route('/docs', docs);
 app.route('/files', files);
 app.route('/push', push);
+app.route('/shares', shares);
 app.route('/', systemRoutes);
 
 app.doc('/openapi.json', {

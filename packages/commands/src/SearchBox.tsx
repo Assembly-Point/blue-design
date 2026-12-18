@@ -11,7 +11,7 @@
  * Enter in a palette-style list.
  */
 import { Search, X } from 'lucide-react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, Ref } from 'react';
 import { type Lang, msg, useLang } from './i18n';
 import { font, T } from './tokens';
 
@@ -24,6 +24,8 @@ export interface SearchBoxProps {
   autoFocus?: boolean;
   onKeyDown?: (e: KeyboardEvent<HTMLInputElement>) => void;
   lang?: Lang;
+  /** Lets a table or grid focus the field (for example with the / key). */
+  inputRef?: Ref<HTMLInputElement>;
 }
 
 /**
@@ -38,6 +40,7 @@ export function SearchBox({
   autoFocus,
   onKeyDown,
   lang,
+  inputRef,
 }: SearchBoxProps) {
   const current = useLang(lang);
   const ph = placeholder ?? msg('Commands.SearchBox.Search.Placeholder', current);
@@ -58,6 +61,8 @@ export function SearchBox({
     >
       <Search size={18} aria-hidden style={{ color: T.mute, flex: 'none' }} />
       <input
+        ref={inputRef}
+        data-search-box=""
         // biome-ignore lint/a11y/noAutofocus: opt-in by the caller
         autoFocus={autoFocus}
         type="search"

@@ -127,6 +127,16 @@ export const feedbackMessages = registerCatalog(
       'Feedback.Demo.Async.Save.Action': 'Enregistrer les modifications',
       'Feedback.Demo.Offline.Description':
         'Passez hors ligne dans le panneau réseau des outils de développement pour le voir.',
+      'Feedback.Demo.Reconnect.Open.Action': 'Simuler une perte de connexion',
+      'Feedback.Reconnect.Title': 'Reconnexion au serveur',
+      'Feedback.Reconnect.Retrying.Title': 'Nouvelle tentative de connexion',
+      'Feedback.Reconnect.NextRetry.Description': 'Prochaine tentative dans {s} s.',
+      'Feedback.Reconnect.LastActivity.Label': 'Dernière activité du serveur',
+      'Feedback.Reconnect.LastActivity.Unknown': 'Aucune activité reçue pour l’instant',
+      'Feedback.Reconnect.Queue.Description':
+        '{n, plural, one {# modification attend} other {# modifications attendent}} la reconnexion.',
+      'Feedback.Reconnect.Stats.Label': 'Ressources du serveur',
+      'Feedback.Reconnect.Retry.Action': 'Réessayer maintenant',
     },
     {
       'Feedback.Bell.Title': 'Notifications',
@@ -230,6 +240,16 @@ export const feedbackMessages = registerCatalog(
         'Press Back, Escape or the close button. Focus returns to the opener.',
       'Feedback.Demo.Async.Save.Action': 'Save changes',
       'Feedback.Demo.Offline.Description': 'Toggle offline in DevTools network panel to see it.',
+      'Feedback.Demo.Reconnect.Open.Action': 'Simulate a connection loss',
+      'Feedback.Reconnect.Title': 'Reconnecting to the server',
+      'Feedback.Reconnect.Retrying.Title': 'Retrying the connection',
+      'Feedback.Reconnect.NextRetry.Description': 'Next attempt in {s} s.',
+      'Feedback.Reconnect.LastActivity.Label': 'Last server activity',
+      'Feedback.Reconnect.LastActivity.Unknown': 'No activity received yet',
+      'Feedback.Reconnect.Queue.Description':
+        '{n, plural, one {# change} other {# changes}} waiting to sync.',
+      'Feedback.Reconnect.Stats.Label': 'Server resources',
+      'Feedback.Reconnect.Retry.Action': 'Retry now',
     },
   ),
 );

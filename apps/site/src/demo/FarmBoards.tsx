@@ -32,7 +32,7 @@ import { DOGFOOD, FARM, L, type Lang, TASKS } from '../farm/domain';
 import { Ds } from '../farm/xray';
 import { useDemosT } from './catalog.demos';
 import { FarmSection } from './FarmSection';
-import { boardItems, farmMap, SEASON_TODAY, scheduleTasks, seasonItems } from './seasonModel';
+import { boardItems, farmMap, scheduleTasks, seasonItems } from './seasonModel';
 
 const TAG_KEY = {
   harvest: 'Demo.Data.Tag.Harvest',
@@ -165,10 +165,20 @@ function Season({ lang }: { lang: Lang }) {
       }),
     [t],
   );
+  // The calendar is controlled: moves are kept here by id and shown on top of the seasonal items.
+  const [dates, setDates] = useState<Record<string, string>>({});
+  const shown = useMemo(
+    () => items.map((it) => (dates[it.id] ? { ...it, date: dates[it.id] } : it)),
+    [items, dates],
+  );
   return (
     <FarmSection id="season" title={t('Demo.Data.Season.Title')}>
       <Ds name="Calendar">
-        <Calendar items={items} initial={SEASON_TODAY} locale={lang} />
+        <Calendar
+          items={shown}
+          locale={lang}
+          onMove={(id, date) => setDates((prev) => ({ ...prev, [id]: date }))}
+        />
       </Ds>
     </FarmSection>
   );
