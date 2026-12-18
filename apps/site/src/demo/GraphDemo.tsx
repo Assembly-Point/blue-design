@@ -19,7 +19,13 @@ export function GraphDemo() {
     <div className="flex max-w-5xl flex-col gap-5">
       <h1 className="m-0 text-3xl font-bold">{t('Site.Demo.Page.Graph.Title')}</h1>
       <p className="m-0 text-sm text-mute">{t('Site.Demo.Graph.Intro')}</p>
-      <NodeEditor initial={graph} tone="calm" height={420} />
+      <NodeEditor
+        initial={graph}
+        tone="calm"
+        height={420}
+        inspector
+        status={{ load: 'done', dedupe: 'failed', exif: 'running' }}
+      />
       <section className="flex flex-col gap-2" aria-labelledby="graph-issues">
         <h2 id="graph-issues" className="m-0 text-lg font-semibold">
           {t('Site.Demo.Graph.Issues.Title')}
