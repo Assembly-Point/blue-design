@@ -13,6 +13,8 @@
 
 - The paired comparison panels fit the phone screen: nothing pans sideways on the comparisons page.
   fr: Les panneaux de comparaison en paires tiennent sur l’écran du téléphone : rien ne glisse latéralement sur la page des comparaisons.
+- Phones show the footer status in full: when the job pill is showing, the status text wraps onto a second line instead of cropping.
+  fr: Sur téléphone, l’état du pied de page s’affiche en entier : quand la pastille des tâches est visible, le texte passe à une deuxième ligne au lieu d’être coupé.
 - Gantt sections fold and stay folded: the fold is kept in the link, and days before today are shaded.
   fr: Les sections du diagramme de Gantt se replient et restent repliées (le lien les garde), et les jours passés sont grisés.
 

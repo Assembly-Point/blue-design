@@ -56,10 +56,10 @@ const LABELS: Record<Lang, Record<FooterKey, string>> = {
     connection: 'Connection',
   },
   fr: {
-    ok: 'Tout fonctionne',
-    degraded: 'Fonctionne en partie',
-    down: 'Ne répond pas',
-    offline: 'Vous êtes hors ligne',
+    ok: 'Tout fonctionne',
+    degraded: 'Fonctionne en partie',
+    down: 'Ne répond pas',
+    offline: 'Vous êtes hors ligne',
     checking: 'Vérification',
     version: 'Version',
     built: 'Compilé',
@@ -69,7 +69,7 @@ const LABELS: Record<Lang, Record<FooterKey, string>> = {
     hide: 'Masquer les détails',
     checks: 'Vérifications',
     partOk: 'Fonctionne',
-    partDown: 'En panne',
+    partDown: 'En panne',
     connection: 'Connexion',
   },
 };
@@ -365,7 +365,7 @@ export function Footer({
       <span
         role="status"
         title={statusTitle}
-        className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap text-[var(--ap-text)]"
+        className="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap max-sm:whitespace-normal text-[var(--ap-text)]"
       >
         <span
           aria-hidden="true"
@@ -377,10 +377,10 @@ export function Footer({
             className="inline-flex min-w-0 items-center hover:text-[var(--ap-accent)] max-sm:min-h-0!"
             href={statusHref}
           >
-            <span className="truncate max-sm:leading-6">{statusText}</span>
+            <span className="min-w-0 sm:truncate max-sm:leading-tight">{statusText}</span>
           </a>
         ) : (
-          <span className="truncate max-sm:leading-6">{statusText}</span>
+          <span className="min-w-0 sm:truncate max-sm:leading-tight">{statusText}</span>
         )}
       </span>
       <span className="ml-auto flex shrink-0 flex-nowrap items-center gap-x-4 gap-y-2 sm:flex-wrap">
