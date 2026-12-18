@@ -2,8 +2,12 @@
 
 - The side panel starts folded and splits into Components, Screens, Documentation and Project. Each package on the Components page has a Documentation popup.
   fr: Le panneau latéral démarre replié et se divise en Composants, Écrans, Documentation et Projet. Chaque paquet de la page Composants a une fenêtre de documentation.
+- The start-up splash shows the Card Studio mark: a card that folds open and shuts on a loop, instead of the plain logo box. The motion stops for reduced motion.
+  fr: L’écran de démarrage affiche la marque de Card Studio : une carte qui s’ouvre et se referme en boucle, au lieu de la simple case du logo. Le mouvement s’arrête si vous préférez moins d’animations.
 ## 2026-12-18
 
+- The Inspector has a star rating (hover previews, keys 1 to 5 set it, 0 clears it) and a footer where Save is the primary action, on the right, with Revert and the item stepper on the left.
+  fr: L'inspecteur a une cote en étoiles (survol pour prévisualiser, touches 1 à 5 pour la régler, 0 pour l'effacer) et un pied de page où Enregistrer est l'action principale, à droite, avec Rétablir et le sélecteur d'élément à gauche.
 - The Pause/Resume button in background jobs keeps its width when toggled, and Gantt task names wrap instead of being cut off.
   fr: Le bouton Mettre en pause/Reprendre des tâches en arrière-plan garde la même largeur, et les noms de tâches du diagramme de Gantt passent à la ligne au lieu d'être coupés.
 - Every catalog variant has its own preview page (/design/demo/variant/<id>/) and the index at /design/demo/variants/ lists them by package with a search; a variant that cannot render shows a note instead of blanking the page.
@@ -33,6 +37,8 @@
 - The colour picker gains an eyedropper (where the browser supports it) and a row of recent colours, kept per picker.
   fr: Le sélecteur de couleur ajoute une pipette (là où le navigateur la prend en charge) et une rangée de couleurs récentes, gardée par sélecteur.
 
+- The chess page shows the move list (numbered pairs), the pieces each side took and the game status beside the board.
+  fr: La page d’échecs affiche la liste des coups (paires numérotées), les pièces prises de chaque côté et l’état de la partie à côté de l’échiquier.
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
 - Buttons, tabs and menu triggers keep their label and icon on one line instead of wrapping.
@@ -46,6 +52,12 @@
   fr: L’échéancier regroupe les tâches en sections repliables, les trie par début, fin ou titre, les filtre par texte et couleur, et indente les sous-tâches sous leur parent.
 - The Automations page is redesigned like Blue List's: a header with the active count, Rules and Run log tabs, starting templates that open the new rule dialog filled in, and rule cards that show the trigger and the action as nodes.
   fr: La page Automatisations est refaite à la manière de Blue List : en-tête avec le nombre de règles actives, onglets Règles et Journal, modèles de départ qui ouvrent la fenêtre de nouvelle règle déjà remplie, et cartes de règle qui montrent le déclencheur et l’action sous forme de nœuds.
+- Dead links are fixed: the Audio and Visual builder cards on the section pages, the "Details" links on the home page, the version chip (now opens a new Changelog page), and the commit link in the footer.
+  fr: Les liens morts sont corrigés : les cartes Audio et Éditeur visuel des pages de section, les liens « Détails » de la page d’accueil, la pastille de version (elle ouvre maintenant une page Journal des changements) et le lien de commit du pied de page.
+- Graph nodes have a new look: a colored header with an icon tile and a status dot, bigger typed pins and labels, and cards sized to their title so nothing is cut or overlaps.
+  fr: Les nœuds du graphe ont un nouveau style : en-tête coloré avec une pastille d’icône et un point d’état, broches typées et libellés plus grands, et des cartes dimensionnées selon leur titre pour que rien ne soit coupé ni ne se chevauche.
+- The Inspector gets collapsible sections with expand all and collapse all, a star rating (keys 1 to 5 set it, 0 clears it), and a footer with Revert, previous and next item, an unsaved marker and Apply changes on the right.
+  fr: L’inspecteur ajoute des sections repliables avec « Tout déplier » et « Tout replier », une note en étoiles (touches 1 à 5, 0 pour effacer), et un pied avec Rétablir, élément précédent et suivant, un indicateur « Modifié » et Appliquer les modifications à droite.
 
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.

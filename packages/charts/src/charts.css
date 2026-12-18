@@ -20,6 +20,20 @@
   outline: 2px solid var(--ap-accent);
   outline-offset: 2px;
 }
+/* Running node: the status dot in the card header breathes. */
+@keyframes apc-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+.apc-pulse {
+  animation: apc-pulse 1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .apc-pulse {
+    animation: none;
+  }
+}
 .apc-tip {
   position: absolute;
   pointer-events: none;

@@ -14,6 +14,8 @@
 import {
   ChevronDown,
   ChevronRight,
+  ChevronsDown,
+  ChevronsUp,
   GripHorizontal,
   PanelRightClose,
   SlidersHorizontal,
@@ -21,6 +23,8 @@ import {
 import { useId, useState } from 'react';
 import { useDataT } from './catalog';
 import { coerceField, type FieldSpec, type SectionSpec } from './fields';
+import { InspectorFooter, InspectorRating } from './InspectorSection';
+import { isSectionOpen, type OpenState, setAllSections, toggleSection } from './inspector-model';
 import { IconButton } from './table-parts';
 
 type Values = Record<string, Record<string, unknown>>;
@@ -34,6 +38,17 @@ export interface InspectorProps {
   variant?: 'docked' | 'floating';
   onClose?: () => void;
   emptyText?: string;
+  /** Optional star rating shown above the sections (keys 1 to 5 set it, 0 clears it). */
+  rating?: { value: number; onChange: (rating: number) => void };
+  /** Optional footer: Save and Revert, plus Previous or Next item when `position` is given. */
+  actions?: {
+    dirty: boolean;
+    onSave: () => void;
+    onRevert: () => void;
+    onPrev?: () => void;
+    onNext?: () => void;
+    position?: { index: number; count: number };
+  };
 }
 
 const cx = (...p: Array<string | false | null | undefined>) => p.filter(Boolean).join(' ');
@@ -156,14 +171,15 @@ function Section({
   spec,
   values,
   onChange,
-  defaultOpen,
+  open,
+  onToggle,
 }: {
   spec: SectionSpec;
   values: Record<string, unknown>;
   onChange: InspectorProps['onChange'];
-  defaultOpen: boolean;
+  open: boolean;
+  onToggle: () => void;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
   const panel = useId();
   const Icon = open ? ChevronDown : ChevronRight;
   return (
@@ -173,7 +189,7 @@ function Section({
           type="button"
           aria-expanded={open}
           aria-controls={panel}
-          onClick={() => setOpen(!open)}
+          onClick={onToggle}
           className="flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm font-semibold text-fg hover:text-acc focus-visible:outline-2 focus-visible:outline-acc"
         >
           <Icon className="size-4" aria-hidden />
@@ -202,10 +218,16 @@ export function Inspector({
   variant = 'docked',
   onClose,
   emptyText: emptyProp,
+  rating,
+  actions,
 }: InspectorProps) {
   const t = useDataT();
   const title = titleProp ?? t('Data.Inspector.Title');
   const emptyText = emptyProp ?? t('Data.Inspector.Empty');
+  const [open, setOpen] = useState<OpenState>({});
+  const ids = sections.map((s) => s.id);
+  // Only the first section starts open; the user's toggles are kept in `open`.
+  const defaultOpen = (i: number) => i === 0;
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const floating = variant === 'floating';
   const startDrag = (e: React.PointerEvent) => {
@@ -252,6 +274,29 @@ export function Inspector({
           />
         )}
       </header>
+      {rating && (
+        <div className="border-b border-line px-3 py-2">
+          <InspectorRating
+            value={rating.value}
+            onChange={rating.onChange}
+            label={t('Data.Inspector.Rating.Label')}
+          />
+        </div>
+      )}
+      {sections.length > 1 && (
+        <div className="flex items-center justify-end gap-1 border-b border-line px-3 py-1">
+          <IconButton
+            icon={<ChevronsDown className="size-4" />}
+            label={t('Data.Inspector.ExpandAll.Label')}
+            onClick={() => setOpen(setAllSections(ids, true))}
+          />
+          <IconButton
+            icon={<ChevronsUp className="size-4" />}
+            label={t('Data.Inspector.CollapseAll.Label')}
+            onClick={() => setOpen(setAllSections(ids, false))}
+          />
+        </div>
+      )}
       <div className="min-h-0 flex-1 overflow-auto">
         {sections.length === 0 ? (
           <p className="p-4 text-center text-sm text-mute">{emptyText}</p>
@@ -262,11 +307,22 @@ export function Inspector({
               spec={s}
               values={values[s.id] ?? {}}
               onChange={onChange}
-              defaultOpen={i === 0}
+              open={isSectionOpen(open, s.id, defaultOpen(i))}
+              onToggle={() => setOpen((o) => toggleSection(o, s.id, defaultOpen(i)))}
             />
           ))
         )}
       </div>
+      {actions && (
+        <InspectorFooter
+          dirty={actions.dirty}
+          onSave={actions.onSave}
+          onRevert={actions.onRevert}
+          onPrev={actions.onPrev}
+          onNext={actions.onNext}
+          position={actions.position}
+        />
+      )}
     </aside>
   );
 }

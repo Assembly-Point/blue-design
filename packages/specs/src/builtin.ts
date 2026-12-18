@@ -162,7 +162,7 @@ const button = defineSpec({
       id: 'link',
       name: 'Link',
       note: 'Becomes a link when it has an address.',
-      props: { href: '#' },
+      props: { href: '/design/components' },
     },
   ],
   states: {

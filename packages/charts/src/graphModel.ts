@@ -59,16 +59,16 @@ export function pinType(n: GNode, side: 'in' | 'out', pin: number): string {
 export const typesMatch = (out: string, input: string) =>
   out === input || out === 'any' || input === 'any';
 
-export const NODE_W = 150;
-/** Title start inside a card, right inset, and average glyph advance, in screen px at 12 px. */
-const TITLE_X = 30;
-const TITLE_INSET = 8;
-const TITLE_CHAR_PX = 6.5;
-/** Card width in graph units: at least NODE_W, wide enough for the whole label at the fit zoom (TITLE_K). */
+export const NODE_W = 210;
+/** Title start inside a card, right inset (status dot), and average advance of the bold 13 px title, in graph units. */
+export const TITLE_X = 44;
+export const TITLE_INSET = 28;
+export const TITLE_CHAR_UNITS = 7.8;
+/** Card width in graph units: at least NODE_W, wide enough for the whole title at 100 percent. */
 export const nodeWidth = (label: string) =>
-  Math.max(NODE_W, Math.ceil(TITLE_X + TITLE_INSET + (label.length * TITLE_CHAR_PX) / TITLE_K));
-export const HEAD = 26;
-const ROW = 18;
+  Math.max(NODE_W, Math.ceil(TITLE_X + TITLE_INSET + label.length * TITLE_CHAR_UNITS));
+export const HEAD = 34;
+export const ROW = 22;
 /** Body strip under the pins: preview text on top, status badge below. */
 export const BODY_H = 44;
 

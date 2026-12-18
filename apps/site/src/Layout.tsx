@@ -281,7 +281,7 @@ export function Layout() {
           <Footer
             lang={locale === 'fr' ? 'fr' : 'en'}
             healthUrl="/design/api/health"
-            commitUrl="https://github.com/AldeRoberge/apds/commit/"
+            commitUrl="https://github.com/Assembly-Point/apds/commit/"
             changelogHref="/design/changelog"
             statusHref="/design/status"
           />

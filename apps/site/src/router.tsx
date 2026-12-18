@@ -16,6 +16,7 @@ import { Audio } from './Audio';
 import { Automations } from './Automations';
 import { Blog } from './Blog';
 import { BlogPostPage } from './BlogPost';
+import { Changelog } from './Changelog';
 import { Comparisons } from './Comparisons';
 import { DeveloperToolsPage } from './DeveloperTools';
 import { Docs, Wiki } from './Docs';
@@ -73,6 +74,7 @@ const routeTree = rootRoute.addChildren([
   page('/wiki', Wiki),
   page('/docs', Docs),
   page('/blog', Blog),
+  page('/changelog', Changelog),
   page('/blog/$slug', BlogPostPage),
   ...SECTION_IDS.map((id) => page(`/section/${id}`, () => <SectionPage id={id} />)),
   ...demoRoutes(rootRoute),
