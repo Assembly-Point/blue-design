@@ -34,7 +34,7 @@ export interface DropdownItem {
 const EDGE = 8;
 
 const triggerCls =
-  'apc-focus inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] px-2.5 text-sm text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
+  'apc-focus inline-flex min-h-11 shrink-0 items-center gap-1.5 sm:min-h-8rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] px-2.5 text-sm text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
 const panelCls =
   'fixed z-50 min-w-52 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-1 text-[var(--ap-text)] shadow-lg';
 const itemCls =

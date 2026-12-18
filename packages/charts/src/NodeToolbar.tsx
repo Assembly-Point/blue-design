@@ -22,7 +22,7 @@ import { useT } from './catalog';
 import type { ImportErrorCode, Workflow } from './workflowStore';
 
 const btn =
-  'apc-focus inline-flex min-h-8 items-center gap-1.5 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] px-2.5 text-sm text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
+  'apc-focus inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[var(--ap-radius-md)] sm:min-h-8 sm:min-w-0 sm:justify-start border border-[var(--ap-border)] px-2.5 text-sm text-[var(--ap-text)] enabled:hover:bg-[var(--ap-border)] disabled:opacity-40';
 
 /** Callbacks for the workflow bar. The bar holds no data: the caller owns the store. */
 export interface WorkflowBarProps {
@@ -70,7 +70,7 @@ export function WorkflowBar({
   };
   return (
     <div
-      className="flex flex-nowrap items-center gap-1 overflow-x-auto sm:flex-wrap"
+      className="flex flex-wrap items-center gap-1"
       role="toolbar"
       aria-label={t('Charts.NodeEditor.Workflow.Label')}
     >
@@ -79,7 +79,8 @@ export function WorkflowBar({
       </label>
       <input
         id="apc-workflow-name"
-        className="apc-focus h-7 w-28 shrink-0 rounded border border-[var(--ap-border)] sm:w-40 bg-transparent px-2 text-xs text-[var(--ap-text)]"
+        className="apc-focus h-11 min-w-28 flex-1 basis-32 rounded border border-[var(--ap-border)] sm:h-7 sm:w-40 sm:flex-none bg-transparent px-2 text-sm sm:text-xs text-[var(--ap-text)]"
+        title={name}
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
@@ -88,7 +89,7 @@ export function WorkflowBar({
       </label>
       <select
         id="apc-workflow-picker"
-        className="apc-focus h-7 shrink-0 rounded border border-[var(--ap-border)] bg-transparent px-1 text-xs text-[var(--ap-text)]"
+        className="apc-focus h-11 shrink-0 rounded border border-[var(--ap-border)] bg-transparent px-1 text-sm sm:h-7 sm:text-xs text-[var(--ap-text)]"
         value={currentId ?? ''}
         onChange={(e) => pick(e.target.value)}
       >
@@ -128,7 +129,7 @@ export function WorkflowBar({
         <>
           <button
             type="button"
-            className="apc-focus inline-flex h-7 items-center gap-1 rounded px-2 text-xs text-[var(--ap-text)] hover:bg-[var(--ap-border)]"
+            className="apc-focus inline-flex min-h-11 items-center gap-1 rounded px-2 text-sm sm:h-7 sm:min-h-0 sm:text-xs text-[var(--ap-text)] hover:bg-[var(--ap-border)]"
             onClick={() => {
               setConfirming(false);
               onDelete();
@@ -250,7 +251,7 @@ export function NodeToolbar({
   const hasRun = Boolean(onRun || onRunNode || onStop);
   return (
     <div
-      className="flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:flex-wrap"
+      className="flex flex-wrap items-center gap-1.5"
       role="toolbar"
       aria-label={t('Charts.NodeEditor.Toolbar.Label')}
     >
