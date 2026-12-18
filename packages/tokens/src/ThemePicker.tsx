@@ -25,6 +25,7 @@ import {
   MotionIcon,
   PaletteIcon,
   RulerIcon,
+  StrengthIcon,
   SunIcon,
   TextSizeIcon,
 } from './icons';
@@ -299,6 +300,9 @@ export function ThemePicker({
               checked={theme.blue.on}
               onChange={(e) => theme.setBlue({ on: e.target.checked })}
             />
+            <span className="text-[var(--ap-text-muted)]">
+              <FilterIcon />
+            </span>
             {tr('Tokens.Theme.Filter.On.Label')}
           </label>
           <label className="inline-flex items-center gap-2">
@@ -307,9 +311,15 @@ export function ThemePicker({
               checked={theme.blue.automatic}
               onChange={(e) => theme.setBlue({ automatic: e.target.checked })}
             />
+            <span className="text-[var(--ap-text-muted)]">
+              <AutoIcon />
+            </span>
             {tr('Tokens.Theme.Filter.Automatic.Label')}
           </label>
-          <label className="inline-flex items-center gap-2">
+          <label className="inline-flex min-w-0 items-center gap-2">
+            <span className="text-[var(--ap-text-muted)]">
+              <StrengthIcon />
+            </span>
             {tr('Tokens.Theme.Filter.Strength.Label')}
             <input
               type="range"

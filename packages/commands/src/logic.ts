@@ -42,6 +42,8 @@ export interface MenuItem {
   disabled?: boolean;
   danger?: boolean;
   separatorBefore?: boolean;
+  /** Small title drawn above this row, to start a titled section (Card Studio's menu style). */
+  heading?: string;
   children?: MenuItem[];
   run?: () => void;
 }

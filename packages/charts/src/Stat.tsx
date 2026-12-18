@@ -9,11 +9,14 @@
  * bad). sparkPoints does the geometry for the sparkline.
  * Why an icon and a label too: status is never shown by colour alone. Each level also has an icon
  * and a word (OK, Warning, Critical).
- * Gotcha: a sparkline is decorative, so always pair it with a text value for screen readers.
+ * Hover info: a sparkline answers pointer, touch and keyboard: a vertical line, a dot on the
+ * line and the value (sparkIndexAt maps the pointer to the nearest point).
+ * Gotcha: it still carries only the trend, so pair it with a text value for screen readers.
  */
 import { AlertTriangle, CheckCircle2, OctagonAlert } from 'lucide-react';
+import { useState } from 'react';
 import { type ChartsMsgKey, useT } from './catalog';
-import { extent, linearScale } from './scale';
+import { extent, formatCompact, linearScale } from './scale';
 
 /** Points for a sparkline polyline in a w x h box with `pad` px inset. */
 export function sparkPoints(
@@ -42,51 +45,133 @@ const LEVEL = {
   bad: { color: 'var(--ap-danger)', labelKey: 'Charts.Stat.Bad.Label', Icon: OctagonAlert },
 } as const satisfies Record<Level, { color: string; labelKey: ChartsMsgKey; Icon: unknown }>;
 
-/** 2px line, end dot with a surface ring, no axes. Decorative: pair it with a text value. */
+/** Index of the sparkline point nearest to a pointer x (px from the svg's left edge). Pure. */
+export function sparkIndexAt(px: number, width: number, count: number, pad = 3): number {
+  if (count <= 0) return -1;
+  if (count === 1) return 0;
+  const t = (px - pad) / Math.max(1, width - pad * 2);
+  return Math.max(0, Math.min(count - 1, Math.round(t * (count - 1))));
+}
+
+/**
+ * 2px line, end dot with a surface ring, no axes. Hover, touch or focus shows a vertical line, a
+ * dot on the line and the value; arrow keys move it. `labels` names each point (a date, say).
+ */
 export function Sparkline({
   values,
   width = 96,
   height = 28,
   area = false,
   label,
+  format = formatCompact,
+  labels,
 }: {
   values: number[];
   width?: number;
   height?: number;
   area?: boolean;
   label?: string;
+  format?: (v: number) => string;
+  labels?: string[];
 }) {
+  const t = useT();
+  const [cursor, setCursor] = useState<number | null>(null);
   const pts = sparkPoints(values, width, height, 3);
   const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
   const end = pts[pts.length - 1];
+  const at = cursor !== null ? pts[cursor] : undefined;
+  const value = cursor !== null ? (values[cursor] ?? 0) : 0;
+  const move = (clientX: number, el: Element) => {
+    const r = el.getBoundingClientRect();
+    const px = ((clientX - r.left) / Math.max(1, r.width)) * width;
+    const i = sparkIndexAt(px, width, values.length);
+    setCursor(i >= 0 ? i : null);
+  };
   return (
-    <svg
-      width={width}
-      height={height}
-      role={label ? 'img' : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
-      className="block shrink-0"
-    >
-      {area && pts.length > 1 && (
-        <path
-          d={`${d}L${width - 3},${height}L3,${height}Z`}
-          fill="var(--ap-chart-1)"
-          fillOpacity={0.18}
-        />
+    <div className="relative shrink-0" style={{ width, height }}>
+      <svg
+        width={width}
+        height={height}
+        role="img"
+        aria-label={label ?? t('Charts.Spark.Label', { count: values.length })}
+        tabIndex={values.length > 1 ? 0 : undefined}
+        className="apc-focus block touch-none"
+        onPointerMove={(e) => move(e.clientX, e.currentTarget)}
+        onPointerDown={(e) => move(e.clientX, e.currentTarget)}
+        onPointerLeave={() => setCursor(null)}
+        onBlur={() => setCursor(null)}
+        onKeyDown={(e) => {
+          const last = values.length - 1;
+          const next =
+            e.key === 'ArrowLeft'
+              ? Math.max(0, (cursor ?? last + 1) - 1)
+              : e.key === 'ArrowRight'
+                ? Math.min(last, (cursor ?? -1) + 1)
+                : e.key === 'Home'
+                  ? 0
+                  : e.key === 'End'
+                    ? last
+                    : null;
+          if (e.key === 'Escape') setCursor(null);
+          if (next === null) return;
+          e.preventDefault();
+          setCursor(next);
+        }}
+      >
+        {area && pts.length > 1 && (
+          <path
+            d={`${d}L${width - 3},${height}L3,${height}Z`}
+            fill="var(--ap-chart-1)"
+            fillOpacity={0.18}
+          />
+        )}
+        <path d={d} fill="none" stroke="var(--ap-chart-1)" strokeWidth={2} strokeLinejoin="round" />
+        {end && (
+          <circle
+            cx={end[0]}
+            cy={end[1]}
+            r={3}
+            fill="var(--ap-chart-1)"
+            stroke="var(--ap-surface)"
+            strokeWidth={2}
+          />
+        )}
+        {at && (
+          <g pointerEvents="none">
+            <line className="apc-axis" x1={at[0]} x2={at[0]} y1={0} y2={height} />
+            <circle
+              cx={at[0]}
+              cy={at[1]}
+              r={4}
+              fill="var(--ap-chart-1)"
+              stroke="var(--ap-surface)"
+              strokeWidth={2}
+            />
+          </g>
+        )}
+      </svg>
+      {at && cursor !== null && (
+        <div
+          className="apc-tip whitespace-nowrap tabular-nums"
+          role="status"
+          aria-label={t('Charts.Spark.Point.Label', {
+            index: cursor + 1,
+            count: values.length,
+            value: format(value),
+          })}
+          style={{
+            minWidth: 0,
+            padding: '2px 6px',
+            bottom: height + 4,
+            left: at[0] > width / 2 ? undefined : at[0] - 8,
+            right: at[0] > width / 2 ? width - at[0] - 8 : undefined,
+          }}
+        >
+          {labels?.[cursor] && <div className="text-[var(--ap-text-muted)]">{labels[cursor]}</div>}
+          <div className="font-medium">{format(value)}</div>
+        </div>
       )}
-      <path d={d} fill="none" stroke="var(--ap-chart-1)" strokeWidth={2} strokeLinejoin="round" />
-      {end && (
-        <circle
-          cx={end[0]}
-          cy={end[1]}
-          r={3}
-          fill="var(--ap-chart-1)"
-          stroke="var(--ap-surface)"
-          strokeWidth={2}
-        />
-      )}
-    </svg>
+    </div>
   );
 }
 

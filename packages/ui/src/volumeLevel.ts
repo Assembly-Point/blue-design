@@ -1,7 +1,7 @@
 /**
- * volumeIcon.ts: which vvd-icons speaker to show for a volume level.
+ * volumeLevel.ts: which vvd-icons speaker to show for a volume level.
  *
- * Kept apart from VolumeIcon.tsx so the thresholds can be tested without a DOM.
+ * Kept apart from VolumeIcon.tsx (and named differently: file names that differ only by case clash on Windows) so the thresholds can be tested without a DOM.
  * Muted, or a level at the bottom of the range, shows the crossed speaker; then one, two
  * and three sound lines as the level rises. Values outside the range are clamped.
  */
