@@ -105,9 +105,7 @@ export function NodeMenuDropdown({
         <div ref={list} role="menu" aria-label={label} className={panelCls} onKeyDown={onKey}>
           {items.map((it) => (
             <div key={it.id}>
-              {it.separatorBefore && (
-                <hr className="my-1 border-[var(--ap-border)]" />
-              )}
+              {it.separatorBefore && <hr className="my-1 border-[var(--ap-border)]" />}
               <button
                 type="button"
                 role="menuitem"
