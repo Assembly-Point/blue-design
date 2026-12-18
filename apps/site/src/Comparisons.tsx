@@ -160,9 +160,10 @@ function ComparisonsBody() {
         ))}
       </div>
 
-      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be keyboard reachable (axe scrollable-region-focusable) */}
       <div
         role="region"
+        aria-label={t('Site.Comparisons.Table.Title')}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be keyboard reachable (axe scrollable-region-focusable)
         tabIndex={0}
         className="overflow-x-auto rounded-lg border border-line bg-bg"
       >
