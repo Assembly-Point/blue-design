@@ -1,5 +1,8 @@
 # Changelog
 
+- On a laptop or desktop the graph canvas fills the height left under the toolbar, with the dock under it (at least 480 px); phones keep their size.
+  fr: Sur ordinateur, le canevas du graphe remplit la hauteur restante sous la barre d’outils, avec le panneau du bas dessous (480 px minimum); les téléphones gardent leur taille.
+
 - Photo and card grids show a result count, a compact or comfortable density toggle, and a "Group similar" toggle that puts similar cards under one collapsible header with their count.
   fr: Les grilles de cartes affichent maintenant le nombre de résultats, un bouton de densité compact ou confortable, et « Grouper les similaires » qui regroupe les cartes semblables sous un en-tête repliable avec leur nombre.
 
