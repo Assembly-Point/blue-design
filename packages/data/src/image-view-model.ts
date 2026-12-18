@@ -59,10 +59,41 @@ export function toggleImageLayer(enabled: readonly string[], id: string): string
   return enabled.includes(id) ? enabled.filter((x) => x !== id) : [...enabled, id];
 }
 
+/** A detection box in image coordinates: x, y, w, h are fractions (0..1) of the picture size. */
+export interface LayerBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 export interface ImageLayer {
   id: string;
   label: string;
   count: number;
+  /** Boxes drawn on the picture while the layer is on. */
+  boxes?: readonly LayerBox[];
+}
+
+/** Keeps a box inside the picture (0..1 on each side) and drops boxes with no area. */
+export function clampBox(box: LayerBox): LayerBox | null {
+  const x = Math.min(1, Math.max(0, box.x));
+  const y = Math.min(1, Math.max(0, box.y));
+  const w = Math.min(1 - x, Math.max(0, box.w));
+  const h = Math.min(1 - y, Math.max(0, box.h));
+  return w > 0 && h > 0 ? { x, y, w, h } : null;
+}
+
+/** Boxes of the layers that are on, in layer order, clamped to the picture. */
+export function visibleBoxes(
+  layers: readonly ImageLayer[],
+  enabled: readonly string[],
+): LayerBox[] {
+  return layers
+    .filter((layer) => enabled.includes(layer.id))
+    .flatMap((layer) => layer.boxes ?? [])
+    .map(clampBox)
+    .filter((box): box is LayerBox => box !== null);
 }
 
 /** Sum of the counts of the layers that are on: the number of detections the user sees. */

@@ -5,6 +5,7 @@ import {
   counterParts,
   rotateBy,
   toggleImageLayer,
+  visibleBoxes,
   visibleCount,
   wrapIndex,
   zoomStep,
@@ -72,5 +73,28 @@ describe('image viewer layer toggles', () => {
     ];
     expect(visibleCount(layers, ['faces', 'ocr'])).toBe(6);
     expect(visibleCount(layers, [])).toBe(0);
+  });
+});
+
+describe('image viewer detection boxes', () => {
+  const layers = [
+    { id: 'faces', label: 'Visages', count: 2, boxes: [{ x: 0.1, y: 0.1, w: 0.2, h: 0.2 }] },
+    { id: 'ocr', label: 'OCR', count: 1, boxes: [{ x: 0.9, y: 0.9, w: 0.5, h: 0.5 }] },
+  ];
+
+  it('returns only the boxes of the layers that are on', () => {
+    expect(visibleBoxes(layers, ['faces'])).toEqual([{ x: 0.1, y: 0.1, w: 0.2, h: 0.2 }]);
+  });
+
+  it('returns no box when every layer is off', () => {
+    expect(visibleBoxes(layers, [])).toEqual([]);
+  });
+
+  it('keeps every box inside the picture', () => {
+    const [box] = visibleBoxes(layers, ['ocr']);
+    expect(box?.x).toBeCloseTo(0.9);
+    expect(box?.y).toBeCloseTo(0.9);
+    expect(box?.w).toBeCloseTo(0.1);
+    expect(box?.h).toBeCloseTo(0.1);
   });
 });

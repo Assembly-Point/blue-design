@@ -38,9 +38,31 @@ export function ImageViewerDemo() {
           enabledLayers={enabled}
           onEnabledLayersChange={setEnabled}
           layers={[
-            { id: 'berries', label: t('Play.Viewer.Layer.Berries'), count: 112 },
-            { id: 'bees', label: t('Play.Viewer.Layer.Bees'), count: 2 },
-            { id: 'spots', label: t('Play.Viewer.Layer.Spots'), count: 6 },
+            {
+              id: 'berries',
+              label: t('Play.Viewer.Layer.Berries'),
+              count: 112,
+              boxes: [
+                { x: 0.12, y: 0.18, w: 0.1, h: 0.12 },
+                { x: 0.55, y: 0.4, w: 0.12, h: 0.14 },
+                { x: 0.3, y: 0.66, w: 0.09, h: 0.1 },
+              ],
+            },
+            {
+              id: 'bees',
+              label: t('Play.Viewer.Layer.Bees'),
+              count: 2,
+              boxes: [{ x: 0.7, y: 0.12, w: 0.14, h: 0.1 }],
+            },
+            {
+              id: 'spots',
+              label: t('Play.Viewer.Layer.Spots'),
+              count: 6,
+              boxes: [
+                { x: 0.02, y: 0.8, w: 0.2, h: 0.12 },
+                { x: 0.8, y: 0.7, w: 0.16, h: 0.14 },
+              ],
+            },
           ]}
         />
       </Ds>

@@ -37,6 +37,7 @@ import {
   type ImageViewState,
   rotateBy,
   toggleImageLayer,
+  visibleBoxes,
   wrapIndex,
   zoomStep,
 } from './image-view-model';
@@ -82,6 +83,7 @@ export function ImageViewer({
   const [naturalWidth, setNaturalWidth] = useState(0);
   const [showInfo, setShowInfo] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const boxes = visibleBoxes(layers, enabledLayers);
 
   // A new image starts fitted and unrotated, like every photo viewer (state kept per index).
   const [viewFor, setViewFor] = useState(index);
@@ -257,17 +259,34 @@ export function ImageViewer({
 
       <div className="relative flex h-[min(55vh,40rem)] w-full items-center justify-center overflow-hidden rounded-blue-design bg-bg">
         {current ? (
-          <img
-            src={current.src}
-            alt={current.alt}
-            draggable={false}
-            onLoad={(e) => {
-              setNaturalWidth(e.currentTarget.naturalWidth);
-              setFittedWidth(e.currentTarget.clientWidth);
-            }}
-            className="max-h-full max-w-full object-contain transition-transform"
+          <div
+            className="relative inline-block max-w-full transition-transform"
             style={{ transform: `rotate(${view.rotation}deg) scale(${view.zoom})` }}
-          />
+          >
+            <img
+              src={current.src}
+              alt={current.alt}
+              draggable={false}
+              onLoad={(e) => {
+                setNaturalWidth(e.currentTarget.naturalWidth);
+                setFittedWidth(e.currentTarget.clientWidth);
+              }}
+              className="block max-h-[min(55vh,40rem)] max-w-full"
+            />
+            {boxes.map((box) => (
+              <span
+                key={`${box.x},${box.y},${box.w},${box.h}`}
+                aria-hidden="true"
+                className="pointer-events-none absolute border-2 border-acc"
+                style={{
+                  left: `${box.x * 100}%`,
+                  top: `${box.y * 100}%`,
+                  width: `${box.w * 100}%`,
+                  height: `${box.h * 100}%`,
+                }}
+              />
+            ))}
+          </div>
         ) : (
           <p className="m-0 text-sm text-mute">{t('Data.Viewer.Empty')}</p>
         )}
