@@ -1,4 +1,3 @@
-2026-12-18 impl-99: default vitest testTimeout and hookTimeout 30000 ms in the shared config so slow tests stop failing Deploy on the loaded runner; vitest.config.ts, handoffs/LOG.md
 # Log (one line per small fix: date, agent, what, files). Add at the bottom.
 
 2026-12-17 claude: moved Systems sub task statuses from systemsTasks.ts into site/roadmap.json (c field); site/roadmap.json, apps/site/src/SystemsPage.tsx
@@ -59,3 +58,4 @@
 2026-12-18 claude: Bleuet revamp (menu, farm pages, 3D berries, pie tables, docs), see handoffs/2026-12-18-0446-claude-bleuet-revamp.md
   2026-12-18 claude: phone comparisons page no longer scrolls sideways (Pair grid uses minmax(0,1fr)), apps/site/src/demos/Pair.tsx, CHANGELOG.md
   2026-12-18 claude: Textarea double focus ring fixed; economy mode (no box-shadow) now draws an accent outline on .blue-design-field so Input/Textarea keep keyboard focus: packages/ui/src/Textarea.tsx, effects.css, CHANGELOG.md
+2026-12-18 impl-99: default vitest testTimeout and hookTimeout 30000 ms in the shared config so slow tests stop failing Deploy on the loaded runner; vitest.config.ts, handoffs/LOG.md
