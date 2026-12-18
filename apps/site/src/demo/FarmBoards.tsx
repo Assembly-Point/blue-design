@@ -165,10 +165,20 @@ function Season({ lang }: { lang: Lang }) {
       }),
     [t],
   );
+  // The calendar is controlled: moves are kept here by id and shown on top of the seasonal items.
+  const [dates, setDates] = useState<Record<string, string>>({});
+  const shown = useMemo(
+    () => items.map((it) => (dates[it.id] ? { ...it, date: dates[it.id] } : it)),
+    [items, dates],
+  );
   return (
     <FarmSection id="season" title={t('Demo.Data.Season.Title')}>
       <Ds name="Calendar">
-        <Calendar items={items} locale={lang} />
+        <Calendar
+          items={shown}
+          locale={lang}
+          onMove={(id, date) => setDates((prev) => ({ ...prev, [id]: date }))}
+        />
       </Ds>
     </FarmSection>
   );

@@ -23,6 +23,8 @@
 - The search field in data tables and card grids is now the same component as the palette and command lists: it has a clear button with an icon, a 44 px touch target and the same keyboard behaviour everywhere.
   fr: Le champ de recherche des tableaux de données et des grilles de cartes est maintenant le même composant que celui de la palette et des listes de commandes : il a un bouton d’effacement avec icône, une cible tactile de 44 px et le même comportement au clavier partout.
 
+- Calendar events can be rescheduled: drag an event to another day (on a phone, hold it first), or focus it and press Alt+Arrow to move it a day or a week. Each move shows an Undo strip that puts it back.
+  fr: Les événements du calendrier se reprogramment : glissez un événement vers un autre jour (sur téléphone, maintenez-le d’abord), ou sélectionnez-le et appuyez sur Alt+flèche pour le déplacer d’un jour ou d’une semaine. Chaque déplacement affiche une bande Annuler qui le remet en place.
 - Kanban cards open with Enter or Space, a card deleted from the keyboard comes back with an Undo strip, and the card menu starts with Ouvrir.
   fr: Les cartes du kanban s’ouvrent avec Entrée ou Espace, une carte supprimée au clavier se rétablit avec la bande Annuler, et le menu de carte commence par Ouvrir.
 

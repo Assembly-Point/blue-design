@@ -12,7 +12,7 @@
 import { CircleCheck, ListTodo, Loader } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
-import type { BoardItem } from '../board-model';
+import { type BoardItem, rescheduleItem } from '../board-model';
 import { Calendar } from '../Calendar';
 import { CardGrid } from '../CardGrid';
 import { useDataT } from '../catalog';
@@ -266,7 +266,13 @@ export function KanbanDemo({ variant }: { variant: 'lanes' | 'tabs' }) {
 }
 export function CalendarDemo() {
   const b = useBoardItems();
-  return <Calendar items={b.items} initial="2026-12-17" />;
+  return (
+    <Calendar
+      items={b.items}
+      initial="2026-12-17"
+      onMove={(id, date) => b.setItems(rescheduleItem(b.items, id, date))}
+    />
+  );
 }
 
 const seedJobs: QueueItem[] = [
