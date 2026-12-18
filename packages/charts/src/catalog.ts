@@ -98,6 +98,8 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Inspector.Title': 'Propriétés',
       'Charts.NodeEditor.Inspector.Empty': 'Choisissez un nœud pour voir ses propriétés.',
       'Charts.NodeEditor.Inspector.NoIssues': 'Aucun problème',
+      'Charts.NodeEditor.Inspector.Open': 'Inspecter',
+      'Charts.NodeEditor.Inspector.Close': 'Fermer le panneau',
       'Charts.NodeEditor.Panel.Label': 'Détails du graphe',
       'Charts.NodeEditor.Panel.Tab.Problems': 'Problèmes',
       'Charts.NodeEditor.Panel.Tab.Execution': 'Exécution',
@@ -164,6 +166,8 @@ export const chartsMessages = registerCatalog(
 
       'Charts.Zoom.Hint.Label':
         '{label}. Ctrl et molette pour zoomer, flèches pour déplacer, 0 pour réinitialiser.',
+      'Charts.Zoom.HintPlain.Label':
+        '{label}. Molette pour zoomer, flèches pour déplacer, 0 pour réinitialiser.',
 
       'Charts.ForceGraph.View.Label': 'Affichage',
       'Charts.ForceGraph.Graph.Label': 'Graphe',
@@ -347,6 +351,8 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Inspector.Title': 'Inspector',
       'Charts.NodeEditor.Inspector.Empty': 'Select a node to see its details.',
       'Charts.NodeEditor.Inspector.NoIssues': 'No problems',
+      'Charts.NodeEditor.Inspector.Open': 'Inspect',
+      'Charts.NodeEditor.Inspector.Close': 'Close panel',
       'Charts.NodeEditor.Panel.Label': 'Graph details',
       'Charts.NodeEditor.Panel.Tab.Problems': 'Problems',
       'Charts.NodeEditor.Panel.Tab.Execution': 'Execution',
@@ -412,6 +418,7 @@ export const chartsMessages = registerCatalog(
       'Charts.NodeEditor.Status.Added': 'Node added',
 
       'Charts.Zoom.Hint.Label': '{label}. Ctrl and wheel to zoom, arrows to pan, 0 to reset.',
+      'Charts.Zoom.HintPlain.Label': '{label}. Wheel to zoom, arrows to pan, 0 to reset.',
 
       'Charts.ForceGraph.View.Label': 'View',
       'Charts.ForceGraph.Graph.Label': 'Graph',

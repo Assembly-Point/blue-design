@@ -7,6 +7,8 @@
 
 - The selection box in the builder follows its block when the content above it or inside it changes size, so it no longer sits on empty space.
   fr: Le cadre de sélection du constructeur suit son bloc quand le contenu au-dessus ou à l’intérieur change de taille, au lieu de rester sur un espace vide.
+- An empty automations list says what to do next and offers a button to create the first rule, instead of a bare sentence.
+  fr: La liste d’automatisations vide indique quoi faire ensuite et propose un bouton pour créer la première règle, au lieu d’une simple phrase.
 
 - On a laptop or desktop the graph canvas fills the height left under the toolbar, with the dock under it (at least 480 px); phones keep their size.
   fr: Sur ordinateur, le canevas du graphe remplit la hauteur restante sous la barre d’outils, avec le panneau du bas dessous (480 px minimum); les téléphones gardent leur taille.
@@ -14,6 +16,8 @@
 - Photo and card grids show a result count, a compact or comfortable density toggle, and a "Group similar" toggle that puts similar cards under one collapsible header with their count.
   fr: Les grilles de cartes affichent maintenant le nombre de résultats, un bouton de densité compact ou confortable, et « Grouper les similaires » qui regroupe les cartes semblables sous un en-tête repliable avec leur nombre.
 
+- On phones the graph canvas takes the full width, and the node inspector opens as a bottom sheet with an Inspect button (Escape or the close button closes it).
+  fr: Sur téléphone, le canevas du graphe prend toute la largeur, et le panneau de propriétés d’un nœud s’ouvre en feuille au bas de l’écran avec un bouton Inspecter (Échap ou le bouton fermer la ferme).
 - The battery economy window opens full screen on phones, with a close button, and on desktop it opens next to the button and stays on screen.
   fr: La fenêtre du mode économie (icône de batterie) s’ouvre en plein écran sur téléphone, avec un bouton pour fermer, et sur ordinateur elle s’ouvre à côté du bouton sans sortir de l’écran.
 - A light and dark switch now sits at the top right of every page on desktop, next to the one on phones.
@@ -25,6 +29,9 @@
 - The design system is now called Blue Design, everywhere in the wiki, demo, builder, link previews and docs.
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
+
+- The mouse wheel zooms the graph demo, no Ctrl key needed; Ctrl+wheel and pinch still work.
+  fr: La molette de la souris zoome dans la démo de graphe, sans besoin de la touche Ctrl; Ctrl+molette et le pincement fonctionnent toujours.
 
 - The keyboard demo lights every key you press, including the function row, the navigation keys, the Windows and menu keys, and the key above Tab, and held keys show their colour again.
   fr: La démo du clavier allume chaque touche que vous pressez, y compris la rangée de fonctions, les touches de navigation, les touches Windows et menu, et la touche au-dessus de Tab, et les touches maintenues reprennent leur couleur.
