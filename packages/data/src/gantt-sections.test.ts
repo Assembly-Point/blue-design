@@ -3,8 +3,10 @@ import type { GanttTask } from './gantt-model';
 import {
   arrangeTasks,
   filterTasks,
+  formatCollapsed,
   groupSections,
   nextInList,
+  parseCollapsed,
   parseGanttSort,
   parseGanttTone,
   sortTasks,
@@ -126,5 +128,17 @@ describe('collapse and URL helpers', () => {
     expect(parseGanttSort('title')).toBe('title');
     expect(parseGanttTone(null)).toBe('all');
     expect(parseGanttTone('warn')).toBe('warn');
+  });
+});
+
+describe('collapsed sections in the URL', () => {
+  it('round-trips names, including the unnamed section', () => {
+    const list = ['Cuisine', 'Salon, cave', ''];
+    expect(parseCollapsed(formatCollapsed(list))).toEqual(list);
+  });
+
+  it('reads no fold from an absent or empty parameter', () => {
+    expect(parseCollapsed(null)).toEqual([]);
+    expect(formatCollapsed([])).toBe('');
   });
 });

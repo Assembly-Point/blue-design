@@ -263,3 +263,37 @@ describe('Gantt stage segments', () => {
     expect(screen.queryByRole('list', { name: 'Stages' })).toBeNull();
   });
 });
+
+describe('Gantt section folding', () => {
+  const grouped: GanttTask[] = [
+    {
+      id: 'a',
+      title: 'Design',
+      start: '2026-01-05',
+      end: '2026-01-09',
+      progress: 0.5,
+      section: 'Cuisine',
+    },
+    { id: 'b', title: 'Build', start: '2026-01-08', end: '2026-01-20', section: 'Salon' },
+  ];
+
+  it('folds a section, hides its rows and keeps the fold in the URL', async () => {
+    render(<Gantt tasks={grouped} labels={labels} />);
+    const header = screen.getByRole('button', { name: /Cuisine/ });
+    expect(header.getAttribute('aria-expanded')).toBe('true');
+    await userEvent.click(header);
+    expect(header.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('button', { name: 'Design' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Build' })).toBeTruthy();
+    expect(new URL(window.location.href).searchParams.get('collapsed')).toBe('Cuisine');
+  });
+
+  it('restores a folded section from the URL', () => {
+    window.history.replaceState(null, '', '/?collapsed=Cuisine');
+    render(<Gantt tasks={grouped} labels={labels} />);
+    expect(screen.getByRole('button', { name: /Cuisine/ }).getAttribute('aria-expanded')).toBe(
+      'false',
+    );
+    expect(screen.queryByRole('button', { name: 'Design' })).toBeNull();
+  });
+});

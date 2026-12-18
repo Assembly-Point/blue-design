@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18
+
+- Gantt sections fold and stay folded: the fold is kept in the link, and days before today are shaded.
+  fr: Les sections du diagramme de Gantt se replient et restent repliées (le lien les garde), et les jours passés sont grisés.
+
 - The design side menu groups the building blocks as Components, adds a Screens group for the visual builder, and keeps the wiki and guides apart under Documentation. Each package on the Components page has a Documentation popup.
   fr: Le menu latéral du design regroupe les briques sous Briques, ajoute un groupe Écrans pour l’éditeur visuel, et garde le wiki et les guides à part sous Documentation. Chaque paquet de la page Composants a une fenêtre de documentation.
 
