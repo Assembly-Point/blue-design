@@ -8,8 +8,8 @@
  * lookalike (right), using the shared Pair layout and the shadcn look's theme class.
  * Gotcha: NAME and THEME at the top of the file are the labels and CSS class used for every row. Change them there.
  */
-import { Button, Input, Slider, Spinner } from '@blue-design/ui';
-import { Check, Loader2, Mail, Plus, Search, Trash2, Volume2 } from 'lucide-react';
+import { Button, Input, Slider, Spinner, VolumeIcon } from '@blue-design/ui';
+import { Check, Loader2, Mail, Plus, Search, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useComparisonT } from './catalog.comparisons';
 import { Pair } from './Pair';
@@ -208,7 +208,7 @@ function SliderRow() {
       blueDesign={
         <Slider
           label={volume}
-          icon={<Volume2 className="size-4" />}
+          icon={<VolumeIcon value={v} />}
           value={v}
           onChange={setV}
           format={(n) => t('Site.Comparisons.Demo.Percent.Value', { n })}
