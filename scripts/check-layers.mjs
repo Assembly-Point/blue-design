@@ -21,7 +21,7 @@ export const LAYERS = {
   'system-client': 1,
   meta: 1,
   commands: 2,
-  data: 2,
+  data: 3,
   audio: 2,
   systems: 2,
   feedback: 3,

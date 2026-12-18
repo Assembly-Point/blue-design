@@ -2,18 +2,31 @@
  * Kanban.tsx: a board of cards in columns, for tracking work through stages.
  *
  * Context: @apds/data shows the same records in several shapes. This is the board view: each card
- * sits in one column (for example To do, Doing, Done) and moves when the user drags it or uses
- * the arrow buttons. The card list is the same BoardItem list the calendar uses.
+ * sits in one column (for example To do, Doing, Done) and moves when the user drags it, uses the
+ * arrow keys, or picks a move from its right-click menu. The card list is the same BoardItem list
+ * the calendar uses.
  * What it implements: Kanban renders the columns with their cards in the order of the array
  * (cardsByColumn) and reports every move as a new item list through onChange. Two layouts exist:
  * lanes (side-by-side columns with drag and drop, for desktop) and tabs (one column at a time,
- * for phones). Moving a card is pure logic in board-model.ts (moveCard).
+ * for phones). Moving a card is pure logic in board-model.ts (moveCard, moveByKey). A focused card
+ * moves with the arrow keys and keeps focus; right-click (or long press) opens the shared
+ * ContextMenu with move-to-column, move-to-top and delete. Delete asks first in a Dialog.
  * Gotcha: the component never edits its own data. The app must store the new list it receives,
  * or the board will snap back to the old order.
  */
-import { ArrowLeft, ArrowRight, GripVertical } from 'lucide-react';
-import { useState } from 'react';
-import { type BoardItem, cardsByColumn, moveCard } from './board-model';
+import { FloatingMenu, type MenuItem, useContextMenu } from '@apds/commands';
+import { Button, Dialog } from '@apds/ui';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpToLine,
+  Columns3,
+  GripVertical,
+  Trash2,
+  X,
+} from 'lucide-react';
+import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { type BoardItem, cardsByColumn, type MoveKey, moveByKey, moveCard } from './board-model';
 import { useDataT } from './catalog';
 import { IconButton } from './table-parts';
 
@@ -30,14 +43,20 @@ export interface KanbanProps {
   variant?: 'lanes' | 'tabs';
 }
 
+type CardMenu = ReturnType<typeof useContextMenu>['props'];
+
 const toneBar = { acc: 'bg-acc', ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad' } as const;
 const cx = (...p: Array<string | false | null | undefined>) => p.filter(Boolean).join(' ');
+const MOVE_KEYS = new Set<string>(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
 
 function Card({
   item,
   index,
   columns,
   onMove,
+  onKeyMove,
+  menu,
+  onMenuTarget,
   draggable,
   onDragStart,
 }: {
@@ -45,15 +64,39 @@ function Card({
   index: number;
   columns: KanbanColumn[];
   onMove: (to: string) => void;
+  onKeyMove: (key: MoveKey) => void;
+  menu: CardMenu;
+  onMenuTarget: () => void;
   draggable?: boolean;
   onDragStart?: () => void;
 }) {
   const prev = columns[index - 1];
   const next = columns[index + 1];
+  const onKeyDown = (e: KeyboardEvent<HTMLLIElement>) => {
+    // Only the card itself handles arrows, not the move buttons inside it.
+    if (e.target !== e.currentTarget || !MOVE_KEYS.has(e.key)) return;
+    e.preventDefault();
+    onKeyMove(e.key as MoveKey);
+  };
   return (
     <li
+      data-card-id={item.id}
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: a card is an app control, arrow keys move it
+      tabIndex={0}
       draggable={draggable}
       onDragStart={onDragStart}
+      onKeyDown={onKeyDown}
+      onContextMenu={(e) => {
+        onMenuTarget();
+        menu.onContextMenu?.(e);
+      }}
+      onTouchStart={(e) => {
+        onMenuTarget();
+        menu.onTouchStart?.(e);
+      }}
+      onTouchMove={menu.onTouchMove}
+      onTouchEnd={menu.onTouchEnd}
+      onTouchCancel={menu.onTouchCancel}
       className="flex items-center gap-2 rounded-apds-sm border border-line bg-bg p-2 text-sm"
     >
       <span
@@ -85,14 +128,108 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
   const [drag, setDrag] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
   const [active, setActive] = useState(ids[0] ?? '');
+  const [menuFor, setMenuFor] = useState<string | null>(null);
+  const [confirmFor, setConfirmFor] = useState<string | null>(null);
+  const menu = useContextMenu();
+  const root = useRef<HTMLDivElement>(null);
+  // A moved card is remounted in its new column, so focus is restored by id after the list changes.
+  const keepFocus = useRef<string | null>(null);
+
+  // No dependency list on purpose: it runs after every render and does nothing unless a key move set keepFocus.
+  useEffect(() => {
+    const id = keepFocus.current;
+    if (!id) return;
+    keepFocus.current = null;
+    const cards = Array.from(root.current?.querySelectorAll<HTMLElement>('[data-card-id]') ?? []);
+    cards.find((n) => n.dataset.cardId === id)?.focus();
+  });
+
   const move = (id: string, to: string, before?: string) =>
     onChange(moveCard(items, id, to, before));
+  const moveKeyed = (id: string, key: MoveKey) => {
+    const next = moveByKey(items, ids, id, key);
+    if (!next) return;
+    keepFocus.current = id;
+    onChange(next);
+  };
+
+  const menuCard = items.find((i) => i.id === menuFor);
+  const menuItems: MenuItem[] = menuCard
+    ? [
+        ...columns.map((c) => ({
+          id: `column-${c.id}`,
+          label: t('Data.Kanban.Menu.MoveTo.Label', { column: c.title }),
+          icon: Columns3,
+          disabled: c.id === menuCard.column,
+          run: () => move(menuCard.id, c.id),
+        })),
+        {
+          id: 'top',
+          label: t('Data.Kanban.Menu.Top.Label'),
+          icon: ArrowUpToLine,
+          separatorBefore: true,
+          run: () =>
+            move(menuCard.id, menuCard.column ?? '', lists[menuCard.column ?? '']?.[0]?.id),
+        },
+        {
+          id: 'delete',
+          label: t('Data.Kanban.Menu.Delete.Label'),
+          icon: Trash2,
+          danger: true,
+          separatorBefore: true,
+          run: () => setConfirmFor(menuCard.id),
+        },
+      ]
+    : [];
+  const confirmCard = items.find((i) => i.id === confirmFor);
+
+  const contextMenu = (
+    <FloatingMenu
+      items={menuItems}
+      open={menu.open && !!menuCard}
+      x={menu.x}
+      y={menu.y}
+      onClose={menu.close}
+      opener={menu.opener}
+      title={menuCard?.title}
+    />
+  );
+  const deleteDialog = (
+    <Dialog
+      open={!!confirmCard}
+      onClose={() => setConfirmFor(null)}
+      title={t('Data.Kanban.Delete.Title')}
+      footer={
+        <>
+          <Button
+            variant="secondary"
+            icon={<X className="size-4" />}
+            onClick={() => setConfirmFor(null)}
+          >
+            {t('Data.Kanban.Delete.Cancel')}
+          </Button>
+          <Button
+            variant="danger"
+            icon={<Trash2 className="size-4" />}
+            onClick={() => {
+              onChange(items.filter((i) => i.id !== confirmFor));
+              setConfirmFor(null);
+            }}
+          >
+            {t('Data.Kanban.Delete.Confirm')}
+          </Button>
+        </>
+      }
+    >
+      {confirmCard ? t('Data.Kanban.Delete.Body', { title: confirmCard.title }) : null}
+    </Dialog>
+  );
 
   if (variant === 'tabs') {
     const col = columns.find((c) => c.id === active) ?? columns[0];
     const idx = columns.findIndex((c) => c.id === col?.id);
     return (
-      <div className="text-fg">
+      <div ref={root} className="text-fg">
         <div
           role="tablist"
           aria-label={t('Data.Kanban.Columns.Label')}
@@ -125,61 +262,76 @@ export function Kanban({ items, columns, onChange, variant = 'lanes' }: KanbanPr
               index={idx}
               columns={columns}
               onMove={(to) => move(it.id, to)}
+              onKeyMove={(key) => moveKeyed(it.id, key)}
+              menu={menu.props}
+              onMenuTarget={() => setMenuFor(it.id)}
             />
           ))}
           {!lists[col?.id ?? '']?.length && (
             <li className="p-4 text-center text-sm text-mute">{t('Data.Kanban.Empty')}</li>
           )}
         </ul>
+        {contextMenu}
+        {deleteDialog}
       </div>
     );
   }
 
   return (
-    <div className="grid auto-cols-[minmax(16rem,1fr)] grid-flow-col gap-3 overflow-x-auto text-fg">
-      {columns.map((c, ci) => (
-        <section
-          key={c.id}
-          aria-label={c.title}
-          onDragOver={(e) => {
-            if (drag) {
+    <>
+      <div
+        ref={root}
+        className="grid auto-cols-[minmax(16rem,1fr)] grid-flow-col gap-3 overflow-x-auto text-fg"
+      >
+        {columns.map((c, ci) => (
+          <section
+            key={c.id}
+            aria-label={c.title}
+            onDragOver={(e) => {
+              if (drag) {
+                e.preventDefault();
+                setOver(c.id);
+              }
+            }}
+            onDragLeave={() => setOver(null)}
+            onDrop={(e) => {
               e.preventDefault();
-              setOver(c.id);
-            }
-          }}
-          onDragLeave={() => setOver(null)}
-          onDrop={(e) => {
-            e.preventDefault();
-            if (drag) move(drag, c.id);
-            setDrag(null);
-            setOver(null);
-          }}
-          className={cx(
-            'rounded-apds border bg-panel p-2 transition-colors',
-            over === c.id ? 'border-acc' : 'border-line',
-          )}
-        >
-          <h3 className="m-0 flex items-center justify-between px-1 pb-2 text-sm font-semibold">
-            {c.title}
-            <span className="rounded-full bg-fg/10 px-2 text-xs text-mute">
-              {lists[c.id]?.length ?? 0}
-            </span>
-          </h3>
-          <ul className="m-0 flex min-h-12 list-none flex-col gap-2 p-0">
-            {lists[c.id]?.map((it) => (
-              <Card
-                key={it.id}
-                item={it}
-                index={ci}
-                columns={columns}
-                draggable
-                onDragStart={() => setDrag(it.id)}
-                onMove={(to) => move(it.id, to)}
-              />
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+              if (drag) move(drag, c.id);
+              setDrag(null);
+              setOver(null);
+            }}
+            className={cx(
+              'rounded-apds border bg-panel p-2 transition-colors',
+              over === c.id ? 'border-acc' : 'border-line',
+            )}
+          >
+            <h3 className="m-0 flex items-center justify-between px-1 pb-2 text-sm font-semibold">
+              {c.title}
+              <span className="rounded-full bg-fg/10 px-2 text-xs text-mute">
+                {lists[c.id]?.length ?? 0}
+              </span>
+            </h3>
+            <ul className="m-0 flex min-h-12 list-none flex-col gap-2 p-0">
+              {lists[c.id]?.map((it) => (
+                <Card
+                  key={it.id}
+                  item={it}
+                  index={ci}
+                  columns={columns}
+                  draggable
+                  onDragStart={() => setDrag(it.id)}
+                  onMove={(to) => move(it.id, to)}
+                  onKeyMove={(key) => moveKeyed(it.id, key)}
+                  menu={menu.props}
+                  onMenuTarget={() => setMenuFor(it.id)}
+                />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      {contextMenu}
+      {deleteDialog}
+    </>
   );
 }

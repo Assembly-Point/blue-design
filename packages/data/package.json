@@ -11,6 +11,7 @@
     "./variants": "./src/variants.ts"
   },
   "dependencies": {
+    "@apds/commands": "*",
     "@apds/core": "*",
     "@apds/i18n": "*",
     "@apds/ui": "*",
