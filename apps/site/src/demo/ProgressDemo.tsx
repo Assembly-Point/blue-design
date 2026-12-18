@@ -5,7 +5,7 @@ import {
   Progress,
   type RateState,
   remainingMs,
-} from '@apds/ui';
+} from '@blue-design/ui';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useSiteT } from '../i18n';
