@@ -51,6 +51,9 @@
   fr: Le système de design s’appelle maintenant Blue Design, partout dans le wiki, la démo, le builder, les aperçus de lien et les docs.
 ## 2026-12-18
 
+- Text fields show one clean focus ring around the whole box; the extra green lines inside it are gone.
+  fr: Les champs de texte affichent un seul contour de focus propre autour de toute la boîte; les lignes vertes en trop à l’intérieur ont disparu.
+
 - Buttons keep their icon and label at the left edge, so the icon no longer shifts when the label changes (for example Send, then Sending).
   fr: Les boutons gardent leur icône et leur texte à gauche, donc l’icône ne bouge plus quand le texte change (par exemple Envoyer, puis Envoi en cours).
 

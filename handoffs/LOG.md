@@ -44,3 +44,4 @@
   2026-12-18 claude: phone footer links (status, commit) had text at the top of their 44px box, off the dot/icon; inline-flex items-center: packages/ui/src/Footer.tsx, CHANGELOG.md
 - 2026-12-18 claude: side panel label spans now use flex-1 so their width does not depend on measuring their own text (packages/ui/src/SidePanel.tsx, CHANGELOG.md). The blank drawer labels on iPhone were never reproduced, so confirm on the phone after deploy; if they still go blank, send a screenshot taken right after the language change.
   2026-12-18 claude: buttons left-align icon and label (justify-start with a label, centred when icon-only) so the icon does not move when the label changes: packages/ui/src/Button.tsx, CHANGELOG.md
+  2026-12-18 claude: Input focus showed two rings (global accent outline on the inner input poking past the box plus the pearl halo); inner input is now blue-design-bare: packages/ui/src/Input.tsx, CHANGELOG.md
