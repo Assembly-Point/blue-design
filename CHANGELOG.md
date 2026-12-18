@@ -9,6 +9,8 @@
 
 - The chess page highlights only the moves the rules allow for a selected piece.
   fr: La page d’échecs ne met en surbrillance que les coups permis par les règles pour une pièce choisie.
+- The timeline groups tasks into collapsible sections, sorts them by start, end or title, filters by text and colour, and indents subtasks under their parent.
+  fr: L’échéancier regroupe les tâches en sections repliables, les trie par début, fin ou titre, les filtre par texte et couleur, et indente les sous-tâches sous leur parent.
 
 - The chess page shows the starting pieces and the last move highlighted; the code hosting page gains a file list and an About block.
   fr: La page d’échecs affiche les pièces de départ et le dernier coup en surbrillance; la page d’hébergement de code ajoute une liste de fichiers et un bloc de présentation.

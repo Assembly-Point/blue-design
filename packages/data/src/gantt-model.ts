@@ -24,6 +24,10 @@ export interface GanttTask {
   /** 0 to 1. */
   progress?: number;
   tone?: 'acc' | 'ok' | 'warn' | 'bad';
+  /** Section header the task is grouped under. */
+  section?: string;
+  /** Id of the task this one is a subtask of. */
+  parent?: string;
 }
 
 export interface GanttBar {
