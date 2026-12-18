@@ -2,6 +2,8 @@
 
 - Keyboard focus shows a clear accent outline on every control, including in economy mode.
   fr: Le focus au clavier affiche maintenant un contour d'accent net sur chaque contrôle, même en mode économie.
+- On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.
+  fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.
 
 - The job queue panel shows a status line, four counts (waiting, running, succeeded, failed), a progress bar with percent and rate, pause, resume and stop, and a retry button on every failed job.
   fr: Le panneau de file des tâches affiche l’état, quatre compteurs (en attente, en cours, réussis, échecs), une barre de progression avec pourcentage et cadence, les boutons pause, reprendre et arrêter, et un bouton réessayer sur chaque tâche échouée.
