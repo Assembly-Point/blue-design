@@ -5,7 +5,7 @@ import {
   PaletteHost,
   type PaletteItem,
 } from '@blue-design/commands';
-import { ToastHost } from '@blue-design/feedback';
+import { ReconnectHost, ToastHost } from '@blue-design/feedback';
 import { useLocale } from '@blue-design/i18n';
 import { Meta, pageMeta } from '@blue-design/meta';
 import {
@@ -241,6 +241,7 @@ function SiteLayout() {
           />
         </div>
       </div>
+      <ReconnectHost healthUrl="/design/api/health" />
       <MobileNav items={mobileItems} active={activePath} onSelect={goTo} maxBar={4} />
       <PaletteHost
         items={commands}

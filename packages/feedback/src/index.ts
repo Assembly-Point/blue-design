@@ -59,6 +59,7 @@ export {
 } from './pushSubscribe';
 export { createPendingQueue, type PendingQueue } from './queue';
 export { ReconnectDialog, type ReconnectDialogProps, type ReconnectStat } from './ReconnectDialog';
+export { ReconnectHost, type ReconnectHostProps } from './ReconnectHost';
 export {
   type BarTone,
   barPercent,
