@@ -108,6 +108,7 @@ export function NodeEditor({
   onChange,
   onHistoryChange,
   restore,
+  focus,
   status,
   inspector = false,
   onRun,
@@ -142,6 +143,8 @@ export function NodeEditor({
   onHistoryChange?: (past: Graph[]) => void;
   /** Ask the editor to go back to the snapshot at `index`. A new `nonce` applies it once. */
   restore?: { index: number; nonce: number };
+  /** Select the node `id` and centre it. A new `nonce` applies it again (the problems list uses this). */
+  focus?: { id: string; nonce: number };
 }) {
   const t = useT();
   const [hist, setHist] = useState(() => history(initial));
@@ -163,6 +166,16 @@ export function NodeEditor({
     notify?.(next.present);
   }, [restore]);
   const [ref, size] = useResizeObserver<HTMLDivElement>();
+  const appliedFocus = useRef(0);
+  useEffect(() => {
+    if (!focus || focus.nonce === appliedFocus.current) return;
+    appliedFocus.current = focus.nonce;
+    const target = g.nodes.find((n) => n.id === focus.id);
+    if (!target) return;
+    setSel(new Set([target.id]));
+    setSelEdge(null);
+    setView((v) => ({ ...v, x: size.width / 2 - target.x * v.k, y: height / 2 - target.y * v.k }));
+  }, [focus, g, height, size.width]);
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 });
   const [sel, setSel] = useState<Set<string>>(() => new Set());
   const [selEdge, setSelEdge] = useState<string | null>(null);

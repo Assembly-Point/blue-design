@@ -85,6 +85,15 @@ describe('NodeEditorPanel', () => {
     expect(onRestore).toHaveBeenCalledWith(0);
   });
 
+  it('a problem about a node asks the app to focus that node', () => {
+    const onFocusNode = vi.fn();
+    render(
+      <NodeEditorPanel graph={graph} issues={issues} tab="problems" onFocusNode={onFocusNode} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Export/ }));
+    expect(onFocusNode).toHaveBeenCalledWith('export');
+  });
+
   it('follows the tab the app controls', () => {
     render(<NodeEditorPanel graph={graph} issues={[]} tab="logs" logs={[]} />);
     expect(screen.getByRole('tab', { name: 'Journaux' }).getAttribute('aria-selected')).toBe(

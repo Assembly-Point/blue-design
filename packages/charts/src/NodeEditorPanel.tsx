@@ -45,6 +45,8 @@ export interface NodeEditorPanelProps {
   past?: Graph[];
   /** Jump back to the snapshot at this index of `past`. */
   onRestore?: (index: number) => void;
+  /** Problems list: a click selects and centres the node the problem is about. */
+  onFocusNode?: (id: string) => void;
 }
 
 /** Nodes in run order when the graph has one, else in the order they were added. */
@@ -67,6 +69,7 @@ export function NodeEditorPanel({
   onTabChange,
   past = [],
   onRestore,
+  onFocusNode,
 }: NodeEditorPanelProps) {
   const t = useT();
   const [ownTab, setOwnTab] = useState<PanelTab>(defaultTab);
@@ -106,6 +109,7 @@ export function NodeEditorPanel({
         value={tab}
         onChange={(id) => setTab(id as PanelTab)}
         label={t('Charts.NodeEditor.Panel.Label')}
+        className="[&_[role=tab]]:min-h-11"
       />
       <div
         role="tabpanel"
@@ -127,8 +131,21 @@ export function NodeEditorPanel({
                   style={{ color: i.level === 'error' ? 'var(--ap-danger)' : 'var(--ap-warn)' }}
                 >
                   {i.level === 'error' ? '✕ ' : '! '}
-                  {nameOf(i.node) && <strong>{nameOf(i.node)}: </strong>}
-                  {i.params ? refusalText(i.params, t) : t(issueLabelKey(i.code))}
+                  {onFocusNode && i.node ? (
+                    <button
+                      type="button"
+                      className="apc-focus m-0 cursor-pointer border-0 bg-transparent p-0 text-start font-inherit text-inherit underline"
+                      onClick={() => onFocusNode(i.node as string)}
+                    >
+                      {nameOf(i.node) && <strong>{nameOf(i.node)}: </strong>}
+                      {i.params ? refusalText(i.params, t) : t(issueLabelKey(i.code))}
+                    </button>
+                  ) : (
+                    <>
+                      {nameOf(i.node) && <strong>{nameOf(i.node)}: </strong>}
+                      {i.params ? refusalText(i.params, t) : t(issueLabelKey(i.code))}
+                    </>
+                  )}
                 </li>
               ))}
             </ul>

@@ -7,8 +7,11 @@ Task graph-bottom-dock (node-editor): bottom dock tabs Problems, Run log, Histor
 - [x] History tab, controlled tab, past/onRestore props (+ tests)
 - [x] NodeEditor onHistoryChange and restore props
 - [x] GraphDemo: tab in URL (?dock=), restore wired
-- [ ] Problems click jumps to node; SplitPane resize; phone collapse (not done)
-- [ ] Screenshots at 1280 and 390, light and dark (not done)
+- [x] Problems click jumps to node (NodeEditor focus prop, test in NodeEditorPanel.test)
+- [x] Dock is a vertical SplitPane (id graph-dock) under the canvas; canvas height = screen minus dock
+- [x] Phone: tabs 44 px (min-h-11). Not done: collapse to a header-only bottom sheet
+- [x] Screenshots: 1280 light problems, 1280 dark history, 390 light problems, 390 dark execution (tmp/dock-*.png)
+- [ ] Not verified: problems click on screen (only unit test), phone bottom sheet collapse
 ## Decisions
 - Tab order: Problems, Execution, Logs, History. Tabs are a URL state with no per-workflow memory yet.
 ## Files touched

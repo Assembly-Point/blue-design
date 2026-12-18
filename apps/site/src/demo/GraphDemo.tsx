@@ -13,6 +13,7 @@ import {
   WorkflowBar,
 } from '@blue-design/charts';
 import { registerKey } from '@blue-design/core/storage';
+import { SplitPane } from '@blue-design/ui';
 import { useMemo, useRef, useState } from 'react';
 import { Ds } from '../farm/xray';
 import { useCanvasHeight } from './canvasHeight';
@@ -39,6 +40,11 @@ const RUN_STATUS: Record<string, NodeRunStatus> = {
   probe: 'running',
 };
 const RUN_MS: Record<string, number> = { pump: 420, orders: 12, filter: 1310 };
+
+/** Dock height under the canvas, in px, before the user drags the divider. */
+const DOCK_PX = 300;
+/** Smallest canvas under the dock split, in px. */
+const MIN_CANVAS_PX = 240;
 
 const DOCK_TABS: PanelTab[] = ['problems', 'execution', 'logs', 'history'];
 
@@ -85,6 +91,7 @@ export function GraphDemo() {
   const shown = edited.id === currentId ? edited.graph : base;
   const [past, setPast] = useState<Graph[]>([]);
   const [restore, setRestore] = useState<{ index: number; nonce: number }>();
+  const [focus, setFocus] = useState<{ id: string; nonce: number }>();
   const [dock, setDock] = useState<PanelTab>(dockFromUrl);
   const changeDock = (next: PanelTab) => {
     setDock(next);
@@ -112,7 +119,8 @@ export function GraphDemo() {
   );
   const markRun = () => setRan(true);
   const cardRef = useRef<HTMLDivElement>(null);
-  const height = useCanvasHeight(cardRef);
+  // The canvas gets what is left of the screen after the dock, so the dock stays in view.
+  const height = Math.max(MIN_CANVAS_PX, useCanvasHeight(cardRef) - DOCK_PX);
   return (
     <div className="flex max-w-5xl flex-col gap-5">
       <h1 className="m-0 text-3xl font-bold">{t('Demo.Orchard.Title')}</h1>
@@ -194,41 +202,59 @@ export function GraphDemo() {
         ref={cardRef}
         className="flex flex-col overflow-hidden rounded-blue-design border border-line"
       >
-        <Ds name="NodeEditor">
-          <NodeEditor
-            key={`${currentId ?? 'none'}-${stress}`}
-            initial={stressGraphValue ?? base}
-            tone="colored"
-            plainWheel
-            height={height}
-            inspector
-            status={RUN_STATUS}
-            onChange={(g) => {
-              if (stressGraphValue) return;
-              setEdited({ id: currentId, graph: g });
-              if (currentId) store.save(currentId, g);
-            }}
-            onHistoryChange={setPast}
-            restore={restore}
-            onRun={markRun}
-            onRunNode={markRun}
-            onStop={markRun}
-            runStatus={ran ? t('Demo.Orchard.Run.Demo') : ''}
+        <div style={{ height: height + DOCK_PX }}>
+          <SplitPane
+            id="graph-dock"
+            direction="vertical"
+            className="h-full"
+            defaultSize={Math.round((height / (height + DOCK_PX)) * 100)}
+            min={30}
+            max={85}
+            start={
+              <div className="h-full max-h-full overflow-auto">
+                <Ds name="NodeEditor">
+                  <NodeEditor
+                    key={`${currentId ?? 'none'}-${stress}`}
+                    initial={stressGraphValue ?? base}
+                    tone="colored"
+                    plainWheel
+                    height={height}
+                    inspector
+                    status={RUN_STATUS}
+                    onChange={(g) => {
+                      if (stressGraphValue) return;
+                      setEdited({ id: currentId, graph: g });
+                      if (currentId) store.save(currentId, g);
+                    }}
+                    onHistoryChange={setPast}
+                    restore={restore}
+                    focus={focus}
+                    onRun={markRun}
+                    onRunNode={markRun}
+                    onStop={markRun}
+                    runStatus={ran ? t('Demo.Orchard.Run.Demo') : ''}
+                  />
+                </Ds>
+              </div>
+            }
+            end={
+              <Ds name="NodeEditorPanel">
+                <NodeEditorPanel
+                  graph={shown}
+                  issues={issues}
+                  status={RUN_STATUS}
+                  durations={RUN_MS}
+                  logs={logs}
+                  tab={dock}
+                  onTabChange={changeDock}
+                  past={past}
+                  onRestore={(index) => setRestore((r) => ({ index, nonce: (r?.nonce ?? 0) + 1 }))}
+                  onFocusNode={(id) => setFocus((f) => ({ id, nonce: (f?.nonce ?? 0) + 1 }))}
+                />
+              </Ds>
+            }
           />
-        </Ds>
-        <Ds name="NodeEditorPanel">
-          <NodeEditorPanel
-            graph={shown}
-            issues={issues}
-            status={RUN_STATUS}
-            durations={RUN_MS}
-            logs={logs}
-            tab={dock}
-            onTabChange={changeDock}
-            past={past}
-            onRestore={(index) => setRestore((r) => ({ index, nonce: (r?.nonce ?? 0) + 1 }))}
-          />
-        </Ds>
+        </div>
         <PerfReadout
           nodes={(stressGraphValue ?? shown).nodes.length}
           wires={(stressGraphValue ?? shown).edges.length}
