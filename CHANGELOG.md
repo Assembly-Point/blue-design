@@ -37,6 +37,9 @@
   fr: Les règles d’automatisation se modifient maintenant : un bouton crayon sur chaque règle ouvre le même formulaire qu’une nouvelle règle, rempli avec ses valeurs actuelles. Son état activé ou désactivé et son niveau de notification sont conservés.
 - A third click on a table column heading now clears the sort, so the table returns to its original order. The first click still sorts ascending and the second descending.
   fr: Un troisième clic sur l’en-tête d’une colonne de tableau retire maintenant le tri, et le tableau revient à son ordre d’origine. Le premier clic trie en ordre croissant et le deuxième en ordre décroissant.
+- When the server stops answering, the app shows a reconnect popup once it has answered before: it retries with a growing wait, offers Retry now, and closes with a "Connection to the server restored" toast when it is back. It stays silent on static previews and in dev.
+  fr: Quand le serveur cesse de répondre, l’application affiche une fenêtre de reconnexion (après une première réponse du serveur) : elle réessaie avec une attente croissante, propose Réessayer maintenant, et se ferme avec une notification « Connexion au serveur rétablie » au retour. Elle reste silencieuse sur les aperçus statiques et en développement.
+
 - Server reconnect popup: a spinner shows the next try, when the server last answered, how many changes wait to sync, and resource bars that turn amber and red at 70 and 90 %.
   fr: Fenêtre de reconnexion au serveur : un indicateur de chargement annonce la prochaine tentative, l’heure de la dernière réponse du serveur, le nombre de modifications en attente, et des barres de ressources passent à l’ambre puis au rouge à 70 et 90 %.
 
