@@ -1,5 +1,7 @@
 # Changelog
 
+- Keyboard focus shows a clear accent outline on every control, including in economy mode.
+  fr: Le focus au clavier affiche maintenant un contour d'accent net sur chaque contrôle, même en mode économie.
 - On phones the node editor keeps its toolbar and workflow bar on one scrollable row of icon buttons, so the graph and its nodes show above the fold.
   fr: Sur téléphone, l'éditeur de nœuds garde sa barre d'outils et sa barre de flux sur une seule rangée de boutons icônes défilante, pour que le graphe et ses nœuds soient visibles sans défiler.
 
