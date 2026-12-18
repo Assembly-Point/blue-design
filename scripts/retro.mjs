@@ -18,12 +18,19 @@ const files = fs
   .sort()
   .slice(-last);
 
-const retros = files
-  .map((file) => ({ file, retro: parseRetro(fs.readFileSync(path.join(dir, file), 'utf8')) }))
-  .filter((r) => r.retro);
+const parsed = files.map((file) => ({
+  file,
+  retro: parseRetro(fs.readFileSync(path.join(dir, file), 'utf8')),
+}));
+const retros = parsed.filter((r) => r.retro);
 
 const out = [];
 out.push(`## Handoffs read: ${files.length}, with a filled Retro: ${retros.length}`);
+
+// Silent gaps hide lessons: name every handoff the digest could not learn from.
+const missing = parsed.filter((r) => !r.retro).map((r) => r.file);
+out.push('\n## Handoffs with no Retro section (fill it in or the lesson is lost)');
+out.push(missing.length ? missing.map((f) => `- ${f}`).join('\n') : '- none');
 
 out.push('\n## Repeated friction ("Wasted time on", 2+ handoffs)');
 const friction = repeatedFriction(retros);
