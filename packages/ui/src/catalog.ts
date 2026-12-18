@@ -92,6 +92,10 @@ export const uiControlMessages = registerCatalog(
       'Ui.Chess.Piece.BlackBishop.Label': 'fou noir',
       'Ui.Chess.Piece.BlackKnight.Label': 'cavalier noir',
       'Ui.Chess.Piece.BlackPawn.Label': 'pion noir',
+      'Ui.MoveList.Moves.Label': 'Coups',
+      'Ui.MoveList.Empty.Label': 'Rien pour l’instant',
+      'Ui.MoveList.WhiteTook.Label': 'Blancs ont pris',
+      'Ui.MoveList.BlackTook.Label': 'Noirs ont pris',
     },
     {
       'Ui.Button.Loading.Label': 'Loading',
@@ -176,6 +180,10 @@ export const uiControlMessages = registerCatalog(
       'Ui.Chess.Piece.BlackBishop.Label': 'black bishop',
       'Ui.Chess.Piece.BlackKnight.Label': 'black knight',
       'Ui.Chess.Piece.BlackPawn.Label': 'black pawn',
+      'Ui.MoveList.Moves.Label': 'Moves',
+      'Ui.MoveList.Empty.Label': 'Nothing yet',
+      'Ui.MoveList.WhiteTook.Label': 'White took',
+      'Ui.MoveList.BlackTook.Label': 'Black took',
     },
   ),
 );

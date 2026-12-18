@@ -29,6 +29,8 @@
 - The colour picker gains an eyedropper (where the browser supports it) and a row of recent colours, kept per picker.
   fr: Le sélecteur de couleur ajoute une pipette (là où le navigateur la prend en charge) et une rangée de couleurs récentes, gardée par sélecteur.
 
+- The chess page shows the move list (numbered pairs), the pieces each side took and the game status beside the board.
+  fr: La page d’échecs affiche la liste des coups (paires numérotées), les pièces prises de chaque côté et l’état de la partie à côté de l’échiquier.
 - Graph demo: a 'Stress sample' picker (100 or 500 generated nodes) and a live readout of nodes, wires and frame time.
   fr: Page Graphe : un choix « Échantillon de charge » (100 ou 500 nœuds générés) et un affichage en direct des nœuds, fils et temps d’image.
 - Buttons, tabs and menu triggers keep their label and icon on one line instead of wrapping.
