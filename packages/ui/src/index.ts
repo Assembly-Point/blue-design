@@ -17,6 +17,13 @@ export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
 export { ColorPicker, type ColorPickerProps } from './ColorPicker';
 export {
+  Combobox,
+  type ComboboxOption,
+  type ComboboxProps,
+  foldText,
+  matchesQuery,
+} from './Combobox';
+export {
   type ChessPosition,
   type Piece,
   type PieceColor,
@@ -57,6 +64,12 @@ export { MoveList, type MoveListProps, type MoveListTook } from './MoveList';
 export { Outline, type OutlineProps } from './Outline';
 export { Pager, type PagerProps } from './Pager';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
+export {
+  Popover,
+  type PopoverPlacement,
+  type PopoverProps,
+  type PopoverTriggerProps,
+} from './Popover';
 export { Progress, type ProgressProps, type ProgressStatus } from './Progress';
 export {
   PROMPT_CHOICES,
@@ -69,6 +82,16 @@ export * from './pager-model';
 export { particles } from './particleApi';
 export { setParticleQuality } from './particleEngine';
 export { PARTICLE_PRESETS, type ParticlePreset, PRESETS as PARTICLE_DEFS } from './particlePresets';
+export {
+  type Align,
+  type AnchorRect,
+  type FloatingPosition,
+  type Placement,
+  placeBeside,
+  placeFloating,
+  type Side,
+  type Viewport,
+} from './placement';
 export {
   createPrediction,
   type PendingOp,
@@ -83,6 +106,7 @@ export {
   type SegmentedControlProps,
   type SegmentedOption,
 } from './SegmentedControl';
+export { Select, type SelectOption, type SelectProps } from './Select';
 export { Shimmer, type ShimmerProps } from './Shimmer';
 export {
   SidePanel,
@@ -134,6 +158,7 @@ export { activeLeafId } from './sidePanelState';
 export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';
 export { Textarea, type TextareaProps } from './Textarea';
 export { ThemeToggle } from './ThemeToggle';
+export { Tooltip, type TooltipProps } from './Tooltip';
 export { useFlip } from './useFlip';
 export { useReducedMotion } from './useReducedMotion';
 export { VolumeIcon, type VolumeIconProps } from './VolumeIcon';

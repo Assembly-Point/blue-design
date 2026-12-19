@@ -3,20 +3,24 @@
  *
  * Where it lives: apps/site/src/gallery. Collected by registry.ts.
  * Problem: a prop table alone does not show a Button; a screenshot is not alive.
- * What it does: one entry per control (Button, Dropdown, Input, Textarea, Checkbox, Switch, Slider, ColorPicker),
+ * What it does: one entry per control (Button, Dropdown, Popover, Tooltip, Input, Select, Combobox, Textarea, Checkbox, Switch, Slider, ColorPicker),
  * each with its words, props and a demo that speaks farm ("Water the bushes").
  */
 import {
   Button,
   Checkbox,
   ColorPicker,
+  Combobox,
   Dropdown,
   Input,
+  Popover,
+  Select,
   Slider,
   Switch,
   Textarea,
+  Tooltip,
 } from '@blue-design/ui';
-import { CloudSun, Droplets, FlaskConical, Scissors, Sprout, Trash2 } from 'lucide-react';
+import { CloudSun, Droplets, FlaskConical, Info, Scissors, Sprout, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { FIELDS } from '../farm/domain';
 import { useLang } from '../useLang';
@@ -74,6 +78,71 @@ function DropdownDemo() {
         {picked}
       </span>
     </div>
+  );
+}
+
+function PopoverDemo() {
+  const x = useTx();
+  return (
+    <Popover
+      label={x('Détails du champ', 'Field details')}
+      trigger={(p) => (
+        <Button icon={<Info className="size-4" />} {...p}>
+          {x('Détails', 'Details')}
+        </Button>
+      )}
+    >
+      <p className="max-w-56 text-sm">
+        {x(
+          'Rangée 4 : arrosée hier, rien à faire aujourd’hui.',
+          'Row 4: watered yesterday, nothing to do today.',
+        )}
+      </p>
+    </Popover>
+  );
+}
+
+function SelectDemo() {
+  const x = useTx();
+  const [field, setField] = useState('');
+  return (
+    <Select
+      label={x('Champ à arroser', 'Field to water')}
+      placeholder={x('Choisir un champ', 'Pick a field')}
+      options={FIELDS.map((f) => ({ value: f.id, label: f.name }))}
+      value={field}
+      onChange={(e) => setField(e.target.value)}
+      className="max-w-xs"
+    />
+  );
+}
+
+function ComboboxDemo() {
+  const x = useTx();
+  const [field, setField] = useState<string | null>(null);
+  return (
+    <Combobox
+      label={x('Trouver un champ', 'Find a field')}
+      placeholder={x('Tapez un nom', 'Type a name')}
+      emptyText={x('Aucun champ ne correspond', 'No field matches')}
+      options={FIELDS.map((f) => ({
+        value: f.id,
+        label: f.name,
+        description: `${f.variety}, ${f.hectares} ha`,
+      }))}
+      value={field}
+      onChange={setField}
+      className="max-w-xs"
+    />
+  );
+}
+
+function TooltipDemo() {
+  const x = useTx();
+  return (
+    <Tooltip content={x('Arroser tous les buissons du champ', 'Water every bush in the field')}>
+      <Button icon={<Droplets className="size-4" />}>{x('Arroser', 'Water')}</Button>
+    </Tooltip>
   );
 }
 
@@ -264,6 +333,55 @@ export const CONTROL_DOCS = [
     Demo: DropdownDemo,
   }),
   doc({
+    name: 'Popover',
+    group: 'ui',
+    what: {
+      fr: 'Un petit panneau qui s’ouvre sous un bouton. Il se ferme avec Échap ou un clic à l’extérieur, et le focus y entre.',
+      en: 'A small panel that opens under a button. Escape or a press outside closes it, and focus moves into it.',
+    },
+    use: {
+      fr: 'Pour des détails ou quelques champs liés à un bouton. Pour une liste d’actions, utilisez Dropdown.',
+      en: 'For details or a few fields tied to a button. For a list of actions, use Dropdown.',
+    },
+    props: [
+      ['trigger', '(props) => ReactElement'],
+      ['label', 'string'],
+      ['open', 'boolean'],
+      ['defaultOpen', 'boolean', 'false'],
+      ['onOpenChange', '(open: boolean) => void'],
+      ['placement', "'bottom-start' | 'bottom' | 'top-start' | 'top'", "'bottom-start'"],
+    ],
+    app: '/app/operations',
+    where: {
+      fr: 'Détails d’un champ sans quitter la page.',
+      en: 'Field details without leaving the page.',
+    },
+    Demo: PopoverDemo,
+  }),
+  doc({
+    name: 'Tooltip',
+    group: 'ui',
+    what: {
+      fr: 'Une courte explication qui apparaît au survol ou au focus clavier d’un contrôle. Échap la ferme.',
+      en: 'A short explanation that appears on hover or keyboard focus of a control. Escape closes it.',
+    },
+    use: {
+      fr: 'Pour nommer un bouton sans texte ou préciser une action. Le sens essentiel reste visible sans survol, car le tactile n’a pas de survol.',
+      en: 'To name an icon-only button or clarify an action. The essential meaning stays visible without hover, since touch has no hover.',
+    },
+    props: [
+      ['content', 'ReactNode'],
+      ['children', 'ReactElement'],
+      ['side', "'top' | 'bottom'", "'top'"],
+    ],
+    app: '/app/operations',
+    where: {
+      fr: 'Précise ce que fait un bouton d’action.',
+      en: 'Clarifies what an action button does.',
+    },
+    Demo: TooltipDemo,
+  }),
+  doc({
     name: 'Input',
     group: 'ui',
     what: {
@@ -289,6 +407,60 @@ export const CONTROL_DOCS = [
       en: 'Soil pH: above 5.5 the field tells you.',
     },
     Demo: InputDemo,
+  }),
+  doc({
+    name: 'Select',
+    group: 'ui',
+    what: {
+      fr: 'Un choix parmi quelques valeurs, avec la même allure qu’un champ texte. Il reste natif : le téléphone ouvre son propre sélecteur.',
+      en: 'One choice among a few values, styled like a text field. It stays native, so phones open their own picker.',
+    },
+    use: {
+      fr: 'Pour une courte liste connue. Pour une longue liste où l’on préfère taper, utilisez Combobox.',
+      en: 'For a short, known list. For a long list people would rather type into, use Combobox.',
+    },
+    props: [
+      ['label', 'string'],
+      ['options', '{ value, label, disabled? }[]'],
+      ['placeholder', 'string'],
+      ['hideLabel', 'boolean', 'false'],
+      ['icon', 'ReactNode'],
+      ['error', 'string'],
+    ],
+    states: ['error', 'disabled'],
+    app: '/app/operations',
+    where: {
+      fr: 'Choisir le champ à arroser.',
+      en: 'Pick the field to water.',
+    },
+    Demo: SelectDemo,
+  }),
+  doc({
+    name: 'Combobox',
+    group: 'ui',
+    what: {
+      fr: 'Un champ qui filtre une liste pendant la frappe, sans tenir compte des accents, et choisit une valeur.',
+      en: 'A field that filters a list as you type, ignoring accents, and picks one value.',
+    },
+    use: {
+      fr: 'Pour une longue liste. Flèches pour se déplacer, Entrée pour choisir, Échap pour fermer. Vider le champ efface la valeur.',
+      en: 'For a long list. Arrows move, Enter picks, Escape closes. Emptying the field clears the value.',
+    },
+    props: [
+      ['label', 'string'],
+      ['options', '{ value, label, description?, disabled? }[]'],
+      ['value', 'string | null'],
+      ['onChange', '(value: string | null) => void'],
+      ['emptyText', 'string'],
+      ['filter', '(option, query) => boolean'],
+    ],
+    states: ['empty', 'error', 'disabled'],
+    app: '/app/operations',
+    where: {
+      fr: 'Trouver un champ par son nom.',
+      en: 'Find a field by its name.',
+    },
+    Demo: ComboboxDemo,
   }),
   doc({
     name: 'Textarea',
