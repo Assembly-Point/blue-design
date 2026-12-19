@@ -16,6 +16,10 @@
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
   fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
+- Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
+  fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
+- Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
+  fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
   fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
 
