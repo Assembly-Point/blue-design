@@ -1,8 +1,8 @@
 {
   "dependencies": {
-    "@blue-design/core": "*",
-    "@blue-design/i18n": "*",
-    "@blue-design/ui": "*",
+    "@blue-design/core": "^0.2.0",
+    "@blue-design/i18n": "^0.2.0",
+    "@blue-design/ui": "^0.2.0",
     "lucide-react": "^1.94.0"
   },
   "exports": {
@@ -11,8 +11,8 @@
   },
   "name": "@blue-design/audio",
   "peerDependencies": {
-    "react": "*",
-    "react-dom": "*"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "private": true,
   "type": "module",
