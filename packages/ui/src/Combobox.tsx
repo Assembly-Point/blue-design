@@ -32,6 +32,7 @@ import {
 import { cn } from './cn';
 import { edgeIndex, stepIndex } from './menuKeys';
 import { type FloatingPosition, placeFloating } from './placement';
+import { useLayer } from './useLayer';
 
 /** One choice in a Combobox. */
 export interface ComboboxOption {
@@ -140,6 +141,9 @@ export function Combobox({
     setActive(index);
   };
 
+  // The first Escape belongs to the list, not to the Dialog or Popover the field sits in.
+  useLayer({ open, parts: [box, list], onEscape: close });
+
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     switch (e.key) {
       case 'ArrowDown':
@@ -169,12 +173,8 @@ export function Combobox({
         return;
       }
       case 'Escape':
-        if (open) {
-          e.preventDefault();
-          // Keep an enclosing Dialog open: the first Escape belongs to the list.
-          e.stopPropagation();
-          close();
-        } else if (typing) {
+        // While the list is open its layer takes Escape first (useLayer below).
+        if (typing) {
           e.preventDefault();
           e.stopPropagation();
           revert();
