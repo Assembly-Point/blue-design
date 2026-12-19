@@ -16,6 +16,12 @@
   stroke: var(--ap-chart-axis);
   stroke-width: 1;
 }
+/* Period still running: thin diagonal stripes behind the open points (see partial.ts). */
+.apc-stripe {
+  stroke: var(--ap-text-muted);
+  stroke-width: 1;
+  opacity: 0.28;
+}
 .apc-focus:focus-visible {
   outline: 2px solid var(--ap-accent);
   outline-offset: 2px;
