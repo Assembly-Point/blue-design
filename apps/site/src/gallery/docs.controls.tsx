@@ -3,16 +3,18 @@
  *
  * Where it lives: apps/site/src/gallery. Collected by registry.ts.
  * Problem: a prop table alone does not show a Button; a screenshot is not alive.
- * What it does: one entry per control (Button, Dropdown, Popover, Tooltip, Input, Textarea, Checkbox, Switch, Slider, ColorPicker),
+ * What it does: one entry per control (Button, Dropdown, Popover, Tooltip, Input, Select, Combobox, Textarea, Checkbox, Switch, Slider, ColorPicker),
  * each with its words, props and a demo that speaks farm ("Water the bushes").
  */
 import {
   Button,
   Checkbox,
   ColorPicker,
+  Combobox,
   Dropdown,
   Input,
   Popover,
+  Select,
   Slider,
   Switch,
   Textarea,
@@ -97,6 +99,41 @@ function PopoverDemo() {
         )}
       </p>
     </Popover>
+  );
+}
+
+function SelectDemo() {
+  const x = useTx();
+  const [field, setField] = useState('');
+  return (
+    <Select
+      label={x('Champ à arroser', 'Field to water')}
+      placeholder={x('Choisir un champ', 'Pick a field')}
+      options={FIELDS.map((f) => ({ value: f.id, label: f.name }))}
+      value={field}
+      onChange={(e) => setField(e.target.value)}
+      className="max-w-xs"
+    />
+  );
+}
+
+function ComboboxDemo() {
+  const x = useTx();
+  const [field, setField] = useState<string | null>(null);
+  return (
+    <Combobox
+      label={x('Trouver un champ', 'Find a field')}
+      placeholder={x('Tapez un nom', 'Type a name')}
+      emptyText={x('Aucun champ ne correspond', 'No field matches')}
+      options={FIELDS.map((f) => ({
+        value: f.id,
+        label: f.name,
+        description: `${f.variety}, ${f.hectares} ha`,
+      }))}
+      value={field}
+      onChange={setField}
+      className="max-w-xs"
+    />
   );
 }
 
@@ -370,6 +407,60 @@ export const CONTROL_DOCS = [
       en: 'Soil pH: above 5.5 the field tells you.',
     },
     Demo: InputDemo,
+  }),
+  doc({
+    name: 'Select',
+    group: 'ui',
+    what: {
+      fr: 'Un choix parmi quelques valeurs, avec la même allure qu’un champ texte. Il reste natif : le téléphone ouvre son propre sélecteur.',
+      en: 'One choice among a few values, styled like a text field. It stays native, so phones open their own picker.',
+    },
+    use: {
+      fr: 'Pour une courte liste connue. Pour une longue liste où l’on préfère taper, utilisez Combobox.',
+      en: 'For a short, known list. For a long list people would rather type into, use Combobox.',
+    },
+    props: [
+      ['label', 'string'],
+      ['options', '{ value, label, disabled? }[]'],
+      ['placeholder', 'string'],
+      ['hideLabel', 'boolean', 'false'],
+      ['icon', 'ReactNode'],
+      ['error', 'string'],
+    ],
+    states: ['error', 'disabled'],
+    app: '/app/operations',
+    where: {
+      fr: 'Choisir le champ à arroser.',
+      en: 'Pick the field to water.',
+    },
+    Demo: SelectDemo,
+  }),
+  doc({
+    name: 'Combobox',
+    group: 'ui',
+    what: {
+      fr: 'Un champ qui filtre une liste pendant la frappe, sans tenir compte des accents, et choisit une valeur.',
+      en: 'A field that filters a list as you type, ignoring accents, and picks one value.',
+    },
+    use: {
+      fr: 'Pour une longue liste. Flèches pour se déplacer, Entrée pour choisir, Échap pour fermer. Vider le champ efface la valeur.',
+      en: 'For a long list. Arrows move, Enter picks, Escape closes. Emptying the field clears the value.',
+    },
+    props: [
+      ['label', 'string'],
+      ['options', '{ value, label, description?, disabled? }[]'],
+      ['value', 'string | null'],
+      ['onChange', '(value: string | null) => void'],
+      ['emptyText', 'string'],
+      ['filter', '(option, query) => boolean'],
+    ],
+    states: ['empty', 'error', 'disabled'],
+    app: '/app/operations',
+    where: {
+      fr: 'Trouver un champ par son nom.',
+      en: 'Find a field by its name.',
+    },
+    Demo: ComboboxDemo,
   }),
   doc({
     name: 'Textarea',

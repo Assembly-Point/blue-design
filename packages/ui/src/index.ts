@@ -17,6 +17,13 @@ export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
 export { ColorPicker, type ColorPickerProps } from './ColorPicker';
 export {
+  Combobox,
+  type ComboboxOption,
+  type ComboboxProps,
+  foldText,
+  matchesQuery,
+} from './Combobox';
+export {
   type ChessPosition,
   type Piece,
   type PieceColor,
@@ -99,6 +106,7 @@ export {
   type SegmentedControlProps,
   type SegmentedOption,
 } from './SegmentedControl';
+export { Select, type SelectOption, type SelectProps } from './Select';
 export { Shimmer, type ShimmerProps } from './Shimmer';
 export {
   SidePanel,
