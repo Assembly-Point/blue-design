@@ -1,0 +1,13 @@
+{
+  "name": "@blue-design/system-schemas",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "^1.6.4"
+  }
+}
