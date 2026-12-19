@@ -1,5 +1,7 @@
 # Changelog
 
+- Accordion and Chip: collapsible sections that open one at a time or several, and tags you switch on or remove (Delete removes a focused tag).
+  fr: Accordéon et puces : des sections repliables qui s’ouvrent une à la fois ou plusieurs, et des étiquettes à activer ou à retirer (Suppr retire l’étiquette sélectionnée).
 - Accessibility: toasts and the undo bar are read once, without their buttons, and stay on screen while you tab between Undo and Close.
   fr: Accessibilité : les notifications et la barre Annuler sont lues une seule fois, sans leurs boutons, et restent affichées pendant que vous passez d’Annuler à Fermer avec Tab.
 - Toast announcements no longer repeat when older toasts change.
