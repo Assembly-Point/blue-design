@@ -10,9 +10,9 @@
  * Gotcha: the library names are not translated, on purpose. Translate the words around them only.
  */
 import { type BrandKit, BrandPage } from '@blue-design/shell';
-import { Button, cn, Switch } from '@blue-design/ui';
+import { Button, Switch } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
-import { ArrowLeft, Award, Download, FileText, Info, Palette } from 'lucide-react';
+import { ArrowLeft, Award, FileText, Info, Palette } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { useAboutT } from './catalog.about';
 import { useVersion } from './data';
