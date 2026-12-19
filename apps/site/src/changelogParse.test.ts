@@ -22,6 +22,14 @@ describe('parseChangelog', () => {
     ]);
   });
 
+  it('lists an entry once when a merge kept two copies', () => {
+    const copy = '- Same.\n  fr: Pareil.\n';
+    expect(parseChangelog(`## 2026-12-19\n${copy}- Other.\n${copy}`)).toEqual([
+      { en: 'Same.', fr: 'Pareil.', date: '2026-12-19' },
+      { en: 'Other.', fr: 'Other.', date: '2026-12-19' },
+    ]);
+  });
+
   it('ignores a French line that follows no entry', () => {
     expect(parseChangelog('  fr: orphelin\n')).toEqual([]);
   });

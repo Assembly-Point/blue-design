@@ -72,8 +72,16 @@ const box = defineSpec({
     style: {
       padding: p.padding,
       borderRadius: p.radius,
-      background: p.background === 'none' ? undefined : `var(--ap-${p.background},#888)`,
+      // The accent itself is a text colour (bright mint in dark mode); a filled box takes the solid one.
+      background:
+        p.background === 'acc'
+          ? 'var(--ap-acc-solid,var(--ap-accent-solid,#0b6b4c))'
+          : p.background === 'none'
+            ? undefined
+            : `var(--ap-${p.background},#888)`,
       color: p.background === 'acc' ? 'var(--ap-acc-fg,#fff)' : undefined,
+      // Text elements set their own colour from --ap-fg, so the box hands them the one that reads on the accent.
+      '--ap-fg': p.background === 'acc' ? 'var(--ap-acc-fg,#fff)' : undefined,
       border: p.border ? '1px solid var(--ap-line,#d8dee4)' : undefined,
       width: p.width || undefined,
       minHeight: 32,

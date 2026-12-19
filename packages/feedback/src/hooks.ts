@@ -139,37 +139,3 @@ export function useFocusTrap(open: boolean, ref: React.RefObject<HTMLElement | n
     return () => document.removeEventListener('keydown', onKey);
   }, [open, onKey]);
 }
-
-/** How many open popups hold each element inert, so nested popups restore the page in order. */
-const inertHolds = new Map<HTMLElement, number>();
-
-/**
- * Makes the page behind a popup inert while it is open: the popup's own portal stays usable,
- * and every other top-level element ignores pointer, focus and screen reader access.
- * Only for popups rendered into document.body (portals).
- */
-export function useInertOthers(open: boolean, ref: React.RefObject<HTMLElement | null>): void {
-  useEffect(() => {
-    if (!open) return;
-    const panel = ref.current;
-    const held = [...document.body.children].filter(
-      (el): el is HTMLElement => el instanceof HTMLElement && !el.contains(panel),
-    );
-    for (const el of held) {
-      const count = inertHolds.get(el) ?? 0;
-      if (count === 0) el.setAttribute('inert', '');
-      inertHolds.set(el, count + 1);
-    }
-    return () => {
-      for (const el of held) {
-        const count = (inertHolds.get(el) ?? 1) - 1;
-        if (count > 0) {
-          inertHolds.set(el, count);
-          continue;
-        }
-        inertHolds.delete(el);
-        el.removeAttribute('inert');
-      }
-    };
-  }, [open, ref]);
-}
