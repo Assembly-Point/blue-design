@@ -57,3 +57,40 @@ export function placeBeside(
     maxHeight: Math.max(0, view.height - anchor.bottom - 2 * margin),
   };
 }
+
+export type Side = 'top' | 'bottom';
+export type Align = 'start' | 'center';
+
+export interface FloatingPosition {
+  left: number;
+  top: number;
+  /** The side actually used, after flipping when the preferred side has no room. */
+  side: Side;
+}
+
+/**
+ * Positions a floating box of `size` above or below `anchor` (viewport coordinates, for
+ * position: fixed). It flips to the other side when the preferred one overflows and the other
+ * has more room, and the box is clamped inside the viewport horizontally.
+ */
+export function placeFloating(
+  anchor: AnchorRect,
+  view: Viewport,
+  size: { width: number; height: number },
+  side: Side,
+  align: Align = 'start',
+  gap = 6,
+  margin = 8,
+): FloatingPosition {
+  const below = view.height - anchor.bottom - gap - margin;
+  const above = anchor.top - gap - margin;
+  const room = side === 'bottom' ? below : above;
+  const other = side === 'bottom' ? above : below;
+  const used: Side =
+    size.height > room && other > room ? (side === 'bottom' ? 'top' : 'bottom') : side;
+  const top = used === 'bottom' ? anchor.bottom + gap : anchor.top - gap - size.height;
+  const wanted =
+    align === 'center' ? (anchor.left + anchor.right) / 2 - size.width / 2 : anchor.left;
+  const left = Math.max(margin, Math.min(wanted, view.width - size.width - margin));
+  return { left, top, side: used };
+}
