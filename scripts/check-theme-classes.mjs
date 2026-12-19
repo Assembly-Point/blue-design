@@ -4,8 +4,10 @@
 // Run: node scripts/check-theme-classes.mjs
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+// fileURLToPath, not URL.pathname: on Windows pathname is /C:/..., which join turns into C:\C:\...
+const root = fileURLToPath(new URL('..', import.meta.url));
 
 // Theme names come from the CSS that maps tokens to Tailwind, so a new token needs no edit here.
 const THEME_FILES = ['packages/ui/src/theme.css', 'packages/tokens/src/tailwind.css'];
