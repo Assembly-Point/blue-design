@@ -42,6 +42,8 @@
   fr: Composants : nouveau curseur à deux poignées pour choisir une plage (prix, dates, tailles), et un champ de fichiers qui liste les fichiers choisis, chacun avec un bouton pour le retirer, et indique ceux refusés à cause de leur type, de leur taille ou de leur nombre.
 - Accessibility: while a sheet, the command palette, the shortcut list or the economy panel is open, screen readers no longer wander into the page behind it.
   fr: Accessibilité : quand une feuille, la palette de commandes, la liste des raccourcis ou le panneau d’économie est ouvert, les lecteurs d’écran ne se promènent plus dans la page derrière.
+- Screen readers announce each toast once, and the page behind an open sheet can no longer be reached by Tab, mouse or screen reader; Tab cycles inside selects and text areas too.
+  fr: Les lecteurs d’écran annoncent chaque notification une seule fois, et la page derrière une feuille ouverte ne peut plus être atteinte à la souris, au clavier ni par lecteur d’écran ; la touche Tab boucle aussi dans les listes et les zones de texte.
 - Sliders and checkboxes show hover and press colours; the slider thumb never changes size, and the colour fades only when reduced motion is off.
   fr: Les curseurs et les cases à cocher affichent des couleurs au survol et à l’appui ; la poignée du curseur ne change jamais de taille, et la couleur ne s’estompe que si le mouvement réduit n’est pas activé.
 - Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
