@@ -1,8 +1,8 @@
 {
-  "note": "Gzip -9 byte limits for check-bundle.mjs. Set 2026-12-19 at about 5% over the build of b182955 (first-load JS 649837, CSS 32287, all JS 2424148). Raise a limit only in the PR that needs it, and say why.",
+  "note": "Gzip -9 byte limits for check-bundle.mjs. Set 2026-12-19 at about 5% over the build of b182955 (first-load JS 649837, CSS 32287, all JS 2424148). Raise a limit only in the PR that needs it, and say why. 2026-12-19: firstLoadCssGzip raised from 34000 to 36000, then 38000, for the APDS skins, contrast pass, focus-ring tokens and form controls merged that day; main was already over the old limit.",
   "limits": {
     "firstLoadJsGzip": 682000,
-    "firstLoadCssGzip": 34000,
+    "firstLoadCssGzip": 38000,
     "allJsGzip": 2545000
   }
 }
