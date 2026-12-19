@@ -26,6 +26,11 @@ export const SKINS = [
   'violet',
   'rose',
   'foret',
+  // App skins: the looks of the owner's apps, for a port that keeps its face.
+  'folding',
+  'storage',
+  'bluelist',
+  'hexalt',
 ] as const;
 export type Skin = (typeof SKINS)[number];
 
