@@ -123,7 +123,7 @@
 
   /* Keyboard focus ring: colour, width and gap, so a skin can restyle it without a selector.
      --ap-label-tracking is the letter spacing for small labels (0 by default, a skin may open it up). */
-  --ap-focus-ring-color: var(--ap-accent);
+  --ap-focus-ring-color: var(--ap-focus);
   --ap-focus-width: 2px;
   --ap-focus-offset: 2px;
   --ap-label-tracking: 0;
@@ -328,8 +328,8 @@ input[type="search"][data-search-box]::-webkit-search-cancel-button {
    utilities live in a layer, so neither could win otherwise. An outline, not a box-shadow, so
    economy mode (data-perf-shadows="off") keeps it. */
 :focus-visible:not(.blue-design-bare) {
-  outline: 2px solid var(--ap-focus) !important;
-  outline-offset: 2px !important;
+  outline: var(--ap-focus-width) solid var(--ap-focus-ring-color) !important;
+  outline-offset: var(--ap-focus-offset) !important;
 }
 
 ::-webkit-scrollbar-thumb:active {
