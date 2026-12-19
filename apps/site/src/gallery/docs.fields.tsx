@@ -34,6 +34,7 @@ function RangeSliderDemo() {
 
 function FileInputDemo() {
   const x = useTx();
+  const [files, setFiles] = useState<File[]>([]);
   const [error, setError] = useState<string>();
   return (
     <div className="max-w-md">
@@ -41,18 +42,24 @@ function FileInputDemo() {
         label={x('Photos du champ', 'Field photos')}
         buttonLabel={x('Choisir des photos', 'Choose photos')}
         emptyLabel={x('Aucune photo', 'No photo')}
+        removeLabel={(n) => x(`Retirer ${n}`, `Remove ${n}`)}
         accept="image/*"
         multiple
-        onFiles={(next) => {
-          setError(
-            next.length > 4
-              ? x(
-                  `${next.length} photos choisies : 4 au maximum.`,
-                  `${next.length} photos chosen: 4 at most.`,
-                )
-              : undefined,
-          );
+        maxFiles={4}
+        maxSize={5_000_000}
+        files={files}
+        onChange={(next) => {
+          setFiles(next);
+          setError(undefined);
         }}
+        onReject={(r) =>
+          setError(
+            x(
+              `${r.length} fichier(s) refusé(s) : images de 5 Mo au plus, 4 au maximum.`,
+              `${r.length} file(s) refused: images up to 5 MB, 4 at most.`,
+            ),
+          )
+        }
         error={error}
       />
     </div>
