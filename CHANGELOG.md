@@ -2,6 +2,8 @@
 
 - Phone: demo pages no longer add a second 16 px of padding on the left, and table column headers are as large as the rows and wrap instead of being cut off.
   fr: Téléphone : les pages de démonstration n’ajoutent plus 16 px de marge à gauche, et les en-têtes de colonnes des tableaux sont aussi grands que les lignes et passent à la ligne au lieu d’être coupés.
+- Four new skins match the apps: Folding, Storage, Blue List and Hexalt, in light and dark.
+  fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
@@ -23,6 +25,8 @@
   fr: Le mouvement réduit arrête aussi les animations en boucle (indicateurs, scintillement, pulsation) au lieu de les faire clignoter. Les curseurs affichent un anneau de focus, Switch fonctionne quand une page ajoute sa propre action de clic, et le compteur d’un Textarea fonctionne pour un texte prérempli.
 - Menus, switches and notices: arrow keys now move focus through a menu and Escape returns you to its button, switches keep working when an app adds its own click handler, error snackbars are read out at once, and table filter chips are easier to hit.
   fr: Menus, interrupteurs et avis : les flèches déplacent le focus dans un menu et Échap ramène à son bouton, les interrupteurs fonctionnent même quand une app ajoute son propre clic, les erreurs en barre sont lues tout de suite, et les puces de filtre des tables sont plus faciles à toucher.
+- Muted text, panels and accent outlines that had silently lost their colour (in the Gantt, queues, documents, watched folders and several demos) show again; every control fades the same way when disabled, and hover colours follow the motion setting.
+  fr: Les textes atténués, panneaux et contours d’accent qui avaient perdu leur couleur sans avertissement (Gantt, files d’attente, documents, dossiers surveillés et plusieurs démos) s’affichent de nouveau; chaque contrôle désactivé s’estompe de la même façon, et les couleurs au survol suivent le réglage de mouvement.
 - Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.
   fr: Boutons : les boutons sans texte affichent de nouveau leur icône à sa pleine taille; elle était réduite à 10 px. En mode sombre, le contour des boutons et l’effet nacré n’éblouissent plus.
 - Automations: a daily rule runs once a day, not again each time the page is opened, so its notice no longer covers every page.
