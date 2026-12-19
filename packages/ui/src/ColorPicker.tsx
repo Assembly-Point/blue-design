@@ -18,7 +18,6 @@ import {
   type PointerEvent,
   useCallback,
   useEffect,
-  useId,
   useRef,
   useState,
 } from 'react';
@@ -28,6 +27,7 @@ import { type Hsv, hexToHsv, hsvToHex, normaliseHex, PALETTE_SUGGESTIONS } from 
 import { loadRecentColours, recordRecentColour, saveRecentColours } from './colorRecents';
 import { eyeDropperAvailable, pickScreenColour } from './eyeDropper';
 import { Input } from './Input';
+import { Popover } from './Popover';
 import { Slider } from './Slider';
 
 export interface ColorPickerProps {
@@ -68,10 +68,7 @@ export function ColorPicker({
   // The colour the user is working on, and whether this opening changed it (only then is it recent).
   const lastHex = useRef(value);
   const picked = useRef(false);
-  const root = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
   const area = useRef<HTMLDivElement>(null);
-  const panelId = useId();
 
   // Follow the value from outside (a reset, another control), unless the popover is editing it.
   useEffect(() => {
@@ -97,21 +94,6 @@ export function ColorPicker({
     setOpen(false);
     settle();
   }, [settle]);
-
-  // A press outside the picker closes it. Captured so it runs before the page's own handlers.
-  useEffect(() => {
-    if (!open) return;
-    const away = (event: globalThis.PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) dismiss();
-    };
-    document.addEventListener('pointerdown', away, true);
-    return () => document.removeEventListener('pointerdown', away, true);
-  }, [open, dismiss]);
-
-  const close = () => {
-    dismiss();
-    trigger.current?.focus();
-  };
 
   const commit = (next: Hsv) => {
     setHsv(next);
@@ -147,14 +129,6 @@ export function ColorPicker({
     commit({ h: hsv.h, s, v });
   };
 
-  const onPanelKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Escape') return;
-    // Stop here so Escape closes the picker and not the dialog it sits in.
-    event.stopPropagation();
-    event.preventDefault();
-    close();
-  };
-
   const onHexChange = (text: string) => {
     setDraft(text);
     const hex = normaliseHex(text);
@@ -182,107 +156,121 @@ export function ColorPicker({
   const canPickFromScreen = eyeDropperAvailable();
 
   return (
-    <div ref={root} className={cn('relative inline-block', className)}>
-      <button
-        ref={trigger}
-        type="button"
-        disabled={disabled}
-        aria-label={`${label} ${value}`}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls={open ? panelId : undefined}
-        onClick={() => (open ? dismiss() : setOpen(true))}
-        className="inline-flex size-9 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        <span
-          aria-hidden
-          className="size-5 rounded-full border border-line"
-          style={{ background: value }}
-        />
-      </button>
-      {open && (
-        <div
-          id={panelId}
-          role="dialog"
-          aria-label={label}
-          onKeyDown={onPanelKey}
-          className="blue-design-glass-surface absolute left-0 z-40 mt-1 flex w-64 flex-col gap-3 rounded-blue-design p-3"
-        >
-          <div
-            ref={area}
-            role="slider"
-            tabIndex={0}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(hsv.s * 100)}
-            aria-label={t('Ui.ColorPicker.Saturation.Label')}
-            aria-valuetext={`${Math.round(hsv.s * 100)} %, ${Math.round(hsv.v * 100)} %`}
-            onPointerDown={(event) => {
-              event.currentTarget.setPointerCapture(event.pointerId);
-              event.currentTarget.focus();
-              pickFromPointer(event);
-            }}
-            onPointerMove={(event) => {
-              if (event.currentTarget.hasPointerCapture(event.pointerId)) pickFromPointer(event);
-            }}
-            onKeyDown={onAreaKey}
-            className="relative h-36 w-full cursor-crosshair touch-none rounded-blue-design-sm border border-line"
-            style={{
-              background: `linear-gradient(to top, rgb(0 0 0), transparent), linear-gradient(to right, rgb(255 255 255), hsl(${hue}, 100%, 50%))`,
-            }}
+    <span className={cn('inline-block', className)}>
+      <Popover
+        open={open}
+        onOpenChange={(next) => (next ? setOpen(true) : dismiss())}
+        label={label}
+        className="flex w-64 flex-col gap-3"
+        trigger={(p) => (
+          <button
+            type="button"
+            {...p}
+            disabled={disabled}
+            aria-label={`${label} ${value}`}
+            onClick={() => (open ? dismiss() : setOpen(true))}
+            className="inline-flex size-9 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc disabled:cursor-not-allowed disabled:opacity-50"
           >
             <span
               aria-hidden
-              className="absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"
-              style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%` }}
+              className="size-5 rounded-full border border-line"
+              style={{ background: value }}
             />
-          </div>
-          <Slider
-            icon={<Palette className="size-4" />}
-            label={t('Ui.ColorPicker.Hue.Label')}
-            value={hue}
-            min={0}
-            max={360}
-            onChange={(h) => commit({ ...hsv, h })}
-            format={(v) => `${v} °`}
+          </button>
+        )}
+      >
+        <div
+          ref={area}
+          role="slider"
+          tabIndex={0}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(hsv.s * 100)}
+          aria-label={t('Ui.ColorPicker.Saturation.Label')}
+          aria-valuetext={`${Math.round(hsv.s * 100)} %, ${Math.round(hsv.v * 100)} %`}
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            event.currentTarget.focus();
+            pickFromPointer(event);
+          }}
+          onPointerMove={(event) => {
+            if (event.currentTarget.hasPointerCapture(event.pointerId)) pickFromPointer(event);
+          }}
+          onKeyDown={onAreaKey}
+          className="relative h-36 w-full cursor-crosshair touch-none rounded-blue-design-sm border border-line"
+          style={{
+            background: `linear-gradient(to top, var(--ap-black), transparent), linear-gradient(to right, var(--ap-white), hsl(${hue}, 100%, 50%))`,
+          }}
+        >
+          <span
+            aria-hidden
+            className="absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"
+            style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%` }}
           />
-          <div className="flex items-end gap-2">
-            <span
-              aria-hidden
-              className="mb-1 size-8 shrink-0 rounded-blue-design-sm border border-line"
-              style={{ background: current }}
-            />
-            <Input
-              label={t('Ui.ColorPicker.Hex.Label')}
-              value={draft}
-              maxLength={7}
-              spellCheck={false}
-              error={hexError ? t('Ui.ColorPicker.Hex.Error') : undefined}
-              onChange={(e) => onHexChange(e.currentTarget.value)}
-              onBlur={onHexBlur}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') e.currentTarget.blur();
-              }}
-              className="min-w-0 flex-1"
-            />
-            {canPickFromScreen && (
-              <button
-                type="button"
-                title={t('Ui.ColorPicker.Eyedropper.Label')}
-                aria-label={t('Ui.ColorPicker.Eyedropper.Label')}
-                onClick={() => void pickFromScreen()}
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc"
-              >
-                <Pipette className="size-4" aria-hidden />
-              </button>
-            )}
+        </div>
+        <Slider
+          icon={<Palette className="size-4" />}
+          label={t('Ui.ColorPicker.Hue.Label')}
+          value={hue}
+          min={0}
+          max={360}
+          onChange={(h) => commit({ ...hsv, h })}
+          format={(v) => `${v} °`}
+        />
+        <div className="flex items-end gap-2">
+          <span
+            aria-hidden
+            className="mb-1 size-8 shrink-0 rounded-blue-design-sm border border-line"
+            style={{ background: current }}
+          />
+          <Input
+            label={t('Ui.ColorPicker.Hex.Label')}
+            value={draft}
+            maxLength={7}
+            spellCheck={false}
+            error={hexError ? t('Ui.ColorPicker.Hex.Error') : undefined}
+            onChange={(e) => onHexChange(e.currentTarget.value)}
+            onBlur={onHexBlur}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') e.currentTarget.blur();
+            }}
+            className="min-w-0 flex-1"
+          />
+          {canPickFromScreen && (
+            <button
+              type="button"
+              title={t('Ui.ColorPicker.Eyedropper.Label')}
+              aria-label={t('Ui.ColorPicker.Eyedropper.Label')}
+              onClick={() => void pickFromScreen()}
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc"
+            >
+              <Pipette className="size-4" aria-hidden />
+            </button>
+          )}
+        </div>
+        <fieldset className="flex flex-col gap-1.5 border-0 p-0">
+          <legend className="text-sm font-medium text-fg">
+            {t('Ui.ColorPicker.Palette.Label')}
+          </legend>
+          <div className="flex flex-wrap gap-1.5">
+            {[...new Set(suggestions)].map((hex) => (
+              <ColourSwatch
+                key={hex}
+                hex={hex}
+                selected={hex === current}
+                label={t('Ui.ColorPicker.Swatch.Label', { hex })}
+                onPick={() => commit(hexToHsv(hex))}
+              />
+            ))}
           </div>
+        </fieldset>
+        {recents.length > 0 && (
           <fieldset className="flex flex-col gap-1.5 border-0 p-0">
             <legend className="text-sm font-medium text-fg">
-              {t('Ui.ColorPicker.Palette.Label')}
+              {t('Ui.ColorPicker.Recent.Label')}
             </legend>
             <div className="flex flex-wrap gap-1.5">
-              {[...new Set(suggestions)].map((hex) => (
+              {recents.map((hex) => (
                 <ColourSwatch
                   key={hex}
                   hex={hex}
@@ -293,27 +281,9 @@ export function ColorPicker({
               ))}
             </div>
           </fieldset>
-          {recents.length > 0 && (
-            <fieldset className="flex flex-col gap-1.5 border-0 p-0">
-              <legend className="text-sm font-medium text-fg">
-                {t('Ui.ColorPicker.Recent.Label')}
-              </legend>
-              <div className="flex flex-wrap gap-1.5">
-                {recents.map((hex) => (
-                  <ColourSwatch
-                    key={hex}
-                    hex={hex}
-                    selected={hex === current}
-                    label={t('Ui.ColorPicker.Swatch.Label', { hex })}
-                    onPick={() => commit(hexToHsv(hex))}
-                  />
-                ))}
-              </div>
-            </fieldset>
-          )}
-        </div>
-      )}
-    </div>
+        )}
+      </Popover>
+    </span>
   );
 }
 
