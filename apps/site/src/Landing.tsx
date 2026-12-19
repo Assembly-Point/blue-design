@@ -9,7 +9,7 @@
  * Gotcha: only the sample data is about blueberries (the dashboard and the card texts). Every title and label
  * describes the design, so a new screen should name the component it shows, not the farm task it pretends to do.
  */
-import { Button, Dialog, Dropdown, Glass, Input, Shimmer } from '@blue-design/ui';
+import { Button, Dialog, Dropdown, Glass, Input, Shimmer, Skeleton } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
 import {
   Blocks,
@@ -26,10 +26,12 @@ import {
   Sparkles,
   Wand2,
 } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { lazy, type ReactNode, Suspense, useState } from 'react';
 import { useLandingT } from './catalog.landing';
-import { Dashboard } from './farm/Dashboard';
 import { Ds } from './farm/xray';
+
+// The sample dashboard sits at the bottom of the page and pulls in the charts: it loads after the first paint.
+const Dashboard = lazy(() => import('./farm/Dashboard').then((m) => ({ default: m.Dashboard })));
 
 const H2 = ({ id, children }: { id: string; children: ReactNode }) => (
   <h2 id={id} className="m-0 text-[clamp(1.25rem,3vw,1.625rem)] font-bold tracking-tight">
@@ -304,7 +306,9 @@ export function Landing() {
           </Link>
         </div>
         <Ds name="Dashboard">
-          <Dashboard />
+          <Suspense fallback={<Skeleton height="40rem" className="rounded-blue-design-md" />}>
+            <Dashboard />
+          </Suspense>
         </Ds>
       </section>
     </div>

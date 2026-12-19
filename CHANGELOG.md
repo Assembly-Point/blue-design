@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- The Blue Design home page loads faster: a first visit downloads 289 KB of script instead of 430 KB. The sample dashboard at the bottom appears a moment after the rest.
+  fr: La page d’accueil de Blue Design se charge plus vite : une première visite télécharge 289 Ko de script au lieu de 430 Ko. Le tableau de bord d’exemple au bas de la page apparaît un instant après le reste.
+
 - New Scatter chart: compare items on two measures (linear, log or time axes), with point size and colour, labels that never overlap, a tooltip and arrow-key travel between points.
   fr: Nouveau nuage de points : comparez des éléments selon deux mesures (axes linéaire, log ou temps), avec la taille et la couleur des points, des étiquettes qui ne se chevauchent jamais, une infobulle et le passage d’un point à l’autre avec les flèches.
 - On phones the "new version is ready" bar is a single line: the close X sits at the bottom left, the message in the middle and a reload button at the right.

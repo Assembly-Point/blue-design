@@ -15,7 +15,6 @@ import {
   connectAdaptiveToParticles,
   startAdaptive,
 } from '@blue-design/adaptive';
-import { startAutomations } from '@blue-design/automations';
 import { AppContextMenu } from '@blue-design/commands';
 import { I18nProvider } from '@blue-design/i18n';
 import { setUpdateWaiting } from '@blue-design/shell';
@@ -37,7 +36,8 @@ startShowIds();
 // A saved design lens is on before the first paint of the page.
 restoreXray();
 startAdaptive();
-startAutomations();
+// Rules parse with zod: start them in their own chunk so zod stays out of the first load.
+void import('@blue-design/automations/start').then((m) => m.startAutomations());
 connectAdaptiveToFeedback();
 connectAdaptiveToParticles(setParticleQuality);
 registerServiceWorker(setUpdateWaiting);

@@ -4,20 +4,19 @@
  *
  * Problem: the demos used to live under /demo with component names. Blue Design shows them as the pages of an app
  * (sample data: a blueberry farm), so each has a real-feeling address, and every old link and bookmark must keep working.
- * What it does: returns the /app routes for the root route (heavy pages load lazily), and one redirect route per
+ * What it does: returns the /app routes for the root route (every page loads lazily, so none of them weighs on the first visit), and one redirect route per
  * old /demo address that sends the visitor to the new one, keeping the query string.
  * Gotcha: a new page needs a route here, an entry in demoPages.ts, lines in scripts/routes.mjs (ROUTES and
  * REDIRECTS) and a label in navItems.i18n.ts. The pages are also listed in the menu by demoPages.ts.
  */
 import { type AnyRoute, createRoute, lazyRouteComponent, redirect } from '@tanstack/react-router';
 import { DEMO_PAGES, DEVICE_SLUGS, legacyHref } from '../demoPages';
-import { Assistant } from './Assistant';
-import { SettingsRoute } from './SettingsRoute';
-import { Showcase } from './Showcase';
-import { SyncDemo } from './SyncDemo';
 
 /** Pages that load on demand: the new path and the component loader. */
 const LAZY: Record<string, () => Promise<{ default: React.ComponentType }>> = {
+  '/app/operations': () => import('./Showcase').then((m) => ({ default: m.Showcase })),
+  '/app/picking': () => import('./SyncDemo').then((m) => ({ default: m.SyncDemo })),
+  '/app/berry-sage': () => import('./Assistant').then((m) => ({ default: m.Assistant })),
   '/app/leaf-scanner': () => import('./CameraDemo').then((m) => ({ default: m.CameraDemo })),
   '/app/chess': () => import('./ChessBoardDemo').then((m) => ({ default: m.ChessBoardDemo })),
   '/app/recipes': () => import('./PagerDemo').then((m) => ({ default: m.PagerDemo })),
@@ -65,8 +64,6 @@ export function demoRoutes(root: AnyRoute) {
   const route = (path: string, component: ReturnType<typeof lazyRouteComponent>) =>
     createRoute({ getParentRoute: () => root, path, component });
   return [
-    createRoute({ getParentRoute: () => root, path: '/app/operations', component: Showcase }),
-    createRoute({ getParentRoute: () => root, path: '/app/picking', component: SyncDemo }),
     // The catalog variant previews are a design-system tool, so they stay under /demo.
     route(
       '/demo/variants',
@@ -80,11 +77,12 @@ export function demoRoutes(root: AnyRoute) {
         import('./VariantPreview').then((m) => ({ default: m.VariantPreviewPage })),
       ),
     ),
-    createRoute({ getParentRoute: () => root, path: '/app/berry-sage', component: Assistant }),
     createRoute({
       getParentRoute: () => root,
       path: '/app/profile',
-      component: SettingsRoute,
+      component: lazyRouteComponent(() =>
+        import('./SettingsRoute').then((m) => ({ default: m.SettingsRoute })),
+      ),
       validateSearch: (s: Record<string, unknown>) => ({
         settings: typeof s.settings === 'string' ? s.settings : undefined,
       }),
