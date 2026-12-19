@@ -13,7 +13,7 @@
 import { BuildBanner } from '@blue-design/shell';
 import { Footer, SplitPane } from '@blue-design/ui';
 import { Box, Info, Layers as LayersIcon, SlidersHorizontal, X } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Canvas } from './Canvas';
 import { ContextMenu, type MenuState } from './ContextMenu';
 import { type MsgKey, useT } from './catalog';
@@ -227,6 +227,12 @@ export function App() {
 
   useShortcuts(toggleHelp);
   useAutosave();
+
+  // The built CSS resolves every light/dark token on :root, so a data-mode on .ab-app alone leaves the colours
+  // on the system theme. Menus and toasts render outside .ab-app and need it on <html> too.
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-mode', project.theme);
+  }, [project.theme]);
 
   // A phone opens on the mobile frame: the desktop page would be shrunk to a thumbnail.
   useEffect(() => {

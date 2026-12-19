@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- The builder's light and dark button now changes the whole screen, so text stays readable whatever theme your computer uses. Button labels in the template previews are readable too.
+  fr: Dans le constructeur, le bouton clair ou sombre change maintenant tout l’écran : le texte reste lisible, peu importe le thème de votre ordinateur. Le texte des boutons dans les aperçus de modèles est lisible aussi.
+
 - Buttons keep their size while pressed in apps that only use the Blue Design theme, and the installable packages now include every style file.
   fr: Les boutons gardent leur taille pendant qu’on appuie dans les applications qui n’utilisent que le thème de Blue Design, et les paquets installables contiennent maintenant tous les fichiers de style.
 
