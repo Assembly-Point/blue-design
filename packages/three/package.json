@@ -1,9 +1,9 @@
 {
   "dependencies": {
-    "@blue-design/core": "*",
-    "@blue-design/i18n": "*",
-    "@blue-design/tokens": "*",
-    "@blue-design/ui": "*",
+    "@blue-design/core": "^0.2.0",
+    "@blue-design/i18n": "^0.2.0",
+    "@blue-design/tokens": "^0.2.0",
+    "@blue-design/ui": "^0.2.0",
     "lucide-react": "^1.94.0"
   },
   "exports": {
@@ -11,11 +11,11 @@
   },
   "name": "@blue-design/three",
   "peerDependencies": {
-    "@react-three/drei": "*",
-    "@react-three/fiber": "*",
-    "react": "*",
-    "react-dom": "*",
-    "three": "*"
+    "@react-three/drei": "^10.0.0",
+    "@react-three/fiber": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
   },
   "private": true,
   "type": "module",
