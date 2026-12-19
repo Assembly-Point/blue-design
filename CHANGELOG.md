@@ -1,5 +1,7 @@
 # Changelog
 
+- Accessibility: toasts and the undo bar are read once, without their buttons, and stay on screen while you tab between Undo and Close.
+  fr: Accessibilité : les notifications et la barre Annuler sont lues une seule fois, sans leurs boutons, et restent affichées pendant que vous passez d’Annuler à Fermer avec Tab.
 - Accessibility: while a sheet, the command palette, the shortcut list or the economy panel is open, screen readers no longer wander into the page behind it.
   fr: Accessibilité : quand une feuille, la palette de commandes, la liste des raccourcis ou le panneau d’économie est ouvert, les lecteurs d’écran ne se promènent plus dans la page derrière.
 - Sliders and checkboxes show hover and press colours; the slider thumb never changes size, and the colour fades only when reduced motion is off.
