@@ -44,6 +44,7 @@ export * from './StudioFloor';
 export * from './showcase';
 export * from './stats';
 export * from './textures';
+export * from './timeline';
 export * from './tokens';
 export * from './useDisplayLayers';
 export * from './usePbr';

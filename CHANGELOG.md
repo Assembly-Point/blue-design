@@ -14,6 +14,10 @@
   fr: Accessibilité : les boutons et pastilles rouges de danger sont un peu plus foncés, pour que leur texte blanc reste lisible dans chaque habillage, clair ou sombre. L’anneau de focus du clavier prend maintenant la couleur de focus de chaque habillage et votre couleur personnalisée.
 - Link previews: pages no longer carry two copies of their title, description and share tags.
   fr: Aperçus de liens : les pages ne portent plus deux copies de leur titre, de leur description et de leurs balises de partage.
+- New DayPlanner (a clock you can drag, resize and fill with "plan my day") and PriorityTriangle (impact, urgency, ease), both from Blue List.
+  fr: Nouveaux composants tirés de Blue List : DayPlanner (une horloge où l’on glisse, étire et planifie sa journée) et PriorityTriangle (impact, urgence, facilité).
+- New StopTimeline (play, reverse and named stops for a 3D view) and VerdictPanel (a list of problems you can select and fix), both from Folding.
+  fr: Nouveaux composants tirés de Folding : StopTimeline (lecture, retour et arrêts nommés pour une vue 3D) et VerdictPanel (une liste de problèmes à sélectionner et à corriger).
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Reduce motion in Appearance (or economy mode) now also stops button ripples, list reorder slides, particles and the moving graph layout, not only CSS animations.
