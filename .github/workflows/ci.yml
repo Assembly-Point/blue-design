@@ -29,3 +29,6 @@ jobs:
       # Bundle budget: build the site, then fail if first-load or total JS grew past scripts/bundle-budget.json.
       - run: node scripts/build.mjs
       - run: node scripts/check-bundle.mjs
+      # Package builds: every package must build to ESM and types, export only files that exist, and stay within scripts/package-size-budget.json.
+      - run: node scripts/build-packages.mjs
+      - run: node scripts/check-package-size.mjs
