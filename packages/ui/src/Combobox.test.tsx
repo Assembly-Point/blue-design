@@ -31,6 +31,19 @@ const activeLabel = (input: HTMLInputElement) => {
   return id ? document.getElementById(id)?.textContent : null;
 };
 
+/** Holds a controlled Combobox and a button that sets its value from outside. */
+function Host() {
+  const [v, setV] = useState<string | null>('mtl');
+  return (
+    <>
+      <Combobox label="City" options={cities} value={v} onChange={setV} />
+      <button type="button" onClick={() => setV('tr')}>
+        set
+      </button>
+    </>
+  );
+}
+
 describe('foldText and matchesQuery', () => {
   it('ignore case and accents', () => {
     expect(foldText('Trois-Rivières')).toBe('trois-rivieres');
@@ -100,17 +113,6 @@ describe('Combobox', () => {
   });
 
   it('follows a controlled value set from outside', async () => {
-    function Host() {
-      const [v, setV] = useState<string | null>('mtl');
-      return (
-        <>
-          <Combobox label="City" options={cities} value={v} onChange={setV} />
-          <button type="button" onClick={() => setV('tr')}>
-            set
-          </button>
-        </>
-      );
-    }
     const user = userEvent.setup();
     render(<Host />);
     const input = screen.getByRole('combobox') as HTMLInputElement;
