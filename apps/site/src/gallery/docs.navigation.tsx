@@ -18,13 +18,14 @@ import {
   Pager,
   Particles,
   type ParticlesHandle,
+  SegmentedControl,
   SplitPane,
   ThemeToggle,
   Webcam,
   Wizard,
   type WizardState,
 } from '@blue-design/ui';
-import { Camera, CloudRain, Leaf, PartyPopper, Sprout, Wheat } from 'lucide-react';
+import { CalendarDays, Camera, CloudRain, Leaf, PartyPopper, Sprout, Wheat } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { FIELDS, PIES, VARIETIES } from '../farm/domain';
 import { useLang } from '../useLang';
@@ -70,6 +71,37 @@ function TabsDemo() {
         ]}
       />
       <p className="m-0 text-sm text-mute">{text[tab]}</p>
+    </div>
+  );
+}
+
+function SegmentedDemo() {
+  const x = useTx();
+  const [period, setPeriod] = useState<'week' | 'month' | 'season' | 'all'>('month');
+  const picked: Record<typeof period, string> = {
+    week: x('12 caisses cette semaine.', '12 crates this week.'),
+    month: x('48 caisses ce mois-ci.', '48 crates this month.'),
+    season: x('310 caisses cette saison.', '310 crates this season.'),
+    all: x('1 240 caisses depuis la plantation.', '1,240 crates since planting.'),
+  };
+  return (
+    <div className="grid justify-items-start gap-3">
+      <SegmentedControl
+        label={x('Période de récolte', 'Harvest period')}
+        value={period}
+        onChange={setPeriod}
+        options={[
+          {
+            value: 'week',
+            label: x('Semaine', 'Week'),
+            icon: <CalendarDays className="size-4" aria-hidden />,
+          },
+          { value: 'month', label: x('Mois', 'Month') },
+          { value: 'season', label: x('Saison', 'Season') },
+          { value: 'all', label: x('Tout', 'All') },
+        ]}
+      />
+      <p className="m-0 text-sm text-mute">{picked[period]}</p>
     </div>
   );
 }
@@ -356,6 +388,34 @@ export const NAVIGATION_DOCS = [
       en: 'The blueberry seasons: flowering, fruiting, harvest.',
     },
     Demo: TabsDemo,
+  }),
+  doc({
+    name: 'SegmentedControl',
+    aliases: ['Segmented', 'ToggleGroup', 'PeriodPicker'],
+    group: 'ui',
+    what: {
+      fr: 'Un choix parmi quelques options côte à côte; l’option choisie est une pastille d’accent.',
+      en: 'One choice among a few options side by side; the chosen one is an accent pill.',
+    },
+    use: {
+      fr: 'Pour une période de graphique, une unité ou un tri qui change la vue tout de suite. Pour des vues avec leur propre panneau, utilisez Tabs.',
+      en: 'For a chart period, a unit or a sort order that changes the view at once. For views with their own panel, use Tabs.',
+    },
+    props: [
+      ['options', 'SegmentedOption<V>[]'],
+      ['value', 'V'],
+      ['onChange', '(value: V) => void'],
+      ['label', 'string'],
+      ['size', "'sm' | 'md'", "'md'"],
+      ['disabled', 'boolean', 'false'],
+    ],
+    states: ['disabled'],
+    app: '/onboarding',
+    where: {
+      fr: 'Le choix de langue de l’accueil, et la période de récolte : semaine, mois, saison, tout.',
+      en: 'The language choice on the welcome screen, and the harvest period: week, month, season, all.',
+    },
+    Demo: SegmentedDemo,
   }),
   doc({
     name: 'Breadcrumbs',
