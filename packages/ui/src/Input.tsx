@@ -44,7 +44,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         <div
           className={cn(
             'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
-            error ? 'border-bad' : 'border-line hover:border-mute',
+            error ? 'border-bad' : 'border-field',
+            !error && !rest.disabled && 'hover:border-mute',
           )}
         >
           {icon && <span className="text-mute">{icon}</span>}

@@ -41,6 +41,9 @@
   --color-ok: var(--ap-ok);
   --color-warn: var(--ap-warn);
   --color-bad: var(--ap-danger);
+  --color-bad-solid: var(--ap-danger-solid);
+  --color-on-bad: var(--ap-on-danger);
+  --color-field: var(--ap-border-input);
   --radius-blue-design: var(--ap-radius-md);
   --radius-blue-design-sm: var(--ap-radius-sm);
   --font-sans: var(--ap-font);
@@ -53,11 +56,26 @@ body {
   font-family: var(--font-sans);
 }
 
+/*
+ * Reduced motion, from the OS setting or the person's own Appearance choice.
+ * A 1 ms duration alone would make infinite loops (spinners, shimmer, pulse) cycle about 1000 times a
+ * second, which flickers (WCAG 2.3.1). So loops run once and stop, and everything else becomes instant.
+ */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
+}
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
 }
 
 /* Popup panel: nearly opaque so text stays readable over a busy page, even with blur off. */
@@ -89,7 +107,8 @@ body {
   background-repeat: no-repeat;
   cursor: pointer;
 }
-.blue-design-range::-webkit-slider-thumb {
+.blue-design-range::-webkit-slider-thumb,
+.blue-design-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 18px;
   height: 18px;
@@ -97,14 +116,16 @@ body {
   background: var(--ap-text);
   border: 2px solid var(--ap-accent);
 }
-.blue-design-range::-moz-range-thumb {
+.blue-design-range::-moz-range-thumb,
+.blue-design-slider::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 50%;
   background: var(--ap-text);
   border: 2px solid var(--ap-accent);
 }
-.blue-design-range:focus-visible {
+.blue-design-range:focus-visible,
+.blue-design-slider:focus-visible {
   outline: 2px solid var(--ap-accent);
   outline-offset: 4px;
 }

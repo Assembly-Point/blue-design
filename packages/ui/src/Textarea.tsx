@@ -11,7 +11,7 @@
  * Worth knowing: it is a forwardRef component, like Input. Resizing is left to the browser's
  * grip, and the field only changes border and background colour on hover and focus.
  */
-import { forwardRef, type TextareaHTMLAttributes, useId } from 'react';
+import { forwardRef, type TextareaHTMLAttributes, useId, useState } from 'react';
 import { cn } from './cn';
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -23,13 +23,29 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  { label, error, showCount = false, maxLength, rows = 4, className, id, value, ...rest },
+  {
+    label,
+    error,
+    showCount = false,
+    maxLength,
+    rows = 4,
+    className,
+    id,
+    value,
+    defaultValue,
+    onChange,
+    ...rest
+  },
   ref,
 ) {
   const auto = useId();
   const fieldId = id ?? auto;
   const errId = `${fieldId}-err`;
-  const length = typeof value === 'string' ? value.length : 0;
+  // Uncontrolled use (defaultValue): the browser owns the text, so track its length ourselves.
+  const [typedLength, setTypedLength] = useState(() =>
+    typeof defaultValue === 'string' ? defaultValue.length : 0,
+  );
+  const length = typeof value === 'string' ? value.length : typedLength;
   const atLimit = maxLength !== undefined && length >= maxLength;
 
   return (
@@ -43,13 +59,18 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
         rows={rows}
         maxLength={maxLength}
         value={value}
+        defaultValue={defaultValue}
+        onChange={(event) => {
+          setTypedLength(event.currentTarget.value.length);
+          onChange?.(event);
+        }}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errId : undefined}
         className={cn(
           // blue-design-bare: only the pearl halo of .blue-design-field draws the focus, not the global accent outline on top of it.
           'blue-design-bare blue-design-field min-h-[5rem] w-full resize-y rounded-blue-design-sm border bg-bg px-2.5 py-1.5 text-sm text-fg outline-none transition-colors placeholder:text-mute disabled:opacity-50',
           'focus:border-acc focus:bg-acc/5',
-          error ? 'border-bad' : 'border-line hover:border-mute',
+          error ? 'border-bad' : 'border-field hover:enabled:border-mute',
         )}
         {...rest}
       />

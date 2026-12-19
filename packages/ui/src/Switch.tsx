@@ -17,7 +17,15 @@ export interface SwitchProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   label: string;
 }
 
-export function Switch({ checked, onChange, label, disabled, className, ...rest }: SwitchProps) {
+export function Switch({
+  checked,
+  onChange,
+  label,
+  disabled,
+  className,
+  onClick,
+  ...rest
+}: SwitchProps) {
   return (
     <button
       type="button"
@@ -25,7 +33,11 @@ export function Switch({ checked, onChange, label, disabled, className, ...rest 
       aria-checked={checked}
       aria-label={label}
       disabled={disabled}
-      onClick={() => onChange(!checked)}
+      // The caller's onClick runs first and can cancel the toggle; it used to replace the toggle entirely.
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) onChange(!checked);
+      }}
       className={cn(
         // Chakra look: slim pill track, white thumb inset 2px, accent fill when on.
         // blue-design-bare: no pearl rim on the track. The before: layer is an invisible 44 px touch target.

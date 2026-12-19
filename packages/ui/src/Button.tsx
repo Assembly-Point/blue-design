@@ -18,7 +18,7 @@
  */
 
 import { useLocale } from '@blue-design/i18n/core';
-import { type ButtonHTMLAttributes, type ReactNode, useRef } from 'react';
+import { type ButtonHTMLAttributes, type ReactNode, type Ref, useCallback, useRef } from 'react';
 import { useButtonLabelFit } from './buttonLabel';
 import { useUiT } from './catalog';
 import { cn } from './cn';
@@ -34,6 +34,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean;
   /** Pearl skin on top of any variant: an iridescent surface for the state that is on (a toggle, a selected choice). */
   pearl?: boolean;
+  /** React 19 ref as a prop. Merged with the internal ref that keeps the label width, so both work. */
+  ref?: Ref<HTMLButtonElement>;
 }
 
 const variants: Record<ButtonVariant, string> = {
@@ -42,7 +44,8 @@ const variants: Record<ButtonVariant, string> = {
   secondary:
     'bg-bg text-fg border-line hover:border-acc hover:text-acc hover:bg-acc/10 active:bg-acc/20',
   ghost: 'bg-transparent text-fg border-transparent hover:bg-fg/10 active:bg-fg/20',
-  danger: 'bg-bad text-white border-transparent hover:bg-bad/90 active:bg-bad/80',
+  danger:
+    'bg-bad-solid text-on-bad border-transparent hover:bg-bad-solid/90 active:bg-bad-solid/80',
 };
 
 export function Button({
@@ -56,6 +59,7 @@ export function Button({
   type = 'button',
   onPointerDown,
   onClick,
+  ref,
   ...rest
 }: ButtonProps) {
   const t = useUiT();
@@ -65,11 +69,20 @@ export function Button({
   // Keeps the width when the label changes, so neighbouring buttons never move.
   // A language change rewrites every label, so it starts a new lock instead of squeezing the new text.
   useButtonLabelFit(boxRef, labelRef, locale);
+  // A caller's ref used to arrive in rest and replace boxRef, which silently broke the width lock.
+  const setRef = useCallback(
+    (node: HTMLButtonElement | null) => {
+      boxRef.current = node;
+      if (typeof ref === 'function') ref(node);
+      else if (ref) (ref as { current: HTMLButtonElement | null }).current = node;
+    },
+    [ref],
+  );
   const hasLabel =
     children !== undefined && children !== null && children !== false && children !== '';
   return (
     <button
-      ref={boxRef}
+      ref={setRef}
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
