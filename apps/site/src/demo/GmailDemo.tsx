@@ -170,7 +170,7 @@ export function GmailDemo() {
   };
 
   return (
-    <section className="mx-auto flex max-w-5xl flex-col gap-4 p-4">
+    <section className="mx-auto flex max-w-5xl flex-col gap-4">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="m-0 text-xl font-semibold">{t('Demo.Inbox.Title')}</h1>
         <span className="text-xs text-mute">
