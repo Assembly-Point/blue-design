@@ -192,7 +192,7 @@
 }
 .aps-btn[data-tone="primary"] {
   background: var(--_acc);
-  color: #fff;
+  color: var(--ap-accent-text);
   border-color: transparent;
 }
 .aps-ghost {
@@ -275,7 +275,7 @@
 }
 .aps-badge-alert {
   background: var(--_bad);
-  color: var(--ap-on-danger, #fff);
+  color: var(--ap-on-danger);
 }
 .aps-sheet {
   position: fixed;

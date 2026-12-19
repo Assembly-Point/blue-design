@@ -10,10 +10,10 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@blue-design/core": "*",
+    "@blue-design/core": "^0.2.0",
     "@tanstack/react-query": "^5.108.8"
   },
   "peerDependencies": {
-    "react": "*"
+    "react": "^19.0.0"
   }
 }

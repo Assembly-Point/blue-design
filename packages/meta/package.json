@@ -21,6 +21,6 @@
     "zod": "^4.6.6"
   },
   "peerDependencies": {
-    "react": "*"
+    "react": "^19.0.0"
   }
 }

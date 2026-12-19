@@ -1,0 +1,19 @@
+{
+  "adaptive": 16900,
+  "audio": 34600,
+  "automations": 9900,
+  "charts": 73600,
+  "commands": 31500,
+  "core": 12700,
+  "data": 83200,
+  "feedback": 29000,
+  "i18n": 4700,
+  "meta": 21300,
+  "shell": 37600,
+  "specs": 9400,
+  "systems": 44100,
+  "three": 40400,
+  "tokens": 13300,
+  "ui": 111700,
+  "variants": 800
+}

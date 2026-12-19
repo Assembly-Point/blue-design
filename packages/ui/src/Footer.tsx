@@ -190,7 +190,11 @@ function Chip({
   );
   if (href) {
     return (
-      <a className={cn(base, 'hover:text-[var(--ap-accent)]')} title={title} href={href}>
+      <a
+        className={cn(base, 'rounded-sm hover:text-[var(--ap-accent)] active:bg-ap-press')}
+        title={title}
+        href={href}
+      >
         {inner}
       </a>
     );
