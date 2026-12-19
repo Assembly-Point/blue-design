@@ -63,6 +63,7 @@ export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOr
 export { LoadingView, type LoadingViewProps } from './LoadingView';
 export { type LoadPhase, type LoadState, resolveLoadPhase, useLastValue } from './loadPhase';
 export { MoveList, type MoveListProps, type MoveListTook } from './MoveList';
+export { motionReduced } from './motionPref';
 export { Outline, type OutlineProps } from './Outline';
 export { Pager, type PagerProps } from './Pager';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
