@@ -76,14 +76,12 @@ select {
   height: 100%;
   background: var(--ab-bg);
   color: var(--ab-fg);
-  /* Dark canvas in both themes: text tokens must use their dark values here. */
-  --ap-text: var(--ap-canvas-text);
-  --ap-text-muted: var(--ap-canvas-text-muted);
 }
 .ab-footer {
   grid-area: foot;
 }
-/* The tokens use light-dark(); only :root gets color-scheme from the package, so the builder root sets it too. */
+/* Form controls and scrollbars read color-scheme here. The token colours do not: the build lowers light-dark()
+   to variables resolved on :root, so App.tsx also puts data-mode on <html>. */
 .ab-app[data-mode="light"] {
   color-scheme: light;
 }
@@ -749,10 +747,6 @@ kbd {
 }
 .ab-template:active {
   background: color-mix(in srgb, var(--ab-acc) 20%, var(--ab-bg));
-}
-.ab-template span {
-  color: var(--ab-mute);
-  font-size: 13px;
 }
 /* The live miniature of a template page: drawn 1100px wide and scaled down by TemplateCards. */
 .ab-thumb {
