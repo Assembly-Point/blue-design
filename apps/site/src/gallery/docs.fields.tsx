@@ -44,7 +44,9 @@ function FileInputDemo() {
         emptyLabel={x('Aucune photo', 'No photo')}
         accept="image/*"
         multiple
-        onFiles={(next) => {
+        removeLabel={(n) => x(`Retirer ${n}`, `Remove ${n}`)}
+        files={files}
+        onChange={(next) => {
           setFiles(next);
           setError(undefined);
         }}
