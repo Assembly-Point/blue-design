@@ -12,6 +12,8 @@
  * Worth knowing: labels come from the catalog in catalog.ts, so the inbox follows the page language
  * (fr or en). Empty and no-result states have their own copy, and the list stays usable on phones.
  */
+
+import { type Placement, placeBeside } from '@blue-design/ui';
 import {
   Bell as BellIcon,
   CheckCheck,
@@ -37,7 +39,6 @@ import { createPortal } from 'react-dom';
 import { type Lang, type MsgKey, msg, useLang } from './catalog';
 import { useStore } from './hooks';
 import { filterInbox, groupByDay, type InboxFilter, isFiltered, noFilter } from './inbox';
-import { type Placement, placeBeside } from './placement';
 import {
   type Level,
   type Notification,
