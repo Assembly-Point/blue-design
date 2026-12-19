@@ -9,7 +9,7 @@ One session watches the open pull requests, has agents test them, merges the goo
 3. Pass: `node scripts/pr-queue.mjs merge <number> <sha>`. It refuses when the commit moved, CI is not green, or `main` is red. Fail: comment the reason on the pull request, then `node scripts/pr-queue.mjs fail <sha>`.
 4. Email the screenshots, then start `wait` again.
 
-A draft pull request is left alone: that is how a session holds its own work.
+A draft pull request is left alone: that is how a session holds its own work. When a session asks to land some pull requests itself, run `node scripts/pr-queue.mjs hold <number>...`.
 
 ## Tester
 
