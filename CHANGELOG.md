@@ -1,5 +1,7 @@
 # Changelog
 
+- Toast announcements no longer repeat when older toasts change.
+  fr: Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
 - Builder: the keyboard shortcuts dialog closes with Escape, keeps Tab inside it and returns focus to the button that opened it. Undo messages stay on screen for 10 seconds instead of 6.
   fr: Constructeur : la fenêtre des raccourcis clavier se ferme avec Échap, garde la touche Tab à l’intérieur et rend le focus au bouton qui l’a ouverte. Les messages d’annulation restent affichés 10 secondes au lieu de 6.
 - New file picker field (FileInput): a themed button with the chosen file names, a label and an error line, built on the native file input so the keyboard and screen readers work. Toast announcements no longer repeat when older toasts change.
