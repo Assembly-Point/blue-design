@@ -33,10 +33,10 @@ export function Switch({
       aria-checked={checked}
       aria-label={label}
       disabled={disabled}
-      // Run the caller's onClick as well; spreading it through rest would have replaced the toggle.
-      onClick={(event) => {
-        onClick?.(event);
-        if (!event.defaultPrevented) onChange(!checked);
+      // The caller's onClick runs first and can cancel the toggle; it used to replace the toggle entirely.
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) onChange(!checked);
       }}
       className={cn(
         // Chakra look: slim pill track, white thumb inset 2px, accent fill when on.

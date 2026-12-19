@@ -1,9 +1,13 @@
 # Changelog
 
+- Phone: a data table with many filters folds them behind one Filters button, so the rows stay near the top; active filters stay visible as chips.
+  fr: Téléphone : une table avec beaucoup de filtres les replie derrière un seul bouton Filtres, pour que les lignes restent près du haut; les filtres actifs restent visibles sous forme de jetons.
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
 - Reduced motion now also stops looping animations (spinners, shimmer, pulse) instead of flickering. Sliders show a focus ring, Switch keeps working when a page adds its own click action, and a Textarea counter works for pre-filled text.
   fr: Le mouvement réduit arrête aussi les animations en boucle (indicateurs, scintillement, pulsation) au lieu de les faire clignoter. Les curseurs affichent un anneau de focus, Switch fonctionne quand une page ajoute sa propre action de clic, et le compteur d’un Textarea fonctionne pour un texte prérempli.
+- Menus, switches and notices: arrow keys now move focus through a menu and Escape returns you to its button, switches keep working when an app adds its own click handler, error snackbars are read out at once, and table filter chips are easier to hit.
+  fr: Menus, interrupteurs et avis : les flèches déplacent le focus dans un menu et Échap ramène à son bouton, les interrupteurs fonctionnent même quand une app ajoute son propre clic, les erreurs en barre sont lues tout de suite, et les puces de filtre des tables sont plus faciles à toucher.
 - Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.
   fr: Boutons : les boutons sans texte affichent de nouveau leur icône à sa pleine taille; elle était réduite à 10 px. En mode sombre, le contour des boutons et l’effet nacré n’éblouissent plus.
 - Automations: a daily rule runs once a day, not again each time the page is opened, so its notice no longer covers every page.

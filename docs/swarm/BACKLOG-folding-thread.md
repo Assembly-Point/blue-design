@@ -1,4 +1,6 @@
-# APDS swarm state
+# APDS swarm: backlog from the Folding-target audits (second thread, 2026-12-19)
+
+The mission state is [APDS_SWARM_STATE.md](APDS_SWARM_STATE.md); this file only adds the backlog and decisions from a parallel run that targeted Folding. Switch onClick was fixed by PR 231 first.
 
 Persistent state of the Blue Design improvement mission. Update it every round. Round reports are in `handoffs/`.
 
