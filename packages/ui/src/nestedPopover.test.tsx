@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { Combobox } from './Combobox';
 import { Popover } from './Popover';
 import { Tooltip } from './Tooltip';
@@ -102,5 +102,31 @@ describe('a popover inside a popover', () => {
     await user.keyboard('{Escape}');
     expect(field.getAttribute('aria-expanded')).toBe('false');
     expect(screen.queryByRole('dialog', { name: 'Outer' })).not.toBeNull();
+  });
+});
+
+describe('the top layer', () => {
+  // jsdom has no Popover API, so record which elements the page asked to lift.
+  const lifted: Element[] = [];
+  const proto = HTMLElement.prototype as { showPopover?: () => void };
+  afterEach(() => {
+    delete proto.showPopover;
+    lifted.length = 0;
+  });
+
+  it('lifts the list only while open, so a glass parent cannot shift it', async () => {
+    proto.showPopover = function (this: HTMLElement) {
+      lifted.push(this);
+    };
+    const user = userEvent.setup();
+    render(<Combobox label="City" options={[{ value: 'a', label: 'Amos' }]} />);
+    const field = screen.getByRole('combobox');
+    const list = document.getElementById(field.getAttribute('aria-controls') ?? '');
+    expect(lifted).toEqual([]);
+    await user.type(field, 'am');
+    expect(lifted).toEqual([list]);
+    expect(list?.getAttribute('popover')).toBe('manual');
+    await user.keyboard('{Escape}');
+    expect(list?.hasAttribute('popover')).toBe(false);
   });
 });

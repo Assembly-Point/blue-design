@@ -33,6 +33,7 @@ import { createPortal } from 'react-dom';
 import { cn } from './cn';
 import { type FloatingPosition, placeFloating, type Side } from './placement';
 import { useLayer } from './useLayer';
+import { useTopLayer } from './useTopLayer';
 
 const SHOW_DELAY_MS = 400;
 /** Leaving the child gives the pointer this long to reach the tooltip before it closes. */
@@ -96,6 +97,8 @@ export function Tooltip({ content, children, side = 'top', className }: TooltipP
       ),
     );
   }, [side]);
+
+  useTopLayer(tip, shown);
 
   useLayoutEffect(() => {
     if (shown) measure();

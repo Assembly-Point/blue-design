@@ -32,6 +32,7 @@ import { createPortal } from 'react-dom';
 import { cn } from './cn';
 import { type FloatingPosition, placeFloating } from './placement';
 import { useLayer } from './useLayer';
+import { useTopLayer } from './useTopLayer';
 
 export type PopoverPlacement = 'bottom-start' | 'bottom' | 'top-start' | 'top';
 
@@ -100,6 +101,8 @@ export function Popover({
       ),
     );
   }, [placement]);
+
+  useTopLayer(panel, open);
 
   useLayoutEffect(() => {
     if (open) measure();
