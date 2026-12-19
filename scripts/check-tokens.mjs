@@ -21,6 +21,11 @@ const HEX_ALLOW = [
   /^packages\/ui\/src\/SplashMark3D\.tsx$/,
   /^packages\/data\/src\/(demos|Inspector)\.tsx$/,
 ];
+// CSS files where literal colours are the content: the token definitions themselves and the look-alike demos that copy another library.
+const CSS_HEX_ALLOW = [
+  /^packages\/tokens\/src\//,
+  /^apps\/site\/src\/(demos\/[a-z]+-look\.css|shadcn-look\.css)$/,
+];
 const files = [];
 const walk = (dir) => {
   for (const e of readdirSync(dir)) {
@@ -46,6 +51,14 @@ for (const f of files) {
     lines.forEach((line, i) => {
       if (/#[0-9a-fA-F]{3,8}\b/.test(line))
         problems.push(`${f}:${i + 1}: hard-coded hex colour, use a --ap-* token`);
+    });
+  }
+  if (f.endsWith('.css') && /^(packages|apps)\//.test(f) && !CSS_HEX_ALLOW.some((r) => r.test(f))) {
+    lines.forEach((line, i) => {
+      // A line that declares a custom property IS a token definition. #000 and #fff alone are alpha masks or the pearl shine, never a theme colour.
+      if (/^\s*--[\w-]+\s*:/.test(line)) return;
+      if (/#[0-9a-fA-F]{3,8}\b/.test(line.replace(/#000\b/g, '')))
+        problems.push(`${f}:${i + 1}: hard-coded hex colour in CSS, use a --ap-* token`);
     });
   }
 }
