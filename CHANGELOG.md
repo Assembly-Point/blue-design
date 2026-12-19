@@ -10,6 +10,8 @@
   fr: Accessibilité : les boutons et pastilles rouges de danger sont un peu plus foncés, pour que leur texte blanc reste lisible dans chaque habillage, clair ou sombre. L’anneau de focus du clavier prend maintenant la couleur de focus de chaque habillage et votre couleur personnalisée.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
+- Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
+  fr: Composants : nouveau groupe de boutons radio pour choisir une option dans une courte liste, avec icônes, une ligne de détail par option, options désactivées et touches fléchées. Sur téléphone, toute la ligne se touche, et le point reste petit.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
   fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
