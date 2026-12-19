@@ -17,7 +17,10 @@ import { cn } from './cn';
 import { sliderPercent } from './sliderMath';
 
 export interface SliderProps {
+  /** Accessible name. Shown above the track unless hideLabel is set. */
   label: string;
+  /** Bare mode: no label row and no value text, only the track. The label stays as the accessible name. */
+  hideLabel?: boolean;
   icon?: ReactNode;
   value: number;
   min?: number;
@@ -33,6 +36,7 @@ export interface SliderProps {
 /** Themed range slider with a label, an icon and the current value. Keys: arrows, Home, End, PageUp/PageDown (native). */
 export function Slider({
   label,
+  hideLabel = false,
   icon,
   value,
   min = 0,
@@ -48,7 +52,7 @@ export function Slider({
   const shown = format ? format(value) : String(value);
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <div className="flex items-start justify-between gap-3 text-sm">
+      <div className={cn('flex items-start justify-between gap-3 text-sm', hideLabel && 'sr-only')}>
         <label htmlFor={id} className="flex min-w-0 items-center gap-1.5 font-medium text-fg">
           {icon && (
             <span className="shrink-0 text-mute" aria-hidden>

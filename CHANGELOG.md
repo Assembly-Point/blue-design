@@ -2,6 +2,27 @@
 
 - Version history, automations, microphone and camera: every list and field now has the same look, with a clear edge and a full-size touch target on a phone.
   fr: Historique des versions, automatisations, micro et caméra : toutes les listes et tous les champs ont maintenant la même allure, avec un contour net et une zone tactile pleine grandeur sur téléphone.
+- The New rule dialog uses the shared fields, and list fields now have the same clearly visible edge as text fields.
+  fr: La fenêtre Nouvelle règle utilise les champs partagés, et les champs de liste ont maintenant le même contour bien visible que les champs texte.
+- Accordion and Chip: collapsible sections that open one at a time or several, and tags you switch on or remove (Delete removes a focused tag).
+  fr: Accordéon et puces : des sections repliables qui s’ouvrent une à la fois ou plusieurs, et des étiquettes à activer ou à retirer (Suppr retire l’étiquette sélectionnée).
+- Accessibility: toasts and the undo bar are read once, without their buttons, and stay on screen while you tab between Undo and Close.
+  fr: Accessibilité : les notifications et la barre Annuler sont lues une seule fois, sans leurs boutons, et restent affichées pendant que vous passez d’Annuler à Fermer avec Tab.
+- RadioGroup has a card look (bordered tiles with a check mark), Textarea can hide its label, and Slider can show only the track.
+  fr: Le groupe de boutons radio a un style en cartes (tuiles avec coche), la zone de texte peut masquer son étiquette et le curseur peut afficher seulement la piste.
+
+- Toast announcements no longer repeat when older toasts change.
+  fr: Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
+- Builder: the keyboard shortcuts dialog closes with Escape, keeps Tab inside it and returns focus to the button that opened it. Undo messages stay on screen for 10 seconds instead of 6.
+  fr: Constructeur : la fenêtre des raccourcis clavier se ferme avec Échap, garde la touche Tab à l’intérieur et rend le focus au bouton qui l’a ouverte. Les messages d’annulation restent affichés 10 secondes au lieu de 6.
+- New file picker field (FileInput): a themed button with the chosen file names, a label and an error line, built on the native file input so the keyboard and screen readers work. Toast announcements no longer repeat when older toasts change.
+  fr: Nouveau champ de sélection de fichiers (FileInput) : un bouton thématisé avec les noms des fichiers choisis, une étiquette et une ligne d’erreur, construit sur le champ de fichier natif pour que le clavier et les lecteurs d’écran fonctionnent. Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
+- Components: new range slider with two thumbs for picking a band (prices, dates, sizes), and a file field that lists the chosen files with a remove button each and says which ones were refused for their type, size or count.
+  fr: Composants : nouveau curseur à deux poignées pour choisir une plage (prix, dates, tailles), et un champ de fichiers qui liste les fichiers choisis, chacun avec un bouton pour le retirer, et indique ceux refusés à cause de leur type, de leur taille ou de leur nombre.
+- Accessibility: while a sheet, the command palette, the shortcut list or the economy panel is open, screen readers no longer wander into the page behind it.
+  fr: Accessibilité : quand une feuille, la palette de commandes, la liste des raccourcis ou le panneau d’économie est ouvert, les lecteurs d’écran ne se promènent plus dans la page derrière.
+- Sliders and checkboxes show hover and press colours; the slider thumb never changes size, and the colour fades only when reduced motion is off.
+  fr: Les curseurs et les cases à cocher affichent des couleurs au survol et à l’appui ; la poignée du curseur ne change jamais de taille, et la couleur ne s’estompe que si le mouvement réduit n’est pas activé.
 - Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
   fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
 - Quiet controls (breadcrumbs, wizard steps, footer links) now show a hover tint and a stronger pressed tint, and the colours of the builder, spinners, pearl effects and sign-in screen come from named tokens.
@@ -24,10 +45,28 @@
   fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
 - Accessibility: red danger buttons and badges are a little deeper, so their white text is readable in every skin, light and dark. The keyboard focus ring now takes each skin's own focus colour and your custom focus colour.
   fr: Accessibilité : les boutons et pastilles rouges de danger sont un peu plus foncés, pour que leur texte blanc reste lisible dans chaque habillage, clair ou sombre. L’anneau de focus du clavier prend maintenant la couleur de focus de chaque habillage et votre couleur personnalisée.
+- New DayPlanner (a clock you can drag, resize and fill with "plan my day") and PriorityTriangle (impact, urgency, ease), both from Blue List.
+  fr: Nouveaux composants tirés de Blue List : DayPlanner (une horloge où l’on glisse, étire et planifie sa journée) et PriorityTriangle (impact, urgence, facilité).
+- New StopTimeline (play, reverse and named stops for a 3D view) and VerdictPanel (a list of problems you can select and fix), both from Folding.
+  fr: Nouveaux composants tirés de Folding : StopTimeline (lecture, retour et arrêts nommés pour une vue 3D) et VerdictPanel (une liste de problèmes à sélectionner et à corriger).
+- Link previews: pages no longer carry two copies of their title, description and share tags.
+  fr: Aperçus de liens : les pages ne portent plus deux copies de leur titre, de leur description et de leurs balises de partage.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
+- Reduce motion in Appearance (or economy mode) now also stops button ripples, list reorder slides, particles and the moving graph layout, not only CSS animations.
+  fr: Réduire le mouvement dans Apparence (ou le mode économie) arrête maintenant aussi les ondulations des boutons, les glissements de listes, les particules et la mise en page animée des graphes, pas seulement les animations CSS.
+- Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
+  fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
+- Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
+  fr: Composants : nouveau groupe de boutons radio pour choisir une option dans une courte liste, avec icônes, une ligne de détail par option, options désactivées et touches fléchées. Sur téléphone, toute la ligne se touche, et le point reste petit.
+- Reduce motion in Appearance (or economy mode) now also stops button ripples, list reorder slides, particles and the moving graph layout, not only CSS animations.
+  fr: Réduire le mouvement dans Apparence (ou le mode économie) arrête maintenant aussi les ondulations des boutons, les glissements de listes, les particules et la mise en page animée des graphes, pas seulement les animations CSS.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
   fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
+- Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
+  fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
+- Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
+  fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
   fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
 
@@ -47,6 +86,10 @@
   fr: Menus, interrupteurs et avis : les flèches déplacent le focus dans un menu et Échap ramène à son bouton, les interrupteurs fonctionnent même quand une app ajoute son propre clic, les erreurs en barre sont lues tout de suite, et les puces de filtre des tables sont plus faciles à toucher.
 - Muted text, panels and accent outlines that had silently lost their colour (in the Gantt, queues, documents, watched folders and several demos) show again; every control fades the same way when disabled, and hover colours follow the motion setting.
   fr: Les textes atténués, panneaux et contours d’accent qui avaient perdu leur couleur sans avertissement (Gantt, files d’attente, documents, dossiers surveillés et plusieurs démos) s’affichent de nouveau; chaque contrôle désactivé s’estompe de la même façon, et les couleurs au survol suivent le réglage de mouvement.
+- Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
+  fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
+- Reduced motion now also stops looping animations (spinners, shimmer, pulse) instead of flickering. Sliders show a focus ring, Switch keeps working when a page adds its own click action, and a Textarea counter works for pre-filled text.
+  fr: Le mouvement réduit arrête aussi les animations en boucle (indicateurs, scintillement, pulsation) au lieu de les faire clignoter. Les curseurs affichent un anneau de focus, Switch fonctionne quand une page ajoute sa propre action de clic, et le compteur d’un Textarea fonctionne pour un texte prérempli.
 - Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.
   fr: Boutons : les boutons sans texte affichent de nouveau leur icône à sa pleine taille; elle était réduite à 10 px. En mode sombre, le contour des boutons et l’effet nacré n’éblouissent plus.
 - Automations: a daily rule runs once a day, not again each time the page is opened, so its notice no longer covers every page.

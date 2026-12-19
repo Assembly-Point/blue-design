@@ -28,6 +28,7 @@ import { useBuilder } from './store';
 import { TemplatePicker } from './TemplatePicker';
 import { Toolbar } from './Toolbar';
 import { tokenVars } from './tokens';
+import { useModalFocus } from './useModalFocus';
 
 /** Fills the body and gives the panes a height to scroll in. */
 const SPLIT = 'h-full md:[grid-template-rows:minmax(0,1fr)]';
@@ -156,6 +157,8 @@ export function App() {
   const setNotice = useBuilder((s) => s.say);
   const t = useT();
   const toggleHelp = useCallback(() => setHelp((h) => !h), []);
+  const closeHelp = useCallback(() => setHelp(false), []);
+  const helpRef = useModalFocus<HTMLDivElement>(help, closeHelp);
   const closeMenu = useCallback(() => setMenu(null), []);
 
   useShortcuts(toggleHelp);
@@ -235,10 +238,11 @@ export function App() {
         <div
           className="ab-modal"
           role="dialog"
+          aria-modal="true"
           aria-label={t('Builder.Shortcuts.Dialog.Label')}
           onPointerDown={() => setHelp(false)}
         >
-          <div className="ab-card" onPointerDown={(e) => e.stopPropagation()}>
+          <div ref={helpRef} className="ab-card" onPointerDown={(e) => e.stopPropagation()}>
             <header>
               <strong>{t('Builder.Shortcuts.Title')}</strong>
               <button

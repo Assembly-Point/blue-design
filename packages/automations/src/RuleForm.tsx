@@ -2,6 +2,7 @@
  * RuleForm.tsx: the fields of the "New rule" dialog. The form is plain state; formToRule() turns it
  * into a candidate rule that parseRule() then validates, so the form and the model cannot disagree.
  * The command picker lists only palette commands, so a rule can run nothing else.
+ * The fields are the shared Input, Select and Checkbox, so the dialog matches every other form.
  */
 import { Checkbox, Input, Select } from '@blue-design/ui';
 import { type AutoLang, t } from './i18n';
@@ -123,7 +124,7 @@ export function RuleForm({ lang, form, onChange, commandIds, error }: Props) {
           <Checkbox
             label={t('Automations.Trigger.Prefix', lang)}
             checked={form.prefix}
-            onChange={(on) => set('prefix', on)}
+            onChange={(checked) => set('prefix', checked)}
           />
         </>
       )}
@@ -143,10 +144,8 @@ export function RuleForm({ lang, form, onChange, commandIds, error }: Props) {
           label={t('Automations.Action.CommandId', lang)}
           value={form.commandId}
           onChange={(e) => set('commandId', e.target.value)}
-          options={[
-            { value: '', label: '-' },
-            ...commandIds.map((id) => ({ value: id, label: id })),
-          ]}
+          placeholder="-"
+          options={commandIds.map((id) => ({ value: id, label: id }))}
         />
       ) : (
         <>
