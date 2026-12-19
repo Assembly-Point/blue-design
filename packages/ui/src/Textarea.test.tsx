@@ -36,4 +36,10 @@ describe('Textarea', () => {
     const field = screen.getByRole('textbox', { name: 'Note' }) as HTMLTextAreaElement;
     expect(field.maxLength).toBe(5);
   });
+
+  it('keeps the accessible name when the label is hidden', () => {
+    render(<Textarea label="Note" hideLabel />);
+    expect(screen.getByRole('textbox', { name: 'Note' })).toBeTruthy();
+    expect(screen.getByText('Note').className).toContain('sr-only');
+  });
 });
