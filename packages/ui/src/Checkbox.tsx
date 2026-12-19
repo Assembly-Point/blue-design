@@ -54,7 +54,7 @@ export function Checkbox({
         htmlFor={inputId}
         className={cn(
           'inline-flex cursor-pointer items-start gap-2.5 text-sm text-fg',
-          disabled && 'cursor-not-allowed opacity-50',
+          disabled && 'cursor-not-allowed opacity-(--ap-disabled-opacity)',
         )}
       >
         <input
@@ -69,7 +69,7 @@ export function Checkbox({
           }
           onChange={(e) => onChange?.(e.currentTarget.checked)}
           className={cn(
-            'peer mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-[4px] border border-line bg-bg',
+            'peer mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-[4px] border border-field bg-bg',
             'checked:border-acc-solid checked:bg-acc-solid indeterminate:border-acc-solid indeterminate:bg-acc-solid',
             'hover:enabled:border-mute focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
             'bg-no-repeat bg-center',

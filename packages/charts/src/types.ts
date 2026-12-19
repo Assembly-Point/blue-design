@@ -21,9 +21,13 @@ export interface XYData {
   /** Formats a y value for tooltip, table. */
   yLabel?: (y: number) => string;
   title: string;
+  /** Index of the first point whose period is still running (this month, today); drawn as in progress. */
+  partialFrom?: number;
 }
 export interface Datum {
   id: string;
   label: string;
   value: number;
+  /** The period is still running, so the value is not final; drawn hatched. */
+  partial?: boolean;
 }

@@ -27,11 +27,16 @@ import { Spinner } from './Spinner';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
+/** md is the default and always a 44 px touch target; sm is the dense escape hatch (36 px). */
+export type ButtonSize = 'md' | 'sm';
+
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   /** Every button carries an icon. Without children it becomes an icon-only button: set aria-label. */
   icon?: ReactNode;
   loading?: boolean;
+  /** Touch size. The default md guarantees a 44 px target; use sm only in dense toolbars. */
+  size?: ButtonSize;
   /** Pearl skin on top of any variant: an iridescent surface for the state that is on (a toggle, a selected choice). */
   pearl?: boolean;
   /** React 19 ref as a prop. Merged with the internal ref that keeps the label width, so both work. */
@@ -44,11 +49,18 @@ const variants: Record<ButtonVariant, string> = {
   secondary:
     'bg-bg text-fg border-line hover:border-acc hover:text-acc hover:bg-acc/10 active:bg-acc/20',
   ghost: 'bg-transparent text-fg border-transparent hover:bg-fg/10 active:bg-fg/20',
-  danger: 'bg-bad text-white border-transparent hover:bg-bad/90 active:bg-bad/80',
+  danger:
+    'bg-bad-solid text-on-bad border-transparent hover:bg-bad-solid/90 active:bg-bad-solid/80',
+};
+
+const sizes: Record<ButtonSize, { text: string; icon: string }> = {
+  md: { text: 'min-h-11 px-3 py-1.5', icon: 'size-11 p-0 [&>svg]:shrink-0' },
+  sm: { text: 'px-3 py-1.5', icon: 'size-9 p-0 [&>svg]:shrink-0' },
 };
 
 export function Button({
   variant = 'secondary',
+  size = 'md',
   icon,
   loading,
   pearl = false,
@@ -102,13 +114,13 @@ export function Button({
         hasLabel ? 'justify-start text-left' : 'justify-center',
         'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
         // pointer-events-none: a disabled button gets no hover, press or ripple, so it never looks clickable.
-        'disabled:pointer-events-none disabled:opacity-50',
+        'disabled:pointer-events-none disabled:opacity-(--ap-disabled-opacity)',
         pearl
           ? 'blue-design-pearl border-[color:var(--ap-pearl-edge)] active:brightness-90'
           : variants[variant],
         // Icon-only: a square target like shadcn's. The text padding must not be there at all: cn() keeps both
         // classes, px-3 wins over p-0 and squeezes a 16 px icon down to 10 px.
-        children ? 'px-3 py-1.5' : 'size-9 p-0 [&>svg]:shrink-0',
+        children ? sizes[size].text : sizes[size].icon,
         className,
       )}
       {...rest}

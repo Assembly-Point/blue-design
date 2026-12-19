@@ -9,6 +9,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./variants": "./src/variants.ts",
+    "./nav": "./src/Nav.tsx",
     "./shell.css": "./src/shell.css"
   },
   "dependencies": {

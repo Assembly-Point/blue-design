@@ -73,7 +73,7 @@ export function ClipboardInput() {
           contentEditable
           suppressContentEditableWarning
           onPaste={onPaste}
-          className="min-h-40 whitespace-pre-wrap rounded-blue-design-sm border border-line bg-surface p-3 text-sm outline-none focus-visible:border-accent-solid"
+          className="min-h-40 whitespace-pre-wrap rounded-blue-design-sm border border-line bg-panel p-3 text-sm outline-none focus-visible:border-acc-solid"
         >
           {''}
         </div>
@@ -94,7 +94,7 @@ export function ClipboardInput() {
             {types.map((type) => (
               <li
                 key={type}
-                className="rounded-blue-design-sm border border-line bg-surface px-2 py-1 text-xs tabular-nums"
+                className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-xs tabular-nums"
               >
                 {type}
               </li>
