@@ -21,10 +21,15 @@
   --color-ap-danger-solid: var(--ap-danger-solid);
   --color-ap-border-input: var(--ap-border-input);
   --color-ap-info: var(--ap-info);
+  --color-ap-side-1: var(--ap-side-1);
+  --color-ap-side-1-ink: var(--ap-side-1-ink);
+  --color-ap-side-2: var(--ap-side-2);
+  --color-ap-side-2-ink: var(--ap-side-2-ink);
 
   --radius-ap-sm: var(--ap-radius-sm);
   --radius-ap-md: var(--ap-radius-md);
   --radius-ap-lg: var(--ap-radius-lg);
+  --radius-ap-xl: var(--ap-radius-xl);
 
   --shadow-ap-sm: var(--ap-shadow-sm);
   --shadow-ap-md: var(--ap-shadow-md);
