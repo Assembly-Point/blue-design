@@ -10,11 +10,14 @@
  * Gotcha: this file only re-exports, so importing it has no side effects.
  */
 export * from './adapters';
+export * from './doc-file';
 export * from './drive';
 export * from './drive-api';
+export * from './file-access';
 export * from './idb-target';
 export * from './manager';
 export * from './offline';
+export * from './recovery';
 export * from './SaveUI';
 export * from './status';
 export * from './types';
