@@ -183,7 +183,9 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
             aria-selected={tab === id}
             onClick={() => openTab(id)}
             className={`-mb-px inline-flex min-h-11 items-center gap-2 border-b-2 px-3 text-sm font-semibold ${
-              tab === id ? 'border-acc text-fg' : 'border-transparent text-mute hover:text-fg'
+              tab === id
+                ? 'border-acc text-fg'
+                : 'border-transparent text-mute hover:text-fg active:bg-ap-press'
             }`}
           >
             <Icon className="size-4" aria-hidden />
@@ -204,7 +206,7 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
                   key={id}
                   type="button"
                   onClick={() => fromTemplate(id)}
-                  className="flex flex-col items-start gap-3 rounded-blue-design border border-line bg-panel p-4 text-left hover:border-acc"
+                  className="flex flex-col items-start gap-3 rounded-blue-design border border-line bg-panel p-4 text-left hover:border-acc active:bg-acc/5"
                 >
                   <RuleChain
                     trigger={id === 'data' ? 'data' : 'schedule'}

@@ -47,7 +47,7 @@ export function SkeletonGallery() {
           type="button"
           aria-pressed={loaded}
           onClick={() => setLoaded((v) => !v)}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-3 hover:bg-mute/10"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-3 hover:bg-mute/10 active:bg-mute/20"
         >
           <Icon className="size-4" aria-hidden />
           {t('Ui.Skeleton.Gallery.Toggle.Label')}

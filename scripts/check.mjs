@@ -37,6 +37,7 @@ for (const script of [
   'scripts/check-i18n.mjs',
   'scripts/check-button-icons.mjs',
   'scripts/check-theme-classes.mjs',
+  'scripts/check-press-states.mjs',
 ]) {
   const r = spawnSync(process.execPath, [script], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);

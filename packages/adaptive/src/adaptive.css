@@ -116,6 +116,9 @@
 .blue-design-adp__btn:hover {
   background: color-mix(in srgb, var(--ap-text) 8%, transparent);
 }
+.blue-design-adp__btn:active {
+  background: color-mix(in srgb, var(--ap-text) 16%, transparent);
+}
 .blue-design-adp__btn:has(input:checked),
 .blue-design-adp__btn[aria-pressed="true"] {
   background: var(--ap-accent-solid);
@@ -217,6 +220,9 @@
 }
 .blue-design-econ:hover {
   background: color-mix(in srgb, var(--ap-ok) 26%, transparent);
+}
+.blue-design-econ:active {
+  background: color-mix(in srgb, var(--ap-ok) 38%, transparent);
 }
 .blue-design-econ:focus-visible {
   outline: 2px solid var(--ap-accent);
