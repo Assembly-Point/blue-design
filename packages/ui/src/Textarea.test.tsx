@@ -23,6 +23,14 @@ describe('Textarea', () => {
     expect(screen.getByText('3 / 5')).toBeTruthy();
   });
 
+  it('counts the text of an uncontrolled field from its default value and its typing', () => {
+    render(<Textarea label="Note" maxLength={10} showCount defaultValue="abcd" />);
+    const field = screen.getByRole('textbox', { name: 'Note' });
+    expect(screen.getByText('4 / 10')).toBeTruthy();
+    fireEvent.change(field, { target: { value: 'abcdef' } });
+    expect(screen.getByText('6 / 10')).toBeTruthy();
+  });
+
   it('never accepts more characters than maxLength allows', () => {
     render(<Counted />);
     const field = screen.getByRole('textbox', { name: 'Note' }) as HTMLTextAreaElement;

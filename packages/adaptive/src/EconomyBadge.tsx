@@ -9,6 +9,7 @@
  * The panel opens in Pop: a dialog under the button on desktop, and a full-screen sheet on phones.
  */
 
+import { inertOutside } from '@blue-design/core/inert';
 import { X } from 'lucide-react';
 import {
   type ReactNode,
@@ -124,7 +125,11 @@ function Pop({
     document.addEventListener('keydown', on);
     document.body.style.overflow = 'hidden';
     box.current?.focus();
+    // The page behind leaves the accessibility tree too, not only the tab order.
+    const layer = box.current?.parentElement;
+    const restoreInert = layer ? inertOutside(layer) : () => {};
     return () => {
+      restoreInert();
       document.removeEventListener('keydown', on);
       document.body.style.overflow = scroll;
       back?.focus?.();
