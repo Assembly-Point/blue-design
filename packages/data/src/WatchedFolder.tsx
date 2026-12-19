@@ -45,7 +45,7 @@ const intervalKey = {
 
 const pillClass = 'rounded-full px-2 py-0.5 text-xs font-medium';
 const controlClass =
-  'w-full rounded-apds-sm border border-line bg-bg px-2 py-1 text-sm text-fg outline-none focus:border-acc';
+  'w-full rounded-blue-design-sm border border-line bg-bg px-2 py-1 text-sm text-fg outline-none focus:border-acc';
 
 export function WatchedFolder({
   path,
@@ -73,14 +73,14 @@ export function WatchedFolder({
   return (
     <section
       aria-labelledby={titleId}
-      className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-4"
+      className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-4"
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h3 id={titleId} className="text-sm font-semibold text-fg">
           {t('Data.Watched.Label')}
         </h3>
         <span
-          className={`${pillClass} ${active ? 'bg-ok/15 text-ok' : 'bg-fg/10 text-muted'}`}
+          className={`${pillClass} ${active ? 'bg-ok/15 text-ok' : 'bg-fg/10 text-mute'}`}
           role="status"
         >
           {active ? t('Data.Watched.Pill.Active') : t('Data.Watched.Pill.Paused')}
@@ -89,7 +89,7 @@ export function WatchedFolder({
 
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className="flex min-w-0 flex-1 rounded-apds-sm border border-line bg-bg px-2 py-1 font-mono text-xs text-fg"
+          className="flex min-w-0 flex-1 rounded-blue-design-sm border border-line bg-bg px-2 py-1 font-mono text-xs text-fg"
           title={hasPath ? path : undefined}
         >
           {hasPath ? (
@@ -121,7 +121,7 @@ export function WatchedFolder({
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor={intervalId} className="text-xs text-muted">
+        <label htmlFor={intervalId} className="text-xs text-mute">
           {t('Data.Watched.Interval.Label')}
         </label>
         <select
@@ -138,7 +138,7 @@ export function WatchedFolder({
         </select>
       </div>
 
-      <p className="text-xs text-muted">
+      <p className="text-xs text-mute">
         {lastScan
           ? t('Data.Watched.LastScan.Value', { time: lastScan })
           : t('Data.Watched.LastScan.None')}
@@ -179,7 +179,7 @@ export function WatchedFolder({
             {scanning ? t('Data.Watched.Scan.Running') : t('Data.Watched.Scan.Action')}
           </Button>
           {!hasPath && (
-            <span id={hintId} className="text-xs text-muted">
+            <span id={hintId} className="text-xs text-mute">
               {t('Data.Watched.Scan.NeedPath')}
             </span>
           )}

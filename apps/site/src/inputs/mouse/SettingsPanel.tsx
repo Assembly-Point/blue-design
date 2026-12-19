@@ -155,7 +155,7 @@ export const SettingsPanel = memo(function SettingsPanel({
                 aria-label={c === 'auto' ? m('Mouse.Color.Auto') : c}
                 title={c === 'auto' ? m('Mouse.Color.Auto') : c}
                 onClick={() => onChange({ color: c })}
-                className="size-8 cursor-pointer rounded-full border-2 border-line aria-checked:border-accent-solid aria-checked:ring-2 aria-checked:ring-accent-solid/40"
+                className="size-8 cursor-pointer rounded-full border-2 border-line aria-checked:border-acc-solid aria-checked:ring-2 aria-checked:ring-acc-solid/40"
                 style={{ background: c === 'auto' ? 'currentColor' : c }}
               />
             ))}

@@ -44,7 +44,7 @@ export function Switch({
         'blue-design-bare relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors',
         "before:absolute before:-inset-x-1 before:-inset-y-3 before:content-['']",
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
-        'disabled:cursor-not-allowed disabled:opacity-40',
+        'disabled:cursor-not-allowed disabled:opacity-(--ap-disabled-opacity)',
         checked
           ? 'bg-acc-solid hover:enabled:brightness-110 active:enabled:brightness-90'
           : 'bg-fg/25 hover:enabled:bg-fg/35 active:enabled:bg-fg/45',
