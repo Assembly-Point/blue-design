@@ -39,6 +39,7 @@ import { createPortal } from 'react-dom';
 import { type Lang, type MsgKey, msg, useLang } from './catalog';
 import { useStore } from './hooks';
 import { filterInbox, groupByDay, type InboxFilter, isFiltered, noFilter } from './inbox';
+import { type Placement, placeBeside } from './placement';
 import {
   type Level,
   type Notification,
