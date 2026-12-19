@@ -29,12 +29,16 @@ export interface GNode {
   status?: NodeRunStatus;
   /** One line of preview text shown in the node body. */
   preview?: string;
+  /** Skipped when the flow runs: its input passes through untouched. See setBypass. */
+  bypassed?: boolean;
 }
 /** A named set of nodes, drawn as one frame. A node belongs to at most one group. */
 export interface Group {
   id: string;
   label: string;
   members: string[];
+  /** Every member is skipped when the flow runs. */
+  bypassed?: boolean;
 }
 export interface PinRef {
   node: string;
@@ -187,6 +191,46 @@ export function groupNodes(g: Graph, ids: string[], label: string, id = `g${Date
   const taken = new Set(members);
   const others = pruneGroups(g.groups ?? [], (m) => !taken.has(m));
   return { ...g, groups: [...others, { id, label, members }] };
+}
+
+/**
+ * Bypass, ported from Chess (editor.ts toggleBypass and the section bypass in groups.ts): a
+ * bypassed node stays wired but is skipped when the flow runs, so its input passes straight to
+ * its output. It is the quick way to compare "with" and "without" a step without losing its wires.
+ * A bypassed group bypasses every member.
+ */
+export function isBypassed(g: Graph, nodeId: string): boolean {
+  const node = g.nodes.find((n) => n.id === nodeId);
+  if (node?.bypassed) return true;
+  return (g.groups ?? []).some((grp) => grp.bypassed && grp.members.includes(nodeId));
+}
+
+/**
+ * Turns bypass on or off for these nodes. With `on` left out it flips: if any of them is active,
+ * all become bypassed (the same rule as a mixed checkbox), otherwise all come back.
+ */
+export function setBypass(g: Graph, ids: Set<string>, on?: boolean): Graph {
+  const targets = g.nodes.filter((n) => ids.has(n.id));
+  if (targets.length === 0) return g;
+  const next = on ?? targets.some((n) => !n.bypassed);
+  return {
+    ...g,
+    nodes: g.nodes.map((n) => {
+      if (!ids.has(n.id)) return n;
+      if (next) return { ...n, bypassed: true };
+      const { bypassed: _dropped, ...rest } = n;
+      return rest;
+    }),
+  };
+}
+
+/** Bypasses (or brings back) a whole group. */
+export function setGroupBypass(g: Graph, groupId: string, on: boolean): Graph {
+  if (!g.groups?.some((grp) => grp.id === groupId)) return g;
+  return {
+    ...g,
+    groups: g.groups.map((grp) => (grp.id === groupId ? { ...grp, bypassed: on } : grp)),
+  };
 }
 
 /** Dissolve a group; its nodes stay where they are. */
