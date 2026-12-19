@@ -8,6 +8,7 @@
  * Gotcha: chips and pickers are 44 px tall on phones (tap targets) and wrap onto new lines, never
  * crop. The bar renders nothing when there is no facet and no active filter.
  */
+import { Select } from '@blue-design/ui';
 import { Filter, FilterX, X } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { useDataT } from './catalog';
@@ -49,24 +50,19 @@ export function FacetBar<T>({ table }: { table: DataTableState<T> }) {
         className={`${foldOpen ? 'flex' : 'hidden'} w-full flex-wrap items-center gap-2 sm:flex sm:w-auto`}
       >
         {facets.map((c) => (
-          <label
+          <Select
             key={c.id}
-            className="flex min-w-0 flex-col gap-0.5 text-xs text-mute sm:flex-row sm:items-center sm:gap-1"
-          >
-            <span className="whitespace-nowrap">{c.header}</span>
-            <select
-              value={table.filters[c.id] ?? ''}
-              onChange={(e) => table.setFilter(c.id, e.currentTarget.value)}
-              className={`${TAP} max-w-40 min-w-0 truncate rounded-blue-design border border-line bg-bg px-1.5 py-1 text-xs text-fg`}
-            >
-              <option value="">{t('Data.Table.Filter.All', { name: c.header })}</option>
-              {facetValues(table.allRows, c).map((f) => (
-                <option key={f.value} value={f.value}>
-                  {`${f.value} (${f.count})`}
-                </option>
-              ))}
-            </select>
-          </label>
+            size="sm"
+            label={c.header}
+            value={table.filters[c.id] ?? ''}
+            onChange={(e) => table.setFilter(c.id, e.currentTarget.value)}
+            placeholder={t('Data.Table.Filter.All', { name: c.header })}
+            options={facetValues(table.allRows, c).map((f) => ({
+              value: f.value,
+              label: `${f.value} (${f.count})`,
+            }))}
+            className="sm:max-w-56"
+          />
         ))}
       </div>
       {chips.map((chip) => (
