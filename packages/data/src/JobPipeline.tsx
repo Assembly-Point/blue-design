@@ -56,8 +56,8 @@ const segmentTone: Record<StageState, string> = {
   queued: 'border-dashed border-line text-mute',
   running: 'border-acc bg-acc/15 text-acc',
   paused: 'border-mute bg-mute/15 text-fg',
-  done: 'border-ok bg-ok/15 text-ok',
-  failed: 'border-bad bg-bad/15 text-bad',
+  done: 'border-ok bg-ok/15 text-ok-ink',
+  failed: 'border-bad bg-bad/15 text-bad-ink',
 };
 
 export function JobPipeline({

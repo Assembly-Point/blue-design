@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19
+
+- Status words and calendar days outside the month are easier to read in light mode, and the builder's own panels follow the page's light or dark theme.
+  fr: Les mots d'état et les jours hors du mois du calendrier sont plus lisibles en mode clair, et les panneaux du constructeur suivent le thème clair ou sombre de la page.
+
 - Data table filters use the shared list field, so they match every other form and keep a large tap target on phones.
   fr: Les filtres des tableaux utilisent le champ de liste partagé : ils ressemblent aux autres formulaires et gardent une grande zone tactile sur téléphone.
 - Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.

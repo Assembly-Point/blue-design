@@ -41,6 +41,11 @@
   --color-ok: var(--ap-ok);
   --color-warn: var(--ap-warn);
   --color-bad: var(--ap-danger);
+  /* Text on a status tint (bg-ok/15 and friends): the status colour pulled toward the text colour, so it
+     keeps 4.5:1 on its own 15% tint in light and dark. Inline, so each skin and mode resolves it locally. */
+  --color-ok-ink: color-mix(in oklab, var(--ap-ok) 60%, var(--ap-text));
+  --color-warn-ink: color-mix(in oklab, var(--ap-warn) 60%, var(--ap-text));
+  --color-bad-ink: color-mix(in oklab, var(--ap-danger) 60%, var(--ap-text));
   --color-bad-solid: var(--ap-danger-solid);
   --color-on-bad: var(--ap-on-danger);
   --color-field: var(--ap-border-input);

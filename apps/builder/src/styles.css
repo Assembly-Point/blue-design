@@ -9,24 +9,24 @@
 /* The shared components read the design-system colour names. The builder's tokens use shorter names. */
 @theme inline {
   --color-bg: var(--ap-bg);
-  --color-panel: var(--ap-panel);
-  --color-line: var(--ap-line);
-  --color-fg: var(--ap-fg);
-  --color-mute: var(--ap-mute);
-  --color-acc: var(--ap-acc);
-  --color-acc-fg: var(--ap-acc-fg);
+  --color-panel: var(--ab-panel);
+  --color-line: var(--ab-line);
+  --color-fg: var(--ab-fg);
+  --color-mute: var(--ab-mute);
+  --color-acc: var(--ab-acc);
+  --color-acc-fg: var(--ab-acc-fg);
 }
 
 /* Builder chrome tokens, the one place the fallback colours live. Each follows the page theme's --ap-* value
    when it exists and falls back to the dark builder palette (same values as the apds dark skin in tokens.ts). */
 :root {
   --ab-bg: var(--ap-bg, #0d1117);
-  --ab-panel: var(--ap-panel, #151b23);
-  --ab-line: var(--ap-line, #262e38);
-  --ab-fg: var(--ap-fg, #e6edf3);
-  --ab-mute: var(--ap-mute, #8b949e);
-  --ab-acc: var(--ap-acc, #2f81f7);
-  --ab-acc-fg: var(--ap-acc-fg, #fff);
+  --ab-panel: var(--ap-surface, #151b23);
+  --ab-line: var(--ap-border, #262e38);
+  --ab-fg: var(--ap-text, #e6edf3);
+  --ab-mute: var(--ap-text-muted, #8b949e);
+  --ab-acc: var(--ap-accent, #2f81f7);
+  --ab-acc-fg: var(--ap-accent-text, #fff);
   --ab-danger: #f85149; /* drop-target error and invalid markers */
   --ab-guide: #f0f; /* alignment guides: magenta so they never match a design colour */
   --ab-handle-fill: #fff; /* resize handles stay white on every canvas colour */
