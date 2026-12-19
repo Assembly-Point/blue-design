@@ -5,9 +5,9 @@
  * Gotcha: the sign-in history is not stored yet, so it has nothing to erase here.
  */
 
+import { ErrorBody, OkSchema } from '@blue-design/system-schemas';
 import { OpenAPIHono, z } from '@hono/zod-openapi';
 import { deleteUserAccount } from '../../lib/system/account-erase';
-import { ErrorBody, OkSchema } from '../../lib/system/schemas';
 import { clearSessionCookie, json, route, type SysEnv, sessionOf } from './helpers';
 
 export const DeleteAccountSchema = z

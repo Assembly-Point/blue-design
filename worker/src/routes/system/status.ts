@@ -7,9 +7,9 @@
  * Changing what a service means happens in lib/system/status.ts, not here.
  */
 
+import { BuildSchema, StatusReportSchema } from '@blue-design/system-schemas';
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { getBuild } from '../../lib/system/build';
-import { BuildSchema, StatusReportSchema } from '../../lib/system/schemas';
 import { getStatusReport } from '../../lib/system/status';
 import { json, route, type SysEnv } from './helpers';
 
