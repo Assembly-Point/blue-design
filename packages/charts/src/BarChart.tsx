@@ -8,10 +8,12 @@
  * information. BarList is the phone-friendly alternative: horizontal HTML bars whose labels wrap.
  * Why: long labels fit better in a list, and the list needs no fixed width. The sizes come from
  * useResizeObserver, so the chart redraws when its container changes.
+ * A datum with partial: true (a period still running) is hatched with a dashed edge and reads
+ * "(in progress)" in its label, so a half month does not look like a drop.
  * Gotcha: the axis top is taken from niceTicks, so an all-zero data set still shows a 0 to 1 axis.
  */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { ChartShell } from './ChartShell';
 import { useT } from './catalog';
 import { useResizeObserver } from './hooks';
@@ -20,14 +22,37 @@ import type { Datum } from './types';
 
 const M = { l: 40, r: 8, t: 8, b: 26 };
 
-function tableOf(title: string, data: Datum[], valueLabel: string) {
+type T = ReturnType<typeof useT>;
+
+/** The datum's label, with "(in progress)" when its period is still running. */
+function labelOf(t: T, d: Datum) {
+  return d.partial ? t('Charts.Partial.Label', { label: d.label }) : d.label;
+}
+
+function tableOf(t: T, title: string, data: Datum[]) {
   return {
     columns: [
       { key: 'label', label: title },
-      { key: 'value', label: valueLabel, numeric: true },
+      { key: 'value', label: t('Charts.Bar.Value.Label'), numeric: true },
     ],
-    rows: data.map((d) => ({ label: d.label, value: d.value })),
+    rows: data.map((d) => ({ label: labelOf(t, d), value: d.value })),
   };
+}
+
+/** Diagonal hatch in the bar colour, for bars whose period is still running. */
+function Hatch({ id }: { id: string }) {
+  return (
+    <pattern
+      id={id}
+      width={6}
+      height={6}
+      patternUnits="userSpaceOnUse"
+      patternTransform="rotate(45)"
+    >
+      <rect width={6} height={6} fill="var(--ap-chart-1)" opacity={0.25} />
+      <line x1={0} y1={0} x2={0} y2={6} stroke="var(--ap-chart-1)" strokeWidth={3} />
+    </pattern>
+  );
 }
 
 /** Vertical bars: 4px rounded data ends on the baseline, 1 colour, per-bar tooltip, focusable. */
@@ -45,6 +70,7 @@ export function BarChart({
   const t = useT();
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [hot, setHot] = useState<number | null>(null);
+  const hatch = `apc-hatch-${useId().replace(/:/g, '')}`;
   const w = size.width;
   const ph = height - M.t - M.b;
   const ticks = niceTicks(0, Math.max(...data.map((d) => d.value), 1), 4);
@@ -54,10 +80,15 @@ export function BarChart({
   const every = Math.ceil(data.length / Math.max(1, Math.floor((w - M.l) / 48)));
   const d = hot !== null ? data[hot] : undefined;
   return (
-    <ChartShell title={title} table={tableOf(title, data, t('Charts.Bar.Value.Label'))}>
+    <ChartShell title={title} table={tableOf(t, title, data)}>
       <div ref={ref} className="relative w-full" style={{ height }}>
         {w > 0 && (
           <svg className="apc-svg block" width={w} height={height} role="img" aria-label={title}>
+            {data.some((b) => b.partial) && (
+              <defs>
+                <Hatch id={hatch} />
+              </defs>
+            )}
             {ticks.map((t) => (
               <g key={t}>
                 <line className="apc-grid" x1={M.l} x2={w - M.r} y1={y(t)} y2={y(t)} />
@@ -71,14 +102,16 @@ export function BarChart({
               const x0 = band.start(i);
               const r = Math.min(4, band.width / 2, h);
               const itemLabel = t('Charts.Bar.Item.Label', {
-                label: b.label,
+                label: labelOf(t, b),
                 value: format(b.value),
               });
               return (
                 <g key={b.id}>
                   <path
                     d={`M${x0},${y(0)}V${y(0) - h + r}Q${x0},${y(0) - h} ${x0 + r},${y(0) - h}H${x0 + band.width - r}Q${x0 + band.width},${y(0) - h} ${x0 + band.width},${y(0) - h + r}V${y(0)}Z`}
-                    fill="var(--ap-chart-1)"
+                    fill={b.partial ? `url(#${hatch})` : 'var(--ap-chart-1)'}
+                    stroke={b.partial ? 'var(--ap-chart-1)' : undefined}
+                    strokeDasharray={b.partial ? '3 2' : undefined}
                     opacity={hot === null || hot === i ? 1 : 0.55}
                   />
                   {/* hit target wider than the mark */}
@@ -123,7 +156,7 @@ export function BarChart({
               ),
             }}
           >
-            <div className="font-medium">{d.label}</div>
+            <div className="font-medium">{labelOf(t, d)}</div>
             <div className="tabular-nums">{format(d.value)}</div>
           </div>
         )}
@@ -145,22 +178,28 @@ export function BarList({
   const t = useT();
   const max = Math.max(...data.map((d) => d.value), 1);
   return (
-    <ChartShell title={title} table={tableOf(title, data, t('Charts.Bar.Value.Label'))}>
+    <ChartShell title={title} table={tableOf(t, title, data)}>
       <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
         {data.map((d) => (
           <li key={d.id} className="flex flex-col gap-0.5 text-xs">
             <div className="flex items-baseline justify-between gap-2 text-[var(--ap-text)]">
-              <span>{d.label}</span>
+              <span>{labelOf(t, d)}</span>
               <span className="tabular-nums text-[var(--ap-text-muted)]">{format(d.value)}</span>
             </div>
             <div
               role="img"
-              aria-label={t('Charts.Bar.Item.Label', { label: d.label, value: format(d.value) })}
+              aria-label={t('Charts.Bar.Item.Label', {
+                label: labelOf(t, d),
+                value: format(d.value),
+              })}
               className="h-2 rounded-[4px]"
               style={{
                 width: `${(d.value / max) * 100}%`,
                 minWidth: d.value > 0 ? 4 : 0,
-                background: 'var(--ap-chart-1)',
+                background: d.partial
+                  ? 'repeating-linear-gradient(135deg, var(--ap-chart-1) 0 3px, transparent 3px 6px)'
+                  : 'var(--ap-chart-1)',
+                outline: d.partial ? '1px dashed var(--ap-chart-1)' : undefined,
               }}
             />
           </li>

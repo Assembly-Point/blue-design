@@ -2,13 +2,19 @@
 
 - Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
   fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
+- Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
+  fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
   fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
 
+- Charts: a period still running (this month, today) is drawn as in progress, with a dotted line, hollow points and a striped band, so a half month no longer looks like a drop.
+  fr: Graphiques : une période en cours (ce mois-ci, aujourd’hui) est dessinée comme incomplète, avec une ligne pointillée, des points creux et une bande hachurée, pour qu’un demi-mois n’ait plus l’air d’une chute.
 - Phone: a data table with many filters folds them behind one Filters button, so the rows stay near the top; active filters stay visible as chips.
   fr: Téléphone : une table avec beaucoup de filtres les replie derrière un seul bouton Filtres, pour que les lignes restent près du haut; les filtres actifs restent visibles sous forme de jetons.
 - New segmented control for picking one option among a few (a chart period, a unit); the welcome screen now shows both languages side by side.
   fr: Nouveau sélecteur segmenté pour choisir une option parmi quelques-unes (une période de graphique, une unité); l’écran d’accueil affiche maintenant les deux langues côte à côte.
+- Keyboard: arrow keys in a tab strip now move focus with the selection, the overflow menu and the phone More sheet keep focus inside and Escape brings you back to the button that opened them.
+  fr: Clavier : les flèches d’une rangée d’onglets déplacent maintenant le focus avec la sélection, le menu de débordement et la feuille Plus du téléphone gardent le focus à l’intérieur, et Échap ramène au bouton qui les a ouverts.
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
 - Reduced motion now also stops looping animations (spinners, shimmer, pulse) instead of flickering. Sliders show a focus ring, Switch keeps working when a page adds its own click action, and a Textarea counter works for pre-filled text.

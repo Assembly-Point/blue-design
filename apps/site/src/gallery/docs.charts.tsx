@@ -38,11 +38,18 @@ const fieldYield = (id: string) => {
 
 function BarDemo() {
   const x = useTx();
+  // The last field with a yield is still being picked, so its total is not final.
+  const picking = FIELDS.filter((f) => fieldYield(f.id) > 0).at(-1)?.id;
   return (
     <BarChart
       title={x('Rendement attendu par champ (kg)', 'Expected yield per field (kg)')}
       height={220}
-      data={FIELDS.map((f) => ({ id: f.id, label: f.name, value: fieldYield(f.id) }))}
+      data={FIELDS.map((f) => ({
+        id: f.id,
+        label: f.name,
+        value: fieldYield(f.id),
+        partial: f.id === picking,
+      }))}
     />
   );
 }
@@ -71,6 +78,8 @@ function XYDemo() {
         xs: days,
         xLabel: (d) => x(`${d} juin`, `June ${d}`),
         yLabel: (v) => `${Math.round(v)} %`,
+        // Today is still being measured, so the last day is drawn as in progress.
+        partialFrom: days.length - 1,
         series: [
           { id: 'ruisseau', name: FIELDS[0]?.name ?? '', values: series(11, 30, 34, 10) },
           { id: 'lac', name: FIELDS[1]?.name ?? '', values: series(23, 30, 28, 12) },

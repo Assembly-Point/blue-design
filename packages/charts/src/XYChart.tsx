@@ -7,13 +7,16 @@
  * scale. A crosshair follows the pointer and shows every series at that x. Legend items toggle
  * series on and off. Ctrl or Cmd plus the wheel, pinch, and drag zoom and pan the x window, with
  * arrow keys as well (ZoomPan, zoom.ts). Zoom is limited to the data extent.
+ * data.partialFrom marks the period still running: a striped band, a dashed line and hollow points
+ * from that index on, and "(in progress)" in the tooltip and table.
  * Gotcha: when zoomable is false the window stays at full extent, and the zoom gestures are off.
  */
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { ChartShell, Legend, MarkerGlyph } from './ChartShell';
 import { useT } from './catalog';
 import { useResizeObserver } from './hooks';
 import { seriesColor } from './palette';
+import { partialIndex, splitPartial } from './partial';
 import { extent, linearScale, nearestIndex, niceTicks, stack } from './scale';
 import type { XYData } from './types';
 import { ZoomPan } from './ZoomPan';
@@ -43,6 +46,12 @@ export function XYChart({
   const [win, setWin] = useState<[number, number]>(full);
   const xLabel = data.xLabel ?? ((x: number) => String(x));
   const yLabel = data.yLabel ?? ((y: number) => String(Math.round(y * 100) / 100));
+  const stripeId = `apc-stripes-${useId().replace(/:/g, '')}`;
+  const open = partialIndex(data.xs.length, data.partialFrom);
+  const xText = (i: number) => {
+    const label = xLabel(data.xs[i] ?? 0);
+    return open >= 0 && i >= open ? t('Charts.Partial.Label', { label }) : label;
+  };
 
   const shown = data.series.map((s, i) => ({ s, i })).filter(({ s }) => !hidden.has(s.id));
   const w = size.width;
@@ -66,8 +75,16 @@ export function XYChart({
     (t) => t >= win[0] && t <= win[1],
   );
 
-  const linePath = (vals: number[]) =>
-    inWin
+  const split = splitPartial(inWin, ([, i]) => i, open);
+  // The band starts halfway between the last final point and the first open one.
+  const openX = (() => {
+    if (open < 0) return null;
+    const at = x(data.xs[open] ?? 0);
+    const prev = open > 0 ? x(data.xs[open - 1] ?? 0) : at;
+    return Math.max(M.l, (at + prev) / 2);
+  })();
+  const linePath = (vals: number[], pts = inWin) =>
+    pts
       .map(([xv, i], n) => `${n ? 'L' : 'M'}${x(xv).toFixed(1)},${y(vals[i] ?? 0).toFixed(1)}`)
       .join('');
   const areaPath = (lo: Array<[number, number]>) => {
@@ -93,8 +110,8 @@ export function XYChart({
       { key: 'x', label: t('Charts.XY.X.Label') },
       ...data.series.map((s) => ({ key: s.id, label: s.name, numeric: true })),
     ],
-    rows: data.xs.map((xv, i) => ({
-      x: xLabel(xv),
+    rows: data.xs.map((_, i) => ({
+      x: xText(i),
       ...Object.fromEntries(data.series.map((s) => [s.id, yLabel(s.values[i] ?? 0)])),
     })),
   };
@@ -158,7 +175,25 @@ export function XYChart({
                 <clipPath id={`clip-${data.title.replace(/\W/g, '')}`}>
                   <rect x={M.l} y={M.t} width={pw} height={ph} />
                 </clipPath>
+                <pattern
+                  id={stripeId}
+                  width={9}
+                  height={9}
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(45)"
+                >
+                  <line className="apc-stripe" x1={0} y1={0} x2={0} y2={9} />
+                </pattern>
               </defs>
+              {openX !== null && openX < M.l + pw && (
+                <rect
+                  x={openX}
+                  y={M.t}
+                  width={M.l + pw - openX}
+                  height={ph}
+                  fill={`url(#${stripeId})`}
+                />
+              )}
               {ticks.map((t) => (
                 <g key={t}>
                   <line className="apc-grid" x1={M.l} x2={M.l + pw} y1={y(t)} y2={y(t)} />
@@ -176,14 +211,38 @@ export function XYChart({
               <g clipPath={`url(#clip-${data.title.replace(/\W/g, '')})`}>
                 {shown.map(({ s, i }, n) =>
                   kind === 'line' ? (
-                    <path
-                      key={s.id}
-                      d={linePath(s.values)}
-                      fill="none"
-                      stroke={seriesColor(i)}
-                      strokeWidth={2}
-                      strokeLinejoin="round"
-                    />
+                    <g key={s.id}>
+                      <path
+                        d={linePath(s.values, split.done)}
+                        fill="none"
+                        stroke={seriesColor(i)}
+                        strokeWidth={2}
+                        strokeLinejoin="round"
+                      />
+                      {split.open.length > 0 && (
+                        <path
+                          d={linePath(s.values, split.open)}
+                          fill="none"
+                          stroke={seriesColor(i)}
+                          strokeWidth={2}
+                          strokeDasharray="4 4"
+                          strokeLinejoin="round"
+                        />
+                      )}
+                      {split.open
+                        .filter(([, idx]) => idx >= open)
+                        .map(([xv, idx]) => (
+                          <circle
+                            key={idx}
+                            cx={x(xv)}
+                            cy={y(s.values[idx] ?? 0)}
+                            r={3.5}
+                            fill="var(--ap-surface)"
+                            stroke={seriesColor(i)}
+                            strokeWidth={2}
+                          />
+                        ))}
+                    </g>
                   ) : (
                     <path
                       key={s.id}
@@ -200,6 +259,22 @@ export function XYChart({
                   ),
                 )}
               </g>
+              {kind === 'area' &&
+                shown.map(({ s, i }) =>
+                  split.open
+                    .filter(([, idx]) => idx >= open)
+                    .map(([xv, idx]) => (
+                      <circle
+                        key={`${s.id}-${idx}`}
+                        cx={x(xv)}
+                        cy={y(s.values[idx] ?? 0)}
+                        r={3.5}
+                        fill="var(--ap-surface)"
+                        stroke={seriesColor(i)}
+                        strokeWidth={2}
+                      />
+                    )),
+                )}
               {cx !== null && cursor !== null && (
                 <g pointerEvents="none">
                   <line className="apc-axis" x1={cx} x2={cx} y1={M.t} y2={M.t + ph} />
@@ -231,7 +306,7 @@ export function XYChart({
                 right: tipLeft ? w - cx + 10 : undefined,
               }}
             >
-              <div className="mb-1 font-medium">{xLabel(data.xs[cursor] ?? 0)}</div>
+              <div className="mb-1 font-medium">{xText(cursor)}</div>
               {shown.map(({ s, i }) => (
                 <div key={s.id} className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-1.5">
