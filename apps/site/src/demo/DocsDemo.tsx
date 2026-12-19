@@ -109,7 +109,7 @@ export function DocsDemo() {
   };
 
   return (
-    <section className="mx-auto flex max-w-5xl flex-col gap-4 p-4">
+    <section className="mx-auto flex max-w-5xl flex-col gap-4">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-xl font-semibold">{t('Site.Handbook.Demo.Title')}</h1>
         <span className="flex flex-wrap items-center gap-2 text-xs text-mute">

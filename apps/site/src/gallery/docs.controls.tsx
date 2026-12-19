@@ -3,7 +3,7 @@
  *
  * Where it lives: apps/site/src/gallery. Collected by registry.ts.
  * Problem: a prop table alone does not show a Button; a screenshot is not alive.
- * What it does: one entry per control (Button, Dropdown, Popover, Tooltip, Input, Textarea, Checkbox, Switch, Slider, ColorPicker),
+ * What it does: one entry per control (Button, Dropdown, Popover, Tooltip, Input, Textarea, Checkbox, RadioGroup, Switch, Slider, ColorPicker),
  * each with its words, props and a demo that speaks farm ("Water the bushes").
  */
 import {
@@ -13,6 +13,7 @@ import {
   Dropdown,
   Input,
   Popover,
+  RadioGroup,
   Slider,
   Switch,
   Textarea,
@@ -186,6 +187,27 @@ function CheckboxDemo() {
         </div>
       ))}
     </div>
+  );
+}
+
+function RadioGroupDemo() {
+  const x = useTx();
+  const [pick, setPick] = useState<'bucket' | 'crate' | 'cart'>('crate');
+  return (
+    <RadioGroup
+      label={x('Contenant pour la cueillette', 'Picking container')}
+      value={pick}
+      onChange={setPick}
+      options={[
+        { value: 'bucket', label: x('Seau', 'Bucket'), icon: <Droplets className="size-4" /> },
+        {
+          value: 'crate',
+          label: x('Caisse', 'Crate'),
+          description: x('Douze litres, empilable', 'Twelve litres, stackable'),
+        },
+        { value: 'cart', label: x('Chariot', 'Cart'), disabled: true },
+      ]}
+    />
   );
 }
 
@@ -421,6 +443,34 @@ export const CONTROL_DOCS = [
       en: 'The picking list, row by row.',
     },
     Demo: CheckboxDemo,
+  }),
+  doc({
+    name: 'RadioGroup',
+    group: 'ui',
+    what: {
+      fr: 'Un groupe de boutons radio natifs avec nom de groupe, descriptions et icônes optionnelles.',
+      en: 'A group of native radio buttons with a group name, optional descriptions and icons.',
+    },
+    use: {
+      fr: 'Pour choisir une seule option dans une courte liste. Les flèches du clavier changent la sélection.',
+      en: 'To pick exactly one option from a short list. The arrow keys change the selection.',
+    },
+    props: [
+      ['label', 'ReactNode'],
+      ['options', 'RadioOption[]'],
+      ['value', 'T'],
+      ['defaultValue', 'T'],
+      ['onChange', '(value: T) => void'],
+      ['orientation', "'vertical' | 'horizontal'", "'vertical'"],
+      ['disabled', 'boolean', 'false'],
+    ],
+    states: ['disabled'],
+    app: '/app/operations',
+    where: {
+      fr: 'Le choix du contenant sur la liste de cueillette.',
+      en: 'The container choice on the picking list.',
+    },
+    Demo: RadioGroupDemo,
   }),
   doc({
     name: 'Switch',

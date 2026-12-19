@@ -63,3 +63,5 @@
 - 2026-12-18 claude: cap the Gantt ruler at 520 ticks, a far-off end date drew 51,000 and timed out CI on main; packages/data/src/gantt-model.ts, gantt-model.test.ts, CHANGELOG.md
 2026-12-18 claude: recovered two orphaned handoffs from deleted branches and logged the worktree cleanup; handoffs/
 2026-12-19 claude: toast Open action label goes through the feedback catalog (Feedback.Toast.Open.Action); packages/feedback/src/catalog.ts, packages/feedback/src/announce.ts
+2026-12-19 claude: phone demo pages lose the extra p-4 left padding and table headers go text-sm and wrap; packages/data/src/table-parts.tsx, apps/site/src/demo/{Data,Docs,Github,Gmail,Sheets}Demo.tsx, CHANGELOG.md
+2026-12-19 claude Button size prop (md 44px default, sm 36px) packages/ui/src/Button.tsx

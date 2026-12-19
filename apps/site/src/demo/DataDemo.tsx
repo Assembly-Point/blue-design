@@ -15,7 +15,7 @@ import { PieTables } from './PieTables';
 export function DataDemo() {
   const t = useDemosT();
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 p-4">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
       <h1 className="text-2xl font-semibold text-fg">{t('Demo.Data.Title')}</h1>
       <PieTables />
       <PieKitchen />
