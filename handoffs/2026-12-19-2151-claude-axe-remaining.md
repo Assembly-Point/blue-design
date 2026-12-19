@@ -40,3 +40,12 @@ Screen readers get clearer names on the roadmap votes, chess squares, calendar d
 ## Retro
 
 Duration: about 1 h 30 (mostly axe runs, 13 min each); Verified how: full a11y suite before/after, vitest on touched files, typecheck; Wasted time on: rule-by-rule guessing in the label mismatch (fixed by changing the source, not by trial); Faster next time: run the suite once with --grep per route; Perfect? no; Follow-up: see OPEN.md.
+
+## Round 2 (follow-up, same day)
+
+- [x] Tabs demo gets a real tabpanel; dock panel stays mounted (hidden) so its tab points at it
+- [x] Gantt cells wrapped in gridcells, narrow titles 24 px, today marker aria-hidden
+- [x] Column resize handle 24 px hit area, sort button min 24 px, footer links 24 px on phones
+- [x] Scroll regions focusable: layout main, keyboard stage, code blocks, JSON and list panels
+- [x] Triage groups as listbox group children (header buttons still flagged, see OPEN.md)
+- Final run: 4 failing tests (down from 72): kitchen triage (4 variants), Gantt bar sizes (one route).

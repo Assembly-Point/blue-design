@@ -62,9 +62,21 @@ export function Readout({ label, value }: { label: string; value: ReactNode }) {
   );
 }
 
-export function Stage({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Stage({
+  children,
+  className = '',
+  scroll = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  /** A stage that scrolls sideways takes focus, so keyboard users can reach its content. */
+  scroll?: boolean;
+}) {
   return (
-    <div className={`rounded-blue-design border border-line bg-panel p-4 ${className}`}>
+    <div
+      tabIndex={scroll ? 0 : undefined}
+      className={`rounded-blue-design border border-line bg-panel p-4 ${className}`}
+    >
       {children}
     </div>
   );

@@ -100,7 +100,7 @@ export function SortHeader<T>({
           type="button"
           onClick={() => onSort(col.id)}
           className={cx(
-            'inline-flex w-full cursor-pointer items-center justify-between gap-1 rounded-blue-design-sm text-left',
+            'inline-flex min-h-6 w-full cursor-pointer items-center justify-between gap-1 rounded-blue-design-sm text-left',
             'hover:text-acc focus-visible:outline-2 focus-visible:outline-acc active:bg-ap-press',
             active ? 'text-acc' : 'text-fg',
           )}
@@ -120,7 +120,7 @@ export function SortHeader<T>({
             if (e.key === 'ArrowLeft') onResize(width - 16);
             if (e.key === 'ArrowRight') onResize(width + 16);
           }}
-          className="absolute top-0 right-0 h-full w-1.5 cursor-col-resize border-0 bg-transparent p-0 hover:bg-acc/40 focus-visible:bg-acc/60 active:bg-acc/60"
+          className="absolute top-0 right-[-12px] z-10 h-full w-6 cursor-col-resize border-0 bg-transparent p-0 hover:bg-acc/40 focus-visible:bg-acc/60 active:bg-acc/60"
         />
       )}
     </th>

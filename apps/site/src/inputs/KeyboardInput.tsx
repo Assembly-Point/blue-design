@@ -164,7 +164,8 @@ export function KeyboardInput() {
           value={heldNames.length ? heldNames.join(' + ') : t('Inputs.Keyboard.Nothing')}
         />
       </div>
-      <Stage className="overflow-x-auto">
+      {/* A wide keyboard scrolls sideways, so the stage takes focus for keyboard users. */}
+      <Stage className="overflow-x-auto" scroll>
         <div className="flex min-w-[44rem] flex-col gap-1.5">
           {ROWS.map((row) => (
             <div key={row.join(',')} className="flex gap-1.5">

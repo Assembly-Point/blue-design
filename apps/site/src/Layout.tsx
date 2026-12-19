@@ -224,7 +224,12 @@ function SiteLayout() {
       {/* The footer sits in the column flow, so the page always scrolls above it whatever its height. */}
       <div inert={open || undefined} className="flex min-w-0 flex-1 flex-col">
         {/* relative: hidden labels (sr-only is absolute) stay inside the scroller, or a wide table widens the phone page. */}
-        <main className="relative min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-[calc(4.5rem+2.5rem+env(safe-area-inset-bottom,0px))] md:pt-10 md:pb-10">
+        {/* The page scrolls here, so it takes focus for keyboard users (axe scrollable-region-focusable). */}
+        <main
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: the scrolling page must be reachable by keyboard
+          tabIndex={0}
+          className="relative min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-[calc(4.5rem+2.5rem+env(safe-area-inset-bottom,0px))] md:pt-10 md:pb-10"
+        >
           <div className="mx-auto max-w-[72rem]">
             <SiteCrumbs tree={tree} path={path} />
             <Outlet />

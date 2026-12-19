@@ -13,6 +13,7 @@ const builderMessages = registerCatalog(
   'builder',
   defineMessages(
     {
+      'Builder.Page.Title': 'Blue Design · Constructeur',
       'Builder.Toolbar.Label': 'Barre d’outils',
       'Builder.Toolbar.Back.Title': 'Retour au wiki Blue Design',
       'Builder.Toolbar.Undo.Label': 'Annuler',
@@ -202,6 +203,7 @@ const builderMessages = registerCatalog(
       'Builder.Toolbar.More.Label': 'Plus d’actions',
     },
     {
+      'Builder.Page.Title': 'Blue Design · Builder',
       'Builder.Toolbar.Label': 'Toolbar',
       'Builder.Toolbar.Back.Title': 'Back to the Blue Design wiki',
       'Builder.Toolbar.Undo.Label': 'Undo',

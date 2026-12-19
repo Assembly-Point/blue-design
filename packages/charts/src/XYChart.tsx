@@ -15,6 +15,7 @@ import { useId, useMemo, useState } from 'react';
 import { ChartShell, Legend, MarkerGlyph } from './ChartShell';
 import { useT } from './catalog';
 import { useResizeObserver } from './hooks';
+import { keepInside } from './labelFit';
 import { seriesColor } from './palette';
 import { partialIndex, splitPartial } from './partial';
 import { extent, linearScale, nearestIndex, niceTicks, stack } from './scale';
@@ -204,7 +205,7 @@ export function XYChart({
               ))}
               <line className="apc-axis" x1={M.l} x2={M.l + pw} y1={y(yMin)} y2={y(yMin)} />
               {xTicks.map((t) => (
-                <text key={t} x={x(t)} y={height - 6} textAnchor="middle">
+                <text key={t} x={keepInside(x(t), xLabel(t), w)} y={height - 6} textAnchor="middle">
                   {xLabel(t)}
                 </text>
               ))}
