@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- On phones the "new version is ready" bar is a single line: the close X sits at the bottom left, the message in the middle and a reload button at the right.
+  fr: Sur téléphone, la barre « Une nouvelle version est prête » tient sur une seule ligne : le X pour fermer est en bas à gauche, le message au centre et le bouton recharger à droite.
+
 - Buttons and fields now follow the chosen skin: thicker edges in Retro bevel and Candy, a soft lift in Soft studio. Fields always keep a visible edge.
   fr: Les boutons et les champs suivent maintenant l’habillage choisi : bordures plus épaisses en Biseau rétro et Bonbon, léger relief en Studio doux. Les champs gardent toujours une bordure visible.
 
