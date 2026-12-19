@@ -37,6 +37,10 @@
   --ap-ok: light-dark(#1a7f37, #3fb950);
   --ap-warn: light-dark(#9a6700, #d29922);
   --ap-danger: light-dark(#cf222e, #f85149);
+  /* Text on a tinted ok, warn or danger fill (badges, prompts): the 15% tint drops the base colour under 4.5:1 in light. */
+  --ap-ok-ink: light-dark(#15662c, #3fb950);
+  --ap-warn-ink: light-dark(#7b5200, #d29922);
+  --ap-danger-ink: light-dark(#a61b25, #f85149);
   /* Fill behind white text (danger buttons, badges): #f85149 gives white only 3.35:1, this gives 4.97:1 in dark. */
   --ap-danger-solid: light-dark(#cf222e, #cc3a36);
   --ap-on-danger: #ffffff;

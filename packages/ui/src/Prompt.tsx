@@ -31,8 +31,8 @@ export interface PromptProps {
 const toneIcon: Record<PromptTone, { icon: ReactNode; cls: string }> = {
   question: { icon: <CircleHelp className="size-7" />, cls: 'text-acc bg-acc/15' },
   info: { icon: <Info className="size-7" />, cls: 'text-acc bg-acc/15' },
-  warning: { icon: <CircleAlert className="size-7" />, cls: 'text-warn bg-warn/15' },
-  danger: { icon: <OctagonAlert className="size-7" />, cls: 'text-bad bg-bad/15' },
+  warning: { icon: <CircleAlert className="size-7" />, cls: 'text-warn-ink bg-warn/15' },
+  danger: { icon: <OctagonAlert className="size-7" />, cls: 'text-bad-ink bg-bad/15' },
 };
 
 /** Ready-made answer sets. Labels are English; pass your own `choices` for other languages. */

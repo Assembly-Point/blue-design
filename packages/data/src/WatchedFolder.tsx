@@ -80,7 +80,7 @@ export function WatchedFolder({
           {t('Data.Watched.Label')}
         </h3>
         <span
-          className={`${pillClass} ${active ? 'bg-ok/15 text-ok' : 'bg-fg/10 text-mute'}`}
+          className={`${pillClass} ${active ? 'bg-ok/15 text-ok-ink' : 'bg-fg/10 text-mute'}`}
           role="status"
         >
           {active ? t('Data.Watched.Pill.Active') : t('Data.Watched.Pill.Paused')}

@@ -9,24 +9,25 @@
 /* The shared components read the design-system colour names. The builder's tokens use shorter names. */
 @theme inline {
   --color-bg: var(--ap-bg);
-  --color-panel: var(--ap-panel);
-  --color-line: var(--ap-line);
-  --color-fg: var(--ap-fg);
-  --color-mute: var(--ap-mute);
-  --color-acc: var(--ap-acc);
-  --color-acc-fg: var(--ap-acc-fg);
+  --color-panel: var(--ap-surface);
+  --color-line: var(--ap-border);
+  --color-fg: var(--ap-text);
+  --color-mute: var(--ap-text-muted);
+  --color-acc: var(--ap-accent-solid);
+  --color-acc-fg: var(--ap-accent-text);
 }
 
-/* Builder chrome tokens, the one place the fallback colours live. Each follows the page theme's --ap-* value
-   when it exists and falls back to the dark builder palette (same values as the apds dark skin in tokens.ts). */
+/* Builder chrome tokens. They map to the real --ap-* names, so the chrome follows the light or dark theme.
+   The old names (--ap-fg, --ap-panel ...) do not exist, so every value fell back to the dark palette and
+   light text sat on the light page (133 contrast failures, 2026-12-19). */
 :root {
-  --ab-bg: var(--ap-bg, #0d1117);
-  --ab-panel: var(--ap-panel, #151b23);
-  --ab-line: var(--ap-line, #262e38);
-  --ab-fg: var(--ap-fg, #e6edf3);
-  --ab-mute: var(--ap-mute, #8b949e);
-  --ab-acc: var(--ap-acc, #2f81f7);
-  --ab-acc-fg: var(--ap-acc-fg, #fff);
+  --ab-bg: var(--ap-bg);
+  --ab-panel: var(--ap-surface);
+  --ab-line: var(--ap-border);
+  --ab-fg: var(--ap-text);
+  --ab-mute: var(--ap-text-muted);
+  --ab-acc: var(--ap-accent-solid);
+  --ab-acc-fg: var(--ap-accent-text);
   --ab-danger: #f85149; /* drop-target error and invalid markers */
   --ab-guide: #f0f; /* alignment guides: magenta so they never match a design colour */
   --ab-handle-fill: #fff; /* resize handles stay white on every canvas colour */
@@ -83,7 +84,8 @@ select {
   align-items: center;
   gap: 6px;
   font-weight: 700;
-  color: var(--ab-acc);
+  /* Brand text needs 4.5:1 on the panel: the accent-solid fill is 3.2:1 in dark, the accent text token is not. */
+  color: var(--ap-accent);
 }
 .ab-spacer {
   flex: 1;

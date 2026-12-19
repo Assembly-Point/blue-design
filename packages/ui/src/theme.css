@@ -41,6 +41,9 @@
   --color-ok: var(--ap-ok);
   --color-warn: var(--ap-warn);
   --color-bad: var(--ap-danger);
+  --color-ok-ink: var(--ap-ok-ink);
+  --color-warn-ink: var(--ap-warn-ink);
+  --color-bad-ink: var(--ap-danger-ink);
   --color-bad-solid: var(--ap-danger-solid);
   --color-on-bad: var(--ap-on-danger);
   --color-field: var(--ap-border-input);
