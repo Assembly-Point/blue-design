@@ -1,5 +1,7 @@
 # Changelog
 
+- Sliders and checkboxes show hover and press colours; the slider thumb never changes size, and the colour fades only when reduced motion is off.
+  fr: Les curseurs et les cases à cocher affichent des couleurs au survol et à l’appui ; la poignée du curseur ne change jamais de taille, et la couleur ne s’estompe que si le mouvement réduit n’est pas activé.
 - Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
   fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
 - Quiet controls (breadcrumbs, wizard steps, footer links) now show a hover tint and a stronger pressed tint, and the colours of the builder, spinners, pearl effects and sign-in screen come from named tokens.
@@ -24,6 +26,10 @@
   fr: Accessibilité : les boutons et pastilles rouges de danger sont un peu plus foncés, pour que leur texte blanc reste lisible dans chaque habillage, clair ou sombre. L’anneau de focus du clavier prend maintenant la couleur de focus de chaque habillage et votre couleur personnalisée.
 - Four new skins match the apps: Folding, Storage, Blue List and Hexalt, in light and dark.
   fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
+- New DayPlanner (a clock you can drag, resize and fill with "plan my day") and PriorityTriangle (impact, urgency, ease), both from Blue List.
+  fr: Nouveaux composants tirés de Blue List : DayPlanner (une horloge où l’on glisse, étire et planifie sa journée) et PriorityTriangle (impact, urgence, facilité).
+- New StopTimeline (play, reverse and named stops for a 3D view) and VerdictPanel (a list of problems you can select and fix), both from Folding.
+  fr: Nouveaux composants tirés de Folding : StopTimeline (lecture, retour et arrêts nommés pour une vue 3D) et VerdictPanel (une liste de problèmes à sélectionner et à corriger).
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
