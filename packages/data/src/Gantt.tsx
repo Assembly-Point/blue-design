@@ -491,7 +491,7 @@ export function Gantt({
     return (
       <div className="flex flex-col gap-2 text-fg">
         {filterRow}
-        <p className="text-sm text-muted">{labels.empty}</p>
+        <p className="text-sm text-mute">{labels.empty}</p>
       </div>
     );
   }
@@ -641,7 +641,7 @@ export function Gantt({
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex items-center rounded-blue-design border border-line p-1 text-muted hover:text-fg disabled:opacity-40"
+      className="flex items-center rounded-blue-design border border-line p-1 text-mute hover:text-fg disabled:opacity-40"
     >
       <Icon className="size-4" aria-hidden="true" />
     </button>
@@ -675,7 +675,7 @@ export function Gantt({
                 aria-pressed={active}
                 onClick={() => zoomToPreset(level)}
                 className={`flex items-center gap-1 rounded-blue-design border border-line px-2 py-1 text-xs ${
-                  active ? 'bg-acc/20 text-fg' : 'text-muted hover:text-fg'
+                  active ? 'bg-acc/20 text-fg' : 'text-mute hover:text-fg'
                 }`}
               >
                 <Icon className="size-4" aria-hidden="true" />
@@ -716,7 +716,7 @@ export function Gantt({
                     style={{ width: LABEL_W }}
                   />
                 )}
-                <div className="relative h-full text-xs text-muted" style={{ width }}>
+                <div className="relative h-full text-xs text-mute" style={{ width }}>
                   {ticks.map((tick) => (
                     <span
                       key={tick.label}
@@ -732,7 +732,7 @@ export function Gantt({
                 <div className="flex border-b border-line" style={{ height: OCCUPANCY_H }}>
                   {narrow ? null : (
                     <div
-                      className="sticky left-0 z-10 flex h-full shrink-0 items-center bg-panel px-2 text-xs text-muted"
+                      className="sticky left-0 z-10 flex h-full shrink-0 items-center bg-panel px-2 text-xs text-mute"
                       style={{ width: LABEL_W }}
                     >
                       {t('Data.Gantt.Occupancy.Label')}
@@ -800,7 +800,7 @@ export function Gantt({
                         <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
                       )}
                       <span className="truncate">{row.name || t('Data.Gantt.Section.None')}</span>
-                      <span className="shrink-0 text-xs font-normal text-muted">
+                      <span className="shrink-0 text-xs font-normal text-mute">
                         {t('Data.Gantt.Section.Count', { count: row.count })}
                       </span>
                     </button>
@@ -906,8 +906,8 @@ export function Gantt({
                         className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-blue-design border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
                       >
                         <span className="block font-medium">{b.title}</span>
-                        <span className="block text-muted">{barDates(b.id)}</span>
-                        <span className="block text-muted">{`${Math.round(b.progress * 100)}%`}</span>
+                        <span className="block text-mute">{barDates(b.id)}</span>
+                        <span className="block text-mute">{`${Math.round(b.progress * 100)}%`}</span>
                       </span>
                     </div>
                   </div>

@@ -83,7 +83,7 @@ export function JobQueue({
   const percent = jobPercent(items);
   const status = jobStatus(paused, counts);
   const stats = [
-    { key: 'Data.JobQueue.Stat.Waiting' as const, value: counts.waiting, tone: 'text-muted' },
+    { key: 'Data.JobQueue.Stat.Waiting' as const, value: counts.waiting, tone: 'text-mute' },
     { key: 'Data.JobQueue.Stat.Running' as const, value: counts.running, tone: 'text-acc' },
     { key: 'Data.JobQueue.Stat.Done' as const, value: counts.done, tone: 'text-ok' },
     { key: 'Data.JobQueue.Stat.Failed' as const, value: counts.failed, tone: 'text-bad' },
@@ -127,14 +127,14 @@ export function JobQueue({
             key={stat.key}
             className="flex flex-col gap-1 rounded-blue-design-sm border border-line bg-bg p-2"
           >
-            <dt className="text-xs text-muted">{t(stat.key)}</dt>
+            <dt className="text-xs text-mute">{t(stat.key)}</dt>
             <dd className={`text-lg font-semibold tabular-nums ${stat.tone}`}>{stat.value}</dd>
           </div>
         ))}
       </dl>
 
       <div className="flex flex-col gap-1">
-        <div className="flex flex-wrap justify-between gap-2 text-xs text-muted">
+        <div className="flex flex-wrap justify-between gap-2 text-xs text-mute">
           <span className="tabular-nums">{percent}%</span>
           {rate !== undefined && <span>{t('Data.JobQueue.Rate', { rate })}</span>}
         </div>

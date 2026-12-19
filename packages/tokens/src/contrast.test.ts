@@ -1,0 +1,59 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+
+const tokensCss = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'tokens.css'), 'utf8');
+
+/** Reads `--name: light-dark(#a, #b)` (or a single hex) and returns the colour for one scheme. */
+function token(name: string, scheme: 'light' | 'dark'): string {
+  const pattern = new RegExp(
+    `--${name}:\\s*(?:light-dark\\((#[0-9a-f]{6}),\\s*(#[0-9a-f]{6})\\)|(#[0-9a-f]{6}))`,
+    'i',
+  );
+  const match = tokensCss.match(pattern);
+  if (!match) throw new Error(`token --${name} not found as hex colours`);
+  if (match[3]) return match[3];
+  return scheme === 'light' ? (match[1] ?? '') : (match[2] ?? '');
+}
+
+/** WCAG relative luminance of a #rrggbb colour. */
+function luminance(hex: string): number {
+  const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((start) => {
+    const value = Number.parseInt(hex.slice(start, start + 2), 16) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+/** WCAG contrast ratio between two colours (1 to 21). */
+function contrast(a: string, b: string): number {
+  const lighter = Math.max(luminance(a), luminance(b));
+  const darker = Math.min(luminance(a), luminance(b));
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+describe('token contrast (WCAG 2.2 AA)', () => {
+  for (const scheme of ['light', 'dark'] as const) {
+    it(`form field edge is at least 3:1 on the surfaces it sits on (${scheme})`, () => {
+      const edge = token('ap-border-input', scheme);
+      expect(contrast(edge, token('ap-surface', scheme))).toBeGreaterThanOrEqual(3);
+      expect(contrast(edge, token('ap-bg', scheme))).toBeGreaterThanOrEqual(3);
+    });
+
+    it(`white text on the danger fill is at least 4.5:1 (${scheme})`, () => {
+      expect(
+        contrast(token('ap-on-danger', scheme), token('ap-danger-solid', scheme)),
+      ).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it(`body and muted text pass 4.5:1 on surface (${scheme})`, () => {
+      expect(
+        contrast(token('ap-text', scheme), token('ap-surface', scheme)),
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrast(token('ap-text-muted', scheme), token('ap-surface', scheme)),
+      ).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+});

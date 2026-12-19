@@ -72,7 +72,7 @@ export function Slider({
         disabled={disabled}
         aria-valuetext={shown}
         onChange={(e) => onChange(Number(e.currentTarget.value))}
-        className="blue-design-slider h-2 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-acc disabled:cursor-not-allowed disabled:opacity-50"
+        className="blue-design-slider h-2 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-acc disabled:cursor-not-allowed disabled:opacity-(--ap-disabled-opacity)"
         // The track is a thin strip centred in the input: on phones the input is 44 px tall for touch
         // (responsive.css), and a full-height gradient would turn the track into a thick bar.
         style={{

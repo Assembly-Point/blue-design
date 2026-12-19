@@ -17,6 +17,8 @@
   --color-ap-ok: var(--ap-ok);
   --color-ap-warn: var(--ap-warn);
   --color-ap-danger: var(--ap-danger);
+  --color-ap-danger-solid: var(--ap-danger-solid);
+  --color-ap-border-input: var(--ap-border-input);
   --color-ap-info: var(--ap-info);
 
   --radius-ap-sm: var(--ap-radius-sm);
@@ -38,4 +40,9 @@
   --text-ap-2xl: var(--ap-text-2xl);
 
   --ease-ap: var(--ap-ease);
+
+  /* Bare `transition` and `transition-colors` take the token timing, so Appearance > Motion,
+     reduced motion and economy mode (which rewrite --ap-dur-*) reach every control. */
+  --default-transition-duration: var(--ap-dur-fast);
+  --default-transition-timing-function: var(--ap-ease);
 }
