@@ -48,4 +48,4 @@
 - 2026-12-19 claude: BarChart category labels overlap when names are long (/design/components, BarChart demo at 1280 px: "Champ du Ruisseau" runs into "Butte à Gilles"). Fix: wrap or rotate labels in packages/charts/src/BarChart.tsx, or switch to BarList below a width.
 - 2026-12-19 claude: the site entry chunk is 635 KB gzip on first load (node scripts/check-bundle.mjs --json after a build). Split apps/site routes with React.lazy so /design/ loads less, then lower firstLoadJsGzip in scripts/bundle-budget.json.
 - Tokens: remaining hex in apps/site .tsx demos and per-skin contrast tests for skins.css. Extend scripts/check-tokens.mjs to apps .tsx once cleaned. (claude, 2026-12-19)
-- shell imports @blue-design/system-client without declaring it, and system-client imports worker/ schemas: both block building system-client and a clean shell dist (see docs/PACKAGES.md).
+- [x] shell imports @blue-design/system-client without declaring it, and system-client imports worker/ schemas: both block building system-client and a clean shell dist (done: handoffs/2026-12-19-2024-claude-system-client-schemas.md).

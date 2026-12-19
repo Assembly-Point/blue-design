@@ -6,13 +6,13 @@
  * The switch-account route changes which of the signed-in accounts this browser is using (SwitchBodySchema names the session).
  */
 
-import { OpenAPIHono, z } from '@hono/zod-openapi';
 import {
   ErrorBody,
   OkSchema,
   ProfilePatchSchema,
   SessionListSchema,
-} from '../../lib/system/schemas';
+} from '@blue-design/system-client/schemas';
+import { OpenAPIHono, z } from '@hono/zod-openapi';
 import {
   cookieFor,
   listUserSessions,

@@ -7,6 +7,15 @@
  * Anonymous voters are identified by a cookie, so the same browser keeps its votes without an account.
  */
 
+import {
+  ErrorBody,
+  OkSchema,
+  RoadmapListSchema,
+  RoadmapStatus,
+  StatusPatchSchema,
+  VoteBodySchema,
+  VoteResultSchema,
+} from '@blue-design/system-client/schemas';
 import { OpenAPIHono, z } from '@hono/zod-openapi';
 import { getCookie, setCookie } from 'hono/cookie';
 import { rateLimit } from '../../lib/security';
@@ -18,15 +27,6 @@ import {
   setVote,
   VOTER_COOKIE,
 } from '../../lib/system/roadmap';
-import {
-  ErrorBody,
-  OkSchema,
-  RoadmapListSchema,
-  RoadmapStatus,
-  StatusPatchSchema,
-  VoteBodySchema,
-  VoteResultSchema,
-} from '../../lib/system/schemas';
 import {
   COOKIE_PATH,
   type Ctx,

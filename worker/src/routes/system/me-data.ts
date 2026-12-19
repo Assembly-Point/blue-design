@@ -9,8 +9,8 @@
  * Gotcha: a signed-out request gets 401 and nothing is touched.
  */
 
+import { ErrorBody } from '@blue-design/system-client/schemas';
 import { OpenAPIHono, z } from '@hono/zod-openapi';
-import { ErrorBody } from '../../lib/system/schemas';
 import { json, route, type SysEnv, sessionOf } from './helpers';
 
 export const DeletedDataSchema = z

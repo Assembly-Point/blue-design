@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@blue-design/system-client": "^0.2.0",
     "@blue-design/core": "*",
     "@hono/zod-openapi": "^1.6.4",
     "@scalar/hono-api-reference": "^0.12.33",

@@ -54,7 +54,6 @@ writeFileSync(
     exclude: [
       '../packages/*/src/**/*.test.ts',
       '../packages/*/src/**/*.test.tsx',
-      '../packages/system-client',
       '../node_modules',
     ],
   }),

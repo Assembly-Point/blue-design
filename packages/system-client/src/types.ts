@@ -21,7 +21,7 @@ import type {
   SessionInfoSchema,
   StatusReportSchema,
   VoteResultSchema,
-} from '../../../worker/src/lib/system/schemas';
+} from './schemas';
 
 export type Account = z.infer<typeof AccountSchema>;
 export type Me = z.infer<typeof MeSchema>;
