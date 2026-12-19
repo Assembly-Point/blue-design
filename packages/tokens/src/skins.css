@@ -472,6 +472,8 @@
 }
 [data-skin="hexalt"] {
   --ap-border-input: light-dark(#79808b, #66727f);
+}
+
 /* Assembly Point: the galaxy site's look. Black space, warm off-white ink, hairline borders, round
    pill controls, a slow ease-in-out and a thin open focus ring. Values come from the site's own
    stylesheet (css/style.css and css/shell.css in the assembly-point repo). The accent is the mint of
