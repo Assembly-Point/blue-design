@@ -2,6 +2,8 @@
 
 - Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
   fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
+- Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
+  fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
   fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
