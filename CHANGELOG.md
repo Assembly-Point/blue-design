@@ -1,7 +1,7 @@
 # Changelog
 
-- Version history, automations, microphone and camera: every list and field now has the same look, with a clear edge and a full-size touch target on a phone.
-  fr: Historique des versions, automatisations, micro et caméra : toutes les listes et tous les champs ont maintenant la même allure, avec un contour net et une zone tactile pleine grandeur sur téléphone.
+- Version history, microphone and camera: every list and field now has the same look, with a clear edge and a full-size touch target on a phone.
+  fr: Historique des versions, micro et caméra : toutes les listes et tous les champs ont maintenant la même allure, avec un contour net et une zone tactile pleine grandeur sur téléphone.
 - The New rule dialog uses the shared fields, and list fields now have the same clearly visible edge as text fields.
   fr: La fenêtre Nouvelle règle utilise les champs partagés, et les champs de liste ont maintenant le même contour bien visible que les champs texte.
 - Accordion and Chip: collapsible sections that open one at a time or several, and tags you switch on or remove (Delete removes a focused tag).
