@@ -17,9 +17,10 @@ import { AppContextMenu } from '@blue-design/commands';
 import { ToastHost } from '@blue-design/feedback';
 import { I18nProvider } from '@blue-design/i18n';
 import { BlueLightFilter } from '@blue-design/tokens';
-import { StrictMode } from 'react';
+import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { useT } from './catalog';
 import { registerElements } from './elements';
 import { discoverPackages } from './registry';
 import './styles.css';
@@ -31,11 +32,22 @@ discoverPackages();
 startAdaptive();
 connectAdaptiveToFeedback();
 
+/** The built page carries the French title for link previews; the tab follows the chosen language. */
+function PageTitle() {
+  const t = useT();
+  const title = t('Builder.Page.Title');
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+  return null;
+}
+
 const root = document.getElementById('root');
 if (root) {
   createRoot(root).render(
     <StrictMode>
       <I18nProvider>
+        <PageTitle />
         <App />
         <AppContextMenu />
         <ToastHost />

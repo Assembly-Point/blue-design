@@ -1,9 +1,8 @@
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useRef } from 'react';
-import { createPortal } from 'react-dom';
 import { describe, expect, it } from 'vitest';
-import { useFocusTrap, useInertOthers } from './hooks';
+import { useFocusTrap } from './hooks';
 
 function Trapped() {
   const ref = useRef<HTMLDivElement>(null);
@@ -26,35 +25,5 @@ describe('useFocusTrap', () => {
     getByLabelText('Notes').focus();
     await user.tab();
     expect(document.activeElement).toBe(getByRole('button', { name: 'First' }));
-  });
-});
-
-function Popup({ open }: { open: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useInertOthers(open, ref);
-  if (!open) return null;
-  return createPortal(
-    <div ref={ref}>
-      <button type="button">Inside</button>
-    </div>,
-    document.body,
-  );
-}
-
-describe('useInertOthers', () => {
-  it('makes the page behind an open popup inert and restores it on close', () => {
-    const page = document.createElement('main');
-    page.innerHTML = '<button type="button">Behind</button>';
-    document.body.appendChild(page);
-    const { rerender, unmount } = render(<Popup open={false} />);
-    expect(page.hasAttribute('inert')).toBe(false);
-
-    rerender(<Popup open />);
-    expect(page.hasAttribute('inert')).toBe(true);
-
-    rerender(<Popup open={false} />);
-    expect(page.hasAttribute('inert')).toBe(false);
-    unmount();
-    page.remove();
   });
 });

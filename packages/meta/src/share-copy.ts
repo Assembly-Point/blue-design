@@ -393,9 +393,9 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     'One test per component and per state: how each variant is checked before it ships.',
   ),
   'blog/frost-night': page(
-    'Automatisations : alertes Ã  temps',
+    'Automatisations : alertes à temps',
     'Automations: alerts in time',
-    'Un dÃ©clencheur, une condition, une action : concevoir des alertes qui prÃ©viennent Ã  temps. Lâexemple est fictif (une alerte de gel).',
+    'Un déclencheur, une condition, une action : concevoir des alertes qui préviennent à temps. L’exemple est fictif (une alerte de gel).',
     'A trigger, a condition, an action: designing alerts that warn in time. The example is made up (a frost alert).',
   ),
   'app/operations': page(

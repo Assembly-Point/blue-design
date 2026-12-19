@@ -16,6 +16,7 @@ import { FIELD_DOCS } from './docs.fields';
 import { LAYOUT_DOCS } from './docs.layout';
 import { MORE_DOCS } from './docs.more';
 import { NAVIGATION_DOCS } from './docs.navigation';
+import { PLANNING_DOCS } from './docs.planning';
 import { SYSTEM_DOCS } from './docs.system';
 import { TABLE_DOCS } from './docs.tables';
 import type { ComponentDoc, GroupId } from './types';
@@ -28,6 +29,7 @@ export const DOCS: readonly ComponentDoc[] = [
   ...NAVIGATION_DOCS,
   ...TABLE_DOCS,
   ...BOARD_DOCS,
+  ...PLANNING_DOCS,
   ...CHART_DOCS,
   ...SYSTEM_DOCS,
   ...MORE_DOCS,
