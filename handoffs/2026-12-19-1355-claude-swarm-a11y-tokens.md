@@ -1,4 +1,4 @@
-# Swarm iteration 1, batch A: focus ring, danger contrast, radius, disabled fields, reduced motion
+# Swarm iteration 1, batch A: focus ring follows skin, readable danger fills
 
 ## Asked
 
@@ -8,10 +8,8 @@ Alex's APDS swarm mission (2026-12-19): audit with 10 agents, then implement the
 
 - [x] Focus ring reads --ap-focus; --ap-focus defaults to the accent (default skin unchanged), so skin focus colours and the custom focus colour finally apply
 - [x] --ap-danger-solid token (Tailwind bg-bad-solid) for white-on-danger fills: Button danger, Badge solid bad
-- [x] rounded-apds / rounded-apds-sm were undefined classes: now rounded-blue-design(-sm) in Wizard and WatchedFolder
-- [x] Disabled Input and Textarea: no hover border, not-allowed cursor, faint fill
-- [x] Reduced motion (OS and data-motion="reduce"): loops run once instead of strobing at 1 ms
 - [x] Contrast measured in Chromium for every skin and mode
+- [x] Dropped from this PR because parallel swarm PRs already carry them: reduced-motion loops (#235), disabled field hover (#235), rounded-apds classes (#233)
 
 ## Decisions
 
@@ -21,12 +19,12 @@ Alex's APDS swarm mission (2026-12-19): audit with 10 agents, then implement the
 
 ## Files touched
 
-- packages/tokens/src/tokens.css, packages/ui/src/theme.css, packages/ui/src/Button.tsx, packages/ui/src/Badge.tsx, packages/ui/src/Input.tsx, packages/ui/src/Textarea.tsx, packages/ui/src/Wizard.tsx, packages/data/src/WatchedFolder.tsx, CHANGELOG.md
+- packages/tokens/src/tokens.css, packages/tokens/src/tokens.test.ts, packages/ui/src/theme.css, packages/ui/src/Button.tsx, packages/ui/src/Badge.tsx, CHANGELOG.md
 
 ## Changelog line
 
-See CHANGELOG.md (two lines, en + fr).
+See CHANGELOG.md.
 
 ## Retro
 
-Duration: 40 min; Verified how: npm run check, Chromium probe of resolved tokens per skin and mode, screenshots of the danger button light and dark; Wasted time on: shot.mjs launches the default Playwright browser, which is missing in the cloud (needs executablePath /opt/pw-browsers/chromium); Faster next time: a --exe flag on shot.mjs; Perfect? no; Follow-up: disabled field look not screenshotted, field border token PR.
+Duration: 45 min; Verified how: vitest (tokens, ui, data), tsc, biome, scripts/check.mjs, Chromium probe of resolved tokens per skin and mode, danger button screenshots light and dark; Wasted time on: a second swarm in another project was fixing the same files at the same time; Faster next time: list open PRs before picking work; Perfect? no; Follow-up: field border token PR.

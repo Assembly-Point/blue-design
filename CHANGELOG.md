@@ -2,9 +2,6 @@
 
 - Accessibility: red danger buttons and badges are a little deeper, so their white text is readable in every skin, light and dark. The keyboard focus ring now takes each skin's own focus colour and your custom focus colour.
   fr: Accessibilité : les boutons et pastilles rouges de danger sont un peu plus foncés, pour que leur texte blanc reste lisible dans chaque habillage, clair ou sombre. L’anneau de focus du clavier prend maintenant la couleur de focus de chaque habillage et votre couleur personnalisée.
-- Reduced motion: spinners and shimmers stop after one pass instead of flickering, and the Appearance setting now does the same as the system setting. Disabled fields no longer react to the mouse, and the wizard and watched-folder boxes have their rounded corners back.
-  fr: Mouvement réduit : les indicateurs de chargement et les reflets s’arrêtent après un passage au lieu de clignoter, et le réglage Apparence fait maintenant comme celui du système. Les champs désactivés ne réagissent plus à la souris, et les boîtes de l’assistant et du dossier surveillé retrouvent leurs coins arrondis.
-
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
 - Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.

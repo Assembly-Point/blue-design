@@ -45,7 +45,7 @@ const intervalKey = {
 
 const pillClass = 'rounded-full px-2 py-0.5 text-xs font-medium';
 const controlClass =
-  'w-full rounded-blue-design-sm border border-line bg-bg px-2 py-1 text-sm text-fg outline-none focus:border-acc';
+  'w-full rounded-apds-sm border border-line bg-bg px-2 py-1 text-sm text-fg outline-none focus:border-acc';
 
 export function WatchedFolder({
   path,
@@ -73,7 +73,7 @@ export function WatchedFolder({
   return (
     <section
       aria-labelledby={titleId}
-      className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-4"
+      className="flex flex-col gap-3 rounded-apds border border-line bg-panel p-4"
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h3 id={titleId} className="text-sm font-semibold text-fg">
@@ -89,7 +89,7 @@ export function WatchedFolder({
 
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className="flex min-w-0 flex-1 rounded-blue-design-sm border border-line bg-bg px-2 py-1 font-mono text-xs text-fg"
+          className="flex min-w-0 flex-1 rounded-apds-sm border border-line bg-bg px-2 py-1 font-mono text-xs text-fg"
           title={hasPath ? path : undefined}
         >
           {hasPath ? (

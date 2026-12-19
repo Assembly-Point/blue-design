@@ -54,23 +54,11 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Reduced motion, from the OS or from Appearance. A 1 ms duration alone turns an infinite loop
-   (spinners, shimmer) into a strobe, so loops also run once and stop on their last frame. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  * {
     animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
-}
-:root[data-motion="reduce"] *,
-:root[data-motion="reduce"] *::before,
-:root[data-motion="reduce"] *::after {
-  animation-duration: 1ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 1ms !important;
 }
 
 /* Popup panel: nearly opaque so text stays readable over a busy page, even with blur off. */
