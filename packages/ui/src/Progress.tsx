@@ -76,9 +76,9 @@ export function Progress({
     >
       <div
         className={cn(
-          'h-full rounded-full transition-[width] duration-300',
+          'h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none',
           status === 'error' ? 'bg-[var(--ap-danger)]' : 'bg-[var(--ap-accent-solid)]',
-          indeterminate && status === 'running' && 'w-2/5 animate-pulse',
+          indeterminate && status === 'running' && 'w-2/5 animate-pulse motion-reduce:animate-none',
         )}
         style={indeterminate ? undefined : { width: `${percent}%` }}
       />

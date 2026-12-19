@@ -93,6 +93,12 @@ export {
 } from './prediction';
 export * from './progress-eta';
 export { ripple, sparkleBurst } from './ripple';
+export {
+  nextEnabled,
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentedOption,
+} from './SegmentedControl';
 export { Shimmer, type ShimmerProps } from './Shimmer';
 export {
   SidePanel,
