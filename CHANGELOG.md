@@ -1,5 +1,7 @@
 # Changelog
 
+- Forms: three new controls, a radio group for one choice out of a few, a select for longer lists and a file picker, each with its label, description and error line, and keyboard and screen reader support from the browser.
+  fr: Formulaires : trois nouveaux contrôles, un groupe de boutons radio pour un choix parmi quelques options, une liste déroulante pour les listes plus longues et un sélecteur de fichiers, chacun avec son étiquette, sa description et son message d’erreur, et une prise en charge du clavier et des lecteurs d’écran.
 - Phone: demo pages no longer add a second 16 px of padding on the left, and table column headers are as large as the rows and wrap instead of being cut off.
   fr: Téléphone : les pages de démonstration n’ajoutent plus 16 px de marge à gauche, et les en-têtes de colonnes des tableaux sont aussi grands que les lignes et passent à la ligne au lieu d’être coupés.
 - Phone bar: the More button is marked as current when the page you are on sits behind it, buttons keep their 56px height next to an app's own 44px rule, and apps can import the bar alone from `@blue-design/shell/nav`.

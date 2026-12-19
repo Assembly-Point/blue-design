@@ -32,6 +32,7 @@ export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
 export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
 export { EmptyState, type EmptyStateAction, type EmptyStateProps } from './EmptyState';
+export { FileInput, type FileInputProps } from './FileInput';
 export {
   Footer,
   type FooterLink,
@@ -76,6 +77,7 @@ export {
   type PredictionOptions,
 } from './prediction';
 export * from './progress-eta';
+export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup';
 export { ripple, sparkleBurst } from './ripple';
 export {
   nextEnabled,
@@ -83,6 +85,7 @@ export {
   type SegmentedControlProps,
   type SegmentedOption,
 } from './SegmentedControl';
+export { Select, type SelectOption, type SelectProps } from './Select';
 export { Shimmer, type ShimmerProps } from './Shimmer';
 export {
   SidePanel,
