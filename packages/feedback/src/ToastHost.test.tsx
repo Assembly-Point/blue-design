@@ -17,6 +17,17 @@ describe('ToastHost', () => {
     expect(text).toEqual(['Third', 'Second']);
   });
 
+  it('a snackbar error interrupts screen readers, other snackbars stay polite', () => {
+    const store = createToastStore();
+    render(<ToastHost store={store} variant="snackbar" lang="en" />);
+    act(() => {
+      store.show({ level: 'error', title: 'Upload failed', ms: 0 });
+      store.show({ title: 'Saved', ms: 0 });
+    });
+    expect(screen.getByRole('alert').textContent).toContain('Upload failed');
+    expect(screen.getByRole('status').textContent).toContain('Saved');
+  });
+
   it('Undo runs the undo callback and removes the snackbar', async () => {
     const store = createToastStore();
     const onUndo = vi.fn();

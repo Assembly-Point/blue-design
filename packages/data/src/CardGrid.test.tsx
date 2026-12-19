@@ -56,6 +56,13 @@ describe('CardGrid result bar', () => {
   });
 });
 
+/** The group header is the disclosure button; the facet "Filters" toggle is also a disclosure, so skip it. */
+function groupHeader(container: HTMLElement): HTMLButtonElement | undefined {
+  return Array.from(container.querySelectorAll<HTMLButtonElement>('button[aria-expanded]')).find(
+    (b) => !/^(Filtres|Filters)$/.test(b.textContent ?? ''),
+  );
+}
+
 describe('CardGrid group similar', () => {
   it('puts cards with the same key under one header and hides them when it is collapsed', async () => {
     const user = userEvent.setup();
@@ -63,9 +70,7 @@ describe('CardGrid group similar', () => {
       groupSimilar: { active: true, onToggle: () => undefined },
       similarKey: (r) => r.look,
     });
-    const header = container.querySelector<HTMLButtonElement>(
-      'button[aria-expanded]',
-    ) as HTMLButtonElement;
+    const header = groupHeader(container) as HTMLButtonElement;
     expect(header.getAttribute('aria-expanded')).toBe('true');
     expect(header.textContent).toContain('2');
     expect(screen.getByText('Hotel')).toBeTruthy();
@@ -81,7 +86,7 @@ describe('CardGrid group similar', () => {
       groupSimilar: { active: false, onToggle: () => undefined },
       similarKey: (r) => r.look,
     });
-    expect(container.querySelector('button[aria-expanded]')).toBeNull();
+    expect(groupHeader(container)).toBeUndefined();
     expect(screen.getByText('Hotel')).toBeTruthy();
   });
 });
