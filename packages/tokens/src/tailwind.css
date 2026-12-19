@@ -17,6 +17,8 @@
   --color-ap-ok: var(--ap-ok);
   --color-ap-warn: var(--ap-warn);
   --color-ap-danger: var(--ap-danger);
+  --color-ap-danger-solid: var(--ap-danger-solid);
+  --color-ap-border-input: var(--ap-border-input);
   --color-ap-info: var(--ap-info);
 
   --radius-ap-sm: var(--ap-radius-sm);
