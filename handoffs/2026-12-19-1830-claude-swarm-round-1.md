@@ -20,7 +20,7 @@ Alex: run the Blue Design (APDS) improvement swarm (10 Haiku agents, audit, benc
 ## Files touched
 
 - packages/ui/src: Switch, Textarea, Input, Progress, theme.css, controls-regressions.test.tsx
-- docs/swarm/BACKLOG-folding-thread.md
+- docs/APDS_SWARM_STATE.md, docs/APDS_SWARM_REPORT.md
 
 ## Changelog line
 
