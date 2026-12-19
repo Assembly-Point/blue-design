@@ -12,6 +12,8 @@ import { BOARD_DOCS } from './docs.boards';
 import { CHART_DOCS } from './docs.charts';
 import { CONTROL_DOCS } from './docs.controls';
 import { DISPLAY_DOCS } from './docs.display';
+import { FIELD_DOCS } from './docs.fields';
+import { LAYOUT_DOCS } from './docs.layout';
 import { MORE_DOCS } from './docs.more';
 import { NAVIGATION_DOCS } from './docs.navigation';
 import { SYSTEM_DOCS } from './docs.system';
@@ -20,7 +22,9 @@ import type { ComponentDoc, GroupId } from './types';
 
 export const DOCS: readonly ComponentDoc[] = [
   ...CONTROL_DOCS,
+  ...FIELD_DOCS,
   ...DISPLAY_DOCS,
+  ...LAYOUT_DOCS,
   ...NAVIGATION_DOCS,
   ...TABLE_DOCS,
   ...BOARD_DOCS,
