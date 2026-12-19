@@ -147,6 +147,51 @@
   },
   {
    "g": "Components",
+   "t": "Radio group",
+   "fr": "Groupe de boutons radio",
+   "s": "done",
+   "package": "packages/ui",
+   "demoRoute": "/components",
+   "testFile": "packages/ui/src/RadioGroup.test.tsx"
+  },
+  {
+   "g": "Components",
+   "t": "Textarea",
+   "fr": "Zone de texte",
+   "s": "done",
+   "package": "packages/ui",
+   "demoRoute": "/components",
+   "testFile": "packages/ui/src/Textarea.test.tsx"
+  },
+  {
+   "g": "Components",
+   "t": "Select",
+   "fr": "Liste de sélection",
+   "s": "done",
+   "package": "packages/ui",
+   "demoRoute": "/components",
+   "testFile": "packages/ui/src/Select.test.tsx"
+  },
+  {
+   "g": "Components",
+   "t": "Range slider (two handles)",
+   "fr": "Curseur d’intervalle (deux poignées)",
+   "s": "done",
+   "package": "packages/ui",
+   "demoRoute": "/components",
+   "testFile": "packages/ui/src/RangeSlider.test.tsx"
+  },
+  {
+   "g": "Components",
+   "t": "File input with drop zone",
+   "fr": "Champ de fichier avec zone de dépôt",
+   "s": "done",
+   "package": "packages/ui",
+   "demoRoute": "/components",
+   "testFile": "packages/ui/src/files/FileInput.test.tsx"
+  },
+  {
+   "g": "Components",
    "t": "Popups and dialogs (popups before page changes)",
    "fr": "Fenêtres surgissantes et boîtes de dialogue (les fenêtres avant les changements de page)",
    "s": "done",
