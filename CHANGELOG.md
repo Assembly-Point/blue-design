@@ -2,10 +2,17 @@
 
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
   fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
+- Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
+  fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
+
 - Phone: a data table with many filters folds them behind one Filters button, so the rows stay near the top; active filters stay visible as chips.
   fr: Téléphone : une table avec beaucoup de filtres les replie derrière un seul bouton Filtres, pour que les lignes restent près du haut; les filtres actifs restent visibles sous forme de jetons.
+- New segmented control for picking one option among a few (a chart period, a unit); the welcome screen now shows both languages side by side.
+  fr: Nouveau sélecteur segmenté pour choisir une option parmi quelques-unes (une période de graphique, une unité); l’écran d’accueil affiche maintenant les deux langues côte à côte.
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
+- Reduced motion now also stops looping animations (spinners, shimmer, pulse) instead of flickering. Sliders show a focus ring, Switch keeps working when a page adds its own click action, and a Textarea counter works for pre-filled text.
+  fr: Le mouvement réduit arrête aussi les animations en boucle (indicateurs, scintillement, pulsation) au lieu de les faire clignoter. Les curseurs affichent un anneau de focus, Switch fonctionne quand une page ajoute sa propre action de clic, et le compteur d’un Textarea fonctionne pour un texte prérempli.
 - Menus, switches and notices: arrow keys now move focus through a menu and Escape returns you to its button, switches keep working when an app adds its own click handler, error snackbars are read out at once, and table filter chips are easier to hit.
   fr: Menus, interrupteurs et avis : les flèches déplacent le focus dans un menu et Échap ramène à son bouton, les interrupteurs fonctionnent même quand une app ajoute son propre clic, les erreurs en barre sont lues tout de suite, et les puces de filtre des tables sont plus faciles à toucher.
 - Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.
