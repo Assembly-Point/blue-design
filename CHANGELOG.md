@@ -3,6 +3,8 @@
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
   fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
 
+- Phone: a data table with many filters folds them behind one Filters button, so the rows stay near the top; active filters stay visible as chips.
+  fr: Téléphone : une table avec beaucoup de filtres les replie derrière un seul bouton Filtres, pour que les lignes restent près du haut; les filtres actifs restent visibles sous forme de jetons.
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
 - Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.
