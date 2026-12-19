@@ -169,6 +169,7 @@ export { Tooltip, type TooltipProps } from './Tooltip';
 export { useFlip } from './useFlip';
 export { useReducedMotion } from './useReducedMotion';
 export { VolumeIcon, type VolumeIconProps } from './VolumeIcon';
+export { type VvdElement, VvdGlyph, type VvdGlyphProps } from './VvdGlyph';
 export { VVD_ICON_NAMES, VvdIcon, type VvdIconName, type VvdIconProps } from './VvdIcon';
 export { type VolumeIconName, volumeIconName } from './volumeLevel';
 export { Webcam, type WebcamProps } from './Webcam';
