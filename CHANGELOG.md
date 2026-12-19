@@ -4,6 +4,9 @@
   fr: Accordéon et puces : des sections repliables qui s’ouvrent une à la fois ou plusieurs, et des étiquettes à activer ou à retirer (Suppr retire l’étiquette sélectionnée).
 - Accessibility: toasts and the undo bar are read once, without their buttons, and stay on screen while you tab between Undo and Close.
   fr: Accessibilité : les notifications et la barre Annuler sont lues une seule fois, sans leurs boutons, et restent affichées pendant que vous passez d’Annuler à Fermer avec Tab.
+- RadioGroup has a card look (bordered tiles with a check mark), Textarea can hide its label, and Slider can show only the track.
+  fr: Le groupe de boutons radio a un style en cartes (tuiles avec coche), la zone de texte peut masquer son étiquette et le curseur peut afficher seulement la piste.
+
 - Toast announcements no longer repeat when older toasts change.
   fr: Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
 - Builder: the keyboard shortcuts dialog closes with Escape, keeps Tab inside it and returns focus to the button that opened it. Undo messages stay on screen for 10 seconds instead of 6.
