@@ -14,7 +14,8 @@ import { useDataT } from './catalog';
 import { activeChips, facetColumns, facetValues } from './table-filters';
 import type { DataTableState } from './use-data-table';
 
-const TAP = 'min-h-11 sm:min-h-0';
+// 44 px on touch widths, never under the WCAG 2.5.8 floor of 24 px on desktop.
+const TAP = 'min-h-11 sm:min-h-6';
 
 export function FacetBar<T>({ table }: { table: DataTableState<T> }) {
   const t = useDataT();
