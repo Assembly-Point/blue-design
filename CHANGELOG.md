@@ -1,5 +1,7 @@
 # Changelog
 
+- Builder: the keyboard shortcuts dialog closes with Escape, keeps Tab inside it and returns focus to the button that opened it. Undo messages stay on screen for 10 seconds instead of 6.
+  fr: Constructeur : la fenêtre des raccourcis clavier se ferme avec Échap, garde la touche Tab à l’intérieur et rend le focus au bouton qui l’a ouverte. Les messages d’annulation restent affichés 10 secondes au lieu de 6.
 - Phone: demo pages no longer add a second 16 px of padding on the left, and table column headers are as large as the rows and wrap instead of being cut off.
   fr: Téléphone : les pages de démonstration n’ajoutent plus 16 px de marge à gauche, et les en-têtes de colonnes des tableaux sont aussi grands que les lignes et passent à la ligne au lieu d’être coupés.
 - Phone bar: the More button is marked as current when the page you are on sits behind it, buttons keep their 56px height next to an app's own 44px rule, and apps can import the bar alone from `@blue-design/shell/nav`.
