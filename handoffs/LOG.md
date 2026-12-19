@@ -70,3 +70,4 @@
 2026-12-19 claude Button size prop (md 44px default, sm 36px) packages/ui/src/Button.tsx
 - 2026-12-19 claude: scripts/new-worktree.ps1 creates an agent worktree from origin/main and links node_modules to the main install (npm ci fails on Windows worktrees)
 2026-12-19 claude (form inputs): Select.test.tsx added; RadioGroup, Select, Combobox, Textarea, RangeSlider, FileInput already on main
+2026-12-19 claude RadioGroup card variant (checkmark, onDeselect, option ariaLabel), Textarea hideLabel, Slider hideLabel (bare) packages/ui/src
