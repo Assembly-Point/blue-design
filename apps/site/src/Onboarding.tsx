@@ -97,7 +97,8 @@ export function OnboardingPage({ step }: { step: number }) {
       {step === 0 && (
         <div className="space-y-3">
           <p className="text-sm text-mute">{t('Site.Onboarding.Welcome.Body')}</p>
-          <LanguageSwitcher variant="toggle" />
+          {/* Both languages visible at once: a first-time visitor sees the choice, not only the other option. */}
+          <LanguageSwitcher variant="segmented" />
         </div>
       )}
       {step === 1 && (
