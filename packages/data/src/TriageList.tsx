@@ -75,7 +75,7 @@ const GRID_KEYS: readonly string[] = ['ArrowUp', 'ArrowDown', 'Home', 'End'];
 // Kept in a spread, as CardGrid does, so the ARIA roles stay on the listbox and its options.
 const LISTBOX = { role: 'listbox', 'aria-multiselectable': true } as const;
 const BUTTON =
-  'inline-flex items-center gap-1.5 rounded-blue-design-sm border border-line bg-bg px-2.5 py-1.5 text-sm text-fg hover:bg-fg/5 focus-visible:outline-2 focus-visible:outline-acc';
+  'inline-flex items-center gap-1.5 rounded-blue-design-sm border border-line bg-bg px-2.5 py-1.5 text-sm text-fg hover:bg-fg/5 focus-visible:outline-2 focus-visible:outline-acc active:bg-fg/10';
 
 export function TriageList<T>(props: TriageListProps<T>) {
   const t = useDataT();
@@ -212,7 +212,7 @@ export function TriageList<T>(props: TriageListProps<T>) {
                   }}
                   {...optionProps(id, on)}
                   tabIndex={isFocus ? 0 : -1}
-                  className="flex cursor-pointer items-center gap-3 border-b border-line/60 px-3 py-2 text-sm hover:bg-fg/5 aria-selected:bg-acc/10 focus-visible:outline-2 focus-visible:outline-acc"
+                  className="flex cursor-pointer items-center gap-3 border-b border-line/60 px-3 py-2 text-sm hover:bg-fg/5 aria-selected:bg-acc/10 focus-visible:outline-2 focus-visible:outline-acc active:bg-fg/10"
                 >
                   {on ? (
                     <CheckSquare className="size-4 shrink-0 text-acc" aria-hidden />

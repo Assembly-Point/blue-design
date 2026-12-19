@@ -175,6 +175,10 @@
   border-color: var(--_acc);
   color: var(--_acc);
 }
+/* Press: a tint under the pointer, colour only, so the button never moves. */
+.aps-btn:not([data-tone="primary"]):active:not(:disabled) {
+  background: color-mix(in srgb, var(--_acc) 12%, transparent);
+}
 .aps-btn[aria-pressed="true"],
 .aps-btn[aria-selected="true"],
 .aps-btn[data-active="true"] {
@@ -194,6 +198,12 @@
   background: var(--_acc);
   color: var(--ap-accent-text);
   border-color: transparent;
+}
+.aps-btn[data-tone="primary"]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--_acc) 88%, var(--ap-text));
+}
+.aps-btn[data-tone="primary"]:active:not(:disabled) {
+  background: color-mix(in srgb, var(--_acc) 76%, var(--ap-text));
 }
 .aps-ghost {
   background: transparent;

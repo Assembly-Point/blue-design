@@ -142,7 +142,7 @@ export function NodeEditorPanel({
             aria-label={t('Charts.NodeEditor.Inspector.Close')}
             title={t('Charts.NodeEditor.Inspector.Close')}
             onClick={() => sheet.onOpenChange(false)}
-            className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent text-[var(--ap-text-muted)] hover:text-[var(--ap-text)]"
+            className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent text-[var(--ap-text-muted)] hover:text-[var(--ap-text)] active:bg-[var(--ap-press)]"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -255,7 +255,7 @@ export function NodeEditorPanel({
                     {onRestore && (
                       <button
                         type="button"
-                        className="apc-focus ms-auto inline-flex items-center gap-1 rounded-blue-design border border-line px-2 py-0.5 text-xs hover:bg-[var(--ap-border)]"
+                        className="apc-focus ms-auto inline-flex items-center gap-1 rounded-blue-design border border-line px-2 py-0.5 text-xs hover:bg-[var(--ap-border)] active:bg-[color-mix(in_srgb,var(--ap-border),var(--ap-text)_14%)]"
                         onClick={() => onRestore(idx)}
                       >
                         <Undo2 size={12} aria-hidden="true" />

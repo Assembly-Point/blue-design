@@ -101,7 +101,7 @@ export function NodeSheet({
           aria-label={t('Charts.NodeEditor.Inspector.Close')}
           title={t('Charts.NodeEditor.Inspector.Close')}
           onClick={onClose}
-          className="inline-flex size-9 cursor-pointer items-center justify-center rounded-[var(--ap-radius-md)] border-0 bg-transparent text-[var(--ap-text-muted)] hover:text-[var(--ap-text)]"
+          className="inline-flex size-9 cursor-pointer items-center justify-center rounded-[var(--ap-radius-md)] border-0 bg-transparent text-[var(--ap-text-muted)] hover:text-[var(--ap-text)] active:bg-[var(--ap-press)]"
         >
           <X size={18} aria-hidden="true" />
         </button>

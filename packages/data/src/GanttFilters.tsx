@@ -43,7 +43,7 @@ const TONE_LABEL = {
 const toneDot = { all: '', acc: 'bg-acc', ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad' } as const;
 
 const iconButton =
-  'flex shrink-0 items-center rounded-blue-design border border-line p-1.5 text-mute hover:text-fg';
+  'flex shrink-0 items-center rounded-blue-design border border-line p-1.5 text-mute hover:text-fg hover:bg-ap-hover active:bg-ap-press';
 
 export function GanttFilters({ query, onQuery, sort, onSort, tone, onTone }: GanttFiltersProps) {
   const t = useDataT();
