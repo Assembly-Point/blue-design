@@ -1,125 +1,110 @@
 /**
- * tokens.ts: the colour, type and spacing tokens of the page being designed (not the builder's own look).
+ * tokens.ts: the skins and element styles of the page being designed (not the builder's own look).
  *
  * Where it lives: apps/builder/src. The Canvas, the live preview and the exported HTML all read
  * from here, so a page looks the same in all three places.
- * Problem: a designer picks a theme (light or dark) and a skin (apds, paper, mono), and every
- * element must follow. Keeping one copy of each colour stops the three outputs drifting apart.
- * What it does: PALETTES holds the values for each skin and theme. tokenVars() returns them as CSS
- * variables for the Canvas, tokenStylesheet() writes a full stylesheet for an export, and
- * ELEMENT_CSS adds the shared element rules.
- * Gotcha: this is for the designed page only. The builder's own chrome uses the design system
- * from packages/ui, so do not style the builder UI from here.
+ * Problem: a designer picks a theme (light or dark) and a skin, and every element must follow. The
+ * design system already owns the skins (packages/tokens: tokens.css plus skins.css, listed by SKINS),
+ * so the builder must not keep a second palette that drifts from them.
+ * What it does: re-exports the design system's SKINS, maps the three skins of older saved projects
+ * (apds, paper, mono) onto them (normalizeSkin), gives each skin a translated label (useSkinLabel),
+ * builds the real token stylesheet for an export from the package CSS (tokenStylesheet), and holds
+ * ELEMENT_CSS, the element rules shared by canvas and export.
+ * Gotcha: the short names the elements read (--ap-panel, --ap-fg, --ap-acc ...) are aliases of the
+ * real tokens, declared in ELEMENT_CSS on .ap-page. A new skin needs no change here: add it to
+ * packages/tokens and it appears in the pickers.
  */
+import { type MessageKey, SKINS, type Skin, useTokensT } from '@blue-design/tokens';
+import skinsCss from '@blue-design/tokens/skins.css?raw';
+import tokensCss from '@blue-design/tokens/tokens.css?raw';
+
 export type Theme = 'light' | 'dark';
-export type Skin = 'apds' | 'paper' | 'mono';
-export const SKINS: Skin[] = ['apds', 'paper', 'mono'];
+export { SKINS, type Skin };
 
-type Palette = Record<string, string>;
+/** Skins that older saved projects used, and the design-system skin each one opens with. */
+const LEGACY_SKINS: Record<string, Skin> = { apds: 'default', paper: 'sable', mono: 'default' };
 
-const PALETTES: Record<Skin, Record<Theme, Palette>> = {
-  apds: {
-    dark: {
-      bg: '#0d1117',
-      panel: '#151b23',
-      line: '#262e38',
-      fg: '#e6edf3',
-      mute: '#8b949e',
-      acc: '#2f81f7',
-      'acc-fg': '#ffffff',
-    },
-    light: {
-      bg: '#ffffff',
-      panel: '#f6f8fa',
-      line: '#d8dee4',
-      fg: '#1f2328',
-      mute: '#656d76',
-      acc: '#0969da',
-      'acc-fg': '#ffffff',
-    },
-  },
-  paper: {
-    dark: {
-      bg: '#1c1917',
-      panel: '#292524',
-      line: '#44403c',
-      fg: '#f5f5f4',
-      mute: '#a8a29e',
-      acc: '#f59e0b',
-      'acc-fg': '#1c1917',
-    },
-    light: {
-      bg: '#faf7f2',
-      panel: '#f1ebe0',
-      line: '#e0d6c4',
-      fg: '#292524',
-      mute: '#78716c',
-      acc: '#b45309',
-      'acc-fg': '#ffffff',
-    },
-  },
-  mono: {
-    dark: {
-      bg: '#0a0a0a',
-      panel: '#171717',
-      line: '#2e2e2e',
-      fg: '#fafafa',
-      mute: '#a3a3a3',
-      acc: '#e5e5e5',
-      'acc-fg': '#0a0a0a',
-    },
-    light: {
-      bg: '#ffffff',
-      panel: '#f5f5f5',
-      line: '#d4d4d4',
-      fg: '#0a0a0a',
-      mute: '#525252',
-      acc: '#171717',
-      'acc-fg': '#ffffff',
-    },
-  },
-};
-
-const SHARED: Palette = {
-  radius: '10px',
-  'radius-sm': '6px',
-  space: '8px',
-  font: "system-ui, -apple-system, 'Segoe UI', sans-serif",
-};
-
-const decl = (p: Palette) =>
-  Object.entries(p)
-    .map(([k, v]) => `--ap-${k}:${v}`)
-    .join(';');
-
-/** CSS custom properties for one theme and skin, ready for an inline style attribute. */
-export const tokenDeclarations = (theme: Theme, skin: Skin): string =>
-  decl({ ...SHARED, ...PALETTES[skin][theme] });
-
-export function tokenVars(theme: Theme, skin: Skin): Record<string, string> {
-  return Object.fromEntries(
-    Object.entries({ ...SHARED, ...PALETTES[skin][theme] }).map(([k, v]) => [`--ap-${k}`, v]),
-  );
+/** A saved skin name, old or new, as a skin that exists today. */
+export function normalizeSkin(raw: unknown): Skin {
+  if (typeof raw !== 'string') return 'default';
+  if ((SKINS as readonly string[]).includes(raw)) return raw as Skin;
+  return LEGACY_SKINS[raw] ?? 'default';
 }
 
-/** Stylesheet for the exported page: both themes, chosen by data-theme. */
+/** catalog key of a skin: the id with a capital, except the one two-word id. */
+const skinKey = (s: Skin): string =>
+  `Tokens.Theme.Skin.${s === 'bluelist' ? 'BlueList' : s.charAt(0).toUpperCase() + s.slice(1)}.Label`;
+
+/** The translated skin name from the tokens catalog; the id itself when the catalog has no entry yet. */
+export function useSkinLabel(): (s: Skin) => string {
+  const tr = useTokensT();
+  return (s) => {
+    const key = skinKey(s);
+    const out = tr(key as MessageKey);
+    return out === key ? s : out;
+  };
+}
+
+/**
+ * The top-level rule blocks of the skin stylesheet, so an export carries only the chosen skin.
+ * A small brace scanner: skins.css has no strings with braces, only comments and flat rules.
+ */
+export function skinBlocks(css: string, skin: Skin): string {
+  const plain = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < plain.length; i++) {
+    const c = plain[i];
+    if (c === '{') depth++;
+    else if (c === '}') {
+      depth--;
+      if (depth === 0) {
+        const block = plain.slice(start, i + 1).trim();
+        if (block.includes(`[data-skin="${skin}"]`)) out.push(block);
+        start = i + 1;
+      }
+    }
+  }
+  return out.join('\n');
+}
+
+const strip = (css: string) =>
+  css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * Stylesheet for the exported page: the real design-system tokens (both modes, chosen by data-mode
+ * on the html element) plus the rules of the chosen skin. Read from the package CSS itself.
+ */
 export const tokenStylesheet = (skin: Skin): string =>
-  `:root{${decl({ ...SHARED, ...PALETTES[skin].light })}}` +
-  `:root[data-theme="dark"]{${decl(PALETTES[skin].dark)}}` +
-  `:root[data-theme="light"]{${decl(PALETTES[skin].light)}}`;
+  `${strip(tokensCss)}\n${strip(skinBlocks(skinsCss, skin))}`;
+
+/** Attributes that put the design-system skin and mode on an element (canvas frame, builder root). */
+export const skinAttrs = (theme: Theme, skin: Skin) => ({
+  'data-skin': skin,
+  'data-mode': theme,
+});
 
 /** Element styles shared by the canvas and the export. Every value reads a token with a fallback. */
 export const ELEMENT_CSS = `
+.ap-page,.ab-app{--ap-panel:var(--ap-surface);--ap-line:var(--ap-border);--ap-fg:var(--ap-text);--ap-mute:var(--ap-text-muted);--ap-acc:var(--ap-accent);--ap-acc-solid:var(--ap-accent-solid);--ap-acc-fg:var(--ap-accent-text)}
 .ap-page{margin:0;min-height:100vh;background:var(--ap-bg,#fff);color:var(--ap-fg,#1f2328);font-family:var(--ap-font,system-ui,sans-serif);font-size:16px;line-height:1.5;position:relative}
 .ap-page *,.ap-page *::before,.ap-page *::after{box-sizing:border-box}
-.ap-abs{position:absolute}
+.ap-layers{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.ap-layers>*{grid-area:1/1}
+.ap-flow{align-self:start;min-width:0}
+.ap-free{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;padding-bottom:64px;min-width:0}
+.ap-abs{grid-area:1/1;justify-self:start;align-self:start}
 .ap-abs[data-sized]>*{width:100%;height:100%;box-sizing:border-box}
 .ap-box{display:block}
 .ap-stack{display:flex}
 .ap-grid{display:grid}
 .ap-text{margin:0}
 .ap-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--ap-radius-sm,6px);border:1px solid var(--ap-line,#d8dee4);background:var(--ap-panel,#f6f8fa);color:var(--ap-fg,#1f2328);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
-.ap-btn[data-variant="primary"]{background:var(--ap-acc,#0969da);border-color:var(--ap-acc,#0969da);color:var(--ap-acc-fg,#fff)}
+.ap-btn[data-variant="primary"]{background:var(--ap-acc-solid,#0969da);border-color:var(--ap-acc-solid,#0969da);color:var(--ap-acc-fg,#fff)}
 .ap-btn[data-variant="ghost"]{background:transparent;border-color:transparent}
 .ap-btn:hover{filter:brightness(1.08)}
 .ap-field{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ap-mute,#656d76)}

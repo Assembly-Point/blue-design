@@ -2,6 +2,8 @@
 @import "tailwindcss";
 @import "@blue-design/tokens/tokens.css";
 @import "@blue-design/ui/theme.css";
+@import "@blue-design/ui/effects.css";
+/* Every package whose components the palette can drop on a page: Tailwind only writes the classes it finds. */
 @source "../../../packages/ui/src";
 @source "../../../packages/data/src/Tree.tsx";
 @source "../../../packages/data/src/table-parts.tsx";
@@ -29,9 +31,22 @@
   --ab-acc: var(--ap-accent-solid);
   --ab-acc-fg: var(--ap-accent-text);
   --ab-danger: var(--ap-danger); /* drop-target error and invalid markers */
-  --ab-guide: #f0f; /* alignment guides: magenta so they never match a design colour */
+  --ab-guide: var(--ap-guide); /* alignment guides, defined in the tokens */
   --ab-handle-fill: var(--ap-white); /* resize handles stay white on every canvas colour */
 }
+@source "../../../packages/feedback/src";
+@source "../../../packages/audio/src";
+@source "../../../packages/tokens/src";
+@source "../../../packages/data/src";
+@source "../../../packages/adaptive/src";
+@source "../../../packages/automations/src";
+@source "../../../packages/charts/src";
+@source "../../../packages/shell/src";
+@source "../../../packages/systems/src";
+@source "../../../packages/three/src";
+@source "../../../packages/specs/src";
+@source "../../../packages/commands/src";
+@source "../../../packages/meta/src";
 
 /* Builder chrome. Every colour is an --ap-* token with a fallback, so it follows the page theme. */
 html,
@@ -56,17 +71,24 @@ select {
 .ab-app {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 44px auto minmax(0, 1fr) auto;
-  grid-template-areas: "bar" "banner" "body" "foot";
+  grid-template-rows: 44px auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "bar" "banner" "body" "dock" "foot";
   height: 100%;
   background: var(--ab-bg);
   color: var(--ab-fg);
   /* Dark canvas in both themes: text tokens must use their dark values here. */
-  --ap-text: #e8edf2;
-  --ap-text-muted: #98a3b0;
+  --ap-text: var(--ap-canvas-text);
+  --ap-text-muted: var(--ap-canvas-text-muted);
 }
 .ab-footer {
   grid-area: foot;
+}
+/* The tokens use light-dark(); only :root gets color-scheme from the package, so the builder root sets it too. */
+.ab-app[data-mode="light"] {
+  color-scheme: light;
+}
+.ab-app[data-mode="dark"] {
+  color-scheme: dark;
 }
 .ab-toolbar {
   grid-area: bar;
@@ -116,6 +138,10 @@ select {
 .ab-toolbar button[aria-pressed="true"] {
   background: var(--ab-acc);
   color: var(--ab-acc-fg);
+}
+/* A pressed button may bring its own icon colour (economy mode): keep it readable on the fill. */
+.ab-toolbar button[aria-pressed="true"] * {
+  color: inherit;
 }
 .ab-toolbar button:disabled {
   opacity: 0.4;
@@ -233,7 +259,7 @@ select {
 }
 .ab-items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   padding-bottom: 6px;
 }
@@ -487,7 +513,9 @@ select {
     0 0 0 1px var(--ab-line),
     0 12px 40px color-mix(in srgb, var(--ap-black) 25%, transparent);
   user-select: none;
-  overflow: hidden;
+  /* clip, not hidden: hidden makes the frame a scroll container, and scrolling it (scrollIntoView)
+     moved the blocks away from their overlays. */
+  overflow: clip;
 }
 .ab-frame .ap-btn,
 .ab-frame .ap-input,
@@ -500,7 +528,12 @@ select {
   display: grid;
   place-items: center;
   color: var(--ab-mute);
+  padding: 16px;
   pointer-events: none;
+}
+.ab-empty > * {
+  pointer-events: auto;
+  width: min(100%, 720px);
 }
 .ab-missing {
   padding: 8px;
@@ -670,28 +703,48 @@ kbd {
 }
 .ab-templates {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.ab-templates > li {
+  min-width: 0;
+}
 .ab-template {
+  position: relative;
   display: grid;
-  justify-items: start;
-  gap: 6px;
-  width: 100%;
-  padding: 16px;
-  font: inherit;
-  text-align: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
   color: var(--ab-fg);
   background: var(--ab-bg);
   border: 1px solid var(--ab-line);
   border-radius: var(--ap-radius, 10px);
+}
+.ab-template-pick {
+  min-width: 0;
+  padding: 0 4px 4px;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: none;
+  border: 0;
   cursor: pointer;
 }
+.ab-template-pick::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  border-radius: inherit;
+}
 .ab-template:hover,
-.ab-template:focus-visible {
+.ab-template:focus-within {
   border-color: var(--ab-acc);
 }
 .ab-template:active {
@@ -700,6 +753,22 @@ kbd {
 .ab-template span {
   color: var(--ab-mute);
   font-size: 13px;
+}
+/* The live miniature of a template page: drawn 1100px wide and scaled down by TemplateCards. */
+.ab-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--ap-radius, 10px) - 4px);
+  border: 1px solid var(--ab-line);
+}
+.ab-thumb-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
 }
 .ab-menu button:active:not(:disabled) {
   filter: brightness(0.85);
@@ -749,4 +818,144 @@ kbd {
 }
 .ab-selbar button:hover {
   background: color-mix(in srgb, var(--ap-white) 22%, transparent);
+}
+
+/* Compact bar (under 1024px): the secondary actions sit in one More menu, so the bar never scrolls sideways. */
+.ab-toolbar[data-compact] {
+  overflow: visible;
+  position: relative;
+  z-index: 30;
+}
+.ab-more-wrap {
+  position: relative;
+}
+.ab-more {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+  display: grid;
+  gap: 4px;
+  min-width: 230px;
+  max-width: calc(100vw - 16px);
+  padding: 8px;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ap-radius, 10px);
+  background: var(--ab-panel);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ap-black) 35%, transparent);
+}
+.ab-toolbar .ab-more button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+}
+.ab-toolbar .ab-more .ab-group-btns button {
+  justify-content: center;
+}
+.ab-more .ab-select {
+  min-height: 44px;
+}
+
+/* Phone layout: canvas first, a bottom bar opens palette, layers and properties as a sheet. */
+.ab-phonebar {
+  grid-area: dock;
+  position: relative;
+  z-index: 41;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ab-line);
+  background: var(--ab-panel);
+}
+.ab-phonebar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ab-phonebar button[aria-pressed="true"] {
+  background: var(--ab-acc);
+  color: var(--ab-acc-fg);
+}
+.ab-sheet-backdrop {
+  position: fixed;
+  inset: 0 0 52px 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  background: color-mix(in srgb, var(--ap-black) 40%, transparent);
+}
+.ab-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: min(70dvh, 560px);
+  border-top: 1px solid var(--ab-line);
+  border-radius: var(--ap-radius, 10px) var(--ap-radius, 10px) 0 0;
+  background: var(--ab-panel);
+}
+.ab-sheet .ab-panel {
+  flex: 1;
+  min-height: 0;
+}
+/* Room for the close button, so it never sits on the first field. */
+.ab-sheet .ab-panel-head {
+  min-height: 52px;
+  padding-right: 56px;
+}
+.ab-sheet-close {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  z-index: 2;
+}
+.ab-app[data-phone] .ab-body {
+  overflow: hidden;
+}
+
+/* The live picture of a palette entry, beside the entry it belongs to. */
+.ab-preview {
+  position: fixed;
+  z-index: 80;
+  overflow: hidden;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ap-radius, 10px);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ap-black) 35%, transparent);
+  pointer-events: none;
+}
+.ab-preview-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  padding: 12px;
+}
+
+/* Touch: every control is at least 44px. */
+@media (pointer: coarse) {
+  .ab-toolbar button,
+  .ab-select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .ab-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .ab-item,
+  .ab-group summary {
+    min-height: 44px;
+  }
+  .ab-zoombar button {
+    min-width: 44px;
+    height: 44px;
+  }
+  .ab-selbar button {
+    width: 32px;
+    height: 32px;
+  }
 }
