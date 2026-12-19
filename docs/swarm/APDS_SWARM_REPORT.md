@@ -2,6 +2,36 @@
 
 Newest iteration first. State and agent roster: [APDS_SWARM_STATE.md](APDS_SWARM_STATE.md).
 
+## Iteration 3 (2026-12-19)
+
+### Executive summary
+
+Three changes landed directly on `main` under Alex's standing rule, each checked and live: the site loads each page on demand (first-load JS 650 KB to 420 KB gzip, budget lowered to hold it), VolumeIcon no longer pulls the 192 KB icon set (34 KB gzip less per app), and heatmaps gained a log scale and a colour legend (dashboard parity).
+
+### Implemented improvements
+
+| Commit | What |
+| --- | --- |
+| a5295ce | `VvdGlyph` (exported) draws a glyph from its elements; VolumeIcon uses a four-glyph subset checked against vvd-icons.json by a test |
+| d765dff | router.tsx: every page except the landing via `lazyRouteComponent`; `firstLoadJsGzip` budget 682000 to 452000 |
+| 1a56242 | `normaliseGrid(grid, 'log')`, Heatmap `scale` prop and legend (0 to peak, "(log scale)") |
+| 3c607d0 | (iteration 2, landed now) script motion follows the in-app reduce-motion setting |
+
+### Quality measures
+
+- First-load JS: 650 KB to 421 KB gzip (`node scripts/check-bundle.mjs` after a build). An app importing only VolumeIcon: 189 KB to 2.1 KB raw.
+- New tests: volume glyph parity 2, heatmap 6. Full suite 2219 passed before the reduce-motion push.
+
+### Decisions
+
+- X1 (system-client imported worker): already fixed on main by another thread (`@blue-design/system-schemas`).
+- P2 was narrower than reported: tree-shaking already drops the icon JSON for apps that do not use VvdIcon or VolumeIcon (measured: Button alone is 26 KB).
+- V1 held back: skins set `--ap-border-width` (Soft studio 0px), so applying it to fields would remove field edges and undo the 3:1 fix (PR 249). Options are in handoffs/OPEN.md.
+
+### Next iteration
+
+Scatter chart (dashboard parity), then a second cut of the 420 KB entry (Layout imports).
+
 ## Iteration 2 (2026-12-19)
 
 ### Executive summary

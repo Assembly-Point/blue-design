@@ -58,6 +58,8 @@ Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps w
 
 - None from this swarm. Pre-existing open items stay in handoffs/OPEN.md.
 
+- Iteration 3 (2026-12-19): route split (first-load 650 to 420 KB), VolumeIcon subset, heatmap log scale and legend; V1 held back (see report).
+
 ## Lessons
 
 - Scripts run on Windows runners: use `fileURLToPath` (not `URL.pathname`) and compare paths with `/` (`relative().split('\\').join('/')`). Both broke check-theme-classes in CI only.
@@ -65,8 +67,6 @@ Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps w
 
 ## Next tasks (top of the backlog in the report)
 
-1. P3 split the site entry (one 635 KB gzip chunk) by route, then lower the budget.
-2. P2 VvdIcon 192 KB JSON out of the ui barrel.
-3. V1 skins reach controls (border width, shadow tokens), with screenshots in two skins.
-4. X1 system-client imports from worker: move the schema to core.
-5. C4 heatmap ramps with log scale and a legend (dashboard parity).
+1. C5 scatter chart (linear, log and time axes; dashboard parity).
+2. P4 second cut of the 420 KB entry: what Layout pulls in.
+3. V1 decision per skin (handoffs/OPEN.md), then control borders follow the skin.
