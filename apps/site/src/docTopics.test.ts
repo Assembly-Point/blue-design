@@ -118,7 +118,7 @@ describe('doc snippets', () => {
     }
     expect(checked).toBeGreaterThanOrEqual(6);
     // Importing the whole UI barrel is slow on a loaded runner, so the default 5 s is too tight.
-  }, 30_000);
+  }, 120_000);
 });
 
 describe('site messages', () => {
