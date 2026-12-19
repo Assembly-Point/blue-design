@@ -2,6 +2,8 @@
 
 - Phone: a data table with many filters folds them behind one Filters button, so the rows stay near the top; active filters stay visible as chips.
   fr: Téléphone : une table avec beaucoup de filtres les replie derrière un seul bouton Filtres, pour que les lignes restent près du haut; les filtres actifs restent visibles sous forme de jetons.
+- New segmented control for picking one option among a few (a chart period, a unit); the welcome screen now shows both languages side by side.
+  fr: Nouveau sélecteur segmenté pour choisir une option parmi quelques-unes (une période de graphique, une unité); l’écran d’accueil affiche maintenant les deux langues côte à côte.
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
 - Menus, switches and notices: arrow keys now move focus through a menu and Escape returns you to its button, switches keep working when an app adds its own click handler, error snackbars are read out at once, and table filter chips are easier to hit.
