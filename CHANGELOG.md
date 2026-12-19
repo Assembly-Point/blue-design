@@ -1,7 +1,5 @@
 # Changelog
 
-- Forms: a new file picker, with its label, description and error line, and the names of the chosen files read out to screen readers.
-  fr: Formulaires : nouveau sélecteur de fichiers, avec son étiquette, sa description et son message d’erreur, et les noms des fichiers choisis sont annoncés aux lecteurs d’écran.
 - Accordion and Chip: collapsible sections that open one at a time or several, and tags you switch on or remove (Delete removes a focused tag).
   fr: Accordéon et puces : des sections repliables qui s’ouvrent une à la fois ou plusieurs, et des étiquettes à activer ou à retirer (Suppr retire l’étiquette sélectionnée).
 - Accessibility: toasts and the undo bar are read once, without their buttons, and stay on screen while you tab between Undo and Close.
