@@ -13,7 +13,7 @@ Alex's APDS swarm mission (2026-12-19): audit with 10 agents, then implement the
 
 ## Decisions
 
-- --ap-danger-solid is a color-mix of the skin's --ap-danger (93% light, 82% dark, with black) instead of fixed hex, so every skin keeps its own red. Measured white-on-fill: lowest 4.79 (arctic dark), default 6.26 light / 5.40 dark (was 3.35 dark).
+- #249 (other swarm) landed a hex --ap-danger-solid and --ap-on-danger first. Merge kept theirs for the default skin (its contrast test reads hex) and adds a color-mix of the skin's own --ap-danger (93% light, 82% dark) in the five skins that override --ap-danger, so they keep their own red. Measured white-on-fill across all 20 skin x mode pairs: lowest 4.73 (rose dark).
 - Focus colour per skin measured against --ap-bg: lowest 3.5:1 (arctic light), all pass 1.4.11.
 - Field border contrast (1.4.11, --ap-border is 1.4:1) left for a separate PR: it changes every form's look and needs screenshots per skin.
 

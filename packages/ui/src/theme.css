@@ -42,6 +42,8 @@
   --color-warn: var(--ap-warn);
   --color-bad: var(--ap-danger);
   --color-bad-solid: var(--ap-danger-solid);
+  --color-on-bad: var(--ap-on-danger);
+  --color-field: var(--ap-border-input);
   --radius-blue-design: var(--ap-radius-md);
   --radius-blue-design-sm: var(--ap-radius-sm);
   --font-sans: var(--ap-font);

@@ -118,6 +118,11 @@
   --ap-ok: light-dark(#4f7a3c, #a3be8c);
   --ap-warn: light-dark(#8a5f16, #ebcb8b);
   --ap-danger: light-dark(#bf616a, #d27f87);
+  /* White text needs 4.5:1 on this skin's own red, so the solid fill is derived from it. */
+  --ap-danger-solid: light-dark(
+    color-mix(in oklab, var(--ap-danger) 93%, black),
+    color-mix(in oklab, var(--ap-danger) 82%, black)
+  );
   --ap-info: light-dark(#5e81ac, #81a1c1);
 }
 
@@ -142,6 +147,11 @@
   --ap-ok: light-dark(#6d7d00, #859900);
   --ap-warn: light-dark(#8a6400, #b58900);
   --ap-danger: light-dark(#dc322f, #e0605d);
+  /* White text needs 4.5:1 on this skin's own red, so the solid fill is derived from it. */
+  --ap-danger-solid: light-dark(
+    color-mix(in oklab, var(--ap-danger) 93%, black),
+    color-mix(in oklab, var(--ap-danger) 82%, black)
+  );
   --ap-info: light-dark(#1f6fa8, #268bd2);
 }
 
@@ -165,6 +175,11 @@
   --ap-ok: light-dark(#17703a, #50fa7b);
   --ap-warn: light-dark(#8a5a00, #ffb86c);
   --ap-danger: light-dark(#c62828, #ff5555);
+  /* White text needs 4.5:1 on this skin's own red, so the solid fill is derived from it. */
+  --ap-danger-solid: light-dark(
+    color-mix(in oklab, var(--ap-danger) 93%, black),
+    color-mix(in oklab, var(--ap-danger) 82%, black)
+  );
   --ap-info: light-dark(#0b7fa0, #8be9fd);
 }
 
@@ -189,6 +204,11 @@
   --ap-ok: light-dark(#286983, #9ccfd8);
   --ap-warn: light-dark(#9a6418, #f6c177);
   --ap-danger: light-dark(#b4637a, #eb6f92);
+  /* White text needs 4.5:1 on this skin's own red, so the solid fill is derived from it. */
+  --ap-danger-solid: light-dark(
+    color-mix(in oklab, var(--ap-danger) 93%, black),
+    color-mix(in oklab, var(--ap-danger) 82%, black)
+  );
   --ap-info: light-dark(#286983, #9ccfd8);
 }
 
@@ -213,5 +233,10 @@
   --ap-ok: light-dark(#79740e, #b8bb26);
   --ap-warn: light-dark(#9a6212, #fabd2f);
   --ap-danger: light-dark(#9d0006, #fb4934);
+  /* White text needs 4.5:1 on this skin's own red, so the solid fill is derived from it. */
+  --ap-danger-solid: light-dark(
+    color-mix(in oklab, var(--ap-danger) 93%, black),
+    color-mix(in oklab, var(--ap-danger) 82%, black)
+  );
   --ap-info: light-dark(#076678, #83a598);
 }
