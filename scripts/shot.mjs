@@ -18,7 +18,11 @@ if (!url || !out) {
   process.exit(1);
 }
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-const browser = await chromium.launch();
+// PW_CHROMIUM points at a browser binary when the Playwright download does not match the installed
+// package (a cloud session ships one Chromium under /opt/pw-browsers); unset uses Playwright's own.
+const browser = await chromium.launch({
+  executablePath: process.env.PW_CHROMIUM || undefined,
+});
 const ctx = await browser.newContext({
   viewport: { width: Number(opt('w', 1280)), height: Number(opt('h', 800)) },
   colorScheme: args.includes('--dark') ? 'dark' : 'light',
