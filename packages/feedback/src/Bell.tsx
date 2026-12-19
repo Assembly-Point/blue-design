@@ -13,7 +13,6 @@
  * (fr or en). Empty and no-result states have their own copy, and the list stays usable on phones.
  */
 
-import { type Placement, placeBeside } from '@blue-design/ui';
 import {
   Bell as BellIcon,
   CheckCheck,
