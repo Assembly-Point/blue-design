@@ -16,7 +16,7 @@
  * picks, Escape closes and on a second press restores the picked label, Tab leaves without
  * picking. Leaving the field puts back the label of the current value, so the text never shows a
  * half-typed value that was not chosen. The list is fixed-positioned from the input's rectangle
- * (placeFloating), so a scrolling panel does not clip it and it stays inside an open modal.
+ * (placeFloating) and shown in the top layer (useTopLayer), so no panel clips or shifts it.
  */
 import {
   type KeyboardEvent,
@@ -32,6 +32,8 @@ import {
 import { cn } from './cn';
 import { edgeIndex, stepIndex } from './menuKeys';
 import { type FloatingPosition, placeFloating } from './placement';
+import { useLayer } from './useLayer';
+import { useTopLayer } from './useTopLayer';
 
 /** One choice in a Combobox. */
 export interface ComboboxOption {
@@ -140,6 +142,9 @@ export function Combobox({
     setActive(index);
   };
 
+  // The first Escape belongs to the list, not to the Dialog or Popover the field sits in.
+  useLayer({ open, parts: [box, list], onEscape: close });
+
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     switch (e.key) {
       case 'ArrowDown':
@@ -169,12 +174,8 @@ export function Combobox({
         return;
       }
       case 'Escape':
-        if (open) {
-          e.preventDefault();
-          // Keep an enclosing Dialog open: the first Escape belongs to the list.
-          e.stopPropagation();
-          close();
-        } else if (typing) {
+        // While the list is open its layer takes Escape first (useLayer below).
+        if (typing) {
           e.preventDefault();
           e.stopPropagation();
           revert();
@@ -202,6 +203,8 @@ export function Combobox({
     close();
     revert();
   };
+
+  useTopLayer(list, open);
 
   // Place the list under (or over) the input; re-place on scroll and resize while open.
   // biome-ignore lint/correctness/useExhaustiveDependencies: the list height changes with the number of matches, so re-place then
@@ -307,7 +310,7 @@ export function Combobox({
         }
         // A press inside the list must not blur the input first, or the list closes before the click.
         onMouseDown={(e) => e.preventDefault()}
-        className="z-50 max-h-64 overflow-y-auto rounded-blue-design-sm border border-line bg-bg p-1 shadow-lg"
+        className="z-50 max-h-64 overflow-y-auto rounded-blue-design-sm border border-line bg-bg p-1 text-fg shadow-lg"
       >
         {shown.map((o, i) => (
           // biome-ignore lint/a11y/useKeyWithClickEvents: keys stay on the input (aria-activedescendant), which picks with Enter

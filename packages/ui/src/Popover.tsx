@@ -15,7 +15,8 @@
  * modal <dialog> that holds the trigger, because a modal makes the rest of the page inert), placed
  * from the trigger's screen rectangle and re-placed on scroll and resize. Focus moves into it on
  * open. Escape closes it, stops there (an enclosing Dialog stays open) and returns focus to the
- * trigger. A press outside closes it without taking focus back.
+ * trigger. A press outside closes it without taking focus back. A popover may hold another one:
+ * Escape then closes the inner one first, and a press in the inner one keeps the outer one open.
  */
 import {
   type ReactElement,
@@ -30,6 +31,8 @@ import {
 import { createPortal } from 'react-dom';
 import { cn } from './cn';
 import { type FloatingPosition, placeFloating } from './placement';
+import { useLayer } from './useLayer';
+import { useTopLayer } from './useTopLayer';
 
 export type PopoverPlacement = 'bottom-start' | 'bottom' | 'top-start' | 'top';
 
@@ -99,6 +102,8 @@ export function Popover({
     );
   }, [placement]);
 
+  useTopLayer(panel, open);
+
   useLayoutEffect(() => {
     if (open) measure();
     else setPos(null);
@@ -124,27 +129,15 @@ export function Popover({
     (p?.querySelector<HTMLElement>(FOCUSABLE) ?? p)?.focus();
   }, [open, placed]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      // Captured and stopped so Escape closes the popover and not the dialog it sits in.
-      e.stopPropagation();
-      e.preventDefault();
+  useLayer({
+    open,
+    parts: [anchor, panel],
+    onEscape: () => {
       setOpen(false);
       (anchor.current?.firstElementChild as HTMLElement | null)?.focus();
-    };
-    const onDown = (e: PointerEvent) => {
-      const t = e.target as Node;
-      if (!anchor.current?.contains(t) && !panel.current?.contains(t)) setOpen(false);
-    };
-    document.addEventListener('keydown', onKey, true);
-    document.addEventListener('pointerdown', onDown, true);
-    return () => {
-      document.removeEventListener('keydown', onKey, true);
-      document.removeEventListener('pointerdown', onDown, true);
-    };
-  }, [open, setOpen]);
+    },
+    onOutside: () => setOpen(false),
+  });
 
   const host = (anchor.current?.closest('dialog[open]') as HTMLElement | null) ?? document.body;
 
