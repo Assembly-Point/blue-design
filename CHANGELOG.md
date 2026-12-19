@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- The style list in Settings can be limited to the styles an app ships, and it disappears when only one is left.
+  fr: La liste des styles dans les réglages peut se limiter aux styles qu’une application offre, et elle disparaît quand il n’en reste qu’un.
+
 - Buttons keep their size while pressed in apps that only use the Blue Design theme, and the installable packages now include every style file.
   fr: Les boutons gardent leur taille pendant qu’on appuie dans les applications qui n’utilisent que le thème de Blue Design, et les paquets installables contiennent maintenant tous les fichiers de style.
 

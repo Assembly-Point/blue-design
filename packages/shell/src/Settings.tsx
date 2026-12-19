@@ -13,7 +13,7 @@
  */
 import { BatteryLeaf, PerformanceSettings } from '@blue-design/adaptive';
 import type { Locale } from '@blue-design/i18n/core';
-import { ThemePicker } from '@blue-design/tokens';
+import { type Skin, ThemePicker } from '@blue-design/tokens';
 import {
   Bug,
   Database,
@@ -85,6 +85,8 @@ export interface SettingsProps {
   lang: Locale;
   onLang: (l: Locale) => void;
   about: AboutProps;
+  /** Skins the style list offers; a single skin hides the list. Default: all. */
+  skins?: readonly Skin[];
   shortcuts?: { action: string; keys: string }[];
   exportSources?: readonly DataSource[];
   wipe?: WipeTargets;
@@ -191,7 +193,7 @@ function Section({ id, p }: { id: SectionId; p: SettingsProps }) {
     case 'security':
       return null;
     case 'appearance':
-      return <ThemePicker variant="list" locale={p.lang} />;
+      return <ThemePicker variant="list" locale={p.lang} skins={p.skins} />;
     case 'performance':
       return <PerformanceSettings />;
     case 'language':

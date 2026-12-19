@@ -181,14 +181,21 @@ function Swatch({ skin }: { skin: Skin }) {
 export function ThemePicker({
   variant = 'chips',
   locale,
+  skins = SKINS,
 }: {
   variant?: PickerVariant;
   locale?: Locale;
+  /**
+   * Skins offered in the style list. An app that ships a single brand look
+   * (Assembly Point) passes just that skin; one skin hides the list entirely
+   * because there is nothing to choose.
+   */
+  skins?: readonly Skin[];
 }) {
   const theme = useTheme();
   const { units, setUnits } = useUnits();
   const tr = useTokensT(locale);
-  const skinOptions: Opt<Skin>[] = SKINS.map((s) => ({
+  const skinOptions: Opt<Skin>[] = skins.map((s) => ({
     value: s,
     label: tr(SKIN_KEY[s]),
     icon: variant === 'chips' ? <PaletteIcon /> : undefined,
@@ -224,7 +231,7 @@ export function ThemePicker({
         aria-label={tr('Tokens.Theme.Skin.Label')}
         className="m-0 min-w-0 border-0 p-0 grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2"
       >
-        {SKINS.map((s) => (
+        {skins.map((s) => (
           <button
             key={s}
             type="button"
@@ -246,7 +253,7 @@ export function ThemePicker({
       aria-label={tr('Tokens.Theme.Title')}
       className="flex flex-col gap-4 rounded-[var(--ap-radius-lg)] border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-surface-fill)] p-4 text-[var(--ap-text)] shadow-[var(--ap-shadow-md)] backdrop-blur-[var(--ap-blur)]"
     >
-      {row(tr('Tokens.Theme.Skin.Label'), <PaletteIcon />, skinBody)}
+      {skins.length > 1 && row(tr('Tokens.Theme.Skin.Label'), <PaletteIcon />, skinBody)}
       {row(
         tr('Tokens.Theme.Mode.Label'),
         <SunIcon />,
