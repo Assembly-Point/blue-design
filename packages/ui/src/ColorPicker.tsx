@@ -228,7 +228,7 @@ export function ColorPicker({
             onKeyDown={onAreaKey}
             className="relative h-36 w-full cursor-crosshair touch-none rounded-blue-design-sm border border-line"
             style={{
-              background: `linear-gradient(to top, rgb(0 0 0), transparent), linear-gradient(to right, rgb(255 255 255), hsl(${hue}, 100%, 50%))`,
+              background: `linear-gradient(to top, var(--ap-black), transparent), linear-gradient(to right, var(--ap-white), hsl(${hue}, 100%, 50%))`,
             }}
           >
             <span

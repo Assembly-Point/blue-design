@@ -89,7 +89,7 @@ body {
 
 /* Popup backdrop: blur and darkness come from two variables the user can change (see backdrop.tsx). */
 .blue-design-dialog::backdrop {
-  background: rgb(0 0 0 / var(--ap-backdrop-dim));
+  background: color-mix(in srgb, var(--ap-black) calc(var(--ap-backdrop-dim) * 100%), transparent);
   backdrop-filter: blur(var(--ap-backdrop-blur-user, var(--ap-backdrop-blur)));
   -webkit-backdrop-filter: blur(var(--ap-backdrop-blur-user, var(--ap-backdrop-blur)));
 }

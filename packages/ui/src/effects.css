@@ -6,10 +6,19 @@
 }
 
 :root {
-  --ap-pearl-edge: light-dark(#fff, rgba(255, 255, 255, 0.25));
+  /* Base inks (--ap-white, --ap-pearl-*) live in tokens.css. Alpha is applied with color-mix. */
+  --ap-pearl-edge: light-dark(
+    var(--ap-white),
+    color-mix(in srgb, var(--ap-white) 25%, transparent)
+  );
   /* The rim is a highlight on light buttons; at full strength on dark it reads as a broken border. */
-  --ap-rim: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.22));
-  --ap-pearl-stops: #ff9ad5, #ffd29a, #fff59a, #9affc8, #9ad5ff, #c59aff, #ff9ad5;
+  --ap-rim: light-dark(
+    color-mix(in srgb, var(--ap-white) 85%, transparent),
+    color-mix(in srgb, var(--ap-white) 22%, transparent)
+  );
+  --ap-pearl-stops:
+    var(--ap-pearl-pink), var(--ap-pearl-peach), var(--ap-pearl-butter), var(--ap-pearl-mint),
+    var(--ap-pearl-sky), var(--ap-pearl-lilac), var(--ap-pearl-pink);
   --ap-pearl: conic-gradient(from var(--ap-outline-angle), var(--ap-pearl-stops));
 }
 
@@ -39,10 +48,10 @@
     color-mix(in srgb, var(--ap-ripple-color, currentColor) 28%, transparent)
   );
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.55),
+    0 0 0 1px color-mix(in srgb, var(--ap-white) 55%, transparent),
     0 0 14px var(--ap-ripple-color, currentColor),
     inset 0 0 14px var(--ap-ripple-color, currentColor),
-    inset 0 0 0 1px rgb(255 255 255 / 0.45);
+    inset 0 0 0 1px color-mix(in srgb, var(--ap-white) 45%, transparent);
 }
 
 /* Sparkle: a four-point star */
@@ -51,9 +60,9 @@
   width: 10px;
   height: 10px;
   pointer-events: none;
-  background: linear-gradient(135deg, #fff, #ffd6f2);
+  background: linear-gradient(135deg, var(--ap-white), var(--ap-pearl-blush));
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  filter: drop-shadow(0 0 3px #ff9ad5);
+  filter: drop-shadow(0 0 3px var(--ap-pearl-pink));
 }
 
 /* Outline: one canvas drawn by Outline.tsx (turning pearl ring, voice ripples, sparkles) */
@@ -76,20 +85,20 @@
 .blue-design-pearl {
   position: relative;
   /* Dark mode keeps the same tints, deep instead of white, so a pearl button never glares. */
-  color: light-dark(#2a2540, #f1ecff);
+  color: var(--ap-pearl-ink);
   background: linear-gradient(
     120deg,
-    light-dark(#fdfbff, #2f2a44),
-    light-dark(#e9e4f5, #3a3157) 28%,
-    light-dark(#fbe9f2, #4a2f49) 52%,
-    light-dark(#e3f1fb, #253c55) 76%,
-    light-dark(#fdfbff, #2f2a44)
+    var(--ap-pearl-paper-1),
+    var(--ap-pearl-paper-2) 28%,
+    var(--ap-pearl-paper-3) 52%,
+    var(--ap-pearl-paper-4) 76%,
+    var(--ap-pearl-paper-1)
   );
   background-size: 220% 100%;
   box-shadow:
     inset 0 1px 0 var(--ap-pearl-edge),
-    inset 0 -1px 0 rgba(120, 100, 170, 0.18),
-    0 1px 8px rgba(197, 154, 255, 0.35);
+    inset 0 -1px 0 color-mix(in srgb, var(--ap-pearl-shade) 18%, transparent),
+    0 1px 8px color-mix(in srgb, var(--ap-pearl-lilac) 35%, transparent);
   transition:
     background-position 700ms var(--ap-ease),
     box-shadow var(--ap-dur);
@@ -98,8 +107,8 @@
   background-position: 100% 0;
   box-shadow:
     inset 0 1px 0 var(--ap-pearl-edge),
-    inset 0 -1px 0 rgba(120, 100, 170, 0.18),
-    0 2px 14px rgba(255, 154, 213, 0.5);
+    inset 0 -1px 0 color-mix(in srgb, var(--ap-pearl-shade) 18%, transparent),
+    0 2px 14px color-mix(in srgb, var(--ap-pearl-pink) 50%, transparent);
 }
 
 /* Surfaces (panels, popups, menus) are solid by default. The glass skin turns them into liquid glass:
@@ -122,15 +131,15 @@
   --ap-glass-alpha: 35%;
   color: var(--ap-text);
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 40%),
+    linear-gradient(160deg, color-mix(in srgb, var(--ap-white) 16%, transparent), transparent 40%),
     color-mix(in srgb, var(--ap-surface) var(--ap-glass-alpha), transparent);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid color-mix(in srgb, var(--ap-white) 28%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    0 12px 32px rgba(10, 8, 30, 0.25);
+    inset 0 1px 0 color-mix(in srgb, var(--ap-white) 45%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--ap-white) 10%, transparent),
+    0 12px 32px color-mix(in srgb, var(--ap-shadow-ink) 25%, transparent);
 }
 /* Popups (dialogs, menus) stay more opaque so text is always readable. */
 [data-skin="glass"] .blue-design-glass-surface {
@@ -143,7 +152,7 @@
   pointer-events: none;
   background: radial-gradient(
     220px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.4),
+    color-mix(in srgb, var(--ap-white) 40%, transparent),
     transparent 70%
   );
   transition: opacity var(--ap-dur);
@@ -153,8 +162,14 @@
 .blue-design-shimmer {
   color: transparent;
   background:
-    linear-gradient(100deg, var(--ap-text) 38%, #ff9ad5 46%, #9ad5ff 54%, var(--ap-text) 62%) 100% 0
-    / 300% 100%;
+    linear-gradient(
+      100deg,
+      var(--ap-text) 38%,
+      var(--ap-pearl-pink) 46%,
+      var(--ap-pearl-sky) 54%,
+      var(--ap-text) 62%
+    )
+    100% 0 / 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   animation: blue-design-shimmer 3.6s ease-in-out infinite;
@@ -181,9 +196,9 @@ textarea.blue-design-field:focus-visible {
   outline-offset: 2px;
   box-shadow:
     0 0 0 2px var(--ap-bg),
-    0 0 0 4px #c59aff,
-    0 0 12px 3px rgba(255, 154, 213, 0.55),
-    0 0 22px 6px rgba(154, 213, 255, 0.35);
+    0 0 0 4px var(--ap-pearl-lilac),
+    0 0 12px 3px color-mix(in srgb, var(--ap-pearl-pink) 55%, transparent),
+    0 0 22px 6px color-mix(in srgb, var(--ap-pearl-sky) 35%, transparent);
 }
 /* Economy mode removes every box-shadow, and with it the halo of a field: draw the accent outline on the field box instead, so keyboard focus stays visible. */
 :root[data-perf-shadows="off"] .blue-design-field:focus-within:has(:focus-visible),
@@ -220,11 +235,21 @@ textarea.blue-design-field:focus-visible {
   inset: 0;
   border-radius: inherit;
   background:
-    radial-gradient(circle at 32% 26%, #fff 0, rgba(255, 255, 255, 0.55) 14%, transparent 38%),
-    radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.35), transparent 45%), var(--ap-pearl);
+    radial-gradient(
+      circle at 32% 26%,
+      var(--ap-white) 0,
+      color-mix(in srgb, var(--ap-white) 55%, transparent) 14%,
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 70% 80%,
+      color-mix(in srgb, var(--ap-white) 35%, transparent),
+      transparent 45%
+    ),
+    var(--ap-pearl);
   box-shadow:
-    inset 0 -8px 18px rgba(80, 60, 140, 0.28),
-    inset 0 2px 6px rgba(255, 255, 255, 0.7);
+    inset 0 -8px 18px color-mix(in srgb, var(--ap-pearl-depth) 28%, transparent),
+    inset 0 2px 6px color-mix(in srgb, var(--ap-white) 70%, transparent);
   filter: saturate(0.45) brightness(0.92);
   opacity: 0.7;
   transform: scale(calc(1 + var(--lvl) * 0.16));
@@ -261,15 +286,18 @@ button.relative:not(.blue-design-bare)::after {
   background: linear-gradient(
     145deg,
     var(--ap-rim),
-    rgba(255, 255, 255, 0.12) 38%,
-    rgba(255, 255, 255, 0) 62%,
-    light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.08))
+    color-mix(in srgb, var(--ap-white) 12%, transparent) 38%,
+    transparent 62%,
+    light-dark(
+      color-mix(in srgb, var(--ap-white) 30%, transparent),
+      color-mix(in srgb, var(--ap-white) 8%, transparent)
+    )
   );
   -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
+    linear-gradient(var(--ap-black) 0 0) content-box,
+    linear-gradient(var(--ap-black) 0 0);
   -webkit-mask-composite: xor;
   mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
+    linear-gradient(var(--ap-black) 0 0) content-box exclude,
+    linear-gradient(var(--ap-black) 0 0);
 }
