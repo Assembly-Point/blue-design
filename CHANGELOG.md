@@ -1,5 +1,7 @@
 # Changelog
 
+- Phone bar: the More button is marked as current when the page you are on sits behind it, buttons keep their 56px height next to an app's own 44px rule, and apps can import the bar alone from `@blue-design/shell/nav`.
+  fr: Barre du téléphone : le bouton Plus est marqué comme courant quand la page affichée s’y trouve, les boutons gardent leurs 56 px à côté de la règle de 44 px d’une application, et les applications peuvent importer la barre seule depuis `@blue-design/shell/nav`.
 - Four new skins match the apps: Folding, Storage, Blue List and Hexalt, in light and dark.
   fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
