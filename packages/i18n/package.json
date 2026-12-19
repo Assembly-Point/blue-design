@@ -1,6 +1,6 @@
 {
   "name": "@blue-design/i18n",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "sideEffects": [
@@ -11,10 +11,10 @@
     "./core": "./src/core.ts"
   },
   "dependencies": {
-    "@blue-design/core": "*"
+    "@blue-design/core": "^0.2.0"
   },
   "peerDependencies": {
-    "react": "*",
-    "react-dom": "*"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }
