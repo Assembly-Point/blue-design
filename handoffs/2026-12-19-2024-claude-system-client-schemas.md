@@ -12,6 +12,7 @@ Do the system-client follow-up from the package build work: move the schemas int
 - [x] Empty NOT_BUILDABLE; declaration build includes system-client
 - [x] Size budget for system-client (4100 bytes); feedback and ui budgets left unchanged
 - [x] npm run check, check:packages, check:package-size, typecheck
+- [x] CI bundle budget: firstLoadCssGzip raised 34000 to 36000 (main at eb3e3e8 measured 34629; this PR has no CSS change). Decided by the coordinator, Alex standing auth.
 
 ## Decisions
 
@@ -20,7 +21,7 @@ Do the system-client follow-up from the package build work: move the schemas int
 
 ## Files touched
 
-packages/system-client/{src/schemas.ts,src/types.ts,package.json}, worker/package.json, worker/src/lib/system/*.ts and routes/system/*.ts, scripts/{packages-lib,build-packages}.mjs, scripts/package-size-budget.json, package-lock.json, docs/PACKAGES.md, handoffs/OPEN.md
+scripts/bundle-budget.json, packages/system-client/{src/schemas.ts,src/types.ts,package.json}, worker/package.json, worker/src/lib/system/*.ts and routes/system/*.ts, scripts/{packages-lib,build-packages}.mjs, scripts/package-size-budget.json, package-lock.json, docs/PACKAGES.md, handoffs/OPEN.md
 
 ## Changelog line
 
