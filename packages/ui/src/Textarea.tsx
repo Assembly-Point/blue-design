@@ -70,7 +70,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
           // blue-design-bare: only the pearl halo of .blue-design-field draws the focus, not the global accent outline on top of it.
           'blue-design-bare blue-design-field min-h-[5rem] w-full resize-y rounded-blue-design-sm border bg-bg px-2.5 py-1.5 text-sm text-fg outline-none transition-colors placeholder:text-mute disabled:opacity-50',
           'focus:border-acc focus:bg-acc/5',
-          error ? 'border-bad' : 'border-line hover:enabled:border-mute',
+          error ? 'border-bad' : 'border-field hover:enabled:border-mute',
         )}
         {...rest}
       />
