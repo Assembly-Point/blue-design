@@ -11,7 +11,7 @@
  * Worth knowing: it is a forwardRef component, like Input. Resizing is left to the browser's
  * grip, and the field only changes border and background colour on hover and focus.
  */
-import { forwardRef, type TextareaHTMLAttributes, useId } from 'react';
+import { forwardRef, type TextareaHTMLAttributes, useId, useState } from 'react';
 import { cn } from './cn';
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -23,13 +23,27 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  { label, error, showCount = false, maxLength, rows = 4, className, id, value, ...rest },
+  {
+    label,
+    error,
+    showCount = false,
+    maxLength,
+    rows = 4,
+    className,
+    id,
+    value,
+    defaultValue,
+    onChange,
+    ...rest
+  },
   ref,
 ) {
   const auto = useId();
   const fieldId = id ?? auto;
   const errId = `${fieldId}-err`;
-  const length = typeof value === 'string' ? value.length : 0;
+  // Uncontrolled fields have no value prop, so the counter follows the typed text itself.
+  const [typed, setTyped] = useState(() => String(defaultValue ?? ''));
+  const length = typeof value === 'string' ? value.length : typed.length;
   const atLimit = maxLength !== undefined && length >= maxLength;
 
   return (
@@ -43,6 +57,11 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
         rows={rows}
         maxLength={maxLength}
         value={value}
+        defaultValue={value === undefined ? defaultValue : undefined}
+        onChange={(event) => {
+          setTyped(event.currentTarget.value);
+          onChange?.(event);
+        }}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errId : undefined}
         className={cn(
