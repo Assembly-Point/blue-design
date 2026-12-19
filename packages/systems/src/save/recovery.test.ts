@@ -5,13 +5,13 @@ import {
   createCrashGuard,
   createRecentFiles,
   createRestorePoints,
-  type KeyValueStore,
+  type RecoveryStore,
 } from './recovery';
 
 /** An in-memory store that can be told to refuse writes above a size, like a full localStorage. */
 function memoryStore(
   limit = Number.POSITIVE_INFINITY,
-): KeyValueStore & { data: Map<string, string> } {
+): RecoveryStore & { data: Map<string, string> } {
   const data = new Map<string, string>();
   return {
     data,

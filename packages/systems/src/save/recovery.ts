@@ -16,10 +16,12 @@
  * Gotcha: every function takes an injected key-value store (the shared storage adapter in apps),
  * never localStorage directly, so "export my data" and "delete my data" cover these keys.
  */
+import type { KeyValueStore } from './adapters';
 
-export type KeyValueStore = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+/** The adapters' KeyValueStore plus removeItem, which clearing the recent files needs. */
+export type RecoveryStore = KeyValueStore & { removeItem(key: string): void };
 
-function readJson<T>(store: KeyValueStore, key: string, fallback: T): T {
+function readJson<T>(store: RecoveryStore, key: string, fallback: T): T {
   try {
     const raw = store.getItem(key);
     return raw === null ? fallback : (JSON.parse(raw) as T);
@@ -29,7 +31,7 @@ function readJson<T>(store: KeyValueStore, key: string, fallback: T): T {
   }
 }
 
-function writeJson(store: KeyValueStore, key: string, value: unknown): boolean {
+function writeJson(store: RecoveryStore, key: string, value: unknown): boolean {
   try {
     store.setItem(key, JSON.stringify(value));
     return true;
@@ -56,7 +58,7 @@ export interface RestorePointOptions {
   now?: () => number;
 }
 
-export function createRestorePoints<T>(store: KeyValueStore, options: RestorePointOptions) {
+export function createRestorePoints<T>(store: RecoveryStore, options: RestorePointOptions) {
   const max = options.max ?? 15;
   const now = options.now ?? Date.now;
   const isPoint = (value: unknown): value is RestorePoint<T> =>
@@ -120,7 +122,7 @@ interface SessionMark {
   beat: number;
 }
 
-export function createCrashGuard(store: KeyValueStore, options: CrashGuardOptions) {
+export function createCrashGuard(store: RecoveryStore, options: CrashGuardOptions) {
   const beatMs = options.beatMs ?? 5000;
   // Three missed beats: a tab paused in the background for a moment is not a crash.
   const staleMs = options.staleMs ?? beatMs * 3;
@@ -158,7 +160,7 @@ export interface RecentFile {
 }
 
 export function createRecentFiles(
-  store: KeyValueStore,
+  store: RecoveryStore,
   { key, max = 8, now = Date.now }: { key: string; max?: number; now?: () => number },
 ) {
   const list = (): RecentFile[] => {
