@@ -10,6 +10,7 @@ Alex, 2026-12-19, round 2 from the audit backlogs: the accessibility fixes (deba
 - [x] Use it in every div-based `aria-modal` popup: feedback Sheet, shell Nav More sheet, commands Palette (all three variants via Shell), commands CheatSheet, adaptive EconomyBadge panel
 - [x] Focus goes back to the opener only after the page is live again (inert elements cannot take focus)
 - [x] Tests: core inert unit, Sheet open/close
+- [x] Undo toast (ToastHost): screen readers hear the message once from always-mounted status/alert regions, without the Undo and Close buttons; focus moving between toast buttons keeps the timers paused (was: role=status wrapped the buttons, blur resumed)
 
 ## Decisions
 
@@ -24,6 +25,7 @@ Alex, 2026-12-19, round 2 from the audit backlogs: the accessibility fixes (deba
 - packages/shell/src/Nav.tsx
 - packages/commands/src/PaletteParts.tsx, ShortcutPanels.tsx
 - packages/adaptive/src/EconomyBadge.tsx
+- packages/feedback/src/ToastHost.tsx, ToastHost.test.tsx
 
 ## Changelog line
 
