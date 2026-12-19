@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- Searches in the wiki, the roadmap and every search box are counted for the Assembly Point dashboard, and visits to the design site are counted with Google Analytics.
+  fr: Les recherches dans le wiki, la feuille de route et tous les champs de recherche sont comptées pour le tableau de bord Assembly Point, et les visites du site de design sont comptées avec Google Analytics.
+
 - The style list in Settings can be limited to the styles an app ships, and it disappears when only one is left. An app can also list just the settings sections that work for it.
   fr: La liste des styles dans les réglages peut se limiter aux styles qu’une application offre, et elle disparaît quand il n’en reste qu’un. Une application peut aussi n’afficher que les sections de réglages qui fonctionnent chez elle.
 - Screen readers get clearer names on the roadmap votes, chess squares, calendar days, zoom and card lists, and the 3D scenes and node editor are no longer nested controls.

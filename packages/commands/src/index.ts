@@ -69,6 +69,7 @@ export {
 } from './registry';
 export { SearchBox, type SearchBoxProps } from './SearchBox';
 export { CheatSheet, RebindPanel, useCheatSheetKey } from './ShortcutPanels';
+export { trackSearch } from './searchTracking';
 export {
   comboParts,
   createShortcutMap,

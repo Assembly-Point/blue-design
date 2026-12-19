@@ -8,11 +8,12 @@
  * from DOGFOOD.docs), then list their topics as cards with the farm line of each topic. The wiki has search.
  * Gotcha: the route paths are the public URLs. Renaming one breaks every link to it, so add a redirect first.
  */
+import { trackSearch } from '@blue-design/commands';
 import { frTypography } from '@blue-design/i18n';
 import { Input } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
 import { BookOpen, Code2 } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useHandbookT } from './catalog.handbook';
 import { DogfoodCallout } from './DocBits';
 import { DEV_TOPICS, type DocTopic, topicPath, WIKI_TOPICS } from './docTopics';
@@ -55,6 +56,10 @@ export function Wiki() {
   const h = useHandbookT();
   const lang = useLang();
   const [query, setQuery] = useState('');
+  // What people look for in the wiki, for the analytics dashboard.
+  useEffect(() => {
+    trackSearch(query);
+  }, [query]);
   const results = searchTopics(WIKI_TOPICS, query, lang);
   return (
     <>

@@ -7,8 +7,9 @@
  * and by status. Both values are kept in the URL (?q= and ?s=), so a link restores the view.
  * Gotcha: an empty result shows a message, never a blank page. The URL is only rewritten, never reloaded.
  */
+import { trackSearch } from '@blue-design/commands';
 import { Search } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSiteT } from './i18n';
 
 export type RoadmapStatusFilter = 'all' | 'doing' | 'next' | 'later' | 'done';
@@ -66,6 +67,10 @@ export function RoadmapFilter({
 }) {
   const t = useSiteT();
   const [local, setLocal] = useState(value);
+  // What people look for on the roadmap, for the analytics dashboard.
+  useEffect(() => {
+    trackSearch(local.q);
+  }, [local.q]);
   const update = (next: RoadmapFilterValue) => {
     setLocal(next);
     writeUrl(next);
