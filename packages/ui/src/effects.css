@@ -9,7 +9,9 @@
   --ap-pearl-edge: light-dark(#fff, rgba(255, 255, 255, 0.25));
   /* The rim is a highlight on light buttons; at full strength on dark it reads as a broken border. */
   --ap-rim: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.22));
-  --ap-pearl-stops: #ff9ad5, #ffd29a, #fff59a, #9affc8, #9ad5ff, #c59aff, #ff9ad5;
+  --ap-pearl-stops:
+    var(--ap-effect-pink), var(--ap-effect-peach), var(--ap-effect-yellow), var(--ap-effect-mint),
+    var(--ap-effect-blue), var(--ap-effect-lilac), var(--ap-effect-pink);
   --ap-pearl: conic-gradient(from var(--ap-outline-angle), var(--ap-pearl-stops));
 }
 
@@ -51,9 +53,9 @@
   width: 10px;
   height: 10px;
   pointer-events: none;
-  background: linear-gradient(135deg, #fff, #ffd6f2);
+  background: linear-gradient(135deg, var(--ap-effect-white), var(--ap-effect-blush));
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  filter: drop-shadow(0 0 3px #ff9ad5);
+  filter: drop-shadow(0 0 3px var(--ap-effect-pink));
 }
 
 /* Outline: one canvas drawn by Outline.tsx (turning pearl ring, voice ripples, sparkles) */
@@ -76,20 +78,20 @@
 .blue-design-pearl {
   position: relative;
   /* Dark mode keeps the same tints, deep instead of white, so a pearl button never glares. */
-  color: light-dark(#2a2540, #f1ecff);
+  color: var(--ap-pearl-text);
   background: linear-gradient(
     120deg,
-    light-dark(#fdfbff, #2f2a44),
-    light-dark(#e9e4f5, #3a3157) 28%,
-    light-dark(#fbe9f2, #4a2f49) 52%,
-    light-dark(#e3f1fb, #253c55) 76%,
-    light-dark(#fdfbff, #2f2a44)
+    var(--ap-pearl-tint-1),
+    var(--ap-pearl-tint-2) 28%,
+    var(--ap-pearl-tint-3) 52%,
+    var(--ap-pearl-tint-4) 76%,
+    var(--ap-pearl-tint-1)
   );
   background-size: 220% 100%;
   box-shadow:
     inset 0 1px 0 var(--ap-pearl-edge),
-    inset 0 -1px 0 rgba(120, 100, 170, 0.18),
-    0 1px 8px rgba(197, 154, 255, 0.35);
+    inset 0 -1px 0 var(--ap-pearl-shade),
+    0 1px 8px var(--ap-pearl-glow);
   transition:
     background-position 700ms var(--ap-ease),
     box-shadow var(--ap-dur);
@@ -98,8 +100,8 @@
   background-position: 100% 0;
   box-shadow:
     inset 0 1px 0 var(--ap-pearl-edge),
-    inset 0 -1px 0 rgba(120, 100, 170, 0.18),
-    0 2px 14px rgba(255, 154, 213, 0.5);
+    inset 0 -1px 0 var(--ap-pearl-shade),
+    0 2px 14px var(--ap-pearl-glow-hot);
 }
 
 /* Surfaces (panels, popups, menus) are solid by default. The glass skin turns them into liquid glass:

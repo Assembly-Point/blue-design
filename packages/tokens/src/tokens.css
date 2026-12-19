@@ -59,6 +59,32 @@
   --ap-chart-axis: light-dark(#c2c2c2, #474747);
   --ap-chart-gap: var(--ap-surface);
 
+  /* Effects palette: the pearl surface and the sparkle and ripple glows (packages/ui/src/effects.css).
+     The pearl stops are the same in every skin; the surface tints flip with the scheme. */
+  --ap-effect-pink: #ff9ad5;
+  --ap-effect-peach: #ffd29a;
+  --ap-effect-yellow: #fff59a;
+  --ap-effect-mint: #9affc8;
+  --ap-effect-blue: #9ad5ff;
+  --ap-effect-lilac: #c59aff;
+  --ap-effect-white: #ffffff;
+  --ap-effect-blush: #ffd6f2;
+  --ap-pearl-text: light-dark(#2a2540, #f1ecff);
+  --ap-pearl-tint-1: light-dark(#fdfbff, #2f2a44);
+  --ap-pearl-tint-2: light-dark(#e9e4f5, #3a3157);
+  --ap-pearl-tint-3: light-dark(#fbe9f2, #4a2f49);
+  --ap-pearl-tint-4: light-dark(#e3f1fb, #253c55);
+  --ap-pearl-shade: rgb(120 100 170 / 0.18);
+  --ap-pearl-glow: rgb(197 154 255 / 0.35);
+  --ap-pearl-glow-hot: rgb(255 154 213 / 0.5);
+
+  /* Loading spinners (packages/ui/src/spinners.css): rainbow tones */
+  --ap-spin-blue: #2f81f7;
+  --ap-spin-violet: #a371f7;
+  --ap-spin-pink: #f778ba;
+  --ap-spin-orange: #ffa657;
+  --ap-spin-green: #3fb950;
+
   /* Popup backdrop: the user changes these two (see BackdropControls); economy mode sets blur to 0 */
   --ap-backdrop-blur: 4px;
   --ap-backdrop-dim: 0.5;
