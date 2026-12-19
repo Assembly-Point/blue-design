@@ -69,7 +69,7 @@ export function SheetsDemo() {
   };
 
   return (
-    <section className="mx-auto flex max-w-6xl flex-col gap-4 p-4">
+    <section className="mx-auto flex max-w-6xl flex-col gap-4">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-xl font-semibold">{t('Demo.Sheets.Title')}</h1>
         <span className="text-xs text-mute">{t('Demo.Sheets.Sample.Label')}</span>
