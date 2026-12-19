@@ -29,7 +29,7 @@ const STYLES: Record<BadgeVariant, Record<BadgeTone, string>> = {
     accent: 'bg-acc-solid text-acc-fg',
     ok: 'bg-ok text-bg',
     warn: 'bg-warn text-bg',
-    bad: 'bg-bad text-white',
+    bad: 'bg-bad-solid text-on-bad',
   },
   outline: {
     neutral: 'text-fg ring-1 ring-inset ring-current',

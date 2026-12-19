@@ -306,7 +306,7 @@ export const DrawCanvas = forwardRef<DrawHandle, Props>(function DrawCanvas(
       // biome-ignore lint/a11y/noNoninteractiveTabindex: a drawing surface must take focus for its shortcuts
       tabIndex={0}
       data-testid="pointer-area"
-      className="relative h-80 w-full cursor-crosshair touch-none select-none overflow-hidden rounded-blue-design bg-panel text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent-solid sm:h-96"
+      className="relative h-80 w-full cursor-crosshair touch-none select-none overflow-hidden rounded-blue-design bg-panel text-fg outline-none focus-visible:ring-2 focus-visible:ring-acc-solid sm:h-96"
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={(e) => {
