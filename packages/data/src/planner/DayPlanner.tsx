@@ -237,8 +237,8 @@ export function DayPlanner({
                 b.done
                   ? 'bg-panel/60 opacity-60 shadow-[inset_3px_0_0_var(--ap-border-strong)]'
                   : flow
-                    ? 'border-[1.5px] border-dashed border-[color-mix(in_srgb,var(--ac)_50%,transparent)] bg-[color-mix(in_srgb,var(--ac)_5%,transparent)] hover:bg-[color-mix(in_srgb,var(--ac)_12%,transparent)]'
-                    : 'bg-[color-mix(in_srgb,var(--ac)_16%,var(--ap-surface))] shadow-[inset_3px_0_0_var(--ac)] hover:bg-[color-mix(in_srgb,var(--ac)_25%,var(--ap-surface))]',
+                    ? 'border-[1.5px] border-dashed border-[color-mix(in_srgb,var(--ac)_50%,transparent)] bg-[color-mix(in_srgb,var(--ac)_5%,transparent)] hover:bg-[color-mix(in_srgb,var(--ac)_12%,transparent)] active:bg-[color-mix(in_srgb,var(--ac)_24%,transparent)]'
+                    : 'bg-[color-mix(in_srgb,var(--ac)_16%,var(--ap-surface))] shadow-[inset_3px_0_0_var(--ac)] hover:bg-[color-mix(in_srgb,var(--ac)_25%,var(--ap-surface))] active:bg-[color-mix(in_srgb,var(--ac)_45%,var(--ap-surface))]',
                 !b.done && isCurrent(b, now) && !flow
                   ? 'outline-2 outline-[color-mix(in_srgb,var(--ac)_55%,transparent)]'
                   : '',

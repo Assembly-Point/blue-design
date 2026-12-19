@@ -1,5 +1,7 @@
 # Changelog
 
+- Every button, menu row, list row, tab and tile now shows a press colour when you tap or click it, including on phones where hover never shows. Nothing moves or grows.
+  fr: Chaque bouton, ligne de menu, ligne de liste, onglet et tuile change maintenant de couleur quand vous le touchez ou cliquez dessus, aussi sur téléphone, où le survol n’existe pas. Rien ne bouge ni ne grossit.
 - Version history, microphone and camera: every list and field now has the same look, with a clear edge and a full-size touch target on a phone.
   fr: Historique des versions, micro et caméra : toutes les listes et tous les champs ont maintenant la même allure, avec un contour net et une zone tactile pleine grandeur sur téléphone.
 - Accessibility: spinners stop turning under reduced motion, a toast is announced once instead of twice, and Tab wraps through text areas and selects inside a dialog. The heart spinner changes colour on hover instead of growing.

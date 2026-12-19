@@ -117,7 +117,7 @@ export function NodeAssistant({ chips, onAction }: NodeAssistantProps) {
         key={c.id}
         type="button"
         onClick={() => onAction(c.action)}
-        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-transparent px-3 text-[var(--ap-text)] hover:bg-[var(--ap-hover)]"
+        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-transparent px-3 text-[var(--ap-text)] hover:bg-[var(--ap-hover)] active:bg-[var(--ap-press)]"
       >
         <Icon size={16} aria-hidden="true" />
         {t(c.labelKey)}
@@ -180,7 +180,7 @@ export function NodeAssistant({ chips, onAction }: NodeAssistantProps) {
           type="submit"
           aria-label={t('Charts.NodeEditor.Assistant.Send')}
           title={t('Charts.NodeEditor.Assistant.Send')}
-          className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line bg-transparent text-[var(--ap-text)] hover:bg-[var(--ap-hover)]"
+          className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line bg-transparent text-[var(--ap-text)] hover:bg-[var(--ap-hover)] active:bg-[var(--ap-press)]"
         >
           <Send size={18} aria-hidden="true" />
         </button>

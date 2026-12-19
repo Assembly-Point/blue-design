@@ -100,7 +100,7 @@ export function SortHeader<T>({
           onClick={() => onSort(col.id)}
           className={cx(
             'inline-flex w-full cursor-pointer items-center justify-between gap-1 rounded-blue-design-sm text-left',
-            'hover:text-acc focus-visible:outline-2 focus-visible:outline-acc',
+            'hover:text-acc focus-visible:outline-2 focus-visible:outline-acc active:bg-ap-press',
             active ? 'text-acc' : 'text-fg',
           )}
         >
@@ -119,7 +119,7 @@ export function SortHeader<T>({
             if (e.key === 'ArrowLeft') onResize(width - 16);
             if (e.key === 'ArrowRight') onResize(width + 16);
           }}
-          className="absolute top-0 right-0 h-full w-1.5 cursor-col-resize border-0 bg-transparent p-0 hover:bg-acc/40 focus-visible:bg-acc/60"
+          className="absolute top-0 right-0 h-full w-1.5 cursor-col-resize border-0 bg-transparent p-0 hover:bg-acc/40 focus-visible:bg-acc/60 active:bg-acc/60"
         />
       )}
     </th>
@@ -151,7 +151,7 @@ export function IconButton({
       onClick={onClick}
       className={cx(
         'inline-flex size-8 cursor-pointer items-center justify-center rounded-blue-design-sm border border-line',
-        'text-fg transition-colors hover:border-acc hover:text-acc focus-visible:outline-2 focus-visible:outline-acc',
+        'text-fg transition-colors hover:border-acc hover:text-acc focus-visible:outline-2 focus-visible:outline-acc active:bg-acc/10',
         'disabled:cursor-not-allowed disabled:opacity-40',
         pressed && 'border-acc text-acc',
         className,
@@ -219,7 +219,7 @@ export function ColumnMenu<T>({ table }: { table: DataTableState<T> }) {
           <button
             type="button"
             onClick={table.resetPrefs}
-            className="mt-1 inline-flex w-full cursor-pointer items-center gap-2 rounded-blue-design-sm px-2 py-1.5 text-sm text-mute hover:text-acc"
+            className="mt-1 inline-flex w-full cursor-pointer items-center gap-2 rounded-blue-design-sm px-2 py-1.5 text-sm text-mute hover:text-acc hover:bg-ap-hover active:bg-ap-press"
           >
             <RotateCcw className="size-4" aria-hidden /> Reset layout
           </button>
@@ -246,7 +246,7 @@ export function GroupToggle({
       type="button"
       aria-expanded={!collapsed}
       onClick={onToggle}
-      className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold hover:text-acc focus-visible:outline-2 focus-visible:outline-acc"
+      className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold hover:text-acc focus-visible:outline-2 focus-visible:outline-acc active:text-acc/80"
     >
       <Icon className="size-4" aria-hidden />
       {label}

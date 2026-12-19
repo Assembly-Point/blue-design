@@ -50,7 +50,7 @@ export function DataTable({
                   <button
                     type="button"
                     onClick={() => setSort((s) => nextSort(s, c.key))}
-                    className="apc-focus inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-md px-2 text-[var(--ap-text-muted)] hover:bg-[color-mix(in_srgb,var(--ap-text)_8%,transparent)] hover:text-[var(--ap-text)]"
+                    className="apc-focus inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-md px-2 text-[var(--ap-text-muted)] hover:bg-[color-mix(in_srgb,var(--ap-text)_8%,transparent)] hover:text-[var(--ap-text)] active:bg-[color-mix(in_srgb,var(--ap-text)_16%,transparent)]"
                   >
                     {c.label}
                     <Icon size={12} aria-hidden="true" opacity={active ? 1 : 0.5} />
@@ -65,7 +65,7 @@ export function DataTable({
             <tr
               // biome-ignore lint/suspicious/noArrayIndexKey: rows have no stable id
               key={i}
-              className="border-b border-[var(--ap-border)] hover:bg-[color-mix(in_srgb,var(--ap-text)_6%,transparent)]"
+              className="border-b border-[var(--ap-border)] hover:bg-[color-mix(in_srgb,var(--ap-text)_6%,transparent)] active:bg-[color-mix(in_srgb,var(--ap-text)_12%,transparent)]"
             >
               {columns.map((c) => (
                 <td
