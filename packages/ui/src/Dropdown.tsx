@@ -8,8 +8,9 @@
  * items, each with an id, a label, an optional icon, a danger flag for destructive actions,
  * and an onSelect handler. align chooses which edge of the trigger the menu opens from.
  *
- * Worth knowing: the arrow and Escape keys are handled on the wrapper, so keyboard users can
- * move through the menu without a mouse. The menu is plain markup, not a portal.
+ * Worth knowing: the arrow, Home, End and Escape keys are handled on the wrapper. Focus moves onto
+ * the active item (so screen readers announce it) and returns to the trigger when the menu closes
+ * from the keyboard or a choice. The menu is plain markup, not a portal.
  */
 import { ChevronDown } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
@@ -35,7 +36,21 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // Set when the menu opened from the keyboard, so focus follows the highlight; a mouse open leaves focus alone.
+  const keyboardOpen = useRef(false);
   const listId = useId();
+
+  useEffect(() => {
+    if (open && keyboardOpen.current) itemRefs.current[active]?.focus();
+  }, [open, active]);
+
+  const close = (refocus: boolean) => {
+    setOpen(false);
+    keyboardOpen.current = false;
+    if (refocus) trigger.current?.focus();
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -47,21 +62,28 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
   }, [open]);
 
   const choose = (item: DropdownItem) => {
-    setOpen(false);
+    close(true);
     item.onSelect();
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') setOpen(false);
-    else if (e.key === 'ArrowDown') {
+    if (e.key === 'Escape') {
+      if (open) close(true);
+    } else if (e.key === 'ArrowDown') {
       e.preventDefault();
+      keyboardOpen.current = true;
       if (!open) {
         setOpen(true);
         setActive(0);
       } else setActive((a) => (a + 1) % items.length);
     } else if (open && e.key === 'ArrowUp') {
       e.preventDefault();
+      keyboardOpen.current = true;
       setActive((a) => (a - 1 + items.length) % items.length);
+    } else if (open && (e.key === 'Home' || e.key === 'End')) {
+      e.preventDefault();
+      keyboardOpen.current = true;
+      setActive(e.key === 'Home' ? 0 : items.length - 1);
     } else if (open && e.key === 'Enter') {
       const item = items[active];
       if (item) {
@@ -75,6 +97,7 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
     // biome-ignore lint/a11y/noStaticElementInteractions: keyboard handling for the menu button inside
     <div ref={root} className="relative inline-block" onKeyDown={onKeyDown}>
       <Button
+        ref={trigger}
         icon={icon}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -101,8 +124,12 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
           {items.map((item, i) => (
             <button
               key={item.id}
+              ref={(el) => {
+                itemRefs.current[i] = el;
+              }}
               type="button"
               role="menuitem"
+              tabIndex={i === active ? 0 : -1}
               aria-current={i === active ? 'true' : undefined}
               data-active={i === active ? '' : undefined}
               onMouseEnter={() => setActive(i)}
