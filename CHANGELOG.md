@@ -1,5 +1,7 @@
 # Changelog
 
+- Error reports remove secrets (tokens, passwords, emails, long keys) from the message and the stack, and apps can build a ready-to-paste "fix this error" prompt with the last ten clicks.
+  fr: Les rapports d’erreur retirent les secrets (jetons, mots de passe, courriels, longues clés) du message et de la trace, et les applications peuvent construire une consigne « corrige cette erreur » à coller, avec les dix derniers clics.
 - Blue Design has an Assembly Point skin (black space, warm ink, Helvetica, round controls), and the keyboard focus ring width, gap and colour are tokens.
   fr: Blue Design a une apparence Assembly Point (espace noir, encre chaude, Helvetica, contrôles arrondis), et l’épaisseur, l’écart et la couleur de l’anneau de focus sont des jetons.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.

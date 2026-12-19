@@ -8,7 +8,7 @@
 
 - [x] Four read-only audits (site chrome, galaxy landing, dashboard and statistics, style and tokens), 2026-12-19. Results are in the matrix below.
 - [x] Back-port 1: `assembly-point` skin and focus tokens (this PR).
-- [ ] Back-port 2: error report redaction and action log (packages/feedback).
+- [x] Back-port 2: error report redaction, action log and the "fix this error" AI prompt (packages/feedback: redact.ts, actionLog.ts, aiPrompt.ts). Still open from the audit: a global uncaught-error toast wired to ToastHost.
 - [ ] Back-port 3: catchphrases and build badge (packages/shell).
 - [ ] Back-port 4: chart time range switch (packages/charts), from AP js/chart-range.js.
 - [ ] Back-port 5: audio header buttons with long-press volume popover (packages/audio, shell).
@@ -48,6 +48,7 @@
 
 - packages/tokens/src/skins.css, tokens.css, theme.ts, catalog.ts, ThemePicker.tsx, tokens.test.ts
 - scripts/shot.mjs (PW_CHROMIUM override for a browser that does not match the Playwright version)
+- packages/feedback/src/redact.ts, actionLog.ts, aiPrompt.ts (new, with tests), errorReport.ts (redacts message and stack), index.ts
 
 ## Changelog line
 
