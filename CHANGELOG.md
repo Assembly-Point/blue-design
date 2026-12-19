@@ -5,6 +5,8 @@
 - Buttons keep their size while pressed in apps that only use the Blue Design theme, and the installable packages now include every style file.
   fr: Les boutons gardent leur taille pendant qu’on appuie dans les applications qui n’utilisent que le thème de Blue Design, et les paquets installables contiennent maintenant tous les fichiers de style.
 
+- New galaxy painter in Blue Design: the Assembly Point galaxy, ready for any app to show.
+  fr: Nouveau peintre de galaxie dans Blue Design : la galaxie d’Assembly Point, prête à être affichée par n’importe quelle application.
 - The Blue Design home page loads faster: a first visit downloads 289 KB of script instead of 430 KB. The sample dashboard at the bottom appears a moment after the rest.
   fr: La page d’accueil de Blue Design se charge plus vite : une première visite télécharge 289 Ko de script au lieu de 430 Ko. Le tableau de bord d’exemple au bas de la page apparaît un instant après le reste.
 
