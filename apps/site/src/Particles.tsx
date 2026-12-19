@@ -77,7 +77,7 @@ export function ParticlesPage() {
       <div className="flex flex-col gap-3 rounded-blue-design border border-line bg-panel p-5">
         <Ds name="Particles">
           <div
-            className="relative h-72 cursor-crosshair overflow-hidden rounded-blue-design bg-[#14112e]"
+            className="relative h-72 cursor-crosshair overflow-hidden rounded-blue-design bg-[var(--ap-stage)]"
             onPointerDown={(e) => local.current?.burst(e.clientX, e.clientY)}
           >
             <Particles

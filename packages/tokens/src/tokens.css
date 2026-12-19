@@ -67,6 +67,13 @@
   --ap-chart-axis: light-dark(#c2c2c2, #474747);
   --ap-chart-gap: var(--ap-surface);
 
+  /* Automation node categories: the left rule and border of each node. Graphics, so 3:1 is enough. */
+  --ap-cat-trigger: #8270db;
+  --ap-cat-logic: #cf8a1a;
+  --ap-cat-action: #22a06b;
+  /* Hero stage behind the particle canvas (a fixed dark violet in both schemes) */
+  --ap-stage: #14112e;
+
   /* Popup backdrop: the user changes these two (see BackdropControls); economy mode sets blur to 0 */
   --ap-backdrop-blur: 4px;
   --ap-backdrop-dim: 0.5;
