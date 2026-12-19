@@ -4,6 +4,8 @@
   fr: Chaque bouton, ligne de menu, ligne de liste, onglet et tuile change maintenant de couleur quand vous le touchez ou cliquez dessus, aussi sur téléphone, où le survol n’existe pas. Rien ne bouge ni ne grossit.
 - Version history, microphone and camera: every list and field now has the same look, with a clear edge and a full-size touch target on a phone.
   fr: Historique des versions, micro et caméra : toutes les listes et tous les champs ont maintenant la même allure, avec un contour net et une zone tactile pleine grandeur sur téléphone.
+- The Blue Design site opens faster: the first visit downloads 430 KB of script instead of 650 KB, and other pages load when you open them.
+  fr: Le site Blue Design s’ouvre plus vite : la première visite télécharge 430 Ko de script au lieu de 650 Ko, et les autres pages se chargent quand on les ouvre.
 - Accessibility: spinners stop turning under reduced motion, a toast is announced once instead of twice, and Tab wraps through text areas and selects inside a dialog. The heart spinner changes colour on hover instead of growing.
   fr: Accessibilité : les tournettes s’arrêtent sous la réduction de mouvement, une notification n’est annoncée qu’une fois au lieu de deux, et Tab boucle aussi dans les zones de texte et les listes déroulantes d’une fenêtre. Le cœur tournant change de couleur au survol au lieu de grossir.
 - Apps with a volume slider or mixer download about 34 KB less: the speaker icon no longer loads the whole icon set.

@@ -30,7 +30,7 @@ Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps w
 
 - This thread ("Improve Blue Design system"): tokens and theming, existing components, charts, shell, bundle and site performance (the backlog below).
 - Second session (YACHT project thread, iteration reports in its project files): new form and overlay primitives (RadioGroup, Tooltip, Popover, Select, Combobox done; Slider/range, FileInput, Textarea polish next), hover and press states across controls, and the build and versioning of the @blue-design packages. It lands straight on `main` after `npm run check` (Alex's standing order, 2026-12-19).
-- Third session (Autobots project thread, works on Alex's PC): getting apps onto APDS, following [ECOSYSTEM.md](ECOSYSTEM.md). First Right (its `vendor/apds` was 21 commits behind), then the others in the order listed there. Component fixes only when an adoption needs one.
+- Third session (Autobots project thread, works on Alex's PC): getting apps onto APDS, following [ECOSYSTEM.md](ECOSYSTEM.md). Right is already handled by its own session (pinned at 0cc2499f on 2026-12-19), so this covers the other apps in the order listed there. Component fixes only when an adoption needs one.
 - Before starting anything, check open PRs and the last 20 commits on main; claim a new item here first.
 
 ## Completed
