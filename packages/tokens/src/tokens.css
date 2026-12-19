@@ -5,6 +5,8 @@
 
   /* Color roles */
   --ap-bg: light-dark(#f6f7f9, #0e1116);
+  /* Dark stage behind particle and hero art: stays dark in both schemes */
+  --ap-stage: #14112e;
   --ap-surface: light-dark(#ffffff, #161b22);
   --ap-surface-2: light-dark(#eef0f3, #1d242d);
   --ap-border: light-dark(#d5d9e0, #2b343f);
@@ -34,9 +36,10 @@
   --ap-press: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.18));
   /* Keyboard focus ring. Follows the accent unless a skin or the person's custom colours set it. */
   --ap-focus: var(--ap-accent);
-  --ap-ok: light-dark(#1a7f37, #3fb950);
-  --ap-warn: light-dark(#9a6700, #d29922);
-  --ap-danger: light-dark(#cf222e, #f85149);
+  /* Light values are darker than the icon colour so small bold text on a 15% tint passes 4.5:1 */
+  --ap-ok: light-dark(#126a2d, #3fb950);
+  --ap-warn: light-dark(#7d5000, #d29922);
+  --ap-danger: light-dark(#b8232e, #f85149);
   /* Fill behind white text (danger buttons, badges): #f85149 gives white only 3.35:1, this gives 4.97:1 in dark. */
   --ap-danger-solid: light-dark(#cf222e, #cc3a36);
   --ap-on-danger: #ffffff;

@@ -357,7 +357,8 @@ export function Calendar({
                     'flex flex-col gap-0.5 p-1 outline-none',
                     dragView?.over === iso ? 'bg-acc/20' : 'bg-bg',
                     mode === 'month' ? 'min-h-16 sm:min-h-24' : 'min-h-40',
-                    outside && 'opacity-40',
+                    // Outside-month days mute their text colour instead of fading the whole cell, so chips keep contrast.
+                    outside && 'text-mute',
                   )}
                 >
                   <span

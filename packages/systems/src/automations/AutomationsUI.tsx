@@ -113,9 +113,9 @@ const STATUS_KEY: Record<StepStatus, AutomationsKey> = {
 };
 
 const CAT: Record<NodeCategory, { color: string; icon: React.ReactNode }> = {
-  trigger: { color: '#8270db', icon: <Zap size={16} /> },
-  logic: { color: '#cf8a1a', icon: <Circle size={16} /> },
-  action: { color: '#22a06b', icon: <Bot size={16} /> },
+  trigger: { color: 'var(--ap-info)', icon: <Zap size={16} /> },
+  logic: { color: 'var(--ap-warn)', icon: <Circle size={16} /> },
+  action: { color: 'var(--ap-ok)', icon: <Bot size={16} /> },
 };
 
 const STATUS_ICON: Record<StepStatus, React.ReactNode> = {

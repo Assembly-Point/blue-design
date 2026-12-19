@@ -1,3 +1,5 @@
+- Status badges (success, warning, danger) are darker in light mode, so their small text passes contrast; the builder chrome follows the light page; the calendar shows days outside the month with muted text instead of a faded cell.
+  fr: Les étiquettes d’état (succès, avertissement, danger) sont plus foncées en mode clair, pour que leur petit texte respecte le contraste; le chrome du bâtisseur suit la page claire; le calendrier affiche les jours hors du mois en texte atténué au lieu d’une cellule délavée.
 # Changelog
 
 - Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.

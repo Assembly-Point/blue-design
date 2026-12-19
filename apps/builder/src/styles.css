@@ -21,10 +21,10 @@
    when it exists and falls back to the dark builder palette (same values as the apds dark skin in tokens.ts). */
 :root {
   --ab-bg: var(--ap-bg, #0d1117);
-  --ab-panel: var(--ap-panel, #151b23);
-  --ab-line: var(--ap-line, #262e38);
-  --ab-fg: var(--ap-fg, #e6edf3);
-  --ab-mute: var(--ap-mute, #8b949e);
+  --ab-panel: var(--ap-surface, #151b23);
+  --ab-line: var(--ap-border, #262e38);
+  --ab-fg: var(--ap-text, #e6edf3);
+  --ab-mute: var(--ap-text-muted, #8b949e);
   --ab-acc: var(--ap-acc, #2f81f7);
   --ab-acc-fg: var(--ap-acc-fg, #fff);
   --ab-danger: #f85149; /* drop-target error and invalid markers */
@@ -83,7 +83,7 @@ select {
   align-items: center;
   gap: 6px;
   font-weight: 700;
-  color: var(--ab-acc);
+  color: var(--ap-info, var(--ab-acc));
 }
 .ab-spacer {
   flex: 1;
