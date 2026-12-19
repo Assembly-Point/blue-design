@@ -128,7 +128,7 @@ export function VerdictPanel({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onSelect(toggleFocus(selectedId, issue.id))}
-                  className="flex min-h-9 min-w-0 flex-1 cursor-pointer items-start gap-2 border-0 bg-transparent p-0 text-left text-fg text-sm focus-visible:outline-2 focus-visible:outline-acc"
+                  className="flex min-h-9 min-w-0 flex-1 cursor-pointer items-start gap-2 whitespace-normal border-0 bg-transparent p-0 text-left text-fg text-sm focus-visible:outline-2 focus-visible:outline-acc"
                 >
                   <Icon
                     size={16}
