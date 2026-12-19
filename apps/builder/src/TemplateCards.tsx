@@ -11,6 +11,7 @@
  * Gotcha: the miniature draws the real components, so it costs a render of each template. Mount the
  * cards only while they are visible. The page is drawn 1100px wide and scaled to the card width.
  */
+import { LayoutTemplate } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from './catalog';
 import { PageRoot } from './NodeView';
@@ -93,6 +94,7 @@ export function TemplateCards({ onPicked, skipBlank }: Props) {
             title={t(tpl.note)}
             onClick={() => pick(tpl)}
           >
+            <LayoutTemplate className="mr-1.5 inline size-4 align-text-bottom" aria-hidden />
             {t(tpl.name)}
           </button>
         </li>
