@@ -63,10 +63,12 @@
 - 2026-12-18 claude: cap the Gantt ruler at 520 ticks, a far-off end date drew 51,000 and timed out CI on main; packages/data/src/gantt-model.ts, gantt-model.test.ts, CHANGELOG.md
 2026-12-18 claude: recovered two orphaned handoffs from deleted branches and logged the worktree cleanup; handoffs/
 2026-12-19 claude: toast Open action label goes through the feedback catalog (Feedback.Toast.Open.Action); packages/feedback/src/catalog.ts, packages/feedback/src/announce.ts
+2026-12-19 claude: phone polish (checkbox size, rich boot splash, update notice with age and notes, pearl outline offset, shorter footer); handoffs/2026-12-19-2001-claude-phone-polish.md
 2026-12-19 claude: phone demo pages lose the extra p-4 left padding and table headers go text-sm and wrap; packages/data/src/table-parts.tsx, apps/site/src/demo/{Data,Docs,Github,Gmail,Sheets}Demo.tsx, CHANGELOG.md
 2026-12-19 claude: adaptive demo transition card changes colour on hover instead of sliding (hover moves nothing); apps/site/src/demo/AdaptiveSection.tsx
 2026-12-19 claude Button size prop (md 44px default, sm 36px) packages/ui/src/Button.tsx
 - 2026-12-19 claude: scripts/new-worktree.ps1 creates an agent worktree from origin/main and links node_modules to the main install (npm ci fails on Windows worktrees)
+- 2026-12-19 claude: pr-queue.mjs: `hold` leaves PRs to the session that lands them, and `merge` waits while GitHub still answers UNKNOWN. Files: scripts/pr-queue.mjs, docs/PR_QUEUE.md
 2026-12-19 claude: removed a duplicate FileInput that shadowed the ./files one (main typecheck was red); packages/ui/src/FileInput.tsx, index.ts
 2026-12-19 claude (form inputs): Select.test.tsx added; RadioGroup, Select, Combobox, Textarea, RangeSlider, FileInput already on main
 - 2026-12-19 claude: npm run check now also builds the packages and enforces the gzip size budget (check:package-size); package.json

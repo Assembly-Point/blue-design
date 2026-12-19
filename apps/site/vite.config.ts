@@ -57,7 +57,7 @@ export default defineConfig({
       icon: '/design/apple-touch-icon.png',
       background: { dark: '#0e1116', light: '#f6f7f9' },
       text: { dark: '#e6e8ee', light: '#1b1f27' },
-      accent: '#7CF2C4',
+      accent: { dark: '#7CF2C4', light: '#0b6b4c' },
     }),
     react(),
     tailwindcss(),

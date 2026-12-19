@@ -13,8 +13,39 @@ export interface VersionInfo {
   version: string;
   /** ISO build time */
   builtAt?: string;
+  /** What is new, in English (the newest changelog lines). */
   notes?: string[];
+  /** The same notes in French, entry for entry. */
+  notesFr?: string[];
   changelogUrl?: string;
+}
+
+/**
+ * Turns the parsed version.json into a VersionInfo. The build writes `{ sha, built, notes, notesFr }`
+ * (no `version`), so the short commit stands in for the version and `built` for `builtAt`.
+ * Returns null when the file names neither a version nor a commit.
+ */
+export function readVersionFile(raw: Record<string, unknown>): VersionInfo | null {
+  const version =
+    typeof raw.version === 'string' ? raw.version : typeof raw.sha === 'string' ? raw.sha : null;
+  if (!version) return null;
+  const builtAt =
+    typeof raw.builtAt === 'string'
+      ? raw.builtAt
+      : typeof raw.built === 'string'
+        ? raw.built
+        : undefined;
+  const textList = (value: unknown): string[] | undefined =>
+    Array.isArray(value)
+      ? value.filter((item): item is string => typeof item === 'string')
+      : undefined;
+  return {
+    version,
+    builtAt,
+    notes: textList(raw.notes),
+    notesFr: textList(raw.notesFr),
+    changelogUrl: typeof raw.changelogUrl === 'string' ? raw.changelogUrl : undefined,
+  };
 }
 
 /** True when `remote` is a newer dotted version than `local`. Non-numeric parts compare as strings. */
@@ -44,8 +75,7 @@ export async function fetchVersion(
       cache: 'no-store',
     });
     if (!res.ok) return null;
-    const j = (await res.json()) as Partial<VersionInfo>;
-    return typeof j.version === 'string' ? (j as VersionInfo) : null;
+    return readVersionFile((await res.json()) as Record<string, unknown>);
   } catch {
     return null;
   }
