@@ -2,6 +2,41 @@
 
 Newest iteration first. State and agent roster: [APDS_SWARM_STATE.md](APDS_SWARM_STATE.md).
 
+## Iteration 2 (2026-12-19)
+
+### Executive summary
+
+Five backlog items shipped and merged, each with tests: keyboard focus in the shell's tabs and menus, a SegmentedControl, charts that show the running period as unfinished (the dashboard's biggest chart gap), a bundle-size budget that turns a PR red when JS grows, and script animations that obey the in-app reduce-motion choice. Live: d4621d1 verified at /design/api/build after the Deploy run passed.
+
+### Implemented improvements
+
+| PR  | What |
+| --- | ---- |
+| 238 | `SegmentedControl` (radiogroup, roving focus, arrows/Home/End skip disabled), LanguageSwitcher "segmented" uses it |
+| 240 | Shell tabs: arrows/Home/End move focus, aria-controls and tabpanel; overflow menu and phone More sheet: focus in, Escape returns, Tab trapped |
+| 247 | `XYData.partialFrom`, `Datum.partial`: striped band, dashed tail, hollow points, hatched bar, "(in progress)" in tooltip, name and table |
+| 248 | `scripts/check-bundle.mjs` + `bundle-budget.json`, CI builds and checks; `npm run check:bundle` |
+| 252 | `motionReduced()`: OS, Appearance and economy mode; ripple, FLIP, particles, cursor, orb, outline, ForceGraph, `useReducedMotion` |
+| 233 | (iteration 1 work, merged now) Windows path fixes in check-theme-classes |
+
+### Quality measures
+
+- New tests: SegmentedControl 5, Nav focus, partial 9, bundle 3, motion 3. Suites touched pass; CI green on each merged head.
+- Bundle baseline now measured (see state file); before this iteration there was none.
+- Dead theme classes stay at 0 (CI).
+
+### Migration readiness
+
+- vvd-website-analytics: period pickers map to SegmentedControl; incomplete-period charts map to `partialFrom`/`partial`. Still missing: heatmap ramps with log scale, scatter chart, Select (PR 241 RadioGroup and 244 Tooltip/Popover are open from the parallel session).
+
+### Regressions
+
+- None found in the product. CI: check-theme-classes failed twice on Windows only (path handling), fixed in PR 233. A docTopics import timeout hit every PR for an hour; fixed on main by PR 251.
+
+### Next iteration
+
+P3 route splitting, P2 icon JSON, V1 skin tokens in controls, X1 layering leak, C4 heatmap ramps.
+
 ## Iteration 1 (2026-12-19)
 
 ### Executive summary
