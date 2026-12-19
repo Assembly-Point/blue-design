@@ -37,38 +37,6 @@
   --ap-pearl: conic-gradient(from var(--ap-outline-angle), var(--ap-pearl-stops));
 }
 
-/* Ripple: rings are drawn by ripple.ts inside a clipped layer */
-.blue-design-ripple-layer {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-}
-.blue-design-ring {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-}
-/* Soft (default skins): one calm filled circle, no outline and no glow */
-.blue-design-ripple-layer[data-ripple="soft"] .blue-design-ring {
-  background: var(--ap-ripple-color, currentColor);
-}
-/* Wave (Aero skins): a glowing ring with a glassy inner sheen */
-.blue-design-ripple-layer[data-ripple="wave"] .blue-design-ring {
-  border: 3px solid var(--ap-ripple-color, currentColor);
-  background: radial-gradient(
-    closest-side,
-    transparent 72%,
-    color-mix(in srgb, var(--ap-ripple-color, currentColor) 28%, transparent)
-  );
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--ap-white) 55%, transparent),
-    0 0 14px var(--ap-ripple-color, currentColor),
-    inset 0 0 14px var(--ap-ripple-color, currentColor),
-    inset 0 0 0 1px color-mix(in srgb, var(--ap-white) 45%, transparent);
-}
-
 /* Sparkle: a four-point star */
 .blue-design-spark {
   position: absolute;
