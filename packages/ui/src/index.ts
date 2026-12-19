@@ -1,5 +1,3 @@
-import '@fontsource-variable/lexend';
-
 export { Accordion, type AccordionItem, type AccordionProps, nextOpen } from './Accordion';
 export { Alert, type AlertProps, type AlertTone } from './Alert';
 export { Badge, type BadgeProps, type BadgeTone, type BadgeVariant } from './Badge';

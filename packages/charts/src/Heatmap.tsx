@@ -7,6 +7,8 @@
  * print and forced-colour modes because the size carries the value, not only the colour. Arrow keys
  * move between cells. The pure helpers normaliseGrid (scales to 0..1) and peakCell (finds the
  * busiest slot for a one-line summary) are exported for reuse and tests.
+ * scale="log" spreads skewed data (one busy hour would otherwise wash every other cell out), and a
+ * legend under the grid maps colour back to values, so the colour is never the only key.
  * Gotcha: an empty or all-zero grid normalises to zeros, so nothing is painted rather than NaN.
  */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
@@ -20,10 +22,16 @@ import { clamp } from './zoom';
 export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
 const dayKey = (d: number) => `Charts.Heatmap.Day.${DAYS[d] ?? 'Mon'}` as ChartsMsgKey;
 
-/** Normalise a day x hour grid to 0..1 (max-scaled). Empty or all-zero grids give zeros. */
-export function normaliseGrid(grid: number[][]): number[][] {
-  const max = Math.max(0, ...grid.flat());
-  return grid.map((row) => row.map((v) => (max > 0 ? Math.max(0, v) / max : 0)));
+export type HeatScale = 'linear' | 'log';
+
+/**
+ * Normalise a day x hour grid to 0..1. Linear divides by the max; log uses log(1 + v) so a few
+ * huge values do not flatten the rest. Negative values count as 0. Empty or all-zero grids give zeros.
+ */
+export function normaliseGrid(grid: number[][], scale: HeatScale = 'linear'): number[][] {
+  const f = scale === 'log' ? Math.log1p : (v: number) => v;
+  const max = f(Math.max(0, ...grid.flat()));
+  return grid.map((row) => row.map((v) => (max > 0 ? f(Math.max(0, v)) / max : 0)));
 }
 
 /** The busiest cell, for a one-line summary. */
@@ -47,14 +55,17 @@ export function Heatmap({
   grid,
   variant = 'cells',
   unit = '',
+  scale = 'linear',
 }: {
   title: string;
   grid: number[][];
   variant?: 'cells' | 'dots';
   unit?: string;
+  /** log: for skewed counts (page views, visits) where one peak hides everything else. */
+  scale?: HeatScale;
 }) {
   const t = useT();
-  const norm = normaliseGrid(grid);
+  const norm = normaliseGrid(grid, scale);
   const [hot, setHot] = useState<[number, number] | null>(null);
   const refs = useRef(new Map<string, SVGRectElement>());
   const L = 34;
@@ -176,6 +187,27 @@ export function Heatmap({
             }),
           )}
         </svg>
+        {peak && peak.value > 0 && (
+          <div
+            className="mt-1 flex items-center justify-end gap-2 text-[11px] text-[var(--ap-text-muted)] tabular-nums"
+            aria-hidden
+          >
+            <span>0{unit}</span>
+            <span
+              className="h-2 w-24 rounded-[4px]"
+              style={{
+                background: `linear-gradient(to right, ${[0, 0.25, 0.5, 0.75, 1]
+                  .map((v) => heatColor(variant === 'cells' ? 0.12 + v * 0.88 : 0.35 + v * 0.65))
+                  .join(', ')})`,
+              }}
+            />
+            <span>
+              {scale === 'log'
+                ? t('Charts.Heatmap.Legend.Log', { value: `${peak.value}${unit}` })
+                : `${peak.value}${unit}`}
+            </span>
+          </div>
+        )}
         {hot && (
           <div
             role="status"
