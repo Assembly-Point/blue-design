@@ -51,6 +51,11 @@ html {
     min-height: 44px;
   }
 
+  /* RangeSlider: its stacked inputs fill the pair, so the pair itself is the 44 px touch row. */
+  .blue-design-range-pair {
+    height: 44px;
+  }
+
   /* RadioGroup keeps a 16 px dot: its whole label row is the 44 px target (RadioGroup.tsx). */
   :where(input[type="checkbox"], input[type="radio"]:not(.blue-design-radio)) {
     flex: 0 0 44px;
