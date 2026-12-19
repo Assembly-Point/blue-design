@@ -2,6 +2,8 @@
 
 - Every button, menu row, list row, tab and tile now shows a press colour when you tap or click it, including on phones where hover never shows. Nothing moves or grows.
   fr: Chaque bouton, ligne de menu, ligne de liste, onglet et tuile change maintenant de couleur quand vous le touchez ou cliquez dessus, aussi sur téléphone, où le survol n’existe pas. Rien ne bouge ni ne grossit.
+- The Tests page announces its error to screen readers when the test results cannot load.
+  fr: La page Tests annonce son erreur aux lecteurs d’écran quand les résultats des tests ne peuvent pas être chargés.
 - Data table filters use the shared list field, so they match every other form and keep a large tap target on phones.
   fr: Les filtres des tableaux utilisent le champ de liste partagé : ils ressemblent aux autres formulaires et gardent une grande zone tactile sur téléphone.
 - Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.
