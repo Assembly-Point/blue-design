@@ -42,12 +42,15 @@ function FileInputDemo() {
         label={x('Photos du champ', 'Field photos')}
         buttonLabel={x('Choisir des photos', 'Choose photos')}
         emptyLabel={x('Aucune photo', 'No photo')}
+        removeLabel={(name) => x(`Retirer ${name}`, `Remove ${name}`)}
         accept="image/*"
         multiple
-        onFiles={(next) => {
+        files={files}
+        onChange={(next) => {
           setFiles(next);
           setError(undefined);
         }}
+        onReject={() => setError(x('Fichier refusé', 'File rejected'))}
         error={error}
       />
     </div>
