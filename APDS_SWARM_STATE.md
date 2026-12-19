@@ -40,6 +40,8 @@ None known from this change.
 
 ## Next tasks
 
+- Trim CSS so firstLoadCssGzip can return to 34000 bytes: main raised the limit to 38000 on 2026-12-19 (scripts/bundle-budget.json) because CSS measured about 36 KB after recent merges. Trim it, then lower the limit.
+
 1. Calendar phone view: under about 480 px, add an agenda or list view (handoffs/OPEN.md, calendar chips item).
 2. Meta duplicate tags in the head (handoffs/OPEN.md, favicons item).
 3. Start the accessibility audit (Agent 06 brief) with the existing e2e/a11y.spec.ts findings.
