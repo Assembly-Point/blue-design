@@ -83,7 +83,7 @@ export function ReconnectDialog({
       <div className="space-y-4">
         <div className="space-y-1">
           <p className="m-0 flex items-center gap-2 text-sm font-medium">
-            <RefreshCw className="size-4 shrink-0 animate-spin" aria-hidden />
+            <RefreshCw className="size-4 shrink-0 motion-safe:animate-spin" aria-hidden />
             {t('Feedback.Reconnect.Retrying.Title')}
           </p>
           {nextSeconds ? (

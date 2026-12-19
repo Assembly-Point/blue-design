@@ -42,7 +42,7 @@ export interface JobPipelineProps {
 }
 
 const buttonClass =
-  'inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-blue-design-sm border border-line px-3 py-1.5 text-sm text-fg transition-colors hover:border-acc hover:text-acc focus-visible:outline-2 focus-visible:outline-acc disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line disabled:hover:text-fg sm:min-h-0';
+  'inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-blue-design-sm border border-line px-3 py-1.5 text-sm text-fg transition-colors hover:border-acc hover:text-acc active:bg-acc/10 focus-visible:outline-2 focus-visible:outline-acc disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line disabled:hover:text-fg disabled:active:bg-transparent sm:min-h-0';
 
 const stateKey = {
   queued: 'Data.JobPipeline.State.Queued',

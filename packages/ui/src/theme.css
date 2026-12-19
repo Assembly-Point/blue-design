@@ -1,6 +1,9 @@
 /* Blue Design theme for Tailwind apps. Import after tailwindcss: @import "@blue-design/ui/theme.css";
    The colours, radii, motion and fonts live in @blue-design/tokens (--ap-*); this file only maps them to
-   Tailwind classes (bg-panel, text-mute, border-line, text-acc ...) and keeps the deprecated aliases. */
+   Tailwind classes (bg-panel, text-mute, border-line, text-acc ...) and keeps the deprecated aliases.
+   Lexend loads from here and not from index.ts: the package is marked free of side effects, so a
+   bundler skips index.ts when an app only uses its exports, and the font went missing in production. */
+@import "@fontsource-variable/lexend/index.css";
 @import "@blue-design/tokens/tokens.css";
 @import "@blue-design/tokens/skins.css";
 @import "./spinners.css";
@@ -41,11 +44,9 @@
   --color-ok: var(--ap-ok);
   --color-warn: var(--ap-warn);
   --color-bad: var(--ap-danger);
-  /* Text on a status tint (bg-ok/15 and friends): the status colour pulled toward the text colour, so it
-     keeps 4.5:1 on its own 15% tint in light and dark. Inline, so each skin and mode resolves it locally. */
-  --color-ok-ink: color-mix(in oklab, var(--ap-ok) 60%, var(--ap-text));
-  --color-warn-ink: color-mix(in oklab, var(--ap-warn) 60%, var(--ap-text));
-  --color-bad-ink: color-mix(in oklab, var(--ap-danger) 60%, var(--ap-text));
+  --color-ok-ink: var(--ap-ok-ink);
+  --color-warn-ink: var(--ap-warn-ink);
+  --color-bad-ink: var(--ap-danger-ink);
   --color-bad-solid: var(--ap-danger-solid);
   --color-on-bad: var(--ap-on-danger);
   --color-field: var(--ap-border-input);

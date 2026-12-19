@@ -88,7 +88,7 @@ export function Legend({
               aria-pressed={!off}
               disabled={!onToggle}
               onClick={() => onToggle?.(it.id)}
-              className="apc-focus inline-flex items-center gap-1.5 rounded px-1 py-0.5 text-xs text-[var(--ap-text)] transition-opacity duration-150 hover:bg-[var(--ap-border)] motion-reduce:transition-none"
+              className="apc-focus inline-flex items-center gap-1.5 rounded px-1 py-0.5 text-xs text-[var(--ap-text)] transition-opacity duration-150 hover:bg-[var(--ap-border)] motion-reduce:transition-none active:bg-[color-mix(in_srgb,var(--ap-border),var(--ap-text)_14%)]"
               style={{ opacity: off ? 0.45 : dimmed ? LEGEND_DIM : 1 }}
             >
               <MarkerGlyph index={i} color={it.color} />
@@ -131,7 +131,7 @@ export function ChartShell({
             aria-controls={id}
             aria-label={t('Charts.Shell.Table.Label', { title })}
             onClick={() => setOpen((o) => !o)}
-            className="apc-focus rounded p-1 text-[var(--ap-text-muted)] hover:text-[var(--ap-text)]"
+            className="apc-focus rounded p-1 text-[var(--ap-text-muted)] hover:text-[var(--ap-text)] hover:bg-[var(--ap-hover)] active:bg-[var(--ap-press)]"
             style={{ background: open ? 'var(--ap-border)' : 'transparent' }}
           >
             <Table2 size={16} aria-hidden="true" />

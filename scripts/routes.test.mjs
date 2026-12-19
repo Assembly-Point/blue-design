@@ -11,7 +11,7 @@ import { ROUTES } from './routes.mjs';
 import { ORIGIN, seoFiles } from './seo-files.mjs';
 
 const routerPages = [
-  ...readFileSync('apps/site/src/router.tsx', 'utf8').matchAll(/page\('([^']+)'/g),
+  ...readFileSync('apps/site/src/router.tsx', 'utf8').matchAll(/page\(\s*'([^']+)'/g),
 ]
   .map((m) => m[1])
   .filter((p) => p !== '/' && !p.includes('$'))

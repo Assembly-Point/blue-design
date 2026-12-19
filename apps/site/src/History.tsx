@@ -26,7 +26,7 @@ import {
   restoreVersion,
   saveHistory,
 } from '@blue-design/systems/history';
-import { Button } from '@blue-design/ui';
+import { Button, Input, Select } from '@blue-design/ui';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { GitCompare, RotateCcw, X } from 'lucide-react';
 import { useState } from 'react';
@@ -131,54 +131,36 @@ export function History() {
         className="mt-4 flex flex-wrap items-end gap-3"
         aria-label={farm('Site.FarmOps.History.Title')}
       >
-        <label className="flex flex-col text-sm">
-          {t('Site.History.Filter.Who.Label')}
-          <select
-            className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-fg"
-            value={search.who ?? ''}
-            onChange={(e) => setSearch({ who: e.target.value || undefined })}
-          >
-            <option value="">{t('Site.History.Filter.All')}</option>
-            {who.map((w) => (
-              <option key={w} value={w}>
-                {whoLabel(w)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col text-sm">
-          {t('Site.History.Filter.Type.Label')}
-          <select
-            className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-fg"
-            value={search.type ?? ''}
-            onChange={(e) => setSearch({ type: e.target.value || undefined })}
-          >
-            <option value="">{t('Site.History.Filter.All')}</option>
-            {HISTORY_TYPES.map((k) => (
-              <option key={k} value={k}>
-                {t(TYPE_KEYS[k])}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col text-sm">
-          {t('Site.History.Filter.From.Label')}
-          <input
-            type="date"
-            className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-fg"
-            value={search.from ?? ''}
-            onChange={(e) => setSearch({ from: e.target.value || undefined })}
-          />
-        </label>
-        <label className="flex flex-col text-sm">
-          {t('Site.History.Filter.To.Label')}
-          <input
-            type="date"
-            className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-fg"
-            value={search.to ?? ''}
-            onChange={(e) => setSearch({ to: e.target.value || undefined })}
-          />
-        </label>
+        <Select
+          label={t('Site.History.Filter.Who.Label')}
+          value={search.who ?? ''}
+          onChange={(e) => setSearch({ who: e.target.value || undefined })}
+          options={[
+            { value: '', label: t('Site.History.Filter.All') },
+            ...who.map((w) => ({ value: w, label: whoLabel(w) })),
+          ]}
+        />
+        <Select
+          label={t('Site.History.Filter.Type.Label')}
+          value={search.type ?? ''}
+          onChange={(e) => setSearch({ type: e.target.value || undefined })}
+          options={[
+            { value: '', label: t('Site.History.Filter.All') },
+            ...HISTORY_TYPES.map((k) => ({ value: k, label: t(TYPE_KEYS[k]) })),
+          ]}
+        />
+        <Input
+          type="date"
+          label={t('Site.History.Filter.From.Label')}
+          value={search.from ?? ''}
+          onChange={(e) => setSearch({ from: e.target.value || undefined })}
+        />
+        <Input
+          type="date"
+          label={t('Site.History.Filter.To.Label')}
+          value={search.to ?? ''}
+          onChange={(e) => setSearch({ to: e.target.value || undefined })}
+        />
       </form>
 
       {visible.length === 0 ? (

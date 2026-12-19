@@ -19,7 +19,7 @@ export { ForceGraph } from './ForceGraph';
 export * from './forceSim';
 export { GraphicsQuality } from './GraphicsQuality';
 export * from './graphModel';
-export { DAYS, Heatmap, normaliseGrid, peakCell } from './Heatmap';
+export { DAYS, Heatmap, type HeatScale, normaliseGrid, peakCell } from './Heatmap';
 export { type Size, useDprCanvas, useResizeObserver } from './hooks';
 export { Map2D } from './Map2D';
 export { type MapRegion, type ProjectedRegion, projectRegions } from './map2dModel';

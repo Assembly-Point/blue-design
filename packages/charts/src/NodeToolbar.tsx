@@ -129,7 +129,7 @@ export function WorkflowBar({
         <>
           <button
             type="button"
-            className="apc-focus inline-flex min-h-11 items-center gap-1 rounded px-2 text-sm sm:h-7 sm:min-h-0 sm:text-xs text-[var(--ap-text)] hover:bg-[var(--ap-border)]"
+            className="apc-focus inline-flex min-h-11 items-center gap-1 rounded px-2 text-sm sm:h-7 sm:min-h-0 sm:text-xs text-[var(--ap-text)] hover:bg-[var(--ap-border)] active:bg-[color-mix(in_srgb,var(--ap-border),var(--ap-text)_14%)]"
             onClick={() => {
               setConfirming(false);
               onDelete();

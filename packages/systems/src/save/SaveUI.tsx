@@ -37,7 +37,7 @@ function useLabel(m: SaveManager, lang: Lang) {
   const text = t(SAVE_LABEL_KEY[l.key]);
   const icon =
     l.tone === 'busy' ? (
-      <Loader2 size={16} className="animate-spin" />
+      <Loader2 size={16} className="motion-safe:animate-spin" />
     ) : l.tone === 'ok' ? (
       <Check size={16} />
     ) : l.key === 'needsAccess' ? (

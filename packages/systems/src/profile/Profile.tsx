@@ -126,7 +126,7 @@ function ColorChoice({
                 borderRadius: 14,
                 border: `2px solid ${on ? tk('fg') : 'transparent'}`,
                 background: c.hex,
-                color: '#fff',
+                color: 'var(--ap-accent-text)',
                 cursor: 'pointer',
               }}
             >
@@ -150,7 +150,7 @@ export function Avatar({ profile, size = 40 }: { profile: Profile; size?: number
         height: size,
         borderRadius: size,
         background: profile.color,
-        color: '#fff',
+        color: 'var(--ap-accent-text)',
         fontWeight: 600,
         fontSize: size * 0.4,
         flex: 'none',

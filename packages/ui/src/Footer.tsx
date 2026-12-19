@@ -417,7 +417,7 @@ export function Footer({
           aria-label={open ? t.hide : t.details}
           title={open ? t.hide : t.details}
           onClick={() => setOpen((o) => !o)}
-          className="inline-flex size-5 cursor-pointer max-sm:min-h-0! max-sm:min-w-0! sm:size-8 items-center justify-center rounded-blue-design-sm border-0 bg-transparent text-[var(--ap-text-muted)] hover:bg-[var(--ap-text)]/10 hover:text-[var(--ap-text)]"
+          className="inline-flex size-5 cursor-pointer max-sm:min-h-0! max-sm:min-w-0! sm:size-8 items-center justify-center rounded-blue-design-sm border-0 bg-transparent text-[var(--ap-text-muted)] hover:bg-[var(--ap-text)]/10 hover:text-[var(--ap-text)] active:bg-[var(--ap-text)]/20"
         >
           <ChevronUp
             size={14}

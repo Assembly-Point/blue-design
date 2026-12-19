@@ -87,7 +87,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           sm ? 'min-h-11 pl-1.5 sm:min-h-6' : 'pl-2.5',
           error ? 'border-bad' : 'border-field',
           !error && !rest.disabled && 'hover:border-mute',
-          rest.disabled && 'opacity-50',
+          rest.disabled && 'opacity-(--ap-disabled-opacity)',
         )}
       >
         {icon && <span className="text-mute">{icon}</span>}
