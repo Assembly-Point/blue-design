@@ -64,3 +64,4 @@
 2026-12-18 claude: recovered two orphaned handoffs from deleted branches and logged the worktree cleanup; handoffs/
 2026-12-19 claude: toast Open action label goes through the feedback catalog (Feedback.Toast.Open.Action); packages/feedback/src/catalog.ts, packages/feedback/src/announce.ts
 2026-12-19 claude: phone demo pages lose the extra p-4 left padding and table headers go text-sm and wrap; packages/data/src/table-parts.tsx, apps/site/src/demo/{Data,Docs,Github,Gmail,Sheets}Demo.tsx, CHANGELOG.md
+2026-12-19 claude: adaptive demo transition card changes colour on hover instead of sliding (hover moves nothing); apps/site/src/demo/AdaptiveSection.tsx
