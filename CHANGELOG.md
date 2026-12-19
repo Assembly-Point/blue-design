@@ -1,5 +1,7 @@
 # Changelog
 
+- The Lexend font is back on the live site; pages had fallen back to the system font.
+  fr: La police Lexend est de retour sur le site en ligne; les pages utilisaient la police du système.
 - Every button, menu row, list row, tab and tile now shows a press colour when you tap or click it, including on phones where hover never shows. Nothing moves or grows.
   fr: Chaque bouton, ligne de menu, ligne de liste, onglet et tuile change maintenant de couleur quand vous le touchez ou cliquez dessus, aussi sur téléphone, où le survol n’existe pas. Rien ne bouge ni ne grossit.
 - Version history, microphone and camera: every list and field now has the same look, with a clear edge and a full-size touch target on a phone.
