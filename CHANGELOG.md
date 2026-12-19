@@ -1,5 +1,7 @@
 # Changelog
 
+- Heatmaps show a colour legend from 0 to the busiest slot, and can use a log scale so one very busy hour no longer hides every other.
+  fr: Les cartes de chaleur affichent une légende de couleur de 0 à la case la plus achalandée, et peuvent utiliser une échelle log pour qu’une heure très achalandée ne cache plus toutes les autres.
 - Every button, menu row, list row, tab and tile now shows a press colour when you tap or click it, including on phones where hover never shows. Nothing moves or grows.
   fr: Chaque bouton, ligne de menu, ligne de liste, onglet et tuile change maintenant de couleur quand vous le touchez ou cliquez dessus, aussi sur téléphone, où le survol n’existe pas. Rien ne bouge ni ne grossit.
 - Version history, microphone and camera: every list and field now has the same look, with a clear edge and a full-size touch target on a phone.
