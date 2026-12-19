@@ -64,10 +64,7 @@ export function pinned(json, version) {
 }
 
 /**
- * Packages that cannot be built yet, with the reason. system-client reaches into worker/ for its
- * schemas, so its declarations would point outside the package. Move the schemas into a package
- * (core/schemas) and delete the entry.
+ * Packages that cannot be built yet, with the reason. Empty today: system-client used to reach into
+ * worker/ for its schemas; they now live in @blue-design/system-schemas.
  */
-export const NOT_BUILDABLE = {
-  'system-client': 'imports ../../../worker/src/lib/system/schemas (outside the package)',
-};
+export const NOT_BUILDABLE = {};

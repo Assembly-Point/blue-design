@@ -12,6 +12,8 @@ import { join } from 'node:path';
 export const LAYERS = {
   // core holds the storage layer every package writes through, so it sits under all of them.
   core: -2,
+  // The Zod contract of the system API, shared by the Worker and system-client; it imports no package.
+  'system-schemas': -2,
   tokens: 0,
   variants: 0,
   // i18n reads the storage layer for the saved language and sits under tokens, which use it for their text.
