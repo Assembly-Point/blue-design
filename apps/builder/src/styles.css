@@ -17,6 +17,21 @@
   --color-acc-fg: var(--ap-acc-fg);
 }
 
+/* Builder chrome tokens, the one place the fallback colours live. Each follows the page theme's --ap-* value
+   when it exists and falls back to the dark builder palette (same values as the apds dark skin in tokens.ts). */
+:root {
+  --ab-bg: var(--ap-bg, #0d1117);
+  --ab-panel: var(--ap-panel, #151b23);
+  --ab-line: var(--ap-line, #262e38);
+  --ab-fg: var(--ap-fg, #e6edf3);
+  --ab-mute: var(--ap-mute, #8b949e);
+  --ab-acc: var(--ap-acc, #2f81f7);
+  --ab-acc-fg: var(--ap-acc-fg, #fff);
+  --ab-danger: #f85149; /* drop-target error and invalid markers */
+  --ab-guide: #f0f; /* alignment guides: magenta so they never match a design colour */
+  --ab-handle-fill: #fff; /* resize handles stay white on every canvas colour */
+}
+
 /* Builder chrome. Every colour is an --ap-* token with a fallback, so it follows the page theme. */
 html,
 body,
@@ -27,8 +42,8 @@ body,
 body {
   font-family: var(--ap-font, system-ui, sans-serif);
   font-size: 13px;
-  background: var(--ap-bg, #0d1117);
-  color: var(--ap-fg, #e6edf3);
+  background: var(--ab-bg);
+  color: var(--ab-fg);
 }
 button,
 input,
@@ -43,8 +58,8 @@ select {
   grid-template-rows: 44px auto minmax(0, 1fr) auto;
   grid-template-areas: "bar" "banner" "body" "foot";
   height: 100%;
-  background: var(--ap-bg, #0d1117);
-  color: var(--ap-fg, #e6edf3);
+  background: var(--ab-bg);
+  color: var(--ab-fg);
   /* Dark canvas in both themes: text tokens must use their dark values here. */
   --ap-text: #e8edf2;
   --ap-text-muted: #98a3b0;
@@ -58,8 +73,8 @@ select {
   align-items: center;
   gap: 10px;
   padding: 0 10px;
-  border-bottom: 1px solid var(--ap-line, #262e38);
-  background: var(--ap-panel, #151b23);
+  border-bottom: 1px solid var(--ab-line);
+  background: var(--ab-panel);
   overflow-x: auto;
 }
 .ab-brand {
@@ -68,7 +83,7 @@ select {
   align-items: center;
   gap: 6px;
   font-weight: 700;
-  color: var(--ap-acc, #2f81f7);
+  color: var(--ab-acc);
 }
 .ab-spacer {
   flex: 1;
@@ -93,12 +108,12 @@ select {
 }
 .ab-toolbar button:hover:not(:disabled),
 .ab-select:hover {
-  background: var(--ap-bg, #0d1117);
-  border-color: var(--ap-line, #262e38);
+  background: var(--ab-bg);
+  border-color: var(--ab-line);
 }
 .ab-toolbar button[aria-pressed="true"] {
-  background: var(--ap-acc, #2f81f7);
-  color: var(--ap-acc-fg, #fff);
+  background: var(--ab-acc);
+  color: var(--ab-acc-fg);
 }
 .ab-toolbar button:disabled {
   opacity: 0.4;
@@ -107,7 +122,7 @@ select {
 :where(.ab-app) button:focus-visible,
 :where(.ab-app) input:focus-visible,
 :where(.ab-app) select:focus-visible {
-  outline: 2px solid var(--ap-acc, #2f81f7);
+  outline: 2px solid var(--ab-acc);
   outline-offset: 1px;
 }
 .ab-select select {
@@ -115,16 +130,16 @@ select {
   border: 0;
 }
 .ab-select option {
-  background: var(--ap-panel, #151b23);
+  background: var(--ab-panel);
 }
 .ab-saved {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--ap-mute, #8b949e);
+  color: var(--ab-mute);
 }
 .ab-saved[data-state="error"] {
-  color: #f85149;
+  color: var(--ab-danger);
 }
 .spin {
   animation: spin 1s linear infinite;
@@ -146,17 +161,17 @@ select {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background: var(--ap-panel, #151b23);
+  background: var(--ab-panel);
 }
 .ab-left > .ab-panel,
 .ab-right .ab-panel {
   flex: 1;
 }
 .ab-left {
-  border-right: 1px solid var(--ap-line, #262e38);
+  border-right: 1px solid var(--ab-line);
 }
 .ab-right {
-  border-left: 1px solid var(--ap-line, #262e38);
+  border-left: 1px solid var(--ab-line);
 }
 .ab-panel {
   display: flex;
@@ -164,7 +179,7 @@ select {
   min-height: 0;
 }
 .ab-left .ab-panel + .ab-panel {
-  border-top: 1px solid var(--ap-line, #262e38);
+  border-top: 1px solid var(--ab-line);
 }
 .ab-panel-head {
   display: flex;
@@ -172,7 +187,7 @@ select {
   gap: 6px;
   padding: 8px 10px;
   font-weight: 600;
-  color: var(--ap-mute, #8b949e);
+  color: var(--ab-mute);
   font-size: 11px;
   letter-spacing: 0.04em;
 }
@@ -183,7 +198,7 @@ select {
   padding: 0 8px 8px;
 }
 .ab-muted {
-  color: var(--ap-mute, #8b949e);
+  color: var(--ab-mute);
   padding: 4px 2px;
 }
 .ab-search {
@@ -193,9 +208,9 @@ select {
   margin: 0 8px 6px;
   padding: 0 8px;
   height: 28px;
-  border: 1px solid var(--ap-line, #262e38);
+  border: 1px solid var(--ab-line);
   border-radius: var(--ap-radius-sm, 6px);
-  background: var(--ap-bg, #0d1117);
+  background: var(--ab-bg);
 }
 .ab-search input {
   flex: 1;
@@ -210,7 +225,7 @@ select {
   font-weight: 600;
 }
 .ab-count {
-  color: var(--ap-mute, #8b949e);
+  color: var(--ab-mute);
   font-weight: 400;
   margin-left: 4px;
 }
@@ -226,8 +241,8 @@ select {
   gap: 8px;
   padding: 8px;
   border-radius: var(--ap-radius-sm, 6px);
-  border: 1px solid var(--ap-line, #262e38);
-  background: var(--ap-bg, #0d1117);
+  border: 1px solid var(--ab-line);
+  background: var(--ab-bg);
   cursor: grab;
   text-align: left;
   min-width: 0;
@@ -235,7 +250,7 @@ select {
   overflow-wrap: anywhere;
 }
 .ab-item:hover {
-  border-color: var(--ap-acc, #2f81f7);
+  border-color: var(--ab-acc);
 }
 
 .ab-tree,
@@ -255,11 +270,11 @@ select {
   position: relative;
 }
 .ab-row:hover {
-  background: var(--ap-bg, #0d1117);
+  background: var(--ab-bg);
 }
 .ab-row.is-selected {
-  background: var(--ap-acc, #2f81f7);
-  color: var(--ap-acc-fg, #fff);
+  background: var(--ab-acc);
+  color: var(--ab-acc-fg);
 }
 .ab-row-label {
   flex: 1;
@@ -268,13 +283,13 @@ select {
   line-height: 1.2;
 }
 .ab-row.drop-before {
-  box-shadow: inset 0 2px 0 var(--ap-acc, #2f81f7);
+  box-shadow: inset 0 2px 0 var(--ab-acc);
 }
 .ab-row.drop-after {
-  box-shadow: inset 0 -2px 0 var(--ap-acc, #2f81f7);
+  box-shadow: inset 0 -2px 0 var(--ab-acc);
 }
 .ab-row.drop-inside {
-  outline: 2px solid var(--ap-acc, #2f81f7);
+  outline: 2px solid var(--ab-acc);
   outline-offset: -2px;
 }
 .ab-icon-btn {
@@ -305,7 +320,7 @@ select {
   gap: 8px;
 }
 .ab-field label {
-  color: var(--ap-mute, #8b949e);
+  color: var(--ab-mute);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -317,9 +332,9 @@ select {
   min-width: 0;
   height: 28px;
   padding: 0 6px;
-  border: 1px solid var(--ap-line, #262e38);
+  border: 1px solid var(--ab-line);
   border-radius: var(--ap-radius-sm, 6px);
-  background: var(--ap-bg, #0d1117);
+  background: var(--ab-bg);
 }
 .ab-num {
   display: flex;
@@ -346,9 +361,9 @@ select {
   overflow: auto;
   padding: 0;
   overscroll-behavior: contain;
-  background-color: var(--ap-bg, #0d1117);
+  background-color: var(--ab-bg);
   background-image: radial-gradient(
-    color-mix(in srgb, var(--ap-mute, #8b949e) 35%, transparent) 1px,
+    color-mix(in srgb, var(--ab-mute) 35%, transparent) 1px,
     transparent 1px
   );
   background-size: 16px 16px;
@@ -385,9 +400,9 @@ select {
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--ap-line, #262e38);
+  border: 1px solid var(--ab-line);
   border-radius: 8px;
-  background: var(--ap-panel, #151b23);
+  background: var(--ab-panel);
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.3);
 }
 .ab-zoombar button {
@@ -398,13 +413,13 @@ select {
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--ap-fg, #e6edf3);
+  color: var(--ab-fg);
   cursor: pointer;
   font: inherit;
   font-size: 12px;
 }
 .ab-zoombar button:hover {
-  background: var(--ap-bg, #0d1117);
+  background: var(--ab-bg);
 }
 .ab-zoomval {
   padding: 0 6px;
@@ -419,8 +434,8 @@ select {
   width: calc(9px / var(--ab-z, 1));
   height: calc(9px / var(--ab-z, 1));
   transform: translate(-50%, -50%);
-  background: #fff;
-  border: calc(1.5px / var(--ab-z, 1)) solid var(--ap-acc, #2f81f7);
+  background: var(--ab-handle-fill);
+  border: calc(1.5px / var(--ab-z, 1)) solid var(--ab-acc);
   border-radius: calc(2px / var(--ab-z, 1));
   pointer-events: auto;
   touch-action: none;
@@ -467,7 +482,7 @@ select {
   position: relative;
   border-radius: 6px;
   box-shadow:
-    0 0 0 1px var(--ap-line, #262e38),
+    0 0 0 1px var(--ab-line),
     0 12px 40px rgb(0 0 0 / 0.25);
   user-select: none;
   overflow: hidden;
@@ -482,13 +497,13 @@ select {
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--ap-mute, #8b949e);
+  color: var(--ab-mute);
   pointer-events: none;
 }
 .ab-missing {
   padding: 8px;
-  border: 1px dashed #f85149;
-  color: #f85149;
+  border: 1px dashed var(--ab-danger);
+  color: var(--ab-danger);
 }
 .ab-overlay {
   position: absolute;
@@ -499,26 +514,26 @@ select {
   position: absolute;
 }
 .ab-selected {
-  outline: calc(2px / var(--ab-z, 1)) solid var(--ap-acc, #2f81f7);
+  outline: calc(2px / var(--ab-z, 1)) solid var(--ab-acc);
   outline-offset: 0;
 }
 .ab-hover {
-  outline: calc(1px / var(--ab-z, 1)) solid var(--ap-acc, #2f81f7);
+  outline: calc(1px / var(--ab-z, 1)) solid var(--ab-acc);
   opacity: 0.6;
 }
 .ab-ghost {
-  border: 1px dashed var(--ap-acc, #2f81f7);
-  background: color-mix(in srgb, var(--ap-acc, #2f81f7) 12%, transparent);
+  border: 1px dashed var(--ab-acc);
+  background: color-mix(in srgb, var(--ab-acc) 12%, transparent);
 }
 .ab-dropbox {
-  outline: 2px dashed var(--ap-acc, #2f81f7);
+  outline: 2px dashed var(--ab-acc);
 }
 .ab-dropline {
-  background: var(--ap-acc, #2f81f7);
+  background: var(--ab-acc);
   border-radius: 2px;
 }
 .ab-guide {
-  background: #f0f;
+  background: var(--ab-guide);
   opacity: 0.8;
 }
 .ab-guide-x {
@@ -539,9 +554,9 @@ select {
   margin: 0;
   padding: 4px;
   min-width: 190px;
-  border: 1px solid var(--ap-line, #262e38);
+  border: 1px solid var(--ab-line);
   border-radius: var(--ap-radius, 10px);
-  background: var(--ap-panel, #151b23);
+  background: var(--ab-panel);
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
 }
 .ab-menu button {
@@ -558,8 +573,8 @@ select {
   text-align: left;
 }
 .ab-menu button:hover:not(:disabled) {
-  background: var(--ap-acc, #2f81f7);
-  color: var(--ap-acc-fg, #fff);
+  background: var(--ab-acc);
+  color: var(--ab-acc-fg);
 }
 .ab-menu button:disabled {
   opacity: 0.4;
@@ -573,8 +588,8 @@ kbd {
     monospace;
   padding: 1px 5px;
   border-radius: 4px;
-  border: 1px solid var(--ap-line, #262e38);
-  color: var(--ap-mute, #8b949e);
+  border: 1px solid var(--ab-line);
+  color: var(--ab-mute);
 }
 .ab-notice {
   position: fixed;
@@ -586,8 +601,8 @@ kbd {
   gap: 6px;
   padding: 8px 12px;
   border-radius: var(--ap-radius, 10px);
-  background: var(--ap-panel, #151b23);
-  border: 1px solid var(--ap-line, #262e38);
+  background: var(--ab-panel);
+  border: 1px solid var(--ab-line);
   z-index: 60;
 }
 .ab-modal {
@@ -602,8 +617,8 @@ kbd {
   width: min(460px, 92vw);
   padding: 12px 16px 16px;
   border-radius: var(--ap-radius, 10px);
-  border: 1px solid var(--ap-line, #262e38);
-  background: var(--ap-panel, #151b23);
+  border: 1px solid var(--ab-line);
+  background: var(--ab-panel);
 }
 .ab-card header {
   display: flex;
@@ -623,7 +638,7 @@ kbd {
 }
 .ab-card dd {
   margin: 0;
-  color: var(--ap-mute, #8b949e);
+  color: var(--ab-mute);
   text-align: right;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -635,18 +650,18 @@ kbd {
 /* Press feedback: colour only, never size. */
 .ab-toolbar button:active:not(:disabled),
 .ab-select:active {
-  background: color-mix(in srgb, var(--ap-acc, #2f81f7) 25%, var(--ap-bg, #0d1117));
+  background: color-mix(in srgb, var(--ab-acc) 25%, var(--ab-bg));
 }
 .ab-item:active {
-  background: color-mix(in srgb, var(--ap-acc, #2f81f7) 20%, transparent);
+  background: color-mix(in srgb, var(--ab-acc) 20%, transparent);
 }
 .ab-icon-btn:active {
   background: color-mix(in srgb, currentColor 28%, transparent);
 }
 .ab-app .ab-templates-dialog {
-  color: var(--ap-fg, #e6edf3);
-  background: var(--ap-panel, #151b23);
-  border: 1px solid var(--ap-line, #262e38);
+  color: var(--ab-fg);
+  background: var(--ab-panel);
+  border: 1px solid var(--ab-line);
 }
 .ab-app .ab-templates-dialog h2 {
   color: inherit;
@@ -667,21 +682,21 @@ kbd {
   padding: 16px;
   font: inherit;
   text-align: start;
-  color: var(--ap-fg, #e6edf3);
-  background: var(--ap-bg, #0d1117);
-  border: 1px solid var(--ap-line, #262e38);
+  color: var(--ab-fg);
+  background: var(--ab-bg);
+  border: 1px solid var(--ab-line);
   border-radius: var(--ap-radius, 10px);
   cursor: pointer;
 }
 .ab-template:hover,
 .ab-template:focus-visible {
-  border-color: var(--ap-acc, #2f81f7);
+  border-color: var(--ab-acc);
 }
 .ab-template:active {
-  background: color-mix(in srgb, var(--ap-acc, #2f81f7) 20%, var(--ap-bg, #0d1117));
+  background: color-mix(in srgb, var(--ab-acc) 20%, var(--ab-bg));
 }
 .ab-template span {
-  color: var(--ap-mute, #8b949e);
+  color: var(--ab-mute);
   font-size: 13px;
 }
 .ab-menu button:active:not(:disabled) {
@@ -691,7 +706,7 @@ kbd {
 .ab-icon-btn:focus-visible,
 .ab-item:focus-visible,
 .ab-menu button:focus-visible {
-  outline: 2px solid var(--ap-acc, #2f81f7);
+  outline: 2px solid var(--ab-acc);
   outline-offset: 1px;
 }
 
@@ -710,8 +725,8 @@ kbd {
   gap: 2px;
   padding: 2px;
   border-radius: 6px;
-  background: var(--ap-acc, #2f81f7);
-  color: var(--ap-acc-fg, #fff);
+  background: var(--ab-acc);
+  color: var(--ab-acc-fg);
   font-size: 11px;
   white-space: nowrap;
 }

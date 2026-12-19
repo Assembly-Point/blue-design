@@ -183,7 +183,7 @@ export function Wizard({
                 {clickable ? (
                   <button
                     type="button"
-                    className="flex items-center gap-2 rounded-blue-design px-1 py-0.5 text-sm text-fg hover:text-acc"
+                    className="flex items-center gap-2 rounded-blue-design px-1 py-0.5 text-sm text-fg hover:bg-ap-hover hover:text-acc active:bg-ap-press"
                     aria-label={stepButtonTitle(index)}
                     onClick={() => move(jumpToStep(state, index))}
                   >

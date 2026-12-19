@@ -2,6 +2,10 @@
 
 - Sliders and checkboxes show hover and press colours; the slider thumb never changes size, and the colour fades only when reduced motion is off.
   fr: Les curseurs et les cases à cocher affichent des couleurs au survol et à l’appui ; la poignée du curseur ne change jamais de taille, et la couleur ne s’estompe que si le mouvement réduit n’est pas activé.
+- Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
+  fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
+- Quiet controls (breadcrumbs, wizard steps, footer links) now show a hover tint and a stronger pressed tint, and the colours of the builder, spinners, pearl effects and sign-in screen come from named tokens.
+  fr: Les commandes discrètes (fil d’Ariane, étapes de l’assistant, liens du pied de page) montrent une teinte au survol et une teinte plus forte à l’appui, et les couleurs du constructeur, des indicateurs de chargement, des effets nacrés et de l’écran de connexion viennent de jetons nommés.
 - Text, status words and form field edges meet WCAG AA contrast in every skin, light and dark: muted text, field borders and the warning, error and info colours are a little darker or lighter where they were too faint.
   fr: Le texte secondaire, les mots d’état et les contours des champs atteignent le contraste WCAG AA dans chaque habillage, en clair et en sombre : quelques couleurs un peu plus foncées ou plus pâles là où elles étaient trop faibles.
 - Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
