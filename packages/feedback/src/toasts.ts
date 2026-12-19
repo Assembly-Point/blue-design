@@ -151,7 +151,8 @@ export function createToastStore(now: () => number = Date.now): ToastStore {
       else if (ms > 0) left.set(id, ms);
       return id;
     },
-    undoable({ title, onUndo, onCommit, ms = 6000, label = 'Undo' }) {
+    // 10 s: long enough to read the message and reach Undo with a keyboard or a screen reader.
+    undoable({ title, onUndo, onCommit, ms = 10000, label = 'Undo' }) {
       return store.show({
         title,
         ms,

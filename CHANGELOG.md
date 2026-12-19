@@ -11,6 +11,10 @@
 - Phone: the footer is shorter and floats over the page without taking space, and a drag that starts on it scrolls the page.
   fr: Téléphone : le pied de page est plus court, flotte au-dessus de la page sans prendre de place, et un glissement qui commence dessus fait défiler la page.
 
+- Toast announcements no longer repeat when older toasts change.
+  fr: Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
+- Builder: the keyboard shortcuts dialog closes with Escape, keeps Tab inside it and returns focus to the button that opened it. Undo messages stay on screen for 10 seconds instead of 6.
+  fr: Constructeur : la fenêtre des raccourcis clavier se ferme avec Échap, garde la touche Tab à l’intérieur et rend le focus au bouton qui l’a ouverte. Les messages d’annulation restent affichés 10 secondes au lieu de 6.
 - New file picker field (FileInput): a themed button with the chosen file names, a label and an error line, built on the native file input so the keyboard and screen readers work. Toast announcements no longer repeat when older toasts change.
   fr: Nouveau champ de sélection de fichiers (FileInput) : un bouton thématisé avec les noms des fichiers choisis, une étiquette et une ligne d’erreur, construit sur le champ de fichier natif pour que le clavier et les lecteurs d’écran fonctionnent. Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
 - Components: new range slider with two thumbs for picking a band (prices, dates, sizes), and a file field that lists the chosen files with a remove button each and says which ones were refused for their type, size or count.
