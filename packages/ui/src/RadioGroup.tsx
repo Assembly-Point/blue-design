@@ -84,7 +84,8 @@ export function RadioGroup<T extends string = string>({
               key={o.value}
               htmlFor={id}
               className={cn(
-                'inline-flex min-h-6 cursor-pointer items-start gap-2.5 py-0.5 text-sm text-fg',
+                // The row, not the dot, is the touch target: 44 px on phones and touch screens (responsive.css).
+                'inline-flex min-h-6 cursor-pointer items-start gap-2.5 py-0.5 text-sm text-fg max-md:min-h-11 max-md:items-center pointer-coarse:min-h-11 pointer-coarse:items-center',
                 off && 'cursor-not-allowed opacity-50',
               )}
             >
@@ -98,7 +99,8 @@ export function RadioGroup<T extends string = string>({
                 aria-describedby={o.description ? `${id}-desc` : undefined}
                 onChange={() => pick(o.value)}
                 className={cn(
-                  'mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-[var(--ap-border-strong)] bg-bg',
+                  // border-mute, not the border token: an unchecked dot must reach 3:1 against the page (WCAG 1.4.11).
+                  'blue-design-radio mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-mute bg-bg max-md:mt-0 pointer-coarse:mt-0',
                   'checked:border-acc-solid checked:bg-acc-solid checked:shadow-[inset_0_0_0_3px_var(--ap-bg)]',
                   'hover:enabled:border-acc-solid motion-safe:transition-colors',
                   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',

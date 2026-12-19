@@ -16,7 +16,6 @@
     "@blue-design/core": "*",
     "@blue-design/feedback": "*",
     "@blue-design/i18n": "*",
-    "@blue-design/ui": "*",
     "lucide-react": "^1.94.0"
   },
   "peerDependencies": {
