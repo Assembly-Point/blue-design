@@ -207,6 +207,13 @@
   :where(button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], summary) {
     white-space: nowrap;
   }
+  /* Panels shown in the top layer (useTopLayer in packages/ui) are placed by script: drop the
+     browser's centring, and its overflow: auto, which would cut off a menu opened inside one. */
+  :where([popover]) {
+    inset: auto;
+    margin: 0;
+    overflow: visible;
+  }
 }
 
 body {
