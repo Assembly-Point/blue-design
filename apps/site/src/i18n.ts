@@ -73,6 +73,9 @@ export const siteMessages = registerCatalog(
       'Site.Palette.Brand.Keywords': 'logo, couleurs, identité',
       'Site.Palette.Licenses.Title': 'Licences',
       'Site.Palette.Licenses.Keywords': 'licence, licences, MIT, source ouverte',
+      'Site.Palette.Privacy.Title': 'Confidentialité',
+      'Site.Palette.Privacy.Keywords':
+        'vie privée, témoins, cookies, données, mesure, Google Analytics',
       'Site.Palette.Tests.Title': 'Tests',
       'Site.Palette.Tests.Keywords': 'résultats, essais, vérification',
       'Site.Palette.Blog.Title': 'Blogue',
@@ -464,6 +467,8 @@ export const siteMessages = registerCatalog(
       'Site.Palette.Brand.Keywords': 'logo, colours, identity',
       'Site.Palette.Licenses.Title': 'Licences',
       'Site.Palette.Licenses.Keywords': 'license, licences, MIT, open source',
+      'Site.Palette.Privacy.Title': 'Privacy',
+      'Site.Palette.Privacy.Keywords': 'cookies, data, tracking, analytics, Google Analytics, GDPR',
       'Site.Palette.Tests.Title': 'Tests',
       'Site.Palette.Tests.Keywords': 'results, checks, verify',
       'Site.Palette.Blog.Title': 'Blog',
