@@ -77,3 +77,4 @@
 2026-12-19 claude system schemas moved to @blue-design/system-schemas, every package builds (packages/system-schemas, worker/src, scripts)
 - 2026-12-19 · claude · build-packages: dist manifests now carry license, repository, homepage, publishConfig (scripts/build-packages.mjs)
 2026-12-19 claude TestsPage error text has role=alert (apps/site/src/TestsPage.tsx); audit a11y item
+- 2026-12-19 claude: package-lock.json synced with workspace deps (lucide-react in ui, zod in charts, adaptive in three) so npm install and typecheck agree on main. Files: package-lock.json, handoffs/LOG.md
