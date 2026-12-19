@@ -22,6 +22,7 @@ import { type ButtonHTMLAttributes, type ReactNode, type Ref, useCallback, useRe
 import { useButtonLabelFit } from './buttonLabel';
 import { useUiT } from './catalog';
 import { cn } from './cn';
+import { BUTTON_BORDER, CONTROL_SHADOW, FIELD_BORDER } from './controlEdge';
 import { ripple } from './ripple';
 import { Spinner } from './Spinner';
 
@@ -108,7 +109,10 @@ export function Button({
       }}
       className={cn(
         // whitespace-nowrap: a label takes more width before it ever takes a second line.
-        'relative inline-flex items-center gap-2 rounded-blue-design-sm border text-sm font-medium whitespace-nowrap',
+        'relative inline-flex items-center gap-2 rounded-blue-design-sm text-sm font-medium whitespace-nowrap',
+        // Outlined buttons keep a 1px floor: in Soft studio economy mode the shadow is off too, and the
+        // outline is all that separates them from the page. Filled and ghost buttons follow the skin exactly.
+        variant === 'secondary' && !pearl ? FIELD_BORDER : BUTTON_BORDER,
         // Icon and label start at the left edge: when the label changes (Send, then Sending) or the
         // width is locked to the longest label, the icon stays put. Icon-only buttons stay centred.
         hasLabel ? 'justify-start text-left' : 'justify-center',
@@ -118,6 +122,8 @@ export function Button({
         pearl
           ? 'blue-design-pearl border-[color:var(--ap-pearl-edge)] active:brightness-90'
           : variants[variant],
+        // Skin lift or bevel on filled and outlined buttons; ghost stays flat.
+        !pearl && variant !== 'ghost' && CONTROL_SHADOW,
         // Icon-only: a square target like shadcn's. The text padding must not be there at all: cn() keeps both
         // classes, px-3 wins over p-0 and squeezes a 16 px icon down to 10 px.
         children ? sizes[size].text : sizes[size].icon,

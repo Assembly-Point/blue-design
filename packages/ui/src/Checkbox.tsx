@@ -13,6 +13,7 @@
  */
 import { type InputHTMLAttributes, useEffect, useId, useRef } from 'react';
 import { cn } from './cn';
+import { FIELD_BORDER } from './controlEdge';
 
 export interface CheckboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'children'> {
@@ -69,7 +70,8 @@ export function Checkbox({
           }
           onChange={(e) => onChange?.(e.currentTarget.checked)}
           className={cn(
-            'peer mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-[4px] border border-field bg-bg',
+            'peer mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-[4px] border-field bg-bg',
+            FIELD_BORDER,
             'checked:border-acc-solid checked:bg-acc-solid indeterminate:border-acc-solid indeterminate:bg-acc-solid',
             'hover:enabled:border-mute hover:enabled:not-checked:not-indeterminate:bg-fg/5 active:enabled:not-checked:not-indeterminate:bg-fg/10 hover:enabled:checked:bg-acc-solid/85 active:enabled:checked:bg-acc-solid/70 hover:enabled:indeterminate:bg-acc-solid/85 active:enabled:indeterminate:bg-acc-solid/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
             'bg-no-repeat bg-center',

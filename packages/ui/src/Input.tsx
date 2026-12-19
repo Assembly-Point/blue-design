@@ -15,6 +15,7 @@
  */
 import { forwardRef, type InputHTMLAttributes, type ReactNode, useId } from 'react';
 import { cn } from './cn';
+import { CONTROL_SHADOW, FIELD_BORDER } from './controlEdge';
 import { Outline } from './Outline';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -43,7 +44,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <Outline active={outline} getLevel={getLevel}>
         <div
           className={cn(
-            'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
+            'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
+            FIELD_BORDER,
+            CONTROL_SHADOW,
             error ? 'border-bad' : 'border-field',
             !error && !rest.disabled && 'hover:border-mute',
           )}

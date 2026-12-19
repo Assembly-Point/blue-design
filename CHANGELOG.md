@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- Buttons and fields now follow the chosen skin: thicker edges in Retro bevel and Candy, a soft lift in Soft studio. Fields always keep a visible edge.
+  fr: Les boutons et les champs suivent maintenant l’habillage choisi : bordures plus épaisses en Biseau rétro et Bonbon, léger relief en Studio doux. Les champs gardent toujours une bordure visible.
+
 - Status words and calendar days outside the month are easier to read in light mode, and the builder's own panels follow the page's light or dark theme.
   fr: Les mots d'état et les jours hors du mois du calendrier sont plus lisibles en mode clair, et les panneaux du constructeur suivent le thème clair ou sombre de la page.
 
