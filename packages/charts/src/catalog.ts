@@ -247,6 +247,7 @@ export const chartsMessages = registerCatalog(
       'Charts.XY.Chart.Label': 'Graphique {title}',
       'Charts.XY.X.Label': 'X',
       'Charts.XY.Summary.Label': '{title} : {names}',
+      'Charts.Partial.Label': '{label} (en cours)',
 
       'Charts.Spark.Label': 'Tendance, {count} points',
       'Charts.Spark.Point.Label': 'Point {index} sur {count} : {value}',
@@ -561,6 +562,7 @@ export const chartsMessages = registerCatalog(
       'Charts.XY.Chart.Label': '{title} chart',
       'Charts.XY.X.Label': 'X',
       'Charts.XY.Summary.Label': '{title}: {names}',
+      'Charts.Partial.Label': '{label} (in progress)',
 
       'Charts.Spark.Label': 'Trend, {count} points',
       'Charts.Spark.Point.Label': 'Point {index} of {count}: {value}',
