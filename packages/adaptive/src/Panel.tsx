@@ -8,6 +8,7 @@
  * Labels come from messages.ts in French and English, and icons come from lucide-react.
  */
 
+import { RadioGroup } from '@blue-design/ui';
 import {
   Activity,
   Box,
@@ -71,22 +72,26 @@ export function ModeSwitch({ compact = false }: { compact?: boolean }) {
   const label = (p: PerfPref) =>
     p === 'auto' ? msg('Adaptive.Panel.Mode.Auto.Title', lang) : modeName(p, lang);
   return (
-    <fieldset className="blue-design-adp__seg">
-      <legend className="blue-design-adp__sr">{msg('Adaptive.Panel.Mode.Label', lang)}</legend>
-      {PREFS.map((p) => (
-        <label key={p} className="blue-design-adp__btn" title={compact ? label(p) : undefined}>
-          <input
-            type="radio"
-            name="apds-perf-pref"
-            className="blue-design-adp__sr"
-            checked={s.pref === p}
-            onChange={() => c.setPref(p)}
-          />
-          {p === 'auto' ? <Sparkles size={16} aria-hidden /> : <ModeIcon mode={p} size={16} />}
-          <span>{label(p)}</span>
-        </label>
-      ))}
-    </fieldset>
+    <RadioGroup<PerfPref>
+      label={msg('Adaptive.Panel.Mode.Label', lang)}
+      hideLabel
+      name="apds-perf-pref"
+      orientation="horizontal"
+      value={s.pref}
+      onChange={(p) => c.setPref(p)}
+      options={PREFS.map((p) => ({
+        value: p,
+        // Compact mode shows the icon only; the name stays for screen readers and as a tooltip.
+        label: compact ? (
+          <span className="sr-only" title={label(p)}>
+            {label(p)}
+          </span>
+        ) : (
+          label(p)
+        ),
+        icon: p === 'auto' ? <Sparkles size={16} aria-hidden /> : <ModeIcon mode={p} size={16} />,
+      }))}
+    />
   );
 }
 

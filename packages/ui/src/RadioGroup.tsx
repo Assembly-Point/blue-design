@@ -1,0 +1,127 @@
+/**
+ * RadioGroup.tsx: a set of native radio buttons with a required group name.
+ *
+ * Where it lives: packages/ui. Use it to pick exactly one option out of a short list. For an
+ * on/off setting use Switch; for several independent choices use Checkbox.
+ *
+ * What it gives you: real input type="radio" elements sharing one name, so the browser already
+ * does Tab into the group, arrow keys to move and select, and screen readers announce "n of m".
+ * The group is a fieldset with a legend, which is the accessible name. Works controlled (value)
+ * or uncontrolled (defaultValue).
+ *
+ * Each row's label is at least 24 px tall (WCAG 2.5.8) and the whole row is clickable, while the
+ * visible dot stays 16 px. Colour changes only on hover, press and focus; nothing changes size.
+ */
+import { type ReactNode, useId, useState } from 'react';
+import { cn } from './cn';
+
+export interface RadioOption<T extends string = string> {
+  value: T;
+  label: ReactNode;
+  /** Optional line under the label, linked to the input for screen readers. */
+  description?: ReactNode;
+  /** Optional icon shown between the dot and the label; decorative. */
+  icon?: ReactNode;
+  disabled?: boolean;
+}
+
+export interface RadioGroupProps<T extends string = string> {
+  /** Selected value; makes the group controlled. */
+  value?: T;
+  /** Initial value when uncontrolled. */
+  defaultValue?: T;
+  onChange?: (value: T) => void;
+  options: RadioOption<T>[];
+  /** Name of the group, used as the legend. Required. */
+  label: ReactNode;
+  /** Hide the legend visually; screen readers still read it. */
+  hideLabel?: boolean;
+  /** Form field name; generated when omitted. */
+  name?: string;
+  orientation?: 'vertical' | 'horizontal';
+  disabled?: boolean;
+  className?: string;
+}
+
+export function RadioGroup<T extends string = string>({
+  value,
+  defaultValue,
+  onChange,
+  options,
+  label,
+  hideLabel = false,
+  name,
+  orientation = 'vertical',
+  disabled = false,
+  className,
+}: RadioGroupProps<T>) {
+  const auto = useId();
+  const groupName = name ?? auto;
+  const [inner, setInner] = useState<T | undefined>(defaultValue);
+  const current = value !== undefined ? value : inner;
+
+  const pick = (next: T) => {
+    if (value === undefined) setInner(next);
+    onChange?.(next);
+  };
+
+  return (
+    <fieldset disabled={disabled} className={cn('m-0 min-w-0 border-0 p-0', className)}>
+      <legend className={cn('mb-1 p-0 text-sm font-medium text-fg', hideLabel && 'sr-only')}>
+        {label}
+      </legend>
+      <div
+        className={cn(
+          'flex gap-x-4 gap-y-0.5',
+          orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap',
+        )}
+      >
+        {options.map((o) => {
+          const id = `${groupName}-${o.value}`;
+          const off = disabled || o.disabled;
+          return (
+            <label
+              key={o.value}
+              htmlFor={id}
+              className={cn(
+                'inline-flex min-h-6 cursor-pointer items-start gap-2.5 py-0.5 text-sm text-fg',
+                off && 'cursor-not-allowed opacity-50',
+              )}
+            >
+              <input
+                id={id}
+                type="radio"
+                name={groupName}
+                value={o.value}
+                checked={current === o.value}
+                disabled={off}
+                aria-describedby={o.description ? `${id}-desc` : undefined}
+                onChange={() => pick(o.value)}
+                className={cn(
+                  'mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-[var(--ap-border-strong)] bg-bg',
+                  'checked:border-acc-solid checked:bg-acc-solid checked:shadow-[inset_0_0_0_3px_var(--ap-bg)]',
+                  'hover:enabled:border-acc-solid motion-safe:transition-colors',
+                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
+                  'disabled:cursor-not-allowed',
+                )}
+              />
+              {o.icon && (
+                <span aria-hidden className="mt-0.5 inline-flex shrink-0 items-center">
+                  {o.icon}
+                </span>
+              )}
+              <span className="flex flex-col">
+                <span className="font-medium">{o.label}</span>
+                {o.description && (
+                  <span id={`${id}-desc`} className="text-mute">
+                    {o.description}
+                  </span>
+                )}
+              </span>
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
