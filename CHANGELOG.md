@@ -7,6 +7,8 @@
   fr: Téléphone : une table avec beaucoup de filtres les replie derrière un seul bouton Filtres, pour que les lignes restent près du haut; les filtres actifs restent visibles sous forme de jetons.
 - New segmented control for picking one option among a few (a chart period, a unit); the welcome screen now shows both languages side by side.
   fr: Nouveau sélecteur segmenté pour choisir une option parmi quelques-unes (une période de graphique, une unité); l’écran d’accueil affiche maintenant les deux langues côte à côte.
+- Keyboard: arrow keys in a tab strip now move focus with the selection, the overflow menu and the phone More sheet keep focus inside and Escape brings you back to the button that opened them.
+  fr: Clavier : les flèches d’une rangée d’onglets déplacent maintenant le focus avec la sélection, le menu de débordement et la feuille Plus du téléphone gardent le focus à l’intérieur, et Échap ramène au bouton qui les a ouverts.
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
 - Reduced motion now also stops looping animations (spinners, shimmer, pulse) instead of flickering. Sliders show a focus ring, Switch keeps working when a page adds its own click action, and a Textarea counter works for pre-filled text.
