@@ -1,4 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Select } from './Select';
 
@@ -8,38 +10,60 @@ const sizes = [
   { value: 'l', label: 'Large', disabled: true },
 ];
 
+function ControlledSelect() {
+  const [v, setV] = useState('s');
+  return <Select label="Size" options={sizes} value={v} onChange={(e) => setV(e.target.value)} />;
+}
+
 describe('Select', () => {
-  it('exposes its label as the accessible name', () => {
-    render(<Select label="Size" options={sizes} defaultValue="s" />);
-    expect(screen.getByRole('combobox', { name: 'Size' })).toBeTruthy();
-  });
-
-  it('reports the chosen value', () => {
+  it('is labelled by its label text and reports the chosen value', async () => {
     const onChange = vi.fn();
-    render(<Select label="Size" options={sizes} defaultValue="s" onChange={onChange} />);
-    fireEvent.change(screen.getByRole('combobox', { name: 'Size' }), { target: { value: 'm' } });
+    const user = userEvent.setup();
+    render(<Select label="Size" options={sizes} onChange={onChange} />);
+
+    const select = screen.getByRole('combobox', { name: 'Size' }) as HTMLSelectElement;
+    await user.selectOptions(select, 'm');
+
     expect(onChange).toHaveBeenCalledTimes(1);
-    expect((screen.getByRole('combobox', { name: 'Size' }) as HTMLSelectElement).value).toBe('m');
+    expect(select.value).toBe('m');
   });
 
-  it('adds an empty first choice when placeholder is set', () => {
-    render(<Select label="Size" options={sizes} placeholder="Pick one" defaultValue="" />);
-    const first = screen.getByRole('option', { name: 'Pick one' }) as HTMLOptionElement;
-    expect(first.value).toBe('');
+  it('keeps the label for screen readers when hideLabel is set', () => {
+    render(<Select label="Sort by" hideLabel options={sizes} />);
+
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toBeTruthy();
+    expect(screen.getByText('Sort by').className).toContain('sr-only');
   });
 
-  it('keeps disabled options from being chosen', () => {
-    render(<Select label="Size" options={sizes} />);
-    const large = screen.getByRole('option', { name: 'Large' }) as HTMLOptionElement;
-    expect(large.disabled).toBe(true);
+  it('adds an empty first choice for the placeholder', () => {
+    render(<Select label="Size" placeholder="Choose a size" options={sizes} defaultValue="" />);
+
+    const select = screen.getByRole('combobox', { name: 'Size' }) as HTMLSelectElement;
+    expect(select.options[0]?.textContent).toBe('Choose a size');
+    expect(select.value).toBe('');
+    expect(select.options.length).toBe(sizes.length + 1);
   });
 
-  it('links the error line to the field for screen readers', () => {
-    render(<Select label="Size" options={sizes} error="Choose a size" />);
-    const field = screen.getByRole('combobox', { name: 'Size' });
-    expect(field.getAttribute('aria-invalid')).toBe('true');
-    expect(document.getElementById(field.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
-      'Choose a size',
+  it('does not let the user pick a disabled option', async () => {
+    const user = userEvent.setup();
+    render(<ControlledSelect />);
+
+    const select = screen.getByRole('combobox', { name: 'Size' }) as HTMLSelectElement;
+    await user.selectOptions(select, 'l');
+
+    expect(select.value).toBe('s');
+    expect((screen.getByRole('option', { name: 'Large' }) as HTMLOptionElement).disabled).toBe(
+      true,
     );
+  });
+
+  it('links the error text to the field and marks it invalid', () => {
+    render(<Select label="Size" options={sizes} error="Pick a size" />);
+
+    const select = screen.getByRole('combobox', { name: 'Size' });
+    expect(select.getAttribute('aria-invalid')).toBe('true');
+    const describedBy = select.getAttribute('aria-describedby');
+    expect(describedBy).toBeTruthy();
+    expect(document.getElementById(describedBy as string)?.textContent).toBe('Pick a size');
   });
 });
