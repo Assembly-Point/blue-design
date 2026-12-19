@@ -11,6 +11,8 @@
 - Phone: the footer is shorter and floats over the page without taking space, and a drag that starts on it scrolls the page.
   fr: Téléphone : le pied de page est plus court, flotte au-dessus de la page sans prendre de place, et un glissement qui commence dessus fait défiler la page.
 
+- Four new skins match the apps: Folding, Storage, Blue List and Hexalt, in light and dark.
+  fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
