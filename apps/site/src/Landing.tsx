@@ -306,7 +306,7 @@ export function Landing() {
           </Link>
         </div>
         <Ds name="Dashboard">
-          <Suspense fallback={<Skeleton height="40rem" className="rounded-blue-design-md" />}>
+          <Suspense fallback={<Skeleton height="40rem" className="rounded-blue-design" />}>
             <Dashboard />
           </Suspense>
         </Ds>
