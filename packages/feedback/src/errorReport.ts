@@ -9,8 +9,12 @@
  * build version and the browser user agent. Anything that is not an Error is turned into one.
  *
  * Worth knowing: the output is meant for people and AI tools, so it is plain text and short.
- * Do not put form data, tokens or personal details into the context you pass in.
+ * The message and the stack go through redactSecrets; the context you pass in is printed as given,
+ * so do not put form data, tokens or personal details in it. For a prompt with what the person was
+ * doing and their last actions, see aiPrompt.ts.
  */
+import { redactSecrets } from './redact';
+
 export interface ErrorContext {
   route?: string;
   build?: string;
@@ -24,12 +28,13 @@ export function buildErrorReport(error: unknown, ctx: ErrorContext = {}): string
     ctx.route ??
     (typeof location !== 'undefined' ? location.pathname + location.search : 'unknown');
   const ua = ctx.userAgent ?? (typeof navigator !== 'undefined' ? navigator.userAgent : 'unknown');
+  // The message and the stack often quote a URL or a request body, so secrets are removed from both.
   const lines = [
-    `Error: ${err.name}: ${err.message}`,
+    `Error: ${err.name}: ${redactSecrets(err.message)}`,
     `Route: ${route}`,
     `Build: ${ctx.build ?? 'unknown'}`,
     `User agent: ${ua}`,
   ];
-  if (err.stack) lines.push('', 'Stack:', err.stack);
+  if (err.stack) lines.push('', 'Stack:', redactSecrets(err.stack));
   return lines.join('\n');
 }
