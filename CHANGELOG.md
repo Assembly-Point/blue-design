@@ -3,6 +3,8 @@
 - Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
   fr: Composants : nouveau groupe de boutons radio pour choisir une option dans une courte liste, avec icônes, une ligne de détail par option, options désactivées et touches fléchées. Sur téléphone, toute la ligne se touche, et le point reste petit.
 
+- Phone: a data table with many filters folds them behind one Filters button, so the rows stay near the top; active filters stay visible as chips.
+  fr: Téléphone : une table avec beaucoup de filtres les replie derrière un seul bouton Filtres, pour que les lignes restent près du haut; les filtres actifs restent visibles sous forme de jetons.
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
 - Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.
