@@ -45,13 +45,17 @@
 /* Fixed on purpose, not theme tokens: the page shows how the mark reads on a dark and on a light
    background whatever mode the reader uses. Night and paper are the dark and light --ap-bg. */
 .aps-brand-stage-dark {
-  background: #0e1116;
-  color: #f2f5fa;
+  --aps-stage-bg: #0e1116;
+  --aps-stage-ink: #f2f5fa;
+  background: var(--aps-stage-bg);
+  color: var(--aps-stage-ink);
 }
 
 .aps-brand-stage-light {
-  background: #f6f7f9;
-  color: #121722;
+  --aps-stage-bg: #f6f7f9;
+  --aps-stage-ink: #121722;
+  background: var(--aps-stage-bg);
+  color: var(--aps-stage-ink);
 }
 
 .aps-brand-wordmark {

@@ -6,7 +6,8 @@
 }
 
 :root {
-  /* Base inks (--ap-white, --ap-pearl-*) live in tokens.css. Alpha is applied with color-mix. */
+  --ap-pearl-shade: #7864aa;
+  --ap-pearl-depth: #503c8c;
   --ap-pearl-edge: light-dark(
     var(--ap-white),
     color-mix(in srgb, var(--ap-white) 25%, transparent)
@@ -16,9 +17,23 @@
     color-mix(in srgb, var(--ap-white) 85%, transparent),
     color-mix(in srgb, var(--ap-white) 22%, transparent)
   );
+  /* The pearl hues are decoration whose colour is the content, so they are the same in both schemes. */
+  --ap-pearl-pink: #ff9ad5;
+  --ap-pearl-blue: #9ad5ff;
+  --ap-pearl-violet: #c59aff;
+  --ap-pearl-shine: var(--ap-white);
+  --ap-pearl-sparkle-tint: #ffd6f2;
+  --ap-pearl-text: light-dark(#2a2540, #f1ecff);
+  --ap-pearl-surface-1: light-dark(#fdfbff, #2f2a44);
+  --ap-pearl-surface-2: light-dark(#e9e4f5, #3a3157);
+  --ap-pearl-surface-3: light-dark(#fbe9f2, #4a2f49);
+  --ap-pearl-surface-4: light-dark(#e3f1fb, #253c55);
+  --ap-pearl-yellow: #ffd29a;
+  --ap-pearl-cream: #fff59a;
+  --ap-pearl-mint: #9affc8;
   --ap-pearl-stops:
-    var(--ap-pearl-pink), var(--ap-pearl-peach), var(--ap-pearl-butter), var(--ap-pearl-mint),
-    var(--ap-pearl-sky), var(--ap-pearl-lilac), var(--ap-pearl-pink);
+    var(--ap-pearl-pink), var(--ap-pearl-yellow), var(--ap-pearl-cream), var(--ap-pearl-mint),
+    var(--ap-pearl-blue), var(--ap-pearl-violet), var(--ap-pearl-pink);
   --ap-pearl: conic-gradient(from var(--ap-outline-angle), var(--ap-pearl-stops));
 }
 
@@ -60,7 +75,7 @@
   width: 10px;
   height: 10px;
   pointer-events: none;
-  background: linear-gradient(135deg, var(--ap-white), var(--ap-pearl-blush));
+  background: linear-gradient(135deg, var(--ap-pearl-shine), var(--ap-pearl-sparkle-tint));
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   filter: drop-shadow(0 0 3px var(--ap-pearl-pink));
 }
@@ -85,20 +100,20 @@
 .blue-design-pearl {
   position: relative;
   /* Dark mode keeps the same tints, deep instead of white, so a pearl button never glares. */
-  color: var(--ap-pearl-ink);
+  color: var(--ap-pearl-text);
   background: linear-gradient(
     120deg,
-    var(--ap-pearl-paper-1),
-    var(--ap-pearl-paper-2) 28%,
-    var(--ap-pearl-paper-3) 52%,
-    var(--ap-pearl-paper-4) 76%,
-    var(--ap-pearl-paper-1)
+    var(--ap-pearl-surface-1),
+    var(--ap-pearl-surface-2) 28%,
+    var(--ap-pearl-surface-3) 52%,
+    var(--ap-pearl-surface-4) 76%,
+    var(--ap-pearl-surface-1)
   );
   background-size: 220% 100%;
   box-shadow:
     inset 0 1px 0 var(--ap-pearl-edge),
     inset 0 -1px 0 color-mix(in srgb, var(--ap-pearl-shade) 18%, transparent),
-    0 1px 8px color-mix(in srgb, var(--ap-pearl-lilac) 35%, transparent);
+    0 1px 8px color-mix(in srgb, var(--ap-pearl-violet) 35%, transparent);
   transition:
     background-position 700ms var(--ap-ease),
     box-shadow var(--ap-dur);
@@ -166,7 +181,7 @@
       100deg,
       var(--ap-text) 38%,
       var(--ap-pearl-pink) 46%,
-      var(--ap-pearl-sky) 54%,
+      var(--ap-pearl-blue) 54%,
       var(--ap-text) 62%
     )
     100% 0 / 300% 100%;
@@ -196,9 +211,9 @@ textarea.blue-design-field:focus-visible {
   outline-offset: 2px;
   box-shadow:
     0 0 0 2px var(--ap-bg),
-    0 0 0 4px var(--ap-pearl-lilac),
+    0 0 0 4px var(--ap-pearl-violet),
     0 0 12px 3px color-mix(in srgb, var(--ap-pearl-pink) 55%, transparent),
-    0 0 22px 6px color-mix(in srgb, var(--ap-pearl-sky) 35%, transparent);
+    0 0 22px 6px color-mix(in srgb, var(--ap-pearl-blue) 35%, transparent);
 }
 /* Economy mode removes every box-shadow, and with it the halo of a field: draw the accent outline on the field box instead, so keyboard focus stays visible. */
 :root[data-perf-shadows="off"] .blue-design-field:focus-within:has(:focus-visible),
@@ -237,7 +252,7 @@ textarea.blue-design-field:focus-visible {
   background:
     radial-gradient(
       circle at 32% 26%,
-      var(--ap-white) 0,
+      var(--ap-pearl-shine) 0,
       color-mix(in srgb, var(--ap-white) 55%, transparent) 14%,
       transparent 38%
     ),
