@@ -46,6 +46,17 @@
   fr: Les boutons prennent une taille : par défaut une cible tactile de 44 px, et `size="sm"` garde l’aspect dense de 36 px.
 - Two-sided comparisons get ready-made colours: `--ap-side-1` and `--ap-side-2` (pink and blue fills that stay 3:1 on every surface) with `-ink` partners that keep text at 4.5:1, plus a larger radius (`--ap-radius-xl`) and elevation names (`--ap-elevation-raised`, `-floating`, `-overlay`).
   fr: Les comparaisons à deux côtés ont des couleurs prêtes à l’emploi : `--ap-side-1` et `--ap-side-2` (aplats rose et bleu qui restent à 3:1 sur toutes les surfaces) avec leurs encres `-ink` qui gardent le texte à 4,5:1, un rayon plus grand (`--ap-radius-xl`) et des noms d’élévation (`--ap-elevation-raised`, `-floating`, `-overlay`).
+- Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.
+  fr: Téléphone : les cases à cocher et les boutons radio retrouvent une taille normale; la zone d’appui reste la rangée entière.
+- The loading screen now lists what it is doing (page received, downloading the app with its size, starting the app), and shows the error with Reload and Copy error buttons if the app cannot start.
+  fr: L’écran de chargement indique maintenant ce qu’il fait (page reçue, téléchargement de l’application avec sa taille, démarrage), et affiche l’erreur avec les boutons Recharger et Copier l’erreur si l’application ne démarre pas.
+- The new version notice has a title, says how long ago the version was built, and lists what is new.
+  fr: L’avis de nouvelle version a un titre, indique il y a combien de temps la version a été publiée et liste les nouveautés.
+- Home: the pearl outline demo now draws its ring around the field itself instead of around the label and the field.
+  fr: Accueil : la démo du contour nacré dessine maintenant son anneau autour du champ lui-même, et non autour de l’étiquette et du champ.
+- Phone: the footer is shorter and floats over the page without taking space, and a drag that starts on it scrolls the page.
+  fr: Téléphone : le pied de page est plus court, flotte au-dessus de la page sans prendre de place, et un glissement qui commence dessus fait défiler la page.
+
 - Phone: demo pages no longer add a second 16 px of padding on the left, and table column headers are as large as the rows and wrap instead of being cut off.
   fr: Téléphone : les pages de démonstration n’ajoutent plus 16 px de marge à gauche, et les en-têtes de colonnes des tableaux sont aussi grands que les lignes et passent à la ligne au lieu d’être coupés.
 - Phone bar: the More button is marked as current when the page you are on sits behind it, buttons keep their 56px height next to an app's own 44px rule, and apps can import the bar alone from `@blue-design/shell/nav`.
@@ -78,6 +89,13 @@
   fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
 - Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
   fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
+- Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
+  fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
+- Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
+  fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
+
+- Charts: a period still running (this month, today) is drawn as in progress, with a dotted line, hollow points and a striped band, so a half month no longer looks like a drop.
+  fr: Graphiques : une période en cours (ce mois-ci, aujourd’hui) est dessinée comme incomplète, avec une ligne pointillée, des points creux et une bande hachurée, pour qu’un demi-mois n’ait plus l’air d’une chute.
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
   fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
 
