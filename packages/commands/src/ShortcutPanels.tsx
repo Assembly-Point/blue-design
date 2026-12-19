@@ -12,6 +12,7 @@
  * Gotcha: the "?" key opens the cheat sheet only when focus is not in a text field (isEditable),
  * so typing a question mark in a form never opens it.
  */
+import { inertOutside } from '@blue-design/core/inert';
 import { ArrowLeftRight, Keyboard, RotateCcw, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Kbd } from './ContextMenu';
@@ -208,6 +209,13 @@ export function CheatSheet({ registry, map, open, onClose, lang: forced }: Cheat
   const lang = useLang(forced);
   useVersion(map, registry);
   const opener = useRef<HTMLElement | null>(null);
+  const overlay = useRef<HTMLDivElement>(null);
+  // Declared first so its cleanup runs first: focus cannot return to an inert opener.
+  // The page behind leaves the accessibility tree too, not only the tab order.
+  useEffect(() => {
+    if (!open || !overlay.current) return;
+    return inertOutside(overlay.current);
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     opener.current = document.activeElement as HTMLElement | null;
@@ -217,6 +225,7 @@ export function CheatSheet({ registry, map, open, onClose, lang: forced }: Cheat
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: backdrop click closes; Escape handled on the dialog
     <div
+      ref={overlay}
       role="presentation"
       style={{ ...overlayStyle, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
