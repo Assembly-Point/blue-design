@@ -33,7 +33,15 @@ export function buildMeta(input: MetaInput): HeadTag[] {
     { tag: 'title', text: title },
     m('name', 'description', d.description),
     { tag: 'link', attrs: { rel: 'canonical', href: d.url } },
-    m('name', 'theme-color', d.themeColor),
+    ...themeColorTags(d),
+    m('name', 'color-scheme', d.colorScheme),
+    // Home-screen app: the name under the icon and the status bar look on iOS, and the
+    // standalone hint Chrome reads. application-name is the same name for Windows and Chrome.
+    m('name', 'application-name', d.webApp.title ?? d.app),
+    m('name', 'mobile-web-app-capable', 'yes'),
+    m('name', 'apple-mobile-web-app-capable', 'yes'),
+    m('name', 'apple-mobile-web-app-title', d.webApp.title ?? d.app),
+    m('name', 'apple-mobile-web-app-status-bar-style', d.webApp.statusBar),
     m('property', 'og:type', d.type),
     m('property', 'og:site_name', d.app),
     m('property', 'og:locale', d.locale),
@@ -81,5 +89,57 @@ export function buildMeta(input: MetaInput): HeadTag[] {
   }
   if (d.manifest) tags.push({ tag: 'link', attrs: { rel: 'manifest', href: d.manifest } });
   if (d.noindex) tags.push(m('name', 'robots', 'noindex, nofollow'));
+  if (d.structuredData) tags.push(structuredDataTag(d));
   return tags;
+}
+
+/**
+ * One theme-color tag, or two with media queries when a light colour is given. Browsers pick the
+ * first tag whose media matches, so the dark one is written first only for dark mode.
+ */
+function themeColorTags(d: MetaData): HeadTag[] {
+  if (!d.themeColorLight) return [m('name', 'theme-color', d.themeColor)];
+  return [
+    {
+      tag: 'meta',
+      attrs: { name: 'theme-color', content: d.themeColor, media: '(prefers-color-scheme: dark)' },
+    },
+    {
+      tag: 'meta',
+      attrs: {
+        name: 'theme-color',
+        content: d.themeColorLight,
+        media: '(prefers-color-scheme: light)',
+      },
+    },
+  ];
+}
+
+/**
+ * The schema.org WebApplication block. JSON.stringify does not escape "<", so a description holding
+ * "</script>" would close the tag early: every "<" becomes \u003c, which JSON readers decode back.
+ */
+function structuredDataTag(d: MetaData): HeadTag {
+  const info = d.structuredData;
+  if (!info) throw new Error('structuredDataTag needs structuredData');
+  const data: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: d.app,
+    url: d.url,
+    description: d.description,
+    image: d.image.url,
+    applicationCategory: info.category,
+    operatingSystem: 'Any',
+    inLanguage: info.languages,
+  };
+  if (info.alternateName) data.alternateName = info.alternateName;
+  if (info.free) data.offers = { '@type': 'Offer', price: '0', priceCurrency: 'CAD' };
+  return {
+    tag: 'script',
+    attrs: { type: 'application/ld+json' },
+    text: JSON.stringify(data).replace(/</g, (character) =>
+      character === '<' ? '\\u003c' : character,
+    ),
+  };
 }

@@ -12,6 +12,7 @@ import {
   Loader,
   PanelBottomOpen,
   Plus,
+  SkipForward,
   Trash2,
   TriangleAlert,
   Unlink,
@@ -32,6 +33,7 @@ import {
   type Graph,
   history,
   insertOnEdge,
+  isBypassed,
   type Kind,
   type LibraryItem,
   moveNode,
@@ -48,6 +50,7 @@ import {
   removeNodes,
   restoreTo,
   selectInRect,
+  setBypass,
   TITLE_X,
   typesMatch,
   undo,
@@ -425,6 +428,7 @@ export function NodeEditor({
             { ...src, id: `n${Date.now().toString(36)}`, x: src.x + 24, y: src.y + 24 },
           ],
         });
+      if (id === 'bypass') change(setBypass(g, new Set([src.id]), !src.bypassed));
       if (id === 'delete') {
         change(removeNodes(g, new Set([src.id])));
         setSel(new Set());
@@ -462,6 +466,13 @@ export function NodeEditor({
           id: 'duplicate',
           label: t('Charts.NodeEditor.Action.Duplicate.Label'),
           icon: <Copy size={14} />,
+        },
+        {
+          id: 'bypass',
+          label: isBypassed(g, target.id)
+            ? t('Charts.NodeEditor.Action.Unbypass.Label')
+            : t('Charts.NodeEditor.Action.Bypass.Label'),
+          icon: <SkipForward size={14} />,
         },
         {
           id: 'delete',
@@ -592,6 +603,11 @@ export function NodeEditor({
           }
           if (mod && k === 'v' && !readOnly) {
             paste(clip.current);
+            return true;
+          }
+          // Ctrl+B bypasses the selection, the shortcut node tools such as ComfyUI use.
+          if (mod && k === 'b' && !readOnly && sel.size) {
+            change(setBypass(g, sel));
             return true;
           }
           if (e.key === '/' && !readOnly) {
@@ -812,6 +828,9 @@ export function NodeEditor({
                     <g
                       key={n.id}
                       transform={`translate(${n.x} ${n.y})`}
+                      // Bypassed: faded, so the eye reads it as "not part of the run" but it stays editable.
+                      opacity={isBypassed(g, n.id) ? 0.45 : undefined}
+                      data-bypassed={isBypassed(g, n.id) || undefined}
                       tabIndex={0}
                       role="button"
                       aria-label={t('Charts.NodeEditor.Node.Label', {

@@ -38,6 +38,9 @@ export function tagToHtml(t: HeadTag): string {
   const attrs = Object.entries(t.attrs)
     .map(([k, v]) => `${k}="${escapeHtml(v)}"`)
     .join(' ');
+  // Script text is not HTML-escaped: build.ts already wrote "<" as \u003c, and entities would
+  // corrupt the JSON (a script body is raw text, so &quot; would stay as six characters).
+  if (t.tag === 'script') return `<script ${attrs}>${t.text}</script>`;
   return `<${t.tag} ${attrs}>`;
 }
 
@@ -49,6 +52,7 @@ export function metaToHtml(input: MetaInput): string {
 /** CSS selector that finds the tag a page already ships, so it can be replaced rather than duplicated. */
 function selectorFor(t: HeadTag): string | null {
   if (t.tag === 'title') return 'title';
+  if (t.tag === 'script') return 'script[type="application/ld+json"]';
   if (t.tag === 'link') {
     const rel = t.attrs.rel;
     return rel === 'canonical' ||

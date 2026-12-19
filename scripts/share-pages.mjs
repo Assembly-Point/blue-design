@@ -20,8 +20,10 @@ const fonts = [400, 700, 800].map(
 );
 
 /** The head tags the static build already wrote, which buildMeta replaces. */
+// Every tag kind buildMeta writes is listed, so a page never ends up with two (for example two
+// theme-color pairs or two JSON-LD blocks).
 const OLD_HEAD_TAGS =
-  /<title>[\s\S]*?<\/title>\s*|<meta\s+(?:name|property)="(?:description|robots|og:[^"]*|twitter:[^"]*)"[^>]*>\s*|<link\s+rel="(?:canonical|icon|mask-icon|apple-touch-icon)"[^>]*>\s*/g;
+  /<title>[\s\S]*?<\/title>\s*|<meta\s+(?:name|property)="(?:description|robots|theme-color|color-scheme|application-name|mobile-web-app-capable|apple-mobile-web-app-[^"]*|msapplication-[^"]*|og:[^"]*|twitter:[^"]*)"[^>]*>\s*|<link\s+rel="(?:canonical|icon|mask-icon|apple-touch-icon|manifest)"[^>]*>\s*|<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/g;
 
 /** Returns the page HTML with its share tags replaced by `tags` (already turned into HTML strings). */
 export function withShareHead(html, tags) {

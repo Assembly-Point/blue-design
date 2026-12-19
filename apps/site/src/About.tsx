@@ -9,11 +9,11 @@
  * the download works without the app running.
  * Gotcha: the library names are not translated, on purpose. Translate the words around them only.
  */
+import { type BrandKit, BrandPage } from '@blue-design/shell';
 import { Button, cn, Switch } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft, Award, Download, FileText, Info, Palette } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
-import { renderSvgToPng, saveBlob } from './brandPng';
 import { useAboutT } from './catalog.about';
 import { useVersion } from './data';
 import { CREW, DOGFOOD } from './farm/domain';
@@ -205,64 +205,49 @@ export const BRAND_MARK_FILE = 'brand/blue-design-mark.svg';
 
 export function Brand() {
   const t = useSiteT();
-  const [pngFailed, setPngFailed] = useState(false);
-  const downloadPng = async () => {
-    try {
-      const blob = await renderSvgToPng(`${import.meta.env.BASE_URL}${BRAND_MARK_FILE}`);
-      saveBlob(blob, 'blue-design-mark.png');
-      setPngFailed(false);
-    } catch {
-      setPngFailed(true);
-    }
+  const base = import.meta.env.BASE_URL;
+  // One kit drives the shared BrandPage (packages/shell); any app builds its own the same way.
+  // Colours are the dark-mode values of packages/tokens/src/tokens.css plus the mark's disc blue.
+  const kit: BrandKit = {
+    name: 'Blue Design',
+    markUrl: `${base}${BRAND_MARK_FILE}`,
+    fileSlug: 'blue-design',
+    wordmark: { family: 'var(--ap-font)' },
+    colors: [
+      { name: t('Site.About.Brand.Swatch.Accent.Label'), hex: '#7cf2c4' },
+      { name: t('Site.About.Brand.Swatch.Blue.Label'), hex: '#1d3f9a' },
+      { name: t('Site.About.Brand.Swatch.Night.Label'), hex: '#0e1116' },
+      { name: t('Site.About.Brand.Swatch.Success.Label'), hex: '#3fb950' },
+      { name: t('Site.About.Brand.Swatch.Warning.Label'), hex: '#d29922' },
+      { name: t('Site.About.Brand.Swatch.Danger.Label'), hex: '#f85149' },
+    ],
+    fonts: [
+      {
+        name: 'Lexend',
+        family: 'var(--ap-font)',
+        role: t('Site.About.Brand.Font.Ui.Label'),
+      },
+      {
+        name: 'ui-monospace',
+        family: 'var(--ap-font-mono)',
+        role: t('Site.About.Brand.Font.Mono.Label'),
+      },
+    ],
+    files: [
+      { label: t('Site.About.Brand.File.Icon512.Label'), href: `${base}icons/icon-512.png` },
+      { label: t('Site.About.Brand.File.Apple.Label'), href: `${base}apple-touch-icon.png` },
+      {
+        label: t('Site.About.Brand.File.Maskable.Label'),
+        href: `${base}icons/icon-maskable-512.png`,
+      },
+      { label: t('Site.About.Brand.File.Favicon.Label'), href: `${base}favicon.svg` },
+    ],
   };
-  const swatches = [
-    { label: t('Site.About.Brand.Swatch.Accent.Label'), cls: 'bg-acc' },
-    { label: t('Site.About.Brand.Swatch.Success.Label'), cls: 'bg-ok' },
-    { label: t('Site.About.Brand.Swatch.Warning.Label'), cls: 'bg-warn' },
-    { label: t('Site.About.Brand.Swatch.Danger.Label'), cls: 'bg-bad' },
-    { label: t('Site.About.Brand.Swatch.Panel.Label'), cls: 'bg-panel border border-line' },
-  ];
   return (
     <>
       <H1>{t('Site.About.Brand.Title')}</H1>
       <Lead>{t('Site.About.Brand.Description')}</Lead>
-      <section className="mb-7 flex flex-wrap items-center gap-4 rounded-blue-design border border-line bg-panel p-5">
-        <span className="block size-16 rounded-full bg-acc" aria-hidden />
-        <div className="mr-auto">
-          <p className="m-0 text-lg font-semibold">{t('Site.About.Brand.Name')}</p>
-          <p className="m-0 text-sm text-mute">{t('Site.About.Brand.Subtitle')}</p>
-        </div>
-        <a
-          href={`${import.meta.env.BASE_URL}${BRAND_MARK_FILE}`}
-          download="blue-design-mark.svg"
-          className="inline-flex min-h-11 items-center gap-2 rounded-blue-design border border-line px-3.5 text-sm font-semibold text-acc hover:border-acc"
-        >
-          <Download className="size-4" aria-hidden />
-          {t('Site.About.Brand.Download.Action')}
-        </a>
-        <button
-          type="button"
-          onClick={downloadPng}
-          className="inline-flex min-h-11 items-center gap-2 rounded-blue-design border border-line px-3.5 text-sm font-semibold text-acc hover:border-acc"
-        >
-          <Download className="size-4" aria-hidden />
-          {t('Site.About.Brand.Download.Png')}
-        </button>
-        {pngFailed ? (
-          <p role="alert" className="m-0 w-full text-sm text-bad">
-            {t('Site.About.Brand.Download.PngError')}
-          </p>
-        ) : null}
-      </section>
-      <h2 className="mb-2 text-xl font-semibold">{t('Site.About.Brand.Colours.Title')}</h2>
-      <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
-        {swatches.map((s) => (
-          <li key={s.label} className="flex items-center gap-2 text-sm">
-            <span className={cn('block size-8 rounded-blue-design-sm', s.cls)} aria-hidden />
-            {s.label}
-          </li>
-        ))}
-      </ul>
+      <BrandPage kit={kit} />
     </>
   );
 }

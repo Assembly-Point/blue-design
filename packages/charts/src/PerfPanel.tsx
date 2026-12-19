@@ -18,8 +18,10 @@ import { type Advice, QualityAdvisor } from './advisor';
 import { useT } from './catalog';
 import { DataTable } from './DataTable';
 import { useResizeObserver } from './hooks';
+import { PerfToolbar } from './PerfToolbar';
 import { seriesColor } from './palette';
 import { type FrameRecord, layoutFlame, selfTimes, summarize } from './perf';
+import { perfReport, toChromeTrace, watchLongTasks } from './perfExport';
 import { Meter, StatTile } from './Stat';
 import { linearScale } from './scale';
 
@@ -179,16 +181,29 @@ export interface PerfPanelProps {
   ladder?: string[];
   quality?: string;
   onQualityChange?: (level: string, auto: boolean) => void;
+  /** Names the app in the copied report and the saved trace file. */
+  appName?: string;
 }
 
 export function PerfPanel({
-  frames,
+  frames: liveFrames,
   variant = 'full',
   ladder,
   quality,
   onQualityChange,
+  appName = 'app',
 }: PerfPanelProps) {
   const t = useT();
+  // Paused: the panel keeps showing the frames it had when Pause was pressed, so a slow frame
+  // stays put while it is studied. The app keeps recording; only the view freezes.
+  const [pausedFrames, setPausedFrames] = useState<FrameRecord[] | null>(null);
+  const frames = pausedFrames ?? liveFrames;
+  const [longTasks, setLongTasks] = useState<number | null>(null);
+  useEffect(() => {
+    const watcher = watchLongTasks(setLongTasks);
+    if (watcher.supported) setLongTasks(0);
+    return watcher.stop;
+  }, []);
   const s = useMemo(() => summarize(frames), [frames]);
   const worst = useMemo(
     () => frames.reduce((m, f, i) => (f.ms > (frames[m]?.ms ?? 0) ? i : m), 0),
@@ -217,7 +232,7 @@ export function PerfPanel({
   }, [s.fps, s.frames]);
 
   const kpis = (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
       <StatTile
         label={t('Charts.Perf.Fps.Label')}
         value={s.fps.toFixed(0)}
@@ -226,6 +241,14 @@ export function PerfPanel({
       <StatTile label={t('Charts.Perf.FrameAvg.Label')} value={s.avgMs.toFixed(1)} unit="ms" />
       <StatTile label={t('Charts.Perf.FrameP95.Label')} value={s.p95Ms.toFixed(1)} unit="ms" />
       <StatTile label={t('Charts.Perf.Worst.Label')} value={s.worstMs.toFixed(1)} unit="ms" />
+      <StatTile
+        label={t('Charts.Perf.OverBudget.Label')}
+        value={(s.overBudget * 100).toFixed(0)}
+        unit="%"
+      />
+      {longTasks !== null && (
+        <StatTile label={t('Charts.Perf.LongTasks.Label')} value={String(longTasks)} />
+      )}
     </div>
   );
   const banner = notice && (
@@ -300,6 +323,21 @@ export function PerfPanel({
       className="flex flex-col gap-3 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
     >
       {banner}
+      <PerfToolbar
+        appName={appName}
+        paused={pausedFrames !== null}
+        onPausedChange={(paused) => setPausedFrames(paused ? [...liveFrames] : null)}
+        report={() =>
+          perfReport(s, {
+            app: appName,
+            quality,
+            longTasks: longTasks ?? undefined,
+            slowest: rows,
+            device: typeof navigator === 'undefined' ? undefined : navigator.userAgent,
+          })
+        }
+        trace={() => toChromeTrace(frames, appName)}
+      />
       {kpis}
       <Timeline frames={frames} selected={idx} onSelect={setPick} />
       <div className="text-xs text-[var(--ap-text-muted)]">

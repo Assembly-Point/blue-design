@@ -25,6 +25,17 @@ export function Meta(props: MetaInput): ReactElement {
       {tags.map((t, i) => {
         if (t.tag === 'title') return <title key="title">{t.text}</title>;
         const key = `${t.tag}-${t.attrs.property ?? t.attrs.name ?? t.attrs.rel}-${i}`;
+        if (t.tag === 'script') {
+          // JSON-LD: the text is already escaped for a script body by build.ts.
+          return (
+            <script
+              key={key}
+              {...t.attrs}
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON built by buildMeta, "<" escaped
+              dangerouslySetInnerHTML={{ __html: t.text }}
+            />
+          );
+        }
         return t.tag === 'meta' ? <meta key={key} {...t.attrs} /> : <link key={key} {...t.attrs} />;
       })}
     </>

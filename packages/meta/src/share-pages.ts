@@ -23,6 +23,8 @@ export type { ShareLang };
 
 const LOCALE: Record<ShareLang, string> = { fr: 'fr_CA', en: 'en_CA' };
 const THEME_COLOR = '#0e1226';
+/** Browser bar in light mode: the light --ap-bg of packages/tokens/src/tokens.css. */
+const THEME_COLOR_LIGHT = '#f6f7f9';
 
 /** The share card colours of Blue Design: a deep blueberry night, so a pasted link looks like the product and not like a generic card. */
 export const BERRY_CARD_COLORS = {
@@ -91,6 +93,8 @@ export function pageMeta(base: string, route: string, lang: ShareLang = 'fr'): M
     locale: LOCALE[lang],
     alternateLocales: [LOCALE[other]],
     themeColor: THEME_COLOR,
+    themeColorLight: THEME_COLOR_LIGHT,
+    structuredData: { category: 'DesignApplication' },
     icons: {
       svg: ICON_URLS.svg,
       ico: ICON_URLS.ico,
@@ -112,10 +116,18 @@ export function webManifest(base: string): string {
   const root = base.replace(/\/+$/, '');
   return `${JSON.stringify(
     {
+      // id pins the installed app's identity, so a later start_url change does not install a second copy.
+      id: `${root}/`,
       name: 'Blue Design',
       short_name: SHARE_APP,
+      description: SITE_DESCRIPTION.fr,
+      lang: 'fr-CA',
+      dir: 'ltr',
+      categories: ['design', 'developer', 'productivity'],
       start_url: `${root}/`,
       scope: `${root}/`,
+      // Browsers walk display_override in order and fall back to display.
+      display_override: ['standalone', 'minimal-ui'],
       display: 'standalone',
       background_color: THEME_COLOR,
       theme_color: THEME_COLOR,

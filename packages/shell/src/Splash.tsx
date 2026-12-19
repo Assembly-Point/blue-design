@@ -4,7 +4,7 @@
  * Context: every Blue Design app shows a splash while it loads. A flash of a loader on a fast start looks
  * worse than none, so this one waits before it appears.
  * What it implements: Splash takes a `ready` flag from the app and shows a progress indicator after
- * delayMs (400 ms by default). It can be skipped, and it stays still when the person prefers reduced
+ * delayMs (400 ms by default). Any key or tap skips it, and it stays still when the person prefers reduced
  * motion. The bar percentage is computed by splash-math.ts.
  * Gotcha: set `ready` as soon as the app can render, or the splash stays on screen.
  */
@@ -26,6 +26,7 @@ export function Splash({
   logo,
   title,
   progress,
+  build,
 }: {
   ready: boolean;
   delayMs?: number;
@@ -33,6 +34,11 @@ export function Splash({
   title?: string;
   /** 0 to 1 when the loader knows how far it is; omit for an indeterminate bar. */
   progress?: number;
+  /**
+   * A small line under the bar, for example the version and build age ("v0.2.0, built 3 h ago"),
+   * as Chess shows it. It tells a tester at a glance which build is starting.
+   */
+  build?: string;
 }) {
   const pct = splashBarPercent(progress);
   const t = useT();
@@ -48,9 +54,18 @@ export function Splash({
   }, [delayMs]);
   useEffect(() => {
     if (!late) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSkipped(true);
+    // Any key or tap skips, as in Chess: a person pressing something wants the app, not the logo.
+    // Modifier keys alone do not count, so Ctrl+R or a shortcut chord in progress is left alone.
+    const onKey = (e: KeyboardEvent) => {
+      if (!['Control', 'Meta', 'Alt', 'Shift'].includes(e.key)) setSkipped(true);
+    };
+    const onPointer = () => setSkipped(true);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onPointer);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onPointer);
+    };
   }, [late]);
   if (warm || ready || skipped || !late) return null;
   return (
@@ -64,6 +79,11 @@ export function Splash({
         <Loader2 size={14} className="animate-spin" aria-hidden />
         {t('Shell.Loading.Label')}
       </span>
+      {build && (
+        <span className="aps-mute" style={{ fontSize: 12 }}>
+          {build}
+        </span>
+      )}
       <Btn
         className="aps-ghost"
         icon={<SkipForward size={16} />}

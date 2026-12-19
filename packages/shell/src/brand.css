@@ -1,0 +1,116 @@
+/* BrandPage.tsx: tiles for the logo stages, colour swatches, type samples and file links.
+   The --_* variables come from .aps in shell.css, so skins and light/dark mode apply. */
+
+.aps-brand-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+/* Swatches are small things: two per row on a phone instead of one tall column. */
+.aps-brand-grid-small {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.aps-brand-tile {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--_line);
+  border-radius: var(--_r);
+  background: var(--_panel);
+}
+
+.aps-brand-tile figcaption {
+  padding: 8px 12px;
+  border-top: 1px solid var(--_line);
+}
+
+/* The lockup tiles span the full row, so the name never wraps under the mark. */
+.aps-brand-wide {
+  grid-column: 1 / -1;
+}
+
+.aps-brand-stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 160px;
+  padding: 24px;
+}
+
+/* Fixed on purpose, not theme tokens: the page shows how the mark reads on a dark and on a light
+   background whatever mode the reader uses. Night and paper are the dark and light --ap-bg. */
+.aps-brand-stage-dark {
+  background: #0e1116;
+  color: #f2f5fa;
+}
+
+.aps-brand-stage-light {
+  background: #f6f7f9;
+  color: #121722;
+}
+
+.aps-brand-wordmark {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.aps-brand-swatch {
+  height: 96px;
+}
+
+.aps-brand-swatch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-top: 1px solid var(--_line);
+}
+
+.aps-brand-type {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  font-size: 3.5rem;
+}
+
+/* A download link shaped like the secondary Button, so links and buttons read as one row. */
+.aps-brand-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--_touch);
+  padding: 0 14px;
+  border: 1px solid var(--_line);
+  border-radius: var(--_rs);
+  color: var(--_fg);
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.aps-brand-file:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.aps-brand-file:hover,
+.aps-brand-file:focus-visible {
+  border-color: var(--_acc);
+  color: var(--_acc);
+}
+
+.aps-brand-error {
+  margin: 0;
+  color: var(--_bad);
+  font-size: 0.875rem;
+}

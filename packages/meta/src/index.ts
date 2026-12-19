@@ -21,8 +21,27 @@ export {
   wrapText,
 } from './card.js';
 export { escapeHtml, metaToHtml, rewriteHead, tagToHtml } from './html.js';
+export {
+  type BadgeOptions,
+  type SeasonalIconOptions,
+  setFavicon,
+  setTouchIcon,
+  svgDataUrl,
+  syncSeasonalIcon,
+  withBadge,
+} from './live-icon.js';
 export { Meta } from './react.js';
 export { type HeadTag, imageSchema, type MetaData, type MetaInput, metaSchema } from './schema.js';
+export {
+  currentSeason,
+  easterSunday,
+  msUntilTomorrow,
+  SEASONS,
+  type Season,
+  type SeasonId,
+  seasonOn,
+  seasonOverride,
+} from './seasons.js';
 export { buildRobots, buildSitemap } from './seo.js';
 export {
   pageCardText,
