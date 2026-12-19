@@ -76,8 +76,8 @@ describe('Kanban card detail and selection', () => {
     render(<Board />);
     fireEvent.click(cardOf('Semer'), { shiftKey: true });
     fireEvent.click(cardOf('Arroser'), { shiftKey: true });
-    expect(cardOf('Semer').getAttribute('aria-selected')).toBe('true');
-    expect(cardOf('Arroser').getAttribute('aria-selected')).toBe('true');
+    expect(cardOf('Semer').getAttribute('aria-current')).toBe('true');
+    expect(cardOf('Arroser').getAttribute('aria-current')).toBe('true');
     expect(screen.getByRole('toolbar', { name: 'Sélection' }).textContent).toContain(
       '2 cartes sélectionnées',
     );

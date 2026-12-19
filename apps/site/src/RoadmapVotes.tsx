@@ -53,7 +53,7 @@ export function RoadmapVotes() {
                 <button
                   type="button"
                   aria-pressed={i.voted}
-                  aria-label={i.voted ? t('Site.Votes.Remove.Action') : t('Site.Votes.Add.Action')}
+                  aria-label={`${i.voted ? t('Site.Votes.Remove.Action') : t('Site.Votes.Add.Action')}, ${i.votes}`}
                   onClick={() => setVote.mutate({ id: i.id, voted: !i.voted })}
                   className={cn(
                     'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-md border border-line px-3 font-medium tabular-nums transition-colors hover:bg-panel',

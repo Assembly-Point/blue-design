@@ -201,7 +201,7 @@ export function ImageViewer({
         <Button
           variant="ghost"
           icon={<span className="text-sm font-semibold">1:1</span>}
-          aria-label={t('Data.Viewer.Actual.Action')}
+          aria-label={`${t('Data.Viewer.Actual.Action')}, 1:1`}
           title={`${t('Data.Viewer.Actual.Action')} (1)`}
           onClick={actual}
         />

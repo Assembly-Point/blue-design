@@ -252,18 +252,19 @@ export function CardGrid<T>(props: CardGridProps<T>) {
           </div>
         )}
         {selectable && (
-          <button
-            type="button"
-            aria-pressed={selected}
-            aria-label={t('Data.Cards.Select')}
+          // The card is the keyboard control (arrows, Space, Enter), so this pointer box is a plain
+          // span: a button here would nest interactive controls inside the option.
+          <span
+            aria-hidden="true"
+            data-select-box
             onClick={(e) => {
               e.stopPropagation();
               update(pointerSelect(sel, ordered, id, { toggle: true }));
             }}
-            className="absolute top-1 left-1 z-10 flex size-11 items-center justify-center rounded-blue-design-sm bg-bg/80 text-fg"
+            className="absolute top-1 left-1 z-10 flex size-11 cursor-pointer items-center justify-center rounded-blue-design-sm bg-bg/80 text-fg"
           >
             {selected ? <SquareCheck className="size-5" /> : <Square className="size-5" />}
-          </button>
+          </span>
         )}
         {first && (
           <div className="flex min-w-0 items-center gap-2">
@@ -285,15 +286,18 @@ export function CardGrid<T>(props: CardGridProps<T>) {
         </dl>
         {selectable && onOpen && (
           <div className="mt-2 flex justify-end">
-            <IconButton
-              icon={<Maximize2 className="size-4" />}
-              label={t('Data.Cards.Open')}
+            {/* Enter opens the focused card, so this pointer shortcut is hidden from assistive tech. */}
+            <span
+              aria-hidden="true"
+              data-open-box
               onClick={(e) => {
                 e.stopPropagation();
                 onOpen(row);
               }}
-              className="max-sm:size-11"
-            />
+              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-blue-design-sm text-fg hover:bg-ap-hover active:bg-ap-press max-sm:size-11"
+            >
+              <Maximize2 className="size-4" />
+            </span>
           </div>
         )}
       </li>
@@ -301,7 +305,10 @@ export function CardGrid<T>(props: CardGridProps<T>) {
   };
 
   const groups = grouping ? groupRows(table.processed, (r) => similarKey?.(r)) : null;
-  const selectionRole = selectable ? { role: 'listbox', 'aria-multiselectable': true } : {};
+  const listName = selectable ? { 'aria-label': t('Data.Cards.List.Label') } : {};
+  const selectionRole = selectable
+    ? { role: 'listbox', 'aria-multiselectable': true, 'aria-label': t('Data.Cards.List.Label') }
+    : {};
   const selectedCount = sel.selected.length;
 
   return (
@@ -421,6 +428,7 @@ export function CardGrid<T>(props: CardGridProps<T>) {
         <div
           ref={setListRef}
           role={selectable ? 'listbox' : 'group'}
+          {...listName}
           onKeyDown={selectable ? onKeyDown : undefined}
           className="flex flex-col gap-4"
         >

@@ -142,7 +142,7 @@ export function ZoomBar(props: {
       <button
         type="button"
         className="ab-zoomval"
-        aria-label={t('Builder.Zoom.Reset.Label')}
+        aria-label={`${t('Builder.Zoom.Reset.Label')}, ${Math.round(zoom * 100)}%`}
         title={t('Builder.Zoom.Reset.Label')}
         onClick={props.onReset}
       >

@@ -76,7 +76,8 @@ export function LineTabs({ tabs, value, onChange, label, className }: LineTabsPr
             role="tab"
             id={tabId(t.id)}
             aria-selected={selected}
-            aria-controls={tabPanelId(t.id)}
+            // Only the open tab has a panel in the DOM, so only it points at one.
+            aria-controls={selected ? tabPanelId(t.id) : undefined}
             tabIndex={selected ? 0 : -1}
             disabled={t.disabled}
             onClick={() => onChange(t.id)}

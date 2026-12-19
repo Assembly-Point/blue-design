@@ -143,7 +143,6 @@ export function ChessBoard({ fen, lastMove, flipped = false, label, className }:
                 }}
                 role="gridcell"
                 tabIndex={visual === focus ? 0 : -1}
-                aria-label={describeSquare(name, piece, t)}
                 data-square={name}
                 data-piece={piece ? `${piece.color}${piece.kind.toUpperCase()}` : undefined}
                 data-last-move={isLast ? 'true' : undefined}
@@ -154,6 +153,8 @@ export function ChessBoard({ fen, lastMove, flipped = false, label, className }:
                   isLast && 'shadow-[inset_0_0_0_3px_var(--ap-accent)]',
                 )}
               >
+                {/* The name is spoken from this text, not from aria-label, so the visible coordinates never disagree with it. */}
+                <span className="sr-only">{describeSquare(name, piece, t)}</span>
                 {piece && (
                   <span
                     aria-hidden="true"

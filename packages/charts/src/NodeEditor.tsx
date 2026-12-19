@@ -825,6 +825,8 @@ export function NodeEditor({
                   const StatusIcon = STATUS_ICON[runStatus];
                   const issueCount = issueByNode.get(n.id) ?? 0;
                   return (
+                    // A node holds its pins, and each pin is a control, so the node is a group rather than a button.
+                    // biome-ignore lint/a11y/noInteractiveElementToNoninteractiveRole: the pins inside are the controls; a button role would hide them
                     <g
                       key={n.id}
                       transform={`translate(${n.x} ${n.y})`}
@@ -832,7 +834,7 @@ export function NodeEditor({
                       opacity={isBypassed(g, n.id) ? 0.45 : undefined}
                       data-bypassed={isBypassed(g, n.id) || undefined}
                       tabIndex={0}
-                      role="button"
+                      role="group"
                       aria-label={t('Charts.NodeEditor.Node.Label', {
                         label: n.label,
                         kind: n.kind,
