@@ -9,6 +9,9 @@
 import { AudioSettingsPage } from '@blue-design/audio';
 import { useLocale } from '@blue-design/i18n';
 import {
+  BACKDROP_SCREENSHOT,
+  BLUE_DESIGN_ACCENT_SHADOW,
+  BLUE_DESIGN_LOGO,
   type SectionId,
   SecurityPanel,
   SettingsWindow,
@@ -27,6 +30,14 @@ declare const __BLUE_DESIGN_VERSION__: string | undefined;
 declare const __BLUE_DESIGN_BUILD_TIME__: string | undefined;
 
 const RESETTABLE: readonly SectionId[] = ['profile'];
+
+/** Look of the signed-out sign-in card: the Blue Design mark and a blurred shot of this app. */
+const SIGN_IN_BRAND = {
+  name: 'Blue Design',
+  logo: BLUE_DESIGN_LOGO,
+  backdrop: BACKDROP_SCREENSHOT,
+  accentShadow: BLUE_DESIGN_ACCENT_SHADOW,
+};
 
 export function SettingsRoute() {
   const t = useFieldT();
@@ -70,7 +81,7 @@ export function SettingsRoute() {
         profile: <ProfileSettings />,
         shortcuts: <ShortcutSettings />,
         audio: <AudioSettingsPage />,
-        security: <SecurityPanel />,
+        security: <SecurityPanel brand={SIGN_IN_BRAND} />,
       }}
       resettable={RESETTABLE}
       onReset={onReset}

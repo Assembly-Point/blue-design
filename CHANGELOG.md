@@ -1,5 +1,7 @@
 # Changelog
 
+- Sign-in: the signed-out Security section now shows a sign-in card with the Blue Design mark and a blurred picture of the app behind it. The browser tab icon also loads before sign-in.
+  fr: Connexion : la section Sécurité déconnectée affiche maintenant une carte de connexion avec la marque Blue Design et une image floutée de l'application en arrière-plan. L'icône de l'onglet se charge aussi avant la connexion.
 - Gantt: a task that ends in a very distant year no longer freezes the page. The ruler spaces its dates out instead.
   fr: Échéancier : une tâche qui se termine dans une année très lointaine ne fige plus la page. La règle espace plutôt ses dates.
 - Kanban: picking several cards (Shift or Ctrl/Cmd click) no longer opens the card panel: the bar shows the count and the bulk actions, and the count reads "1 card selected" or "3 cards selected".
