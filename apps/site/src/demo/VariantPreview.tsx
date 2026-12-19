@@ -102,7 +102,7 @@ function ToggleButton({
         border: `1px solid ${pressed ? 'var(--ap-accent)' : 'var(--ap-surface-2, currentColor)'}`,
         borderRadius: 8,
         background: pressed ? 'var(--ap-accent)' : 'transparent',
-        color: pressed ? 'var(--ap-on-accent, #000)' : 'inherit',
+        color: pressed ? 'var(--ap-on-accent, var(--ap-black))' : 'inherit',
         cursor: 'pointer',
       }}
     >

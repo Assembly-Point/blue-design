@@ -1,5 +1,27 @@
 # Changelog
 
+- Data table filters use the shared list field, so they match every other form and keep a large tap target on phones.
+  fr: Les filtres des tableaux utilisent le champ de liste partagé : ils ressemblent aux autres formulaires et gardent une grande zone tactile sur téléphone.
+- Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.
+  fr: Téléphone : les cases à cocher et les boutons radio retrouvent une taille normale; la zone d’appui reste la rangée entière.
+- The loading screen now lists what it is doing (page received, downloading the app with its size, starting the app), and shows the error with Reload and Copy error buttons if the app cannot start.
+  fr: L’écran de chargement indique maintenant ce qu’il fait (page reçue, téléchargement de l’application avec sa taille, démarrage), et affiche l’erreur avec les boutons Recharger et Copier l’erreur si l’application ne démarre pas.
+- The new version notice has a title, says how long ago the version was built, and lists what is new.
+  fr: L’avis de nouvelle version a un titre, indique il y a combien de temps la version a été publiée et liste les nouveautés.
+- Home: the pearl outline demo now draws its ring around the field itself instead of around the label and the field.
+  fr: Accueil : la démo du contour nacré dessine maintenant son anneau autour du champ lui-même, et non autour de l’étiquette et du champ.
+- Phone: the footer is shorter and floats over the page without taking space, and a drag that starts on it scrolls the page.
+  fr: Téléphone : le pied de page est plus court, flotte au-dessus de la page sans prendre de place, et un glissement qui commence dessus fait défiler la page.
+
+- The New rule dialog uses the shared fields, and list fields now have the same clearly visible edge as text fields.
+  fr: La fenêtre Nouvelle règle utilise les champs partagés, et les champs de liste ont maintenant le même contour bien visible que les champs texte.
+- Accordion and Chip: collapsible sections that open one at a time or several, and tags you switch on or remove (Delete removes a focused tag).
+  fr: Accordéon et puces : des sections repliables qui s’ouvrent une à la fois ou plusieurs, et des étiquettes à activer ou à retirer (Suppr retire l’étiquette sélectionnée).
+- Accessibility: toasts and the undo bar are read once, without their buttons, and stay on screen while you tab between Undo and Close.
+  fr: Accessibilité : les notifications et la barre Annuler sont lues une seule fois, sans leurs boutons, et restent affichées pendant que vous passez d’Annuler à Fermer avec Tab.
+- RadioGroup has a card look (bordered tiles with a check mark), Textarea can hide its label, and Slider can show only the track.
+  fr: Le groupe de boutons radio a un style en cartes (tuiles avec coche), la zone de texte peut masquer son étiquette et le curseur peut afficher seulement la piste.
+
 - Toast announcements no longer repeat when older toasts change.
   fr: Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
 - Builder: the keyboard shortcuts dialog closes with Escape, keeps Tab inside it and returns focus to the button that opened it. Undo messages stay on screen for 10 seconds instead of 6.
@@ -26,6 +48,17 @@
   fr: Les boutons prennent une taille : par défaut une cible tactile de 44 px, et `size="sm"` garde l’aspect dense de 36 px.
 - Two-sided comparisons get ready-made colours: `--ap-side-1` and `--ap-side-2` (pink and blue fills that stay 3:1 on every surface) with `-ink` partners that keep text at 4.5:1, plus a larger radius (`--ap-radius-xl`) and elevation names (`--ap-elevation-raised`, `-floating`, `-overlay`).
   fr: Les comparaisons à deux côtés ont des couleurs prêtes à l’emploi : `--ap-side-1` et `--ap-side-2` (aplats rose et bleu qui restent à 3:1 sur toutes les surfaces) avec leurs encres `-ink` qui gardent le texte à 4,5:1, un rayon plus grand (`--ap-radius-xl`) et des noms d’élévation (`--ap-elevation-raised`, `-floating`, `-overlay`).
+- Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.
+  fr: Téléphone : les cases à cocher et les boutons radio retrouvent une taille normale; la zone d’appui reste la rangée entière.
+- The loading screen now lists what it is doing (page received, downloading the app with its size, starting the app), and shows the error with Reload and Copy error buttons if the app cannot start.
+  fr: L’écran de chargement indique maintenant ce qu’il fait (page reçue, téléchargement de l’application avec sa taille, démarrage), et affiche l’erreur avec les boutons Recharger et Copier l’erreur si l’application ne démarre pas.
+- The new version notice has a title, says how long ago the version was built, and lists what is new.
+  fr: L’avis de nouvelle version a un titre, indique il y a combien de temps la version a été publiée et liste les nouveautés.
+- Home: the pearl outline demo now draws its ring around the field itself instead of around the label and the field.
+  fr: Accueil : la démo du contour nacré dessine maintenant son anneau autour du champ lui-même, et non autour de l’étiquette et du champ.
+- Phone: the footer is shorter and floats over the page without taking space, and a drag that starts on it scrolls the page.
+  fr: Téléphone : le pied de page est plus court, flotte au-dessus de la page sans prendre de place, et un glissement qui commence dessus fait défiler la page.
+
 - Phone: demo pages no longer add a second 16 px of padding on the left, and table column headers are as large as the rows and wrap instead of being cut off.
   fr: Téléphone : les pages de démonstration n’ajoutent plus 16 px de marge à gauche, et les en-têtes de colonnes des tableaux sont aussi grands que les lignes et passent à la ligne au lieu d’être coupés.
 - Phone bar: the More button is marked as current when the page you are on sits behind it, buttons keep their 56px height next to an app's own 44px rule, and apps can import the bar alone from `@blue-design/shell/nav`.
@@ -38,21 +71,45 @@
   fr: Nouveaux composants tirés de Blue List : DayPlanner (une horloge où l’on glisse, étire et planifie sa journée) et PriorityTriangle (impact, urgence, facilité).
 - New StopTimeline (play, reverse and named stops for a 3D view) and VerdictPanel (a list of problems you can select and fix), both from Folding.
   fr: Nouveaux composants tirés de Folding : StopTimeline (lecture, retour et arrêts nommés pour une vue 3D) et VerdictPanel (une liste de problèmes à sélectionner et à corriger).
+- Four new skins match the apps: Folding, Storage, Blue List and Hexalt, in light and dark.
+  fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
+- Link previews: pages no longer carry two copies of their title, description and share tags.
+  fr: Aperçus de liens : les pages ne portent plus deux copies de leur titre, de leur description et de leurs balises de partage.
+- Error reports remove secrets (tokens, passwords, emails, long keys) from the message and the stack, and apps can build a ready-to-paste "fix this error" prompt with the last ten clicks.
+  fr: Les rapports d’erreur retirent les secrets (jetons, mots de passe, courriels, longues clés) du message et de la trace, et les applications peuvent construire une consigne « corrige cette erreur » à coller, avec les dix derniers clics.
+- Blue Design has an Assembly Point skin (black space, warm ink, Helvetica, round controls), and the keyboard focus ring width, gap and colour are tokens.
+  fr: Blue Design a une apparence Assembly Point (espace noir, encre chaude, Helvetica, contrôles arrondis), et l’épaisseur, l’écart et la couleur de l’anneau de focus sont des jetons.
+- Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
+  fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
+- Reduce motion in Appearance (or economy mode) now also stops button ripples, list reorder slides, particles and the moving graph layout, not only CSS animations.
+  fr: Réduire le mouvement dans Apparence (ou le mode économie) arrête maintenant aussi les ondulations des boutons, les glissements de listes, les particules et la mise en page animée des graphes, pas seulement les animations CSS.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
   fr: Composants : nouveau groupe de boutons radio pour choisir une option dans une courte liste, avec icônes, une ligne de détail par option, options désactivées et touches fléchées. Sur téléphone, toute la ligne se touche, et le point reste petit.
+- Reduce motion in Appearance (or economy mode) now also stops button ripples, list reorder slides, particles and the moving graph layout, not only CSS animations.
+  fr: Réduire le mouvement dans Apparence (ou le mode économie) arrête maintenant aussi les ondulations des boutons, les glissements de listes, les particules et la mise en page animée des graphes, pas seulement les animations CSS.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
   fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
 - Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
   fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
 - Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
   fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
+- Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
+  fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
   fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
 
 - Charts: a period still running (this month, today) is drawn as in progress, with a dotted line, hollow points and a striped band, so a half month no longer looks like a drop.
   fr: Graphiques : une période en cours (ce mois-ci, aujourd’hui) est dessinée comme incomplète, avec une ligne pointillée, des points creux et une bande hachurée, pour qu’un demi-mois n’ait plus l’air d’une chute.
+- Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
+  fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
+
+- Charts: a period still running (this month, today) is drawn as in progress, with a dotted line, hollow points and a striped band, so a half month no longer looks like a drop.
+  fr: Graphiques : une période en cours (ce mois-ci, aujourd’hui) est dessinée comme incomplète, avec une ligne pointillée, des points creux et une bande hachurée, pour qu’un demi-mois n’ait plus l’air d’une chute.
+- Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
+  fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
+
 - Phone: a data table with many filters folds them behind one Filters button, so the rows stay near the top; active filters stay visible as chips.
   fr: Téléphone : une table avec beaucoup de filtres les replie derrière un seul bouton Filtres, pour que les lignes restent près du haut; les filtres actifs restent visibles sous forme de jetons.
 - New segmented control for picking one option among a few (a chart period, a unit); the welcome screen now shows both languages side by side.
@@ -67,6 +124,10 @@
   fr: Menus, interrupteurs et avis : les flèches déplacent le focus dans un menu et Échap ramène à son bouton, les interrupteurs fonctionnent même quand une app ajoute son propre clic, les erreurs en barre sont lues tout de suite, et les puces de filtre des tables sont plus faciles à toucher.
 - Muted text, panels and accent outlines that had silently lost their colour (in the Gantt, queues, documents, watched folders and several demos) show again; every control fades the same way when disabled, and hover colours follow the motion setting.
   fr: Les textes atténués, panneaux et contours d’accent qui avaient perdu leur couleur sans avertissement (Gantt, files d’attente, documents, dossiers surveillés et plusieurs démos) s’affichent de nouveau; chaque contrôle désactivé s’estompe de la même façon, et les couleurs au survol suivent le réglage de mouvement.
+- Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
+  fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
+- Reduced motion now also stops looping animations (spinners, shimmer, pulse) instead of flickering. Sliders show a focus ring, Switch keeps working when a page adds its own click action, and a Textarea counter works for pre-filled text.
+  fr: Le mouvement réduit arrête aussi les animations en boucle (indicateurs, scintillement, pulsation) au lieu de les faire clignoter. Les curseurs affichent un anneau de focus, Switch fonctionne quand une page ajoute sa propre action de clic, et le compteur d’un Textarea fonctionne pour un texte prérempli.
 - Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.
   fr: Boutons : les boutons sans texte affichent de nouveau leur icône à sa pleine taille; elle était réduite à 10 px. En mode sombre, le contour des boutons et l’effet nacré n’éblouissent plus.
 - Automations: a daily rule runs once a day, not again each time the page is opened, so its notice no longer covers every page.
@@ -188,6 +249,8 @@
   fr: Les panneaux de comparaison en paires tiennent sur l’écran du téléphone : rien ne glisse latéralement sur la page des comparaisons.
 - Phones show the footer status in full: when the job pill is showing, the status text wraps onto a second line instead of cropping.
   fr: Sur téléphone, l’état du pied de page s’affiche en entier : quand la pastille des tâches est visible, le texte passe à une deuxième ligne au lieu d’être coupé.
+- The paired comparison panels fit the phone screen: nothing pans sideways on the comparisons page.
+  fr: Les panneaux de comparaison en paires tiennent sur l’écran du téléphone : rien ne glisse latéralement sur la page des comparaisons.
 - Gantt sections fold and stay folded: the fold is kept in the link, and days before today are shaded.
   fr: Les sections du diagramme de Gantt se replient et restent repliées (le lien les garde), et les jours passés sont grisés.
 
@@ -569,6 +632,9 @@
   fr: La page Comparaisons permet maintenant dâ€™activer ou de dÃ©sactiver chaque systÃ¨me de design (shadcn/ui, MUI, Chakra UI, Ant Design), pour tous les voir ou seulement ceux que vous choisissez.
 - The footer now shows the progress of the build that is running (queued, running with a time left, done or failed), and a notice appears when a newer version of the site is live.
   fr: Le pied du panneau affiche maintenant lâ€™avancement de la compilation en cours (en file, en cours avec le temps restant, terminÃ© ou Ã©chec), et un avis apparaÃ®t quand une version plus rÃ©cente du site est en ligne.
+  fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des données affiche un reçu de ce qui a été effacé, l'écran de démarrage n'apparaît qu'à froid, chaque page a son propre texte de carte de partage, et le blogue peut s'écrire en markdown.
+- The footer now shows the progress of the build that is running (queued, running with a time left, done or failed), and a notice appears when a newer version of the site is live.
+  fr: Le pied du panneau affiche maintenant l’avancement de la compilation en cours (en file, en cours avec le temps restant, terminé ou échec), et un avis apparaît quand une version plus récente du site est en ligne.
 - The side panel's Wiki entry now unfolds into the list of wiki pages, and on a selected folder the arrow sits inside the highlighted row.
   fr: Lâ€™entrÃ©e Wiki du panneau latÃ©ral se dÃ©plie maintenant en liste des pages du wiki, et sur un dossier sÃ©lectionnÃ© la flÃ¨che est dans la ligne en surbrillance.
 

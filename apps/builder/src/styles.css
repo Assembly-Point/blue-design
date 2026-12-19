@@ -30,11 +30,6 @@
   --ab-danger: #f85149; /* drop-target error and invalid markers */
   --ab-guide: #f0f; /* alignment guides: magenta so they never match a design colour */
   --ab-handle-fill: #fff; /* resize handles stay white on every canvas colour */
-  --ab-shadow-sm: rgb(0 0 0 / 0.3);
-  --ab-shadow-md: rgb(0 0 0 / 0.25);
-  --ab-shadow-lg: rgb(0 0 0 / 0.35);
-  --ab-scrim: rgb(0 0 0 / 0.5);
-  --ab-hover: rgb(255 255 255 / 0.22);
 }
 
 /* Builder chrome. Every colour is an --ap-* token with a fallback, so it follows the page theme. */
@@ -408,7 +403,7 @@ select {
   border: 1px solid var(--ab-line);
   border-radius: 8px;
   background: var(--ab-panel);
-  box-shadow: 0 4px 16px var(--ab-shadow-sm);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--ap-black) 30%, transparent);
 }
 .ab-zoombar button {
   display: inline-grid;
@@ -488,7 +483,7 @@ select {
   border-radius: 6px;
   box-shadow:
     0 0 0 1px var(--ab-line),
-    0 12px 40px var(--ab-shadow-md);
+    0 12px 40px color-mix(in srgb, var(--ap-black) 25%, transparent);
   user-select: none;
   overflow: hidden;
 }
@@ -562,7 +557,7 @@ select {
   border: 1px solid var(--ab-line);
   border-radius: var(--ap-radius, 10px);
   background: var(--ab-panel);
-  box-shadow: 0 12px 32px var(--ab-shadow-lg);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ap-black) 35%, transparent);
 }
 .ab-menu button {
   display: flex;
@@ -616,7 +611,7 @@ kbd {
   z-index: 70;
   display: grid;
   place-items: center;
-  background: var(--ab-scrim);
+  background: color-mix(in srgb, var(--ap-black) 50%, transparent);
 }
 .ab-card {
   width: min(460px, 92vw);
@@ -751,5 +746,5 @@ kbd {
   cursor: pointer;
 }
 .ab-selbar button:hover {
-  background: var(--ab-hover);
+  background: color-mix(in srgb, var(--ap-white) 22%, transparent);
 }

@@ -5,6 +5,7 @@
  *   node scripts/pr-queue.mjs wait              block until there is something new, print it as JSON lines, exit
  *   node scripts/pr-queue.mjs refresh <branch>  merge main into a branch and push it, if no file really conflicts
  *   node scripts/pr-queue.mjs fail <sha>        the test failed: do not hold up the others until a new commit
+ *   node scripts/pr-queue.mjs hold <n>...       another session lands these: never refresh, report or merge them
  *   node scripts/pr-queue.mjs merge <n> <sha>   squash-merge if <sha> is still the tested commit and main is not red
  *
  * The state (what was already reported) is tmp/pr-queue.json of the folder it runs in.
@@ -67,13 +68,13 @@ async function wait() {
   for (;;) {
     try {
       const state = readState();
-      const prs = await openPrs();
+      const prs = (await openPrs()).filter((pr) => !state.hold?.includes(pr.number));
       const stale = nextRefresh(prs, state.refreshing, state.skip);
       if (stale) {
         const commit = await refresh(stale.headRefName);
         if (commit) {
           console.error(`refreshed #${stale.number}`);
-          saveState({ ...state, refreshing: commit });
+          saveState({ ...readState(), refreshing: commit });
           await sleep(POLL_MS);
           continue;
         }
@@ -95,8 +96,9 @@ async function wait() {
             }),
           );
         const stuck = events.filter((e) => e.what === 'conflict').map((e) => e.pr.headRefOid);
+        // Read again: hold or fail may have run while this poll was waiting on GitHub.
         saveState({
-          ...state,
+          ...readState(),
           seen: [...state.seen, ...events.map((e) => e.key)],
           skip: [...(state.skip ?? []), ...stuck],
         });
@@ -114,7 +116,14 @@ async function wait() {
 
 async function merge(number, sha) {
   if (!number || !sha) throw new Error('usage: pr-queue.mjs merge <number> <tested sha>');
-  const pr = JSON.parse(await gh('pr', 'view', number, '--json', FIELDS));
+  if (readState().hold?.includes(Number(number))) throw new Error(`#${number} is on hold`);
+  const view = async () => JSON.parse(await gh('pr', 'view', number, '--json', FIELDS));
+  let pr = await view();
+  // After each merge GitHub answers UNKNOWN until it has worked out the conflicts again.
+  for (let i = 0; i < 10 && pr.mergeable === 'UNKNOWN'; i++) {
+    await sleep(5_000);
+    pr = await view();
+  }
   if (pr.headRefOid !== sha) throw new Error(`#${number} moved to ${pr.headRefOid}: test it again`);
   const what = verdict(pr);
   if (what !== 'ready') throw new Error(`#${number} is ${what}, not merged`);
@@ -143,7 +152,10 @@ const [command, ...args] = process.argv.slice(2);
 try {
   if (command === 'wait') await wait();
   else if (command === 'merge') await merge(...args);
-  else if (command === 'fail' && args[0]) {
+  else if (command === 'hold' && args.length) {
+    const state = readState();
+    saveState({ ...state, hold: [...new Set([...(state.hold ?? []), ...args.map(Number)])] });
+  } else if (command === 'fail' && args[0]) {
     const state = readState();
     saveState({ ...state, skip: [...(state.skip ?? []), args[0]] });
   } else if (command === 'refresh') console.log((await refresh(args[0])) ?? 'real conflict');
@@ -151,7 +163,7 @@ try {
     for (const pr of await openPrs()) console.log(`${pr.number} ${verdict(pr)} ${pr.title}`);
   else {
     console.error(
-      'usage: pr-queue.mjs list | wait | refresh <branch> | fail <sha> | merge <number> <sha>',
+      'usage: pr-queue.mjs list | wait | refresh <branch> | fail <sha> | hold <number>... | merge <number> <sha>',
     );
     process.exitCode = 1;
   }

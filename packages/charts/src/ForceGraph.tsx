@@ -10,6 +10,7 @@
  * Gotcha: new data restarts the simulation at full energy, and a drag warms it up again.
  */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
+import { motionReduced } from '@blue-design/ui';
 import { List, Network } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from './catalog';
@@ -58,9 +59,7 @@ export function ForceGraph({
     if (view !== 'graph' || w <= 0) return;
     bodies.current = initBodies(nodes, w, height);
     alpha.current = 1;
-    const reduce =
-      typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
+    if (motionReduced()) {
       settle(bodies.current, links, w, height);
       tick((n) => n + 1);
       return;
