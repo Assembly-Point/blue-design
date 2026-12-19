@@ -17,15 +17,15 @@
     "./responsive.css": "./src/responsive.css"
   },
   "dependencies": {
-    "@blue-design/core": "*",
-    "@blue-design/tokens": "*",
+    "@blue-design/core": "^0.2.0",
+    "@blue-design/tokens": "^0.2.0",
     "@fontsource-variable/lexend": "^5.3.1",
     "lucide-react": "^1.94.0",
     "zustand": "^5.1.0",
-    "@blue-design/i18n": "*"
+    "@blue-design/i18n": "^0.2.0"
   },
   "peerDependencies": {
-    "react": "*",
-    "react-dom": "*"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

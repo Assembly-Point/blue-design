@@ -9,21 +9,22 @@
   "exports": {
     ".": "./src/index.ts",
     "./variants": "./src/variants.ts",
+    "./nav": "./src/Nav.tsx",
     "./shell.css": "./src/shell.css"
   },
   "dependencies": {
-    "@blue-design/adaptive": "*",
-    "@blue-design/commands": "*",
-    "@blue-design/core": "*",
-    "@blue-design/i18n": "*",
-    "@blue-design/systems": "*",
-    "@blue-design/system-client": "*",
-    "@blue-design/tokens": "*",
-    "@blue-design/ui": "*",
+    "@blue-design/adaptive": "^0.2.0",
+    "@blue-design/commands": "^0.2.0",
+    "@blue-design/core": "^0.2.0",
+    "@blue-design/i18n": "^0.2.0",
+    "@blue-design/systems": "^0.2.0",
+    "@blue-design/system-client": "^0.2.0",
+    "@blue-design/tokens": "^0.2.0",
+    "@blue-design/ui": "^0.2.0",
     "lucide-react": "^1.94.0"
   },
   "peerDependencies": {
-    "react": "*",
-    "react-dom": "*"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

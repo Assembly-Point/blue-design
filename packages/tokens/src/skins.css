@@ -118,6 +118,11 @@
   --ap-ok: light-dark(#4f7a3c, #a3be8c);
   --ap-warn: light-dark(#8a5f16, #ebcb8b);
   --ap-danger: light-dark(#bf616a, #d27f87);
+  /* White text needs 4.5:1 on this skin's own red, so the solid fill is derived from it. */
+  --ap-danger-solid: light-dark(
+    color-mix(in oklab, var(--ap-danger) 93%, black),
+    color-mix(in oklab, var(--ap-danger) 82%, black)
+  );
   --ap-info: light-dark(#5e81ac, #81a1c1);
 }
 
@@ -142,6 +147,11 @@
   --ap-ok: light-dark(#6d7d00, #859900);
   --ap-warn: light-dark(#8a6400, #b58900);
   --ap-danger: light-dark(#dc322f, #e0605d);
+  /* White text needs 4.5:1 on this skin's own red, so the solid fill is derived from it. */
+  --ap-danger-solid: light-dark(
+    color-mix(in oklab, var(--ap-danger) 93%, black),
+    color-mix(in oklab, var(--ap-danger) 82%, black)
+  );
   --ap-info: light-dark(#1f6fa8, #268bd2);
 }
 
@@ -165,6 +175,11 @@
   --ap-ok: light-dark(#17703a, #50fa7b);
   --ap-warn: light-dark(#8a5a00, #ffb86c);
   --ap-danger: light-dark(#c62828, #ff5555);
+  /* White text needs 4.5:1 on this skin's own red, so the solid fill is derived from it. */
+  --ap-danger-solid: light-dark(
+    color-mix(in oklab, var(--ap-danger) 93%, black),
+    color-mix(in oklab, var(--ap-danger) 82%, black)
+  );
   --ap-info: light-dark(#0b7fa0, #8be9fd);
 }
 
@@ -189,6 +204,11 @@
   --ap-ok: light-dark(#286983, #9ccfd8);
   --ap-warn: light-dark(#9a6418, #f6c177);
   --ap-danger: light-dark(#b4637a, #eb6f92);
+  /* White text needs 4.5:1 on this skin's own red, so the solid fill is derived from it. */
+  --ap-danger-solid: light-dark(
+    color-mix(in oklab, var(--ap-danger) 93%, black),
+    color-mix(in oklab, var(--ap-danger) 82%, black)
+  );
   --ap-info: light-dark(#286983, #9ccfd8);
 }
 
@@ -213,9 +233,245 @@
   --ap-ok: light-dark(#79740e, #b8bb26);
   --ap-warn: light-dark(#9a6212, #fabd2f);
   --ap-danger: light-dark(#9d0006, #fb4934);
+  /* White text needs 4.5:1 on this skin's own red, so the solid fill is derived from it. */
+  --ap-danger-solid: light-dark(
+    color-mix(in oklab, var(--ap-danger) 93%, black),
+    color-mix(in oklab, var(--ap-danger) 82%, black)
+  );
   --ap-info: light-dark(#076678, #83a598);
 }
 
+/* App skins: the exact looks of the owner's apps, so an app ported to Blue Design keeps its face. They set every token
+   another skin may have changed, so they also work on one area of a page (see .ap-skin-scope). */
+
+/* Folding: the card studio. Source: Folding v6 css/app/01-base-theme-header.css */
+[data-skin="folding"] {
+  --ap-scrollbar-track: light-dark(#eef1f5, #0d1117);
+  --ap-scrollbar-thumb: light-dark(#b6c0ca, #30363d);
+  --ap-scrollbar-thumb-hover: light-dark(#8f9ba7, #484f58);
+  --ap-radius-sm: 6px;
+  --ap-radius-md: 8px;
+  --ap-radius-lg: 10px;
+  --ap-bg: light-dark(#eef1f5, #0d1117);
+  --ap-surface: light-dark(#ffffff, #161b22);
+  --ap-surface-2: light-dark(#eaeef2, #21262d);
+  --ap-border: light-dark(#cfd7df, #30363d);
+  --ap-border-strong: light-dark(#9aa5b1, #484f58);
+  --ap-border-width: 1px;
+  --ap-text: light-dark(#000000, #e6edf3);
+  --ap-text-muted: light-dark(#505a64, #9da7b3);
+  --ap-accent: light-dark(#0860c4, #58a6ff);
+  --ap-accent-solid: light-dark(#0860c4, #1f6feb);
+  --ap-accent-text: #ffffff;
+  --ap-accent-soft: light-dark(#d6e6fb, #1f3b66);
+  --ap-focus: light-dark(#0969da, #4da3ff);
+  --ap-ok: light-dark(#1a7f37, #3fb950);
+  --ap-warn: light-dark(#8a5a00, #d29922);
+  --ap-danger: light-dark(#cf222e, #f85149);
+  --ap-info: light-dark(#0969da, #58a6ff);
+  --ap-font: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ap-shadow-sm: none;
+  --ap-shadow-md: 0 4px 14px light-dark(rgb(31 35 40 / 0.16), rgb(0 0 0 / 0.4));
+  --ap-shadow-lg: 0 6px 20px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.5));
+  --ap-blur: 0px;
+  --ap-bevel: none;
+  --ap-control-shadow: none;
+  --ap-ripple: soft;
+  --ap-ripple-color: currentColor;
+}
+
+/* Storage: the home inventory. Source: storage apps/web/src/styles.css */
+[data-skin="storage"] {
+  --ap-scrollbar-track: light-dark(#f7f7f6, #191918);
+  --ap-scrollbar-thumb: light-dark(#c9c9c3, #454541);
+  --ap-scrollbar-thumb-hover: light-dark(#a5a59e, #5f5f5a);
+  --ap-radius-sm: 8px;
+  --ap-radius-md: 8px;
+  --ap-radius-lg: 14px;
+  --ap-bg: light-dark(#ffffff, #111110);
+  --ap-surface: light-dark(#ffffff, #1e1e1c);
+  --ap-surface-2: light-dark(#f7f7f6, #262624);
+  --ap-border: light-dark(#e4e4e0, #2c2c29);
+  --ap-border-strong: light-dark(#c9c9c3, #454541);
+  --ap-border-width: 1px;
+  --ap-text: light-dark(#1a1a18, #eeeeec);
+  --ap-text-muted: light-dark(#62625d, #a9a9a3);
+  --ap-accent: light-dark(#2456d6, #7c9ff5);
+  --ap-accent-solid: light-dark(#2456d6, #7c9ff5);
+  --ap-accent-text: light-dark(#ffffff, #0e1420);
+  --ap-accent-soft: light-dark(#edf1fc, #1b2438);
+  --ap-focus: light-dark(#2456d6, #7c9ff5);
+  --ap-ok: light-dark(#17703f, #5fc98d);
+  --ap-warn: light-dark(#8c5a00, #e0b04f);
+  --ap-danger: light-dark(#c02a2a, #f07a7a);
+  --ap-info: light-dark(#2456d6, #7c9ff5);
+  --ap-brand: light-dark(#e8481a, #ff6a3d);
+  --ap-font: "Inter Variable", system-ui, sans-serif;
+  --ap-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ap-shadow-sm: 0 1px 2px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.4));
+  --ap-shadow-md: 0 8px 28px light-dark(rgb(20 20 18 / 0.14), rgb(0 0 0 / 0.5));
+  --ap-shadow-lg: 0 12px 36px light-dark(rgb(20 20 18 / 0.18), rgb(0 0 0 / 0.6));
+  --ap-blur: 0px;
+  --ap-bevel: none;
+  --ap-control-shadow: none;
+  --ap-ripple: soft;
+  --ap-ripple-color: currentColor;
+}
+
+/* Blue List: tasks and planner, skin "classique". Source: blue-list components/shared/tokens.css. Flat: rings, no shadows */
+[data-skin="bluelist"] {
+  --ap-scrollbar-track: light-dark(#f1f2f4, #1d2125);
+  --ap-scrollbar-thumb: light-dark(#b3b9c4, #454f59);
+  --ap-scrollbar-thumb-hover: light-dark(#8590a2, #596773);
+  --ap-radius-sm: 8px;
+  --ap-radius-md: 8px;
+  --ap-radius-lg: 12px;
+  --ap-bg: light-dark(#ffffff, #1d2125);
+  --ap-surface: light-dark(#ffffff, #282e33);
+  --ap-surface-2: light-dark(#f1f2f4, #22272b);
+  --ap-border: light-dark(#d9dce1, #454a4f);
+  --ap-border-strong: light-dark(#b0b7c2, #5f666d);
+  --ap-border-width: 1px;
+  --ap-text: light-dark(#172b4d, #f7f8f9);
+  --ap-text-muted: light-dark(#44546f, #9fadbc);
+  --ap-accent: light-dark(#0c66e4, #579dff);
+  --ap-accent-solid: light-dark(#0c66e4, #579dff);
+  --ap-accent-text: light-dark(#ffffff, #1d2125);
+  --ap-accent-soft: light-dark(#e9f2ff, #1c2b41);
+  --ap-focus: light-dark(#0c66e4, #85b8ff);
+  --ap-ok: light-dark(#216e4e, #4bce97);
+  --ap-warn: light-dark(#946100, #e2b203);
+  --ap-danger: light-dark(#ae2e24, #fd9891);
+  --ap-info: light-dark(#0055cc, #579dff);
+  --ap-font: "Lexend Variable", "Lexend", system-ui, sans-serif;
+  --ap-shadow-sm: none;
+  --ap-shadow-md: none;
+  --ap-shadow-lg: 0 8px 24px light-dark(rgb(9 30 66 / 0.2), rgb(0 0 0 / 0.5));
+  --ap-blur: 0px;
+  --ap-bevel: none;
+  --ap-control-shadow: none;
+  --ap-ripple: soft;
+  --ap-ripple-color: currentColor;
+}
+
+/* Hexalt: the board game site, warm paper by day and deep sea by night. Source: Hexalt src/app/globals.css */
+[data-skin="hexalt"] {
+  --ap-scrollbar-track: light-dark(#ebe1cc, oklch(0.129 0.015 234));
+  --ap-scrollbar-thumb: light-dark(#c4b696, oklch(0.36 0.03 234));
+  --ap-scrollbar-thumb-hover: light-dark(#a3946f, oklch(0.46 0.04 234));
+  --ap-radius-sm: 4px;
+  --ap-radius-md: 6px;
+  --ap-radius-lg: 8px;
+  --ap-bg: light-dark(#f3ead8, oklch(0.129 0.015 234));
+  --ap-surface: light-dark(#f7f1e4, oklch(0.167 0.019 238));
+  --ap-surface-2: light-dark(#ebe1cc, oklch(0.21 0.02 236));
+  --ap-border: light-dark(#ddd0b5, oklch(0.27 0.022 236));
+  --ap-border-strong: light-dark(#bbab89, oklch(0.4 0.03 236));
+  --ap-border-width: 1px;
+  --ap-text: light-dark(oklch(0.22 0.015 250), oklch(0.96 0.012 220));
+  --ap-text-muted: light-dark(oklch(0.46 0.02 245), oklch(0.72 0.02 230));
+  --ap-accent: light-dark(oklch(0.45 0.09 215), oklch(0.76 0.12 210));
+  --ap-accent-solid: light-dark(oklch(0.48 0.09 215), oklch(0.76 0.12 210));
+  --ap-accent-text: light-dark(#ffffff, oklch(0.16 0.02 234));
+  --ap-accent-soft: light-dark(oklch(0.9 0.035 205), oklch(0.26 0.04 230));
+  --ap-focus: light-dark(oklch(0.45 0.09 215), oklch(0.68 0.1 210));
+  --ap-ok: light-dark(#4a5a2c, #8fcf9f);
+  --ap-warn: light-dark(#8a5a00, #d9b84a);
+  --ap-danger: light-dark(#a31f1f, oklch(0.72 0.16 25));
+  --ap-info: light-dark(oklch(0.45 0.09 215), oklch(0.76 0.12 210));
+  --ap-font: "Lexend Variable", "Lexend", system-ui, sans-serif;
+  --ap-shadow-sm: none;
+  --ap-shadow-md: 0 10px 28px light-dark(rgb(60 45 15 / 0.14), rgb(0 0 0 / 0.5));
+  --ap-shadow-lg: 0 12px 32px light-dark(rgb(60 45 15 / 0.2), rgb(0 0 0 / 0.6));
+  --ap-blur: 0px;
+  --ap-bevel: none;
+  --ap-control-shadow: none;
+  --ap-ripple: soft;
+  --ap-ripple-color: currentColor;
+}
+
+/* A skin on one area of a page (an app shown inside another). Tokens that point at another token were resolved on <html>,
+   so they are pointed again here. Usage: <div class="ap-skin-scope" data-skin="folding" data-mode="dark"> */
+.ap-skin-scope {
+  --ap-surface-fill: var(--ap-surface);
+  --ap-chart-gap: var(--ap-surface);
+  --ap-scrollbar-thumb-active: var(--ap-accent);
+  background: var(--ap-bg);
+  color: var(--ap-text);
+  font-family: var(--ap-font);
+}
+.ap-skin-scope[data-mode="light"] {
+  color-scheme: light;
+}
+.ap-skin-scope[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+/* Contrast pass: text, status colours and field edges reach WCAG AA on each skin's own surfaces (light and dark). */
+[data-skin="retro"] {
+  --ap-border-input: light-dark(#6a717c, #74818e);
+  --ap-danger: light-dark(#b00011, #ff574f);
+  --ap-info: light-dark(#005fd0, #58a6ff);
+  --ap-ok: light-dark(#00641c, #3fb950);
+  --ap-text-muted: light-dark(#4f5662, #98a3b0);
+  --ap-warn: light-dark(#7c4b00, #d29922);
+}
+[data-skin="glass"] {
+  --ap-border-input: light-dark(#7c838e, #66727f);
+  --ap-danger: light-dark(#c91929, #f85149);
+  --ap-ok: light-dark(#08762e, #3fb950);
+  --ap-warn: light-dark(#8e5c00, #d29922);
+}
+[data-skin="soft"] {
+  --ap-border-input: light-dark(#787f8a, #6f7b88);
+  --ap-danger: light-dark(#cc1e2c, #f9524a);
+  --ap-ok: light-dark(#0f7931, #3fb950);
+  --ap-warn: light-dark(#915e00, #d29922);
+}
+[data-skin="candy"] {
+  --ap-border-input: light-dark(#7f8691, #6a7683);
+  --ap-warn: light-dark(#986500, #d29922);
+}
+[data-skin="arctic"] {
+  --ap-border-input: light-dark(#7e8590, #8f9ba9);
+  --ap-danger: light-dark(#ab4f59, #ed989f);
+  --ap-info: light-dark(#5578a3, #91b2d2);
+  --ap-ok: light-dark(#4c7639, #a3be8c);
+  --ap-text-muted: light-dark(#4c566a, #b6c0d1);
+}
+[data-skin="sable"] {
+  --ap-border-input: light-dark(#7d848f, #74818e);
+  --ap-danger: light-dark(#d62b2a, #f3716d);
+  --ap-info: light-dark(#1f6fa8, #40a0e8);
+  --ap-ok: light-dark(#687800, #8ea31b);
+  --ap-text-muted: light-dark(#546a71, #a4b2b2);
+  --ap-warn: light-dark(#8a6400, #bf931b);
+}
+[data-skin="violet"] {
+  --ap-border-input: light-dark(#7f8691, #8a97a5);
+  --ap-danger: light-dark(#c62828, #ff7773);
+}
+[data-skin="rose"] {
+  --ap-border-input: light-dark(#7f8691, #66727f);
+  --ap-danger: light-dark(#a6576e, #eb6f92);
+  --ap-text-muted: light-dark(#676380, #9793b1);
+}
+[data-skin="foret"] {
+  --ap-border-input: light-dark(#757c87, #798592);
+  --ap-danger: light-dark(#9d0006, #ff674f);
+  --ap-ok: light-dark(#746f03, #b8bb26);
+  --ap-text-muted: light-dark(#665c54, #b8a994);
+  --ap-warn: light-dark(#98600f, #fabd2f);
+}
+[data-skin="folding"] {
+  --ap-border-input: light-dark(#818893, #66727f);
+  --ap-ok: light-dark(#177d35, #3fb950);
+}
+[data-skin="bluelist"] {
+  --ap-border-input: light-dark(#848b96, #6c7886);
+}
+[data-skin="hexalt"] {
+  --ap-border-input: light-dark(#79808b, #66727f);
 /* Assembly Point: the galaxy site's look. Black space, warm off-white ink, hairline borders, round
    pill controls, a slow ease-in-out and a thin open focus ring. Values come from the site's own
    stylesheet (css/style.css and css/shell.css in the assembly-point repo). The accent is the mint of
@@ -237,7 +493,6 @@
   --ap-accent-soft: light-dark(rgb(11 107 76 / 0.12), rgb(124 242 196 / 0.14));
   --ap-hover: light-dark(rgb(11 11 13 / 0.06), rgb(244 242 238 / 0.08));
   --ap-focus: light-dark(#0b0b0d, #f4f2ee);
-  --ap-focus-ring-color: var(--ap-focus);
   --ap-focus-width: 2px;
   --ap-focus-offset: 4px;
   --ap-label-tracking: 0.12em;

@@ -26,6 +26,7 @@ export function rovingIndex(key: string, i: number, n: number, prev: string, nex
   return null;
 }
 
+import { inertOutside } from '@blue-design/core/inert';
 import { ChevronDown, MoreHorizontal, X } from 'lucide-react';
 import {
   type KeyboardEvent,
@@ -87,6 +88,8 @@ export function MobileNav({
   const [open, setOpen] = useState(false);
   const moreRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  // Set when closing should put focus back on More; done once the page is no longer inert.
+  const refocusMore = useRef(false);
   const pinned = items.filter((i) => i.pinned).slice(0, maxBar);
   const rest = items.filter((i) => !pinned.includes(i));
   // The More button shows one dot for the hidden items: alert wins over a plain dot.
@@ -101,7 +104,7 @@ export function MobileNav({
   };
   const close = () => {
     setOpen(false);
-    moreRef.current?.focus();
+    refocusMore.current = true;
   };
   // Modal sheet: focus moves in on open, Escape closes from anywhere, Tab cycles inside.
   useEffect(() => {
@@ -111,7 +114,7 @@ export function MobileNav({
       if (e.key === 'Escape') {
         e.preventDefault();
         setOpen(false);
-        moreRef.current?.focus();
+        refocusMore.current = true;
       } else if (e.key === 'Tab' && sheetRef.current) {
         const all = [...sheetRef.current.querySelectorAll<HTMLElement>(ITEMS)];
         const first = all[0];
@@ -128,6 +131,17 @@ export function MobileNav({
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+  // The page behind leaves the accessibility tree too, not only the tab order.
+  useEffect(() => {
+    if (!open || !sheetRef.current) return;
+    const restore = inertOutside(sheetRef.current);
+    return () => {
+      restore();
+      // An inert element cannot take focus, so focus goes back only after the page is live again.
+      if (refocusMore.current) moreRef.current?.focus();
+      refocusMore.current = false;
+    };
   }, [open]);
   return (
     <>
@@ -152,6 +166,8 @@ export function MobileNav({
             type="button"
             aria-expanded={open}
             aria-haspopup="dialog"
+            // The current page can live behind "More": the button then carries the active mark.
+            aria-current={rest.some((i) => i.id === active) ? 'page' : undefined}
             onClick={() => setOpen((v) => !v)}
           >
             <span className="aps-mnav-icon">

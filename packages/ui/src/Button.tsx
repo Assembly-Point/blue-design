@@ -27,11 +27,16 @@ import { Spinner } from './Spinner';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
+/** md is the default and always a 44 px touch target; sm is the dense escape hatch (36 px). */
+export type ButtonSize = 'md' | 'sm';
+
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   /** Every button carries an icon. Without children it becomes an icon-only button: set aria-label. */
   icon?: ReactNode;
   loading?: boolean;
+  /** Touch size. The default md guarantees a 44 px target; use sm only in dense toolbars. */
+  size?: ButtonSize;
   /** Pearl skin on top of any variant: an iridescent surface for the state that is on (a toggle, a selected choice). */
   pearl?: boolean;
   /** React 19 ref as a prop. Merged with the internal ref that keeps the label width, so both work. */
@@ -48,8 +53,14 @@ const variants: Record<ButtonVariant, string> = {
     'bg-bad-solid text-on-bad border-transparent hover:bg-bad-solid/90 active:bg-bad-solid/80',
 };
 
+const sizes: Record<ButtonSize, { text: string; icon: string }> = {
+  md: { text: 'min-h-11 px-3 py-1.5', icon: 'size-11 p-0 [&>svg]:shrink-0' },
+  sm: { text: 'px-3 py-1.5', icon: 'size-9 p-0 [&>svg]:shrink-0' },
+};
+
 export function Button({
   variant = 'secondary',
+  size = 'md',
   icon,
   loading,
   pearl = false,
@@ -109,7 +120,7 @@ export function Button({
           : variants[variant],
         // Icon-only: a square target like shadcn's. The text padding must not be there at all: cn() keeps both
         // classes, px-3 wins over p-0 and squeezes a 16 px icon down to 10 px.
-        children ? 'px-3 py-1.5' : 'size-9 p-0 [&>svg]:shrink-0',
+        children ? sizes[size].text : sizes[size].icon,
         className,
       )}
       {...rest}

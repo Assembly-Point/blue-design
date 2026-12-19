@@ -192,7 +192,7 @@
 }
 .aps-btn[data-tone="primary"] {
   background: var(--_acc);
-  color: #fff;
+  color: var(--ap-accent-text);
   border-color: transparent;
 }
 .aps-ghost {
@@ -222,7 +222,9 @@
     display: none;
   }
 }
-.aps-mnav > button {
+/* Two classes: an app's own 44px floor for every button (a11y.css in Who's Right) has the same weight as
+   one class and would otherwise win by coming later. */
+.aps.aps-mnav > button {
   flex: 1;
   min-height: 56px;
   display: flex;
@@ -273,7 +275,7 @@
 }
 .aps-badge-alert {
   background: var(--_bad);
-  color: var(--ap-on-danger, #fff);
+  color: var(--ap-on-danger);
 }
 .aps-sheet {
   position: fixed;

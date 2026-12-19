@@ -89,7 +89,7 @@ body {
 
 /* Popup backdrop: blur and darkness come from two variables the user can change (see backdrop.tsx). */
 .blue-design-dialog::backdrop {
-  background: rgb(0 0 0 / var(--ap-backdrop-dim));
+  background: color-mix(in srgb, var(--ap-black) calc(var(--ap-backdrop-dim) * 100%), transparent);
   backdrop-filter: blur(var(--ap-backdrop-blur-user, var(--ap-backdrop-blur)));
   -webkit-backdrop-filter: blur(var(--ap-backdrop-blur-user, var(--ap-backdrop-blur)));
 }
@@ -128,10 +128,73 @@ body {
   background: var(--ap-text);
   border: 2px solid var(--ap-accent);
 }
+/* Thumb hover and press change colour only (the thumb never grows). The colour fades in unless the
+   person asked for reduced motion; the global rule above already makes transitions instant then. */
+.blue-design-range:hover::-webkit-slider-thumb,
+.blue-design-slider:hover::-webkit-slider-thumb {
+  background: var(--ap-accent);
+}
+.blue-design-range:hover::-moz-range-thumb,
+.blue-design-slider:hover::-moz-range-thumb {
+  background: var(--ap-accent);
+}
+.blue-design-range:active::-webkit-slider-thumb,
+.blue-design-slider:active::-webkit-slider-thumb {
+  background: color-mix(in srgb, var(--ap-accent) 70%, var(--ap-text));
+}
+.blue-design-range:active::-moz-range-thumb,
+.blue-design-slider:active::-moz-range-thumb {
+  background: color-mix(in srgb, var(--ap-accent) 70%, var(--ap-text));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blue-design-range::-webkit-slider-thumb,
+  .blue-design-slider::-webkit-slider-thumb,
+  .blue-design-range::-moz-range-thumb,
+  .blue-design-slider::-moz-range-thumb {
+    transition: background-color 120ms ease;
+  }
+}
 .blue-design-range:focus-visible,
 .blue-design-slider:focus-visible {
   outline: 2px solid var(--ap-accent);
   outline-offset: 4px;
+}
+
+/* RangeSlider: two native ranges stacked on one track. The track is the container's background
+   (a thin strip in the middle); the inputs are transparent and only their thumbs take the pointer,
+   so either thumb can be dragged wherever the other one sits. */
+.blue-design-range-pair {
+  position: relative;
+  height: 1.25rem;
+  background-size: 100% 0.5rem;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 999px;
+}
+.blue-design-range-pair > input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.blue-design-range-pair > input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.blue-design-range-pair > input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.blue-design-range-pair > input[type="range"]:disabled::-webkit-slider-thumb {
+  cursor: not-allowed;
+}
+.blue-design-range-pair > input[type="range"]:disabled::-moz-range-thumb {
+  cursor: not-allowed;
 }
 
 /* Menu rows: hover, keyboard focus and press all change colour only, never size. */
