@@ -9,9 +9,33 @@
  * Tabs (the tab strip, measured to decide which tabs fit, using visibleTabs from layout-math.ts),
  * and DockTabs, an alias of Tabs for the dock position.
  * Gotcha: only items marked pinned take a place in the bottom bar, up to maxBar of them.
+ * Keyboard: the More sheet is a modal (focus moves in, Tab stays inside, Escape closes and focus returns
+ * to More); tabs follow the ARIA tabs pattern (arrows, Home, End move focus and select); the overflow
+ * menu takes arrows and Escape.
  */
+
+const ITEMS = 'button:not([disabled])';
+
+/** Next index for arrow, Home and End keys in a list of n, wrapping; null for other keys. */
+export function rovingIndex(key: string, i: number, n: number, prev: string, next: string) {
+  if (n === 0) return null;
+  if (key === next) return (i + 1) % n;
+  if (key === prev) return (i - 1 + n) % n;
+  if (key === 'Home') return 0;
+  if (key === 'End') return n - 1;
+  return null;
+}
+
 import { ChevronDown, MoreHorizontal, X } from 'lucide-react';
-import { type KeyboardEvent, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import {
+  type KeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { useT } from './catalog';
 import { type TabDef, visibleTabs } from './layout-math';
 import { Btn } from './parts';
@@ -61,6 +85,8 @@ export function MobileNav({
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
   const pinned = items.filter((i) => i.pinned).slice(0, maxBar);
   const rest = items.filter((i) => !pinned.includes(i));
   // The More button shows one dot for the hidden items: alert wins over a plain dot.
@@ -73,6 +99,36 @@ export function MobileNav({
     setOpen(false);
     onSelect(id);
   };
+  const close = () => {
+    setOpen(false);
+    moreRef.current?.focus();
+  };
+  // Modal sheet: focus moves in on open, Escape closes from anywhere, Tab cycles inside.
+  useEffect(() => {
+    if (!open) return;
+    sheetRef.current?.querySelector<HTMLElement>(ITEMS)?.focus();
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setOpen(false);
+        moreRef.current?.focus();
+      } else if (e.key === 'Tab' && sheetRef.current) {
+        const all = [...sheetRef.current.querySelectorAll<HTMLElement>(ITEMS)];
+        const first = all[0];
+        const last = all[all.length - 1];
+        if (!first || !last) return;
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
   return (
     <>
       <nav className="aps aps-mnav" aria-label={t('Menu.Nav.Label')}>
@@ -92,6 +148,7 @@ export function MobileNav({
         ))}
         {rest.length > 0 && (
           <button
+            ref={moreRef}
             type="button"
             aria-expanded={open}
             aria-haspopup="dialog"
@@ -106,13 +163,14 @@ export function MobileNav({
         )}
       </nav>
       {open && (
+        // biome-ignore lint/a11y/useKeyWithClickEvents: the backdrop click is a mouse shortcut; Escape is handled on the document
         <div
+          ref={sheetRef}
           className="aps aps-sheet"
           role="dialog"
           aria-modal="true"
           aria-label={t('Menu.Nav.More.Label')}
-          onClick={(e) => e.target === e.currentTarget && setOpen(false)}
-          onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+          onClick={(e) => e.target === e.currentTarget && close()}
         >
           <div>
             {rest.map((i) => (
@@ -129,7 +187,7 @@ export function MobileNav({
               className="aps-sheet-item aps-ghost"
               icon={<X size={18} />}
               label={t('Menu.Nav.Close.Label')}
-              onClick={() => setOpen(false)}
+              onClick={close}
             />
           </div>
         </div>
@@ -164,6 +222,15 @@ export function Tabs({
   const widths = useRef(new Map<string, number>());
   const [avail, setAvail] = useState(Number.POSITIVE_INFINITY);
   const [menu, setMenu] = useState(false);
+  const base = useId();
+  const moreRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const tabDomId = (id: string) => `${base}-tab-${id}`;
+  const panelDomId = `${base}-panel`;
+
+  useEffect(() => {
+    if (menu) menuRef.current?.querySelector<HTMLElement>(ITEMS)?.focus();
+  }, [menu]);
 
   useLayoutEffect(() => {
     const el = strip.current;
@@ -187,17 +254,30 @@ export function Tabs({
   const { visible, overflow } = visibleTabs(defs, avail, active);
   const onKey = (e: KeyboardEvent) => {
     const ids = visible;
-    const i = ids.indexOf(active);
-    const to =
-      e.key === 'ArrowRight'
-        ? ids[(i + 1) % ids.length]
-        : e.key === 'ArrowLeft'
-          ? ids[(i - 1 + ids.length) % ids.length]
-          : null;
-    if (to) {
+    const k = rovingIndex(e.key, ids.indexOf(active), ids.length, 'ArrowLeft', 'ArrowRight');
+    const to = k === null ? undefined : ids[k];
+    if (!to) return;
+    e.preventDefault();
+    onSelect(to);
+    // Focus follows the selection, otherwise it stays on a tab that is now tabIndex -1.
+    strip.current?.querySelector<HTMLElement>(`[data-tab="${CSS.escape(to)}"]`)?.focus();
+  };
+  const closeMenu = () => {
+    setMenu(false);
+    moreRef.current?.querySelector<HTMLElement>('button')?.focus();
+  };
+  const onMenuKey = (e: KeyboardEvent) => {
+    const all = [...(menuRef.current?.querySelectorAll<HTMLElement>(ITEMS) ?? [])];
+    if (e.key === 'Escape') {
       e.preventDefault();
-      onSelect(to);
+      closeMenu();
+      return;
     }
+    const i = all.indexOf(document.activeElement as HTMLElement);
+    const k = rovingIndex(e.key, i, all.length, 'ArrowUp', 'ArrowDown');
+    if (k === null) return;
+    e.preventDefault();
+    all[k]?.focus();
   };
   const current = tabs.find((x) => x.id === active);
   return (
@@ -215,6 +295,8 @@ export function Tabs({
             <Btn
               key={x.id}
               role="tab"
+              id={tabDomId(x.id)}
+              aria-controls={x.id === active && x.panel ? panelDomId : undefined}
               data-tab={x.id}
               className="aps-tab aps-ghost"
               icon={x.icon}
@@ -232,16 +314,17 @@ export function Tabs({
           ))}
         </div>
         {overflow.length > 0 && (
-          <>
+          <div ref={moreRef} style={{ display: 'contents' }}>
             <Btn
               className="aps-ghost"
               icon={<ChevronDown size={16} />}
               aria-label={t('Menu.Nav.More.Label')}
+              aria-haspopup="menu"
               aria-expanded={menu}
               onClick={() => setMenu((v) => !v)}
             />
             {menu && (
-              <div className="aps-menu" role="menu">
+              <div ref={menuRef} className="aps-menu" role="menu" onKeyDown={onMenuKey}>
                 {overflow.map((id) => {
                   const x = tabs.find((tab) => tab.id === id);
                   return (
@@ -252,6 +335,7 @@ export function Tabs({
                         className="aps-ghost"
                         icon={x.icon}
                         label={x.label}
+                        tabIndex={-1}
                         onClick={() => {
                           setMenu(false);
                           onSelect(id);
@@ -262,10 +346,20 @@ export function Tabs({
                 })}
               </div>
             )}
-          </>
+          </div>
         )}
       </div>
-      {current?.panel && <div role="tabpanel">{current.panel}</div>}
+      {current?.panel && (
+        <div
+          role="tabpanel"
+          id={panelDomId}
+          aria-labelledby={tabDomId(current.id)}
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: a tab panel is focusable so Tab reaches its content from the tab
+          tabIndex={0}
+        >
+          {current.panel}
+        </div>
+      )}
     </div>
   );
 }

@@ -44,3 +44,4 @@
 - [x] 2026-12-19 claude (app polish, done: handoffs/2026-12-19-1828-claude-facet-fold.md): on a 390 px phone a DataTable with ten facet filters (/design/app/kitchen) pushes its rows far down; fold FacetBar behind one Filters button under 640 px (packages/data/src/FacetBar.tsx).
 - 2026-12-19 claude (app polish): on a 390 px phone a DataTable with ten facet filters (/design/app/kitchen) pushes its rows far down; fold FacetBar behind one Filters button under 640 px (packages/data/src/FacetBar.tsx).
 - 2026-12-19 claude (swarm): iteration 1 audits done; see APDS_SWARM_STATE.md. Open: access to Assembly-Point/ap; run npm ci and npm run check for a baseline; fix Dropdown focus model first.
+- 2026-12-19 claude: BarChart category labels overlap when names are long (/design/components, BarChart demo at 1280 px: "Champ du Ruisseau" runs into "Butte à Gilles"). Fix: wrap or rotate labels in packages/charts/src/BarChart.tsx, or switch to BarList below a width.
