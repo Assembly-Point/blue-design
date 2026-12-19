@@ -8,6 +8,7 @@
  * step always turn by exact opposites and the step never tears from the card.
  */
 .ap-mark3d {
+  --ap-mark3d-shade: #5b6876; /* the mark is brand paint, same in both schemes */
   width: 240px;
   height: 190px;
   position: relative;
@@ -69,7 +70,7 @@
   width: 52px;
   height: 28px;
   left: -26px;
-  background: #5b6876;
+  background: var(--ap-mark3d-shade);
   transform: translateZ(-1px);
 }
 
