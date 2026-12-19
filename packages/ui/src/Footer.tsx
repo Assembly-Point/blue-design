@@ -185,7 +185,7 @@ function Chip({
     </>
   );
   const base = cn(
-    'inline-flex items-center gap-1.5 whitespace-nowrap max-sm:min-h-5! max-sm:min-w-0!',
+    'inline-flex items-center gap-1.5 whitespace-nowrap max-sm:min-h-6! max-sm:min-w-0!',
     className,
   );
   if (href) {

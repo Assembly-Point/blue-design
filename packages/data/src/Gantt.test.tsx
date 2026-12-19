@@ -138,7 +138,7 @@ describe('Gantt phone layout', () => {
     const title = screen.getByRole('button', { name: 'Design' });
     const bar = screen.getByRole('button', { name: /^Design, / });
     expect(title.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(title.parentElement?.className).toContain('flex-col');
+    expect(title.closest('[data-gantt-row]')?.className).toContain('flex-col');
   });
 
   it('keeps the title in a sticky label column when the chart is wide', () => {

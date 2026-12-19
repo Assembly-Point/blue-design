@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- Code blocks, wide keyboards and the page itself take keyboard focus so they can be scrolled, sort and column-resize handles are easier to hit, and the tabs demo and triage groups are better announced.
+  fr: Les blocs de code, les claviers larges et la page elle-même reçoivent le focus clavier pour défiler, les poignées de tri et de largeur de colonne sont plus faciles à toucher, et la démo des onglets et les groupes de tri sont mieux annoncés.
+
 - Screen readers get clearer names on the roadmap votes, chess squares, calendar days, zoom and card lists, and the 3D scenes and node editor are no longer nested controls.
   fr: Les lecteurs d'écran annoncent des noms plus clairs pour les votes de la feuille de route, les cases d'échecs, les jours du calendrier, le zoom et les listes de cartes, et les scènes 3D et l'éditeur de nœuds ne sont plus des contrôles imbriqués.
 - The builder's light and dark button now changes the whole screen, so text stays readable whatever theme your computer uses. Button labels in the template previews are readable too.

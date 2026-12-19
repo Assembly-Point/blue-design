@@ -11,14 +11,7 @@
  * Gotcha: ranges and select-all follow the display order, and group headers are never selectable.
  */
 import { CheckSquare, Square, X } from 'lucide-react';
-import {
-  Fragment,
-  type KeyboardEvent,
-  type MouseEvent,
-  type ReactNode,
-  useRef,
-  useState,
-} from 'react';
+import { type KeyboardEvent, type MouseEvent, type ReactNode, useRef, useState } from 'react';
 import { useDataT } from './catalog';
 import {
   EMPTY_SELECTION,
@@ -177,12 +170,15 @@ export function TriageList<T>(props: TriageListProps<T>) {
         className="m-0 list-none overflow-hidden rounded-blue-design border border-line bg-bg p-0"
       >
         {groups.map((group) => (
-          <Fragment key={group.key}>
-            <li
-              role="none"
-              className="flex items-center justify-between gap-2 border-b border-line bg-panel px-3 py-2 text-sm font-medium"
-            >
-              <span>{groupLabel(group.key)}</span>
+          // Each group is one listbox child, so its header and its options stay together for assistive tech.
+          <li
+            key={group.key}
+            role="group"
+            aria-label={groupLabel(group.key)}
+            className="m-0 list-none p-0"
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-line bg-panel px-3 py-2 text-sm font-medium">
+              <span aria-hidden="true">{groupLabel(group.key)}</span>
               <span className="flex items-center gap-2">
                 <span className="rounded-full bg-line px-2 py-0.5 text-xs font-normal text-fg">
                   {t('Data.Triage.Group.Count', { count: group.items.length })}
@@ -198,33 +194,35 @@ export function TriageList<T>(props: TriageListProps<T>) {
                   </button>
                 )}
               </span>
-            </li>
-            {group.items.map((row) => {
-              const id = rowId(row);
-              const on = sel.selected.includes(id);
-              const isFocus = sel.focus === id || (sel.focus === null && ordered[0] === id);
-              return (
-                <li
-                  key={id}
-                  ref={(el) => {
-                    if (el) rowRefs.current.set(id, el);
-                    else rowRefs.current.delete(id);
-                  }}
-                  {...optionProps(id, on)}
-                  tabIndex={isFocus ? 0 : -1}
-                  className="flex cursor-pointer items-center gap-3 border-b border-line/60 px-3 py-2 text-sm hover:bg-fg/5 aria-selected:bg-acc/10 focus-visible:outline-2 focus-visible:outline-acc active:bg-fg/10"
-                >
-                  {on ? (
-                    <CheckSquare className="size-4 shrink-0 text-acc" aria-hidden />
-                  ) : (
-                    <Square className="size-4 shrink-0 text-mute" aria-hidden />
-                  )}
-                  <div className="min-w-0 flex-1 truncate">{title(row)}</div>
-                  {meta && <div className="shrink-0 text-xs text-mute">{meta(row)}</div>}
-                </li>
-              );
-            })}
-          </Fragment>
+            </div>
+            <ul role="none" className="m-0 list-none p-0">
+              {group.items.map((row) => {
+                const id = rowId(row);
+                const on = sel.selected.includes(id);
+                const isFocus = sel.focus === id || (sel.focus === null && ordered[0] === id);
+                return (
+                  <li
+                    key={id}
+                    ref={(el) => {
+                      if (el) rowRefs.current.set(id, el);
+                      else rowRefs.current.delete(id);
+                    }}
+                    {...optionProps(id, on)}
+                    tabIndex={isFocus ? 0 : -1}
+                    className="flex cursor-pointer items-center gap-3 border-b border-line/60 px-3 py-2 text-sm hover:bg-fg/5 aria-selected:bg-acc/10 focus-visible:outline-2 focus-visible:outline-acc active:bg-fg/10"
+                  >
+                    {on ? (
+                      <CheckSquare className="size-4 shrink-0 text-acc" aria-hidden />
+                    ) : (
+                      <Square className="size-4 shrink-0 text-mute" aria-hidden />
+                    )}
+                    <div className="min-w-0 flex-1 truncate">{title(row)}</div>
+                    {meta && <div className="shrink-0 text-xs text-mute">{meta(row)}</div>}
+                  </li>
+                );
+              })}
+            </ul>
+          </li>
         ))}
       </ul>
     </section>

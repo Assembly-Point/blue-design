@@ -785,27 +785,29 @@ export function Gantt({
                 return (
                   // Sticky needs room to slide: the header is as wide as the visible chart, inside a full-width row.
                   <div key={`section-${row.name}`} role="row" aria-rowindex={index + 1}>
-                    <button
-                      type="button"
-                      data-gantt-row=""
-                      data-gantt-index={index}
-                      data-gantt-part="section"
-                      aria-expanded={row.open}
-                      onClick={() => toggleGroup(row.name)}
-                      onKeyDown={(e) => onSectionKey(e, row)}
-                      className="sticky left-0 flex items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc active:bg-acc/20"
-                      style={{ height: ROW, width: viewport || '100%' }}
-                    >
-                      {row.open ? (
-                        <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
-                      ) : (
-                        <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
-                      )}
-                      <span className="truncate">{row.name || t('Data.Gantt.Section.None')}</span>
-                      <span className="shrink-0 text-xs font-normal text-mute">
-                        {t('Data.Gantt.Section.Count', { count: row.count })}
-                      </span>
-                    </button>
+                    <div role="gridcell" className="contents">
+                      <button
+                        type="button"
+                        data-gantt-row=""
+                        data-gantt-index={index}
+                        data-gantt-part="section"
+                        aria-expanded={row.open}
+                        onClick={() => toggleGroup(row.name)}
+                        onKeyDown={(e) => onSectionKey(e, row)}
+                        className="sticky left-0 flex items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc active:bg-acc/20"
+                        style={{ height: ROW, width: viewport || '100%' }}
+                      >
+                        {row.open ? (
+                          <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
+                        )}
+                        <span className="truncate">{row.name || t('Data.Gantt.Section.None')}</span>
+                        <span className="shrink-0 text-xs font-normal text-mute">
+                          {t('Data.Gantt.Section.Count', { count: row.count })}
+                        </span>
+                      </button>
+                    </div>
                   </div>
                 );
               }
@@ -821,96 +823,100 @@ export function Gantt({
                   className={`flex border-b border-line ${narrow ? 'flex-col' : 'items-center'}`}
                   style={{ height: narrow ? NARROW_ROW : ROW }}
                 >
-                  <button
-                    type="button"
-                    data-gantt-part="title"
-                    onClick={() => onSelectTask?.(b.id)}
-                    onKeyDown={onRowArrow}
-                    className={
-                      narrow
-                        ? 'sticky left-0 z-10 block shrink-0 break-words bg-panel px-2 text-start text-sm leading-5 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc'
-                        : 'sticky left-0 z-10 flex h-full shrink-0 items-center break-words bg-panel px-2 text-start text-sm leading-tight hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc'
-                    }
-                    style={{
-                      width: narrow ? viewport : LABEL_W,
-                      height: narrow ? NARROW_TITLE : undefined,
-                      // Inline, because the touch rule (unlayered, min-height 44 px on buttons) beats min-h-0.
-                      minHeight: narrow ? 0 : undefined,
-                      // Subtasks sit one step deeper than their parent.
-                      paddingInlineStart: 8 + row.depth * 16,
-                    }}
-                  >
-                    {b.title}
-                  </button>
-                  <div
-                    className={narrow ? 'relative min-h-0 flex-1' : 'relative h-full'}
-                    style={{ width }}
-                  >
-                    <div
-                      className={`group absolute ${narrow ? 'top-0.5' : 'top-2'} h-5`}
-                      style={{ left: b.offset * dayWidth, width: b.span * dayWidth - 2 }}
+                  <div role="gridcell" className="contents">
+                    <button
+                      type="button"
+                      data-gantt-part="title"
+                      onClick={() => onSelectTask?.(b.id)}
+                      onKeyDown={onRowArrow}
+                      className={
+                        narrow
+                          ? 'sticky left-0 z-10 block min-h-6 shrink-0 break-words bg-panel px-2 text-start text-sm leading-5 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc'
+                          : 'sticky left-0 z-10 flex h-full shrink-0 items-center break-words bg-panel px-2 text-start text-sm leading-tight hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc'
+                      }
+                      style={{
+                        width: narrow ? viewport : LABEL_W,
+                        height: narrow ? NARROW_TITLE : undefined,
+                        // Inline, because the touch rule (unlayered, min-height 44 px on buttons) beats min-h-0.
+                        minHeight: narrow ? 24 : undefined,
+                        // Subtasks sit one step deeper than their parent.
+                        paddingInlineStart: 8 + row.depth * 16,
+                      }}
                     >
-                      <button
-                        type="button"
-                        data-gantt-part="bar"
-                        aria-label={barLabel(b)}
-                        aria-describedby={`gantt-tip-${b.id}`}
-                        aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"
-                        title={onChangeTask ? t('Data.Gantt.Keys') : undefined}
-                        onClick={() => onSelectTask?.(b.id)}
-                        onPointerDown={(e) => startDrag(e, b.id, 'move')}
-                        onPointerMove={moveDrag}
-                        onPointerUp={endDrag}
-                        onPointerCancel={endDrag}
-                        onKeyDown={(e) => onBarKey(e, b.id)}
-                        style={{ minHeight: 0 }}
-                        className={`relative block h-full w-full overflow-hidden rounded-blue-design ${fill[b.tone]} opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
+                      {b.title}
+                    </button>
+                  </div>
+                  <div role="gridcell" className="contents">
+                    <div
+                      className={narrow ? 'relative min-h-0 flex-1' : 'relative h-full'}
+                      style={{ width }}
+                    >
+                      <div
+                        className={`group absolute ${narrow ? 'top-0.5' : 'top-2'} h-5`}
+                        style={{ left: b.offset * dayWidth, width: b.span * dayWidth - 2 }}
                       >
-                        {b.segments.map((seg) => {
-                          const wide = seg.span * dayWidth >= SEGMENT_LABEL_MIN_PX;
-                          return (
-                            <div
-                              key={`${seg.offset}-${seg.title}`}
-                              title={seg.title}
-                              className={`absolute inset-y-0 flex items-center overflow-hidden border-s border-bg/60 px-1 text-[11px] font-medium text-bg ${fill[seg.tone]}`}
-                              style={{
-                                left: `${(seg.offset / b.span) * 100}%`,
-                                width: `${(seg.span / b.span) * 100}%`,
-                                backgroundImage: segmentHatch(legend, seg.title),
-                              }}
-                            >
-                              {wide ? <span className="truncate">{seg.title}</span> : null}
-                            </div>
-                          );
-                        })}
-                        <div
-                          className="absolute inset-y-0 left-0 bg-fg/30"
-                          style={{ width: `${b.progress * 100}%` }}
-                        />
-                        {onChangeTask ? (
-                          <>
-                            <div
-                              aria-hidden="true"
-                              onPointerDown={(e) => startDrag(e, b.id, 'start')}
-                              className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize"
-                            />
-                            <div
-                              aria-hidden="true"
-                              onPointerDown={(e) => startDrag(e, b.id, 'end')}
-                              className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize"
-                            />
-                          </>
-                        ) : null}
-                      </button>
-                      <span
-                        id={`gantt-tip-${b.id}`}
-                        role="tooltip"
-                        className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-blue-design border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
-                      >
-                        <span className="block font-medium">{b.title}</span>
-                        <span className="block text-mute">{barDates(b.id)}</span>
-                        <span className="block text-mute">{`${Math.round(b.progress * 100)}%`}</span>
-                      </span>
+                        <button
+                          type="button"
+                          data-gantt-part="bar"
+                          aria-label={barLabel(b)}
+                          aria-describedby={`gantt-tip-${b.id}`}
+                          aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight"
+                          title={onChangeTask ? t('Data.Gantt.Keys') : undefined}
+                          onClick={() => onSelectTask?.(b.id)}
+                          onPointerDown={(e) => startDrag(e, b.id, 'move')}
+                          onPointerMove={moveDrag}
+                          onPointerUp={endDrag}
+                          onPointerCancel={endDrag}
+                          onKeyDown={(e) => onBarKey(e, b.id)}
+                          style={{ minHeight: 0 }}
+                          className={`relative block h-full w-full overflow-hidden rounded-blue-design ${fill[b.tone]} opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
+                        >
+                          {b.segments.map((seg) => {
+                            const wide = seg.span * dayWidth >= SEGMENT_LABEL_MIN_PX;
+                            return (
+                              <div
+                                key={`${seg.offset}-${seg.title}`}
+                                title={seg.title}
+                                className={`absolute inset-y-0 flex items-center overflow-hidden border-s border-bg/60 px-1 text-[11px] font-medium text-bg ${fill[seg.tone]}`}
+                                style={{
+                                  left: `${(seg.offset / b.span) * 100}%`,
+                                  width: `${(seg.span / b.span) * 100}%`,
+                                  backgroundImage: segmentHatch(legend, seg.title),
+                                }}
+                              >
+                                {wide ? <span className="truncate">{seg.title}</span> : null}
+                              </div>
+                            );
+                          })}
+                          <div
+                            className="absolute inset-y-0 left-0 bg-fg/30"
+                            style={{ width: `${b.progress * 100}%` }}
+                          />
+                          {onChangeTask ? (
+                            <>
+                              <div
+                                aria-hidden="true"
+                                onPointerDown={(e) => startDrag(e, b.id, 'start')}
+                                className="absolute inset-y-0 left-0 w-1.5 cursor-ew-resize"
+                              />
+                              <div
+                                aria-hidden="true"
+                                onPointerDown={(e) => startDrag(e, b.id, 'end')}
+                                className="absolute inset-y-0 right-0 w-1.5 cursor-ew-resize"
+                              />
+                            </>
+                          ) : null}
+                        </button>
+                        <span
+                          id={`gantt-tip-${b.id}`}
+                          role="tooltip"
+                          className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-56 rounded-blue-design border border-line bg-panel px-2 py-1 text-xs text-fg group-focus-within:block group-hover:block"
+                        >
+                          <span className="block font-medium">{b.title}</span>
+                          <span className="block text-mute">{barDates(b.id)}</span>
+                          <span className="block text-mute">{`${Math.round(b.progress * 100)}%`}</span>
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -929,9 +935,9 @@ export function Gantt({
             )}
             {today >= 0 && (
               <div
-                role="img"
+                aria-hidden="true"
                 aria-current="date"
-                aria-label={t('Data.Gantt.Today.Label')}
+                title={t('Data.Gantt.Today.Label')}
                 className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-bad"
                 style={{ left: labelW + today * dayWidth }}
               />

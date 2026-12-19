@@ -15,6 +15,8 @@ import {
   ListeningOrb,
   Slider,
   Switch,
+  tabId,
+  tabPanelId,
   useCopy,
   VVD_ICON_NAMES,
   VvdIcon,
@@ -82,6 +84,17 @@ export function SliderSwitchDemo() {
             { id: 'next', label: t('Demo.Showcase.Tabs.Next.Label'), disabled: true },
           ]}
         />
+        {/* Each tab points at its panel, so the panel must exist for the open tab. */}
+        <div
+          role="tabpanel"
+          id={tabPanelId(tab)}
+          aria-labelledby={tabId(tab)}
+          className="pt-3 text-sm"
+        >
+          {tab === 'harvest'
+            ? t('Demo.Showcase.Tabs.Harvest.Label')
+            : t('Demo.Showcase.Tabs.Flowering.Label')}
+        </div>
       </Ds>
     </div>
   );
