@@ -1,5 +1,7 @@
 # Changelog
 
+- Version history, automations, microphone and camera: every list and field now has the same look, with a clear edge and a full-size touch target on a phone.
+  fr: Historique des versions, automatisations, micro et caméra : toutes les listes et tous les champs ont maintenant la même allure, avec un contour net et une zone tactile pleine grandeur sur téléphone.
 - Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
   fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
 - Quiet controls (breadcrumbs, wizard steps, footer links) now show a hover tint and a stronger pressed tint, and the colours of the builder, spinners, pearl effects and sign-in screen come from named tokens.

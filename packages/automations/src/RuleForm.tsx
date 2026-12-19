@@ -3,7 +3,7 @@
  * into a candidate rule that parseRule() then validates, so the form and the model cannot disagree.
  * The command picker lists only palette commands, so a rule can run nothing else.
  */
-import { Select } from '@blue-design/ui';
+import { Checkbox, Input, Select } from '@blue-design/ui';
 import { type AutoLang, t } from './i18n';
 import type { Rule } from './model';
 
@@ -63,17 +63,15 @@ interface Props {
   error: string | null;
 }
 
-const field = 'flex flex-col gap-1 text-sm';
-const input = 'rounded-md border bg-transparent px-2 py-1.5';
-
 export function RuleForm({ lang, form, onChange, commandIds, error }: Props) {
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => onChange({ ...form, [k]: v });
   return (
     <div className="flex flex-col gap-4">
-      <label className={field}>
-        {t('Automations.Rule.Name', lang)}
-        <input className={input} value={form.name} onChange={(e) => set('name', e.target.value)} />
-      </label>
+      <Input
+        label={t('Automations.Rule.Name', lang)}
+        value={form.name}
+        onChange={(e) => set('name', e.target.value)}
+      />
 
       <Select
         label={t('Automations.Trigger.Kind', lang)}
@@ -97,48 +95,36 @@ export function RuleForm({ lang, form, onChange, commandIds, error }: Props) {
             ]}
           />
           {form.mode === 'interval' ? (
-            <label className={field}>
-              {t('Automations.Trigger.Minutes', lang)}
-              <input
-                type="number"
-                min={1}
-                max={1440}
-                className={input}
-                value={form.minutes}
-                onChange={(e) => set('minutes', e.target.value)}
-              />
-            </label>
+            <Input
+              label={t('Automations.Trigger.Minutes', lang)}
+              type="number"
+              min={1}
+              max={1440}
+              value={form.minutes}
+              onChange={(e) => set('minutes', e.target.value)}
+            />
           ) : (
-            <label className={field}>
-              {t('Automations.Trigger.Time', lang)}
-              <input
-                className={input}
-                value={form.time}
-                onChange={(e) => set('time', e.target.value)}
-              />
-            </label>
+            <Input
+              label={t('Automations.Trigger.Time', lang)}
+              value={form.time}
+              onChange={(e) => set('time', e.target.value)}
+            />
           )}
         </>
       )}
 
       {form.triggerKind === 'data' && (
         <>
-          <label className={field}>
-            {t('Automations.Trigger.Key', lang)}
-            <input
-              className={input}
-              value={form.key}
-              onChange={(e) => set('key', e.target.value)}
-            />
-          </label>
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={form.prefix}
-              onChange={(e) => set('prefix', e.target.checked)}
-            />
-            {t('Automations.Trigger.Prefix', lang)}
-          </label>
+          <Input
+            label={t('Automations.Trigger.Key', lang)}
+            value={form.key}
+            onChange={(e) => set('key', e.target.value)}
+          />
+          <Checkbox
+            label={t('Automations.Trigger.Prefix', lang)}
+            checked={form.prefix}
+            onChange={(on) => set('prefix', on)}
+          />
         </>
       )}
 
@@ -164,27 +150,21 @@ export function RuleForm({ lang, form, onChange, commandIds, error }: Props) {
         />
       ) : (
         <>
-          <label className={field}>
-            {t('Automations.Action.Title', lang)}
-            <input
-              className={input}
-              value={form.title}
-              onChange={(e) => set('title', e.target.value)}
-            />
-          </label>
-          <label className={field}>
-            {t('Automations.Action.Body', lang)}
-            <input
-              className={input}
-              value={form.body}
-              onChange={(e) => set('body', e.target.value)}
-            />
-          </label>
+          <Input
+            label={t('Automations.Action.Title', lang)}
+            value={form.title}
+            onChange={(e) => set('title', e.target.value)}
+          />
+          <Input
+            label={t('Automations.Action.Body', lang)}
+            value={form.body}
+            onChange={(e) => set('body', e.target.value)}
+          />
         </>
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-bad">
           {error}
         </p>
       )}
