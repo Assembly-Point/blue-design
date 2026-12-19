@@ -124,6 +124,15 @@ export function Dropdown({ label, icon, items, align = 'left' }: DropdownProps) 
         e.preventDefault();
         focusItem(edgeIndex(items, 'last'));
         return;
+      case 'Enter':
+      case ' ': {
+        // Chosen here rather than left to the button's native click, so the choice does not depend
+        // on how the platform synthesises a click from a key (and fires exactly once).
+        e.preventDefault();
+        const item = items[cur];
+        if (item) choose(item);
+        return;
+      }
       case 'Escape':
         e.preventDefault();
         close();
