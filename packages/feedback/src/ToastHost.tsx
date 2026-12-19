@@ -149,7 +149,7 @@ export function ToastHost({
         ) : variant === 'snackbar' ? (
           <div
             key={t.id}
-            role="status"
+            role={t.level === 'error' ? 'alert' : 'status'}
             className="pointer-events-auto relative flex w-full max-w-md items-center gap-3 overflow-hidden rounded-lg bg-[var(--ap-inverse)] py-2 pr-2 pl-4 text-[var(--ap-on-inverse)] shadow-lg"
           >
             <p className="min-w-0 flex-1 text-sm">
