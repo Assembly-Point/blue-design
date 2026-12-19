@@ -58,7 +58,7 @@ describe('buildMeta', () => {
     const value = (n: string) =>
       (get(tags, n) as unknown as { attrs: { content: string } }).attrs.content;
     expect(value('apple-mobile-web-app-title')).toBe('Blue');
-    expect(value('apple-mobile-web-app-status-bar-style')).toBe('black-translucent');
+    expect(value('apple-mobile-web-app-status-bar-style')).toBe('default');
     expect(value('color-scheme')).toBe('dark light');
     const script = tags.find((t) => t.tag === 'script') as { text: string };
     expect(script.text).not.toContain('</script>');

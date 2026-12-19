@@ -11,6 +11,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { bootSplash } from '@blue-design/meta/boot-splash';
 import { firstPaint } from '@blue-design/tokens/first-paint';
 import { buildDefines } from '@blue-design/ui/build-info';
 import { stableMode } from '@blue-design/ui/stable-mode';
@@ -48,7 +49,22 @@ export default defineConfig({
   define: buildDefines(
     new URL('./package.json', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'),
   ),
-  plugins: [firstPaint(), react(), tailwindcss(), stableMode(), roadmap(), components()],
+  plugins: [
+    firstPaint(),
+    // Painted before the bundle loads, in the --ap-bg colours of packages/tokens/src/tokens.css.
+    bootSplash({
+      name: 'Blue Design',
+      icon: '/design/apple-touch-icon.png',
+      background: { dark: '#0e1116', light: '#f6f7f9' },
+      text: { dark: '#e6e8ee', light: '#1b1f27' },
+      accent: '#7CF2C4',
+    }),
+    react(),
+    tailwindcss(),
+    stableMode(),
+    roadmap(),
+    components(),
+  ],
   build: { outDir: '../../dist/design', emptyOutDir: true },
   server: { port: 5174, proxy: { '/design/api': 'http://localhost:8787' } },
 });

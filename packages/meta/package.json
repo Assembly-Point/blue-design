@@ -12,7 +12,8 @@
     "./server": "./src/server.ts",
     "./variants": "./src/variants.ts",
     "./render": "./src/render.ts",
-    "./route": "./src/route.ts"
+    "./route": "./src/route.ts",
+    "./boot-splash": "./boot-splash.mjs"
   },
   "dependencies": {
     "@resvg/resvg-wasm": "^2.6.2",

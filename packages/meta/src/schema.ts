@@ -76,13 +76,16 @@ export const metaSchema = z.object({
    * Home-screen app tags. iOS reads apple-mobile-web-app-* (title under the icon, status bar look) and
    * Chrome reads mobile-web-app-capable. `title` defaults to the app name; keep it under about 12
    * characters, or iOS cuts it under the icon.
+   * statusBar 'black-translucent' draws the page under the iPhone status bar: only pick it when the
+   * viewport has viewport-fit=cover and the layout pads with env(safe-area-inset-top), as Chess does,
+   * or the top of the app hides behind the clock. 'default' is the safe choice.
    */
   webApp: z
     .object({
       title: z.string().min(1).max(30).optional(),
-      statusBar: z.enum(['default', 'black', 'black-translucent']).default('black-translucent'),
+      statusBar: z.enum(['default', 'black', 'black-translucent']).default('default'),
     })
-    .default({ statusBar: 'black-translucent' }),
+    .default({ statusBar: 'default' }),
   /**
    * schema.org structured data. Search engines and AI assistants read it without running scripts.
    * Setting it writes one <script type="application/ld+json"> WebApplication block.
