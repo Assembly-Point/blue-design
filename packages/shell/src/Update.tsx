@@ -10,6 +10,8 @@
  * UpdateChangelog (the release notes, with a reload button).
  * Gotcha: polling pauses while the tab is hidden, so background tabs do not hit the server.
  */
+import { useLocale } from '@blue-design/i18n/core';
+import { timeAgo } from '@blue-design/ui';
 import { ExternalLink, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useT } from './catalog';
@@ -45,6 +47,26 @@ export function useNewVersion(
   return info;
 }
 
+/**
+ * Details of the build that is waiting (when it was made, what is new), read from version.json once
+ * `enabled` turns true. Until the file answers, or if it never does, it is just `{ version: '' }`, so
+ * a banner can show right away with its title and Reload button and fill in the rest when it can.
+ */
+export function useWaitingBuildInfo(enabled: boolean, url = 'version.json'): VersionInfo {
+  const [info, setInfo] = useState<VersionInfo>({ version: '' });
+  useEffect(() => {
+    if (!enabled) return;
+    let cancelled = false;
+    void fetchVersion(url).then((found) => {
+      if (!cancelled && found) setInfo(found);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled, url]);
+  return info;
+}
+
 export interface UpdateProps {
   info: VersionInfo;
   onReload?: () => void;
@@ -58,16 +80,56 @@ function guardedReload(onReload: () => void, message: string): void {
   if (canReload((m) => window.confirm(m), message)) onReload();
 }
 
-/** Variant 1: full-width strip with the notes and Reload / Later. */
+/** How many release notes the strip lists; the rest stay in the changelog. */
+const MAX_NOTES = 3;
+
+/**
+ * What the strip tells the person, ready to draw: how long ago the new build was made (null when the
+ * build time is unknown), the build id, and the release notes in the page language.
+ * Pure, so it is tested without rendering.
+ */
+export function describeUpdate(
+  info: VersionInfo,
+  now: number,
+  lang: 'en' | 'fr',
+): { ago: string | null; version: string; notes: string[] } {
+  const ago = info.builtAt ? timeAgo(info.builtAt, now, lang) : '';
+  const localized = lang === 'fr' && info.notesFr?.length ? info.notesFr : info.notes;
+  return {
+    ago: ago || null,
+    version: info.version,
+    notes: (localized ?? []).slice(0, MAX_NOTES),
+  };
+}
+
+/**
+ * Variant 1: full-width strip. A title ("A new version is ready"), then when that build was made and
+ * its id, then what is new, then Reload / Later.
+ */
 export function UpdateStrip({ info, onReload = reloadPage, onDismiss }: UpdateProps) {
   const t = useT();
+  const lang = useLocale().locale === 'fr' ? 'fr' : 'en';
+  const { ago, version, notes } = describeUpdate(info, Date.now(), lang);
+  const meta = [ago ? t('Shell.Update.Built.Label', { ago }) : '', version]
+    .filter(Boolean)
+    .join(' · ');
   return (
-    <div className="aps aps-strip" role="status">
+    <div className="aps aps-strip aps-update" role="status">
       <Sparkles size={16} aria-hidden />
-      <span>
-        {t('Shell.Update.Ready.Title')}: <strong>{info.version}</strong>
-        {info.notes?.length ? ` (${info.notes.join(', ')})` : ''}
-      </span>
+      <div className="aps-update-body">
+        <strong className="aps-update-title">{t('Shell.Update.Ready.Title')}</strong>
+        {meta && <span className="aps-update-meta">{meta}</span>}
+        {notes.length > 0 && (
+          <>
+            <span className="aps-update-sub">{t('Shell.Update.WhatsNew.Title')}</span>
+            <ul className="aps-update-notes">
+              {notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
       <Btn
         tone="primary"
         icon={<RefreshCw size={16} />}
