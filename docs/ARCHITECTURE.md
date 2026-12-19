@@ -7,7 +7,7 @@ Decision: **TanStack Query owns server state; `@blue-design/core` sync owns only
 | Concern | Owner | Where |
 | --- | --- | --- |
 | Fetch wrapper, `ApiError`, same-origin cookies | `createApiCall` | `packages/core/src/api.ts` |
-| Types shared with the Worker | Zod schemas, inferred with `z.infer` | `worker/src/lib/system/schemas.ts`, `packages/core/src/schemas.ts`, re-exported by `packages/system-client/src/types.ts` |
+| Types shared with the Worker | Zod schemas, inferred with `z.infer` | `packages/system-schemas/src/index.ts`, `packages/core/src/schemas.ts`, re-exported by `packages/system-client/src/types.ts` |
 | Typed client per API group | `createSystemClient` | `packages/system-client/src/client.ts` |
 | Server cache, refetch, polling, invalidation | TanStack Query hooks | `packages/system-client/src/hooks.ts` |
 | Offline outbox, retry with backoff, prediction, rollback, reconciliation | `createSyncStore` | `packages/core/src/sync.ts` |
