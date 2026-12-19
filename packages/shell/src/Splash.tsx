@@ -76,7 +76,7 @@ export function Splash({
         {pct === null ? <i /> : <i style={{ width: `${pct}%`, animation: 'none' }} />}
       </div>
       <span className="aps-mute" style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
-        <Loader2 size={14} className="animate-spin" aria-hidden />
+        <Loader2 size={14} className="motion-safe:animate-spin" aria-hidden />
         {t('Shell.Loading.Label')}
       </span>
       {build && (

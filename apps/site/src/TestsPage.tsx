@@ -29,7 +29,7 @@ export function Tests() {
     return (
       <div className="flex flex-col gap-3">
         <p className="max-w-[48rem] text-mute">{farm('Site.Farm.Tests.Lead')}</p>
-        <p role="alert" className="text-mute">
+        <p role={q.isError ? 'alert' : undefined} className="text-mute">
           {t('Site.Tests.Empty')}
         </p>
         <button

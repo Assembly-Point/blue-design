@@ -626,7 +626,9 @@ export function Kanban({
               onClick={() => setActive(c.id)}
               className={cx(
                 'inline-flex cursor-pointer items-center gap-2 rounded-blue-design-sm border px-3 py-1.5 text-sm whitespace-nowrap',
-                c.id === col?.id ? 'border-acc bg-acc/15 text-acc' : 'border-line hover:border-acc',
+                c.id === col?.id
+                  ? 'border-acc bg-acc/15 text-acc'
+                  : 'border-line hover:border-acc active:bg-acc/10',
               )}
             >
               {c.title}
@@ -690,7 +692,9 @@ export function Kanban({
               onClick={() => goLane(i)}
               className={cx(
                 'inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-blue-design-sm border px-3 text-sm whitespace-nowrap',
-                selected ? 'border-acc bg-acc/15 text-acc' : 'border-line hover:border-acc',
+                selected
+                  ? 'border-acc bg-acc/15 text-acc'
+                  : 'border-line hover:border-acc active:bg-acc/10',
               )}
             >
               <Icon className="size-4" aria-hidden />

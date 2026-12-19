@@ -11,7 +11,7 @@
  * scan state (scanning, progress, error) comes in as props.
  */
 
-import { Button, Switch } from '@blue-design/ui';
+import { Button, Select, Switch } from '@blue-design/ui';
 import { Copy, FolderOpen, RefreshCw } from 'lucide-react';
 import { useId } from 'react';
 import { useDataT } from './catalog';
@@ -44,8 +44,6 @@ const intervalKey = {
 } as const;
 
 const pillClass = 'rounded-full px-2 py-0.5 text-xs font-medium';
-const controlClass =
-  'w-full rounded-blue-design-sm border border-line bg-bg px-2 py-1 text-sm text-fg outline-none focus:border-acc';
 
 export function WatchedFolder({
   path,
@@ -62,7 +60,6 @@ export function WatchedFolder({
   error,
 }: WatchedFolderProps) {
   const t = useDataT();
-  const intervalId = useId();
   const titleId = useId();
   const hintId = useId();
   const hasPath = path.trim() !== '';
@@ -80,7 +77,7 @@ export function WatchedFolder({
           {t('Data.Watched.Label')}
         </h3>
         <span
-          className={`${pillClass} ${active ? 'bg-ok/15 text-ok' : 'bg-fg/10 text-mute'}`}
+          className={`${pillClass} ${active ? 'bg-ok/15 text-ok-ink' : 'bg-fg/10 text-mute'}`}
           role="status"
         >
           {active ? t('Data.Watched.Pill.Active') : t('Data.Watched.Pill.Paused')}
@@ -120,23 +117,15 @@ export function WatchedFolder({
         )}
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label htmlFor={intervalId} className="text-xs text-mute">
-          {t('Data.Watched.Interval.Label')}
-        </label>
-        <select
-          id={intervalId}
-          className={controlClass}
-          value={intervalMinutes}
-          onChange={(e) => onIntervalChange(Number(e.target.value))}
-        >
-          {INTERVAL_OPTIONS.map((minutes) => (
-            <option key={minutes} value={minutes}>
-              {t(intervalKey[minutes])}
-            </option>
-          ))}
-        </select>
-      </div>
+      <Select
+        label={t('Data.Watched.Interval.Label')}
+        value={intervalMinutes}
+        onChange={(e) => onIntervalChange(Number(e.target.value))}
+        options={INTERVAL_OPTIONS.map((minutes) => ({
+          value: String(minutes),
+          label: t(intervalKey[minutes]),
+        }))}
+      />
 
       <p className="text-xs text-mute">
         {lastScan

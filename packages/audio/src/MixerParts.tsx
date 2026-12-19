@@ -89,7 +89,7 @@ export function Strip({
               'flex w-full cursor-pointer items-center justify-center gap-1 rounded-blue-design-sm border px-1 py-0.5 text-[11px] transition-colors',
               c.toMain
                 ? 'border-acc bg-acc-solid text-acc-fg'
-                : 'border-line bg-bg text-mute hover:text-fg',
+                : 'border-line bg-bg text-mute hover:text-fg active:bg-ap-press',
             )}
           >
             <ArrowRightToLine className="size-3" />
@@ -159,7 +159,9 @@ export function Seg<T extends string>({
           className={cn(
             'cursor-pointer border-0 px-2.5 py-1 text-xs transition-colors',
             'inline-flex items-center gap-1',
-            value === o.id ? 'bg-acc-solid text-acc-fg' : 'bg-bg text-fg hover:bg-fg/10',
+            value === o.id
+              ? 'bg-acc-solid text-acc-fg'
+              : 'bg-bg text-fg hover:bg-fg/10 active:bg-fg/20',
           )}
         >
           {value === o.id ? <CircleDot size={12} aria-hidden /> : <Circle size={12} aria-hidden />}

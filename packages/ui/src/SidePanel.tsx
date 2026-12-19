@@ -97,12 +97,12 @@ const useWide = () => {
 
 const rowBase =
   'flex min-w-0 items-center gap-2.5 rounded-blue-design-sm px-2.5 py-1.5 text-sm no-underline transition-colors';
-const rowIdle = 'text-fg hover:bg-fg/10 [&>svg]:text-mute';
+const rowIdle = 'text-fg hover:bg-fg/10 [&>svg]:text-mute active:bg-fg/20';
 /** Current page: tinted row, a thin accent bar on its left edge (colour only, no size change). */
 const rowOn =
   'bg-acc/15 font-medium text-acc before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-acc [&>svg]:text-acc';
 const tool =
-  'inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-blue-design-sm border-0 bg-transparent p-0 text-mute transition-colors hover:bg-fg/10 hover:text-fg disabled:cursor-not-allowed disabled:opacity-(--ap-disabled-opacity) disabled:hover:bg-transparent';
+  'inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-blue-design-sm border-0 bg-transparent p-0 text-mute transition-colors hover:bg-fg/10 hover:text-fg disabled:cursor-not-allowed disabled:opacity-(--ap-disabled-opacity) disabled:hover:bg-transparent active:bg-fg/20 disabled:active:bg-transparent';
 
 /**
  * Resizable, collapsible side panel in a calm layout: a pinned header, a scrolling list and a pinned footer.

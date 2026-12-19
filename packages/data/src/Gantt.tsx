@@ -641,7 +641,7 @@ export function Gantt({
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex items-center rounded-blue-design border border-line p-1 text-mute hover:text-fg disabled:opacity-40"
+      className="flex items-center rounded-blue-design border border-line p-1 text-mute hover:text-fg disabled:opacity-40 hover:bg-ap-hover active:bg-ap-press disabled:hover:bg-transparent"
     >
       <Icon className="size-4" aria-hidden="true" />
     </button>
@@ -675,7 +675,9 @@ export function Gantt({
                 aria-pressed={active}
                 onClick={() => zoomToPreset(level)}
                 className={`flex items-center gap-1 rounded-blue-design border border-line px-2 py-1 text-xs ${
-                  active ? 'bg-acc/20 text-fg' : 'text-mute hover:text-fg'
+                  active
+                    ? 'bg-acc/20 text-fg'
+                    : 'text-mute hover:text-fg hover:bg-ap-hover active:bg-ap-press'
                 }`}
               >
                 <Icon className="size-4" aria-hidden="true" />
@@ -756,7 +758,7 @@ export function Gantt({
                             count,
                             date: ganttDayIso(range.start, i),
                           })}
-                          className="absolute bottom-0 bg-acc/70 hover:bg-acc"
+                          className="absolute bottom-0 bg-acc/70 hover:bg-acc active:bg-acc/80"
                           style={{
                             left: i * dayWidth,
                             width: Math.max(1, dayWidth - 1),
@@ -791,7 +793,7 @@ export function Gantt({
                       aria-expanded={row.open}
                       onClick={() => toggleGroup(row.name)}
                       onKeyDown={(e) => onSectionKey(e, row)}
-                      className="sticky left-0 flex items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc"
+                      className="sticky left-0 flex items-center gap-2 border-b border-line bg-panel px-2 text-start text-sm font-medium text-fg hover:bg-acc/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc active:bg-acc/20"
                       style={{ height: ROW, width: viewport || '100%' }}
                     >
                       {row.open ? (
@@ -957,7 +959,7 @@ export function Gantt({
         <button
           type="button"
           onClick={() => setFinishedExtra((n) => n + Math.max(1, finishedLimit ?? 1))}
-          className="flex min-h-11 items-center gap-2 self-start rounded-blue-design border border-line px-3 text-sm text-fg hover:text-acc"
+          className="flex min-h-11 items-center gap-2 self-start rounded-blue-design border border-line px-3 text-sm text-fg hover:text-acc hover:bg-acc/10 active:bg-acc/20"
         >
           <ChevronDown className="size-4" aria-hidden="true" />
           {t('Data.Gantt.Live.ShowMore', {
