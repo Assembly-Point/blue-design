@@ -44,7 +44,7 @@ const statusIcon = {
 } as const;
 
 const statusTone: Record<QueueStatus, string> = {
-  waiting: 'text-muted',
+  waiting: 'text-mute',
   running: 'text-acc',
   done: 'text-ok',
   failed: 'text-bad',
@@ -82,7 +82,7 @@ function Section({
   if (items.length === 0) return null;
   return (
     <section className="flex flex-col gap-1">
-      <h3 className="text-xs font-medium text-muted">
+      <h3 className="text-xs font-medium text-mute">
         {title} ({items.length})
       </h3>
       <ol className="flex flex-col gap-1">{items.map((item) => children(item))}</ol>
@@ -98,7 +98,7 @@ export function Queue({ items, onChange, onRetry, state = 'ready' }: QueueProps)
 
   if (state === 'loading') {
     return (
-      <p role="status" aria-busy="true" className="text-sm text-muted">
+      <p role="status" aria-busy="true" className="text-sm text-mute">
         {t('Data.Queue.Loading')}
       </p>
     );
@@ -112,7 +112,7 @@ export function Queue({ items, onChange, onRetry, state = 'ready' }: QueueProps)
   }
   if (items.length === 0) {
     return (
-      <p className="text-sm text-muted" role="status">
+      <p className="text-sm text-mute" role="status">
         {t('Data.Queue.Empty')}
       </p>
     );

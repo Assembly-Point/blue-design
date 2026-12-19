@@ -248,12 +248,12 @@ export function Showcase() {
             min={15}
             max={85}
             start={
-              <div className="h-full rounded-lg bg-surface p-3">
+              <div className="h-full rounded-lg bg-panel p-3">
                 {t('Demo.Showcase.Resizable.Start.Label')}
               </div>
             }
             end={
-              <div className="h-full rounded-lg bg-surface p-3">
+              <div className="h-full rounded-lg bg-panel p-3">
                 {t('Demo.Showcase.Resizable.End.Label')}
               </div>
             }

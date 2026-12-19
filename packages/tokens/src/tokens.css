@@ -110,6 +110,8 @@
   --ap-dur-fast: 120ms;
   --ap-dur: 220ms;
   --ap-dur-slow: 600ms;
+  /* One faded look for every disabled control (it was 0.3, 0.4 or 0.5 depending on the control). */
+  --ap-disabled-opacity: 0.5;
 
   /* Shadows */
   --ap-shadow-sm: 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5));

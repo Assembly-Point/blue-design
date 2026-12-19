@@ -53,9 +53,9 @@ const stateKey = {
 } as const;
 
 const segmentTone: Record<StageState, string> = {
-  queued: 'border-dashed border-line text-muted',
+  queued: 'border-dashed border-line text-mute',
   running: 'border-acc bg-acc/15 text-acc',
-  paused: 'border-muted bg-muted/15 text-fg',
+  paused: 'border-mute bg-mute/15 text-fg',
   done: 'border-ok bg-ok/15 text-ok',
   failed: 'border-bad bg-bad/15 text-bad',
 };
@@ -126,7 +126,7 @@ export function JobPipeline({
       </ul>
 
       {ratePerMinute !== undefined && (
-        <p className="text-sm text-muted">
+        <p className="text-sm text-mute">
           {t('Data.JobPipeline.Rate', { rate: formatRate(ratePerMinute, locale) })}
         </p>
       )}

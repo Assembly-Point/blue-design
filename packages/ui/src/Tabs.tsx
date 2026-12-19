@@ -83,7 +83,7 @@ export function LineTabs({ tabs, value, onChange, label, className }: LineTabsPr
             className={cn(
               'inline-flex shrink-0 cursor-pointer items-center gap-2 border-b-2 px-4 py-2 text-sm font-semibold transition-colors',
               'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc',
-              'disabled:cursor-not-allowed disabled:opacity-40',
+              'disabled:cursor-not-allowed disabled:opacity-(--ap-disabled-opacity)',
               selected
                 ? 'border-acc text-acc'
                 : 'border-transparent text-mute hover:enabled:text-fg active:enabled:bg-fg/10',
