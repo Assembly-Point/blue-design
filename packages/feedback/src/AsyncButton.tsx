@@ -49,7 +49,7 @@ export function AsyncButton<T>({
             tone={tone}
             aria-busy="true"
             disabled
-            icon={<Loader2 className="size-4 animate-spin" aria-hidden />}
+            icon={<Loader2 className="size-4 motion-safe:animate-spin" aria-hidden />}
           >
             {t('Feedback.AsyncButton.Loading')}
           </Btn>

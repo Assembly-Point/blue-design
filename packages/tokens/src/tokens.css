@@ -5,8 +5,6 @@
 
   /* Color roles */
   --ap-bg: light-dark(#f6f7f9, #0e1116);
-  /* Dark stage behind particle and hero art: stays dark in both schemes */
-  --ap-stage: #14112e;
   --ap-surface: light-dark(#ffffff, #161b22);
   --ap-surface-2: light-dark(#eef0f3, #1d242d);
   --ap-border: light-dark(#d5d9e0, #2b343f);
@@ -36,10 +34,13 @@
   --ap-press: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.18));
   /* Keyboard focus ring. Follows the accent unless a skin or the person's custom colours set it. */
   --ap-focus: var(--ap-accent);
-  /* Light values are darker than the icon colour so small bold text on a 15% tint passes 4.5:1 */
-  --ap-ok: light-dark(#126a2d, #3fb950);
-  --ap-warn: light-dark(#7d5000, #d29922);
-  --ap-danger: light-dark(#b8232e, #f85149);
+  --ap-ok: light-dark(#1a7f37, #3fb950);
+  --ap-warn: light-dark(#9a6700, #d29922);
+  --ap-danger: light-dark(#cf222e, #f85149);
+  /* Text on a tinted ok, warn or danger fill (badges, prompts): the 15% tint drops the base colour under 4.5:1 in light. */
+  --ap-ok-ink: light-dark(#15662c, #3fb950);
+  --ap-warn-ink: light-dark(#7b5200, #d29922);
+  --ap-danger-ink: light-dark(#a61b25, #f85149);
   /* Fill behind white text (danger buttons, badges): #f85149 gives white only 3.35:1, this gives 4.97:1 in dark. */
   --ap-danger-solid: light-dark(#cf222e, #cc3a36);
   --ap-on-danger: #ffffff;
@@ -75,6 +76,13 @@
   --ap-chart-grid: light-dark(#e7e7e7, #303030);
   --ap-chart-axis: light-dark(#c2c2c2, #474747);
   --ap-chart-gap: var(--ap-surface);
+
+  /* Automation node categories: the left rule and border of each node. Graphics, so 3:1 is enough. */
+  --ap-cat-trigger: #8270db;
+  --ap-cat-logic: #cf8a1a;
+  --ap-cat-action: #22a06b;
+  /* Hero stage behind the particle canvas (a fixed dark violet in both schemes) */
+  --ap-stage: #14112e;
 
   /* Popup backdrop: the user changes these two (see BackdropControls); economy mode sets blur to 0 */
   --ap-backdrop-blur: 4px;
@@ -126,7 +134,7 @@
 
   /* Keyboard focus ring: colour, width and gap, so a skin can restyle it without a selector.
      --ap-label-tracking is the letter spacing for small labels (0 by default, a skin may open it up). */
-  --ap-focus-ring-color: var(--ap-accent);
+  --ap-focus-ring-color: var(--ap-focus);
   --ap-focus-width: 2px;
   --ap-focus-offset: 2px;
   --ap-label-tracking: 0;
@@ -331,8 +339,8 @@ input[type="search"][data-search-box]::-webkit-search-cancel-button {
    utilities live in a layer, so neither could win otherwise. An outline, not a box-shadow, so
    economy mode (data-perf-shadows="off") keeps it. */
 :focus-visible:not(.blue-design-bare) {
-  outline: 2px solid var(--ap-focus) !important;
-  outline-offset: 2px !important;
+  outline: var(--ap-focus-width) solid var(--ap-focus-ring-color) !important;
+  outline-offset: var(--ap-focus-offset) !important;
 }
 
 ::-webkit-scrollbar-thumb:active {

@@ -1,7 +1,28 @@
-- Status badges (success, warning, danger) are darker in light mode, so their small text passes contrast; the builder chrome follows the light page; the calendar shows days outside the month with muted text instead of a faded cell.
-  fr: Les étiquettes d’état (succès, avertissement, danger) sont plus foncées en mode clair, pour que leur petit texte respecte le contraste; le chrome du bâtisseur suit la page claire; le calendrier affiche les jours hors du mois en texte atténué au lieu d’une cellule délavée.
 # Changelog
 
+## 2026-12-19
+
+- Status words and calendar days outside the month are easier to read in light mode, and the builder's own panels follow the page's light or dark theme.
+  fr: Les mots d'état et les jours hors du mois du calendrier sont plus lisibles en mode clair, et les panneaux du constructeur suivent le thème clair ou sombre de la page.
+
+- The Lexend font is back on the live site; pages had fallen back to the system font.
+  fr: La police Lexend est de retour sur le site en ligne; les pages utilisaient la police du système.
+- Heatmaps show a colour legend from 0 to the busiest slot, and can use a log scale so one very busy hour no longer hides every other.
+  fr: Les cartes de chaleur affichent une légende de couleur de 0 à la case la plus achalandée, et peuvent utiliser une échelle log pour qu’une heure très achalandée ne cache plus toutes les autres.
+- Every button, menu row, list row, tab and tile now shows a press colour when you tap or click it, including on phones where hover never shows. Nothing moves or grows.
+  fr: Chaque bouton, ligne de menu, ligne de liste, onglet et tuile change maintenant de couleur quand vous le touchez ou cliquez dessus, aussi sur téléphone, où le survol n’existe pas. Rien ne bouge ni ne grossit.
+- Version history, microphone and camera: every list and field now has the same look, with a clear edge and a full-size touch target on a phone.
+  fr: Historique des versions, micro et caméra : toutes les listes et tous les champs ont maintenant la même allure, avec un contour net et une zone tactile pleine grandeur sur téléphone.
+- The Blue Design site opens faster: the first visit downloads 430 KB of script instead of 650 KB, and other pages load when you open them.
+  fr: Le site Blue Design s’ouvre plus vite : la première visite télécharge 430 Ko de script au lieu de 650 Ko, et les autres pages se chargent quand on les ouvre.
+- Accessibility: spinners stop turning under reduced motion, a toast is announced once instead of twice, and Tab wraps through text areas and selects inside a dialog. The heart spinner changes colour on hover instead of growing.
+  fr: Accessibilité : les tournettes s’arrêtent sous la réduction de mouvement, une notification n’est annoncée qu’une fois au lieu de deux, et Tab boucle aussi dans les zones de texte et les listes déroulantes d’une fenêtre. Le cœur tournant change de couleur au survol au lieu de grossir.
+- Apps with a volume slider or mixer download about 34 KB less: the speaker icon no longer loads the whole icon set.
+  fr: Les applications avec un curseur de volume ou un mélangeur téléchargent environ 34 Ko de moins : l’icône de haut-parleur ne charge plus tout le jeu d’icônes.
+- The Tests page announces its error to screen readers when the test results cannot load.
+  fr: La page Tests annonce son erreur aux lecteurs d’écran quand les résultats des tests ne peuvent pas être chargés.
+- Data table filters use the shared list field, so they match every other form and keep a large tap target on phones.
+  fr: Les filtres des tableaux utilisent le champ de liste partagé : ils ressemblent aux autres formulaires et gardent une grande zone tactile sur téléphone.
 - Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.
   fr: Téléphone : les cases à cocher et les boutons radio retrouvent une taille normale; la zone d’appui reste la rangée entière.
 - The loading screen now lists what it is doing (page received, downloading the app with its size, starting the app), and shows the error with Reload and Copy error buttons if the app cannot start.
@@ -32,6 +53,8 @@
   fr: Composants : nouveau curseur à deux poignées pour choisir une plage (prix, dates, tailles), et un champ de fichiers qui liste les fichiers choisis, chacun avec un bouton pour le retirer, et indique ceux refusés à cause de leur type, de leur taille ou de leur nombre.
 - Accessibility: while a sheet, the command palette, the shortcut list or the economy panel is open, screen readers no longer wander into the page behind it.
   fr: Accessibilité : quand une feuille, la palette de commandes, la liste des raccourcis ou le panneau d’économie est ouvert, les lecteurs d’écran ne se promènent plus dans la page derrière.
+- Screen readers announce each toast once, and the page behind an open sheet can no longer be reached by Tab, mouse or screen reader; Tab cycles inside selects and text areas too.
+  fr: Les lecteurs d’écran annoncent chaque notification une seule fois, et la page derrière une feuille ouverte ne peut plus être atteinte à la souris, au clavier ni par lecteur d’écran ; la touche Tab boucle aussi dans les listes et les zones de texte.
 - Sliders and checkboxes show hover and press colours; the slider thumb never changes size, and the colour fades only when reduced motion is off.
   fr: Les curseurs et les cases à cocher affichent des couleurs au survol et à l’appui ; la poignée du curseur ne change jamais de taille, et la couleur ne s’estompe que si le mouvement réduit n’est pas activé.
 - Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
@@ -59,6 +82,8 @@
 - Phone: the footer is shorter and floats over the page without taking space, and a drag that starts on it scrolls the page.
   fr: Téléphone : le pied de page est plus court, flotte au-dessus de la page sans prendre de place, et un glissement qui commence dessus fait défiler la page.
 
+- Two-sided comparisons get ready-made colours: `--ap-side-1` and `--ap-side-2` (pink and blue fills that stay 3:1 on every surface) with `-ink` partners that keep text at 4.5:1, plus a larger radius (`--ap-radius-xl`) and elevation names (`--ap-elevation-raised`, `-floating`, `-overlay`).
+  fr: Les comparaisons à deux côtés ont des couleurs prêtes à l’emploi : `--ap-side-1` et `--ap-side-2` (aplats rose et bleu qui restent à 3:1 sur toutes les surfaces) avec leurs encres `-ink` qui gardent le texte à 4,5:1, un rayon plus grand (`--ap-radius-xl`) et des noms d’élévation (`--ap-elevation-raised`, `-floating`, `-overlay`).
 - Phone: demo pages no longer add a second 16 px of padding on the left, and table column headers are as large as the rows and wrap instead of being cut off.
   fr: Téléphone : les pages de démonstration n’ajoutent plus 16 px de marge à gauche, et les en-têtes de colonnes des tableaux sont aussi grands que les lignes et passent à la ligne au lieu d’être coupés.
 - Phone bar: the More button is marked as current when the page you are on sits behind it, buttons keep their 56px height next to an app's own 44px rule, and apps can import the bar alone from `@blue-design/shell/nav`.
@@ -67,10 +92,28 @@
   fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
 - Accessibility: red danger buttons and badges are a little deeper, so their white text is readable in every skin, light and dark. The keyboard focus ring now takes each skin's own focus colour and your custom focus colour.
   fr: Accessibilité : les boutons et pastilles rouges de danger sont un peu plus foncés, pour que leur texte blanc reste lisible dans chaque habillage, clair ou sombre. L’anneau de focus du clavier prend maintenant la couleur de focus de chaque habillage et votre couleur personnalisée.
+- Link previews: pages no longer carry two copies of their title, description and share tags.
+  fr: Aperçus de liens : les pages ne portent plus deux copies de leur titre, de leur description et de leurs balises de partage.
+- Four new skins match the apps: Folding, Storage, Blue List and Hexalt, in light and dark.
+  fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
 - New DayPlanner (a clock you can drag, resize and fill with "plan my day") and PriorityTriangle (impact, urgency, ease), both from Blue List.
   fr: Nouveaux composants tirés de Blue List : DayPlanner (une horloge où l’on glisse, étire et planifie sa journée) et PriorityTriangle (impact, urgence, facilité).
 - New StopTimeline (play, reverse and named stops for a 3D view) and VerdictPanel (a list of problems you can select and fix), both from Folding.
   fr: Nouveaux composants tirés de Folding : StopTimeline (lecture, retour et arrêts nommés pour une vue 3D) et VerdictPanel (une liste de problèmes à sélectionner et à corriger).
+- Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
+  fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
+- Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
+  fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
+- Error reports remove secrets (tokens, passwords, emails, long keys) from the message and the stack, and apps can build a ready-to-paste "fix this error" prompt with the last ten clicks.
+  fr: Les rapports d’erreur retirent les secrets (jetons, mots de passe, courriels, longues clés) du message et de la trace, et les applications peuvent construire une consigne « corrige cette erreur » à coller, avec les dix derniers clics.
+- Blue Design has an Assembly Point skin (black space, warm ink, Helvetica, round controls), and the keyboard focus ring width, gap and colour are tokens.
+  fr: Blue Design a une apparence Assembly Point (espace noir, encre chaude, Helvetica, contrôles arrondis), et l’épaisseur, l’écart et la couleur de l’anneau de focus sont des jetons.
+- Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
+  fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
+- Reduce motion in Appearance (or economy mode) now also stops button ripples, list reorder slides, particles and the moving graph layout, not only CSS animations.
+  fr: Réduire le mouvement dans Apparence (ou le mode économie) arrête maintenant aussi les ondulations des boutons, les glissements de listes, les particules et la mise en page animée des graphes, pas seulement les animations CSS.
+- Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
+  fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Four new skins match the apps: Folding, Storage, Blue List and Hexalt, in light and dark.
   fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
 - Link previews: pages no longer carry two copies of their title, description and share tags.
@@ -116,6 +159,11 @@
   fr: Nouveau sélecteur segmenté pour choisir une option parmi quelques-unes (une période de graphique, une unité); l’écran d’accueil affiche maintenant les deux langues côte à côte.
 - Keyboard: arrow keys in a tab strip now move focus with the selection, the overflow menu and the phone More sheet keep focus inside and Escape brings you back to the button that opened them.
   fr: Clavier : les flèches d’une rangée d’onglets déplacent maintenant le focus avec la sélection, le menu de débordement et la feuille Plus du téléphone gardent le focus à l’intérieur, et Échap ramène au bouton qui les a ouverts.
+## 2026-12-19
+
+- Textarea: the character counter is right for a field that starts with a default value.
+  fr: Zone de texte : le compteur de caractères est juste pour un champ qui commence avec une valeur par défaut.
+
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
 - Reduced motion now also stops looping animations (spinners, shimmer, pulse) instead of flickering. Sliders show a focus ring, Switch keeps working when a page adds its own click action, and a Textarea counter works for pre-filled text.
@@ -128,6 +176,8 @@
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
 - Reduced motion now also stops looping animations (spinners, shimmer, pulse) instead of flickering. Sliders show a focus ring, Switch keeps working when a page adds its own click action, and a Textarea counter works for pre-filled text.
   fr: Le mouvement réduit arrête aussi les animations en boucle (indicateurs, scintillement, pulsation) au lieu de les faire clignoter. Les curseurs affichent un anneau de focus, Switch fonctionne quand une page ajoute sa propre action de clic, et le compteur d’un Textarea fonctionne pour un texte prérempli.
+- Menus, switches and notices: arrow keys now move focus through a menu and Escape returns you to its button, switches keep working when an app adds its own click handler, error snackbars are read out at once, and table filter chips are easier to hit.
+  fr: Menus, interrupteurs et avis : les flèches déplacent le focus dans un menu et Échap ramène à son bouton, les interrupteurs fonctionnent même quand une app ajoute son propre clic, les erreurs en barre sont lues tout de suite, et les puces de filtre des tables sont plus faciles à toucher.
 - Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.
   fr: Boutons : les boutons sans texte affichent de nouveau leur icône à sa pleine taille; elle était réduite à 10 px. En mode sombre, le contour des boutons et l’effet nacré n’éblouissent plus.
 - Automations: a daily rule runs once a day, not again each time the page is opened, so its notice no longer covers every page.

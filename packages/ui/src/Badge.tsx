@@ -20,9 +20,9 @@ const STYLES: Record<BadgeVariant, Record<BadgeTone, string>> = {
   subtle: {
     neutral: 'bg-fg/10 text-fg',
     accent: 'bg-acc/15 text-acc',
-    ok: 'bg-ok/15 text-ok',
-    warn: 'bg-warn/15 text-warn',
-    bad: 'bg-bad/15 text-bad',
+    ok: 'bg-ok/15 text-ok-ink',
+    warn: 'bg-warn/15 text-warn-ink',
+    bad: 'bg-bad/15 text-bad-ink',
   },
   solid: {
     neutral: 'bg-fg text-bg',

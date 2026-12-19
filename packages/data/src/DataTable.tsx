@@ -145,7 +145,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
                 <tr
                   key={rowId(item.row)}
                   style={{ height: ROW_H }}
-                  className="border-b border-line/60 hover:bg-fg/5"
+                  className="border-b border-line/60 hover:bg-fg/5 active:bg-fg/10"
                   data-index={win.start + i}
                 >
                   {table.visible.map((c) => (

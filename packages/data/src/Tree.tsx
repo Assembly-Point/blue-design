@@ -252,7 +252,7 @@ export function Tree({
               className={cx(
                 'relative flex items-center gap-1 rounded-blue-design-sm py-0.5 pr-1 text-sm transition-colors',
                 'focus-visible:outline-2 focus-visible:outline-acc',
-                selected ? 'bg-acc/15 text-acc' : 'hover:bg-fg/5',
+                selected ? 'bg-acc/15 text-acc' : 'hover:bg-fg/5 active:bg-fg/10',
                 dim && 'opacity-50',
                 layers && r.depth > 0 && 'border-l border-line',
                 drop?.id === id && drop.pos === 'inside' && 'ring-2 ring-acc',
@@ -270,7 +270,7 @@ export function Tree({
                     e.stopPropagation();
                     toggleOpen(id);
                   }}
-                  className="inline-flex size-6 cursor-pointer items-center justify-center rounded-blue-design-sm border-0 bg-transparent text-inherit hover:text-acc"
+                  className="inline-flex size-6 cursor-pointer items-center justify-center rounded-blue-design-sm border-0 bg-transparent text-inherit hover:text-acc hover:bg-ap-hover active:bg-ap-press"
                 >
                   {r.open ? (
                     <ChevronDown className="size-4" />

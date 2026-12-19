@@ -124,6 +124,8 @@ export function ToastHost({
     rail: 'inset-x-0 top-0 items-stretch',
   }[variant];
   return (
+    // No aria-live here: each toast is already a role=status or role=alert, so a wrapper live region
+    // would announce every message twice.
     // biome-ignore lint/a11y/noStaticElementInteractions: hover and focus only pause the timers
     <div
       onPointerEnter={() => hold(true)}

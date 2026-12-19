@@ -29,6 +29,7 @@ console.log(`ok: ${r.items.length} roadmap items`);
 // One token namespace, and no public name owned by two packages.
 for (const script of [
   'scripts/check-packages.mjs',
+  'scripts/check-package-imports.mjs',
   'scripts/check-tokens.mjs',
   'scripts/check-exports.mjs',
   'scripts/check-storage.mjs',
@@ -37,6 +38,7 @@ for (const script of [
   'scripts/check-i18n.mjs',
   'scripts/check-button-icons.mjs',
   'scripts/check-theme-classes.mjs',
+  'scripts/check-press-states.mjs',
 ]) {
   const r = spawnSync(process.execPath, [script], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);

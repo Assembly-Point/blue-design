@@ -30,12 +30,14 @@ Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps w
 
 - This thread ("Improve Blue Design system"): tokens and theming, existing components, charts, shell, bundle and site performance (the backlog below).
 - Second session (YACHT project thread, iteration reports in its project files): new form and overlay primitives (RadioGroup, Tooltip, Popover, Select, Combobox done; Slider/range, FileInput, Textarea polish next), hover and press states across controls, and the build and versioning of the @blue-design packages. It lands straight on `main` after `npm run check` (Alex's standing order, 2026-12-19).
+- Third session (Autobots project thread, works on Alex's PC): getting apps onto APDS, following [ECOSYSTEM.md](ECOSYSTEM.md). Right is already handled by its own session (pinned at 0cc2499f on 2026-12-19), so this covers the other apps in the order listed there. Component fixes only when an adoption needs one.
 - Before starting anything, check open PRs and the last 20 commits on main; claim a new item here first.
 
 ## Completed
 
 - Iteration 1 (2026-12-19): PR 231 (menu focus, Switch onClick, Button ref, snackbar alert, facet targets); PR 233 (check-theme-classes + 47 dead classes, token motion timing, `--ap-disabled-opacity`); this file and the report.
 - YACHT-thread session (2026-12-19): Dropdown keyboard model (237), skin focus ring and per-skin danger fill (236), RadioGroup (241), Tooltip and Popover with shared placement (244), Select and Combobox (250), token-vault test flake fixed (tamper flipped no bits 1 run in 256).
+- Autobots-thread session (2026-12-19): app inventory and migration order (261), nested popovers and panels in the glass skin (`useLayer`, `useTopLayer`, 262), 7 callers moved from raw selects and fields to Select and Input.
 - Iteration 2 (2026-12-19): PR 238 SegmentedControl (C2); PR 240 shell tabs, overflow menu and More sheet focus (A3, A4); PR 247 charts mark the running period (C1); PR 248 bundle budget in CI (P1); PR 252 script motion follows the in-app setting (M1). A parallel session landed A1 (PR 249, field edge 3:1), reduced-motion loops (235), Dropdown typeahead (237).
 
 ## Baseline (measured, see .overnight/BASELINE.json for the 2026-12-18 numbers)
@@ -56,6 +58,8 @@ Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps w
 
 - None from this swarm. Pre-existing open items stay in handoffs/OPEN.md.
 
+- Iteration 3 (2026-12-19): route split (first-load 650 to 420 KB), VolumeIcon subset, heatmap log scale and legend; V1 held back (see report).
+
 ## Lessons
 
 - Scripts run on Windows runners: use `fileURLToPath` (not `URL.pathname`) and compare paths with `/` (`relative().split('\\').join('/')`). Both broke check-theme-classes in CI only.
@@ -63,8 +67,6 @@ Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps w
 
 ## Next tasks (top of the backlog in the report)
 
-1. P3 split the site entry (one 635 KB gzip chunk) by route, then lower the budget.
-2. P2 VvdIcon 192 KB JSON out of the ui barrel.
-3. V1 skins reach controls (border width, shadow tokens), with screenshots in two skins.
-4. X1 system-client imports from worker: move the schema to core.
-5. C4 heatmap ramps with log scale and a legend (dashboard parity).
+1. C5 scatter chart (linear, log and time axes; dashboard parity).
+2. P4 second cut of the 420 KB entry: what Layout pulls in.
+3. V1 decision per skin (handoffs/OPEN.md), then control borders follow the skin.

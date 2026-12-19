@@ -254,7 +254,7 @@ export function Lightbox({ open, onClose, src, alt, title }: LightboxProps) {
           onPointerUp={onPointerEnd}
           onPointerCancel={onPointerEnd}
           style={{ touchAction: 'none' }}
-          className={`flex h-[min(62vh,48rem)] w-full select-none items-center justify-center overflow-hidden rounded-blue-design bg-bg ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+          className={`flex h-[min(62vh,48rem)] w-full select-none items-center justify-center overflow-hidden rounded-blue-design ${dragging ? 'cursor-grabbing bg-fg/5' : 'cursor-grab bg-bg'}`}
         >
           <img
             ref={image}
