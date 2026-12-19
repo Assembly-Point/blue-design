@@ -17,7 +17,7 @@ import {
   WorkflowBar,
 } from '@blue-design/charts';
 import { registerKey } from '@blue-design/core/storage';
-import { SplitPane } from '@blue-design/ui';
+import { Select, SplitPane } from '@blue-design/ui';
 import { AlertTriangle, History, Play, Sparkles, Undo2 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { Ds } from '../farm/xray';
@@ -285,20 +285,16 @@ export function GraphDemo() {
           }}
         />
       </Ds>
-      <label className="flex items-center gap-2 text-sm">
-        {t('Demo.Orchard.Size.Label')}
-        <select
-          value={stress}
-          onChange={(e) => setStress(Number(e.target.value))}
-          className="rounded-blue-design border border-line bg-panel px-2 py-1"
-        >
-          {STRESS_COUNTS.map((count) => (
-            <option key={count} value={count}>
-              {count === 0 ? t('Demo.Orchard.Size.Off') : t('Demo.Orchard.Size.N', { count })}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="w-fit"
+        label={t('Demo.Orchard.Size.Label')}
+        value={stress}
+        onChange={(e) => setStress(Number(e.target.value))}
+        options={STRESS_COUNTS.map((count) => ({
+          value: String(count),
+          label: count === 0 ? t('Demo.Orchard.Size.Off') : t('Demo.Orchard.Size.N', { count }),
+        }))}
+      />
       <div
         ref={graphRef}
         className="flex flex-col overflow-hidden rounded-blue-design border border-line"

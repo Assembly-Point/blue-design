@@ -6,6 +6,8 @@
  * What it measures, all gzip -9 (close to what a browser downloads):
  * - first load: the JS and CSS that dist/design/index.html links directly;
  * - all JS: every .js file under dist, lazy chunks included.
+ * It also fails when the first-load CSS does not declare the Lexend font: the site looked fine in dev
+ * while production fell back to a system font (2026-12-19).
  * The limits live in scripts/bundle-budget.json. Raise one only on purpose, in the same PR as
  * the change that needs it, and say why in the PR.
  * Usage: node scripts/check-bundle.mjs [--json]
@@ -40,6 +42,14 @@ const measured = {
   firstLoadCssGzip: sizeOf(first.css),
   allJsGzip: allJs.reduce((sum, p) => sum + gz(p), 0),
 };
+
+const firstCss = first.css.map((u) => readFileSync(join(DIST, u), 'utf8')).join('');
+if (!/@font-face\s*\{[^}]*Lexend Variable/.test(firstCss)) {
+  console.error(
+    'check-bundle: the first-load CSS has no @font-face for Lexend Variable (packages/ui/src/theme.css imports it).',
+  );
+  process.exit(1);
+}
 
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(measured, null, 2));

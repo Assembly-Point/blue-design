@@ -70,7 +70,7 @@ export function FileDropZone({
           ? 'border-bad bg-bad/10 text-bad'
           : dragging
             ? 'border-acc bg-acc/10 text-acc'
-            : 'border-line text-fg hover:border-acc hover:text-acc',
+            : 'border-line text-fg hover:border-acc hover:text-acc active:bg-acc/10',
         'disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}

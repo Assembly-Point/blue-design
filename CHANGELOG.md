@@ -1,5 +1,19 @@
 # Changelog
 
+- The Lexend font is back on the live site; pages had fallen back to the system font.
+  fr: La police Lexend est de retour sur le site en ligne; les pages utilisaient la police du système.
+- Heatmaps show a colour legend from 0 to the busiest slot, and can use a log scale so one very busy hour no longer hides every other.
+  fr: Les cartes de chaleur affichent une légende de couleur de 0 à la case la plus achalandée, et peuvent utiliser une échelle log pour qu’une heure très achalandée ne cache plus toutes les autres.
+- Every button, menu row, list row, tab and tile now shows a press colour when you tap or click it, including on phones where hover never shows. Nothing moves or grows.
+  fr: Chaque bouton, ligne de menu, ligne de liste, onglet et tuile change maintenant de couleur quand vous le touchez ou cliquez dessus, aussi sur téléphone, où le survol n’existe pas. Rien ne bouge ni ne grossit.
+- Version history, microphone and camera: every list and field now has the same look, with a clear edge and a full-size touch target on a phone.
+  fr: Historique des versions, micro et caméra : toutes les listes et tous les champs ont maintenant la même allure, avec un contour net et une zone tactile pleine grandeur sur téléphone.
+- The Blue Design site opens faster: the first visit downloads 430 KB of script instead of 650 KB, and other pages load when you open them.
+  fr: Le site Blue Design s’ouvre plus vite : la première visite télécharge 430 Ko de script au lieu de 650 Ko, et les autres pages se chargent quand on les ouvre.
+- Accessibility: spinners stop turning under reduced motion, a toast is announced once instead of twice, and Tab wraps through text areas and selects inside a dialog. The heart spinner changes colour on hover instead of growing.
+  fr: Accessibilité : les tournettes s’arrêtent sous la réduction de mouvement, une notification n’est annoncée qu’une fois au lieu de deux, et Tab boucle aussi dans les zones de texte et les listes déroulantes d’une fenêtre. Le cœur tournant change de couleur au survol au lieu de grossir.
+- Apps with a volume slider or mixer download about 34 KB less: the speaker icon no longer loads the whole icon set.
+  fr: Les applications avec un curseur de volume ou un mélangeur téléchargent environ 34 Ko de moins : l’icône de haut-parleur ne charge plus tout le jeu d’icônes.
 - The Tests page announces its error to screen readers when the test results cannot load.
   fr: La page Tests annonce son erreur aux lecteurs d’écran quand les résultats des tests ne peuvent pas être chargés.
 - Data table filters use the shared list field, so they match every other form and keep a large tap target on phones.
@@ -34,6 +48,8 @@
   fr: Composants : nouveau curseur à deux poignées pour choisir une plage (prix, dates, tailles), et un champ de fichiers qui liste les fichiers choisis, chacun avec un bouton pour le retirer, et indique ceux refusés à cause de leur type, de leur taille ou de leur nombre.
 - Accessibility: while a sheet, the command palette, the shortcut list or the economy panel is open, screen readers no longer wander into the page behind it.
   fr: Accessibilité : quand une feuille, la palette de commandes, la liste des raccourcis ou le panneau d’économie est ouvert, les lecteurs d’écran ne se promènent plus dans la page derrière.
+- Screen readers announce each toast once, and the page behind an open sheet can no longer be reached by Tab, mouse or screen reader; Tab cycles inside selects and text areas too.
+  fr: Les lecteurs d’écran annoncent chaque notification une seule fois, et la page derrière une feuille ouverte ne peut plus être atteinte à la souris, au clavier ni par lecteur d’écran ; la touche Tab boucle aussi dans les listes et les zones de texte.
 - Sliders and checkboxes show hover and press colours; the slider thumb never changes size, and the colour fades only when reduced motion is off.
   fr: Les curseurs et les cases à cocher affichent des couleurs au survol et à l’appui ; la poignée du curseur ne change jamais de taille, et la couleur ne s’estompe que si le mouvement réduit n’est pas activé.
 - Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
@@ -138,6 +154,11 @@
   fr: Nouveau sélecteur segmenté pour choisir une option parmi quelques-unes (une période de graphique, une unité); l’écran d’accueil affiche maintenant les deux langues côte à côte.
 - Keyboard: arrow keys in a tab strip now move focus with the selection, the overflow menu and the phone More sheet keep focus inside and Escape brings you back to the button that opened them.
   fr: Clavier : les flèches d’une rangée d’onglets déplacent maintenant le focus avec la sélection, le menu de débordement et la feuille Plus du téléphone gardent le focus à l’intérieur, et Échap ramène au bouton qui les a ouverts.
+## 2026-12-19
+
+- Textarea: the character counter is right for a field that starts with a default value.
+  fr: Zone de texte : le compteur de caractères est juste pour un champ qui commence avec une valeur par défaut.
+
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
 - Reduced motion now also stops looping animations (spinners, shimmer, pulse) instead of flickering. Sliders show a focus ring, Switch keeps working when a page adds its own click action, and a Textarea counter works for pre-filled text.

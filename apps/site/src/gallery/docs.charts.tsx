@@ -382,6 +382,7 @@ export const CHART_DOCS = [
       ['grid', 'number[][]'],
       ['variant', "'cells' | 'dots'", "'cells'"],
       ['unit', 'string'],
+      ['scale', "'linear' | 'log'", "'linear'"],
     ],
     variants: ['cells', 'dots'],
     states: ['empty'],

@@ -111,16 +111,15 @@ export function useFocusRestore(open: boolean, ref: React.RefObject<HTMLElement 
   }, [open, ref]);
 }
 
+const FOCUSABLE =
+  'button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[href],[tabindex]:not([tabindex="-1"])';
+
 /** Keeps Tab inside `ref` while open. */
 export function useFocusTrap(open: boolean, ref: React.RefObject<HTMLElement | null>): void {
   const onKey = useCallback(
     (e: KeyboardEvent) => {
       if (e.key !== 'Tab' || !ref.current) return;
-      const f = [
-        ...ref.current.querySelectorAll<HTMLElement>(
-          'button:not([disabled]),input:not([disabled]),[href],[tabindex]:not([tabindex="-1"])',
-        ),
-      ];
+      const f = [...ref.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
       if (!f.length) return;
       const first = f[0] as HTMLElement;
       const last = f[f.length - 1] as HTMLElement;
@@ -139,4 +138,38 @@ export function useFocusTrap(open: boolean, ref: React.RefObject<HTMLElement | n
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open, onKey]);
+}
+
+/** How many open popups hold each element inert, so nested popups restore the page in order. */
+const inertHolds = new Map<HTMLElement, number>();
+
+/**
+ * Makes the page behind a popup inert while it is open: the popup's own portal stays usable,
+ * and every other top-level element ignores pointer, focus and screen reader access.
+ * Only for popups rendered into document.body (portals).
+ */
+export function useInertOthers(open: boolean, ref: React.RefObject<HTMLElement | null>): void {
+  useEffect(() => {
+    if (!open) return;
+    const panel = ref.current;
+    const held = [...document.body.children].filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && !el.contains(panel),
+    );
+    for (const el of held) {
+      const count = inertHolds.get(el) ?? 0;
+      if (count === 0) el.setAttribute('inert', '');
+      inertHolds.set(el, count + 1);
+    }
+    return () => {
+      for (const el of held) {
+        const count = (inertHolds.get(el) ?? 1) - 1;
+        if (count > 0) {
+          inertHolds.set(el, count);
+          continue;
+        }
+        inertHolds.delete(el);
+        el.removeAttribute('inert');
+      }
+    };
+  }, [open, ref]);
 }

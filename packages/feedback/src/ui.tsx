@@ -24,7 +24,8 @@ export const surface =
   'bg-[var(--ap-surface)] text-[var(--ap-text)] border border-[var(--ap-border)]';
 export const muted = 'text-[var(--ap-text-muted)]';
 
-export const hoverBg = 'hover:bg-[color-mix(in_srgb,var(--ap-text)_8%,transparent)]';
+export const hoverBg =
+  'hover:bg-[color-mix(in_srgb,var(--ap-text)_8%,transparent)] active:bg-[color-mix(in_srgb,var(--ap-text)_16%,transparent)]';
 
 export const levelColor: Record<Level, string> = {
   info: 'var(--ap-accent)',
@@ -56,11 +57,11 @@ interface BtnProps extends ComponentProps<'button'> {
 
 const tones = {
   plain:
-    'border-[var(--ap-border)] bg-transparent text-[var(--ap-text)] hover:bg-[color-mix(in_srgb,var(--ap-text)_8%,transparent)]',
+    'border-[var(--ap-border)] bg-transparent text-[var(--ap-text)] hover:bg-[color-mix(in_srgb,var(--ap-text)_8%,transparent)] active:bg-[color-mix(in_srgb,var(--ap-text)_16%,transparent)]',
   primary:
-    'border-transparent bg-[var(--ap-accent-solid)] text-[var(--ap-accent-text)] hover:brightness-110',
+    'border-transparent bg-[var(--ap-accent-solid)] text-[var(--ap-accent-text)] hover:brightness-110 active:brightness-90',
   danger:
-    'border-transparent bg-[var(--ap-danger)] text-[var(--ap-accent-text)] hover:brightness-110',
+    'border-transparent bg-[var(--ap-danger)] text-[var(--ap-accent-text)] hover:brightness-110 active:brightness-90',
 } as const;
 
 /**

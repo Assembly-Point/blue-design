@@ -179,7 +179,7 @@ export function Queue({ items, onChange, onRetry, state = 'ready' }: QueueProps)
               {confirmId === item.id ? (
                 <button
                   type="button"
-                  className="rounded-blue-design-sm border border-bad px-2 py-1 text-xs text-bad"
+                  className="rounded-blue-design-sm border border-bad px-2 py-1 text-xs text-bad hover:bg-bad/10 active:bg-bad/20"
                   onClick={() => {
                     onChange(cancelQueueItem(items, item.id));
                     setConfirmId(null);

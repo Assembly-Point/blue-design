@@ -1,6 +1,9 @@
 /* Blue Design theme for Tailwind apps. Import after tailwindcss: @import "@blue-design/ui/theme.css";
    The colours, radii, motion and fonts live in @blue-design/tokens (--ap-*); this file only maps them to
-   Tailwind classes (bg-panel, text-mute, border-line, text-acc ...) and keeps the deprecated aliases. */
+   Tailwind classes (bg-panel, text-mute, border-line, text-acc ...) and keeps the deprecated aliases.
+   Lexend loads from here and not from index.ts: the package is marked free of side effects, so a
+   bundler skips index.ts when an app only uses its exports, and the font went missing in production. */
+@import "@fontsource-variable/lexend/index.css";
 @import "@blue-design/tokens/tokens.css";
 @import "@blue-design/tokens/skins.css";
 @import "./spinners.css";

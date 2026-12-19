@@ -392,7 +392,7 @@ export function Calendar({
                         opacity: dragView?.id === it.id ? 0.5 : undefined,
                       }}
                       title={it.title}
-                      className="flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-1 rounded-blue-design-sm border-0 bg-fg/5 px-1 py-0.5 text-left text-xs text-fg hover:bg-acc/20 sm:min-h-0"
+                      className="flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-1 rounded-blue-design-sm border-0 bg-fg/5 px-1 py-0.5 text-left text-xs text-fg hover:bg-acc/20 sm:min-h-0 active:bg-acc/40"
                     >
                       <span
                         className={cx('size-1.5 shrink-0 rounded-full', dot[it.tone ?? 'acc'])}

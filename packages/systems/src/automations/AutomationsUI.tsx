@@ -113,14 +113,14 @@ const STATUS_KEY: Record<StepStatus, AutomationsKey> = {
 };
 
 const CAT: Record<NodeCategory, { color: string; icon: React.ReactNode }> = {
-  trigger: { color: '#8270db', icon: <Zap size={16} /> },
-  logic: { color: '#cf8a1a', icon: <Circle size={16} /> },
-  action: { color: '#22a06b', icon: <Bot size={16} /> },
+  trigger: { color: 'var(--ap-cat-trigger)', icon: <Zap size={16} /> },
+  logic: { color: 'var(--ap-cat-logic)', icon: <Circle size={16} /> },
+  action: { color: 'var(--ap-cat-action)', icon: <Bot size={16} /> },
 };
 
 const STATUS_ICON: Record<StepStatus, React.ReactNode> = {
   pending: <Clock size={14} />,
-  running: <Loader2 size={14} className="animate-spin" />,
+  running: <Loader2 size={14} className="motion-safe:animate-spin" />,
   done: <CheckCircle2 size={14} />,
   failed: <XCircle size={14} />,
   skipped: <MinusCircle size={14} />,

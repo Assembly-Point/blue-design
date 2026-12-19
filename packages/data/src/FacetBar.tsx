@@ -38,7 +38,7 @@ export function FacetBar<T>({ table }: { table: DataTableState<T> }) {
           aria-expanded={foldOpen}
           aria-controls={panelId}
           onClick={() => setFoldOpen((open) => !open)}
-          className={`${TAP} inline-flex items-center gap-1 rounded-blue-design border border-line bg-bg px-2 text-xs text-fg hover:bg-acc/10 sm:hidden`}
+          className={`${TAP} inline-flex items-center gap-1 rounded-blue-design border border-line bg-bg px-2 text-xs text-fg hover:bg-acc/10 sm:hidden active:bg-acc/20`}
         >
           <Filter aria-hidden size={14} />
           {t('Data.Table.Filter.Open')}
@@ -71,7 +71,7 @@ export function FacetBar<T>({ table }: { table: DataTableState<T> }) {
           type="button"
           onClick={() => table.setFilter(chip.colId, '')}
           aria-label={t('Data.Table.Filter.Remove', { name: chip.header })}
-          className={`${TAP} inline-flex max-w-full items-center gap-1 rounded-full border border-acc bg-acc/10 px-2.5 text-xs text-fg hover:bg-acc/20`}
+          className={`${TAP} inline-flex max-w-full items-center gap-1 rounded-full border border-acc bg-acc/10 px-2.5 text-xs text-fg hover:bg-acc/20 active:bg-acc/40`}
         >
           <span className="truncate">
             {t('Data.Table.Filter.Chip', { name: chip.header, value: chip.value })}
@@ -83,7 +83,7 @@ export function FacetBar<T>({ table }: { table: DataTableState<T> }) {
         <button
           type="button"
           onClick={table.clearFilters}
-          className={`${TAP} inline-flex items-center gap-1 rounded-blue-design-sm px-2 text-xs text-mute hover:text-fg`}
+          className={`${TAP} inline-flex items-center gap-1 rounded-blue-design-sm px-2 text-xs text-mute hover:text-fg hover:bg-ap-hover active:bg-ap-press`}
         >
           <FilterX aria-hidden size={14} />
           {t('Data.Table.Filter.Clear')}

@@ -3,7 +3,8 @@
  *
  * Where it lives: packages/ui. Use it as the `icon` of a volume Slider or on a mute button,
  * so the glyph shows the level at a glance. The four glyphs (volume-off, volume,
- * volume-high, volume-max) come from vvd-icons through VvdIcon.
+ * volume-high, volume-max) come from vvd-icons (volumeGlyphs.ts), drawn by VvdGlyph without
+ * loading the whole icon set.
  *
  * What it gives you: <VolumeIcon value={v} muted={muted} />. At 0 or when muted it shows the
  * crossed speaker; up to a third one line, up to two thirds two lines, above that three.
@@ -12,7 +13,9 @@
  * only adds or removes lines as you drag. Decorative by default (the slider has its own
  * label); pass title if it stands alone.
  */
-import { VvdIcon } from './VvdIcon';
+
+import { VvdGlyph } from './VvdGlyph';
+import { VOLUME_GLYPHS } from './volumeGlyphs';
 import { volumeIconName } from './volumeLevel';
 
 export interface VolumeIconProps {
@@ -35,8 +38,8 @@ export function VolumeIcon({
   className,
 }: VolumeIconProps) {
   return (
-    <VvdIcon
-      name={volumeIconName(value, min, max, muted)}
+    <VvdGlyph
+      els={VOLUME_GLYPHS[volumeIconName(value, min, max, muted)]}
       size={size}
       title={title}
       className={className}

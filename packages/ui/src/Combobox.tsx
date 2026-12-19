@@ -256,7 +256,7 @@ export function Combobox({
           'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
           error ? 'border-bad' : 'border-field',
           !error && !disabled && 'hover:border-mute',
-          disabled && 'opacity-50',
+          disabled && 'opacity-(--ap-disabled-opacity)',
         )}
       >
         {icon && <span className="text-mute">{icon}</span>}
@@ -328,6 +328,7 @@ export function Combobox({
             className={cn(
               'flex cursor-pointer flex-col rounded-blue-design-sm px-2 py-1.5 text-sm max-md:min-h-11 max-md:justify-center pointer-coarse:min-h-11 pointer-coarse:justify-center',
               i === active && 'bg-acc/10',
+              !o.disabled && 'active:bg-acc/20',
               o.value === value && 'font-medium text-acc',
               o.disabled && 'cursor-not-allowed opacity-50',
             )}

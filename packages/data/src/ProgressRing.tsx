@@ -91,7 +91,7 @@ export function ProgressRing({ progress, label, size = 24, onToggle }: ProgressR
       aria-label={label}
       aria-pressed={done}
       onClick={onToggle}
-      className="inline-flex shrink-0 cursor-pointer rounded-full border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-ap-focus"
+      className="inline-flex shrink-0 cursor-pointer rounded-full border-0 bg-transparent p-0 outline-none hover:bg-ap-hover active:bg-ap-press focus-visible:ring-2 focus-visible:ring-ap-focus"
     >
       <Glyph progress={progress} size={size} />
     </button>
