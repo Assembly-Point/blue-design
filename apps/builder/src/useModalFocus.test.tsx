@@ -58,4 +58,16 @@ describe('useModalFocus', () => {
     expect(queryByRole('dialog')).toBeNull();
     expect(document.activeElement).toBe(opener);
   });
+
+  it('makes the page behind inert while open and gives it back on close', () => {
+    const { getByText, queryByRole } = render(<Harness onClose={vi.fn()} />);
+    const opener = getByText('open');
+    opener.focus();
+    fireEvent.click(opener);
+    expect(opener.hasAttribute('inert')).toBe(true);
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
+    expect(queryByRole('dialog')).toBeNull();
+    expect(opener.hasAttribute('inert')).toBe(false);
+    expect(document.activeElement).toBe(opener);
+  });
 });
