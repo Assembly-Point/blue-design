@@ -1,5 +1,7 @@
 # Changelog
 
+- Accessibility: spinners stop turning under reduced motion, a toast is announced once instead of twice, and Tab wraps through text areas and selects inside a dialog. The heart spinner changes colour on hover instead of growing.
+  fr: Accessibilité : les tournettes s’arrêtent sous la réduction de mouvement, une notification n’est annoncée qu’une fois au lieu de deux, et Tab boucle aussi dans les zones de texte et les listes déroulantes d’une fenêtre. Le cœur tournant change de couleur au survol au lieu de grossir.
 - Text, status words and form field edges meet WCAG AA contrast in every skin, light and dark: muted text, field borders and the warning, error and info colours are a little darker or lighter where they were too faint.
   fr: Le texte secondaire, les mots d’état et les contours des champs atteignent le contraste WCAG AA dans chaque habillage, en clair et en sombre : quelques couleurs un peu plus foncées ou plus pâles là où elles étaient trop faibles.
 - Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.

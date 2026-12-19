@@ -44,7 +44,7 @@ function Preview() {
   return (
     <div className="flex flex-wrap items-center gap-4">
       <div
-        className="size-10 animate-spin rounded-full border-4 border-line border-t-acc"
+        className="size-10 motion-safe:animate-spin rounded-full border-4 border-line border-t-acc"
         data-perf-loop
         aria-hidden
       />
