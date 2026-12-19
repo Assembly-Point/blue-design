@@ -84,15 +84,16 @@ export function TemplateCards({ onPicked, skipBlank }: Props) {
   return (
     <ul className="ab-templates" aria-label={t('Builder.Templates.Dialog.Label')}>
       {TEMPLATES.filter((tpl) => !(skipBlank && tpl.id === 'blank')).map((tpl) => (
-        <li key={tpl.id}>
+        <li key={tpl.id} className="ab-template">
+          <TemplateThumb tpl={tpl} />
+          {/* The miniature holds real buttons, so it cannot sit inside this one: ::after covers the card instead. */}
           <button
             type="button"
-            className="ab-template"
+            className="ab-template-pick"
             title={t(tpl.note)}
             onClick={() => pick(tpl)}
           >
-            <TemplateThumb tpl={tpl} />
-            <strong>{t(tpl.name)}</strong>
+            {t(tpl.name)}
           </button>
         </li>
       ))}
