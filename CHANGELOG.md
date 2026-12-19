@@ -2,10 +2,14 @@
 
 - Text, status words and form field edges meet WCAG AA contrast in every skin, light and dark: muted text, field borders and the warning, error and info colours are a little darker or lighter where they were too faint.
   fr: Le texte secondaire, les mots d’état et les contours des champs atteignent le contraste WCAG AA dans chaque habillage, en clair et en sombre : quelques couleurs un peu plus foncées ou plus pâles là où elles étaient trop faibles.
+- Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
+  fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
 - Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
   fr: Composants : nouveau groupe de boutons radio pour choisir une option dans une courte liste, avec icônes, une ligne de détail par option, options désactivées et touches fléchées. Sur téléphone, toute la ligne se touche, et le point reste petit.
 - Buttons take a size: the default is a 44 px touch target, and `size="sm"` keeps the dense 36 px look.
   fr: Les boutons prennent une taille : par défaut une cible tactile de 44 px, et `size="sm"` garde l’aspect dense de 36 px.
+- Two-sided comparisons get ready-made colours: `--ap-side-1` and `--ap-side-2` (pink and blue fills that stay 3:1 on every surface) with `-ink` partners that keep text at 4.5:1, plus a larger radius (`--ap-radius-xl`) and elevation names (`--ap-elevation-raised`, `-floating`, `-overlay`).
+  fr: Les comparaisons à deux côtés ont des couleurs prêtes à l’emploi : `--ap-side-1` et `--ap-side-2` (aplats rose et bleu qui restent à 3:1 sur toutes les surfaces) avec leurs encres `-ink` qui gardent le texte à 4,5:1, un rayon plus grand (`--ap-radius-xl`) et des noms d’élévation (`--ap-elevation-raised`, `-floating`, `-overlay`).
 - Phone: demo pages no longer add a second 16 px of padding on the left, and table column headers are as large as the rows and wrap instead of being cut off.
   fr: Téléphone : les pages de démonstration n’ajoutent plus 16 px de marge à gauche, et les en-têtes de colonnes des tableaux sont aussi grands que les lignes et passent à la ligne au lieu d’être coupés.
 - Phone bar: the More button is marked as current when the page you are on sits behind it, buttons keep their 56px height next to an app's own 44px rule, and apps can import the bar alone from `@blue-design/shell/nav`.
