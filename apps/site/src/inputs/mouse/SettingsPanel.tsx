@@ -7,7 +7,7 @@
  * shows its two sliders, the others a single strength). Each change goes up as a patch.
  * Gotcha: it is memoised, so the canvas can report the pointer on every frame without redrawing it.
  */
-import { Button, Checkbox, Slider } from '@blue-design/ui';
+import { Button, Checkbox, Select, Slider } from '@blue-design/ui';
 import { RotateCcw, Wand2 } from 'lucide-react';
 import { memo, type ReactNode, useId } from 'react';
 import { useMouseT } from './i18n';
@@ -76,25 +76,13 @@ function Choice<T extends string>({
   options: { id: T; label: string }[];
   onChange: (v: T) => void;
 }) {
-  const id = useId();
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium">
-        {label}
-      </label>
-      <select
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value as T)}
-        className="min-h-10 rounded-md border border-line bg-panel px-2 text-sm text-fg"
-      >
-        {options.map((o) => (
-          <option key={o.id} value={o.id}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </div>
+    <Select
+      label={label}
+      value={value}
+      onChange={(e) => onChange(e.target.value as T)}
+      options={options.map((o) => ({ value: o.id, label: o.label }))}
+    />
   );
 }
 
