@@ -113,7 +113,7 @@ export {
   type SegmentedControlProps,
   type SegmentedOption,
 } from './SegmentedControl';
-export { Select, type SelectOption, type SelectProps } from './Select';
+export { Select, type SelectOption, type SelectProps, type SelectSize } from './Select';
 export { Shimmer, type ShimmerProps } from './Shimmer';
 export {
   SidePanel,
