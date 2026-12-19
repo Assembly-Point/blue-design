@@ -183,7 +183,7 @@ export function Wizard({
                 {clickable ? (
                   <button
                     type="button"
-                    className="flex items-center gap-2 rounded-apds px-1 py-0.5 text-sm text-fg hover:text-acc"
+                    className="flex items-center gap-2 rounded-blue-design px-1 py-0.5 text-sm text-fg hover:text-acc"
                     aria-label={stepButtonTitle(index)}
                     onClick={() => move(jumpToStep(state, index))}
                   >
@@ -235,7 +235,7 @@ export function Wizard({
         <div
           role="group"
           aria-label={t('Ui.Wizard.CancelConfirm.Title')}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-apds border border-line p-3"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-blue-design border border-line p-3"
         >
           <span className="text-sm font-semibold">{t('Ui.Wizard.CancelConfirm.Title')}</span>
           <div className="flex flex-wrap items-center gap-2">

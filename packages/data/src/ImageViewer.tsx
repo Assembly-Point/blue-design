@@ -154,7 +154,7 @@ export function ImageViewer({
       // biome-ignore lint/a11y/noNoninteractiveTabindex: the region is focusable so its keyboard shortcuts work
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="flex w-full flex-col gap-3 rounded-blue-design bg-surface p-3"
+      className="flex w-full flex-col gap-3 rounded-blue-design bg-panel p-3"
     >
       <div
         role="toolbar"
@@ -296,7 +296,7 @@ export function ImageViewer({
           <p className="m-0 text-sm text-mute">{t('Data.Viewer.Empty')}</p>
         )}
         {showInfo && current ? (
-          <p className="absolute bottom-2 left-2 m-0 max-w-[80%] rounded-blue-design bg-surface px-3 py-2 text-sm">
+          <p className="absolute bottom-2 left-2 m-0 max-w-[80%] rounded-blue-design bg-panel px-3 py-2 text-sm">
             {current.alt}
           </p>
         ) : null}

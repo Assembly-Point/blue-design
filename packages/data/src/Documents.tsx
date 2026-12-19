@@ -147,7 +147,7 @@ export function Documents({
         placeholder={labels.titlePlaceholder}
         value={title}
         onChange={(e) => onTitleChange(e.target.value)}
-        className="bg-transparent text-2xl font-semibold outline-none placeholder:text-muted"
+        className="bg-transparent text-2xl font-semibold outline-none placeholder:text-mute"
       />
       <div role="toolbar" aria-label={labels.body} className="flex flex-wrap gap-1">
         {tools.map((tool) => (
@@ -174,9 +174,9 @@ export function Documents({
         suppressContentEditableWarning
         onInput={onBodyInput}
         onBlur={flush}
-        className="min-h-48 rounded-blue-design border border-line bg-panel p-4 leading-relaxed outline-none focus-visible:border-acc empty:before:text-muted empty:before:content-[attr(data-placeholder)]"
+        className="min-h-48 rounded-blue-design border border-line bg-panel p-4 leading-relaxed outline-none focus-visible:border-acc empty:before:text-mute empty:before:content-[attr(data-placeholder)]"
       />
-      <output aria-live="polite" className="text-xs text-muted">
+      <output aria-live="polite" className="text-xs text-mute">
         {dirtyView ? labels.saving : labels.saved}
       </output>
     </section>

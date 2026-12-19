@@ -9,6 +9,9 @@
   --ap-surface-2: light-dark(#eef0f3, #1d242d);
   --ap-border: light-dark(#d5d9e0, #2b343f);
   --ap-border-strong: light-dark(#aab1bd, #44505e);
+  /* Edge of a form field. WCAG 1.4.11 asks 3:1 against what surrounds it; --ap-border is a hairline divider
+     (about 1.4:1), so fields use this one: 3.2:1 on the light page, 3.5:1 on the dark surface. */
+  --ap-border-input: light-dark(#848b96, #66727f);
   --ap-text: light-dark(#1b1f24, #e8edf2);
   --ap-text-muted: light-dark(#59616d, #98a3b0);
   --ap-accent: light-dark(#0b6b4c, #7cf2c4);
@@ -27,10 +30,14 @@
   --ap-note-mute: light-dark(#8a877f, #98989f);
   --ap-note-line: light-dark(#ebe7dc, #2c2c2e);
   --ap-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
-  --ap-focus: light-dark(#0969da, #79b8ff);
+  /* Keyboard focus ring. Follows the accent unless a skin or the person's custom colours set it. */
+  --ap-focus: var(--ap-accent);
   --ap-ok: light-dark(#1a7f37, #3fb950);
   --ap-warn: light-dark(#9a6700, #d29922);
   --ap-danger: light-dark(#cf222e, #f85149);
+  /* Fill behind white text (danger buttons, badges): #f85149 gives white only 3.35:1, this gives 4.97:1 in dark. */
+  --ap-danger-solid: light-dark(#cf222e, #cc3a36);
+  --ap-on-danger: #ffffff;
   --ap-info: light-dark(#0969da, #58a6ff);
   --ap-overlay: light-dark(rgb(15 20 28 / 0.4), rgb(0 0 0 / 0.6));
   --ap-inverse: light-dark(#27272a, #e8edf2); /* snackbars and strips that flip the scheme */
@@ -104,6 +111,8 @@
   --ap-dur-fast: 120ms;
   --ap-dur: 220ms;
   --ap-dur-slow: 600ms;
+  /* One faded look for every disabled control (it was 0.3, 0.4 or 0.5 depending on the control). */
+  --ap-disabled-opacity: 0.5;
 
   /* Shadows */
   --ap-shadow-sm: 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5));
@@ -281,12 +290,12 @@ input[type="search"][data-search-box]::-webkit-search-cancel-button {
   background-clip: padding-box;
 }
 
-/* Keyboard focus: one accent outline for every control, set once here. Unlayered and !important,
+/* Keyboard focus: one outline in --ap-focus (the accent unless a skin or custom colours change it) for every control, set once here. Unlayered and !important,
    because the pearl halo (effects.css) sets outline: transparent unlayered and Tailwind's outline
    utilities live in a layer, so neither could win otherwise. An outline, not a box-shadow, so
    economy mode (data-perf-shadows="off") keeps it. */
 :focus-visible:not(.blue-design-bare) {
-  outline: 2px solid var(--ap-accent) !important;
+  outline: 2px solid var(--ap-focus) !important;
   outline-offset: 2px !important;
 }
 
