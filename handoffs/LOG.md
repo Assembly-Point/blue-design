@@ -75,3 +75,4 @@
 - 2026-12-19 claude: npm run check now also builds the packages and enforces the gzip size budget (check:package-size); package.json
 2026-12-19 claude RadioGroup card variant (checkmark, onDeselect, option ariaLabel), Textarea hideLabel, Slider hideLabel (bare) packages/ui/src
 2026-12-19 claude system schemas moved to @blue-design/system-schemas, every package builds (packages/system-schemas, worker/src, scripts)
+2026-12-19 claude TestsPage error text has role=alert (apps/site/src/TestsPage.tsx); audit a11y item
