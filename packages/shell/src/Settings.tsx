@@ -87,6 +87,11 @@ export interface SettingsProps {
   about: AboutProps;
   /** Skins the style list offers; a single skin hides the list. Default: all. */
   skins?: readonly Skin[];
+  /**
+   * Sections to show, in the usual order. Default: every built-in section plus the ones in `extra`.
+   * An app lists only what works for it (no data export without data, no shortcuts without any).
+   */
+  sections?: readonly SectionId[];
   shortcuts?: { action: string; keys: string }[];
   exportSources?: readonly DataSource[];
   wipe?: WipeTargets;
@@ -284,7 +289,9 @@ export function SettingsWindow(p: SettingsProps) {
   const t = useT();
   const [q, setQ] = useState('');
   const idx = useMemo(() => settingsIndex(t), [t]);
-  const ids = availableSections(Object.keys(p.extra ?? {}));
+  const ids = availableSections(Object.keys(p.extra ?? {})).filter(
+    (id) => !p.sections || p.sections.includes(id),
+  );
   const hits = q.trim()
     ? searchSettings(
         idx.filter((e) => ids.includes(e.section)),
