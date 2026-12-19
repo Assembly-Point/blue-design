@@ -215,3 +215,40 @@
   --ap-danger: light-dark(#9d0006, #fb4934);
   --ap-info: light-dark(#076678, #83a598);
 }
+
+/* Assembly Point: the galaxy site's look. Black space, warm off-white ink, hairline borders, round
+   pill controls, a slow ease-in-out and a thin open focus ring. Values come from the site's own
+   stylesheet (css/style.css and css/shell.css in the assembly-point repo). The accent is the mint of
+   the Assembly Point dot, like the default skin, so links and switches stay legible on black. */
+[data-skin="assembly-point"] {
+  --ap-scrollbar-track: transparent;
+  --ap-scrollbar-thumb: light-dark(rgb(11 11 13 / 0.28), rgb(244 242 238 / 0.24));
+  --ap-scrollbar-thumb-hover: light-dark(rgb(11 11 13 / 0.45), rgb(244 242 238 / 0.4));
+  --ap-bg: light-dark(#f6f5f2, #000000);
+  --ap-surface: light-dark(#ffffff, #0a0c10);
+  --ap-surface-2: light-dark(#ecebe7, #14161c);
+  --ap-border: light-dark(rgb(11 11 13 / 0.14), rgb(244 242 238 / 0.14));
+  --ap-border-strong: light-dark(rgb(11 11 13 / 0.45), rgb(244 242 238 / 0.45));
+  --ap-text: light-dark(#0b0b0d, #f4f2ee);
+  --ap-text-muted: light-dark(rgb(11 11 13 / 0.56), rgb(244 242 238 / 0.56));
+  --ap-accent: light-dark(#0b6b4c, #7cf2c4);
+  --ap-accent-solid: light-dark(#0b6b4c, #7cf2c4);
+  --ap-accent-text: light-dark(#ffffff, #05140e);
+  --ap-accent-soft: light-dark(rgb(11 107 76 / 0.12), rgb(124 242 196 / 0.14));
+  --ap-hover: light-dark(rgb(11 11 13 / 0.06), rgb(244 242 238 / 0.08));
+  --ap-focus: light-dark(#0b0b0d, #f4f2ee);
+  --ap-focus-ring-color: var(--ap-focus);
+  --ap-focus-width: 2px;
+  --ap-focus-offset: 4px;
+  --ap-label-tracking: 0.12em;
+  --ap-font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --ap-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ap-radius-sm: 8px;
+  --ap-radius-md: 14px;
+  --ap-radius-lg: 20px;
+  --ap-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --ap-blur: 22px;
+  --ap-shadow-lg: 0 18px 50px rgb(0 0 0 / 0.45);
+  --ap-ripple: wave;
+  --ap-ripple-color: var(--ap-text);
+}

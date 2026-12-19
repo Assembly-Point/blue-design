@@ -58,6 +58,7 @@ const SKIN_KEY: Record<Skin, MessageKey> = {
   violet: 'Tokens.Theme.Skin.Violet.Label',
   rose: 'Tokens.Theme.Skin.Rose.Label',
   foret: 'Tokens.Theme.Skin.Foret.Label',
+  'assembly-point': 'Tokens.Theme.Skin.AssemblyPoint.Label',
 };
 const MODE_KEY: Record<Mode, MessageKey> = {
   light: 'Tokens.Theme.Mode.Light.Label',

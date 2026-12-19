@@ -26,6 +26,7 @@ export const SKINS = [
   'violet',
   'rose',
   'foret',
+  'assembly-point',
 ] as const;
 export type Skin = (typeof SKINS)[number];
 
