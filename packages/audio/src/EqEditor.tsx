@@ -279,7 +279,7 @@ export function EqEditor({
               key={name}
               type="button"
               onClick={() => onChange(applyPreset(bands, gains))}
-              className="cursor-pointer rounded-blue-design-sm border border-line bg-bg px-2 py-0.5 text-xs hover:border-acc hover:text-acc"
+              className="cursor-pointer rounded-blue-design-sm border border-line bg-bg px-2 py-0.5 text-xs hover:border-acc hover:text-acc active:bg-acc/10"
             >
               <SlidersHorizontal size={12} aria-hidden />
               {name}

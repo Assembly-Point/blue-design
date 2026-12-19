@@ -17,7 +17,7 @@ import { X } from 'lucide-react';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useFeedbackT } from './catalog';
-import { useBackToClose, useFocusRestore, useFocusTrap } from './hooks';
+import { useBackToClose, useFocusRestore, useFocusTrap, useInertOthers } from './hooks';
 import { Btn, cx, surface } from './ui';
 
 export interface SheetProps {
@@ -52,6 +52,7 @@ export function Sheet({
   useBackToClose(open && backToClose, onClose);
   useFocusRestore(open, panel);
   useFocusTrap(open, panel);
+  useInertOthers(open, panel);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();

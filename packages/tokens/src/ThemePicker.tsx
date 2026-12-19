@@ -62,6 +62,7 @@ const SKIN_KEY: Record<Skin, MessageKey> = {
   storage: 'Tokens.Theme.Skin.Storage.Label',
   bluelist: 'Tokens.Theme.Skin.BlueList.Label',
   hexalt: 'Tokens.Theme.Skin.Hexalt.Label',
+  'assembly-point': 'Tokens.Theme.Skin.AssemblyPoint.Label',
 };
 const MODE_KEY: Record<Mode, MessageKey> = {
   light: 'Tokens.Theme.Mode.Light.Label',
@@ -87,7 +88,7 @@ const UNIT_KEY: Record<Units, MessageKey> = {
 const MODE_ICON: Record<Mode, ComponentType> = { light: SunIcon, dark: MoonIcon, auto: AutoIcon };
 
 const control =
-  'inline-flex items-center gap-2 border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-surface-fill)] text-[var(--ap-text)] text-[length:var(--ap-text-sm)] rounded-[var(--ap-radius-md)] px-3 py-2 cursor-pointer transition-colors duration-[var(--ap-dur-fast)] hover:bg-[var(--ap-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-focus)]';
+  'inline-flex items-center gap-2 border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-surface-fill)] text-[var(--ap-text)] text-[length:var(--ap-text-sm)] rounded-[var(--ap-radius-md)] px-3 py-2 cursor-pointer transition-colors duration-[var(--ap-dur-fast)] hover:bg-[var(--ap-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-focus)] active:bg-[var(--ap-press)]';
 const selected =
   'aria-pressed:bg-[var(--ap-accent-soft)] aria-pressed:border-[var(--ap-accent)] aria-pressed:text-[var(--ap-text)]';
 // A segmented control: a muted track holds every option, and the chosen one is a solid accent
@@ -95,7 +96,7 @@ const selected =
 const track =
   'inline-flex max-w-full flex-wrap gap-1 rounded-[var(--ap-radius-md)] border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-hover)] p-1 m-0 min-w-0';
 const segment =
-  'inline-flex items-center gap-2 rounded-[var(--ap-radius-sm)] border-0 bg-transparent px-3 py-1.5 text-[length:var(--ap-text-sm)] font-medium text-[var(--ap-text-muted)] cursor-pointer transition-colors duration-[var(--ap-dur-fast)] hover:text-[var(--ap-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-focus)] aria-pressed:bg-[var(--ap-accent-solid)] aria-pressed:text-[var(--ap-accent-text)] aria-pressed:shadow-[var(--ap-shadow-sm)]';
+  'inline-flex items-center gap-2 rounded-[var(--ap-radius-sm)] border-0 bg-transparent px-3 py-1.5 text-[length:var(--ap-text-sm)] font-medium text-[var(--ap-text-muted)] cursor-pointer transition-colors duration-[var(--ap-dur-fast)] hover:text-[var(--ap-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-focus)] aria-pressed:bg-[var(--ap-accent-solid)] aria-pressed:text-[var(--ap-accent-text)] aria-pressed:shadow-[var(--ap-shadow-sm)] active:bg-[var(--ap-press)]';
 
 interface Opt<V> {
   value: V;

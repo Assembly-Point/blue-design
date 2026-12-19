@@ -23,7 +23,7 @@ import '@blue-design/shell/shell.css';
 
 ## Dépendances
 
-Le paquet dépend de `adaptive`, `commands`, `core`, `i18n`, `systems`, `system-client`, `tokens` et `ui`. React 19 est une peer dependency. `system-client` n'est pas encore buildable (voir `NOT_BUILDABLE` dans `scripts/packages-lib.mjs`).
+Le paquet dépend de `adaptive`, `commands`, `core`, `i18n`, `systems`, `system-client`, `tokens` et `ui`. React 19 est une peer dependency.
 
 ## Versions et build
 

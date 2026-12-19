@@ -65,6 +65,7 @@
 2026-12-19 claude: toast Open action label goes through the feedback catalog (Feedback.Toast.Open.Action); packages/feedback/src/catalog.ts, packages/feedback/src/announce.ts
 2026-12-19 claude: phone polish (checkbox size, rich boot splash, update notice with age and notes, pearl outline offset, shorter footer); handoffs/2026-12-19-2001-claude-phone-polish.md
 2026-12-19 claude: phone demo pages lose the extra p-4 left padding and table headers go text-sm and wrap; packages/data/src/table-parts.tsx, apps/site/src/demo/{Data,Docs,Github,Gmail,Sheets}Demo.tsx, CHANGELOG.md
+- 2026-12-19 claude: scripts/new-worktree.ps1 creates an agent worktree from origin/main and links node_modules to the main install (npm ci fails on Windows worktrees)
 2026-12-19 claude: adaptive demo transition card changes colour on hover instead of sliding (hover moves nothing); apps/site/src/demo/AdaptiveSection.tsx
 2026-12-19 claude Button size prop (md 44px default, sm 36px) packages/ui/src/Button.tsx
 - 2026-12-19 claude: scripts/new-worktree.ps1 creates an agent worktree from origin/main and links node_modules to the main install (npm ci fails on Windows worktrees)
@@ -73,3 +74,6 @@
 2026-12-19 claude (form inputs): Select.test.tsx added; RadioGroup, Select, Combobox, Textarea, RangeSlider, FileInput already on main
 - 2026-12-19 claude: npm run check now also builds the packages and enforces the gzip size budget (check:package-size); package.json
 2026-12-19 claude RadioGroup card variant (checkmark, onDeselect, option ariaLabel), Textarea hideLabel, Slider hideLabel (bare) packages/ui/src
+2026-12-19 claude system schemas moved to @blue-design/system-schemas, every package builds (packages/system-schemas, worker/src, scripts)
+- 2026-12-19 · claude · build-packages: dist manifests now carry license, repository, homepage, publishConfig (scripts/build-packages.mjs)
+2026-12-19 claude TestsPage error text has role=alert (apps/site/src/TestsPage.tsx); audit a11y item

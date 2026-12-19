@@ -239,6 +239,7 @@ export const chartsMessages = registerCatalog(
       'Charts.Heatmap.Peak.Label': '{title}, le plus achalandé : {day} {hour}',
       'Charts.Heatmap.Cell.Label': '{day} {hour} : {value}{unit}',
       'Charts.Heatmap.Tip.Title': '{day} {hour}',
+      'Charts.Heatmap.Legend.Log': '{value} (échelle log)',
 
       'Charts.Map.Region.Label': 'Région',
       'Charts.Map.Value.Label': 'Valeur',
@@ -554,6 +555,7 @@ export const chartsMessages = registerCatalog(
       'Charts.Heatmap.Peak.Label': '{title}, busiest {day} {hour}',
       'Charts.Heatmap.Cell.Label': '{day} {hour}: {value}{unit}',
       'Charts.Heatmap.Tip.Title': '{day} {hour}',
+      'Charts.Heatmap.Legend.Log': '{value} (log scale)',
 
       'Charts.Map.Region.Label': 'Region',
       'Charts.Map.Value.Label': 'Value',

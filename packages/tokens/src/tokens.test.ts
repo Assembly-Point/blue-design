@@ -189,7 +189,10 @@ describe('scrollbar theming', () => {
     const start = tokens.indexOf(':focus-visible:not(.blue-design-bare)');
     expect(start).toBeGreaterThan(-1);
     const rule = tokens.slice(start, tokens.indexOf('}', start));
-    expect(rule).toContain('outline: 2px solid var(--ap-focus) !important');
+    expect(rule).toContain(
+      'outline: var(--ap-focus-width) solid var(--ap-focus-ring-color) !important',
+    );
+    expect(tokens).toMatch(/--ap-focus-ring-color: var\(--ap-focus\)/);
     expect(rule).not.toMatch(/box-shadow/);
     // Default skin keeps the accent ring; skins and custom colours override --ap-focus.
     expect(tokens).toContain('--ap-focus: var(--ap-accent);');

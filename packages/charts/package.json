@@ -3,7 +3,8 @@
     "@blue-design/adaptive": "^0.2.0",
     "@blue-design/i18n": "^0.2.0",
     "@blue-design/systems": "^0.2.0",
-    "@blue-design/ui": "^0.2.0"
+    "@blue-design/ui": "^0.2.0",
+    "lucide-react": "^1.94.0"
   },
   "exports": {
     ".": "./src/index.ts",

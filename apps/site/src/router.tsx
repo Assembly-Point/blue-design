@@ -8,78 +8,233 @@
  * NotFound for unknown paths, and a basepath of /design. Heavy pages are loaded lazily.
  * Gotcha: real paths only, no #. A new page needs a route here and an entry in NAV (nav.tsx).
  */
-import { AudioSettingsPage } from '@blue-design/audio';
-import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
-import { AboutIndex, Brand, Credits, Licenses } from './About';
-import { AppearanceSettingsPage } from './AppearanceSettings';
-import { Audio } from './Audio';
-import { Automations } from './Automations';
-import { Blog } from './Blog';
-import { BlogPostPage } from './BlogPost';
-import { Changelog } from './Changelog';
-import { Comparisons } from './Comparisons';
-import { DeveloperToolsPage } from './DeveloperTools';
-import { Docs, Wiki } from './Docs';
-import { TopicPage } from './DocTopicPage';
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+  lazyRouteComponent,
+  type RouteComponent,
+} from '@tanstack/react-router';
+import type { ComponentType } from 'react';
 import { demoRoutes } from './demo/routes';
 import { ALL_TOPICS, topicPath } from './docTopics';
-import { History } from './History';
-import { LabsSettingsPage } from './LabsSettings';
 import { Landing } from './Landing';
 import { Layout } from './Layout';
-import { Microphone } from './Microphone';
 import { NotFound } from './NotFound';
 import { SECTION_IDS } from './nav';
-import { OnboardingPage, OnboardingSettingsPage } from './Onboarding';
-import { ParticlesPage } from './Particles';
-import { Components, Elements } from './pages';
-import { Roadmap } from './Roadmap';
-import { SectionPage } from './SectionPage';
-import { Status } from './Status';
-import { SharePage } from './share/SharePage';
-import { Tests } from './TestsPage';
-import { Urls } from './Urls';
+
+// Every page but the landing loads on demand, so a first visit downloads only the shell and the
+// landing (scripts/bundle-budget.json keeps it that way). lazyRouteComponent lets the router load
+// the chunk before it swaps pages, so there is no blank flash. A page that needs props gets a
+// zero-prop wrapper here, so it keeps that preload too.
+const lazy = <M,>(load: () => Promise<M>, pick: (m: M) => ComponentType) =>
+  lazyRouteComponent(() => load().then((m) => ({ default: pick(m) })));
+
+const about = () => import('./About');
+const docs = () => import('./Docs');
+const onboarding = () => import('./Onboarding');
+const pages = () => import('./pages');
 
 const rootRoute = createRootRoute({ component: Layout, notFoundComponent: NotFound });
 
-const page = (path: string, component: () => React.JSX.Element) =>
+const page = (path: string, component: RouteComponent) =>
   createRoute({ getParentRoute: () => rootRoute, path, component });
 
 const routeTree = rootRoute.addChildren([
   page('/', Landing),
-  page('/elements', Elements),
-  page('/components', Components),
-  page('/particles', ParticlesPage),
-  page('/audio', Audio),
-  page('/audio/microphone', Microphone),
-  page('/roadmap', Roadmap),
-  page('/status', Status),
-  page('/tests', Tests),
-  page('/urls', Urls),
-  page('/share', SharePage),
-  page('/comparisons', Comparisons),
-  page('/history', History),
-  page('/automations', Automations),
-  page('/about', AboutIndex),
-  page('/about/credits', Credits),
-  page('/about/brand', Brand),
-  page('/about/licenses', Licenses),
-  page('/settings/appearance', () => <AppearanceSettingsPage />),
-  page('/settings/audio', () => <AudioSettingsPage />),
-  page('/settings/experimental', LabsSettingsPage),
-  page('/about/developer', DeveloperToolsPage),
-  page('/onboarding', () => <OnboardingPage step={0} />),
-  page('/onboarding/theme', () => <OnboardingPage step={1} />),
-  page('/onboarding/tour', () => <OnboardingPage step={2} />),
-  page('/settings/onboarding', () => <OnboardingSettingsPage />),
-  page('/wiki', Wiki),
-  page('/docs', Docs),
-  page('/blog', Blog),
-  page('/changelog', Changelog),
-  page('/blog/$slug', BlogPostPage),
-  ...SECTION_IDS.map((id) => page(`/section/${id}`, () => <SectionPage id={id} />)),
+  page(
+    '/elements',
+    lazy(pages, (m) => m.Elements),
+  ),
+  page(
+    '/components',
+    lazy(pages, (m) => m.Components),
+  ),
+  page(
+    '/particles',
+    lazy(
+      () => import('./Particles'),
+      (m) => m.ParticlesPage,
+    ),
+  ),
+  page(
+    '/audio',
+    lazy(
+      () => import('./Audio'),
+      (m) => m.Audio,
+    ),
+  ),
+  page(
+    '/audio/microphone',
+    lazy(
+      () => import('./Microphone'),
+      (m) => m.Microphone,
+    ),
+  ),
+  page(
+    '/roadmap',
+    lazy(
+      () => import('./Roadmap'),
+      (m) => m.Roadmap,
+    ),
+  ),
+  page(
+    '/status',
+    lazy(
+      () => import('./Status'),
+      (m) => m.Status,
+    ),
+  ),
+  page(
+    '/tests',
+    lazy(
+      () => import('./TestsPage'),
+      (m) => m.Tests,
+    ),
+  ),
+  page(
+    '/urls',
+    lazy(
+      () => import('./Urls'),
+      (m) => m.Urls,
+    ),
+  ),
+  page(
+    '/share',
+    lazy(
+      () => import('./share/SharePage'),
+      (m) => m.SharePage,
+    ),
+  ),
+  page(
+    '/comparisons',
+    lazy(
+      () => import('./Comparisons'),
+      (m) => m.Comparisons,
+    ),
+  ),
+  page(
+    '/history',
+    lazy(
+      () => import('./History'),
+      (m) => m.History,
+    ),
+  ),
+  page(
+    '/automations',
+    lazy(
+      () => import('./Automations'),
+      (m) => m.Automations,
+    ),
+  ),
+  page(
+    '/about',
+    lazy(about, (m) => m.AboutIndex),
+  ),
+  page(
+    '/about/credits',
+    lazy(about, (m) => m.Credits),
+  ),
+  page(
+    '/about/brand',
+    lazy(about, (m) => m.Brand),
+  ),
+  page(
+    '/about/licenses',
+    lazy(about, (m) => m.Licenses),
+  ),
+  page(
+    '/settings/appearance',
+    lazy(
+      () => import('./AppearanceSettings'),
+      (m) => () => <m.AppearanceSettingsPage />,
+    ),
+  ),
+  page(
+    '/settings/audio',
+    lazy(
+      () => import('@blue-design/audio'),
+      (m) => () => <m.AudioSettingsPage />,
+    ),
+  ),
+  page(
+    '/settings/experimental',
+    lazy(
+      () => import('./LabsSettings'),
+      (m) => m.LabsSettingsPage,
+    ),
+  ),
+  page(
+    '/about/developer',
+    lazy(
+      () => import('./DeveloperTools'),
+      (m) => m.DeveloperToolsPage,
+    ),
+  ),
+  page(
+    '/onboarding',
+    lazy(onboarding, (m) => () => <m.OnboardingPage step={0} />),
+  ),
+  page(
+    '/onboarding/theme',
+    lazy(onboarding, (m) => () => <m.OnboardingPage step={1} />),
+  ),
+  page(
+    '/onboarding/tour',
+    lazy(onboarding, (m) => () => <m.OnboardingPage step={2} />),
+  ),
+  page(
+    '/settings/onboarding',
+    lazy(onboarding, (m) => () => <m.OnboardingSettingsPage />),
+  ),
+  page(
+    '/wiki',
+    lazy(docs, (m) => m.Wiki),
+  ),
+  page(
+    '/docs',
+    lazy(docs, (m) => m.Docs),
+  ),
+  page(
+    '/blog',
+    lazy(
+      () => import('./Blog'),
+      (m) => m.Blog,
+    ),
+  ),
+  page(
+    '/changelog',
+    lazy(
+      () => import('./Changelog'),
+      (m) => m.Changelog,
+    ),
+  ),
+  page(
+    '/blog/$slug',
+    lazy(
+      () => import('./BlogPost'),
+      (m) => m.BlogPostPage,
+    ),
+  ),
+  ...SECTION_IDS.map((id) =>
+    page(
+      `/section/${id}`,
+      lazy(
+        () => import('./SectionPage'),
+        (m) => () => <m.SectionPage id={id} />,
+      ),
+    ),
+  ),
   ...demoRoutes(rootRoute),
-  ...ALL_TOPICS.map((topic) => page(`/${topicPath(topic)}`, () => <TopicPage topic={topic} />)),
+  ...ALL_TOPICS.map((topic) =>
+    page(
+      `/${topicPath(topic)}`,
+      lazy(
+        () => import('./DocTopicPage'),
+        (m) => () => <m.TopicPage topic={topic} />,
+      ),
+    ),
+  ),
 ]);
 
 // Real paths (no #): every page is a URL. The build writes one index.html per route and the Worker serves a real 404 for the rest.

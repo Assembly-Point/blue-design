@@ -169,7 +169,7 @@ export function ColorPicker({
             disabled={disabled}
             aria-label={`${label} ${value}`}
             onClick={() => (open ? dismiss() : setOpen(true))}
-            className="inline-flex size-9 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex size-9 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute hover:enabled:bg-ap-hover active:enabled:bg-ap-press focus-visible:border-acc disabled:cursor-not-allowed disabled:opacity-50"
           >
             <span
               aria-hidden
@@ -242,7 +242,7 @@ export function ColorPicker({
               title={t('Ui.ColorPicker.Eyedropper.Label')}
               aria-label={t('Ui.ColorPicker.Eyedropper.Label')}
               onClick={() => void pickFromScreen()}
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute focus-visible:border-acc"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-blue-design-sm border border-line bg-bg transition-colors hover:border-mute hover:bg-ap-hover active:bg-ap-press focus-visible:border-acc"
             >
               <Pipette className="size-4" aria-hidden />
             </button>
@@ -305,7 +305,7 @@ function ColourSwatch({
       title={hex}
       onClick={onPick}
       className={cn(
-        'size-6 rounded-blue-design-sm border transition-colors hover:border-mute focus-visible:border-acc',
+        'size-6 rounded-blue-design-sm border transition-colors hover:border-mute active:border-fg focus-visible:border-acc',
         selected ? 'border-acc' : 'border-line',
       )}
       style={{ background: hex }}

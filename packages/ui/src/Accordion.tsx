@@ -87,7 +87,7 @@ export function Accordion({
             onClick={item.disabled ? (e) => e.preventDefault() : undefined}
             aria-disabled={item.disabled || undefined}
             className={cn(
-              'flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-sm font-medium transition-colors hover:bg-fg/5 max-md:min-h-11 pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden',
+              'flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-sm font-medium transition-colors hover:bg-fg/5 max-md:min-h-11 pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden active:bg-fg/10',
               item.disabled && 'cursor-not-allowed opacity-50 hover:bg-transparent',
             )}
           >

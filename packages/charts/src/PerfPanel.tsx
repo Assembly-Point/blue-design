@@ -267,7 +267,7 @@ export function PerfPanel({
       </span>
       <button
         type="button"
-        className="apc-focus inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[var(--ap-accent)] hover:bg-[var(--ap-border)]"
+        className="apc-focus inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[var(--ap-accent)] hover:bg-[var(--ap-border)] active:bg-[color-mix(in_srgb,var(--ap-border),var(--ap-text)_14%)]"
         onClick={() => {
           const a = advisor.current;
           if (a?.undo(Date.now())) {
