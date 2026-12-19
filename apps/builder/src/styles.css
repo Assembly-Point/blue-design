@@ -106,6 +106,10 @@ select {
   background: var(--ap-acc-solid, #2f81f7);
   color: var(--ap-acc-fg, #fff);
 }
+/* A pressed button may bring its own icon colour (economy mode): keep it readable on the fill. */
+.ab-toolbar button[aria-pressed="true"] * {
+  color: inherit;
+}
 .ab-toolbar button:disabled {
   opacity: 0.4;
   cursor: default;
@@ -675,25 +679,38 @@ kbd {
   min-width: 0;
 }
 .ab-template {
+  position: relative;
   display: grid;
   gap: 8px;
-  width: 100%;
   min-width: 0;
   padding: 8px;
-  font: inherit;
-  text-align: start;
   color: var(--ap-fg, #e6edf3);
   background: var(--ap-bg, #0d1117);
   border: 1px solid var(--ap-line, #262e38);
   border-radius: var(--ap-radius, 10px);
+}
+.ab-template-pick {
+  min-width: 0;
+  padding: 0 4px 4px;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: none;
+  border: 0;
   cursor: pointer;
 }
-.ab-template strong {
-  overflow-wrap: anywhere;
-  padding: 0 4px 4px;
+.ab-template-pick::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  border-radius: inherit;
 }
 .ab-template:hover,
-.ab-template:focus-visible {
+.ab-template:focus-within {
   border-color: var(--ap-acc, #2f81f7);
 }
 .ab-template:active {
@@ -846,6 +863,11 @@ kbd {
 .ab-sheet .ab-panel {
   flex: 1;
   min-height: 0;
+}
+/* Room for the close button, so it never sits on the first field. */
+.ab-sheet .ab-panel-head {
+  min-height: 52px;
+  padding-right: 56px;
 }
 .ab-sheet-close {
   position: absolute;
