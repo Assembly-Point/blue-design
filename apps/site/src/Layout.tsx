@@ -224,15 +224,19 @@ function SiteLayout() {
       {/* The footer sits in the column flow, so the page always scrolls above it whatever its height. */}
       <div inert={open || undefined} className="flex min-w-0 flex-1 flex-col">
         {/* relative: hidden labels (sr-only is absolute) stay inside the scroller, or a wide table widens the phone page. */}
-        <main className="relative min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-6 md:pt-10 md:pb-10">
+        <main className="relative min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-[calc(4.5rem+2.5rem+env(safe-area-inset-bottom,0px))] md:pt-10 md:pb-10">
           <div className="mx-auto max-w-[72rem]">
             <SiteCrumbs tree={tree} path={path} />
             <Outlet />
           </div>
         </main>
-        {/* Phones: the fixed MobileNav bar covers the bottom, so the footer reserves its height. */}
-        <div className="shrink-0 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+        {/* Phones: the footer floats just above the fixed MobileNav bar and takes no layout height; its
+            overlay mode lets a drag that starts on it reach the page and scroll it. The main area
+            above keeps extra bottom padding so the last lines are not hidden behind it. Desktop: a
+            normal row under the page. */}
+        <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-20 md:static md:z-auto md:shrink-0">
           <Footer
+            overlay
             lang={locale === 'fr' ? 'fr' : 'en'}
             healthUrl="/design/api/health"
             commitUrl="https://github.com/Assembly-Point/apds/commit/"
