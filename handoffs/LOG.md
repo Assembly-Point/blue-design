@@ -69,5 +69,6 @@
 2026-12-19 claude: adaptive demo transition card changes colour on hover instead of sliding (hover moves nothing); apps/site/src/demo/AdaptiveSection.tsx
 2026-12-19 claude Button size prop (md 44px default, sm 36px) packages/ui/src/Button.tsx
 - 2026-12-19 claude: scripts/new-worktree.ps1 creates an agent worktree from origin/main and links node_modules to the main install (npm ci fails on Windows worktrees)
+2026-12-19 claude: removed a duplicate FileInput that shadowed the ./files one (main typecheck was red); packages/ui/src/FileInput.tsx, index.ts
 2026-12-19 claude (form inputs): Select.test.tsx added; RadioGroup, Select, Combobox, Textarea, RangeSlider, FileInput already on main
 2026-12-19 claude RadioGroup card variant (checkmark, onDeselect, option ariaLabel), Textarea hideLabel, Slider hideLabel (bare) packages/ui/src
