@@ -115,10 +115,17 @@ export function Popover({
     };
   }, [open, measure]);
 
+  // Focus moves in once the panel is measured: before that it is visibility:hidden, and a hidden
+  // element cannot take focus, so focusing on the first render silently left focus on the trigger.
+  const placed = pos !== null;
   useEffect(() => {
-    if (!open) return;
+    if (!open || !placed) return;
     const p = panel.current;
     (p?.querySelector<HTMLElement>(FOCUSABLE) ?? p)?.focus();
+  }, [open, placed]);
+
+  useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       // Captured and stopped so Escape closes the popover and not the dialog it sits in.
