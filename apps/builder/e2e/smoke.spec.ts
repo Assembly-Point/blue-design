@@ -46,3 +46,17 @@ test('drag a button onto the canvas and export it as HTML', async ({ page }) => 
   await page.reload();
   await expect(page.getByTestId('canvas').locator('.ap-btn')).toHaveCount(1);
 });
+
+// The built CSS reads the mode on <html> only: without it, the colours stay on the system theme.
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the theme button changes the page mode on a ${colorScheme} system`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('./');
+    const root = page.locator('html');
+    await expect(root).toHaveAttribute('data-mode', 'dark');
+    await page.getByRole('button', { name: /Switch to light|Passer au mode clair/ }).click();
+    await expect(root).toHaveAttribute('data-mode', 'light');
+    const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(bg).toBe('rgb(246, 247, 249)');
+  });
+}
