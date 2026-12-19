@@ -1,5 +1,7 @@
 # Changelog
 
+- Components: new range slider with two thumbs for picking a band (prices, dates, sizes), and a file field that lists the chosen files with a remove button each and says which ones were refused for their type, size or count.
+  fr: Composants : nouveau curseur à deux poignées pour choisir une plage (prix, dates, tailles), et un champ de fichiers qui liste les fichiers choisis, chacun avec un bouton pour le retirer, et indique ceux refusés à cause de leur type, de leur taille ou de leur nombre.
 - Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
   fr: Composants : nouveau groupe de boutons radio pour choisir une option dans une courte liste, avec icônes, une ligne de détail par option, options désactivées et touches fléchées. Sur téléphone, toute la ligne se touche, et le point reste petit.
 - Buttons take a size: the default is a 44 px touch target, and `size="sm"` keeps the dense 36 px look.

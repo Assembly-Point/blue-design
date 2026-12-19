@@ -134,6 +134,43 @@ body {
   outline-offset: 4px;
 }
 
+/* RangeSlider: two native ranges stacked on one track. The track is the container's background
+   (a thin strip in the middle); the inputs are transparent and only their thumbs take the pointer,
+   so either thumb can be dragged wherever the other one sits. */
+.blue-design-range-pair {
+  position: relative;
+  height: 1.25rem;
+  background-size: 100% 0.5rem;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 999px;
+}
+.blue-design-range-pair > input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.blue-design-range-pair > input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.blue-design-range-pair > input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.blue-design-range-pair > input[type="range"]:disabled::-webkit-slider-thumb {
+  cursor: not-allowed;
+}
+.blue-design-range-pair > input[type="range"]:disabled::-moz-range-thumb {
+  cursor: not-allowed;
+}
+
 /* Menu rows: hover, keyboard focus and press all change colour only, never size. */
 .blue-design-menu-item {
   /* Same row height as MenuList: 36 px with a mouse, 44 px on touch (responsive.css sets --ap-menu-row). */
