@@ -40,4 +40,9 @@
   --text-ap-2xl: var(--ap-text-2xl);
 
   --ease-ap: var(--ap-ease);
+
+  /* Bare `transition` and `transition-colors` take the token timing, so Appearance > Motion,
+     reduced motion and economy mode (which rewrite --ap-dur-*) reach every control. */
+  --default-transition-duration: var(--ap-dur-fast);
+  --default-transition-timing-function: var(--ap-ease);
 }

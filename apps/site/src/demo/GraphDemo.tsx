@@ -290,7 +290,7 @@ export function GraphDemo() {
         <select
           value={stress}
           onChange={(e) => setStress(Number(e.target.value))}
-          className="rounded-blue-design border border-line bg-surface px-2 py-1"
+          className="rounded-blue-design border border-line bg-panel px-2 py-1"
         >
           {STRESS_COUNTS.map((count) => (
             <option key={count} value={count}>

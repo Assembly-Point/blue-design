@@ -71,7 +71,11 @@ function Card({
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="m-0 text-base font-semibold">{title}</h3>
           {link && (
-            <Link className="text-sm text-acc no-underline hover:underline" to={link}>
+            <Link
+              aria-label={t('Site.Landing.Details.For', { title })}
+              className="text-sm text-acc no-underline hover:underline"
+              to={link}
+            >
               {t('Site.Landing.Details.Action')}
             </Link>
           )}
