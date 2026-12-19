@@ -125,7 +125,8 @@ const ALLOW = new Set([
 const problems = [];
 for (const base of ['packages', 'apps']) {
   for (const file of walk(join(root, base))) {
-    const rel = relative(root, file);
+    // Forward slashes on every OS, so ALLOW keys match on the Windows runners too.
+    const rel = relative(root, file).split('\\').join('/');
     if (SKIP.test(rel)) continue;
     const lines = readFileSync(file, 'utf8').split('\n');
     lines.forEach((line, i) => {
