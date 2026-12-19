@@ -49,3 +49,4 @@ Duration: about 1 h 30 (mostly axe runs, 13 min each); Verified how: full a11y s
 - [x] Scroll regions focusable: layout main, keyboard stage, code blocks, JSON and list panels
 - [x] Triage groups as listbox group children (header buttons still flagged, see OPEN.md)
 - Final run: 4 failing tests (down from 72): kitchen triage (4 variants), Gantt bar sizes (one route).
+- [x] Round 3 (coordinator decisions): triage headers moved out of the listbox, one listbox per group; Gantt bars get a 24 px hit area, visual bar 20 px. Remaining: kitchen phone, 7 bars flagged as partly obscured (see OPEN.md).

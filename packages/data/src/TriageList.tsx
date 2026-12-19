@@ -11,7 +11,14 @@
  * Gotcha: ranges and select-all follow the display order, and group headers are never selectable.
  */
 import { CheckSquare, Square, X } from 'lucide-react';
-import { type KeyboardEvent, type MouseEvent, type ReactNode, useRef, useState } from 'react';
+import {
+  Fragment,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+  useRef,
+  useState,
+} from 'react';
 import { useDataT } from './catalog';
 import {
   EMPTY_SELECTION,
@@ -100,7 +107,7 @@ export function TriageList<T>(props: TriageListProps<T>) {
       ),
   });
 
-  const onKeyDown = (e: KeyboardEvent<HTMLUListElement>) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
       e.preventDefault();
       update(selectEverything(ordered));
@@ -163,22 +170,17 @@ export function TriageList<T>(props: TriageListProps<T>) {
           </div>
         )}
       </div>
-      <ul
-        {...LISTBOX}
-        aria-label={t('Data.Triage.Label')}
+      {/* One listbox per group, so each group header (with its action button) sits outside any listbox. */}
+      <div
+        role="group"
         onKeyDown={onKeyDown}
-        className="m-0 list-none overflow-hidden rounded-blue-design border border-line bg-bg p-0"
+        aria-label={t('Data.Triage.Label')}
+        className="overflow-hidden rounded-blue-design border border-line bg-bg"
       >
         {groups.map((group) => (
-          // Each group is one listbox child, so its header and its options stay together for assistive tech.
-          <li
-            key={group.key}
-            role="group"
-            aria-label={groupLabel(group.key)}
-            className="m-0 list-none p-0"
-          >
+          <Fragment key={group.key}>
             <div className="flex items-center justify-between gap-2 border-b border-line bg-panel px-3 py-2 text-sm font-medium">
-              <span aria-hidden="true">{groupLabel(group.key)}</span>
+              <span>{groupLabel(group.key)}</span>
               <span className="flex items-center gap-2">
                 <span className="rounded-full bg-line px-2 py-0.5 text-xs font-normal text-fg">
                   {t('Data.Triage.Group.Count', { count: group.items.length })}
@@ -195,7 +197,7 @@ export function TriageList<T>(props: TriageListProps<T>) {
                 )}
               </span>
             </div>
-            <ul role="none" className="m-0 list-none p-0">
+            <ul {...LISTBOX} aria-label={groupLabel(group.key)} className="m-0 list-none p-0">
               {group.items.map((row) => {
                 const id = rowId(row);
                 const on = sel.selected.includes(id);
@@ -222,9 +224,9 @@ export function TriageList<T>(props: TriageListProps<T>) {
                 );
               })}
             </ul>
-          </li>
+          </Fragment>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }

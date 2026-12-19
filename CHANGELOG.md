@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- Gantt bars are easier to tap, and each triage group's header stays outside the list so screen readers announce it once.
+  fr: Les barres du diagramme de Gantt sont plus faciles à toucher, et chaque en-tête de groupe de tri reste hors de la liste pour être annoncé une seule fois par les lecteurs d'écran.
+
 - Searches in the wiki, the roadmap and every search box are counted for the Assembly Point dashboard, and visits to the design site are counted with Google Analytics.
   fr: Les recherches dans le wiki, la feuille de route et tous les champs de recherche sont comptées pour le tableau de bord Assembly Point, et les visites du site de design sont comptées avec Google Analytics.
 - Code blocks, wide keyboards and the page itself take keyboard focus so they can be scrolled, sort and column-resize handles are easier to hit, and the tabs demo and triage groups are better announced.

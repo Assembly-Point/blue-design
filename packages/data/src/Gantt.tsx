@@ -852,7 +852,7 @@ export function Gantt({
                       style={{ width }}
                     >
                       <div
-                        className={`group absolute ${narrow ? 'top-0.5' : 'top-2'} h-5`}
+                        className={`group absolute ${narrow ? 'top-0' : 'top-1.5'} h-6 min-w-6`}
                         style={{ left: b.offset * dayWidth, width: b.span * dayWidth - 2 }}
                       >
                         <button
@@ -869,7 +869,7 @@ export function Gantt({
                           onPointerCancel={endDrag}
                           onKeyDown={(e) => onBarKey(e, b.id)}
                           style={{ minHeight: 0 }}
-                          className={`relative block h-full w-full overflow-hidden rounded-blue-design ${fill[b.tone]} opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
+                          className={`relative block h-6 w-full overflow-hidden rounded-blue-design border-y-2 border-transparent bg-clip-padding ${fill[b.tone]} opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc ${onChangeTask ? 'cursor-grab touch-none' : ''}`}
                         >
                           {b.segments.map((seg) => {
                             const wide = seg.span * dayWidth >= SEGMENT_LABEL_MIN_PX;
