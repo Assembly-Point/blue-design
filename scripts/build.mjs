@@ -8,9 +8,18 @@
  */
 
 import { execSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { build, createServer } from 'vite';
 import { writeBlogFeed } from './blog-feed.mjs';
+import { latestChangelogNotes } from './changelog-notes.mjs';
 import { writeLicenses } from './licenses.mjs';
 import { REDIRECTS, ROUTES } from './routes.mjs';
 import { seoFiles } from './seo-files.mjs';
@@ -94,7 +103,12 @@ try {
     .toString()
     .trim();
 } catch {}
-const v = { sha, built: new Date().toISOString() };
+// The newest changelog lines ride along in version.json, so the "new version is ready" banner can
+// say what is new (English and French; the app picks one).
+const notes = existsSync('CHANGELOG.md')
+  ? latestChangelogNotes(readFileSync('CHANGELOG.md', 'utf8'), 4)
+  : { en: [], fr: [] };
+const v = { sha, built: new Date().toISOString(), notes: notes.en, notesFr: notes.fr };
 writeFileSync('dist/design/version.json', JSON.stringify(v));
 
 // Offline service worker: precaches the built shell and is named after this build (sw-generator.mjs).

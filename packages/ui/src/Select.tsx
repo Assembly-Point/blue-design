@@ -50,7 +50,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       <div
         className={cn(
           'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm border bg-bg pl-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
-          error ? 'border-bad' : 'border-line',
+          error ? 'border-bad' : 'border-field',
           !error && !rest.disabled && 'hover:border-mute',
           rest.disabled && 'opacity-50',
         )}
