@@ -1,5 +1,9 @@
 # Changelog
 
+- Toast announcements no longer repeat when older toasts change.
+  fr: Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
+- Builder: the keyboard shortcuts dialog closes with Escape, keeps Tab inside it and returns focus to the button that opened it. Undo messages stay on screen for 10 seconds instead of 6.
+  fr: Constructeur : la fenêtre des raccourcis clavier se ferme avec Échap, garde la touche Tab à l’intérieur et rend le focus au bouton qui l’a ouverte. Les messages d’annulation restent affichés 10 secondes au lieu de 6.
 - New file picker field (FileInput): a themed button with the chosen file names, a label and an error line, built on the native file input so the keyboard and screen readers work. Toast announcements no longer repeat when older toasts change.
   fr: Nouveau champ de sélection de fichiers (FileInput) : un bouton thématisé avec les noms des fichiers choisis, une étiquette et une ligne d’erreur, construit sur le champ de fichier natif pour que le clavier et les lecteurs d’écran fonctionnent. Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
 - Components: new range slider with two thumbs for picking a band (prices, dates, sizes), and a file field that lists the chosen files with a remove button each and says which ones were refused for their type, size or count.
@@ -38,6 +42,8 @@
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
   fr: Composants : nouveau groupe de boutons radio pour choisir une option dans une courte liste, avec icônes, une ligne de détail par option, options désactivées et touches fléchées. Sur téléphone, toute la ligne se touche, et le point reste petit.
+- Reduce motion in Appearance (or economy mode) now also stops button ripples, list reorder slides, particles and the moving graph layout, not only CSS animations.
+  fr: Réduire le mouvement dans Apparence (ou le mode économie) arrête maintenant aussi les ondulations des boutons, les glissements de listes, les particules et la mise en page animée des graphes, pas seulement les animations CSS.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
   fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
 - Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
