@@ -32,22 +32,32 @@ function Row({
 }) {
   const t = usePagesT();
   const site = useSiteT();
+  // A result that never arrived (ok undefined) is unknown, not down.
+  const unknown = !pending && ok === undefined;
   const word = pending
     ? t('Site.Status.Checking.State')
-    : ok
-      ? t('Site.Status.Working.State')
-      : site('Site.Services.State.Down');
+    : unknown
+      ? site('Site.Services.State.Unknown')
+      : ok
+        ? t('Site.Status.Working.State')
+        : site('Site.Services.State.Down');
   return (
     <div className="flex items-center gap-2.5 border-b border-line py-3">
       <span
-        className={cn('size-2.5 rounded-full', pending ? 'bg-mute' : ok ? 'bg-ok' : 'bg-bad')}
+        className={cn(
+          'size-2.5 rounded-full',
+          pending || unknown ? 'bg-mute' : ok ? 'bg-ok' : 'bg-bad',
+        )}
         aria-hidden
       />
       {name}
       <span className="ml-auto flex flex-wrap items-center justify-end gap-x-3 text-sm text-mute">
         {note}
         <strong
-          className={cn('font-semibold', pending ? 'text-mute' : ok ? 'text-ok' : 'text-bad')}
+          className={cn(
+            'font-semibold',
+            pending || unknown ? 'text-mute' : ok ? 'text-ok' : 'text-bad',
+          )}
         >
           {word}
         </strong>
