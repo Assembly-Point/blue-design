@@ -1,10 +1,11 @@
 import { type RefObject, useLayoutEffect, useRef } from 'react';
+import { motionReduced } from './motionPref';
 
 /**
  * Smooth reorder for lists and tables (FLIP): children marked `data-flip-id`
  * slide from their old position to the new one whenever the render moves them.
  * Positions are measured with offsetTop so page scrolling never fakes a move.
- * Skipped under prefers-reduced-motion.
+ * Skipped when motion is reduced (OS, Appearance or economy mode).
  */
 export function useFlip(ref: RefObject<HTMLElement | null>, duration = 320) {
   const tops = useRef(new Map<string, number>());
@@ -13,7 +14,7 @@ export function useFlip(ref: RefObject<HTMLElement | null>, duration = 320) {
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root) return;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const reduce = motionReduced();
     const next = new Map<string, number>();
     for (const el of root.querySelectorAll<HTMLElement>('[data-flip-id]')) {
       const id = el.dataset.flipId as string;
