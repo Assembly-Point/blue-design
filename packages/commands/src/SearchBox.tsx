@@ -7,12 +7,14 @@
  * What it implements: a controlled input (value and onChange) with a search icon, a placeholder
  * taken from the translated catalog when none is given, and a clear button that appears once the
  * field has text. It is 44 px tall, with 16 px text so iOS does not zoom the page when focused.
- * Gotcha: it is controlled, so the parent owns the value. Pass onKeyDown to handle arrow keys or
+ * Every change of the text is also reported to analytics (trackSearch), so the dashboard can show what people
+ * search for in each app. Gotcha: it is controlled, so the parent owns the value. Pass onKeyDown to handle arrow keys or
  * Enter in a palette-style list.
  */
 import { Search, X } from 'lucide-react';
-import type { KeyboardEvent, Ref } from 'react';
+import { type KeyboardEvent, type Ref, useEffect } from 'react';
 import { type Lang, msg, useLang } from './i18n';
+import { trackSearch } from './searchTracking';
 import { font, T } from './tokens';
 
 export interface SearchBoxProps {
@@ -44,6 +46,10 @@ export function SearchBox({
 }: SearchBoxProps) {
   const current = useLang(lang);
   const ph = placeholder ?? msg('Commands.SearchBox.Search.Placeholder', current);
+  // The text can change from the parent too (a link, a reset), so this follows the value, not the typing.
+  useEffect(() => {
+    trackSearch(value);
+  }, [value]);
   return (
     <div
       style={{

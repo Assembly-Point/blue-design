@@ -13,6 +13,15 @@ describe('SearchBox', () => {
     expect(onChange).toHaveBeenLastCalledWith('pommex');
   });
 
+  it('tells analytics what is being searched for, so the dashboard can list it', () => {
+    const search = vi.fn();
+    window.apTrack = { search };
+    const { rerender } = render(<SearchBox value="" onChange={() => {}} lang="en" />);
+    rerender(<SearchBox value="kiwi" onChange={() => {}} lang="en" />);
+    expect(search).toHaveBeenLastCalledWith('kiwi');
+    window.apTrack = undefined;
+  });
+
   it('clears the field from the clear button and focuses through inputRef', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
