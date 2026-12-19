@@ -18,6 +18,7 @@
  */
 import { forwardRef, type ReactNode, type SelectHTMLAttributes, useId } from 'react';
 import { cn } from './cn';
+import { CONTROL_SHADOW, FIELD_BORDER } from './controlEdge';
 
 /** One choice in a Select. */
 export interface SelectOption {
@@ -83,7 +84,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       </label>
       <div
         className={cn(
-          'blue-design-field relative flex min-w-0 items-center gap-2 rounded-blue-design-sm border bg-bg transition-colors focus-within:border-acc focus-within:bg-acc/5',
+          'blue-design-field relative flex min-w-0 items-center gap-2 rounded-blue-design-sm bg-bg transition-colors focus-within:border-acc focus-within:bg-acc/5',
+          FIELD_BORDER,
+          CONTROL_SHADOW,
           sm ? 'min-h-11 pl-1.5 sm:min-h-6' : 'pl-2.5',
           error ? 'border-bad' : 'border-field',
           !error && !rest.disabled && 'hover:border-mute',

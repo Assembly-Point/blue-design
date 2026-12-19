@@ -1,5 +1,5 @@
 {
-  "apps/builder/src/Canvas.tsx": 1,
+  "apps/builder/src/CanvasParts.tsx": 1,
   "apps/site/src/About.tsx": 1,
   "apps/site/src/demo/DocsDemo.tsx": 1,
   "apps/site/src/demo/SyncDemo.tsx": 1,

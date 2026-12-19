@@ -30,6 +30,7 @@ import {
   useState,
 } from 'react';
 import { cn } from './cn';
+import { CONTROL_SHADOW, FIELD_BORDER } from './controlEdge';
 import { edgeIndex, stepIndex } from './menuKeys';
 import { type FloatingPosition, placeFloating } from './placement';
 import { useLayer } from './useLayer';
@@ -253,7 +254,9 @@ export function Combobox({
       <div
         ref={box}
         className={cn(
-          'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
+          'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
+          FIELD_BORDER,
+          CONTROL_SHADOW,
           error ? 'border-bad' : 'border-field',
           !error && !disabled && 'hover:border-mute',
           disabled && 'opacity-(--ap-disabled-opacity)',

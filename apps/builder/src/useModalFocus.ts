@@ -1,3 +1,4 @@
+import { inertOutside } from '@blue-design/core/inert';
 import { type RefObject, useEffect, useRef } from 'react';
 
 const FOCUSABLE =
@@ -24,6 +25,9 @@ export function useModalFocus<T extends HTMLElement>(
     const card = ref.current;
     const items = () => (card ? Array.from(card.querySelectorAll<HTMLElement>(FOCUSABLE)) : []);
 
+    // The page behind leaves the accessibility tree too, not only the tab order, so a screen
+    // reader's virtual cursor cannot wander into it while the popup is open.
+    const restoreInert = card ? inertOutside(card) : () => {};
     items()[0]?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -52,6 +56,8 @@ export function useModalFocus<T extends HTMLElement>(
     document.addEventListener('keydown', onKey, true);
     return () => {
       document.removeEventListener('keydown', onKey, true);
+      // Give the page back before focusing the opener: an inert control cannot take focus.
+      restoreInert();
       if (opener?.isConnected) opener.focus();
     };
   }, [open]);

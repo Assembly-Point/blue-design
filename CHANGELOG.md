@@ -4,6 +4,21 @@
 
 - Screen readers get clearer names on the roadmap votes, chess squares, calendar days, zoom and card lists, and the 3D scenes and node editor are no longer nested controls.
   fr: Les lecteurs d'écran annoncent des noms plus clairs pour les votes de la feuille de route, les cases d'échecs, les jours du calendrier, le zoom et les listes de cartes, et les scènes 3D et l'éditeur de nœuds ne sont plus des contrôles imbriqués.
+- Buttons keep their size while pressed in apps that only use the Blue Design theme, and the installable packages now include every style file.
+  fr: Les boutons gardent leur taille pendant qu’on appuie dans les applications qui n’utilisent que le thème de Blue Design, et les paquets installables contiennent maintenant tous les fichiers de style.
+
+- New galaxy painter in Blue Design: the Assembly Point galaxy, ready for any app to show.
+  fr: Nouveau peintre de galaxie dans Blue Design : la galaxie d’Assembly Point, prête à être affichée par n’importe quelle application.
+- The Blue Design home page loads faster: a first visit downloads 289 KB of script instead of 430 KB. The sample dashboard at the bottom appears a moment after the rest.
+  fr: La page d’accueil de Blue Design se charge plus vite : une première visite télécharge 289 Ko de script au lieu de 430 Ko. Le tableau de bord d’exemple au bas de la page apparaît un instant après le reste.
+
+- New Scatter chart: compare items on two measures (linear, log or time axes), with point size and colour, labels that never overlap, a tooltip and arrow-key travel between points.
+  fr: Nouveau nuage de points : comparez des éléments selon deux mesures (axes linéaire, log ou temps), avec la taille et la couleur des points, des étiquettes qui ne se chevauchent jamais, une infobulle et le passage d’un point à l’autre avec les flèches.
+- On phones the "new version is ready" bar is a single line: the close X sits at the bottom left, the message in the middle and a reload button at the right.
+  fr: Sur téléphone, la barre « Une nouvelle version est prête » tient sur une seule ligne : le X pour fermer est en bas à gauche, le message au centre et le bouton recharger à droite.
+
+- Buttons and fields now follow the chosen skin: thicker edges in Retro bevel and Candy, a soft lift in Soft studio. Fields always keep a visible edge.
+  fr: Les boutons et les champs suivent maintenant l’habillage choisi : bordures plus épaisses en Biseau rétro et Bonbon, léger relief en Studio doux. Les champs gardent toujours une bordure visible.
 
 - Status words and calendar days outside the month are easier to read in light mode, and the builder's own panels follow the page's light or dark theme.
   fr: Les mots d'état et les jours hors du mois du calendrier sont plus lisibles en mode clair, et les panneaux du constructeur suivent le thème clair ou sombre de la page.
@@ -111,6 +126,8 @@
   fr: Les rapports d’erreur retirent les secrets (jetons, mots de passe, courriels, longues clés) du message et de la trace, et les applications peuvent construire une consigne « corrige cette erreur » à coller, avec les dix derniers clics.
 - Blue Design has an Assembly Point skin (black space, warm ink, Helvetica, round controls), and the keyboard focus ring width, gap and colour are tokens.
   fr: Blue Design a une apparence Assembly Point (espace noir, encre chaude, Helvetica, contrôles arrondis), et l’épaisseur, l’écart et la couleur de l’anneau de focus sont des jetons.
+- Builder: the selection box stays on its block, pages grow with their content, new blocks no longer pile up, the palette is grouped with previews and icons, templates show a live miniature, blocks have width and height fields, exports keep their styles, and the phone gets a bottom bar.
+  fr: Créateur : le cadre de sélection reste sur son bloc, la page grandit avec son contenu, les nouveaux blocs ne s’empilent plus, la palette est regroupée avec aperçus et icônes, les modèles montrent une miniature, les blocs ont des champs de largeur et de hauteur, les exportations gardent leurs styles, et le téléphone a une barre inférieure.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Reduce motion in Appearance (or economy mode) now also stops button ripples, list reorder slides, particles and the moving graph layout, not only CSS animations.

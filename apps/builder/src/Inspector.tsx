@@ -11,14 +11,14 @@
  * picks it up with no UI code. The skin and theme pickers live in Toolbar, not here.
  */
 import { Breadcrumbs } from '@blue-design/ui';
-import { Copy, FileText, Move, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { Copy, FileText, Move, RotateCcw, Ruler, SlidersHorizontal, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ZodType } from 'zod';
 import { useT } from './catalog';
 import { findNode, pathTo } from './model';
 import { type ComponentDef, getComponent, resolveProps } from './registry';
 import { useBuilder } from './store';
-import { SKINS } from './tokens';
+import { SKINS, useSkinLabel } from './tokens';
 
 export type FieldKind =
   | { kind: 'string' }
@@ -136,12 +136,66 @@ function FieldRow({
   );
 }
 
+/**
+ * Width and height of a free block. Empty means automatic (the block sizes itself); the reset
+ * button clears both. A block made from a package component has no props, so this is the one
+ * place to size it besides the grips on the canvas.
+ */
+function SizeFields({ id }: { id: string }) {
+  const node = useBuilder((s) => findNode(s.project.root, id));
+  const setBox = useBuilder((s) => s.setBox);
+  const t = useT();
+  if (!node?.pos) return null;
+  const pos = node.pos;
+  const size = node.size;
+  const apply = (next: { w?: number; h?: number }) => {
+    const w = next.w && next.w > 0 ? Math.round(next.w) : undefined;
+    const h = next.h && next.h > 0 ? Math.round(next.h) : undefined;
+    setBox(id, pos, w || h ? { w, h } : undefined);
+  };
+  const field = (key: 'w' | 'h', label: string) => (
+    <input
+      id={key === 'w' ? 'n-w' : undefined}
+      type="number"
+      min={16}
+      aria-label={label}
+      placeholder={t('Builder.Inspector.Size.Auto')}
+      value={size?.[key] ? Math.round(size[key] ?? 0) : ''}
+      onChange={(e) =>
+        apply({ ...size, [key]: e.target.value === '' ? undefined : Number(e.target.value) })
+      }
+    />
+  );
+  return (
+    <div className="ab-field">
+      <label htmlFor="n-w">
+        <Ruler size={12} aria-hidden /> {t('Builder.Inspector.Size.Label')}
+      </label>
+      <span className="ab-num">
+        {field('w', t('Builder.Inspector.Width.Label'))}
+        {field('h', t('Builder.Inspector.Height.Label'))}
+        <button
+          type="button"
+          className="ab-icon-btn"
+          aria-label={t('Builder.Inspector.Size.Reset.Label')}
+          title={t('Builder.Inspector.Size.Reset.Label')}
+          disabled={!size}
+          onClick={() => apply({})}
+        >
+          <RotateCcw size={14} aria-hidden />
+        </button>
+      </span>
+    </div>
+  );
+}
+
 export function Inspector() {
   const { project, selected, select, setProps, setPos, patchNode, remove, duplicate, meta } =
     useBuilder();
   const node = selected ? findNode(project.root, selected) : undefined;
   const def = node ? getComponent(node.type) : undefined;
   const t = useT();
+  const skinLabel = useSkinLabel();
 
   if (!node) {
     return (
@@ -166,11 +220,12 @@ export function Inspector() {
               onChange={(e) => meta({ skin: e.target.value as typeof project.skin })}
             >
               {SKINS.map((s) => (
-                <option key={s}>{s}</option>
+                <option key={s} value={s}>
+                  {skinLabel(s)}
+                </option>
               ))}
             </select>
           </div>
-          <p className="ab-muted">{t('Builder.Inspector.Empty.Title')}</p>
         </div>
       </section>
     );
@@ -249,6 +304,7 @@ export function Inspector() {
             </span>
           </div>
         ) : null}
+        {node.pos ? <SizeFields id={node.id} /> : null}
         {def &&
           fieldsOf(def).map((f) => (
             <FieldRow

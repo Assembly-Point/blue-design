@@ -12,8 +12,8 @@
  * Usage: node scripts/build-packages.mjs [name ...]   (default: all)
  */
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, relative } from 'node:path';
 import { build } from 'esbuild';
 import { listPackages, NOT_BUILDABLE, ROOT } from './packages-lib.mjs';
 
@@ -30,6 +30,17 @@ const dtsPath = (f) => f.replace(/\.(ts|tsx)$/, '.d.ts');
 function targets(value) {
   if (typeof value === 'string') return [value];
   return Object.values(value ?? {}).flatMap(targets);
+}
+
+/** The css files a css file pulls in with a relative @import, and the ones those pull in, as paths from the package root. */
+function importedCss(root, file) {
+  if (!file.endsWith('.css') || !existsSync(join(root, file))) return [];
+  return [
+    ...readFileSync(join(root, file), 'utf8').matchAll(/^@import\s+["'](\.[^"']+)["']/gm),
+  ].flatMap(([, to]) => {
+    const path = join(dirname(file), to);
+    return [path, ...importedCss(root, path)];
+  });
 }
 
 // 1. Declarations for all packages in one tsc run, so cross-package types resolve once.
@@ -85,6 +96,8 @@ for (const p of packages) {
       exportsOut[key] = file;
     }
   }
+  // theme.css imports spinners.css and skeleton.css, which are not exports: without them the package does not build.
+  for (const a of [...assets]) for (const css of importedCss(p.root, a)) assets.add(css);
   if (entries.size) {
     await build({
       entryPoints: [...entries].map((e) => join(p.root, e)),
@@ -102,6 +115,14 @@ for (const p of packages) {
       loader: { '.svg': 'file', '.png': 'file', '.woff2': 'file' },
     });
   }
+  // esbuild gathers the css that components import into <entry>.css and drops the import. Put it back, so an app
+  // gets the same styles (the splash screen's) from the package as from the source.
+  for (const e of entries) {
+    const js = join(dist, jsPath(e));
+    const css = js.replace(/\.js$/, '.css');
+    if (existsSync(css))
+      writeFileSync(js, `import './${basename(css)}';\n${readFileSync(js, 'utf8')}`);
+  }
   for (const a of assets) {
     const from = join(p.root, a);
     if (!existsSync(from)) continue;
@@ -111,6 +132,10 @@ for (const p of packages) {
     const d = from.replace(/\.mjs$/, '.d.mts');
     if (d !== from && existsSync(d)) cpSync(d, join(dist, relative(p.root, d)));
   }
+  for (const a of assets)
+    for (const css of importedCss(p.root, a))
+      if (!existsSync(join(dist, css)))
+        throw new Error(`${p.json.name}: ${a} imports ${css}, which is not in dist`);
   const dtsDir = join(tmp, p.dir);
   if (existsSync(dtsDir)) cpSync(dtsDir, dist, { recursive: true });
   const { private: _private, scripts: _scripts, ...manifest } = p.json;

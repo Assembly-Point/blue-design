@@ -42,8 +42,17 @@ export { heatColor, markerFor, seriesColor } from './palette';
 export * from './perf';
 export { perfReport, type ReportExtra, toChromeTrace, watchLongTasks } from './perfExport';
 export * from './quality';
+export { Scatter, type ScatterPoint, type ScatterProps } from './Scatter';
 export { levelFor, Meter, Sparkline, StatTile, sparkIndexAt, sparkPoints } from './Stat';
 export * from './scale';
+export {
+  type AxisScale,
+  axisDomain,
+  axisTicks,
+  placeLabels,
+  project,
+  readingOrder,
+} from './scatterModel';
 export { type Cell, nextSort, type SortDir, sortRows } from './sort';
 export type { Datum, Series, XYData } from './types';
 export {

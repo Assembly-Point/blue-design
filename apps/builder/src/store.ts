@@ -12,6 +12,8 @@
  * Gotcha: call the actions, never assign to the state directly, or the history will miss the change.
  */
 import { create } from 'zustand';
+import { nextFreeSpot } from './layout';
+import { bottomOfNode } from './measure';
 import {
   type BNode,
   cloneNode,
@@ -237,9 +239,9 @@ export const useBuilder = create<State>()((set, get) => {
         into = loc?.parent?.id ?? null;
         at = (loc?.index ?? 0) + 1;
       }
-      // A click with no spot gets a cascading free position, so nothing lands stacked on the page top.
-      const top = get().project.root.length;
-      const spot = pos ?? { x: 48 + (top % 8) * 24, y: 48 + (top % 8) * 24 };
+      // A click with no spot goes under the lowest block, so new blocks never pile up on each other.
+      const zoom = get().zoom;
+      const spot = pos ?? nextFreeSpot(get().project.root, (n) => bottomOfNode(n, zoom));
       const node = {
         ...makeNode(type, { ...def.defaults }),
         pos: into === null ? spot : undefined,

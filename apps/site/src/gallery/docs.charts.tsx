@@ -19,6 +19,7 @@ import {
   Meter,
   NodeEditor,
   PerfPanel,
+  Scatter,
   Sparkline,
   StatTile,
   XYChart,
@@ -85,6 +86,26 @@ function XYDemo() {
           { id: 'lac', name: FIELDS[1]?.name ?? '', values: series(23, 30, 28, 12) },
         ],
       }}
+    />
+  );
+}
+
+function ScatterDemo() {
+  const x = useTx();
+  const points = FIELDS.map((f) => ({
+    x: f.soilPh,
+    y: Math.round(fieldYield(f.id) / f.hectares),
+    size: f.hectares,
+    label: f.name,
+  }));
+  return (
+    <Scatter
+      title={x('Rendement selon l’acidité du sol', 'Yield by soil acidity')}
+      points={points}
+      xTitle={x('pH du sol', 'Soil pH')}
+      yTitle={x('kg par hectare', 'kg per hectare')}
+      ySplit={Math.round(points.reduce((a, p) => a + p.y, 0) / Math.max(1, points.length))}
+      labelled={points.map((_, i) => i)}
     />
   );
 }
@@ -392,6 +413,37 @@ export const CHART_DOCS = [
       en: 'When the pickers work, Monday to Sunday.',
     },
     Demo: HeatDemo,
+  }),
+  doc({
+    name: 'Scatter',
+    wide: true,
+    group: 'charts',
+    what: {
+      fr: 'Des points sur deux axes (linéaire, log ou temps), avec la taille et la couleur comme mesures en plus.',
+      en: 'Points on two axes (linear, log or time), with size and colour as extra measures.',
+    },
+    use: {
+      fr: 'Pour comparer des éléments selon deux mesures et repérer les cas à part. Étiquetez seulement les points qui comptent.',
+      en: 'To compare items on two measures and spot the outliers. Label only the points that matter.',
+    },
+    props: [
+      ['title', 'string'],
+      ['points', '{ x, y, label, size?, heat? }[]'],
+      ['xTitle, yTitle', 'string'],
+      ['xScale, yScale', "'linear' | 'log' | 'time'", "'linear'"],
+      ['xFormat, yFormat', '(value: number) => string'],
+      ['xSplit, ySplit', 'number'],
+      ['trend', '[x, y][]'],
+      ['labelled', 'number[]'],
+      ['height', 'number', '320'],
+    ],
+    states: ['empty'],
+    app: '/',
+    where: {
+      fr: 'Le rendement de chaque champ selon le pH de son sol.',
+      en: 'Each field’s yield by the pH of its soil.',
+    },
+    Demo: ScatterDemo,
   }),
   doc({
     name: 'Sparkline',

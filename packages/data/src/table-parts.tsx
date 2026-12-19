@@ -55,6 +55,7 @@ export function SortHeader<T>({
   /** The first column stays visible while the table scrolls sideways on phones. */
   pinned?: boolean;
 }) {
+  const t = useDataT();
   const active = sort?.col === col.id;
   const sortable = col.sortable !== false;
   const Icon = !active ? ArrowUpDown : sort.dir === 'asc' ? ArrowUp : ArrowDown;
@@ -113,7 +114,7 @@ export function SortHeader<T>({
       {onResize && (
         <button
           type="button"
-          aria-label={`Resize ${col.header}`}
+          aria-label={t('Data.Table.Resize.Label', { name: col.header })}
           onPointerDown={startResize}
           onKeyDown={(e) => {
             if (e.key === 'ArrowLeft') onResize(width - 16);

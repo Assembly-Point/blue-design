@@ -8,6 +8,7 @@
 @import "@blue-design/tokens/skins.css";
 @import "./spinners.css";
 @import "./skeleton.css";
+@import "./ripple.css";
 
 /* apds-alias:start
    DEPRECATED: the --apds-* names are aliases of --ap-* and will be removed on 2027-03-01.

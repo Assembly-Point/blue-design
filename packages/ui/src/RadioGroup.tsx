@@ -15,6 +15,7 @@
 import { Check } from 'lucide-react';
 import { type ReactNode, useId, useState } from 'react';
 import { cn } from './cn';
+import { FIELD_BORDER } from './controlEdge';
 
 export interface RadioOption<T extends string = string> {
   value: T;
@@ -102,9 +103,10 @@ export function RadioGroup<T extends string = string>({
               htmlFor={id}
               className={cn(
                 card
-                  ? 'relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-blue-design-sm border border-field bg-bg px-3 py-2 text-sm text-fg motion-safe:transition-colors hover:border-mute hover:not-has-checked:bg-ap-hover active:not-has-checked:bg-ap-press has-checked:border-acc-solid has-checked:bg-acc/10 has-checked:shadow-[inset_0_0_0_1px_var(--ap-accent-solid)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-acc'
+                  ? 'relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-blue-design-sm border-field bg-bg px-3 py-2 text-sm text-fg motion-safe:transition-colors hover:border-mute hover:not-has-checked:bg-ap-hover active:not-has-checked:bg-ap-press has-checked:border-acc-solid has-checked:bg-acc/10 has-checked:shadow-[inset_0_0_0_1px_var(--ap-accent-solid)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-acc'
                   : // The row, not the dot, is the touch target: 44 px on phones and touch screens (responsive.css).
                     'inline-flex min-h-6 cursor-pointer items-start gap-2.5 py-0.5 text-sm text-fg max-md:min-h-11 max-md:items-center pointer-coarse:min-h-11 pointer-coarse:items-center',
+                card && FIELD_BORDER,
                 off && 'cursor-not-allowed opacity-50',
               )}
             >
@@ -126,7 +128,8 @@ export function RadioGroup<T extends string = string>({
                     ? 'peer sr-only'
                     : cn(
                         // border-mute, not the border token: an unchecked dot must reach 3:1 against the page (WCAG 1.4.11).
-                        'blue-design-radio mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-mute bg-bg max-md:mt-0 pointer-coarse:mt-0',
+                        'blue-design-radio mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-full border-mute bg-bg max-md:mt-0 pointer-coarse:mt-0',
+                        FIELD_BORDER,
                         'checked:border-acc-solid checked:bg-acc-solid checked:shadow-[inset_0_0_0_3px_var(--ap-bg)]',
                         'hover:enabled:border-acc-solid active:enabled:not-checked:bg-acc/20 motion-safe:transition-colors',
                         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',

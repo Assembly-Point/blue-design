@@ -10,7 +10,7 @@ describe('resized blocks', () => {
   it('keeps the size through export and import, and writes it into the exported HTML', () => {
     const node = { ...makeNode('box', {}), pos: { x: 8, y: 16 }, size: { w: 200, h: 120 } };
     const project = { ...emptyProject(), root: [node] };
-    expect(exportHtml(project)).toContain('left:8px;top:16px;width:200px;height:120px');
+    expect(exportHtml(project)).toContain('margin:16px 0 0 8px;width:200px;height:120px');
     const back = importJson(exportJson(project));
     expect(back.ok && back.project.root[0]?.size).toEqual({ w: 200, h: 120 });
   });
