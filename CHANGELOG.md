@@ -1,5 +1,7 @@
 # Changelog
 
+- Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
+  fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
 - Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
   fr: Composants : nouveau groupe de boutons radio pour choisir une option dans une courte liste, avec icônes, une ligne de détail par option, options désactivées et touches fléchées. Sur téléphone, toute la ligne se touche, et le point reste petit.
 - Buttons take a size: the default is a 44 px touch target, and `size="sm"` keeps the dense 36 px look.

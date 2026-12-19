@@ -3,7 +3,7 @@
  *
  * Where it lives: apps/site/src/gallery. Collected by registry.ts.
  * Problem: a prop table alone does not show a Button; a screenshot is not alive.
- * What it does: one entry per control (Button, Dropdown, Input, Textarea, Checkbox, RadioGroup, Switch, Slider, ColorPicker),
+ * What it does: one entry per control (Button, Dropdown, Popover, Tooltip, Input, Textarea, Checkbox, RadioGroup, Switch, Slider, ColorPicker),
  * each with its words, props and a demo that speaks farm ("Water the bushes").
  */
 import {
@@ -12,12 +12,14 @@ import {
   ColorPicker,
   Dropdown,
   Input,
+  Popover,
   RadioGroup,
   Slider,
   Switch,
   Textarea,
+  Tooltip,
 } from '@blue-design/ui';
-import { CloudSun, Droplets, FlaskConical, Scissors, Sprout, Trash2 } from 'lucide-react';
+import { CloudSun, Droplets, FlaskConical, Info, Scissors, Sprout, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { FIELDS } from '../farm/domain';
 import { useLang } from '../useLang';
@@ -75,6 +77,36 @@ function DropdownDemo() {
         {picked}
       </span>
     </div>
+  );
+}
+
+function PopoverDemo() {
+  const x = useTx();
+  return (
+    <Popover
+      label={x('Détails du champ', 'Field details')}
+      trigger={(p) => (
+        <Button icon={<Info className="size-4" />} {...p}>
+          {x('Détails', 'Details')}
+        </Button>
+      )}
+    >
+      <p className="max-w-56 text-sm">
+        {x(
+          'Rangée 4 : arrosée hier, rien à faire aujourd’hui.',
+          'Row 4: watered yesterday, nothing to do today.',
+        )}
+      </p>
+    </Popover>
+  );
+}
+
+function TooltipDemo() {
+  const x = useTx();
+  return (
+    <Tooltip content={x('Arroser tous les buissons du champ', 'Water every bush in the field')}>
+      <Button icon={<Droplets className="size-4" />}>{x('Arroser', 'Water')}</Button>
+    </Tooltip>
   );
 }
 
@@ -284,6 +316,55 @@ export const CONTROL_DOCS = [
       en: 'Pick the field to work on.',
     },
     Demo: DropdownDemo,
+  }),
+  doc({
+    name: 'Popover',
+    group: 'ui',
+    what: {
+      fr: 'Un petit panneau qui s’ouvre sous un bouton. Il se ferme avec Échap ou un clic à l’extérieur, et le focus y entre.',
+      en: 'A small panel that opens under a button. Escape or a press outside closes it, and focus moves into it.',
+    },
+    use: {
+      fr: 'Pour des détails ou quelques champs liés à un bouton. Pour une liste d’actions, utilisez Dropdown.',
+      en: 'For details or a few fields tied to a button. For a list of actions, use Dropdown.',
+    },
+    props: [
+      ['trigger', '(props) => ReactElement'],
+      ['label', 'string'],
+      ['open', 'boolean'],
+      ['defaultOpen', 'boolean', 'false'],
+      ['onOpenChange', '(open: boolean) => void'],
+      ['placement', "'bottom-start' | 'bottom' | 'top-start' | 'top'", "'bottom-start'"],
+    ],
+    app: '/app/operations',
+    where: {
+      fr: 'Détails d’un champ sans quitter la page.',
+      en: 'Field details without leaving the page.',
+    },
+    Demo: PopoverDemo,
+  }),
+  doc({
+    name: 'Tooltip',
+    group: 'ui',
+    what: {
+      fr: 'Une courte explication qui apparaît au survol ou au focus clavier d’un contrôle. Échap la ferme.',
+      en: 'A short explanation that appears on hover or keyboard focus of a control. Escape closes it.',
+    },
+    use: {
+      fr: 'Pour nommer un bouton sans texte ou préciser une action. Le sens essentiel reste visible sans survol, car le tactile n’a pas de survol.',
+      en: 'To name an icon-only button or clarify an action. The essential meaning stays visible without hover, since touch has no hover.',
+    },
+    props: [
+      ['content', 'ReactNode'],
+      ['children', 'ReactElement'],
+      ['side', "'top' | 'bottom'", "'top'"],
+    ],
+    app: '/app/operations',
+    where: {
+      fr: 'Précise ce que fait un bouton d’action.',
+      en: 'Clarifies what an action button does.',
+    },
+    Demo: TooltipDemo,
   }),
   doc({
     name: 'Input',
