@@ -78,6 +78,12 @@ export {
 export * from './progress-eta';
 export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup';
 export { ripple, sparkleBurst } from './ripple';
+export {
+  nextEnabled,
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentedOption,
+} from './SegmentedControl';
 export { Shimmer, type ShimmerProps } from './Shimmer';
 export {
   SidePanel,
