@@ -14,6 +14,8 @@
  * exported, because production code must not depend on demo data.
  */
 export { AsyncButton } from './AsyncButton';
+export { type ActionLog, createActionLog, describeControl, watchClicks } from './actionLog';
+export { type AiPromptOptions, buildAiPrompt } from './aiPrompt';
 export { type AnnounceInput, announce } from './announce';
 export { type AsyncRunner, type AsyncState, type AsyncStatus, createAsyncRunner } from './async';
 export { type BellVariant, NotificationBell } from './Bell';
@@ -71,6 +73,7 @@ export {
   linkTransition,
   retryDelay,
 } from './reconnect-model';
+export { redactSecrets, safeUrl } from './redact';
 export { Sheet, type SheetProps } from './Sheet';
 export {
   calm,
