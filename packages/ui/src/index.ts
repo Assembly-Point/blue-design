@@ -101,6 +101,8 @@ export {
 } from './prediction';
 export * from './progress-eta';
 export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup';
+export { RangeSlider, type RangeSliderProps } from './RangeSlider';
+export { moveRangeEnd, normalizeRange, type RangeValue } from './rangeMath';
 export { ripple, sparkleBurst } from './ripple';
 export {
   nextEnabled,
