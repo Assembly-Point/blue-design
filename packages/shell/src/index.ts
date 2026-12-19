@@ -19,7 +19,15 @@ export {
   type Notice,
 } from './About';
 export { type Bus, MixerList, type MixerProps, MixerStrips, useMixer } from './AudioMixer';
+export {
+  type BrandColor,
+  type BrandFile,
+  type BrandFont,
+  type BrandKit,
+  BrandPage,
+} from './BrandPage';
 export { type BlogPost, buildRss, type FeedOptions, sortPosts } from './blog';
+export { BRAND_PNG_SIZE, renderSvgToPng } from './brand-png';
 export {
   type BuildPayload,
   buildCiFetcher,

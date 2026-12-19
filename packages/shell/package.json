@@ -16,6 +16,7 @@
     "@blue-design/commands": "*",
     "@blue-design/core": "*",
     "@blue-design/i18n": "*",
+    "@blue-design/systems": "*",
     "@blue-design/system-client": "*",
     "@blue-design/tokens": "*",
     "@blue-design/ui": "*",
