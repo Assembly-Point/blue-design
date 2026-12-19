@@ -68,6 +68,7 @@ export { type NotFoundRoute, SmartNotFound, suggestRoutes } from './NotFound';
 export { Btn, Row } from './parts';
 export { SecurityPanel } from './SecurityPanel';
 export { type SettingsProps, SettingsWindow, settingsIndex } from './Settings';
+export { SignInCard } from './SignInCard';
 export { Splash } from './Splash';
 export { SwUpdateBanner } from './SwUpdateBanner';
 export {
@@ -77,6 +78,12 @@ export {
   sectionFromSearch,
   withSection,
 } from './settings-nav';
+export {
+  BACKDROP_SCREENSHOT,
+  BLUE_DESIGN_ACCENT_SHADOW,
+  BLUE_DESIGN_LOGO,
+  type SignInBrand,
+} from './signInBrand';
 export { UpdateChangelog, UpdatePill, UpdateStrip, useNewVersion } from './Update';
 export { canReload, hasUnsavedWork, registerUnsavedGuard } from './unsaved-guard';
 export { setUpdateWaiting } from './update-store';

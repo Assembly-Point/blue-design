@@ -28,10 +28,15 @@ import { type MsgKey, useT } from './catalog';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { GoogleSignInButton } from './GoogleSignIn';
 import { Btn } from './parts';
+import { SignInCard } from './SignInCard';
+import type { SignInBrand } from './signInBrand';
 import './security.css';
 
-/** Account, accounts on this browser, and every session with revoke. Mobile first, tokens only. */
-export function SecurityPanel() {
+/**
+ * Account, accounts on this browser, and every session with revoke. Mobile first, tokens only.
+ * `brand` dresses the signed-out card (logo, name, backdrop); without it the card shows the plain Google button.
+ */
+export function SecurityPanel({ brand }: { brand?: SignInBrand }) {
   const t = useT();
   const me = useMe();
   if (me.isPending) return <p className="aps-muted">{t('Shell.Loading.Label')}</p>;
@@ -41,9 +46,15 @@ export function SecurityPanel() {
   if (!data.signedIn || !data.account) {
     return (
       <section className="aps-security" aria-label={t('Menu.Settings.Security.Title')}>
-        <p>{t('Menu.Settings.Security.SignedOut.Empty')}</p>
         {data.configured ? (
-          <GoogleSignInButton />
+          brand ? (
+            <SignInCard brand={brand} />
+          ) : (
+            <>
+              <p>{t('Menu.Settings.Security.SignedOut.Empty')}</p>
+              <GoogleSignInButton />
+            </>
+          )
         ) : (
           <p role="status">{t('Menu.Settings.Security.NotConfigured.Error')}</p>
         )}
