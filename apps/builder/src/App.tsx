@@ -27,9 +27,9 @@ import { openPreview } from './preview';
 import { useBuilder } from './store';
 import { TemplatePicker } from './TemplatePicker';
 import { Toolbar } from './Toolbar';
-import { useModalFocus } from './useModalFocus';
 import { skinAttrs } from './tokens';
 import { PHONE_QUERY, useMedia } from './useMedia';
+import { useModalFocus } from './useModalFocus';
 
 /** Fills the body and gives the panes a height to scroll in. */
 const SPLIT = 'h-full md:[grid-template-rows:minmax(0,1fr)]';
