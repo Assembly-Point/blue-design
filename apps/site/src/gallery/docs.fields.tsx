@@ -42,24 +42,12 @@ function FileInputDemo() {
         label={x('Photos du champ', 'Field photos')}
         buttonLabel={x('Choisir des photos', 'Choose photos')}
         emptyLabel={x('Aucune photo', 'No photo')}
-        removeLabel={(n) => x(`Retirer ${n}`, `Remove ${n}`)}
         accept="image/*"
         multiple
-        maxFiles={4}
-        maxSize={5_000_000}
-        files={files}
-        onChange={(next) => {
+        onFiles={(next) => {
           setFiles(next);
           setError(undefined);
         }}
-        onReject={(r) =>
-          setError(
-            x(
-              `${r.length} fichier(s) refusé(s) : images de 5 Mo au plus, 4 au maximum.`,
-              `${r.length} file(s) refused: images up to 5 MB, 4 at most.`,
-            ),
-          )
-        }
         error={error}
       />
     </div>

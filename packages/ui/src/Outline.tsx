@@ -14,6 +14,7 @@
  */
 import { type ReactNode, useEffect, useRef } from 'react';
 import { cn } from './cn';
+import { motionReduced } from './motionPref';
 
 const PAD = 48;
 const COLORS = ['#ff8fd0', '#78d2ff', '#af8cff', '#82f0c8', '#ffd7a0'];
@@ -85,7 +86,7 @@ export function Outline({ active, getLevel, className, children }: OutlineProps)
     const cv = canvas.current;
     const g = cv?.getContext('2d');
     if (!active || !el || !cv || !g) return;
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const calm = motionReduced();
     let ripples: Ripple[] = [];
     let sparks: Spark[] = [];
     let level = 0;
