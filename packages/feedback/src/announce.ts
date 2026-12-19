@@ -63,6 +63,10 @@ export function announce(
     title,
     body: input.body,
     ms: input.persistent || level === 'error' ? 0 : 5000,
-    action: input.action ?? (open ? { label: 'Open', icon: 'open', run: open } : undefined),
+    action:
+      input.action ??
+      (open
+        ? { label: msg('Feedback.Toast.Open.Action', currentLang()), icon: 'open', run: open }
+        : undefined),
   });
 }
