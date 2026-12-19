@@ -247,6 +247,7 @@ function SiteLayout() {
             commitUrl="https://github.com/Assembly-Point/apds/commit/"
             changelogHref="/design/changelog"
             statusHref="/design/status"
+            links={[{ href: '/design/privacy', label: t('Site.Palette.Privacy.Title') }]}
             jobs={jobs}
           />
         </div>

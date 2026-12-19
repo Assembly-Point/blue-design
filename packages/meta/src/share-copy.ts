@@ -176,6 +176,12 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     'La licence de Blue Design et les avis des bibliothèques libres sur lesquelles il repose.',
     'The Blue Design licence and the notices of the open libraries it stands on.',
   ),
+  privacy: page(
+    'Confidentialité',
+    'Privacy',
+    'Ce que Blue Design garde, ce qu’il envoie ailleurs et comment l’arrêter.',
+    'What Blue Design keeps, what it sends elsewhere and how to stop it.',
+  ),
   'about/developer': page(
     'Développeurs',
     'Developers',
