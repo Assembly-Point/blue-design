@@ -51,6 +51,11 @@ html {
     min-height: 44px;
   }
 
+  /* RangeSlider: its stacked inputs fill the pair, so the pair itself is the 44 px touch row. */
+  .blue-design-range-pair {
+    height: 44px;
+  }
+
   /* Checkboxes and radios keep a normal drawn size. A 44 px box looked comically large, so the
      44 px touch target comes from the wrapping label instead (see the label rule below).
      RadioGroup keeps its own 16 px dot: its whole label row is the 44 px target (RadioGroup.tsx). */

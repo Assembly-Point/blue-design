@@ -443,3 +443,70 @@
   --ap-ripple: wave;
   --ap-ripple-color: var(--ap-text);
 }
+
+/* Contrast pass: text, status colours and field edges reach WCAG AA on each skin's own surfaces (light and dark). */
+[data-skin="retro"] {
+  --ap-border-input: light-dark(#6a717c, #74818e);
+  --ap-danger: light-dark(#b00011, #ff574f);
+  --ap-info: light-dark(#005fd0, #58a6ff);
+  --ap-ok: light-dark(#00641c, #3fb950);
+  --ap-text-muted: light-dark(#4f5662, #98a3b0);
+  --ap-warn: light-dark(#7c4b00, #d29922);
+}
+[data-skin="glass"] {
+  --ap-border-input: light-dark(#7c838e, #66727f);
+  --ap-danger: light-dark(#c91929, #f85149);
+  --ap-ok: light-dark(#08762e, #3fb950);
+  --ap-warn: light-dark(#8e5c00, #d29922);
+}
+[data-skin="soft"] {
+  --ap-border-input: light-dark(#787f8a, #6f7b88);
+  --ap-danger: light-dark(#cc1e2c, #f9524a);
+  --ap-ok: light-dark(#0f7931, #3fb950);
+  --ap-warn: light-dark(#915e00, #d29922);
+}
+[data-skin="candy"] {
+  --ap-border-input: light-dark(#7f8691, #6a7683);
+  --ap-warn: light-dark(#986500, #d29922);
+}
+[data-skin="arctic"] {
+  --ap-border-input: light-dark(#7e8590, #8f9ba9);
+  --ap-danger: light-dark(#ab4f59, #ed989f);
+  --ap-info: light-dark(#5578a3, #91b2d2);
+  --ap-ok: light-dark(#4c7639, #a3be8c);
+  --ap-text-muted: light-dark(#4c566a, #b6c0d1);
+}
+[data-skin="sable"] {
+  --ap-border-input: light-dark(#7d848f, #74818e);
+  --ap-danger: light-dark(#d62b2a, #f3716d);
+  --ap-info: light-dark(#1f6fa8, #40a0e8);
+  --ap-ok: light-dark(#687800, #8ea31b);
+  --ap-text-muted: light-dark(#546a71, #a4b2b2);
+  --ap-warn: light-dark(#8a6400, #bf931b);
+}
+[data-skin="violet"] {
+  --ap-border-input: light-dark(#7f8691, #8a97a5);
+  --ap-danger: light-dark(#c62828, #ff7773);
+}
+[data-skin="rose"] {
+  --ap-border-input: light-dark(#7f8691, #66727f);
+  --ap-danger: light-dark(#a6576e, #eb6f92);
+  --ap-text-muted: light-dark(#676380, #9793b1);
+}
+[data-skin="foret"] {
+  --ap-border-input: light-dark(#757c87, #798592);
+  --ap-danger: light-dark(#9d0006, #ff674f);
+  --ap-ok: light-dark(#746f03, #b8bb26);
+  --ap-text-muted: light-dark(#665c54, #b8a994);
+  --ap-warn: light-dark(#98600f, #fabd2f);
+}
+[data-skin="folding"] {
+  --ap-border-input: light-dark(#818893, #66727f);
+  --ap-ok: light-dark(#177d35, #3fb950);
+}
+[data-skin="bluelist"] {
+  --ap-border-input: light-dark(#848b96, #6c7886);
+}
+[data-skin="hexalt"] {
+  --ap-border-input: light-dark(#79808b, #66727f);
+}

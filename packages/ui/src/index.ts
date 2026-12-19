@@ -39,6 +39,7 @@ export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
 export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
 export { EmptyState, type EmptyStateAction, type EmptyStateProps } from './EmptyState';
+export { FileInput, type FileInputProps } from './FileInput';
 export {
   Footer,
   type FooterLink,
@@ -102,6 +103,8 @@ export {
 } from './prediction';
 export * from './progress-eta';
 export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup';
+export { RangeSlider, type RangeSliderProps } from './RangeSlider';
+export { moveRangeEnd, normalizeRange, type RangeValue } from './rangeMath';
 export { ripple, sparkleBurst } from './ripple';
 export {
   nextEnabled,

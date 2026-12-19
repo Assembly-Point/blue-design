@@ -30,6 +30,8 @@
   --ap-note-mute: light-dark(#8a877f, #98989f);
   --ap-note-line: light-dark(#ebe7dc, #2c2c2e);
   --ap-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
+  /* Pressed state of a quiet control: one step stronger than --ap-hover, so a press is visible under the pointer. */
+  --ap-press: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.18));
   /* Keyboard focus ring. Follows the accent unless a skin or the person's custom colours set it. */
   --ap-focus: var(--ap-accent);
   --ap-ok: light-dark(#1a7f37, #3fb950);
@@ -39,11 +41,23 @@
   --ap-danger-solid: light-dark(#cf222e, #cc3a36);
   --ap-on-danger: #ffffff;
   --ap-info: light-dark(#0969da, #58a6ff);
+  /* Two-sided comparisons (pink first, blue second). The fill keeps 3:1 on every surface in both
+     schemes (graphics, WCAG 1.4.11); the ink keeps 4.5:1 for text. Never use the fill as text. */
+  --ap-side-1: #e0559a;
+  --ap-side-1-ink: light-dark(#a52f5c, #f2a0b8);
+  --ap-side-2: #4a86e8;
+  --ap-side-2-ink: light-dark(#285a9a, #9cc2f2);
   --ap-overlay: light-dark(rgb(15 20 28 / 0.4), rgb(0 0 0 / 0.6));
   --ap-inverse: light-dark(#27272a, #e8edf2); /* snackbars and strips that flip the scheme */
   --ap-on-inverse: light-dark(#fafafa, #0e1116);
   --ap-touch: 44px; /* smallest tap target */
   --ap-filter-color: #ff9d4d; /* yellow light layer, same in both modes */
+
+  /* Base inks for effects and decoration. Components mix these with color-mix() for a strength,
+     so a skin can retune the whole family in one place. Pearl and spinner palettes live in their CSS. */
+  --ap-white: #ffffff;
+  --ap-black: #000000;
+  --ap-shadow-ink: #0a081e;
 
   /* Chart palette: categorical slots in fixed order (never cycled), dark first, then light */
   --ap-chart-1: light-dark(#257de0, #338ced);
@@ -71,6 +85,7 @@
   --ap-radius-sm: 6px;
   --ap-radius-md: 10px;
   --ap-radius-lg: 16px;
+  --ap-radius-xl: 22px;
   --ap-radius-pill: 999px;
 
   /* Spacing (rem, 4px steps at 100%) */
@@ -125,6 +140,10 @@
   --ap-shadow-sm: 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5));
   --ap-shadow-md: 0 4px 12px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5));
   --ap-shadow-lg: 0 12px 32px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.6));
+  /* Elevation scale by role: raised (cards, controls), floating (menus, toasts), overlay (dialogs). */
+  --ap-elevation-raised: var(--ap-shadow-sm);
+  --ap-elevation-floating: var(--ap-shadow-md);
+  --ap-elevation-overlay: var(--ap-shadow-lg);
 
   /* Surface treatment, overridden by skins */
   --ap-border-width: 1px;
