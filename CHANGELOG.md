@@ -111,6 +111,8 @@
   fr: Les rapports d’erreur retirent les secrets (jetons, mots de passe, courriels, longues clés) du message et de la trace, et les applications peuvent construire une consigne « corrige cette erreur » à coller, avec les dix derniers clics.
 - Blue Design has an Assembly Point skin (black space, warm ink, Helvetica, round controls), and the keyboard focus ring width, gap and colour are tokens.
   fr: Blue Design a une apparence Assembly Point (espace noir, encre chaude, Helvetica, contrôles arrondis), et l’épaisseur, l’écart et la couleur de l’anneau de focus sont des jetons.
+- Builder: the selection box stays on its block, pages grow with their content, new blocks no longer pile up, the palette is grouped with previews and icons, templates show a live miniature, blocks have width and height fields, exports keep their styles, and the phone gets a bottom bar.
+  fr: Créateur : le cadre de sélection reste sur son bloc, la page grandit avec son contenu, les nouveaux blocs ne s’empilent plus, la palette est regroupée avec aperçus et icônes, les modèles montrent une miniature, les blocs ont des champs de largeur et de hauteur, les exportations gardent leurs styles, et le téléphone a une barre inférieure.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Reduce motion in Appearance (or economy mode) now also stops button ripples, list reorder slides, particles and the moving graph layout, not only CSS animations.

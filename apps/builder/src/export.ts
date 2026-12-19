@@ -11,9 +11,11 @@
  * Gotcha: the HTML output is the source of truth for what visitors see, so any change to an
  * element's toHtml changes every exported page. Test the output, not only the canvas.
  */
+import { freeBox, freeCss, splitRoot } from './layout';
 import { type BNode, type Project, parseProject } from './model';
 import { esc, getComponent, resolveProps } from './registry';
 import { ELEMENT_CSS, tokenStylesheet } from './tokens';
+import { usedCss } from './usedCss';
 
 export function nodeToHtml(n: BNode): string {
   if (n.hidden) return '';
@@ -22,20 +24,33 @@ export function nodeToHtml(n: BNode): string {
   const inner = n.children.map(nodeToHtml).join('');
   const html = def.toHtml(resolveProps(def, n.props), inner);
   if (!n.pos) return html;
-  const size = `${n.size?.w ? `;width:${Math.round(n.size.w)}px` : ''}${n.size?.h ? `;height:${Math.round(n.size.h)}px` : ''}`;
   const sized = n.size?.w || n.size?.h ? ' data-sized' : '';
-  return `<div class="ap-abs"${sized} style="left:${Math.round(n.pos.x)}px;top:${Math.round(n.pos.y)}px${size}">${html}</div>`;
+  return `<div class="ap-abs"${sized} style="${freeCss(freeBox(n.pos, n.size, true))}">${html}</div>`;
 }
 
-const hasFreeNodes = (p: Project) => p.root.some((n) => n.pos);
+/**
+ * The page's blocks as markup. Free blocks sit in one grid layer, so the page is as tall as its
+ * lowest free block with no height stored anywhere; a page with both kinds overlays two layers.
+ */
+export function pageMarkup(root: BNode[]): string {
+  const { flow, free } = splitRoot(root);
+  const flowHtml = flow.map(nodeToHtml).join('\n');
+  if (!free.length) return flowHtml;
+  const freeHtml = `<div class="ap-free">${free.map(nodeToHtml).join('\n')}</div>`;
+  if (!flow.length) return freeHtml;
+  return `<div class="ap-layers"><div class="ap-flow">${flowHtml}</div>${freeHtml}</div>`;
+}
 
-/** A complete standalone page: inline CSS from the tokens, semantic markup, no scripts. */
-export function exportHtml(p: Project): string {
-  const body = p.root.map(nodeToHtml).join('\n');
+/**
+ * A complete standalone page: the real design-system tokens, semantic markup, no scripts. With
+ * inlineStyles (a browser download or preview) the rules the page uses from the running builder's
+ * stylesheets are embedded too, so package components keep their Tailwind styling.
+ */
+export function exportHtml(p: Project, opts: { inlineStyles?: boolean } = {}): string {
+  const body = pageMarkup(p.root);
   const tag = body.includes('<main') ? 'div' : 'main';
-  const minHeight = hasFreeNodes(p) ? 'min-height:720px' : '';
-  return `<!doctype html>
-<html lang="en" data-theme="${p.theme}">
+  const page = (css: string) => `<!doctype html>
+<html lang="en" data-mode="${p.theme}" data-skin="${p.skin}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -46,16 +61,17 @@ export function exportHtml(p: Project): string {
 <style>
 ${tokenStylesheet(p.skin)}
 body{margin:0}
-${ELEMENT_CSS.trim()}
+${ELEMENT_CSS.trim()}${css ? `\n${css}` : ''}
 </style>
 </head>
 <body>
-<${tag} class="ap-page"${minHeight ? ` style="${minHeight}"` : ''}>
+<${tag} class="ap-page">
 ${body}
 </${tag}>
 </body>
 </html>
 `;
+  return page(opts.inlineStyles ? usedCss(page('')) : '');
 }
 
 export const exportJson = (p: Project): string => JSON.stringify(p, null, 2);
@@ -80,6 +96,6 @@ export function download(name: string, content: string, mime: string): void {
 }
 
 export const downloadHtml = (p: Project) =>
-  download(`${slug(p.name)}.html`, exportHtml(p), 'text/html');
+  download(`${slug(p.name)}.html`, exportHtml(p, { inlineStyles: true }), 'text/html');
 export const downloadJson = (p: Project) =>
   download(`${slug(p.name)}.json`, exportJson(p), 'application/json');

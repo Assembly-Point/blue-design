@@ -31,6 +31,11 @@ export interface ComponentDef {
   layer: Layer;
   /** Lucide icon name hint, shown in the palette. */
   icon?: string;
+  /** Palette grouping and search: the package it came from, the component and the variant name. */
+  pkg?: string;
+  component?: string;
+  variant?: string;
+  note?: string;
   schema: ZodObject<ZodRawShape>;
   defaults: Record<string, unknown>;
   /** Container components accept child nodes. */
@@ -113,6 +118,23 @@ function isVariant(x: unknown): x is VariantMeta {
   );
 }
 
+/** "ContextMenu" becomes "Context menu". Anything that is not a plain name (a function's source) gives ''. */
+export function humanizeComponent(name: string): string {
+  if (!/^[A-Za-z][A-Za-z0-9 ]*$/.test(name)) return '';
+  const words = name
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** The palette name of a variant: the component first, then the variant ("Context menu, floating"). */
+export function variantName(component: string, variant: string): string {
+  const c = humanizeComponent(component);
+  if (!c) return variant;
+  return `${c}, ${variant.charAt(0).toLowerCase()}${variant.slice(1)}`;
+}
+
 /** Turns a package `VariantMeta` into a palette entry. Variants have no props; they render as shipped. */
 export function variantToDef(pkg: string, v: VariantMeta): ComponentDef {
   const safe = () => {
@@ -124,8 +146,12 @@ export function variantToDef(pkg: string, v: VariantMeta): ComponentDef {
   };
   return {
     id: `${pkg}:${v.component}:${v.id}`,
-    name: v.name,
+    name: variantName(v.component, v.name),
     category: pkg,
+    pkg,
+    component: v.component,
+    variant: v.name,
+    note: v.note,
     layer: 'component',
     schema: z.object({}),
     defaults: {},
@@ -166,6 +192,9 @@ export function discoverPackages(): void {
   }) as Record<string, Record<string, unknown>>;
   for (const [path, mod] of Object.entries(mods)) {
     const pkg = /packages\/([^/]+)\//.exec(path)?.[1] ?? 'package';
+    // The specs variants are prop presets of the plain elements (box, text, circle...), which the
+    // inspector already offers as properties, so they would only repeat the elements in the palette.
+    if (pkg === 'specs' && /variants\.tsx?$/.test(path)) continue;
     try {
       registerModule(pkg, mod);
     } catch (e) {
