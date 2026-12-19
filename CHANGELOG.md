@@ -2,6 +2,8 @@
 
 - Accessibility: spinners stop turning under reduced motion, a toast is announced once instead of twice, and Tab wraps through text areas and selects inside a dialog. The heart spinner changes colour on hover instead of growing.
   fr: Accessibilité : les tournettes s’arrêtent sous la réduction de mouvement, une notification n’est annoncée qu’une fois au lieu de deux, et Tab boucle aussi dans les zones de texte et les listes déroulantes d’une fenêtre. Le cœur tournant change de couleur au survol au lieu de grossir.
+- The New rule dialog uses the shared fields, and list fields now have the same clearly visible edge as text fields.
+  fr: La fenêtre Nouvelle règle utilise les champs partagés, et les champs de liste ont maintenant le même contour bien visible que les champs texte.
 - Accordion and Chip: collapsible sections that open one at a time or several, and tags you switch on or remove (Delete removes a focused tag).
   fr: Accordéon et puces : des sections repliables qui s’ouvrent une à la fois ou plusieurs, et des étiquettes à activer ou à retirer (Suppr retire l’étiquette sélectionnée).
 - Accessibility: toasts and the undo bar are read once, without their buttons, and stay on screen while you tab between Undo and Close.
