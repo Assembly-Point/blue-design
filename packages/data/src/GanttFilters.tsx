@@ -43,7 +43,7 @@ const TONE_LABEL = {
 const toneDot = { all: '', acc: 'bg-acc', ok: 'bg-ok', warn: 'bg-warn', bad: 'bg-bad' } as const;
 
 const iconButton =
-  'flex shrink-0 items-center rounded-blue-design border border-line p-1.5 text-muted hover:text-fg';
+  'flex shrink-0 items-center rounded-blue-design border border-line p-1.5 text-mute hover:text-fg';
 
 export function GanttFilters({ query, onQuery, sort, onSort, tone, onTone }: GanttFiltersProps) {
   const t = useDataT();
@@ -51,7 +51,7 @@ export function GanttFilters({ query, onQuery, sort, onSort, tone, onTone }: Gan
   const toneName = t(TONE_LABEL[tone]);
   return (
     <div className="flex items-center gap-1">
-      <Search className="size-4 shrink-0 text-muted" aria-hidden="true" />
+      <Search className="size-4 shrink-0 text-mute" aria-hidden="true" />
       <input
         type="search"
         aria-label={t('Data.Gantt.Filter.Search')}

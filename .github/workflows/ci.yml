@@ -26,3 +26,6 @@ jobs:
       - run: node scripts/check.mjs
       - run: npm run typecheck
       - run: npm run coverage
+      # Bundle budget: build the site, then fail if first-load or total JS grew past scripts/bundle-budget.json.
+      - run: node scripts/build.mjs
+      - run: node scripts/check-bundle.mjs

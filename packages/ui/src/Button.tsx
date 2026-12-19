@@ -44,7 +44,8 @@ const variants: Record<ButtonVariant, string> = {
   secondary:
     'bg-bg text-fg border-line hover:border-acc hover:text-acc hover:bg-acc/10 active:bg-acc/20',
   ghost: 'bg-transparent text-fg border-transparent hover:bg-fg/10 active:bg-fg/20',
-  danger: 'bg-bad text-white border-transparent hover:bg-bad/90 active:bg-bad/80',
+  danger:
+    'bg-bad-solid text-on-bad border-transparent hover:bg-bad-solid/90 active:bg-bad-solid/80',
 };
 
 export function Button({
@@ -102,7 +103,7 @@ export function Button({
         hasLabel ? 'justify-start text-left' : 'justify-center',
         'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
         // pointer-events-none: a disabled button gets no hover, press or ripple, so it never looks clickable.
-        'disabled:pointer-events-none disabled:opacity-50',
+        'disabled:pointer-events-none disabled:opacity-(--ap-disabled-opacity)',
         pearl
           ? 'blue-design-pearl border-[color:var(--ap-pearl-edge)] active:brightness-90'
           : variants[variant],

@@ -58,6 +58,10 @@ const SKIN_KEY: Record<Skin, MessageKey> = {
   violet: 'Tokens.Theme.Skin.Violet.Label',
   rose: 'Tokens.Theme.Skin.Rose.Label',
   foret: 'Tokens.Theme.Skin.Foret.Label',
+  folding: 'Tokens.Theme.Skin.Folding.Label',
+  storage: 'Tokens.Theme.Skin.Storage.Label',
+  bluelist: 'Tokens.Theme.Skin.BlueList.Label',
+  hexalt: 'Tokens.Theme.Skin.Hexalt.Label',
 };
 const MODE_KEY: Record<Mode, MessageKey> = {
   light: 'Tokens.Theme.Mode.Light.Label',

@@ -54,7 +54,7 @@ export function ShareCardDemo() {
         <summary className="cursor-pointer text-sm text-mute">
           {t('Demo.Showcase.LinkPreview.Tags.Label')}
         </summary>
-        <pre className="mt-2 max-h-48 overflow-auto rounded-blue-design bg-surface p-3 text-xs whitespace-pre-wrap break-all">
+        <pre className="mt-2 max-h-48 overflow-auto rounded-blue-design bg-panel p-3 text-xs whitespace-pre-wrap break-all">
           {tags}
         </pre>
       </details>
@@ -68,7 +68,7 @@ export function ScrollbarDemo() {
     <div className="flex w-full flex-col gap-2">
       <p className="m-0 text-sm text-mute">{t('Demo.Showcase.Scrollbars.Description')}</p>
       <Ds name="Scrollbars">
-        <ul className="m-0 max-h-56 w-full list-none overflow-auto rounded-blue-design bg-surface p-3">
+        <ul className="m-0 max-h-56 w-full list-none overflow-auto rounded-blue-design bg-panel p-3">
           {Array.from({ length: 40 }, (_, i) => (
             <li
               // biome-ignore lint/suspicious/noArrayIndexKey: fixed demo list
@@ -174,7 +174,7 @@ export function UndoDemo() {
         <div
           key={name}
           role="status"
-          className="flex items-center justify-between gap-3 rounded-blue-design bg-surface p-3 text-sm"
+          className="flex items-center justify-between gap-3 rounded-blue-design bg-panel p-3 text-sm"
         >
           <span>{t('Demo.Showcase.Undo.Deleted.Status', { name: crate(name) })}</span>
           <Button

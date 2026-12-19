@@ -29,12 +29,14 @@ Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps w
 ## Completed
 
 - Iteration 1 (2026-12-19): PR 231 (menu focus, Switch onClick, Button ref, snackbar alert, facet targets); PR 233 (check-theme-classes + 47 dead classes, token motion timing, `--ap-disabled-opacity`); this file and the report.
+- Iteration 2 (2026-12-19): PR 238 SegmentedControl (C2); PR 240 shell tabs, overflow menu and More sheet focus (A3, A4); PR 247 charts mark the running period (C1); PR 248 bundle budget in CI (P1); PR 252 script motion follows the in-app setting (M1). A parallel session landed A1 (PR 249, field edge 3:1), reduced-motion loops (235), Dropdown typeahead (237).
 
 ## Baseline (measured, see .overnight/BASELINE.json for the 2026-12-18 numbers)
 
 - `npm run check`: 283 test files, 1779 tests (2026-12-18). Build: JS 8.29 MB raw, 2.36 MB gzip (estimate), 217 HTML files.
 - New since: dead theme classes 47 -> 0 (check enforces 0).
-- Not measured yet: per-route initial JS, axe moderate/minor counts, visual-regression rate.
+- Bundle (2026-12-19, b182955, gzip -9 per file): first-load JS 635 KB, first-load CSS 32 KB, all JS 2367 KB. Budgets in scripts/bundle-budget.json (+5%), enforced in CI.
+- Not measured yet: axe moderate/minor counts, visual-regression rate.
 
 ## Architectural decisions
 
@@ -47,10 +49,15 @@ Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps w
 
 - None from this swarm. Pre-existing open items stay in handoffs/OPEN.md.
 
+## Lessons
+
+- Scripts run on Windows runners: use `fileURLToPath` (not `URL.pathname`) and compare paths with `/` (`relative().split('\\').join('/')`). Both broke check-theme-classes in CI only.
+- Two sessions ran this swarm on the same repo. Check open PRs (`gh api repos/Assembly-Point/apds/pulls`) before picking a backlog item.
+
 ## Next tasks (top of the backlog in the report)
 
-1. A1 control border contrast token (WCAG 1.4.11), with screenshots in every skin.
-2. A3/A4 shell Nav: tab focus with arrows, Home/End, aria-controls; phone More sheet focus trap and Escape.
-3. C1 incomplete-period marking (`partialFrom`) in XYChart and BarChart.
-4. C2 SegmentedControl in packages/ui (dashboard period pickers).
-5. P1 bundle-size budget script in CI.
+1. P3 split the site entry (one 635 KB gzip chunk) by route, then lower the budget.
+2. P2 VvdIcon 192 KB JSON out of the ui barrel.
+3. V1 skins reach controls (border width, shadow tokens), with screenshots in two skins.
+4. X1 system-client imports from worker: move the schema to core.
+5. C4 heatmap ramps with log scale and a legend (dashboard parity).
