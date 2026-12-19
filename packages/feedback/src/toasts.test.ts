@@ -14,6 +14,15 @@ describe('toast store', () => {
     expect(s.getState()).toHaveLength(0);
   });
 
+  it('undo toast stays at least 10 s by default', () => {
+    const s = createToastStore();
+    s.undoable({ title: 'Deleted', onUndo: vi.fn() });
+    vi.advanceTimersByTime(9999);
+    expect(s.getState()).toHaveLength(1);
+    vi.advanceTimersByTime(2);
+    expect(s.getState()).toHaveLength(0);
+  });
+
   it('ms 0 stays until dismissed', () => {
     const s = createToastStore();
     const id = s.show({ title: 'Sticky', ms: 0 });

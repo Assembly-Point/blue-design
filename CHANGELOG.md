@@ -1,5 +1,13 @@
 # Changelog
 
+- Builder: the keyboard shortcuts dialog closes with Escape, keeps Tab inside it and returns focus to the button that opened it. Undo messages stay on screen for 10 seconds instead of 6.
+  fr: Constructeur : la fenêtre des raccourcis clavier se ferme avec Échap, garde la touche Tab à l’intérieur et rend le focus au bouton qui l’a ouverte. Les messages d’annulation restent affichés 10 secondes au lieu de 6.
+- New file picker field (FileInput): a themed button with the chosen file names, a label and an error line, built on the native file input so the keyboard and screen readers work. Toast announcements no longer repeat when older toasts change.
+  fr: Nouveau champ de sélection de fichiers (FileInput) : un bouton thématisé avec les noms des fichiers choisis, une étiquette et une ligne d’erreur, construit sur le champ de fichier natif pour que le clavier et les lecteurs d’écran fonctionnent. Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
+- Components: new range slider with two thumbs for picking a band (prices, dates, sizes), and a file field that lists the chosen files with a remove button each and says which ones were refused for their type, size or count.
+  fr: Composants : nouveau curseur à deux poignées pour choisir une plage (prix, dates, tailles), et un champ de fichiers qui liste les fichiers choisis, chacun avec un bouton pour le retirer, et indique ceux refusés à cause de leur type, de leur taille ou de leur nombre.
+- Accessibility: while a sheet, the command palette, the shortcut list or the economy panel is open, screen readers no longer wander into the page behind it.
+  fr: Accessibilité : quand une feuille, la palette de commandes, la liste des raccourcis ou le panneau d’économie est ouvert, les lecteurs d’écran ne se promènent plus dans la page derrière.
 - Sliders and checkboxes show hover and press colours; the slider thumb never changes size, and the colour fades only when reduced motion is off.
   fr: Les curseurs et les cases à cocher affichent des couleurs au survol et à l’appui ; la poignée du curseur ne change jamais de taille, et la couleur ne s’estompe que si le mouvement réduit n’est pas activé.
 - Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).

@@ -116,6 +116,8 @@ export function ToastHost({
     // biome-ignore lint/a11y/noStaticElementInteractions: hover and focus only pause the timers
     <div
       aria-live="polite"
+      aria-atomic="false"
+      aria-relevant="additions"
       onPointerEnter={() => hold(true)}
       onPointerLeave={() => hold(false)}
       onFocus={() => hold(true)}

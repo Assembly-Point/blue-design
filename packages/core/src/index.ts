@@ -9,6 +9,7 @@
  * Re-exports only, so importing it has no side effects.
  */
 export * from './api';
+export * from './inert';
 export { createItemSync } from './items';
 export * from './schemas';
 export * from './spec';
