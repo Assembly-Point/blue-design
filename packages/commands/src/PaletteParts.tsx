@@ -114,7 +114,15 @@ export function ResultList({
               }}
             >
               {r.item.icon && <r.item.icon size={16} aria-hidden style={{ flex: 'none' }} />}
-              <span style={{ flex: 1, minWidth: 0 }}>
+              <span
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  padding: '4px 0',
+                  whiteSpace: 'normal',
+                  overflowWrap: 'anywhere',
+                }}
+              >
                 <Highlighted text={r.item.label} indices={r.indices} />
                 {r.item.hint && (
                   <span style={{ color: T.mute, marginLeft: 8, fontSize: 12 }}>{r.item.hint}</span>
@@ -221,6 +229,8 @@ export function SearchField({ pal, p, lang }: { pal: PaletteState; p: PalettePro
         value={pal.raw}
         onChange={(e) => pal.setRaw(e.target.value)}
         onKeyDown={pal.onKeyDown}
+        // Always focused while the palette is open: the caret says so, and a box inside the bar looks broken.
+        className="blue-design-bare"
         style={{
           ...font,
           flex: 1,

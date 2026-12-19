@@ -117,7 +117,8 @@ export function ChessBoard({ fen, lastMove, flipped = false, label, className }:
       aria-label={label ?? t('Ui.Chess.Board.Label')}
       onKeyDown={onKeyDown}
       className={cn(
-        'grid aspect-square w-full max-w-[36rem] grid-rows-[repeat(8,minmax(0,1fr))] overflow-hidden rounded-blue-design-sm border-[length:var(--ap-border-width)] border-[color:var(--ap-border-strong)]',
+        // The board is the size container: pieces scale with it, not with the window (small boards cropped them).
+        'grid aspect-square w-full max-w-[36rem] [container-type:inline-size] grid-rows-[repeat(8,minmax(0,1fr))] overflow-hidden rounded-blue-design-sm border-[length:var(--ap-border-width)] border-[color:var(--ap-border-strong)]',
         className,
       )}
     >
@@ -157,7 +158,7 @@ export function ChessBoard({ fen, lastMove, flipped = false, label, className }:
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'select-none text-[clamp(1.75rem,7vw,2.75rem)] leading-none',
+                      'select-none text-[length:9.5cqi] leading-none',
                       piece.color === 'w'
                         ? 'text-[var(--ap-board-piece-white)] [text-shadow:0_0_1px_var(--ap-board-piece-black),0_0_3px_var(--ap-board-piece-black)]'
                         : 'text-[var(--ap-board-piece-black)] [text-shadow:0_0_1px_var(--ap-board-piece-white),0_0_3px_var(--ap-board-piece-white)]',

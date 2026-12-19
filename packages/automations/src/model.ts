@@ -57,6 +57,8 @@ export const RuleSchema = z.object({
 
 export const RulesSchema = z.array(RuleSchema).max(100);
 
+export const LastRunsSchema = z.record(z.string(), z.number());
+
 export const LogEntrySchema = z.object({
   id: z.string(),
   ruleId: z.string(),

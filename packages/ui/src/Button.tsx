@@ -84,7 +84,7 @@ export function Button({
       }}
       className={cn(
         // whitespace-nowrap: a label takes more width before it ever takes a second line.
-        'relative inline-flex items-center gap-2 rounded-blue-design-sm border px-3 py-1.5 text-sm font-medium whitespace-nowrap',
+        'relative inline-flex items-center gap-2 rounded-blue-design-sm border text-sm font-medium whitespace-nowrap',
         // Icon and label start at the left edge: when the label changes (Send, then Sending) or the
         // width is locked to the longest label, the icon stays put. Icon-only buttons stay centred.
         hasLabel ? 'justify-start text-left' : 'justify-center',
@@ -92,10 +92,11 @@ export function Button({
         // pointer-events-none: a disabled button gets no hover, press or ripple, so it never looks clickable.
         'disabled:pointer-events-none disabled:opacity-50',
         pearl
-          ? 'blue-design-pearl border-white/70 hover:border-white active:brightness-90'
+          ? 'blue-design-pearl border-[color:var(--ap-pearl-edge)] active:brightness-90'
           : variants[variant],
-        // Icon-only: a square target like shadcn's, not a squashed rectangle.
-        !children && 'size-9 p-0',
+        // Icon-only: a square target like shadcn's. The text padding must not be there at all: cn() keeps both
+        // classes, px-3 wins over p-0 and squeezes a 16 px icon down to 10 px.
+        children ? 'px-3 py-1.5' : 'size-9 p-0 [&>svg]:shrink-0',
         className,
       )}
       {...rest}

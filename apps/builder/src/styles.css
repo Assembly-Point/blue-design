@@ -216,7 +216,7 @@ select {
 }
 .ab-items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
   gap: 6px;
   padding-bottom: 6px;
 }
@@ -230,6 +230,9 @@ select {
   background: var(--ap-bg, #0d1117);
   cursor: grab;
   text-align: left;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .ab-item:hover {
   border-color: var(--ap-acc, #2f81f7);

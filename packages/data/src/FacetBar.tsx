@@ -27,8 +27,11 @@ export function FacetBar<T>({ table }: { table: DataTableState<T> }) {
   return (
     <div className="flex flex-wrap items-center gap-2 pb-2">
       {facets.map((c) => (
-        <label key={c.id} className="flex min-w-0 items-center gap-1 text-xs text-mute">
-          <span className="sr-only sm:not-sr-only whitespace-nowrap">{c.header}</span>
+        <label
+          key={c.id}
+          className="flex min-w-0 flex-col gap-0.5 text-xs text-mute sm:flex-row sm:items-center sm:gap-1"
+        >
+          <span className="whitespace-nowrap">{c.header}</span>
           <select
             value={table.filters[c.id] ?? ''}
             onChange={(e) => table.setFilter(c.id, e.currentTarget.value)}

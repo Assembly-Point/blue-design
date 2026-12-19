@@ -40,7 +40,6 @@ export const ROUTES = {
     'section/office',
     'section/play',
     'section/components',
-    'section/screens',
     'section/docs',
     'section/project',
     'section/settings',

@@ -70,9 +70,9 @@ const LABEL: Record<string, string> = {
   Escape: 'Esc',
   Backspace: '⌫',
   Tab: '⇥',
-  CapsLock: 'Maj',
-  ShiftLeft: 'Maj',
-  ShiftRight: 'Maj',
+  CapsLock: '⇪',
+  ShiftLeft: '⇧',
+  ShiftRight: '⇧',
   Enter: '↵',
   ControlLeft: 'Ctrl',
   ControlRight: 'Ctrl',
@@ -165,7 +165,7 @@ export function KeyboardInput() {
         />
       </div>
       <Stage className="overflow-x-auto">
-        <div className="flex min-w-[34rem] flex-col gap-1.5">
+        <div className="flex min-w-[44rem] flex-col gap-1.5">
           {ROWS.map((row) => (
             <div key={row.join(',')} className="flex gap-1.5">
               {row.map((code) => {
@@ -176,11 +176,19 @@ export function KeyboardInput() {
                     data-code={code}
                     data-held={on ? 'true' : undefined}
                     style={{ flex: WIDTH[code] ?? 1 }}
-                    className={`flex h-9 min-w-0 items-center justify-center rounded-blue-design-sm border border-line px-1 text-xs font-semibold transition-colors ${
+                    className={`flex h-9 min-w-0 items-center justify-center rounded-blue-design-sm border border-line text-xs font-semibold transition-colors ${
                       on ? 'bg-acc-solid text-acc-fg' : 'bg-panel'
                     }`}
                   >
-                    <span className="truncate">{labelOf(code, t('Inputs.Keyboard.Space'))}</span>
+                    <span
+                      className={
+                        /^(Home|End|Page|Insert|Delete|Context)/.test(code)
+                          ? 'text-[0.65rem]'
+                          : undefined
+                      }
+                    >
+                      {labelOf(code, t('Inputs.Keyboard.Space'))}
+                    </span>
                   </div>
                 );
               })}

@@ -59,7 +59,7 @@ export function createSaveManager(opts: SaveManagerOptions): SaveManager {
   let dropped = 0;
   let seq = 0;
   const initial: SaveTargets = {};
-  for (const t of opts.targets) initial[t.kind] = { state: 'saved' };
+  for (const t of opts.targets) initial[t.kind] = { state: 'idle' };
   const store = createStore<SaveState>(() => ({ browser: 'saved', targets: initial, history: [] }));
   const patch = (kind: TargetKind, status: SaveTargets[TargetKind]) =>
     store.setState((s) => ({ targets: { ...s.targets, [kind]: status } }));

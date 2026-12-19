@@ -210,7 +210,9 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
                     trigger={id === 'data' ? 'data' : 'schedule'}
                     action={id === 'command' ? 'command' : 'notify'}
                   />
-                  <span className="break-words text-sm font-medium">{templateTitle(id, lang)}</span>
+                  <span className="max-w-full whitespace-normal break-words text-sm font-medium">
+                    {templateTitle(id, lang)}
+                  </span>
                 </button>
               ))}
             </div>
@@ -339,7 +341,7 @@ export function RulesPage({ lang }: { lang: AutoLang }) {
             >
               {t('Automations.Rule.Cancel', lang)}
             </Button>
-            <Button icon={<Check size={14} aria-hidden />} onClick={create}>
+            <Button variant="primary" icon={<Check size={14} aria-hidden />} onClick={create}>
               {t('Automations.Rule.Save', lang)}
             </Button>
           </>

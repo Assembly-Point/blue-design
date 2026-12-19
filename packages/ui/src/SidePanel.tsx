@@ -144,6 +144,16 @@ export function SidePanel({
   // biome-ignore lint/correctness/useExhaustiveDependencies: the page change is the trigger
   useEffect(() => setPicked(undefined), [current]);
 
+  // The current page can sit below the fold of a long menu: bring its row into view.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the page or the open section changes
+  useEffect(() => {
+    if (!navId) return;
+    document
+      .getElementById(navId)
+      ?.querySelector('[aria-current="page"]')
+      ?.scrollIntoView?.({ block: 'nearest' });
+  }, [current, picked, navId]);
+
   const setOrder = (parent: string, ids: string[]) =>
     patch((s) => ({ order: { ...s.order, [parent]: ids } }));
   const toggleHidden = (nid: string) =>

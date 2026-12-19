@@ -15,8 +15,8 @@
   --ap-accent-solid: light-dark(#0b6b4c, #0e7a57);
   --ap-accent-text: #ffffff;
   --ap-accent-soft: light-dark(#dcf3ea, #12342a);
-  --ap-board-light: light-dark(#dfe5ec, #3a4454);
-  --ap-board-dark: light-dark(#7d8a9c, #222b38);
+  --ap-board-light: light-dark(#dfe5ec, #8592a6);
+  --ap-board-dark: light-dark(#7d8a9c, #505d72);
   --ap-board-piece-white: light-dark(#ffffff, #f4f7fb);
   --ap-board-piece-black: light-dark(#14181f, #0a0d12);
   /* Shared progress page (ShareList): a note's paper, ink and yellow, the same in every skin */

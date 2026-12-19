@@ -196,8 +196,8 @@ function SiteLayout() {
           <BrandMark />
           <span className="max-[380px]:sr-only">{navText(lang, 'Nav.Brand.Label')}</span>
         </span>
-        {/* The right edge is kept free for the floating build pill; language and economy sit in the drawer. */}
-        <span className="ml-auto flex items-center gap-1 pr-[4.5rem]">
+        {/* Language, economy and the build pill sit in the drawer. */}
+        <span className="ml-auto flex items-center gap-1">
           <Button
             variant="ghost"
             icon={<Search className="size-4" />}
@@ -223,7 +223,8 @@ function SiteLayout() {
       <SiteMenu tree={tree} current={path} open={open} navRef={drawer} />
       {/* The footer sits in the column flow, so the page always scrolls above it whatever its height. */}
       <div inert={open || undefined} className="flex min-w-0 flex-1 flex-col">
-        <main className="min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-6 md:pt-10 md:pb-10">
+        {/* relative: hidden labels (sr-only is absolute) stay inside the scroller, or a wide table widens the phone page. */}
+        <main className="relative min-h-0 flex-1 overflow-auto px-[clamp(20px,5vw,72px)] pt-[calc(var(--ap-bar)+1rem)] pb-6 md:pt-10 md:pb-10">
           <div className="mx-auto max-w-[72rem]">
             <SiteCrumbs tree={tree} path={path} />
             <Outlet />
