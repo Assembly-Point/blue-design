@@ -17,6 +17,17 @@ interface Props {
   lang?: Lang;
 }
 
+/** One line per toast, keyed by id, so a new toast is announced alone and a removal is silent. */
+function Announce({ role, items }: { role: 'status' | 'alert'; items: Toast[] }) {
+  return (
+    <div role={role} aria-atomic="false" aria-relevant="additions" className="sr-only">
+      {items.map((t) => (
+        <p key={t.id}>{t.body ? `${t.title}. ${t.body}` : t.title}</p>
+      ))}
+    </div>
+  );
+}
+
 function Dismiss({ store, t, lang }: { store: ToastStore; t: Toast; lang: Lang }) {
   return (
     <Btn
@@ -115,22 +126,25 @@ export function ToastHost({
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: hover and focus only pause the timers
     <div
-      aria-live="polite"
-      aria-atomic="false"
-      aria-relevant="additions"
       onPointerEnter={() => hold(true)}
       onPointerLeave={() => hold(false)}
       onFocus={() => hold(true)}
-      onBlur={() => hold(false)}
+      onBlur={(e) => {
+        // Moving focus from one toast button to another is not leaving: keep the timers paused.
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) hold(false);
+      }}
       style={variant === 'toast' && top ? { top } : undefined}
       className={cx('pointer-events-none fixed z-[60] flex flex-col gap-2', place)}
     >
       <style>{css}</style>
+      {/* Screen readers hear the text only, once per toast, from regions that are always mounted:
+          the visible toasts hold buttons (Undo, Close), which must not be read as part of the message. */}
+      <Announce role="status" items={all.filter((t) => t.level !== 'error')} />
+      <Announce role="alert" items={all.filter((t) => t.level === 'error')} />
       {list.map((t) =>
         variant === 'rail' ? (
           <div
             key={t.id}
-            role={t.level === 'error' ? 'alert' : 'status'}
             className={cx(
               surface,
               'pointer-events-auto flex items-center gap-3 border-x-0 border-t-0 px-4 py-2',
@@ -151,7 +165,6 @@ export function ToastHost({
         ) : variant === 'snackbar' ? (
           <div
             key={t.id}
-            role={t.level === 'error' ? 'alert' : 'status'}
             className="pointer-events-auto relative flex w-full max-w-md items-center gap-3 overflow-hidden rounded-lg bg-[var(--ap-inverse)] py-2 pr-2 pl-4 text-[var(--ap-on-inverse)] shadow-lg"
           >
             <p className="min-w-0 flex-1 text-sm">
@@ -164,7 +177,6 @@ export function ToastHost({
         ) : (
           <div
             key={t.id}
-            role={t.level === 'error' ? 'alert' : 'status'}
             className={cx(
               surface,
               'blue-design-toast pointer-events-auto relative flex min-w-64 w-full items-start gap-3 overflow-hidden rounded-lg p-3 shadow-lg sm:w-80 sm:max-w-[92vw]',

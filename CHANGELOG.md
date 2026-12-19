@@ -1,5 +1,7 @@
 # Changelog
 
+- Accessibility: toasts and the undo bar are read once, without their buttons, and stay on screen while you tab between Undo and Close.
+  fr: Accessibilité : les notifications et la barre Annuler sont lues une seule fois, sans leurs boutons, et restent affichées pendant que vous passez d’Annuler à Fermer avec Tab.
 - Toast announcements no longer repeat when older toasts change.
   fr: Les annonces des notifications ne se répètent plus quand d’anciennes notifications changent.
 - Builder: the keyboard shortcuts dialog closes with Escape, keeps Tab inside it and returns focus to the button that opened it. Undo messages stay on screen for 10 seconds instead of 6.
