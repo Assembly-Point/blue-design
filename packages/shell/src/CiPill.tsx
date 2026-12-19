@@ -90,7 +90,7 @@ export function CiPill({ fetcher, everyMs }: { fetcher: CiFetcher; everyMs?: num
     ) : run.status === 'queued' ? (
       <CircleDashed size={14} />
     ) : (
-      <Loader2 size={14} className="animate-spin" />
+      <Loader2 size={14} className="motion-safe:animate-spin" />
     );
   return (
     <span
