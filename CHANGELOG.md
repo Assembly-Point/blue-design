@@ -1,5 +1,7 @@
 # Changelog
 
+- Data table filters use the shared list field, so they match every other form and keep a large tap target on phones.
+  fr: Les filtres des tableaux utilisent le champ de liste partagé : ils ressemblent aux autres formulaires et gardent une grande zone tactile sur téléphone.
 - The New rule dialog uses the shared fields, and list fields now have the same clearly visible edge as text fields.
   fr: La fenêtre Nouvelle règle utilise les champs partagés, et les champs de liste ont maintenant le même contour bien visible que les champs texte.
 - Accordion and Chip: collapsible sections that open one at a time or several, and tags you switch on or remove (Delete removes a focused tag).
