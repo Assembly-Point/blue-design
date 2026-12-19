@@ -1,5 +1,7 @@
 # Changelog
 
+- Forms: new file input, for picking a file with a type filter (files of the wrong type are refused, not silently kept) and an error line. Radio group, select, slider and textarea now have tests and are documented with the other form controls.
+  fr: Formulaires : nouveau champ de fichier, pour choisir un fichier avec un filtre de types (les fichiers du mauvais type sont refusés, pas gardés en silence) et une ligne d’erreur. Les groupes de boutons radio, les listes, les curseurs et les zones de texte ont maintenant des tests et sont documentés avec les autres commandes de formulaire.
 - Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
   fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
 - Quiet controls (breadcrumbs, wizard steps, footer links) now show a hover tint and a stronger pressed tint, and the colours of the builder, spinners, pearl effects and sign-in screen come from named tokens.

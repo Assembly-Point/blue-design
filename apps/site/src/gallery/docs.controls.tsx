@@ -12,6 +12,7 @@ import {
   ColorPicker,
   Combobox,
   Dropdown,
+  FileInput,
   Input,
   Popover,
   RadioGroup,
@@ -285,6 +286,22 @@ function SliderDemo() {
         onChange={setMin}
         format={(v) => `${v} min`}
       />
+    </div>
+  );
+}
+
+function FileInputDemo() {
+  const x = useTx();
+  const [names, setNames] = useState<string[]>([]);
+  return (
+    <div className="max-w-sm">
+      <FileInput
+        label={x('Photo de la récolte', 'Harvest photo')}
+        accept="image/*"
+        onChange={(files) => setNames(files.map((f) => f.name))}
+        onReject={() => setNames([])}
+      />
+      {names.length > 0 && <p className="mt-2 text-sm text-mute">{names.join(', ')}</p>}
     </div>
   );
 }
@@ -613,6 +630,33 @@ export const CONTROL_DOCS = [
       en: 'How long an irrigation runs, from 5 to 90 minutes.',
     },
     Demo: SliderDemo,
+  }),
+  doc({
+    name: 'FileInput',
+    group: 'ui',
+    what: {
+      fr: 'Un champ pour choisir un fichier, avec filtre de types et message d’erreur.',
+      en: 'A field to pick a file, with a type filter and an error line.',
+    },
+    use: {
+      fr: 'Pour envoyer une image ou un document. Pour glisser-déposer des fichiers sur une zone, utilisez la zone de dépôt.',
+      en: 'For sending an image or a document. To drag and drop files onto an area, use the drop zone.',
+    },
+    props: [
+      ['label', 'string'],
+      ['accept', 'string | string[]'],
+      ['multiple', 'boolean', 'false'],
+      ['error', 'string'],
+      ['onChange', '(files: File[]) => void'],
+      ['onReject', '(files: File[]) => void'],
+    ],
+    states: ['disabled', 'error'],
+    app: '/app/operations',
+    where: {
+      fr: 'La photo d’une récolte, en image seulement.',
+      en: 'A photo of a harvest, images only.',
+    },
+    Demo: FileInputDemo,
   }),
   doc({
     name: 'ColorPicker',
