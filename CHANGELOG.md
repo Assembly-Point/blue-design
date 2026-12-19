@@ -1,5 +1,7 @@
 # Changelog
 
+- Every button, menu row, list row, tab and tile now shows a press colour when you tap or click it, including on phones where hover never shows. Nothing moves or grows.
+  fr: Chaque bouton, ligne de menu, ligne de liste, onglet et tuile change maintenant de couleur quand vous le touchez ou cliquez dessus, aussi sur téléphone, où le survol n’existe pas. Rien ne bouge ni ne grossit.
 - The New rule dialog uses the shared fields, and list fields now have the same clearly visible edge as text fields.
   fr: La fenêtre Nouvelle règle utilise les champs partagés, et les champs de liste ont maintenant le même contour bien visible que les champs texte.
 - Accordion and Chip: collapsible sections that open one at a time or several, and tags you switch on or remove (Delete removes a focused tag).

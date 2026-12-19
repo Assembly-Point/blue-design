@@ -44,7 +44,7 @@ const statusKey: Record<
 };
 
 const buttonClass =
-  'inline-flex cursor-pointer items-center gap-1 rounded-blue-design-sm border border-line px-3 py-1.5 text-sm text-fg transition-colors hover:border-acc hover:text-acc focus-visible:outline-2 focus-visible:outline-acc';
+  'inline-flex cursor-pointer items-center gap-1 rounded-blue-design-sm border border-line px-3 py-1.5 text-sm text-fg transition-colors hover:border-acc hover:text-acc active:bg-acc/10 focus-visible:outline-2 focus-visible:outline-acc';
 
 /**
  * Every label sits in the same grid cell; only the active one is visible. The cell is as wide as

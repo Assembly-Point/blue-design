@@ -100,7 +100,7 @@ export function Hierarchy({
               type="button"
               onClick={() => setQuery('')}
               aria-label={t('Data.Hierarchy.Clear.Label')}
-              className="grid size-6 cursor-pointer place-items-center rounded-blue-design-sm border-0 bg-transparent text-mute hover:text-acc"
+              className="grid size-6 cursor-pointer place-items-center rounded-blue-design-sm border-0 bg-transparent text-mute hover:text-acc hover:bg-ap-hover active:bg-ap-press"
             >
               <X aria-hidden size={14} />
             </button>
@@ -135,7 +135,9 @@ export function Hierarchy({
               onClick={() => onSelect(row.id)}
               className={cx(
                 'relative flex w-full cursor-pointer items-center gap-2.5 rounded-blue-design-sm border-0 px-2 py-1.5 text-left text-sm transition-colors',
-                selected ? 'bg-acc/15 text-fg' : 'bg-transparent text-fg hover:bg-fg/5',
+                selected
+                  ? 'bg-acc/15 text-fg'
+                  : 'bg-transparent text-fg hover:bg-fg/5 active:bg-fg/10',
               )}
             >
               {selected && (
