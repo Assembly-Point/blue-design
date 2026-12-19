@@ -575,6 +575,9 @@
   fr: La page Comparaisons permet maintenant dâ€™activer ou de dÃ©sactiver chaque systÃ¨me de design (shadcn/ui, MUI, Chakra UI, Ant Design), pour tous les voir ou seulement ceux que vous choisissez.
 - The footer now shows the progress of the build that is running (queued, running with a time left, done or failed), and a notice appears when a newer version of the site is live.
   fr: Le pied du panneau affiche maintenant lâ€™avancement de la compilation en cours (en file, en cours avec le temps restant, terminÃ© ou Ã©chec), et un avis apparaÃ®t quand une version plus rÃ©cente du site est en ligne.
+  fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des données affiche un reçu de ce qui a été effacé, l'écran de démarrage n'apparaît qu'à froid, chaque page a son propre texte de carte de partage, et le blogue peut s'écrire en markdown.
+- The footer now shows the progress of the build that is running (queued, running with a time left, done or failed), and a notice appears when a newer version of the site is live.
+  fr: Le pied du panneau affiche maintenant l’avancement de la compilation en cours (en file, en cours avec le temps restant, terminé ou échec), et un avis apparaît quand une version plus récente du site est en ligne.
 - The side panel's Wiki entry now unfolds into the list of wiki pages, and on a selected folder the arrow sits inside the highlighted row.
   fr: Lâ€™entrÃ©e Wiki du panneau latÃ©ral se dÃ©plie maintenant en liste des pages du wiki, et sur un dossier sÃ©lectionnÃ© la flÃ¨che est dans la ligne en surbrillance.
 
