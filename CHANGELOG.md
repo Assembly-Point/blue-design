@@ -1,5 +1,16 @@
 # Changelog
 
+- Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.
+  fr: Téléphone : les cases à cocher et les boutons radio retrouvent une taille normale; la zone d’appui reste la rangée entière.
+- The loading screen now lists what it is doing (page received, downloading the app with its size, starting the app), and shows the error with Reload and Copy error buttons if the app cannot start.
+  fr: L’écran de chargement indique maintenant ce qu’il fait (page reçue, téléchargement de l’application avec sa taille, démarrage), et affiche l’erreur avec les boutons Recharger et Copier l’erreur si l’application ne démarre pas.
+- The new version notice has a title, says how long ago the version was built, and lists what is new.
+  fr: L’avis de nouvelle version a un titre, indique il y a combien de temps la version a été publiée et liste les nouveautés.
+- Home: the pearl outline demo now draws its ring around the field itself instead of around the label and the field.
+  fr: Accueil : la démo du contour nacré dessine maintenant son anneau autour du champ lui-même, et non autour de l’étiquette et du champ.
+- Phone: the footer is shorter and floats over the page without taking space, and a drag that starts on it scrolls the page.
+  fr: Téléphone : le pied de page est plus court, flotte au-dessus de la page sans prendre de place, et un glissement qui commence dessus fait défiler la page.
+
 - The New rule dialog uses the shared fields, and list fields now have the same clearly visible edge as text fields.
   fr: La fenêtre Nouvelle règle utilise les champs partagés, et les champs de liste ont maintenant le même contour bien visible que les champs texte.
 - Accordion and Chip: collapsible sections that open one at a time or several, and tags you switch on or remove (Delete removes a focused tag).
@@ -58,6 +69,8 @@
   fr: Nouveaux composants tirés de Blue List : DayPlanner (une horloge où l’on glisse, étire et planifie sa journée) et PriorityTriangle (impact, urgence, facilité).
 - New StopTimeline (play, reverse and named stops for a 3D view) and VerdictPanel (a list of problems you can select and fix), both from Folding.
   fr: Nouveaux composants tirés de Folding : StopTimeline (lecture, retour et arrêts nommés pour une vue 3D) et VerdictPanel (une liste de problèmes à sélectionner et à corriger).
+- Four new skins match the apps: Folding, Storage, Blue List and Hexalt, in light and dark.
+  fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
 - Link previews: pages no longer carry two copies of their title, description and share tags.
   fr: Aperçus de liens : les pages ne portent plus deux copies de leur titre, de leur description et de leurs balises de partage.
 - Error reports remove secrets (tokens, passwords, emails, long keys) from the message and the stack, and apps can build a ready-to-paste "fix this error" prompt with the last ten clicks.
@@ -92,6 +105,9 @@
 
 - Charts: a period still running (this month, today) is drawn as in progress, with a dotted line, hollow points and a striped band, so a half month no longer looks like a drop.
   fr: Graphiques : une période en cours (ce mois-ci, aujourd’hui) est dessinée comme incomplète, avec une ligne pointillée, des points creux et une bande hachurée, pour qu’un demi-mois n’ait plus l’air d’une chute.
+- Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
+  fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
+
 - Phone: a data table with many filters folds them behind one Filters button, so the rows stay near the top; active filters stay visible as chips.
   fr: Téléphone : une table avec beaucoup de filtres les replie derrière un seul bouton Filtres, pour que les lignes restent près du haut; les filtres actifs restent visibles sous forme de jetons.
 - New segmented control for picking one option among a few (a chart period, a unit); the welcome screen now shows both languages side by side.
