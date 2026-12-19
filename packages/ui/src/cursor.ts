@@ -13,6 +13,7 @@
  * Worth knowing: the mode is read through a getter on every frame, so a spinner can change
  * mode without being re-created. Keep the list of modes in sync with SPINNER_CURSOR.
  */
+import { motionReduced } from './motionPref';
 
 /**
  * How a spinner reacts to a nearby pointer.
@@ -119,7 +120,7 @@ const entries = new Map<HTMLElement, Entry>();
 let pointer: { x: number; y: number } | null = null;
 let raf = 0;
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = motionReduced;
 
 function setRate(e: Entry, rate: number) {
   if (Math.abs(rate - e.appliedRate) < 0.01) return;
