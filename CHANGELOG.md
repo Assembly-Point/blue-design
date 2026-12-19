@@ -1,5 +1,7 @@
 # Changelog
 
+- Data table filters use the shared list field, so they match every other form and keep a large tap target on phones.
+  fr: Les filtres des tableaux utilisent le champ de liste partagé : ils ressemblent aux autres formulaires et gardent une grande zone tactile sur téléphone.
 - Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.
   fr: Téléphone : les cases à cocher et les boutons radio retrouvent une taille normale; la zone d’appui reste la rangée entière.
 - The loading screen now lists what it is doing (page received, downloading the app with its size, starting the app), and shows the error with Reload and Copy error buttons if the app cannot start.
@@ -73,6 +75,10 @@
   fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
 - Link previews: pages no longer carry two copies of their title, description and share tags.
   fr: Aperçus de liens : les pages ne portent plus deux copies de leur titre, de leur description et de leurs balises de partage.
+- Error reports remove secrets (tokens, passwords, emails, long keys) from the message and the stack, and apps can build a ready-to-paste "fix this error" prompt with the last ten clicks.
+  fr: Les rapports d’erreur retirent les secrets (jetons, mots de passe, courriels, longues clés) du message et de la trace, et les applications peuvent construire une consigne « corrige cette erreur » à coller, avec les dix derniers clics.
+- Blue Design has an Assembly Point skin (black space, warm ink, Helvetica, round controls), and the keyboard focus ring width, gap and colour are tokens.
+  fr: Blue Design a une apparence Assembly Point (espace noir, encre chaude, Helvetica, contrôles arrondis), et l’épaisseur, l’écart et la couleur de l’anneau de focus sont des jetons.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Reduce motion in Appearance (or economy mode) now also stops button ripples, list reorder slides, particles and the moving graph layout, not only CSS animations.
