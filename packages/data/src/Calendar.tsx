@@ -348,7 +348,6 @@ export function Calendar({
                   role="gridcell"
                   data-date={iso}
                   tabIndex={iso === activeIso ? 0 : -1}
-                  aria-label={fullDate(iso)}
                   aria-current={iso === today ? 'date' : undefined}
                   onFocus={() => setFocusRing(iso)}
                   onBlur={() => setFocusRing(null)}
@@ -360,6 +359,7 @@ export function Calendar({
                     outside && 'text-mute',
                   )}
                 >
+                  <span className="sr-only">{fullDate(iso)}</span>
                   <span
                     aria-hidden
                     className={cx(

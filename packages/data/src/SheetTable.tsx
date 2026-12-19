@@ -178,6 +178,7 @@ export function SheetTable<T>(props: DataTableProps<T>) {
                           onFocus={() => !on && select(r, ci)}
                           className="block h-full w-full cursor-cell truncate border-0 bg-transparent px-2 text-inherit"
                         >
+                          <span className="sr-only">{c.header}: </span>
                           {cellContent(c, row)}
                         </button>
                       </td>

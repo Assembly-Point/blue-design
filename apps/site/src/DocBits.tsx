@@ -86,7 +86,12 @@ export function CodeBlock({ code, label }: { code: string; label?: string }) {
           {text}
         </Button>
       </figcaption>
-      <pre className="m-0 max-w-full overflow-x-auto p-3.5 text-[0.8125rem] leading-relaxed">
+      {/* A scrolling code block takes focus so a keyboard user can scroll it sideways. */}
+      <pre
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be reachable by keyboard (axe scrollable-region-focusable)
+        tabIndex={0}
+        className="m-0 max-w-full overflow-x-auto p-3.5 text-[0.8125rem] leading-relaxed"
+      >
         <code className="font-mono">{code}</code>
       </pre>
     </figure>

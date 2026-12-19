@@ -163,10 +163,9 @@ function Card({
     onKeyMove(e.key as MoveKey);
   };
   return (
-    // biome-ignore lint/a11y/useAriaPropsSupportedByRole: a card is a list item; aria-selected marks it picked for screen readers
     <li
       data-card-id={item.id}
-      aria-selected={selected}
+      aria-current={selected ? 'true' : undefined}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: a card is an app control, arrow keys move it
       tabIndex={0}
       draggable={draggable}

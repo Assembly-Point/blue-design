@@ -163,17 +163,18 @@ describe('CardGrid open and touch', () => {
     touchScreen(true);
     const onOpen = vi.fn();
     const { container } = setup({ selectable: true, onOpen });
-    const boxes = screen.getAllByRole('button', { name: 'Sélectionner' });
-    fireEvent.click(boxes[0] as HTMLElement);
+    // The pointer box is hidden from assistive tech (the option carries the keyboard), so find it by its marker.
+    const box = container.querySelector('[data-card-id="a"] [data-select-box]');
+    fireEvent.click(box as HTMLElement);
     expect(selectedIds(container)).toEqual(['a']);
     expect(onOpen).not.toHaveBeenCalled();
   });
 
-  it('the Open button on a card opens it without changing the selection', () => {
+  it('the Open shortcut on a card opens it without changing the selection', () => {
     touchScreen(false);
     const onOpen = vi.fn();
     const { container } = setup({ selectable: true, onOpen });
-    const opens = screen.getAllByRole('button', { name: 'Ouvrir' });
+    const opens = container.querySelectorAll('[data-open-box]');
     fireEvent.click(opens[2] as HTMLElement);
     expect(onOpen).toHaveBeenCalledWith(photos[2]);
     expect(selectedIds(container)).toEqual([]);

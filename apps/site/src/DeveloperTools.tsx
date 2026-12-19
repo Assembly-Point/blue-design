@@ -103,7 +103,11 @@ export function DeveloperToolsPage() {
 
       <H2>{t('labs.debug.title')}</H2>
       <div className={PANEL}>
-        <pre className="m-0 max-h-72 overflow-auto whitespace-pre-wrap break-all font-mono text-xs">
+        <pre
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be reachable by keyboard (axe scrollable-region-focusable)
+          tabIndex={0}
+          className="m-0 max-h-72 overflow-auto whitespace-pre-wrap break-all font-mono text-xs"
+        >
           {JSON.stringify(state, null, 2)}
         </pre>
         <div className="mt-3">

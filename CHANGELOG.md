@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- Screen readers get clearer names on the roadmap votes, chess squares, calendar days, zoom and card lists, and the 3D scenes and node editor are no longer nested controls.
+  fr: Les lecteurs d'écran annoncent des noms plus clairs pour les votes de la feuille de route, les cases d'échecs, les jours du calendrier, le zoom et les listes de cartes, et les scènes 3D et l'éditeur de nœuds ne sont plus des contrôles imbriqués.
+
 - Status words and calendar days outside the month are easier to read in light mode, and the builder's own panels follow the page's light or dark theme.
   fr: Les mots d'état et les jours hors du mois du calendrier sont plus lisibles en mode clair, et les panneaux du constructeur suivent le thème clair ou sombre de la page.
 
