@@ -1,5 +1,7 @@
 # Changelog
 
+- The Tests page announces its error to screen readers when the test results cannot load.
+  fr: La page Tests annonce son erreur aux lecteurs d’écran quand les résultats des tests ne peuvent pas être chargés.
 - Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.
   fr: Téléphone : les cases à cocher et les boutons radio retrouvent une taille normale; la zone d’appui reste la rangée entière.
 - The loading screen now lists what it is doing (page received, downloading the app with its size, starting the app), and shows the error with Reload and Copy error buttons if the app cannot start.
