@@ -18,3 +18,4 @@
 - 2026-12-18 claude: before adding a public hook or helper to a package, grep every package for the name (a second useReducedMotion in packages/three failed CI via scripts/check-exports.mjs); run `node scripts/check.mjs` locally, not only biome and tests.
 - 2026-12-19 claude: `cn()` does not resolve Tailwind conflicts: `px-3` plus `p-0` keeps the padding and squeezed every icon-only button icon to 10 px. Put conflicting classes in separate branches.
 - 2026-12-19 claude: worktree with a symlinked node_modules resolves @blue-design/* to the main checkout, so builds use old package CSS; link node_modules/@blue-design/* to the worktree packages instead.
+- 2026-12-19 claude (swarm): Windows runners: scripts must use fileURLToPath, not URL.pathname, and compare paths with forward slashes; check-theme-classes failed CI twice on this.
