@@ -254,9 +254,9 @@ export function Combobox({
         ref={box}
         className={cn(
           'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
-          error ? 'border-bad' : 'border-line',
+          error ? 'border-bad' : 'border-field',
           !error && !disabled && 'hover:border-mute',
-          disabled && 'opacity-50',
+          disabled && 'opacity-(--ap-disabled-opacity)',
         )}
       >
         {icon && <span className="text-mute">{icon}</span>}

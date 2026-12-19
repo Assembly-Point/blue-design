@@ -26,7 +26,7 @@ import {
   restoreVersion,
   saveHistory,
 } from '@blue-design/systems/history';
-import { Button, Select } from '@blue-design/ui';
+import { Button, Input, Select } from '@blue-design/ui';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { GitCompare, RotateCcw, X } from 'lucide-react';
 import { useState } from 'react';
@@ -149,24 +149,18 @@ export function History() {
             ...HISTORY_TYPES.map((k) => ({ value: k, label: t(TYPE_KEYS[k]) })),
           ]}
         />
-        <label className="flex flex-col text-sm">
-          {t('Site.History.Filter.From.Label')}
-          <input
-            type="date"
-            className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-fg"
-            value={search.from ?? ''}
-            onChange={(e) => setSearch({ from: e.target.value || undefined })}
-          />
-        </label>
-        <label className="flex flex-col text-sm">
-          {t('Site.History.Filter.To.Label')}
-          <input
-            type="date"
-            className="rounded-blue-design-sm border border-line bg-panel px-2 py-1 text-fg"
-            value={search.to ?? ''}
-            onChange={(e) => setSearch({ to: e.target.value || undefined })}
-          />
-        </label>
+        <Input
+          type="date"
+          label={t('Site.History.Filter.From.Label')}
+          value={search.from ?? ''}
+          onChange={(e) => setSearch({ from: e.target.value || undefined })}
+        />
+        <Input
+          type="date"
+          label={t('Site.History.Filter.To.Label')}
+          value={search.to ?? ''}
+          onChange={(e) => setSearch({ to: e.target.value || undefined })}
+        />
       </form>
 
       {visible.length === 0 ? (
