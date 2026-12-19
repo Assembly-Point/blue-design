@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fetchBuildSha, isNewBuild, VERSION_URL } from './build-live';
 import { useT } from './catalog';
-import { UpdateStrip } from './Update';
+import { UpdateStrip, useWaitingBuildInfo } from './Update';
 import { canReload } from './unsaved-guard';
 
 /**
@@ -41,11 +41,15 @@ export function NewBuildBanner({
     };
   }, [url, everyMs]);
 
-  if (latest === null || !isNewBuild(baseline, latest) || dismissed === latest) return null;
+  const isNew = latest !== null && isNewBuild(baseline, latest);
+  // The strip says how long ago the new build was made and what is new, so it needs the full file.
+  const details = useWaitingBuildInfo(isNew, url);
+
+  if (latest === null || !isNew || dismissed === latest) return null;
   return (
     <div style={{ position: 'fixed', insetInline: 0, bottom: 0, zIndex: 50 }}>
       <UpdateStrip
-        info={{ version: latest }}
+        info={{ ...details, version: details.version || latest }}
         onReload={() => {
           if (canReload((m) => window.confirm(m), t('Shell.Reload.Unsaved.Confirm')))
             location.reload();

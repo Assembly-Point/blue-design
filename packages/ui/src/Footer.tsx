@@ -154,6 +154,12 @@ export interface FooterProps {
   actions?: ReactNode;
   /** Running jobs: shows a count pill with a progress bar; click opens the list. Hidden when empty. */
   jobs?: FooterJob[];
+  /**
+   * Draws the bar over the page instead of reserving a row for it. The bar itself ignores touches
+   * and the mouse, so a drag that starts on it reaches the page underneath and still scrolls; only
+   * the links, buttons and the open details panel take input.
+   */
+  overlay?: boolean;
   className?: string;
 }
 
@@ -179,7 +185,7 @@ function Chip({
     </>
   );
   const base = cn(
-    'inline-flex items-center gap-1.5 whitespace-nowrap max-sm:min-h-6! max-sm:min-w-0!',
+    'inline-flex items-center gap-1.5 whitespace-nowrap max-sm:min-h-5! max-sm:min-w-0!',
     className,
   );
   if (href) {
@@ -214,6 +220,7 @@ export function Footer({
   links,
   actions,
   jobs,
+  overlay = false,
   className,
 }: FooterProps) {
   const injected = readBuildInfo();
@@ -244,8 +251,12 @@ export function Footer({
   return (
     <footer
       className={cn(
-        // Phones: one short line. Build age, commit and links move into the details panel.
-        'relative flex flex-nowrap items-center gap-x-3 border-t border-[var(--ap-border)] bg-[var(--ap-bg)]/90 px-3 py-0.5 text-[11px] text-[var(--ap-text-muted)] backdrop-blur-md sm:flex-wrap sm:gap-x-5 sm:gap-y-2 sm:px-4 sm:py-3 sm:text-xs',
+        // Phones: one short line, as low as the controls allow. Build age, commit and links move into
+        // the details panel.
+        'relative flex flex-nowrap items-center gap-x-3 border-t border-[var(--ap-border)] bg-[var(--ap-bg)]/90 px-3 py-0 text-[11px] text-[var(--ap-text-muted)] backdrop-blur-md sm:flex-wrap sm:gap-x-5 sm:gap-y-2 sm:px-4 sm:py-3 sm:text-xs',
+        // Overlay: the bar is see-through to touches; only what can be pressed takes them back.
+        overlay &&
+          'pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_[role=region]]:pointer-events-auto',
         className,
       )}
     >
@@ -402,7 +413,7 @@ export function Footer({
           aria-label={open ? t.hide : t.details}
           title={open ? t.hide : t.details}
           onClick={() => setOpen((o) => !o)}
-          className="inline-flex size-6 cursor-pointer max-sm:min-h-0! max-sm:min-w-0! sm:size-8 items-center justify-center rounded-blue-design-sm border-0 bg-transparent text-[var(--ap-text-muted)] hover:bg-[var(--ap-text)]/10 hover:text-[var(--ap-text)]"
+          className="inline-flex size-5 cursor-pointer max-sm:min-h-0! max-sm:min-w-0! sm:size-8 items-center justify-center rounded-blue-design-sm border-0 bg-transparent text-[var(--ap-text-muted)] hover:bg-[var(--ap-text)]/10 hover:text-[var(--ap-text)]"
         >
           <ChevronUp
             size={14}

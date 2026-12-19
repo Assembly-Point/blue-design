@@ -10,8 +10,8 @@ export interface BootSplashOptions {
   background: { dark: string; light: string };
   /** Name colour in each mode. */
   text: { dark: string; light: string };
-  /** Colour of the moving bar. */
-  accent: string;
+  /** Colour of the step icons and the Reload button; one colour, or one per mode. */
+  accent: string | { dark: string; light: string };
   /** Line shown after slowAfterMs. */
   stillLoading?: { fr: string; en: string };
   /** Text of the reload link. */
@@ -23,5 +23,5 @@ export interface BootSplashOptions {
 export function bootSplashHtml(options: BootSplashOptions): string;
 
 export function bootSplash(options: BootSplashOptions): Plugin & {
-  transformIndexHtml: { order: 'pre'; handler: (source: string) => string };
+  transformIndexHtml: { order: 'post'; handler: (source: string) => string };
 };
