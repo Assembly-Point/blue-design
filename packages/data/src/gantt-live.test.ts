@@ -20,7 +20,7 @@ const FIXTURE: GanttTask[] = [
 
 const byId = (id: string): GanttTask => {
   const task = FIXTURE.find((item) => item.id === id);
-  if (!task) throw new Error('no fixture ' + id);
+  if (!task) throw new Error(`no fixture ${id}`);
   return task;
 };
 
