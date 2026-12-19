@@ -18,6 +18,8 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   /** Visible and accessible name. Required. */
   label: string;
   error?: string;
+  /** Hide the label visually; screen readers still read it. */
+  hideLabel?: boolean;
   /** Shows a counter of characters typed against maxLength. */
   showCount?: boolean;
 }
@@ -27,6 +29,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
     label,
     error,
     showCount = false,
+    hideLabel = false,
     maxLength,
     rows = 4,
     className,
@@ -50,7 +53,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label htmlFor={fieldId} className="text-sm font-medium">
+      <label htmlFor={fieldId} className={cn('text-sm font-medium', hideLabel && 'sr-only')}>
         {label}
       </label>
       <textarea

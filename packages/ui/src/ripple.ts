@@ -10,12 +10,11 @@
  * With no coordinates it starts from the centre, for keyboard presses. sparkleBurst(x, y, count) sends sparkles
  * from a screen point through the shared particle layer (particleApi.ts).
  *
- * Worth knowing: when the person prefers reduced motion, ripple() returns at once and draws
- * nothing, so the feedback never fights the OS setting.
+ * Worth knowing: when motion is reduced (OS, Appearance or economy mode, see motionPref.ts),
+ * ripple() returns at once and draws nothing.
  */
+import { motionReduced as reduced } from './motionPref';
 import { particles } from './particleApi';
-
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export type RippleStyle = 'wave' | 'soft';
 
