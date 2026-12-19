@@ -2,6 +2,8 @@
 
 - Four new skins match the apps: Folding, Storage, Blue List and Hexalt, in light and dark.
   fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
+- Builder: the selection box stays on its block, pages grow with their content, new blocks no longer pile up, the palette is grouped with previews and icons, templates show a live miniature, blocks have width and height fields, exports keep their styles, and the phone gets a bottom bar.
+  fr: Créateur : le cadre de sélection reste sur son bloc, la page grandit avec son contenu, les nouveaux blocs ne s’empilent plus, la palette est regroupée avec aperçus et icônes, les modèles montrent une miniature, les blocs ont des champs de largeur et de hauteur, les exportations gardent leurs styles, et le téléphone a une barre inférieure.
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).

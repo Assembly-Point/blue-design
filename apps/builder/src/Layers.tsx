@@ -90,9 +90,7 @@ export function Layers({ onMenu }: { onMenu: (id: string, x: number, y: number) 
           onMenu(id, e.clientX, e.clientY);
         }}
       >
-        {nodes.length === 0 ? (
-          <p className="ab-muted">{t('Builder.Layers.Page.Empty')}</p>
-        ) : (
+        {nodes.length > 0 && (
           <Tree
             variant="layers"
             nodes={nodes}

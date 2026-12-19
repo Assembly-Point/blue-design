@@ -128,7 +128,7 @@ describe('export and import', () => {
     expect(html).toContain('<button class="ap-btn" data-variant="primary" type="button">');
     expect(html).toContain('Go &lt;now&gt;');
     expect(html).toContain('<h1 class="ap-text"');
-    expect(html).toContain('class="ap-abs" style="left:8px;top:16px"');
+    expect(html).toContain('class="ap-abs" style="margin:16px 0 0 8px"');
     expect(html).toContain('--ap-acc:');
     expect(html).not.toContain('<script');
   });

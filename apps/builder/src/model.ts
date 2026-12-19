@@ -12,6 +12,7 @@
  * follow their parent's layout.
  */
 import { z } from 'zod';
+import { normalizeSkin, type Skin } from './tokens';
 
 export type Device = 'mobile' | 'tablet' | 'desktop';
 export const DEVICES: Record<Device, number> = { mobile: 375, tablet: 768, desktop: 1100 };
@@ -39,7 +40,7 @@ export interface Project {
   version: 1;
   name: string;
   theme: 'light' | 'dark';
-  skin: 'apds' | 'paper' | 'mono';
+  skin: Skin;
   root: BNode[];
 }
 
@@ -61,7 +62,8 @@ export const ProjectSchema: z.ZodType<Project> = z.object({
   version: z.literal(1),
   name: z.string().default('Untitled'),
   theme: z.enum(['light', 'dark']).default('dark'),
-  skin: z.enum(['apds', 'paper', 'mono']).default('apds'),
+  // Saved pages from before the design-system skins name apds, paper or mono: they open on a real skin.
+  skin: z.unknown().transform(normalizeSkin),
   root: z.array(NodeSchema).default([]),
 }) as z.ZodType<Project>;
 
@@ -85,7 +87,7 @@ export const emptyProject = (): Project => ({
   version: 1,
   name: 'Untitled',
   theme: 'dark',
-  skin: 'apds',
+  skin: 'default',
   root: [],
 });
 

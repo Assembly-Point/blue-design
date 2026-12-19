@@ -12,7 +12,7 @@
 
 import { BuildBanner } from '@blue-design/shell';
 import { Footer, SplitPane } from '@blue-design/ui';
-import { Info, X } from 'lucide-react';
+import { Box, Info, Layers as LayersIcon, SlidersHorizontal, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Canvas } from './Canvas';
 import { ContextMenu, type MenuState } from './ContextMenu';
@@ -27,7 +27,8 @@ import { openPreview } from './preview';
 import { useBuilder } from './store';
 import { TemplatePicker } from './TemplatePicker';
 import { Toolbar } from './Toolbar';
-import { tokenVars } from './tokens';
+import { skinAttrs } from './tokens';
+import { PHONE_QUERY, useMedia } from './useMedia';
 
 /** Fills the body and gives the panes a height to scroll in. */
 const SPLIT = 'h-full md:[grid-template-rows:minmax(0,1fr)]';
@@ -147,8 +148,71 @@ function useAutosave() {
   }, []);
 }
 
+type SheetId = 'add' | 'layers' | 'props';
+const SHEETS: { id: SheetId; Icon: typeof Box; label: MsgKey }[] = [
+  { id: 'add', Icon: Box, label: 'Builder.Mobile.Add.Label' },
+  { id: 'layers', Icon: LayersIcon, label: 'Builder.Mobile.Layers.Label' },
+  { id: 'props', Icon: SlidersHorizontal, label: 'Builder.Mobile.Properties.Label' },
+];
+
+/**
+ * The phone layout: the canvas comes first, and a bottom bar of three buttons opens the palette, the
+ * layers and the properties one at a time as a sheet over the lower part of the screen.
+ */
+function PhonePanels({
+  sheet,
+  onSheet,
+  onMenu,
+}: {
+  sheet: SheetId | null;
+  onSheet: (s: SheetId | null) => void;
+  onMenu: (id: string | null, x: number, y: number) => void;
+}) {
+  const t = useT();
+  return (
+    <>
+      {sheet && (
+        <div className="ab-sheet-backdrop" onPointerDown={() => onSheet(null)}>
+          <div
+            className="ab-sheet"
+            role="dialog"
+            aria-label={t(SHEETS.find((x) => x.id === sheet)?.label ?? 'Builder.Mobile.Add.Label')}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="ab-icon-btn ab-sheet-close"
+              aria-label={t('Builder.Mobile.Close.Label')}
+              onClick={() => onSheet(null)}
+            >
+              <X size={16} aria-hidden />
+            </button>
+            {sheet === 'add' && <Palette onAdded={() => onSheet(null)} />}
+            {sheet === 'layers' && <Layers onMenu={onMenu} />}
+            {sheet === 'props' && <Inspector />}
+          </div>
+        </div>
+      )}
+      <nav className="ab-phonebar" aria-label={t('Builder.Mobile.Bar.Label')}>
+        {SHEETS.map(({ id, Icon, label }) => (
+          <button
+            type="button"
+            key={id}
+            aria-pressed={sheet === id}
+            onClick={() => onSheet(sheet === id ? null : id)}
+          >
+            <Icon size={18} aria-hidden /> {t(label)}
+          </button>
+        ))}
+      </nav>
+    </>
+  );
+}
+
 export function App() {
   const { project } = useBuilder();
+  const phone = useMedia(PHONE_QUERY);
+  const [sheet, setSheet] = useState<SheetId | null>(null);
   const [menu, setMenu] = useState<MenuState | null>(null);
   const [help, setHelp] = useState(false);
   const [templates, setTemplates] = useState(false);
@@ -161,6 +225,12 @@ export function App() {
   useShortcuts(toggleHelp);
   useAutosave();
 
+  // A phone opens on the mobile frame: the desktop page would be shrunk to a thumbnail.
+  useEffect(() => {
+    if (phone) useBuilder.getState().setDevice('mobile');
+    else setSheet(null);
+  }, [phone]);
+
   useEffect(() => {
     if (!notice) return;
     const t = setTimeout(() => setNotice(null), 4000);
@@ -170,55 +240,68 @@ export function App() {
   return (
     <div
       className="ab-app"
-      data-theme={project.theme}
-      style={tokenVars(project.theme, project.skin)}
+      {...skinAttrs(project.theme, project.skin)}
+      data-phone={phone ? '' : undefined}
     >
       <Toolbar onHelp={toggleHelp} onNotice={setNotice} onNewPage={() => setTemplates(true)} />
       <div className="ab-banner">
         <BuildBanner />
       </div>
       <div className="ab-body">
-        <SplitPane
-          id="builder-left"
-          className={SPLIT}
-          defaultSize={17}
-          min={12}
-          max={35}
-          start={
-            <aside className="ab-left">
-              <Palette />
-            </aside>
-          }
-          end={
-            <SplitPane
-              id="builder-right"
-              className={SPLIT}
-              defaultSize={72}
-              min={40}
-              max={85}
-              start={
-                <main className="ab-main">
-                  <Canvas onContextMenu={(id, x, y) => setMenu({ id, x, y })} />
-                </main>
-              }
-              end={
-                <aside className="ab-right">
-                  <SplitPane
-                    id="builder-right-rows"
-                    direction="vertical"
-                    className="h-full"
-                    defaultSize={45}
-                    min={15}
-                    max={80}
-                    start={<Layers onMenu={(id, x, y) => setMenu({ id, x, y })} />}
-                    end={<Inspector />}
-                  />
-                </aside>
-              }
-            />
-          }
-        />
+        {phone ? (
+          <main className="ab-main">
+            <Canvas onContextMenu={(id, x, y) => setMenu({ id, x, y })} />
+          </main>
+        ) : (
+          <SplitPane
+            id="builder-left"
+            className={SPLIT}
+            defaultSize={17}
+            min={12}
+            max={35}
+            start={
+              <aside className="ab-left">
+                <Palette />
+              </aside>
+            }
+            end={
+              <SplitPane
+                id="builder-right"
+                className={SPLIT}
+                defaultSize={72}
+                min={40}
+                max={85}
+                start={
+                  <main className="ab-main">
+                    <Canvas onContextMenu={(id, x, y) => setMenu({ id, x, y })} />
+                  </main>
+                }
+                end={
+                  <aside className="ab-right">
+                    <SplitPane
+                      id="builder-right-rows"
+                      direction="vertical"
+                      className="h-full"
+                      defaultSize={45}
+                      min={15}
+                      max={80}
+                      start={<Layers onMenu={(id, x, y) => setMenu({ id, x, y })} />}
+                      end={<Inspector />}
+                    />
+                  </aside>
+                }
+              />
+            }
+          />
+        )}
       </div>
+      {phone && (
+        <PhonePanels
+          sheet={sheet}
+          onSheet={setSheet}
+          onMenu={(id, x, y) => setMenu({ id, x, y })}
+        />
+      )}
       <Footer
         className="ab-footer"
         healthUrl="/design/api/health"

@@ -2,20 +2,22 @@
 @import "tailwindcss";
 @import "@blue-design/tokens/tokens.css";
 @import "@blue-design/ui/theme.css";
+@import "@blue-design/ui/effects.css";
+/* Every package whose components the palette can drop on a page: Tailwind only writes the classes it finds. */
 @source "../../../packages/ui/src";
-@source "../../../packages/data/src/Tree.tsx";
-@source "../../../packages/data/src/table-parts.tsx";
-
-/* The shared components read the design-system colour names. The builder's tokens use shorter names. */
-@theme inline {
-  --color-bg: var(--ap-bg);
-  --color-panel: var(--ap-panel);
-  --color-line: var(--ap-line);
-  --color-fg: var(--ap-fg);
-  --color-mute: var(--ap-mute);
-  --color-acc: var(--ap-acc);
-  --color-acc-fg: var(--ap-acc-fg);
-}
+@source "../../../packages/feedback/src";
+@source "../../../packages/audio/src";
+@source "../../../packages/tokens/src";
+@source "../../../packages/data/src";
+@source "../../../packages/adaptive/src";
+@source "../../../packages/automations/src";
+@source "../../../packages/charts/src";
+@source "../../../packages/shell/src";
+@source "../../../packages/systems/src";
+@source "../../../packages/three/src";
+@source "../../../packages/specs/src";
+@source "../../../packages/commands/src";
+@source "../../../packages/meta/src";
 
 /* Builder chrome. Every colour is an --ap-* token with a fallback, so it follows the page theme. */
 html,
@@ -40,17 +42,21 @@ select {
 .ab-app {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 44px auto minmax(0, 1fr) auto;
-  grid-template-areas: "bar" "banner" "body" "foot";
+  grid-template-rows: 44px auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "bar" "banner" "body" "dock" "foot";
   height: 100%;
   background: var(--ap-bg, #0d1117);
   color: var(--ap-fg, #e6edf3);
-  /* Dark canvas in both themes: text tokens must use their dark values here. */
-  --ap-text: #e8edf2;
-  --ap-text-muted: #98a3b0;
 }
 .ab-footer {
   grid-area: foot;
+}
+/* The tokens use light-dark(); only :root gets color-scheme from the package, so the builder root sets it too. */
+.ab-app[data-mode="light"] {
+  color-scheme: light;
+}
+.ab-app[data-mode="dark"] {
+  color-scheme: dark;
 }
 .ab-toolbar {
   grid-area: bar;
@@ -97,7 +103,7 @@ select {
   border-color: var(--ap-line, #262e38);
 }
 .ab-toolbar button[aria-pressed="true"] {
-  background: var(--ap-acc, #2f81f7);
+  background: var(--ap-acc-solid, #2f81f7);
   color: var(--ap-acc-fg, #fff);
 }
 .ab-toolbar button:disabled {
@@ -216,7 +222,7 @@ select {
 }
 .ab-items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   padding-bottom: 6px;
 }
@@ -258,7 +264,7 @@ select {
   background: var(--ap-bg, #0d1117);
 }
 .ab-row.is-selected {
-  background: var(--ap-acc, #2f81f7);
+  background: var(--ap-acc-solid, #2f81f7);
   color: var(--ap-acc-fg, #fff);
 }
 .ab-row-label {
@@ -470,7 +476,9 @@ select {
     0 0 0 1px var(--ap-line, #262e38),
     0 12px 40px rgb(0 0 0 / 0.25);
   user-select: none;
-  overflow: hidden;
+  /* clip, not hidden: hidden makes the frame a scroll container, and scrolling it (scrollIntoView)
+     moved the blocks away from their overlays. */
+  overflow: clip;
 }
 .ab-frame .ap-btn,
 .ab-frame .ap-input,
@@ -482,8 +490,12 @@ select {
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--ap-mute, #8b949e);
+  padding: 16px;
   pointer-events: none;
+}
+.ab-empty > * {
+  pointer-events: auto;
+  width: min(100%, 720px);
 }
 .ab-missing {
   padding: 8px;
@@ -514,7 +526,7 @@ select {
   outline: 2px dashed var(--ap-acc, #2f81f7);
 }
 .ab-dropline {
-  background: var(--ap-acc, #2f81f7);
+  background: var(--ap-acc-solid, #2f81f7);
   border-radius: 2px;
 }
 .ab-guide {
@@ -558,7 +570,7 @@ select {
   text-align: left;
 }
 .ab-menu button:hover:not(:disabled) {
-  background: var(--ap-acc, #2f81f7);
+  background: var(--ap-acc-solid, #2f81f7);
   color: var(--ap-acc-fg, #fff);
 }
 .ab-menu button:disabled {
@@ -653,18 +665,21 @@ kbd {
 }
 .ab-templates {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.ab-templates > li {
+  min-width: 0;
+}
 .ab-template {
   display: grid;
-  justify-items: start;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
-  padding: 16px;
+  min-width: 0;
+  padding: 8px;
   font: inherit;
   text-align: start;
   color: var(--ap-fg, #e6edf3);
@@ -673,6 +688,10 @@ kbd {
   border-radius: var(--ap-radius, 10px);
   cursor: pointer;
 }
+.ab-template strong {
+  overflow-wrap: anywhere;
+  padding: 0 4px 4px;
+}
 .ab-template:hover,
 .ab-template:focus-visible {
   border-color: var(--ap-acc, #2f81f7);
@@ -680,9 +699,21 @@ kbd {
 .ab-template:active {
   background: color-mix(in srgb, var(--ap-acc, #2f81f7) 20%, var(--ap-bg, #0d1117));
 }
-.ab-template span {
-  color: var(--ap-mute, #8b949e);
-  font-size: 13px;
+/* The live miniature of a template page: drawn 1100px wide and scaled down by TemplateCards. */
+.ab-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--ap-radius, 10px) - 4px);
+  border: 1px solid var(--ap-line, #262e38);
+}
+.ab-thumb-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
 }
 .ab-menu button:active:not(:disabled) {
   filter: brightness(0.85);
@@ -710,7 +741,7 @@ kbd {
   gap: 2px;
   padding: 2px;
   border-radius: 6px;
-  background: var(--ap-acc, #2f81f7);
+  background: var(--ap-acc-solid, #2f81f7);
   color: var(--ap-acc-fg, #fff);
   font-size: 11px;
   white-space: nowrap;
@@ -732,4 +763,139 @@ kbd {
 }
 .ab-selbar button:hover {
   background: rgb(255 255 255 / 0.22);
+}
+
+/* Compact bar (under 1024px): the secondary actions sit in one More menu, so the bar never scrolls sideways. */
+.ab-toolbar[data-compact] {
+  overflow: visible;
+  position: relative;
+  z-index: 30;
+}
+.ab-more-wrap {
+  position: relative;
+}
+.ab-more {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+  display: grid;
+  gap: 4px;
+  min-width: 230px;
+  max-width: calc(100vw - 16px);
+  padding: 8px;
+  border: 1px solid var(--ap-line, #262e38);
+  border-radius: var(--ap-radius, 10px);
+  background: var(--ap-panel, #151b23);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+}
+.ab-toolbar .ab-more button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+}
+.ab-toolbar .ab-more .ab-group-btns button {
+  justify-content: center;
+}
+.ab-more .ab-select {
+  min-height: 44px;
+}
+
+/* Phone layout: canvas first, a bottom bar opens palette, layers and properties as a sheet. */
+.ab-phonebar {
+  grid-area: dock;
+  position: relative;
+  z-index: 41;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ap-line, #262e38);
+  background: var(--ap-panel, #151b23);
+}
+.ab-phonebar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ab-phonebar button[aria-pressed="true"] {
+  background: var(--ap-acc-solid, #2f81f7);
+  color: var(--ap-acc-fg, #fff);
+}
+.ab-sheet-backdrop {
+  position: fixed;
+  inset: 0 0 52px 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(0 0 0 / 0.4);
+}
+.ab-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: min(70dvh, 560px);
+  border-top: 1px solid var(--ap-line, #262e38);
+  border-radius: var(--ap-radius, 10px) var(--ap-radius, 10px) 0 0;
+  background: var(--ap-panel, #151b23);
+}
+.ab-sheet .ab-panel {
+  flex: 1;
+  min-height: 0;
+}
+.ab-sheet-close {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  z-index: 2;
+}
+.ab-app[data-phone] .ab-body {
+  overflow: hidden;
+}
+
+/* The live picture of a palette entry, beside the entry it belongs to. */
+.ab-preview {
+  position: fixed;
+  z-index: 80;
+  overflow: hidden;
+  border: 1px solid var(--ap-line, #262e38);
+  border-radius: var(--ap-radius, 10px);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+.ab-preview-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  padding: 12px;
+}
+
+/* Touch: every control is at least 44px. */
+@media (pointer: coarse) {
+  .ab-toolbar button,
+  .ab-select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .ab-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .ab-item,
+  .ab-group summary {
+    min-height: 44px;
+  }
+  .ab-zoombar button {
+    min-width: 44px;
+    height: 44px;
+  }
+  .ab-selbar button {
+    width: 32px;
+    height: 32px;
+  }
 }

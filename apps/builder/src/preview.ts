@@ -25,7 +25,7 @@ function paint(p: Project) {
   }
   const scroll = popup.scrollY;
   popup.document.open();
-  popup.document.write(exportHtml(p));
+  popup.document.write(exportHtml(p, { inlineStyles: true }));
   popup.document.close();
   popup.scrollTo(0, scroll);
 }
