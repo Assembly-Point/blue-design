@@ -4,6 +4,9 @@
 
 - Screen readers get clearer names on the roadmap votes, chess squares, calendar days, zoom and card lists, and the 3D scenes and node editor are no longer nested controls.
   fr: Les lecteurs d'écran annoncent des noms plus clairs pour les votes de la feuille de route, les cases d'échecs, les jours du calendrier, le zoom et les listes de cartes, et les scènes 3D et l'éditeur de nœuds ne sont plus des contrôles imbriqués.
+- The builder's light and dark button now changes the whole screen, so text stays readable whatever theme your computer uses. Button labels in the template previews are readable too.
+  fr: Dans le constructeur, le bouton clair ou sombre change maintenant tout l’écran : le texte reste lisible, peu importe le thème de votre ordinateur. Le texte des boutons dans les aperçus de modèles est lisible aussi.
+
 - Buttons keep their size while pressed in apps that only use the Blue Design theme, and the installable packages now include every style file.
   fr: Les boutons gardent leur taille pendant qu’on appuie dans les applications qui n’utilisent que le thème de Blue Design, et les paquets installables contiennent maintenant tous les fichiers de style.
 
