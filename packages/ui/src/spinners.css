@@ -1,12 +1,20 @@
 /* Blue Design loading spinners. Pure CSS, sized in em from --sp-size, coloured by --c1..--c5.
    Tones: rainbow (palette + slow hue cycle), accent (theme colour), mono (currentColor). */
+:root {
+  /* Rainbow spinner palette, identical in both schemes because the hues are the content. */
+  --ap-spinner-1: #2f81f7;
+  --ap-spinner-2: #a371f7;
+  --ap-spinner-3: #f778ba;
+  --ap-spinner-4: #ffa657;
+  --ap-spinner-5: #3fb950;
+}
 .blue-design-sp {
   --sp-size: 40px;
-  --c1: #2f81f7;
-  --c2: #a371f7;
-  --c3: #f778ba;
-  --c4: #ffa657;
-  --c5: #3fb950;
+  --c1: var(--ap-spinner-1);
+  --c2: var(--ap-spinner-2);
+  --c3: var(--ap-spinner-3);
+  --c4: var(--ap-spinner-4);
+  --c5: var(--ap-spinner-5);
   position: relative;
   display: inline-block;
   flex: none;
@@ -666,7 +674,8 @@
   width: 0.34em;
   height: 0.34em;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff8, transparent 40%), var(--c1);
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.53), transparent 40%), var(--c1);
   animation:
     blue-design-sp-drop 0.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate,
     blue-design-sp-ballcolor 3.2s linear infinite;

@@ -1,6 +1,6 @@
 /* Show ids and paths: outline and label for each [data-id] while the switch is on (dev only). */
 [data-show-ids] [data-id] {
-  outline: 1px dashed #7cf2c4;
+  outline: 1px dashed var(--ap-accent);
   outline-offset: 1px;
 }
 
@@ -14,8 +14,8 @@
   font:
     10px / 1.4 ui-monospace,
     monospace;
-  color: #0b1a14;
-  background: #7cf2c4;
+  color: var(--ap-accent-text);
+  background: var(--ap-accent-solid);
   pointer-events: none;
   white-space: nowrap;
 }

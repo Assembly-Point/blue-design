@@ -1,7 +1,25 @@
 # Changelog
 
-- Forms: three new controls, a radio group for one choice out of a few, a select for longer lists and a file picker, each with its label, description and error line, and keyboard and screen reader support from the browser.
-  fr: Formulaires : trois nouveaux contrôles, un groupe de boutons radio pour un choix parmi quelques options, une liste déroulante pour les listes plus longues et un sélecteur de fichiers, chacun avec son étiquette, sa description et son message d’erreur, et une prise en charge du clavier et des lecteurs d’écran.
+- Forms: a new file picker, with its label, description and error line, and the names of the chosen files read out to screen readers.
+  fr: Formulaires : nouveau sélecteur de fichiers, avec son étiquette, sa description et son message d’erreur, et les noms des fichiers choisis sont annoncés aux lecteurs d’écran.
+- Accessibility: while a sheet, the command palette, the shortcut list or the economy panel is open, screen readers no longer wander into the page behind it.
+  fr: Accessibilité : quand une feuille, la palette de commandes, la liste des raccourcis ou le panneau d’économie est ouvert, les lecteurs d’écran ne se promènent plus dans la page derrière.
+- Sliders and checkboxes show hover and press colours; the slider thumb never changes size, and the colour fades only when reduced motion is off.
+  fr: Les curseurs et les cases à cocher affichent des couleurs au survol et à l’appui ; la poignée du curseur ne change jamais de taille, et la couleur ne s’estompe que si le mouvement réduit n’est pas activé.
+- Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
+  fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
+- Quiet controls (breadcrumbs, wizard steps, footer links) now show a hover tint and a stronger pressed tint, and the colours of the builder, spinners, pearl effects and sign-in screen come from named tokens.
+  fr: Les commandes discrètes (fil d’Ariane, étapes de l’assistant, liens du pied de page) montrent une teinte au survol et une teinte plus forte à l’appui, et les couleurs du constructeur, des indicateurs de chargement, des effets nacrés et de l’écran de connexion viennent de jetons nommés.
+- Text, status words and form field edges meet WCAG AA contrast in every skin, light and dark: muted text, field borders and the warning, error and info colours are a little darker or lighter where they were too faint.
+  fr: Le texte secondaire, les mots d’état et les contours des champs atteignent le contraste WCAG AA dans chaque habillage, en clair et en sombre : quelques couleurs un peu plus foncées ou plus pâles là où elles étaient trop faibles.
+- Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
+  fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
+- Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
+  fr: Composants : nouveau groupe de boutons radio pour choisir une option dans une courte liste, avec icônes, une ligne de détail par option, options désactivées et touches fléchées. Sur téléphone, toute la ligne se touche, et le point reste petit.
+- Buttons take a size: the default is a 44 px touch target, and `size="sm"` keeps the dense 36 px look.
+  fr: Les boutons prennent une taille : par défaut une cible tactile de 44 px, et `size="sm"` garde l’aspect dense de 36 px.
+- Two-sided comparisons get ready-made colours: `--ap-side-1` and `--ap-side-2` (pink and blue fills that stay 3:1 on every surface) with `-ink` partners that keep text at 4.5:1, plus a larger radius (`--ap-radius-xl`) and elevation names (`--ap-elevation-raised`, `-floating`, `-overlay`).
+  fr: Les comparaisons à deux côtés ont des couleurs prêtes à l’emploi : `--ap-side-1` et `--ap-side-2` (aplats rose et bleu qui restent à 3:1 sur toutes les surfaces) avec leurs encres `-ink` qui gardent le texte à 4,5:1, un rayon plus grand (`--ap-radius-xl`) et des noms d’élévation (`--ap-elevation-raised`, `-floating`, `-overlay`).
 - Phone: demo pages no longer add a second 16 px of padding on the left, and table column headers are as large as the rows and wrap instead of being cut off.
   fr: Téléphone : les pages de démonstration n’ajoutent plus 16 px de marge à gauche, et les en-têtes de colonnes des tableaux sont aussi grands que les lignes et passent à la ligne au lieu d’être coupés.
 - Phone bar: the More button is marked as current when the page you are on sits behind it, buttons keep their 56px height next to an app's own 44px rule, and apps can import the bar alone from `@blue-design/shell/nav`.
@@ -10,10 +28,20 @@
   fr: Quatre nouveaux habillages reprennent l’allure des applications : Folding, Storage, Blue List et Hexalt, en clair et en sombre.
 - Accessibility: red danger buttons and badges are a little deeper, so their white text is readable in every skin, light and dark. The keyboard focus ring now takes each skin's own focus colour and your custom focus colour.
   fr: Accessibilité : les boutons et pastilles rouges de danger sont un peu plus foncés, pour que leur texte blanc reste lisible dans chaque habillage, clair ou sombre. L’anneau de focus du clavier prend maintenant la couleur de focus de chaque habillage et votre couleur personnalisée.
+- New DayPlanner (a clock you can drag, resize and fill with "plan my day") and PriorityTriangle (impact, urgency, ease), both from Blue List.
+  fr: Nouveaux composants tirés de Blue List : DayPlanner (une horloge où l’on glisse, étire et planifie sa journée) et PriorityTriangle (impact, urgence, facilité).
+- New StopTimeline (play, reverse and named stops for a 3D view) and VerdictPanel (a list of problems you can select and fix), both from Folding.
+  fr: Nouveaux composants tirés de Folding : StopTimeline (lecture, retour et arrêts nommés pour une vue 3D) et VerdictPanel (une liste de problèmes à sélectionner et à corriger).
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
+- Components: new radio group for picking one option from a short list, with icons, a line of detail per option, disabled options, and arrow keys. On phones the whole row is the touch target while the dot stays small.
+  fr: Composants : nouveau groupe de boutons radio pour choisir une option dans une courte liste, avec icônes, une ligne de détail par option, options désactivées et touches fléchées. Sur téléphone, toute la ligne se touche, et le point reste petit.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
   fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
+- Select and Combobox fields: lists now share the text field's look, and a long list filters as you type, ignoring accents (type "rivi" to find Trois-Rivières).
+  fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
+- Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
+  fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
   fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
 

@@ -12,6 +12,7 @@
  * Worth knowing: these behaviours come from the hooks in hooks.ts (useFocusTrap,
  * useFocusRestore, useBackToClose). Keep them when you restyle the sheet.
  */
+import { inertOutside } from '@blue-design/core/inert';
 import { X } from 'lucide-react';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -41,6 +42,13 @@ export function Sheet({
 }: SheetProps) {
   const t = useFeedbackT();
   const panel = useRef<HTMLDivElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
+  // Declared before useFocusRestore so its cleanup runs first: focus cannot return to an inert opener.
+  // The page behind leaves the accessibility tree too, not only the tab order.
+  useEffect(() => {
+    if (!open || !overlay.current) return;
+    return inertOutside(overlay.current);
+  }, [open]);
   useBackToClose(open && backToClose, onClose);
   useFocusRestore(open, panel);
   useFocusTrap(open, panel);
@@ -53,6 +61,7 @@ export function Sheet({
   if (!open) return null;
   return createPortal(
     <div
+      ref={overlay}
       className={cx(
         'fixed inset-0 z-50 flex justify-center bg-black/40',
         placement === 'bottom' ? 'items-end sm:items-center' : 'items-center',

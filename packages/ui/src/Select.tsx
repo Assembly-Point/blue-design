@@ -1,98 +1,94 @@
 /**
- * Select.tsx: the shared drop-down choice field, with a required label, a description, an error
- * line and a placeholder.
+ * Select.tsx: the shared pick-one field, a styled native <select>.
  *
- * Where it lives: packages/ui, next to Input and Textarea. Use it for a choice from a longer list
- * (more than about six options) in a form. For a short list where every option should show at once,
- * use RadioGroup; for a view switch, use SegmentedControl.
+ * Where it lives: packages/ui, imported from @blue-design/ui. Apps and packages had bare <select>
+ * elements with their own borders and no label link; this gives them the same box, label, error
+ * line and focus treatment as Input.
  *
- * What it gives you: a native select, so the browser provides the popup, the keyboard (type a
- * letter to jump, arrows, Enter) and the screen reader role. It has the same border, focus ring,
- * hover and error colours as Input, and a chevron that sits in the field. The error and description
- * are linked to the select for screen readers.
+ * What it gives you: <Select label="Size" options={[{ value: 's', label: 'Small' }]} value={v}
+ * onChange={(e) => setV(e.target.value)} />. Pass options, or <option>/<optgroup> children when you
+ * need groups. placeholder adds a first empty choice. hideLabel keeps the label for screen readers
+ * only (toolbars). Everything else goes to the native element, and the ref reaches it.
  *
- * Worth knowing: it is a forwardRef component, like Input. Pass options as `options`, or as
- * `<option>` children for groups. With `placeholder`, a first option asks the user to choose. It
- * is disabled, so the user cannot pick it back, and it shows while the value is "".
+ * Worth knowing: it stays native on purpose. The phone picker, typeahead, form submit and screen
+ * reader support come free and are better than any custom listbox. Use Combobox when people need to
+ * type to filter a long list.
  */
-import { ChevronDown } from 'lucide-react';
 import { forwardRef, type ReactNode, type SelectHTMLAttributes, useId } from 'react';
 import { cn } from './cn';
 
+/** One choice in a Select. */
 export interface SelectOption {
   value: string;
-  label: ReactNode;
+  label: string;
   disabled?: boolean;
 }
 
-export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'children'> {
-  /** Visible and accessible name. Required. */
+export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'multiple'> {
   label: string;
-  options?: SelectOption[];
-  /** Shown as the first, empty option, until a value is chosen. */
+  /** Visually hide the label (it stays for screen readers). */
+  hideLabel?: boolean;
+  options?: readonly SelectOption[];
+  /** Adds a first, empty choice with this text. */
   placeholder?: string;
-  /** Optional line under the label, linked to the select for screen readers. */
-  description?: string;
+  icon?: ReactNode;
   error?: string;
-  /** Use for `<optgroup>` or custom option markup instead of `options`. */
   children?: ReactNode;
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { label, options, placeholder, description, error, children, className, id, disabled, ...rest },
+  { label, hideLabel = false, options, placeholder, icon, error, className, id, children, ...rest },
   ref,
 ) {
   const auto = useId();
-  const fieldId = id ?? auto;
-  const descId = `${fieldId}-desc`;
-  const errId = `${fieldId}-err`;
-  const describedBy = [description ? descId : null, error ? errId : null].filter(Boolean).join(' ');
-
+  const selectId = id ?? auto;
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label htmlFor={fieldId} className="text-sm font-medium">
+      <label htmlFor={selectId} className={cn('text-sm font-medium', hideLabel && 'sr-only')}>
         {label}
       </label>
-      {description && (
-        <span id={descId} className="text-sm text-mute">
-          {description}
-        </span>
-      )}
-      <div className="relative">
+      <div
+        className={cn(
+          'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm border bg-bg pl-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
+          error ? 'border-bad' : 'border-line',
+          !error && !rest.disabled && 'hover:border-mute',
+          rest.disabled && 'opacity-50',
+        )}
+      >
+        {icon && <span className="text-mute">{icon}</span>}
         <select
           ref={ref}
-          id={fieldId}
-          disabled={disabled}
+          id={selectId}
           aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy || undefined}
-          // blue-design-bare: the select box draws the focus ring, not the global accent outline.
-          className={cn(
-            'blue-design-bare blue-design-field min-h-11 w-full appearance-none rounded-blue-design-sm border bg-bg py-1.5 pr-9 pl-2.5 text-sm text-fg outline-none transition-colors sm:min-h-8',
-            'focus:border-acc focus:bg-acc/5',
-            'disabled:cursor-not-allowed disabled:opacity-(--ap-disabled-opacity)',
-            error ? 'border-bad' : 'border-field hover:enabled:border-mute',
-          )}
+          aria-describedby={error ? `${selectId}-err` : undefined}
+          // blue-design-bare: the box draws the focus ring, as in Input. appearance-none drops the
+          // platform arrow so the chevron below is the same in every browser and theme.
+          className="blue-design-bare min-w-0 flex-1 cursor-pointer appearance-none border-0 bg-transparent py-1.5 pr-8 text-sm text-fg outline-none disabled:cursor-not-allowed"
           {...rest}
         >
-          {placeholder !== undefined && (
-            <option value="" disabled>
-              {placeholder}
-            </option>
-          )}
-          {options?.map((option) => (
-            <option key={option.value} value={option.value} disabled={option.disabled}>
-              {option.label}
+          {placeholder !== undefined && <option value="">{placeholder}</option>}
+          {options?.map((o) => (
+            <option key={o.value} value={o.value} disabled={o.disabled}>
+              {o.label}
             </option>
           ))}
           {children}
         </select>
-        <ChevronDown
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-mute"
-        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          className="pointer-events-none absolute right-2.5 size-4 text-mute"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m4 6 4 4 4-4" />
+        </svg>
       </div>
       {error && (
-        <span id={errId} className="text-sm text-bad">
+        <span id={`${selectId}-err`} className="text-sm text-bad">
           {error}
         </span>
       )}

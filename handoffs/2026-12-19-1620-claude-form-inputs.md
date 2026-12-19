@@ -8,8 +8,7 @@ Round 2 of APDS (thread "Build APDS form input components", project Autobots): b
 
 - [x] Read AGENTS.md, CLAUDE.md, handoffs, audits; branch is in sync with origin/main
 - [x] npm ci
-- [x] RadioGroup (native radios in a fieldset, tests)
-- [x] Select (native select, chevron, error and description, tests)
+- [x] RadioGroup and Select: already on main from #266 (another session); my duplicates dropped in the merge
 - [x] FileInput (native file input with a visible button and chosen names, i18n, tests)
 - [x] Export from packages/ui/src/index.ts, catalog keys (fr and en)
 - [x] Changelog line
@@ -18,7 +17,8 @@ Round 2 of APDS (thread "Build APDS form input components", project Autobots): b
 
 ## Decisions
 
-- Native controls (radio, select, file input) so the keyboard, screen readers and form submission come from the browser. No custom listbox, so no focus-management bugs.
+- Merge of origin/main: RadioGroup and Select had landed on main in #266 (eb3e3e8), so the add/add conflict was resolved by keeping main's versions and deleting my duplicates. Only FileInput is new here.
+- Native controls (file input) so the keyboard, screen readers and form submission come from the browser. No custom listbox, so no focus-management bugs.
 - Textarea and Slider (range) already exist in packages/ui. They are not rewritten here; their audit gaps stay in the follow-ups.
 - Visible text in FileInput goes through the ui catalog (`useUiT`), never hardcoded.
 - Docs are the header comment of each component, the repo's convention. No separate docs page.
@@ -26,19 +26,17 @@ Round 2 of APDS (thread "Build APDS form input components", project Autobots): b
 
 ## Files touched
 
-- packages/ui/src/RadioGroup.tsx, RadioGroup.test.tsx (new)
-- packages/ui/src/Select.tsx, Select.test.tsx (new)
 - packages/ui/src/FileInput.tsx, FileInput.test.tsx (new)
 - packages/ui/src/catalog.ts (three FileInput keys, fr and en)
-- packages/ui/src/index.ts (exports)
+- packages/ui/src/index.ts (FileInput export)
 - CHANGELOG.md
 - handoffs/2026-12-19-1620-claude-form-inputs.md
 
 ## Changelog line
 
-Forms: three new controls, a radio group for one choice out of a few, a select for longer lists and a file picker, each with its label, description and error line, and keyboard and screen reader support from the browser.
-  fr: Formulaires : trois nouveaux contrôles, un groupe de boutons radio pour un choix parmi quelques options, une liste déroulante pour les listes plus longues et un sélecteur de fichiers, chacun avec son étiquette, sa description et son message d’erreur, et une prise en charge du clavier et des lecteurs d’écran.
+Forms: a new file picker, with its label, description and error line, and the names of the chosen files read out to screen readers.
+  fr: Formulaires : nouveau sélecteur de fichiers, avec son étiquette, sa description et son message d’erreur, et les noms des fichiers choisis sont annoncés aux lecteurs d’écran.
 
 ## Retro
 
-Duration: about 25 min; Verified how: 11 new unit tests pass, npm run check green (lint, typecheck, full suite); Not verified: no browser look at light or dark, phone or desktop widths. Wasted time on: first typecheck missed the English catalog table. Faster next time: check both catalog tables before adding keys. Perfect? no; Follow-up: look at the three controls in the demo page at 390 px and 1280 px, light and dark; migrate raw `<select>` call sites (about 20) to Select; Tooltip and Popover are still missing.
+Duration: about 35 min; Verified how: FileInput tests pass, npm run check green after merging main (1,350 files, 2,198 tests); Not verified: no browser look at light or dark, phone or desktop widths. Wasted time on: built RadioGroup and Select before checking main, which already had them from #266; first typecheck missed the English catalog table. Faster next time: fetch main and grep for the component name before building it. Perfect? no; Follow-up: look at FileInput in the demo at 390 px and 1280 px, light and dark; migrate raw `<select>` call sites to Select.

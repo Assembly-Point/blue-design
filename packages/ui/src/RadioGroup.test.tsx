@@ -1,54 +1,59 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { useState } from 'react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { RadioGroup } from './RadioGroup';
 
-const options = [
-  { value: 'pdf', label: 'PDF' },
-  { value: 'csv', label: 'CSV', description: 'Opens in a spreadsheet' },
-  { value: 'json', label: 'JSON', disabled: true },
+const OPTIONS = [
+  { value: 'a', label: 'Alpha' },
+  { value: 'b', label: 'Beta' },
+  { value: 'c', label: 'Gamma', disabled: true },
 ] as const;
 
-function Picker({ initial = null as 'pdf' | 'csv' | null }) {
-  const [value, setValue] = useState<'pdf' | 'csv' | null>(initial);
-  return (
-    <>
-      <RadioGroup
-        label="Format"
-        options={[...options]}
-        value={value}
-        onChange={(next) => setValue(next as 'pdf' | 'csv')}
-      />
-      <output aria-label="Chosen">{value ?? 'none'}</output>
-    </>
-  );
-}
+const opts = [...OPTIONS];
 
 describe('RadioGroup', () => {
-  it('is named by its legend and lists every option as a radio', () => {
-    render(<Picker />);
-    const group = screen.getByRole('group', { name: 'Format' });
-    expect(group).toBeTruthy();
-    expect(screen.getAllByRole('radio')).toHaveLength(3);
+  it('reports the value of the clicked option', () => {
+    const onChange = vi.fn();
+    render(<RadioGroup label="Letter" options={opts} onChange={onChange} />);
+    fireEvent.click(screen.getByText('Beta'));
+    expect(onChange).toHaveBeenCalledWith('b');
   });
 
-  it('chooses an option when the user clicks its label', () => {
-    render(<Picker />);
-    fireEvent.click(screen.getByRole('radio', { name: /CSV/ }));
-    expect(screen.getByLabelText('Chosen').textContent).toBe('csv');
-    expect((screen.getByRole('radio', { name: /CSV/ }) as HTMLInputElement).checked).toBe(true);
+  it('moves the selection with ArrowDown and reports it', async () => {
+    const onChange = vi.fn();
+    render(<RadioGroup label="Letter" options={opts} defaultValue="a" onChange={onChange} />);
+    screen.getByRole('radio', { name: 'Alpha' }).focus();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(onChange).toHaveBeenCalledWith('b');
   });
 
-  it('never chooses a disabled option', () => {
-    render(<Picker />);
-    const json = screen.getByRole('radio', { name: 'JSON' }) as HTMLInputElement;
-    expect(json.disabled).toBe(true);
-    fireEvent.click(json);
-    expect(screen.getByLabelText('Chosen').textContent).toBe('none');
+  it('reflects a controlled value and ignores clicks until the parent changes it', () => {
+    const { rerender } = render(<RadioGroup label="Letter" options={opts} value="b" />);
+    expect((screen.getByRole('radio', { name: 'Beta' }) as HTMLInputElement).checked).toBe(true);
+    fireEvent.click(screen.getByText('Alpha'));
+    expect((screen.getByRole('radio', { name: 'Beta' }) as HTMLInputElement).checked).toBe(true);
+    rerender(<RadioGroup label="Letter" options={opts} value="a" />);
+    expect((screen.getByRole('radio', { name: 'Alpha' }) as HTMLInputElement).checked).toBe(true);
   });
 
-  it('shows the chosen option when value is set from outside', () => {
-    render(<Picker initial="pdf" />);
-    expect((screen.getByRole('radio', { name: 'PDF' }) as HTMLInputElement).checked).toBe(true);
+  it('starts on defaultValue and follows the user when uncontrolled', () => {
+    render(<RadioGroup label="Letter" options={opts} defaultValue="a" />);
+    expect((screen.getByRole('radio', { name: 'Alpha' }) as HTMLInputElement).checked).toBe(true);
+    fireEvent.click(screen.getByText('Beta'));
+    expect((screen.getByRole('radio', { name: 'Beta' }) as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByRole('radio', { name: 'Alpha' }) as HTMLInputElement).checked).toBe(false);
+  });
+
+  it('does not select a disabled option', () => {
+    const onChange = vi.fn();
+    render(<RadioGroup label="Letter" options={opts} onChange={onChange} />);
+    fireEvent.click(screen.getByText('Gamma'));
+    expect(onChange).not.toHaveBeenCalled();
+    expect((screen.getByRole('radio', { name: 'Gamma' }) as HTMLInputElement).disabled).toBe(true);
+  });
+
+  it('names the group from its label', () => {
+    render(<RadioGroup label="Letter" options={opts} />);
+    expect(screen.getByRole('group', { name: 'Letter' })).toBeTruthy();
   });
 });

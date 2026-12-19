@@ -102,6 +102,7 @@ export {
   type StageCounts,
   type StageState,
 } from './pipeline-model';
+export * from './planner/planner-exports';
 export { Queue, type QueueProps, type QueueState } from './Queue';
 export {
   cancelQueueItem,
@@ -120,6 +121,7 @@ export { SortHeader } from './table-parts';
 export * from './tree-model';
 export { type DataTableProps, useDataTable } from './use-data-table';
 export { ViewTabs, type ViewTabsProps } from './ViewTabs';
+export * from './verdict';
 export * from './view-tabs';
 export { WatchedFolder, type WatchedFolderProps } from './WatchedFolder';
 export * from './watched-folder-model';

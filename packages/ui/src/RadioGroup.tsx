@@ -1,113 +1,122 @@
 /**
- * RadioGroup.tsx: pick exactly one option from a short list, with every choice visible at once.
+ * RadioGroup.tsx: a set of native radio buttons with a required group name.
  *
- * Where it lives: packages/ui, next to Checkbox and Switch. Use it for a choice of two to about
- * six options that the user should see all at once (a format, a plan, a yes or no with three
- * answers). For longer lists use Select; for a view switch that changes the page at once use
- * SegmentedControl.
+ * Where it lives: packages/ui. Use it to pick exactly one option out of a short list. For an
+ * on/off setting use Switch; for several independent choices use Checkbox.
  *
- * What it gives you: a real fieldset with a legend (the group's accessible name), and native
- * input type="radio" elements that share one name. The browser already gives arrow-key
- * movement, Tab into and out of the group, and form submission, so nothing is re-implemented.
- * Each option can carry a description, linked to its radio for screen readers. Disabled options
- * are skipped by the arrow keys, as the browser does.
+ * What it gives you: real input type="radio" elements sharing one name, so the browser already
+ * does Tab into the group, arrow keys to move and select, and screen readers announce "n of m".
+ * The group is a fieldset with a legend, which is the accessible name. Works controlled (value)
+ * or uncontrolled (defaultValue).
  *
- * Worth knowing: controlled. Pass `value` (null for nothing chosen yet) and `onChange`. Colour
- * changes on hover, press and focus only; the circle never changes size.
+ * Each row's label is at least 24 px tall (WCAG 2.5.8) and the whole row is clickable, while the
+ * visible dot stays 16 px. Colour changes only on hover, press and focus; nothing changes size.
  */
-import { type ReactNode, useId } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 import { cn } from './cn';
 
-export interface RadioOption<V extends string> {
-  value: V;
+export interface RadioOption<T extends string = string> {
+  value: T;
   label: ReactNode;
-  /** Optional line under the label, linked to the radio for screen readers. */
-  description?: string;
+  /** Optional line under the label, linked to the input for screen readers. */
+  description?: ReactNode;
+  /** Optional icon shown between the dot and the label; decorative. */
+  icon?: ReactNode;
   disabled?: boolean;
 }
 
-export interface RadioGroupProps<V extends string> {
-  /** Visible and accessible name of the group (the legend). Required. */
-  label: string;
-  options: RadioOption<V>[];
-  /** The chosen value, or null when nothing is chosen. */
-  value: V | null;
-  onChange: (value: V) => void;
-  /** Optional line under the legend, linked to the group. */
-  description?: string;
-  /** Error message; marks every radio as invalid. */
-  error?: string;
+export interface RadioGroupProps<T extends string = string> {
+  /** Selected value; makes the group controlled. */
+  value?: T;
+  /** Initial value when uncontrolled. */
+  defaultValue?: T;
+  onChange?: (value: T) => void;
+  options: RadioOption<T>[];
+  /** Name of the group, used as the legend. Required. */
+  label: ReactNode;
+  /** Hide the legend visually; screen readers still read it. */
+  hideLabel?: boolean;
+  /** Form field name; generated when omitted. */
+  name?: string;
+  orientation?: 'vertical' | 'horizontal';
   disabled?: boolean;
   className?: string;
 }
 
-export function RadioGroup<V extends string>({
-  label,
-  options,
+export function RadioGroup<T extends string = string>({
   value,
+  defaultValue,
   onChange,
-  description,
-  error,
+  options,
+  label,
+  hideLabel = false,
+  name,
+  orientation = 'vertical',
   disabled = false,
   className,
-}: RadioGroupProps<V>) {
+}: RadioGroupProps<T>) {
   const auto = useId();
-  const descId = `${auto}-desc`;
-  const errId = `${auto}-err`;
-  const describedBy = [description ? descId : null, error ? errId : null].filter(Boolean).join(' ');
+  const groupName = name ?? auto;
+  const [inner, setInner] = useState<T | undefined>(defaultValue);
+  const current = value !== undefined ? value : inner;
+
+  const pick = (next: T) => {
+    if (value === undefined) setInner(next);
+    onChange?.(next);
+  };
 
   return (
-    <fieldset
-      disabled={disabled}
-      aria-describedby={describedBy || undefined}
-      className={cn('flex min-w-0 flex-col gap-2 border-0 p-0', className)}
-    >
-      <legend className="mb-1 p-0 text-sm font-medium text-fg">{label}</legend>
-      {description && (
-        <p id={descId} className="m-0 text-sm text-mute">
-          {description}
-        </p>
-      )}
-      <div className="flex flex-col gap-2">
-        {options.map((option, index) => {
-          // The index, not the value: a value may hold spaces or punctuation that is not valid in an id.
-          const optionId = `${auto}-${index}`;
-          const optionDescId = `${optionId}-desc`;
+    <fieldset disabled={disabled} className={cn('m-0 min-w-0 border-0 p-0', className)}>
+      <legend className={cn('mb-1 p-0 text-sm font-medium text-fg', hideLabel && 'sr-only')}>
+        {label}
+      </legend>
+      <div
+        className={cn(
+          'flex gap-x-4 gap-y-0.5',
+          orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap',
+        )}
+      >
+        {options.map((o) => {
+          const id = `${groupName}-${o.value}`;
+          const off = disabled || o.disabled;
           return (
             <label
-              key={option.value}
-              htmlFor={optionId}
+              key={o.value}
+              htmlFor={id}
               className={cn(
-                'inline-flex cursor-pointer items-start gap-2.5 text-sm text-fg',
-                (disabled || option.disabled) &&
-                  'cursor-not-allowed opacity-(--ap-disabled-opacity)',
+                // The row, not the dot, is the touch target: 44 px on phones and touch screens (responsive.css).
+                'inline-flex min-h-6 cursor-pointer items-start gap-2.5 py-0.5 text-sm text-fg max-md:min-h-11 max-md:items-center pointer-coarse:min-h-11 pointer-coarse:items-center',
+                off && 'cursor-not-allowed opacity-50',
               )}
             >
               <input
-                id={optionId}
+                id={id}
                 type="radio"
-                name={auto}
-                value={option.value}
-                checked={value === option.value}
-                disabled={disabled || option.disabled}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={option.description ? optionDescId : undefined}
-                // Guarded here too: a disabled radio must never report a choice, whatever the browser sends.
-                onChange={() => {
-                  if (!disabled && !option.disabled) onChange(option.value);
-                }}
+                name={groupName}
+                value={o.value}
+                checked={current === o.value}
+                disabled={off}
+                aria-describedby={o.description ? `${id}-desc` : undefined}
+                onChange={() => pick(o.value)}
                 className={cn(
-                  'mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-field bg-bg',
+                  // border-mute, not the border token: an unchecked dot must reach 3:1 against the page (WCAG 1.4.11).
+                  'blue-design-radio mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-mute bg-bg max-md:mt-0 pointer-coarse:mt-0',
                   'checked:border-acc-solid checked:bg-acc-solid checked:shadow-[inset_0_0_0_3px_var(--ap-bg)]',
-                  'hover:enabled:border-mute focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
-                  error && 'border-bad',
+                  'hover:enabled:border-acc-solid motion-safe:transition-colors',
+                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
+                  'disabled:cursor-not-allowed',
                 )}
               />
+              {o.icon && (
+                <span aria-hidden className="mt-0.5 inline-flex shrink-0 items-center">
+                  {o.icon}
+                </span>
+              )}
               <span className="flex flex-col">
-                <span className="font-medium">{option.label}</span>
-                {option.description && (
-                  <span id={optionDescId} className="text-mute">
-                    {option.description}
+                <span className="font-medium">{o.label}</span>
+                {o.description && (
+                  <span id={`${id}-desc`} className="text-mute">
+                    {o.description}
                   </span>
                 )}
               </span>
@@ -115,11 +124,6 @@ export function RadioGroup<V extends string>({
           );
         })}
       </div>
-      {error && (
-        <span id={errId} className="text-sm text-bad">
-          {error}
-        </span>
-      )}
     </fieldset>
   );
 }

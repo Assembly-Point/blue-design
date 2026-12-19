@@ -1,6 +1,6 @@
 {
   "name": "@blue-design/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "sideEffects": [
@@ -15,11 +15,11 @@
     "./variants": "./src/variants.ts"
   },
   "peerDependencies": {
-    "react": "*",
-    "react-dom": "*"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@blue-design/core": "*",
-    "@blue-design/i18n": "*"
+    "@blue-design/core": "^0.2.0",
+    "@blue-design/i18n": "^0.2.0"
   }
 }
