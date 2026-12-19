@@ -589,7 +589,7 @@
   height: 14rem;
   overflow: hidden;
   position: relative;
-  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(transparent, var(--ap-black) 15%, var(--ap-black) 85%, transparent);
 }
 .aps-roll > div {
   display: grid;

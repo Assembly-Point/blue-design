@@ -76,3 +76,4 @@
 2026-12-19 claude RadioGroup card variant (checkmark, onDeselect, option ariaLabel), Textarea hideLabel, Slider hideLabel (bare) packages/ui/src
 2026-12-19 claude system schemas moved to @blue-design/system-schemas, every package builds (packages/system-schemas, worker/src, scripts)
 - 2026-12-19 · claude · build-packages: dist manifests now carry license, repository, homepage, publishConfig (scripts/build-packages.mjs)
+2026-12-19 claude TestsPage error text has role=alert (apps/site/src/TestsPage.tsx); audit a11y item
