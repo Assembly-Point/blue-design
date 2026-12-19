@@ -27,3 +27,7 @@ Alex (standing auth, 2026-12-19) and the coordinator: contrast fixes first, then
 ## Retro
 Verified: npm run check passes (lint, types, 2271 tests, package size). Axe scan before and after, both schemes, 89 routes at 1280 wide only. Not run: phone width, visual look of the badges and builder.
 Follow-up: the comparisons page contrast is exempt by design. Remaining hex and a11y items above.
+
+## Update 2026-12-19 21:15
+- [x] Builder drop-target and resize-handle colours use tokens (baseline 385)
+- Left as literals on purpose: palettes (particles, pearl, spinners, 3D, colour swatches, brand marks, look-alike demos), canvas and SVG export strings (cannot read CSS variables), and the designed-page palette in apps/builder/src/tokens.ts.

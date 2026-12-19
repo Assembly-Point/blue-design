@@ -28,9 +28,9 @@
   --ab-mute: var(--ap-text-muted);
   --ab-acc: var(--ap-accent-solid);
   --ab-acc-fg: var(--ap-accent-text);
-  --ab-danger: #f85149; /* drop-target error and invalid markers */
+  --ab-danger: var(--ap-danger); /* drop-target error and invalid markers */
   --ab-guide: #f0f; /* alignment guides: magenta so they never match a design colour */
-  --ab-handle-fill: #fff; /* resize handles stay white on every canvas colour */
+  --ab-handle-fill: var(--ap-white); /* resize handles stay white on every canvas colour */
 }
 
 /* Builder chrome. Every colour is an --ap-* token with a fallback, so it follows the page theme. */
