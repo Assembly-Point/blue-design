@@ -55,22 +55,23 @@ None known from this change.
 
 ### Agent assignments (iteration 1, read-only audits)
 
-| Agent | Role | Status |
-|---|---|---|
-| 01 | Application experience | Done (see findings) |
-| 02 | Architecture | Done |
-| 03 | Component gap | Done |
-| 04 | Design research | Done (directional; not re-checked on the web) |
-| 05 | Visual design | Done |
-| 06 | Accessibility | Done (static, no browser) |
-| 07 | Interaction and motion | Done (static) |
-| 08 | Developer experience | Done (source read only) |
-| 09 | Performance | Done (static; not measured) |
-| 10 | Migration ecosystem | Done (ap repo blocked) |
+| Agent | Role                   | Status                                        |
+| ----- | ---------------------- | --------------------------------------------- |
+| 01    | Application experience | Done (see findings)                           |
+| 02    | Architecture           | Done                                          |
+| 03    | Component gap          | Done                                          |
+| 04    | Design research        | Done (directional; not re-checked on the web) |
+| 05    | Visual design          | Done                                          |
+| 06    | Accessibility          | Done (static, no browser)                     |
+| 07    | Interaction and motion | Done (static)                                 |
+| 08    | Developer experience   | Done (source read only)                       |
+| 09    | Performance            | Done (static; not measured)                   |
+| 10    | Migration ecosystem    | Done (ap repo blocked)                        |
 
 ### Key findings (prioritized)
 
 ### Accessibility (highest risk)
+
 - Dropdown arrow keys move a visual highlight only; DOM focus stays on trigger (`packages/ui/src/Dropdown.tsx:54-119`). WCAG 4.1.2, 2.4.3.
 - Phone "More" sheet in `packages/shell/src/Nav.tsx:111-116` has no focus move, trap or restore. WCAG 2.4.3.
 - Tab overflow menu `Nav.tsx:244-262` has role=menu without keyboard handling. WCAG 2.1.1.
@@ -81,18 +82,21 @@ None known from this change.
 - OPEN.md says the Nav "More" button sits inside the tablist; the source now places it outside (`Nav.tsx:236-241`). Likely stale; confirm with a live axe run.
 
 ### Tokens and visual language
+
 - Literal `text-transform: uppercase` in `apps/site/index.html:20` breaks the no-all-caps rule. `packages/meta/src/card.ts:119,129,139` renders uppercase app names into share cards. Decide on the share card exemption.
 - About 60 literal `border-radius` and about 10 literal box-shadows bypass tokens; `scripts/check-tokens.mjs` does not scan radius, shadow, font or uppercase.
 - Focus is defined twice: global rule uses `--ap-accent` (`tokens.css:288`), `--ap-focus` is defined per skin and used by `ProgressRing.tsx:94`.
 - Skin `retro` overrides `--ap-font` to Tahoma/Verdana, departing from the Lexend default with no note.
 
 ### Motion and interaction
+
 - Duration values are scattered: 100, 120, 150 (Tailwind default from bare `transition-*`), 220, 300, 320, 500, 600, 700 ms. Easing token `--ap-ease` is used only in effects.css.
 - Hover scale in `packages/ui/src/spinners.css:906-911` breaks the colour-only hover rule.
 - Dismissal is inconsistent: ColumnMenu uses `mousedown`, Dropdown and ColorPicker use `pointerdown`. ColumnMenu and Dropdown do not return focus on Escape.
 - Disabled opacity varies (30, 40, 50).
 
 ### Architecture
+
 - `clamp` defined in 9 files; `sortRows` has two signatures; 30 shared names in `check-exports.baseline.json` that may only shrink.
 - i18n fragmented: six packages alias `Lang`; `ui/src/footerStatus.ts:1` hard-types locales.
 - Theme resolution and first-paint script duplicated in three places; storage keys drift (`ap.theme`, `apds:theme`).
@@ -101,11 +105,13 @@ None known from this change.
 - Coverage floors are low: ui 19%, audio 12%, shell 34%, three 32%.
 
 ### Performance (static)
+
 - Service worker precaches every lazy chunk (`scripts/sw-generator.mjs:14-19`), so first install downloads the whole app.
 - Entry chunk pulls demo and gallery docs eagerly (`apps/site/src/router.tsx:24`, `pages.tsx:20`). Builder has no code splitting (`apps/builder/src/main.tsx:14-25`).
 - No bundle budget in `scripts/build.mjs`.
 
 ### Components and API
+
 - Missing shared parts: Select, Radio, date and time picker, Tooltip, generic Popover, Combobox. None are on `site/roadmap.json`.
 - Prop vocabulary drifts: Badge tone (`bad`, `warn`, `ok`) vs Alert and Button (`danger`, `warning`, `success`); no shared size scale; `onChange` passes a boolean on some components and an event on others.
 - `packages/ui` exports raw `src/`, is `private`, has no types or build output.
