@@ -42,7 +42,7 @@ const ROLE_KEY: Record<ColorRole, MessageKey> = {
 };
 
 const control =
-  'inline-flex min-h-[var(--ap-touch)] items-center justify-center gap-2 border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-surface-fill)] text-[var(--ap-text)] text-[length:var(--ap-text-sm)] rounded-[var(--ap-radius-md)] px-3 py-2 cursor-pointer transition-colors duration-[var(--ap-dur-fast)] hover:bg-[var(--ap-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-focus)]';
+  'inline-flex min-h-[var(--ap-touch)] items-center justify-center gap-2 border-[length:var(--ap-border-width)] border-solid border-[var(--ap-border)] bg-[var(--ap-surface-fill)] text-[var(--ap-text)] text-[length:var(--ap-text-sm)] rounded-[var(--ap-radius-md)] px-3 py-2 cursor-pointer transition-colors duration-[var(--ap-dur-fast)] hover:bg-[var(--ap-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ap-focus)] active:bg-[var(--ap-press)]';
 
 export function ColorCustomizer({ tr }: { tr: Tr }) {
   const theme = useTheme();

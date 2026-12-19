@@ -238,7 +238,7 @@ function Section({
             aria-expanded={open}
             aria-controls={panel}
             onClick={onToggle}
-            className="flex min-h-11 w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm font-semibold text-fg hover:text-acc focus-visible:outline-2 focus-visible:outline-acc"
+            className="flex min-h-11 w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm font-semibold text-fg hover:text-acc focus-visible:outline-2 focus-visible:outline-acc active:bg-ap-press"
           >
             <Icon className="size-4 shrink-0" aria-hidden />
             <span className="min-w-0 flex-1">{spec.title}</span>

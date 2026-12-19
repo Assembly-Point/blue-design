@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@blue-design/core": "^0.2.0",
+    "@blue-design/system-schemas": "^0.2.0",
+    "@hono/zod-openapi": "^1.6.4",
     "@tanstack/react-query": "^5.108.8"
   },
   "peerDependencies": {

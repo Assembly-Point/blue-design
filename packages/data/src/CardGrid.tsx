@@ -239,7 +239,7 @@ export function CardGrid<T>(props: CardGridProps<T>) {
               onDoubleClick: onOpen ? () => onOpen(row) : undefined,
             }
           : {})}
-        className={`relative overflow-hidden rounded-blue-design border border-line bg-panel p-3 transition-colors hover:border-acc aria-selected:border-acc aria-selected:ring-1 aria-selected:ring-acc focus-visible:outline-2 focus-visible:outline-acc ${selectable && !media ? 'pt-14' : ''}`}
+        className={`relative overflow-hidden rounded-blue-design border border-line bg-panel p-3 transition-colors hover:border-acc aria-selected:border-acc aria-selected:ring-1 aria-selected:ring-acc focus-visible:outline-2 focus-visible:outline-acc ${selectable && !media ? 'pt-14' : ''} active:bg-acc/5`}
       >
         {media && (
           <div className="relative -mx-3 -mt-3 mb-3 aspect-video overflow-hidden bg-line">
@@ -447,7 +447,7 @@ export function CardGrid<T>(props: CardGridProps<T>) {
                       : t('Data.Cards.Group.Collapse.Label')
                   }
                   onClick={() => toggleCollapsed(group.key)}
-                  className="flex w-full items-center gap-2 rounded-blue-design-sm px-1 py-1 text-left text-sm font-medium text-fg hover:text-acc focus-visible:outline-2 focus-visible:outline-acc"
+                  className="flex w-full items-center gap-2 rounded-blue-design-sm px-1 py-1 text-left text-sm font-medium text-fg hover:text-acc focus-visible:outline-2 focus-visible:outline-acc hover:bg-ap-hover active:bg-ap-press"
                 >
                   <Chevron className="size-4 shrink-0" aria-hidden />
                   <span className="min-w-0 truncate">{headTitle}</span>

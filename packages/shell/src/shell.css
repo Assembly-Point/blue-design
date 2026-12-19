@@ -175,6 +175,10 @@
   border-color: var(--_acc);
   color: var(--_acc);
 }
+/* Press: a tint under the pointer, colour only, so the button never moves. */
+.aps-btn:not([data-tone="primary"]):active:not(:disabled) {
+  background: color-mix(in srgb, var(--_acc) 12%, transparent);
+}
 .aps-btn[aria-pressed="true"],
 .aps-btn[aria-selected="true"],
 .aps-btn[data-active="true"] {
@@ -194,6 +198,12 @@
   background: var(--_acc);
   color: var(--ap-accent-text);
   border-color: transparent;
+}
+.aps-btn[data-tone="primary"]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--_acc) 88%, var(--ap-text));
+}
+.aps-btn[data-tone="primary"]:active:not(:disabled) {
+  background: color-mix(in srgb, var(--_acc) 76%, var(--ap-text));
 }
 .aps-ghost {
   background: transparent;
@@ -471,6 +481,35 @@
   flex: 1 1 12rem;
   min-width: 0;
 }
+/* The update strip: title, then when and which build, then what is new. */
+.aps-update {
+  align-items: flex-start;
+}
+.aps-update-body {
+  flex: 1 1 14rem;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.aps-update-title {
+  font-weight: 600;
+}
+.aps-update-meta {
+  color: var(--_mute, inherit);
+  font-size: 0.8125rem;
+}
+.aps-update-sub {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+.aps-update-notes {
+  margin: 0;
+  padding-inline-start: 1.1em;
+  /* The reset in the base styles removes bullets; the notes read as a list again. */
+  list-style: disc;
+  font-size: 0.8125rem;
+}
 .aps-pill {
   display: inline-flex;
   align-items: center;
@@ -560,7 +599,7 @@
   height: 14rem;
   overflow: hidden;
   position: relative;
-  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(transparent, var(--ap-black) 15%, var(--ap-black) 85%, transparent);
 }
 .aps-roll > div {
   display: grid;

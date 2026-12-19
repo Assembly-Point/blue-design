@@ -916,14 +916,8 @@
   transform: rotate(calc(var(--ang, 0) * 1deg + 270deg));
 }
 
-/* heart: held big and still while hovered, pumps for a moment after a click */
+/* heart: on hover only the colour changes (no scale, per the colour-only hover rule); pumps for a moment after a click */
 @media (hover: hover) {
-  .blue-design-sp-wrap[data-kind="heart"] {
-    transition: scale 0.4s var(--ap-ease, ease);
-  }
-  .blue-design-sp-wrap[data-kind="heart"]:hover {
-    scale: 1.2;
-  }
   .blue-design-sp-wrap[data-kind="heart"]:hover:not([data-run]) svg {
     animation: none;
     transform: scale(1);

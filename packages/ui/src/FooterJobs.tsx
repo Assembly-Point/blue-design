@@ -53,7 +53,7 @@ export function FooterJobs({ jobs, lang = 'en' }: { jobs: readonly FooterJob[]; 
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex min-h-6 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--ap-border)] bg-transparent px-2 py-0.5 text-[var(--ap-text)] hover:bg-[var(--ap-text)]/10 max-sm:min-h-11 max-sm:px-3"
+        className="inline-flex min-h-6 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--ap-border)] bg-transparent px-2 py-0.5 text-[var(--ap-text)] hover:bg-[var(--ap-text)]/10 max-sm:min-h-11 max-sm:px-3 active:bg-[var(--ap-text)]/20"
       >
         <ListChecks size={13} aria-hidden="true" className="text-[var(--ap-text-muted)]" />
         <span>{summary}</span>

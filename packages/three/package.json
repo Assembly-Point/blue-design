@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@blue-design/adaptive": "^0.2.0",
     "@blue-design/core": "^0.2.0",
     "@blue-design/i18n": "^0.2.0",
     "@blue-design/tokens": "^0.2.0",

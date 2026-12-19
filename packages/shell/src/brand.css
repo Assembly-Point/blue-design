@@ -113,6 +113,10 @@
   color: var(--_acc);
 }
 
+.aps-brand-file:active:not(:disabled) {
+  background: color-mix(in srgb, var(--_acc) 12%, transparent);
+}
+
 .aps-brand-error {
   margin: 0;
   color: var(--_bad);
