@@ -92,9 +92,9 @@ export const landingMessages = registerCatalog(
       'Site.Particles.Mood.Start': 'Garder l’ambiance',
       'Site.Particles.Screen.Action': 'Sur tout l’écran',
       'Site.Particles.Screen.Done': 'Fait',
-      'Site.Motion.Banner.Title': 'Mouvement réduit activé sur cet appareil',
+      'Site.Motion.Banner.Title': 'Mouvement réduit activé',
       'Site.Motion.Banner.Text':
-        'Cette démo a besoin d’animation. Votre appareil demande de réduire les mouvements : les effets ne s’afficheront pas correctement ici.',
+        'Cette démo a besoin d’animation. Le mouvement est réduit (par l’appareil, l’apparence ou le mode économie) : les effets ne s’afficheront pas correctement ici.',
     },
     {
       'Site.Landing.Title': 'Blue Design',
@@ -177,9 +177,9 @@ export const landingMessages = registerCatalog(
       'Site.Particles.Mood.Start': 'Keep it going',
       'Site.Particles.Screen.Action': 'Over the whole screen',
       'Site.Particles.Screen.Done': 'Done',
-      'Site.Motion.Banner.Title': 'Reduced motion is on for this device',
+      'Site.Motion.Banner.Title': 'Reduced motion is on',
       'Site.Motion.Banner.Text':
-        'This demo needs animation. Your device asks to reduce motion, so the effects will not render properly here.',
+        'This demo needs animation. Motion is reduced (by the device, Appearance or economy mode), so the effects will not render properly here.',
     },
   ),
 );

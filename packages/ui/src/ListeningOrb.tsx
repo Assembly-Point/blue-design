@@ -14,6 +14,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { cn } from './cn';
+import { motionReduced } from './motionPref';
 
 export interface ListeningOrbProps {
   /** On: the orb glows and follows `level`. Off: it rests, dim. */
@@ -41,7 +42,7 @@ export function ListeningOrb({
   useEffect(() => {
     const el = ref.current;
     if (!el || !active) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (motionReduced()) {
       el.style.setProperty('--lvl', '0.4');
       return;
     }
