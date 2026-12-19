@@ -1,5 +1,6 @@
 import '@fontsource-variable/lexend';
 
+export { Accordion, type AccordionItem, type AccordionProps, nextOpen } from './Accordion';
 export { Alert, type AlertProps, type AlertTone } from './Alert';
 export { Badge, type BadgeProps, type BadgeTone, type BadgeVariant } from './Badge';
 export { Breadcrumbs, type BreadcrumbsProps, type Crumb } from './Breadcrumbs';
@@ -15,6 +16,7 @@ export { type CrumbRole, crumbRole, findTrail } from './breadcrumbs-model';
 export { useButtonLabelFit } from './buttonLabel';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
+export { Chip, ChipGroup, type ChipGroupProps, type ChipProps } from './Chip';
 export { ColorPicker, type ColorPickerProps } from './ColorPicker';
 export {
   Combobox,
@@ -39,7 +41,6 @@ export { cn } from './cn';
 export { Dialog, type DialogProps } from './Dialog';
 export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
 export { EmptyState, type EmptyStateAction, type EmptyStateProps } from './EmptyState';
-export { FileInput, type FileInputProps } from './FileInput';
 export {
   Footer,
   type FooterLink,

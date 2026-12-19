@@ -34,6 +34,8 @@ function RangeSliderDemo() {
 
 function FileInputDemo() {
   const x = useTx();
+  const [files, setFiles] = useState<File[]>([]);
+  const [error, setError] = useState<string>();
   return (
     <div className="max-w-md">
       <FileInput
@@ -42,6 +44,11 @@ function FileInputDemo() {
         emptyLabel={x('Aucune photo', 'No photo')}
         accept="image/*"
         multiple
+        onFiles={(next) => {
+          setFiles(next);
+          setError(undefined);
+        }}
+        error={error}
       />
     </div>
   );
