@@ -47,6 +47,27 @@ describe('token contrast (WCAG 2.2 AA)', () => {
       ).toBeGreaterThanOrEqual(4.5);
     });
 
+    it(`status and accent text pass 4.5:1 on surface (${scheme})`, () => {
+      for (const name of ['ap-ok', 'ap-warn', 'ap-danger', 'ap-info', 'ap-accent']) {
+        expect(
+          contrast(token(name, scheme), token('ap-surface', scheme)),
+          `--${name} on surface`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+
+    it(`text on the solid accent fill passes 4.5:1 (${scheme})`, () => {
+      expect(
+        contrast(token('ap-accent-text', scheme), token('ap-accent-solid', scheme)),
+      ).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it(`the focus ring is at least 3:1 on surface (${scheme})`, () => {
+      expect(
+        contrast(token('ap-accent', scheme), token('ap-surface', scheme)),
+      ).toBeGreaterThanOrEqual(3);
+    });
+
     it(`body and muted text pass 4.5:1 on surface (${scheme})`, () => {
       expect(
         contrast(token('ap-text', scheme), token('ap-surface', scheme)),

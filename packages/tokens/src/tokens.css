@@ -30,6 +30,8 @@
   --ap-note-mute: light-dark(#8a877f, #98989f);
   --ap-note-line: light-dark(#ebe7dc, #2c2c2e);
   --ap-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
+  /* Pressed state of a quiet control: one step stronger than --ap-hover, so a press is visible under the pointer. */
+  --ap-press: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.18));
   /* Keyboard focus ring. Follows the accent unless a skin or the person's custom colours set it. */
   --ap-focus: var(--ap-accent);
   --ap-ok: light-dark(#1a7f37, #3fb950);
