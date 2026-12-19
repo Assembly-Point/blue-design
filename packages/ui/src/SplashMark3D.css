@@ -14,7 +14,7 @@
   position: relative;
   perspective: 760px;
   /* A soft shadow lifts the paper off the surface; it sits on the flat layer, so 3D is not flattened. */
-  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.28));
+  filter: drop-shadow(0 10px 14px color-mix(in srgb, var(--ap-black) 28%, transparent));
 }
 
 .ap-mark3d-card {

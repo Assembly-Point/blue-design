@@ -76,9 +76,13 @@
   -webkit-mask: radial-gradient(
     farthest-side,
     transparent calc(100% - 0.12em),
-    #000 calc(100% - 0.11em)
+    var(--ap-black) calc(100% - 0.11em)
   );
-  mask: radial-gradient(farthest-side, transparent calc(100% - 0.12em), #000 calc(100% - 0.11em));
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 0.12em),
+    var(--ap-black) calc(100% - 0.11em)
+  );
   animation: blue-design-sp-spin 0.9s linear infinite;
 }
 
@@ -675,7 +679,12 @@
   height: 0.34em;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.53), transparent 40%), var(--c1);
+    radial-gradient(
+      circle at 35% 30%,
+      color-mix(in srgb, var(--ap-white) 53%, transparent),
+      transparent 40%
+    ),
+    var(--c1);
   animation:
     blue-design-sp-drop 0.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate,
     blue-design-sp-ballcolor 3.2s linear infinite;
