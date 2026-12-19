@@ -116,6 +116,16 @@ for (const p of packages) {
   const { private: _private, scripts: _scripts, ...manifest } = p.json;
   manifest.exports = exportsOut;
   manifest.files = ['**/*'];
+  // Registry metadata the source manifests do not carry. UNLICENSED because no open-source licence
+  // has been chosen yet; change it here, once, when that decision is made.
+  manifest.license = 'UNLICENSED';
+  manifest.repository = {
+    type: 'git',
+    url: 'git+https://github.com/Assembly-Point/apds.git',
+    directory: `packages/${p.dir}`,
+  };
+  manifest.homepage = 'https://alderoberge.com/design';
+  manifest.publishConfig = { access: 'restricted' };
   writeFileSync(join(dist, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(`built ${p.json.name} (${entries.size} entries, ${assets.size} assets)`);
 }
