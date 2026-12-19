@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { b64urlEncode } from './crypto';
+import { b64urlDecode, b64urlEncode } from './crypto';
 import type { Fetch } from './google';
 import {
   GOOGLE_REVOKE_URL,
@@ -25,7 +25,11 @@ describe('sealSecret / openSecret', () => {
   it('returns null for a wrong key or a tampered value, never throws', async () => {
     const sealed = await sealSecret(key(1), 'secret');
     expect(await openSecret(key(2), sealed)).toBeNull();
-    expect(await openSecret(key(1), `${sealed.slice(0, -2)}AA`)).toBeNull();
+    // Flip one byte of the ciphertext. Rewriting the last base64 characters is not enough: they can
+    // already hold those bits (1 run in 256), and then nothing was tampered with.
+    const bytes = b64urlDecode(sealed);
+    bytes[20] = (bytes[20] ?? 0) ^ 0xff;
+    expect(await openSecret(key(1), b64urlEncode(bytes))).toBeNull();
     expect(await openSecret(key(1), 'not-a-sealed-value')).toBeNull();
   });
 
