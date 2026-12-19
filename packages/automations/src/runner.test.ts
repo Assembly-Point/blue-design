@@ -2,13 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { LOG_LIMIT, type LogEntry, type Rule } from './model';
 import { createRunner, type RunnerPorts } from './runner';
 
-function setup(rules: Rule[], opts: { commandOk?: boolean } = {}) {
+function setup(
+  rules: Rule[],
+  opts: { commandOk?: boolean; lastRuns?: RunnerPorts['lastRuns'] } = {},
+) {
   let now = Date.parse('2026-12-17T08:00:00');
   const log: LogEntry[] = [];
   const notified: string[] = [];
   const ran: string[] = [];
   const ports: RunnerPorts = {
     rules: () => rules,
+    lastRuns: opts.lastRuns,
     appendLog: (e, keep) => {
       log.unshift(e);
       log.length = Math.min(log.length, keep);
@@ -43,6 +47,21 @@ describe('schedule triggers', () => {
     const fired = t.runner.tick();
     expect(fired).toHaveLength(1);
     expect(t.notified).toEqual(['Hello']);
+  });
+
+  it('a daily rule that already ran today stays quiet after a page reload, and runs the next day', () => {
+    const daily: Rule = {
+      ...interval,
+      trigger: { kind: 'schedule', mode: 'daily', time: '07:00' },
+    };
+    let runs: Record<string, number> = {};
+    const lastRuns = { read: () => runs, write: (next: Record<string, number>) => (runs = next) };
+    const first = setup([daily], { lastRuns });
+    expect(first.runner.tick()).toHaveLength(1);
+    const reloaded = setup([daily], { lastRuns });
+    expect(reloaded.runner.tick()).toHaveLength(0);
+    reloaded.advance(24 * 60 * 60_000);
+    expect(reloaded.runner.tick()).toHaveLength(1);
   });
 
   it('a daily rule fires once per day, at or after its time', () => {

@@ -193,7 +193,7 @@ export function LensButton({ compact = false, className }: LensButtonProps) {
   return (
     <div ref={setAnchor} className={`flex items-center gap-1 ${className ?? ''}`}>
       <Button
-        variant="secondary"
+        variant={compact ? 'ghost' : 'secondary'}
         pearl={on}
         icon={<ScanEye className="size-4" />}
         aria-pressed={on}

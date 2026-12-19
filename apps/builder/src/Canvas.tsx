@@ -156,12 +156,14 @@ export function Canvas({ onContextMenu }: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
   const anchor = useRef<{ cx: number; cy: number; ux: number; uy: number } | null>(null);
   const glide = useRef(0);
+  const autoFit = useRef(true);
   const [frameH, setFrameH] = useState(640);
   const [hand, setHand] = useState(false);
   const [panning, setPanning] = useState(false);
 
   /** Zooms about a screen point (the pointer, or the middle of the stage) so that point stays put. */
   const zoomTo = (next: number, cx?: number, cy?: number) => {
+    autoFit.current = false;
     const st = stageRef.current;
     const f = frameRef.current;
     if (!st || !f) return useBuilder.getState().setZoom(next);
@@ -192,6 +194,26 @@ export function Canvas({ onContextMenu }: Props) {
       st.scrollTo({ left: (st.scrollWidth - st.clientWidth) / 2, top: 0 }),
     );
   };
+
+  // A page wider than the stage opens fitted and centred: at 100% the desktop page starts off screen.
+  // It follows the stage while the side panels settle, until the person zooms.
+  useLayoutEffect(() => {
+    const st = stageRef.current;
+    if (!st || typeof ResizeObserver === 'undefined') return;
+    autoFit.current = true;
+    const ro = new ResizeObserver(() => {
+      if (!autoFit.current || !st.clientWidth) return;
+      const fitted = (st.clientWidth - 2 * 32) / DEVICES[device];
+      useBuilder.getState().setZoom(Math.min(1, Math.max(0.1, fitted)));
+      requestAnimationFrame(() => {
+        const f = frameRef.current?.getBoundingClientRect();
+        const s = st.getBoundingClientRect();
+        if (f) st.scrollLeft += f.left + f.width / 2 - (s.left + s.width / 2);
+      });
+    });
+    ro.observe(st);
+    return () => ro.disconnect();
+  }, [device]);
 
   // Keep the scroll so the point under the pointer does not move while zooming.
   useLayoutEffect(() => {

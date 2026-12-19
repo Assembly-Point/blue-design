@@ -1,5 +1,19 @@
 # Changelog
 
+- Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.
+  fr: Boutons : les boutons sans texte affichent de nouveau leur icône à sa pleine taille; elle était réduite à 10 px. En mode sombre, le contour des boutons et l’effet nacré n’éblouissent plus.
+- Automations: a daily rule runs once a day, not again each time the page is opened, so its notice no longer covers every page.
+  fr: Automatisations : une règle quotidienne s’exécute une fois par jour, et non à chaque ouverture de la page; son avis ne couvre donc plus chaque page.
+- Phone: the Comparisons page fits the screen, long names wrap in the More menu, the header buttons sit on the right, and each table filter shows the column it filters.
+  fr: Téléphone : la page Comparaisons tient dans l’écran, les longs noms passent à la ligne dans le menu Plus, les boutons de l’en-tête sont à droite, et chaque filtre de table affiche sa colonne.
+- Search palette: no more box around the text inside the search bar, and long results wrap instead of being cut.
+  fr: Palette de recherche : plus de cadre autour du texte dans la barre de recherche, et les longs résultats passent à la ligne au lieu d’être coupés.
+- Chess board: pieces fit their squares at every size, and black pieces are readable in dark mode.
+  fr: Échiquier : les pièces tiennent dans leurs cases à toutes les tailles, et les pièces noires sont lisibles en mode sombre.
+- Backups: the status says "Saved to the cloud" only after a real cloud save.
+  fr: Sauvegardes : l’état affiche « Sauvegardé dans le nuage » seulement après une vraie sauvegarde dans le nuage.
+- Builder: the page opens fitted and centred, and the side menu scrolls to the current page.
+  fr: Éditeur visuel : la page s’ouvre ajustée et centrée; le menu latéral du site défile jusqu’à la page courante.
 - Brand page: About, Brand is now a ready-made page any app can show with its own logo, colours, typefaces and files. Each colour copies its code in one tap, the logo is shown on dark and light, and the mark downloads as SVG or as a 1024 px PNG drawn in the browser.
   fr: Page de marque : À propos, Marque est maintenant une page toute prête que chaque application peut afficher avec son logo, ses couleurs, ses polices et ses fichiers. Chaque couleur copie son code d’un toucher, le logo est présenté sur fond sombre et clair, et le symbole se télécharge en SVG ou en PNG de 1024 px dessiné dans le navigateur.
 - Splash: the site now paints its icon, name and a loading bar from the first bytes of the page, before any script arrives, in light or dark mode; after 15 seconds it offers a reload link. Apps add the same with one Vite plugin. The loading splash also skips on any key or tap, and can show the version and build age.

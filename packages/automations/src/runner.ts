@@ -16,6 +16,8 @@ import { isScheduleDue, type ScheduleState } from './schedule';
 export interface RunnerPorts {
   rules(): Rule[];
   appendLog(entry: LogEntry, keepLast: number): void;
+  /** Last scheduled run per rule id, kept across reloads. Without it a daily rule fires on every page load. */
+  lastRuns?: { read(): Record<string, number>; write(runs: Record<string, number>): void };
   commands: { run(id: string): boolean };
   notify(input: {
     level: 'info' | 'success' | 'warning' | 'error';
@@ -57,6 +59,8 @@ function execute(action: Action, ports: RunnerPorts): { ok: boolean; message: st
 export function createRunner(ports: RunnerPorts): Runner {
   const schedule = new Map<string, ScheduleState>();
   const busy = new Set<string>();
+  const saveRun = (id: string, at: number) =>
+    ports.lastRuns?.write({ ...ports.lastRuns.read(), [id]: at });
 
   function fire(rule: Rule, trigger: LogEntry['trigger']): LogEntry | undefined {
     if (busy.has(rule.id)) return undefined;
@@ -86,13 +90,18 @@ export function createRunner(ports: RunnerPorts): Runner {
       const out: LogEntry[] = [];
       for (const rule of ports.rules()) {
         if (!rule.enabled || rule.trigger.kind !== 'schedule') continue;
-        const state = schedule.get(rule.id) ?? {};
+        // Interval clocks restart with the page; a daily rule must know it already ran today, here or in another tab.
+        const state =
+          rule.trigger.mode === 'daily' && ports.lastRuns
+            ? { lastRunAt: ports.lastRuns.read()[rule.id] }
+            : (schedule.get(rule.id) ?? {});
         if (state.lastRunAt === undefined && rule.trigger.mode === 'interval') {
           schedule.set(rule.id, { lastRunAt: now });
           continue;
         }
         if (!isScheduleDue(rule, state, now)) continue;
         schedule.set(rule.id, { lastRunAt: now });
+        if (rule.trigger.mode === 'daily') saveRun(rule.id, now);
         const e = fire(rule, 'schedule');
         if (e) out.push(e);
       }

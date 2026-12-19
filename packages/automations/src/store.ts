@@ -6,7 +6,14 @@
  * falls back to an empty list instead of breaking the page. Pass an adapter in tests (memoryAdapter).
  */
 import { registerKey, type StorageAdapter } from '@blue-design/core/storage';
-import { LOG_LIMIT, type LogEntry, LogEntrySchema, type Rule, RulesSchema } from './model';
+import {
+  LastRunsSchema,
+  LOG_LIMIT,
+  type LogEntry,
+  LogEntrySchema,
+  type Rule,
+  RulesSchema,
+} from './model';
 
 export const rulesKey = registerKey<Rule[]>({
   key: 'apds.automations.rules',
@@ -22,6 +29,15 @@ export const logKey = registerKey<LogEntry[]>({
   schema: LogEntrySchema.array().max(LOG_LIMIT),
   fallback: [],
   label: 'Automations run log',
+});
+
+/** When each scheduled rule last ran (rule id to epoch ms), so a reload does not run a daily rule again. */
+export const lastRunsKey = registerKey<Record<string, number>>({
+  key: 'apds.automations.lastRuns',
+  version: 1,
+  schema: LastRunsSchema,
+  fallback: {},
+  label: 'Automations last runs',
 });
 
 export function readRules(adapter?: StorageAdapter): Rule[] {

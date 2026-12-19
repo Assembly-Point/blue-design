@@ -6,6 +6,9 @@
 }
 
 :root {
+  --ap-pearl-edge: light-dark(#fff, rgba(255, 255, 255, 0.25));
+  /* The rim is a highlight on light buttons; at full strength on dark it reads as a broken border. */
+  --ap-rim: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.22));
   --ap-pearl-stops: #ff9ad5, #ffd29a, #fff59a, #9affc8, #9ad5ff, #c59aff, #ff9ad5;
   --ap-pearl: conic-gradient(from var(--ap-outline-angle), var(--ap-pearl-stops));
 }
@@ -72,11 +75,19 @@
 /* Pearl: a soft iridescent surface with a gloss sweep on hover */
 .blue-design-pearl {
   position: relative;
-  color: #2a2540;
-  background: linear-gradient(120deg, #fdfbff, #e9e4f5 28%, #fbe9f2 52%, #e3f1fb 76%, #fdfbff);
+  /* Dark mode keeps the same tints, deep instead of white, so a pearl button never glares. */
+  color: light-dark(#2a2540, #f1ecff);
+  background: linear-gradient(
+    120deg,
+    light-dark(#fdfbff, #2f2a44),
+    light-dark(#e9e4f5, #3a3157) 28%,
+    light-dark(#fbe9f2, #4a2f49) 52%,
+    light-dark(#e3f1fb, #253c55) 76%,
+    light-dark(#fdfbff, #2f2a44)
+  );
   background-size: 220% 100%;
   box-shadow:
-    inset 0 1px 0 #fff,
+    inset 0 1px 0 var(--ap-pearl-edge),
     inset 0 -1px 0 rgba(120, 100, 170, 0.18),
     0 1px 8px rgba(197, 154, 255, 0.35);
   transition:
@@ -86,7 +97,7 @@
 .blue-design-pearl:hover {
   background-position: 100% 0;
   box-shadow:
-    inset 0 1px 0 #fff,
+    inset 0 1px 0 var(--ap-pearl-edge),
     inset 0 -1px 0 rgba(120, 100, 170, 0.18),
     0 2px 14px rgba(255, 154, 213, 0.5);
 }
@@ -249,10 +260,10 @@ button.relative:not(.blue-design-bare)::after {
   pointer-events: none;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.85),
+    var(--ap-rim),
     rgba(255, 255, 255, 0.12) 38%,
     rgba(255, 255, 255, 0) 62%,
-    rgba(255, 255, 255, 0.3)
+    light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.08))
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,

@@ -16,3 +16,4 @@
 - 2026-12-18 claude: to screenshot the site locally, run vite with root apps/site and set localStorage apds.onboarding.v1 to {"done":true}, or every route redirects to /onboarding.
 - 2026-12-18 claude: never name two files in one folder that differ only by case (VolumeIcon.tsx vs volumeIcon.ts): the Windows runner resolves the wrong one and Deploy fails with MISSING_EXPORT while Linux builds fine. Name logic files differently (volumeLevel.ts).
 - 2026-12-18 claude: before adding a public hook or helper to a package, grep every package for the name (a second useReducedMotion in packages/three failed CI via scripts/check-exports.mjs); run `node scripts/check.mjs` locally, not only biome and tests.
+- 2026-12-19 claude: `cn()` does not resolve Tailwind conflicts: `px-3` plus `p-0` keeps the padding and squeezed every icon-only button icon to 10 px. Put conflicting classes in separate branches.

@@ -311,7 +311,8 @@ export function Inspector({
         'flex flex-col bg-panel text-fg',
         floating
           ? 'w-72 max-w-full rounded-blue-design border border-line shadow-xl'
-          : 'h-full w-full border-l border-line md:w-80',
+          : // max-w-full: in a narrow split pane 20rem would run past the edge and crop the content.
+            'h-full w-full max-w-full border-l border-line md:w-80',
       )}
     >
       <header

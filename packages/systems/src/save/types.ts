@@ -13,7 +13,8 @@
  * Gotcha: a higher durability number means the place keeps the data longer, and it wins the status line.
  */
 export type TargetKind = 'local' | 'cloud' | 'drive';
-export type TargetState = 'off' | 'saving' | 'saved' | 'error' | 'needs-access';
+/** idle: the place is ready but holds no save yet, so nothing may claim the work is safe there. */
+export type TargetState = 'off' | 'idle' | 'saving' | 'saved' | 'error' | 'needs-access';
 export type BrowserState = 'saved' | 'saving' | 'dirty' | 'failed';
 
 export interface TargetStatus {

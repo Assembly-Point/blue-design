@@ -294,9 +294,19 @@
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 8px;
 }
-.aps-sheet-item {
+.aps-btn.aps-sheet-item {
+  /* !important: the label lock (useButtonLabelFit) writes an inline width, but here the grid sets it. */
+  min-width: 0 !important;
   min-height: 72px;
   flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+/* Long names wrap inside their tile instead of running over the next one. */
+.aps-sheet-item > span {
+  max-width: 100%;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
 }
 
 /* Tabs */

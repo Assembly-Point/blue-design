@@ -19,6 +19,12 @@ describe('saveLabel ranking', () => {
     expect(saveLabel('saved', { cloud: t.cloud, local: t.local }).key).toBe('error');
     expect(saveLabel('saved', { local: t.local }).key).toBe('saving');
   });
+  it('never says the cloud has a copy before the first save there', () => {
+    const m = createSaveManager({
+      targets: [{ kind: 'cloud', label: 'Cloud', durability: 2, save: async () => {} }],
+    });
+    expect(saveLabel('saved', m.store.getState().targets).key).toBe('savedBrowser');
+  });
   it('names the most durable saved target', () => {
     const s = { state: 'saved' as const };
     expect(saveLabel('saved', { local: s, cloud: s }).key).toBe('savedCloud');
