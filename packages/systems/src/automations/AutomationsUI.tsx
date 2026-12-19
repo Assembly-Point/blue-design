@@ -120,7 +120,7 @@ const CAT: Record<NodeCategory, { color: string; icon: React.ReactNode }> = {
 
 const STATUS_ICON: Record<StepStatus, React.ReactNode> = {
   pending: <Clock size={14} />,
-  running: <Loader2 size={14} className="animate-spin" />,
+  running: <Loader2 size={14} className="motion-safe:animate-spin" />,
   done: <CheckCircle2 size={14} />,
   failed: <XCircle size={14} />,
   skipped: <MinusCircle size={14} />,
