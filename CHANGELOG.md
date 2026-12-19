@@ -1,5 +1,7 @@
 # Changelog
 
+- Link previews and icons: every page now colours the browser bar for light and dark mode, names itself properly when added to an iPhone or Android home screen, and carries structured data that search engines and AI assistants read. The installed app gains a description, an id and categories. Apps can also swap their tab icon live: a holiday look (New Year, Valentine's Day, St. Patrick's Day, Easter, Fête nationale, Halloween, Christmas; preview with ?season=) or an unread badge.
+  fr: Aperçus de liens et icônes : chaque page colore la barre du navigateur en mode clair et sombre, porte le bon nom une fois ajoutée à l’écran d’accueil d’un iPhone ou d’Android, et fournit des données structurées lues par les moteurs de recherche et les assistants IA. L’application installée reçoit une description, un identifiant et des catégories. Les applications peuvent aussi changer leur icône d’onglet en direct : une allure de fête (Jour de l’An, Saint-Valentin, Saint-Patrick, Pâques, Fête nationale, Halloween, Noël; aperçu avec ?season=) ou une pastille de non-lus.
 - Gantt: a task that ends in a very distant year no longer freezes the page. The ruler spaces its dates out instead.
   fr: Échéancier : une tâche qui se termine dans une année très lointaine ne fige plus la page. La règle espace plutôt ses dates.
 - Kanban: picking several cards (Shift or Ctrl/Cmd click) no longer opens the card panel: the bar shows the count and the bulk actions, and the count reads "1 card selected" or "3 cards selected".

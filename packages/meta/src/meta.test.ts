@@ -42,6 +42,32 @@ describe('buildMeta', () => {
     expect(tags.some((t) => t.tag === 'link' && t.attrs.rel === 'manifest')).toBe(true);
   });
 
+  it('writes light and dark theme colours, iOS web-app tags and safe JSON-LD', () => {
+    const tags = buildMeta({
+      ...input,
+      description: 'Blue Design </script><b>: components and tokens.',
+      themeColorLight: '#f6f7f9',
+      webApp: { title: 'Blue' },
+      structuredData: { category: 'DesignApplication' },
+    });
+    const themes = tags.filter((t) => t.tag === 'meta' && t.attrs.name === 'theme-color');
+    expect(themes.map((t) => (t as { attrs: Record<string, string> }).attrs.media)).toEqual([
+      '(prefers-color-scheme: dark)',
+      '(prefers-color-scheme: light)',
+    ]);
+    const value = (n: string) =>
+      (get(tags, n) as unknown as { attrs: { content: string } }).attrs.content;
+    expect(value('apple-mobile-web-app-title')).toBe('Blue');
+    expect(value('apple-mobile-web-app-status-bar-style')).toBe('black-translucent');
+    expect(value('color-scheme')).toBe('dark light');
+    const script = tags.find((t) => t.tag === 'script') as { text: string };
+    expect(script.text).not.toContain('</script>');
+    expect(JSON.parse(script.text).description).toContain('</script><b>');
+    expect(metaToHtml({ ...input, structuredData: { category: 'X' } })).toContain(
+      '<script type="application/ld+json">{"@context"',
+    );
+  });
+
   it('rejects incomplete input', () => {
     expect(() => buildMeta({ ...input, description: 'too short' })).toThrow();
     expect(() => buildMeta({ ...input, url: '/relative' })).toThrow();
