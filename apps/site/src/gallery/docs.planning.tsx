@@ -6,7 +6,7 @@
  * Problem: these four came from Blue List and Folding and had no entry on the Components page.
  * What it does: one doc each, with a day of work at the farm and a pie box to fold.
  * Gotcha: the planner's clock is frozen at 10:20, so the page looks the same at any hour. StopTimeline lives in
- * @blue-design/three, so it loads only when its demo scrolls into view and Three.js stays out of the page bundle.
+ * @blue-design/three, so its demo is a separate file that loads when it scrolls into view.
  */
 import {
   DayPlanner,
@@ -16,14 +16,11 @@ import {
   type VerdictIssue,
   VerdictPanel,
 } from '@blue-design/data';
-import { Box, Package, Square } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
 import { doc } from './types';
 import { useTx } from './useTx';
 
-const StopTimeline = lazy(() =>
-  import('@blue-design/three').then((m) => ({ default: m.StopTimeline })),
-);
+const StopTimelineLive = lazy(() => import('./StopTimelineDemo'));
 
 const at = (hour: number, minute = 0) => hour * 60 + minute;
 
@@ -131,20 +128,9 @@ function VerdictPanelDemo() {
 }
 
 function StopTimelineDemo() {
-  const x = useTx();
-  const [angle, setAngle] = useState(90);
   return (
     <Suspense fallback={<div className="min-h-24" aria-busy="true" />}>
-      <StopTimeline
-        value={angle}
-        onChange={setAngle}
-        sliderLabel={x('Angle de pliage de la boîte à tarte', 'Pie box fold angle')}
-        stops={[
-          { id: 'flat', value: 0, label: x('À plat', 'Flat'), icon: <Square size={16} /> },
-          { id: 'half', value: 90, label: x('À moitié', 'Half'), icon: <Box size={16} /> },
-          { id: 'closed', value: 180, label: x('Fermée', 'Closed'), icon: <Package size={16} /> },
-        ]}
-      />
+      <StopTimelineLive />
     </Suspense>
   );
 }
