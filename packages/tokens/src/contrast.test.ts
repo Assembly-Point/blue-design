@@ -47,6 +47,16 @@ describe('token contrast (WCAG 2.2 AA)', () => {
       ).toBeGreaterThanOrEqual(4.5);
     });
 
+    it(`side fills are 3:1 and side inks 4.5:1 on every surface (${scheme})`, () => {
+      for (const surface of ['ap-bg', 'ap-surface', 'ap-surface-2']) {
+        const base = token(surface, scheme);
+        for (const side of ['ap-side-1', 'ap-side-2']) {
+          expect(contrast(token(side, scheme), base)).toBeGreaterThanOrEqual(3);
+          expect(contrast(token(`${side}-ink`, scheme), base)).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    });
+
     it(`body and muted text pass 4.5:1 on surface (${scheme})`, () => {
       expect(
         contrast(token('ap-text', scheme), token('ap-surface', scheme)),
