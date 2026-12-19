@@ -1,5 +1,7 @@
 # Changelog
 
+- Phone bar: the More button is marked as current when the page you are on sits behind it, buttons keep their 56px height next to an app's own 44px rule, and apps can import the bar alone from `@blue-design/shell/nav`.
+  fr: Barre du téléphone : le bouton Plus est marqué comme courant quand la page affichée s’y trouve, les boutons gardent leurs 56 px à côté de la règle de 44 px d’une application, et les applications peuvent importer la barre seule depuis `@blue-design/shell/nav`.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
   fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
