@@ -4,6 +4,8 @@
   fr: Chaque bouton, ligne de menu, ligne de liste, onglet et tuile change maintenant de couleur quand vous le touchez ou cliquez dessus, aussi sur téléphone, où le survol n’existe pas. Rien ne bouge ni ne grossit.
 - Accessibility: spinners stop turning under reduced motion, a toast is announced once instead of twice, and Tab wraps through text areas and selects inside a dialog. The heart spinner changes colour on hover instead of growing.
   fr: Accessibilité : les tournettes s’arrêtent sous la réduction de mouvement, une notification n’est annoncée qu’une fois au lieu de deux, et Tab boucle aussi dans les zones de texte et les listes déroulantes d’une fenêtre. Le cœur tournant change de couleur au survol au lieu de grossir.
+- Apps with a volume slider or mixer download about 34 KB less: the speaker icon no longer loads the whole icon set.
+  fr: Les applications avec un curseur de volume ou un mélangeur téléchargent environ 34 Ko de moins : l’icône de haut-parleur ne charge plus tout le jeu d’icônes.
 - The Tests page announces its error to screen readers when the test results cannot load.
   fr: La page Tests annonce son erreur aux lecteurs d’écran quand les résultats des tests ne peuvent pas être chargés.
 - Data table filters use the shared list field, so they match every other form and keep a large tap target on phones.
