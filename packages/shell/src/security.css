@@ -41,3 +41,85 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* Signed-out sign-in card: a blurred picture of the app behind a solid panel with the logo and the Google button.
+   The backdrop is a 128 px screenshot, so the blur only softens it; the panel is solid because the picture is already soft. */
+.aps-signin-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+  padding: 24px 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #05060d center / cover no-repeat;
+}
+.aps-signin-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #05060d center / cover no-repeat;
+  filter: blur(14px) saturate(1.35) brightness(1.05);
+  /* Scaled up 10% so the blur never shows a soft edge at the borders of the card. */
+  transform: scale(1.1);
+}
+.aps-signin-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 6, 13, 0.05) 0%,
+    rgba(5, 6, 13, 0.45) 65%,
+    rgba(5, 6, 13, 0.8) 100%
+  );
+}
+.aps-signin-panel {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(360px, 100%);
+  box-sizing: border-box;
+  padding: 32px 24px 28px;
+  border-radius: 24px;
+  background: rgba(12, 14, 24, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  color: #eef1ff;
+  text-align: center;
+}
+.aps-signin-logo {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px var(--accent-shadow, rgba(29, 63, 154, 0.5));
+}
+.aps-signin-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.aps-signin-name {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #eef1ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aps-signin-panel {
+    animation: aps-signin-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes aps-signin-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
