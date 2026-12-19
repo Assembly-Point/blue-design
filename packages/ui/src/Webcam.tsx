@@ -14,6 +14,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from './Button';
 import { useUiT } from './catalog';
 import { cn } from './cn';
+import { Select } from './Select';
 
 async function isListed(id: string): Promise<boolean> {
   return (await listDevices('videoinput')).some((d) => d.deviceId === id);
@@ -143,12 +144,13 @@ export function Webcam({ onStream, onSnapshot, savedDeviceId, className }: Webca
           aria-label={t('Ui.Webcam.Mirror.Label')}
           onClick={() => setMirror((m) => !m)}
         />
-        <select
-          aria-label={t('Ui.Webcam.Input.Label')}
+        <Select
+          hideLabel
+          label={t('Ui.Webcam.Input.Label')}
           value={savedMissing && savedDeviceId ? savedDeviceId : deviceId}
           disabled={!live || devices.length < 2}
           onChange={(e) => void start(e.target.value)}
-          className="min-w-0 max-w-full flex-1 rounded-blue-design-sm border border-line bg-panel px-2 py-1.5 text-sm"
+          className="min-w-0 max-w-full flex-1"
         >
           {!devices.length && <option value="">{t('Ui.Webcam.Default.Label')}</option>}
           {savedMissing && savedDeviceId && (
@@ -161,7 +163,7 @@ export function Webcam({ onStream, onSnapshot, savedDeviceId, className }: Webca
               {d.label}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
       {savedMissing && <p className="m-0 text-sm text-mute">{t('Ui.Webcam.Saved.Hint')}</p>}
       {state === 'error' && (
