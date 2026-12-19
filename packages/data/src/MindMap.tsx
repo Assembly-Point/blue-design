@@ -34,7 +34,7 @@ export function MindMap({ nodes, selectedId, onSelect, labels: labelsProp }: Min
   const labels = labelsProp ?? { title: t('Data.MindMap.Title'), empty: t('Data.MindMap.Empty') };
   const placed = useMemo(() => layoutMindMap(nodes), [nodes]);
   if (placed.length === 0) {
-    return <p className="text-sm text-muted">{labels.empty}</p>;
+    return <p className="text-sm text-mute">{labels.empty}</p>;
   }
   const byId = new Map(placed.map((p) => [p.id, p]));
   const width = Math.max(...placed.map((p) => p.x)) + NODE_W + PAD * 2;

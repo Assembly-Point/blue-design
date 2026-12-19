@@ -46,3 +46,4 @@
 - 2026-12-19 claude (swarm): iteration 1 audits done; see APDS_SWARM_STATE.md. Open: access to Assembly-Point/ap; run npm ci and npm run check for a baseline; fix Dropdown focus model first.
 - 2026-12-19 claude (swarm r2): check the new field edge (--ap-border-input) in every skin, light and dark, by screenshot; skins may need their own value.
 - 2026-12-19 claude: BarChart category labels overlap when names are long (/design/components, BarChart demo at 1280 px: "Champ du Ruisseau" runs into "Butte à Gilles"). Fix: wrap or rotate labels in packages/charts/src/BarChart.tsx, or switch to BarList below a width.
+- 2026-12-19 claude: the site entry chunk is 635 KB gzip on first load (node scripts/check-bundle.mjs --json after a build). Split apps/site routes with React.lazy so /design/ loads less, then lower firstLoadJsGzip in scripts/bundle-budget.json.

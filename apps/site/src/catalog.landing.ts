@@ -37,6 +37,7 @@ export const landingMessages = registerCatalog(
         'Un tableau de bord assemblé avec les mêmes composants : indicateurs, graphiques et tableaux. Les données sont fictives (une bleuetière).',
       'Site.Landing.Screen.All.Action': 'Tous les écrans',
       'Site.Landing.Details.Action': 'Détails',
+      'Site.Landing.Details.For': 'Détails de {title}',
       'Site.Landing.Card.Button.Title': 'Bouton',
       'Site.Landing.Card.Button.What':
         'L’action principale d’une page, toujours avec une icône. Quatre variantes.',
@@ -123,6 +124,7 @@ export const landingMessages = registerCatalog(
         'A dashboard assembled from the same components: indicators, charts and tables. The data is made up (a blueberry farm).',
       'Site.Landing.Screen.All.Action': 'All screens',
       'Site.Landing.Details.Action': 'Details',
+      'Site.Landing.Details.For': 'Details for {title}',
       'Site.Landing.Card.Button.Title': 'Button',
       'Site.Landing.Card.Button.What':
         'The main action of a page, always with an icon. Four variants.',

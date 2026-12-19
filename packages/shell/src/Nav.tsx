@@ -152,6 +152,8 @@ export function MobileNav({
             type="button"
             aria-expanded={open}
             aria-haspopup="dialog"
+            // The current page can live behind "More": the button then carries the active mark.
+            aria-current={rest.some((i) => i.id === active) ? 'page' : undefined}
             onClick={() => setOpen((v) => !v)}
           >
             <span className="aps-mnav-icon">

@@ -19,7 +19,7 @@ const ROLE: Record<string, string> = {
   panel: 'surface',
   line: 'border',
   fg: 'text',
-  mute: 'text-muted',
+  mute: 'text-mute',
   acc: 'accent',
   'acc-fg': 'accent-text',
   'acc-solid': 'accent-solid',

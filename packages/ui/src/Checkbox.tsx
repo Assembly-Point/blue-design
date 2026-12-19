@@ -54,7 +54,7 @@ export function Checkbox({
         htmlFor={inputId}
         className={cn(
           'inline-flex cursor-pointer items-start gap-2.5 text-sm text-fg',
-          disabled && 'cursor-not-allowed opacity-50',
+          disabled && 'cursor-not-allowed opacity-(--ap-disabled-opacity)',
         )}
       >
         <input
