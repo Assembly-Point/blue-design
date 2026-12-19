@@ -11,7 +11,7 @@
  */
 
 import type { MediaDevice } from '@blue-design/core/media';
-import { Button, Slider, Switch, VolumeIcon } from '@blue-design/ui';
+import { Button, Select, Slider, Switch, VolumeIcon } from '@blue-design/ui';
 import { Headphones, Mic, MicOff, Warehouse, Waves } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { detectLang, type Lang, type MsgKey, t } from './catalog';
@@ -126,12 +126,13 @@ export function MicrophonePanel({
         >
           {live ? tr('Audio.Mic.Stop.Action') : tr('Audio.Mic.Start.Action')}
         </Button>
-        <select
-          aria-label={tr('Audio.Mic.Input.Label')}
+        <Select
+          hideLabel
+          label={tr('Audio.Mic.Input.Label')}
           value={s.deviceId}
           disabled={!live}
           onChange={(e) => void mic.start(e.target.value)}
-          className="min-w-0 max-w-full flex-1 rounded-blue-design-sm border border-line bg-panel px-2 py-1.5 text-sm"
+          className="min-w-0 max-w-full flex-1"
         >
           {!devices.length && <option value={s.deviceId}>{tr('Audio.Mic.Default.Label')}</option>}
           {devices.map((d) => (
@@ -139,7 +140,7 @@ export function MicrophonePanel({
               {d.label}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
       {s.state === 'error' && (
         <p role="alert" className="m-0 text-sm text-bad">

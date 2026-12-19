@@ -3,6 +3,7 @@
  * into a candidate rule that parseRule() then validates, so the form and the model cannot disagree.
  * The command picker lists only palette commands, so a rule can run nothing else.
  */
+import { Select } from '@blue-design/ui';
 import { type AutoLang, t } from './i18n';
 import type { Rule } from './model';
 
@@ -74,31 +75,27 @@ export function RuleForm({ lang, form, onChange, commandIds, error }: Props) {
         <input className={input} value={form.name} onChange={(e) => set('name', e.target.value)} />
       </label>
 
-      <label className={field}>
-        {t('Automations.Trigger.Kind', lang)}
-        <select
-          className={input}
-          value={form.triggerKind}
-          onChange={(e) => set('triggerKind', e.target.value as FormState['triggerKind'])}
-        >
-          <option value="schedule">{t('Automations.Trigger.Schedule', lang)}</option>
-          <option value="data">{t('Automations.Trigger.Data', lang)}</option>
-        </select>
-      </label>
+      <Select
+        label={t('Automations.Trigger.Kind', lang)}
+        value={form.triggerKind}
+        onChange={(e) => set('triggerKind', e.target.value as FormState['triggerKind'])}
+        options={[
+          { value: 'schedule', label: t('Automations.Trigger.Schedule', lang) },
+          { value: 'data', label: t('Automations.Trigger.Data', lang) },
+        ]}
+      />
 
       {form.triggerKind === 'schedule' && (
         <>
-          <label className={field}>
-            {t('Automations.Trigger.Mode', lang)}
-            <select
-              className={input}
-              value={form.mode}
-              onChange={(e) => set('mode', e.target.value as FormState['mode'])}
-            >
-              <option value="interval">{t('Automations.Trigger.Interval', lang)}</option>
-              <option value="daily">{t('Automations.Trigger.Daily', lang)}</option>
-            </select>
-          </label>
+          <Select
+            label={t('Automations.Trigger.Mode', lang)}
+            value={form.mode}
+            onChange={(e) => set('mode', e.target.value as FormState['mode'])}
+            options={[
+              { value: 'interval', label: t('Automations.Trigger.Interval', lang) },
+              { value: 'daily', label: t('Automations.Trigger.Daily', lang) },
+            ]}
+          />
           {form.mode === 'interval' ? (
             <label className={field}>
               {t('Automations.Trigger.Minutes', lang)}
@@ -145,34 +142,26 @@ export function RuleForm({ lang, form, onChange, commandIds, error }: Props) {
         </>
       )}
 
-      <label className={field}>
-        {t('Automations.Action.Kind', lang)}
-        <select
-          className={input}
-          value={form.actionKind}
-          onChange={(e) => set('actionKind', e.target.value as FormState['actionKind'])}
-        >
-          <option value="notify">{t('Automations.Action.Notify', lang)}</option>
-          <option value="command">{t('Automations.Action.Command', lang)}</option>
-        </select>
-      </label>
+      <Select
+        label={t('Automations.Action.Kind', lang)}
+        value={form.actionKind}
+        onChange={(e) => set('actionKind', e.target.value as FormState['actionKind'])}
+        options={[
+          { value: 'notify', label: t('Automations.Action.Notify', lang) },
+          { value: 'command', label: t('Automations.Action.Command', lang) },
+        ]}
+      />
 
       {form.actionKind === 'command' ? (
-        <label className={field}>
-          {t('Automations.Action.CommandId', lang)}
-          <select
-            className={input}
-            value={form.commandId}
-            onChange={(e) => set('commandId', e.target.value)}
-          >
-            <option value="">-</option>
-            {commandIds.map((id) => (
-              <option key={id} value={id}>
-                {id}
-              </option>
-            ))}
-          </select>
-        </label>
+        <Select
+          label={t('Automations.Action.CommandId', lang)}
+          value={form.commandId}
+          onChange={(e) => set('commandId', e.target.value)}
+          options={[
+            { value: '', label: '-' },
+            ...commandIds.map((id) => ({ value: id, label: id })),
+          ]}
+        />
       ) : (
         <>
           <label className={field}>
