@@ -9,7 +9,23 @@
   --ap-pearl-edge: light-dark(#fff, rgba(255, 255, 255, 0.25));
   /* The rim is a highlight on light buttons; at full strength on dark it reads as a broken border. */
   --ap-rim: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.22));
-  --ap-pearl-stops: #ff9ad5, #ffd29a, #fff59a, #9affc8, #9ad5ff, #c59aff, #ff9ad5;
+  /* The pearl hues are decoration whose colour is the content, so they are the same in both schemes. */
+  --ap-pearl-pink: #ff9ad5;
+  --ap-pearl-blue: #9ad5ff;
+  --ap-pearl-violet: #c59aff;
+  --ap-pearl-shine: #fff;
+  --ap-pearl-sparkle-tint: #ffd6f2;
+  --ap-pearl-text: light-dark(#2a2540, #f1ecff);
+  --ap-pearl-surface-1: light-dark(#fdfbff, #2f2a44);
+  --ap-pearl-surface-2: light-dark(#e9e4f5, #3a3157);
+  --ap-pearl-surface-3: light-dark(#fbe9f2, #4a2f49);
+  --ap-pearl-surface-4: light-dark(#e3f1fb, #253c55);
+  --ap-pearl-yellow: #ffd29a;
+  --ap-pearl-cream: #fff59a;
+  --ap-pearl-mint: #9affc8;
+  --ap-pearl-stops:
+    var(--ap-pearl-pink), var(--ap-pearl-yellow), var(--ap-pearl-cream), var(--ap-pearl-mint),
+    var(--ap-pearl-blue), var(--ap-pearl-violet), var(--ap-pearl-pink);
   --ap-pearl: conic-gradient(from var(--ap-outline-angle), var(--ap-pearl-stops));
 }
 
@@ -51,9 +67,9 @@
   width: 10px;
   height: 10px;
   pointer-events: none;
-  background: linear-gradient(135deg, #fff, #ffd6f2);
+  background: linear-gradient(135deg, var(--ap-pearl-shine), var(--ap-pearl-sparkle-tint));
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  filter: drop-shadow(0 0 3px #ff9ad5);
+  filter: drop-shadow(0 0 3px var(--ap-pearl-pink));
 }
 
 /* Outline: one canvas drawn by Outline.tsx (turning pearl ring, voice ripples, sparkles) */
@@ -76,14 +92,14 @@
 .blue-design-pearl {
   position: relative;
   /* Dark mode keeps the same tints, deep instead of white, so a pearl button never glares. */
-  color: light-dark(#2a2540, #f1ecff);
+  color: var(--ap-pearl-text);
   background: linear-gradient(
     120deg,
-    light-dark(#fdfbff, #2f2a44),
-    light-dark(#e9e4f5, #3a3157) 28%,
-    light-dark(#fbe9f2, #4a2f49) 52%,
-    light-dark(#e3f1fb, #253c55) 76%,
-    light-dark(#fdfbff, #2f2a44)
+    var(--ap-pearl-surface-1),
+    var(--ap-pearl-surface-2) 28%,
+    var(--ap-pearl-surface-3) 52%,
+    var(--ap-pearl-surface-4) 76%,
+    var(--ap-pearl-surface-1)
   );
   background-size: 220% 100%;
   box-shadow:
@@ -153,8 +169,14 @@
 .blue-design-shimmer {
   color: transparent;
   background:
-    linear-gradient(100deg, var(--ap-text) 38%, #ff9ad5 46%, #9ad5ff 54%, var(--ap-text) 62%) 100% 0
-    / 300% 100%;
+    linear-gradient(
+      100deg,
+      var(--ap-text) 38%,
+      var(--ap-pearl-pink) 46%,
+      var(--ap-pearl-blue) 54%,
+      var(--ap-text) 62%
+    )
+    100% 0 / 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   animation: blue-design-shimmer 3.6s ease-in-out infinite;
@@ -181,7 +203,7 @@ textarea.blue-design-field:focus-visible {
   outline-offset: 2px;
   box-shadow:
     0 0 0 2px var(--ap-bg),
-    0 0 0 4px #c59aff,
+    0 0 0 4px var(--ap-pearl-violet),
     0 0 12px 3px rgba(255, 154, 213, 0.55),
     0 0 22px 6px rgba(154, 213, 255, 0.35);
 }
@@ -220,7 +242,12 @@ textarea.blue-design-field:focus-visible {
   inset: 0;
   border-radius: inherit;
   background:
-    radial-gradient(circle at 32% 26%, #fff 0, rgba(255, 255, 255, 0.55) 14%, transparent 38%),
+    radial-gradient(
+      circle at 32% 26%,
+      var(--ap-pearl-shine) 0,
+      rgba(255, 255, 255, 0.55) 14%,
+      transparent 38%
+    ),
     radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.35), transparent 45%), var(--ap-pearl);
   box-shadow:
     inset 0 -8px 18px rgba(80, 60, 140, 0.28),

@@ -43,7 +43,7 @@ export interface BreadcrumbsProps {
 const part = 'flex min-h-8 min-w-0 items-center gap-1 rounded-blue-design-sm px-1';
 const linkClass = cn(
   part,
-  'cursor-pointer border-0 bg-transparent font-[inherit] text-mute no-underline hover:bg-fg/10 hover:text-fg focus-visible:outline-2 focus-visible:outline-acc',
+  'cursor-pointer border-0 bg-transparent font-[inherit] text-mute no-underline hover:bg-ap-hover hover:text-fg active:bg-ap-press focus-visible:outline-2 focus-visible:outline-acc',
 );
 
 export function Breadcrumbs({
