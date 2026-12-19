@@ -15,6 +15,7 @@
  */
 
 import { timescaleFor } from '@blue-design/tokens';
+import { motionReduced } from './motionPref';
 
 export type ParticleShape =
   | 'star'
@@ -79,8 +80,8 @@ export function setParticleQuality(scale: number): void {
   quality.scale = Math.min(1, Math.max(0.3, scale));
 }
 
-export const prefersReducedMotion = (): boolean =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** OS setting, Appearance choice or economy mode (motionPref.ts). Kept under this name for callers. */
+export const prefersReducedMotion = motionReduced;
 
 const MAX = 1400;
 
