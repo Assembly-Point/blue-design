@@ -1,5 +1,6 @@
 import '@fontsource-variable/lexend';
 
+export { Accordion, type AccordionItem, type AccordionProps, nextOpen } from './Accordion';
 export { Alert, type AlertProps, type AlertTone } from './Alert';
 export { Badge, type BadgeProps, type BadgeTone, type BadgeVariant } from './Badge';
 export { Breadcrumbs, type BreadcrumbsProps, type Crumb } from './Breadcrumbs';
@@ -15,7 +16,15 @@ export { type CrumbRole, crumbRole, findTrail } from './breadcrumbs-model';
 export { useButtonLabelFit } from './buttonLabel';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
+export { Chip, ChipGroup, type ChipGroupProps, type ChipProps } from './Chip';
 export { ColorPicker, type ColorPickerProps } from './ColorPicker';
+export {
+  Combobox,
+  type ComboboxOption,
+  type ComboboxProps,
+  foldText,
+  matchesQuery,
+} from './Combobox';
 export {
   type ChessPosition,
   type Piece,
@@ -54,6 +63,7 @@ export { ListeningOrb, type ListeningOrbProps, useMicLevel } from './ListeningOr
 export { LoadingView, type LoadingViewProps } from './LoadingView';
 export { type LoadPhase, type LoadState, resolveLoadPhase, useLastValue } from './loadPhase';
 export { MoveList, type MoveListProps, type MoveListTook } from './MoveList';
+export { motionReduced } from './motionPref';
 export { Outline, type OutlineProps } from './Outline';
 export { Pager, type PagerProps } from './Pager';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
@@ -93,6 +103,8 @@ export {
 } from './prediction';
 export * from './progress-eta';
 export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup';
+export { RangeSlider, type RangeSliderProps } from './RangeSlider';
+export { moveRangeEnd, normalizeRange, type RangeValue } from './rangeMath';
 export { ripple, sparkleBurst } from './ripple';
 export {
   nextEnabled,
@@ -100,6 +112,7 @@ export {
   type SegmentedControlProps,
   type SegmentedOption,
 } from './SegmentedControl';
+export { Select, type SelectOption, type SelectProps } from './Select';
 export { Shimmer, type ShimmerProps } from './Shimmer';
 export {
   SidePanel,

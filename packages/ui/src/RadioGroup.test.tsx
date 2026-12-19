@@ -56,4 +56,26 @@ describe('RadioGroup', () => {
     render(<RadioGroup label="Letter" options={opts} />);
     expect(screen.getByRole('group', { name: 'Letter' })).toBeTruthy();
   });
+
+  it('card variant picks, names picture-only tiles and clears on a second click', () => {
+    const onChange = vi.fn();
+    const onDeselect = vi.fn();
+    render(
+      <RadioGroup
+        label="Pick"
+        variant="card"
+        value="a"
+        options={[
+          { value: 'a', label: <i>A</i>, ariaLabel: 'Alpha' },
+          { value: 'b', label: <i>B</i>, ariaLabel: 'Beta' },
+        ]}
+        onChange={onChange}
+        onDeselect={onDeselect}
+      />,
+    );
+    fireEvent.click(screen.getByRole('radio', { name: 'Beta' }));
+    expect(onChange).toHaveBeenCalledWith('b');
+    fireEvent.click(screen.getByRole('radio', { name: 'Alpha' }));
+    expect(onDeselect).toHaveBeenCalledTimes(1);
+  });
 });

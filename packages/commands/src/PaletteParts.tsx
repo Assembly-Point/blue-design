@@ -1,3 +1,4 @@
+import { inertOutside } from '@blue-design/core/inert';
 import { CornerDownLeft, Layers, Mic, Search, Sparkles, X } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Kbd } from './ContextMenu';
@@ -297,6 +298,13 @@ export function Shell({
   align: 'center' | 'top' | 'bottom';
 }) {
   const opener = useRef<HTMLElement | null>(null);
+  const overlay = useRef<HTMLDivElement>(null);
+  // Declared first so its cleanup runs first: focus cannot return to an inert opener.
+  // The page behind leaves the accessibility tree too, not only the tab order.
+  useEffect(() => {
+    if (!p.open || !overlay.current) return;
+    return inertOutside(overlay.current);
+  }, [p.open]);
   useEffect(() => {
     if (!p.open) return;
     opener.current = document.activeElement as HTMLElement | null;
@@ -312,6 +320,7 @@ export function Shell({
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: backdrop click closes; Escape handled on the overlay
     <div
+      ref={overlay}
       role="presentation"
       style={{ ...overlayStyle, display: 'flex', ...pos }}
       onMouseDown={(e) => e.target === e.currentTarget && p.onClose()}

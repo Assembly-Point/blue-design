@@ -58,7 +58,7 @@ function Preview() {
       >
         {t('Demo.Adaptive.Preview.Glass.Text')}
       </div>
-      <div className="rounded-blue-design bg-acc-solid px-3 py-2 text-sm text-acc-fg transition-transform duration-500 hover:translate-x-2">
+      <div className="rounded-blue-design bg-acc-solid px-3 py-2 text-sm text-acc-fg transition-colors duration-500 hover:bg-acc-solid/70">
         {t('Demo.Adaptive.Preview.Transition.Text')}
       </div>
     </div>
