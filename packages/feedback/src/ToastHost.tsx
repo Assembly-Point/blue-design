@@ -20,7 +20,7 @@ interface Props {
 /** One line per toast, keyed by id, so a new toast is announced alone and a removal is silent. */
 function Announce({ role, items }: { role: 'status' | 'alert'; items: Toast[] }) {
   return (
-    <div role={role} className="sr-only">
+    <div role={role} aria-atomic="false" aria-relevant="additions" className="sr-only">
       {items.map((t) => (
         <p key={t.id}>{t.body ? `${t.title}. ${t.body}` : t.title}</p>
       ))}
