@@ -70,6 +70,8 @@ export function SortHeader<T>({
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
   };
+  // Header text is text-sm, the same size as the body cells (text-sm in DataTable and SheetTable). At text-xs
+  // (12 px) the headers read smaller than the rows on a phone; the semibold weight alone sets them apart.
   return (
     <th
       scope="col"
@@ -90,7 +92,7 @@ export function SortHeader<T>({
         left: pinned ? 0 : undefined,
         zIndex: pinned ? 20 : undefined,
       }}
-      className="border-b border-line bg-panel px-3 py-2 text-left text-xs font-semibold select-none"
+      className="border-b border-line bg-panel px-3 py-2 text-left text-sm font-semibold select-none"
     >
       {sortable ? (
         <button
@@ -102,7 +104,7 @@ export function SortHeader<T>({
             active ? 'text-acc' : 'text-fg',
           )}
         >
-          <span className="truncate">{col.header}</span>
+          <span className="min-w-0 wrap-break-word">{col.header}</span>
           <Icon className={cx('size-3.5 shrink-0', !active && 'opacity-50')} aria-hidden />
         </button>
       ) : (

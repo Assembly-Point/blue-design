@@ -222,7 +222,9 @@
     display: none;
   }
 }
-.aps-mnav > button {
+/* Two classes: an app's own 44px floor for every button (a11y.css in Who's Right) has the same weight as
+   one class and would otherwise win by coming later. */
+.aps.aps-mnav > button {
   flex: 1;
   min-height: 56px;
   display: flex;
