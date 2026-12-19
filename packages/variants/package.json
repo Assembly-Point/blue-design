@@ -10,6 +10,6 @@
     ".": "./src/index.ts"
   },
   "peerDependencies": {
-    "react": "*"
+    "react": "^19.0.0"
   }
 }

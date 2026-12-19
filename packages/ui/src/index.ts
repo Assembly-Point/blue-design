@@ -99,6 +99,7 @@ export {
   type PredictionOptions,
 } from './prediction';
 export * from './progress-eta';
+export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup';
 export { ripple, sparkleBurst } from './ripple';
 export {
   nextEnabled,

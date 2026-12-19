@@ -12,6 +12,10 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
+    "build:packages": "node scripts/build-packages.mjs",
+    "check:packages": "node scripts/check-packages.mjs",
+    "check:package-size": "node scripts/build-packages.mjs && node scripts/check-package-size.mjs",
+    "version:packages": "node scripts/version-packages.mjs",
     "check:bundle": "node scripts/build.mjs && node scripts/check-bundle.mjs",
     "lint": "biome check .",
     "format": "biome check --write .",
