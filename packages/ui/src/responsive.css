@@ -51,11 +51,19 @@ html {
     min-height: 44px;
   }
 
+  /* Checkboxes and radios keep a normal drawn size. A 44 px box looked comically large, so the
+     44 px touch target comes from the wrapping label instead: tapping anywhere on the label row
+     toggles the input, and the row is tall enough to hit with a thumb. */
   :where(input[type="checkbox"], input[type="radio"]) {
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
+    flex: 0 0 1.375rem;
+    width: 1.375rem;
+    height: 1.375rem;
     margin: 0;
+  }
+
+  :where(label:has(> input[type="checkbox"], > input[type="radio"])) {
+    min-height: 44px;
+    align-items: center;
   }
 }
 

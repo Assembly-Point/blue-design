@@ -1,5 +1,16 @@
 # Changelog
 
+- Phone: checkboxes and radio buttons are back to a normal size; the tap area is still the full row.
+  fr: Téléphone : les cases à cocher et les boutons radio retrouvent une taille normale; la zone d’appui reste la rangée entière.
+- The loading screen now lists what it is doing (page received, downloading the app with its size, starting the app), and shows the error with Reload and Copy error buttons if the app cannot start.
+  fr: L’écran de chargement indique maintenant ce qu’il fait (page reçue, téléchargement de l’application avec sa taille, démarrage), et affiche l’erreur avec les boutons Recharger et Copier l’erreur si l’application ne démarre pas.
+- The new version notice has a title, says how long ago the version was built, and lists what is new.
+  fr: L’avis de nouvelle version a un titre, indique il y a combien de temps la version a été publiée et liste les nouveautés.
+- Home: the pearl outline demo now draws its ring around the field itself instead of around the label and the field.
+  fr: Accueil : la démo du contour nacré dessine maintenant son anneau autour du champ lui-même, et non autour de l’étiquette et du champ.
+- Phone: the footer is shorter and floats over the page without taking space, and a drag that starts on it scrolls the page.
+  fr: Téléphone : le pied de page est plus court, flotte au-dessus de la page sans prendre de place, et un glissement qui commence dessus fait défiler la page.
+
 - Form fields have a clearer edge, and danger buttons and badges are easier to read in dark mode.
   fr: Les champs de formulaire ont un contour plus net, et les boutons et pastilles de danger sont plus lisibles en mode sombre.
 - Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).

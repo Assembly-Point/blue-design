@@ -42,6 +42,7 @@ export {
 export { type FooterJob, FooterJobs, jobSummary } from './FooterJobs';
 export * from './files';
 export type { StatusLevel, StatusResult } from './footerStatus';
+export { relativeTime as timeAgo } from './footerStatus';
 export { Glass } from './Glass';
 export { Input, type InputProps } from './Input';
 export {

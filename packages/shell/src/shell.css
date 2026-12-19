@@ -469,6 +469,35 @@
   flex: 1 1 12rem;
   min-width: 0;
 }
+/* The update strip: title, then when and which build, then what is new. */
+.aps-update {
+  align-items: flex-start;
+}
+.aps-update-body {
+  flex: 1 1 14rem;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.aps-update-title {
+  font-weight: 600;
+}
+.aps-update-meta {
+  color: var(--_mute, inherit);
+  font-size: 0.8125rem;
+}
+.aps-update-sub {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+.aps-update-notes {
+  margin: 0;
+  padding-inline-start: 1.1em;
+  /* The reset in the base styles removes bullets; the notes read as a list again. */
+  list-style: disc;
+  font-size: 0.8125rem;
+}
 .aps-pill {
   display: inline-flex;
   align-items: center;
