@@ -50,4 +50,18 @@ describe('inertOutside', () => {
     restoreFirst();
     expect(byId('top').hasAttribute('inert')).toBe(false);
   });
+
+  it('keeps the page inert when the first modal closes before the second', () => {
+    const byId = page();
+    const restoreFirst = inertOutside(byId('modal'));
+    const second = document.createElement('div');
+    document.body.append(second);
+    const restoreSecond = inertOutside(second);
+    restoreFirst();
+    restoreFirst();
+    expect(byId('top').hasAttribute('inert')).toBe(true);
+    restoreSecond();
+    expect(byId('top').hasAttribute('inert')).toBe(false);
+    expect(byId('toast').hasAttribute('inert')).toBe(true);
+  });
 });

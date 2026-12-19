@@ -10,6 +10,7 @@
  * useResizeObserver, so the chart redraws when its container changes.
  * A datum with partial: true (a period still running) is hatched with a dashed edge and reads
  * "(in progress)" in its label, so a half month does not look like a drop.
+ * Category names wrap under their bar. Names are only skipped when a single word is wider than its bar's slot.
  * Gotcha: the axis top is taken from niceTicks, so an all-zero data set still shows a 0 to 1 axis.
  */
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
@@ -17,6 +18,7 @@ import { useId, useState } from 'react';
 import { ChartShell } from './ChartShell';
 import { useT } from './catalog';
 import { useResizeObserver } from './hooks';
+import { LABEL_LINE_PX, labelWidth, wrapLabel } from './labelFit';
 import { bandScale, formatCompact, linearScale, niceTicks } from './scale';
 import type { Datum } from './types';
 
@@ -72,12 +74,21 @@ export function BarChart({
   const [hot, setHot] = useState<number | null>(null);
   const hatch = `apc-hatch-${useId().replace(/:/g, '')}`;
   const w = size.width;
-  const ph = height - M.t - M.b;
+  const band = bandScale(data.length, M.l, w - M.r, 0.3);
+  // Room for one label: its bar's slot minus a gap, so neighbours never touch.
+  const slot = band.step - 6;
+  const longestWord = Math.max(
+    0,
+    ...data.flatMap((b) => b.label.split(/\s+/).map((word) => labelWidth(word))),
+  );
+  const every = band.step > 0 ? Math.max(1, Math.ceil((longestWord + 6) / band.step)) : 1;
+  const names = data.map((b) => wrapLabel(b.label, slot + (every - 1) * band.step));
+  const lines = Math.max(1, ...names.map((n, i) => (i % every === 0 ? n.length : 1)));
+  const bottom = M.b + (lines - 1) * LABEL_LINE_PX;
+  const ph = height - M.t - bottom;
   const ticks = niceTicks(0, Math.max(...data.map((d) => d.value), 1), 4);
   const top = ticks[ticks.length - 1] ?? 1;
   const y = linearScale(0, top, M.t + ph, M.t);
-  const band = bandScale(data.length, M.l, w - M.r, 0.3);
-  const every = Math.ceil(data.length / Math.max(1, Math.floor((w - M.l) / 48)));
   const d = hot !== null ? data[hot] : undefined;
   return (
     <ChartShell title={title} table={tableOf(t, title, data)}>
@@ -134,8 +145,17 @@ export function BarChart({
                     <title>{itemLabel}</title>
                   </rect>
                   {i % every === 0 && (
-                    <text x={x0 + band.width / 2} y={height - 8} textAnchor="middle">
-                      {b.label}
+                    <text textAnchor="middle">
+                      {(names[i] ?? []).map((line, n) => (
+                        <tspan
+                          // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one label never reorder
+                          key={n}
+                          x={x0 + band.width / 2}
+                          y={height - bottom + 18 + n * LABEL_LINE_PX}
+                        >
+                          {line}
+                        </tspan>
+                      ))}
                     </text>
                   )}
                 </g>
