@@ -14,6 +14,7 @@
     "@blue-design/commands": "^0.2.0",
     "@blue-design/core": "^0.2.0",
     "@blue-design/i18n": "^0.2.0",
+    "@blue-design/ui": "^0.2.0",
     "lucide-react": "^1.94.0"
   },
   "peerDependencies": {
