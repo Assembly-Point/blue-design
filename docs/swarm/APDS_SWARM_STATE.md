@@ -1,0 +1,56 @@
+# APDS swarm: mission state
+
+Persistent state of the Blue Design improvement swarm (thread "Improve Blue Design system", started 2026-12-19). Read this first when resuming; update it at the end of every iteration. Report per iteration: [APDS_SWARM_REPORT.md](APDS_SWARM_REPORT.md).
+
+## Objective
+
+Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps without losing what each app does well. Target app for parity work: `villevd/vvd-website-analytics` (vanilla JS dashboard in `interactive/`).
+
+## How the swarm runs
+
+- Orchestrator: one Claude session. Owns integration, conflict resolution, PRs.
+- Agents: 10 Haiku subagents, read-only audits (they report, the orchestrator edits). One worktree per PR: `../apds-swarm-<slug>` on `agent/swarm-<slug>`.
+- Landing: PR per piece, merged by the orchestrator when CI is green (CLAUDE.md "Git workflow").
+- Worktree tip: link `node_modules/@blue-design/*` to the worktree's own packages, never symlink the whole `node_modules` from the main checkout (builds then use the main checkout's CSS).
+
+| #   | Agent                   | Iteration 1 focus                                 | Status |
+| --- | ----------------------- | ------------------------------------------------- | ------ |
+| 01  | App experience auditor  | vvd-website-analytics dashboard patterns          | done   |
+| 02  | Architecture auditor    | package map, tokens, layering                     | done   |
+| 03  | Component gap analyst   | 44-row parity matrix vs the dashboard             | done   |
+| 04  | Design researcher       | Primer, Carbon, Fluent, WCAG 2.2 benchmarks       | done   |
+| 05  | Visual design           | radius, height, shadow, type, border scales       | done   |
+| 06  | Accessibility           | WCAG 2.2 AA defect backlog                        | done   |
+| 07  | Interaction and motion  | durations, easings, states, dismissal             | done   |
+| 08  | DX and API              | refs, rest props, naming, controlled state        | done   |
+| 09  | Performance             | baseline, budgets, barrel weight                  | done   |
+| 10  | Migration and ecosystem | migration matrix, vanilla-JS adoption path        | done   |
+
+## Completed
+
+- Iteration 1 (2026-12-19): PR 231 (menu focus, Switch onClick, Button ref, snackbar alert, facet targets); PR 233 (check-theme-classes + 47 dead classes, token motion timing, `--ap-disabled-opacity`); this file and the report.
+
+## Baseline (measured, see .overnight/BASELINE.json for the 2026-12-18 numbers)
+
+- `npm run check`: 283 test files, 1779 tests (2026-12-18). Build: JS 8.29 MB raw, 2.36 MB gzip (estimate), 217 HTML files.
+- New since: dead theme classes 47 -> 0 (check enforces 0).
+- Not measured yet: per-route initial JS, axe moderate/minor counts, visual-regression rate.
+
+## Architectural decisions
+
+1. Fix callers, never alias a wrong class name (`text-muted` -> `text-mute`); a check keeps it at zero.
+2. Additive API changes only (ref merge, chained handlers); no renames without a deprecation alias.
+3. Vanilla apps adopt APDS through `packages/tokens` CSS first (no React), then plain primitives, then modules (agent 10 roadmap).
+4. Visual changes that alter the default look (border contrast, dialog title size) need a screenshot check before merge.
+
+## Known regressions
+
+- None from this swarm. Pre-existing open items stay in handoffs/OPEN.md.
+
+## Next tasks (top of the backlog in the report)
+
+1. A1 control border contrast token (WCAG 1.4.11), with screenshots in every skin.
+2. A3/A4 shell Nav: tab focus with arrows, Home/End, aria-controls; phone More sheet focus trap and Escape.
+3. C1 incomplete-period marking (`partialFrom`) in XYChart and BarChart.
+4. C2 SegmentedControl in packages/ui (dashboard period pickers).
+5. P1 bundle-size budget script in CI.
