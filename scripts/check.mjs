@@ -29,6 +29,7 @@ console.log(`ok: ${r.items.length} roadmap items`);
 // One token namespace, and no public name owned by two packages.
 for (const script of [
   'scripts/check-packages.mjs',
+  'scripts/check-package-imports.mjs',
   'scripts/check-tokens.mjs',
   'scripts/check-exports.mjs',
   'scripts/check-storage.mjs',
