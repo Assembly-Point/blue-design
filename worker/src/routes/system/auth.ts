@@ -7,6 +7,7 @@
  * When sign-in is not configured, each route answers "not configured" instead of failing with a server error.
  */
 
+import { ErrorBody, MeSchema, OkSchema, SwitchBodySchema } from '@blue-design/system-schemas';
 import { OpenAPIHono, z } from '@hono/zod-openapi';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { rateLimit } from '../../lib/security';
@@ -18,7 +19,6 @@ import {
   SignInError,
   startGoogleSignIn,
 } from '../../lib/system/google';
-import { ErrorBody, MeSchema, OkSchema, SwitchBodySchema } from '../../lib/system/schemas';
 import {
   cookieFor,
   createSession,
