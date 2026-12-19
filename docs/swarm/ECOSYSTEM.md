@@ -4,7 +4,7 @@ Measured on 2026-12-19 from the app repositories on Alex's PC (tracked source fi
 
 ## What the apps use today
 
-Only Right uses Blue Design. It does so through a git submodule (`vendor/apds`) with npm workspaces for core, i18n, tokens and ui. A search for `@blue-design` and `--ap-` in blue-list, storage, Hexalt, Cards, autobots, home, weather and YACHT found nothing.
+Right and, since 2026-12-19, home use Blue Design. Right does so through a git submodule (`vendor/apds`) with npm workspaces for core, i18n, tokens and ui. A search for `@blue-design` and `--ap-` in blue-list, storage, Hexalt, Cards, autobots, home, weather and YACHT found nothing when this was measured.
 
 Third-party UI libraries to replace are fewer than "10+". Most apps are hand-made, so the work is mainly replacing local components, not removing packages.
 
@@ -12,7 +12,7 @@ Third-party UI libraries to replace are fewer than "10+". Most apps are hand-mad
 | --- | --- | --- | --- | --- |
 | Right | React 19, Vite, Hono | none | debate player, calm scenes | done in part: bump the submodule |
 | Self | React 19, Vite, Firebase | none | | S |
-| home | React 19, Vite | `@astryxdesign/core` and theme, `@stylexjs/stylex` | | S to M, 9 component files committed and more being added |
+| home | React 19, Vite | none (Astryx and StyleX removed 2026-12-19) | | done in part |
 | weather | React 19, Vite | none | maplibre | S to M |
 | ranker | Next 16, React 19, Tailwind 4 | recharts, framer-motion, class-variance-authority, tailwind-merge | | M |
 | practice-pitch-perfect | React 19, Vite, Capacitor | none | audio pitch engine | M |
@@ -91,9 +91,18 @@ An app moves to the next stage only when its screens match side by side (phone a
 | App | Stage | Old UI packages removed |
 | --- | --- | --- |
 | Right | partly on Blue Design | 0 |
+| home | Button, Badge, EmptyState, Skeleton, tokens and theme on Blue Design, as vendored tarballs (home `7fc194c`). Its switch, segments, sliders, dialogs and toasts are still its own. JS gzip 201 KB to 139 KB | 4 (`@astryxdesign/core`, `theme-neutral`, `cli`, `@stylexjs/stylex`) |
 | All others | not started | 0 |
+
+## What the home move taught
+
+- An app outside this repo installs the output of `scripts/build-packages.mjs` with `npm pack`. A private git submodule would need an extra token in the app's CI.
+- Without Tailwind of its own, an app needs `@tailwindcss/vite`, `@import "tailwindcss" source(none)` and one `@source` line on `@blue-design/ui/src`.
+- `--ap-*` can point at the app's own colours, so the look does not change on the day of the move.
+- Wrap the app in `I18nProvider` with its own language, or built-in words (a busy button's label) stay French.
+- Missing in Blue Design: a Button that waits for an async action, and a Button that is a link.
 
 ## Not checked
 
 - `vvd-*` apps other than vvd-tray, and `management`: no UI inventory yet.
-- Screens were not compared side by side; everything here comes from source files.
+- Except for home, screens were not compared side by side; everything here comes from source files.
