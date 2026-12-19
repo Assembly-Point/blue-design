@@ -103,7 +103,7 @@ export function Button({
         hasLabel ? 'justify-start text-left' : 'justify-center',
         'cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc',
         // pointer-events-none: a disabled button gets no hover, press or ripple, so it never looks clickable.
-        'disabled:pointer-events-none disabled:opacity-50',
+        'disabled:pointer-events-none disabled:opacity-(--ap-disabled-opacity)',
         pearl
           ? 'blue-design-pearl border-[color:var(--ap-pearl-edge)] active:brightness-90'
           : variants[variant],
