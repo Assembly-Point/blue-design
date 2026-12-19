@@ -43,8 +43,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <Outline active={outline} getLevel={getLevel}>
         <div
           className={cn(
-            'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5',
-            error ? 'border-bad' : 'border-line hover:border-mute',
+            // A disabled field must not answer the pointer: hover only when the input is enabled.
+            'blue-design-field relative flex items-center gap-2 rounded-blue-design-sm border bg-bg px-2.5 transition-colors focus-within:border-acc focus-within:bg-acc/5 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:bg-fg/5',
+            error ? 'border-bad' : 'border-line has-[input:enabled]:hover:border-mute',
           )}
         >
           {icon && <span className="text-mute">{icon}</span>}

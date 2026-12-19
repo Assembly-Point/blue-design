@@ -42,7 +42,7 @@ const variants: Record<ButtonVariant, string> = {
   secondary:
     'bg-bg text-fg border-line hover:border-acc hover:text-acc hover:bg-acc/10 active:bg-acc/20',
   ghost: 'bg-transparent text-fg border-transparent hover:bg-fg/10 active:bg-fg/20',
-  danger: 'bg-bad text-white border-transparent hover:bg-bad/90 active:bg-bad/80',
+  danger: 'bg-bad-solid text-white border-transparent hover:bg-bad-solid/90 active:bg-bad-solid/80',
 };
 
 export function Button({
