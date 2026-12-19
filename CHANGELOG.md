@@ -37,6 +37,8 @@
   fr: Les textes atténués, panneaux et contours d’accent qui avaient perdu leur couleur sans avertissement (Gantt, files d’attente, documents, dossiers surveillés et plusieurs démos) s’affichent de nouveau; chaque contrôle désactivé s’estompe de la même façon, et les couleurs au survol suivent le réglage de mouvement.
 - Notifications: the Open button on a toast is translated, so it reads Ouvrir in French.
   fr: Notifications : le bouton Ouvrir d’une alerte est traduit, il se lit Ouvrir en français.
+- Reduced motion now also stops looping animations (spinners, shimmer, pulse) instead of flickering. Sliders show a focus ring, Switch keeps working when a page adds its own click action, and a Textarea counter works for pre-filled text.
+  fr: Le mouvement réduit arrête aussi les animations en boucle (indicateurs, scintillement, pulsation) au lieu de les faire clignoter. Les curseurs affichent un anneau de focus, Switch fonctionne quand une page ajoute sa propre action de clic, et le compteur d’un Textarea fonctionne pour un texte prérempli.
 - Buttons: icon-only buttons show their icon at full size again; it was squeezed to 10 px. In dark mode, button edges and the pearl look no longer glare.
   fr: Boutons : les boutons sans texte affichent de nouveau leur icône à sa pleine taille; elle était réduite à 10 px. En mode sombre, le contour des boutons et l’effet nacré n’éblouissent plus.
 - Automations: a daily rule runs once a day, not again each time the page is opened, so its notice no longer covers every page.
