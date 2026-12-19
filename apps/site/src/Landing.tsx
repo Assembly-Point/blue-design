@@ -9,7 +9,7 @@
  * Gotcha: only the sample data is about blueberries (the dashboard and the card texts). Every title and label
  * describes the design, so a new screen should name the component it shows, not the farm task it pretends to do.
  */
-import { Button, Dialog, Dropdown, Glass, Input, Outline, Shimmer } from '@blue-design/ui';
+import { Button, Dialog, Dropdown, Glass, Input, Shimmer } from '@blue-design/ui';
 import { Link } from '@tanstack/react-router';
 import {
   Blocks,
@@ -170,12 +170,13 @@ export function Landing() {
             title={t('Site.Landing.Card.Outline.Title')}
             what={t('Site.Landing.Card.Outline.What')}
           >
-            <Outline active={voice}>
-              <Input
-                label={t('Site.Landing.Outline.Label')}
-                placeholder={t('Site.Landing.Outline.Placeholder')}
-              />
-            </Outline>
+            {/* Input draws the pearl ring around the field box itself. Wrapping the whole Input in an
+                Outline would ring the label above it too, and the ring sat offset from the field. */}
+            <Input
+              outline={voice}
+              label={t('Site.Landing.Outline.Label')}
+              placeholder={t('Site.Landing.Outline.Placeholder')}
+            />
             <Button
               aria-pressed={voice}
               aria-label={

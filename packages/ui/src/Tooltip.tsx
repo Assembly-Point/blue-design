@@ -32,6 +32,8 @@ import {
 import { createPortal } from 'react-dom';
 import { cn } from './cn';
 import { type FloatingPosition, placeFloating, type Side } from './placement';
+import { useLayer } from './useLayer';
+import { useTopLayer } from './useTopLayer';
 
 const SHOW_DELAY_MS = 400;
 /** Leaving the child gives the pointer this long to reach the tooltip before it closes. */
@@ -96,6 +98,8 @@ export function Tooltip({ content, children, side = 'top', className }: TooltipP
     );
   }, [side]);
 
+  useTopLayer(tip, shown);
+
   useLayoutEffect(() => {
     if (shown) measure();
     else setPos(null);
@@ -103,21 +107,16 @@ export function Tooltip({ content, children, side = 'top', className }: TooltipP
 
   useEffect(() => {
     if (!shown) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      // Only while a tooltip is up does Escape belong to it; focus stays where it is.
-      e.stopPropagation();
-      hide();
-    };
     window.addEventListener('resize', measure);
     window.addEventListener('scroll', measure, true);
-    document.addEventListener('keydown', onKey, true);
     return () => {
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', measure, true);
-      document.removeEventListener('keydown', onKey, true);
     };
-  }, [shown, measure, hide]);
+  }, [shown, measure]);
+
+  // Only while a tooltip is up does Escape belong to it; focus stays where it is.
+  useLayer({ open: shown, parts: [anchor, tip], onEscape: hide });
 
   const enter = (e: ReactPointerEvent) => {
     if (e.pointerType === 'touch') return;

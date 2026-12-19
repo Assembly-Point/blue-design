@@ -2,7 +2,9 @@
  * RuleForm.tsx: the fields of the "New rule" dialog. The form is plain state; formToRule() turns it
  * into a candidate rule that parseRule() then validates, so the form and the model cannot disagree.
  * The command picker lists only palette commands, so a rule can run nothing else.
+ * The fields are the shared Input, Select and Checkbox, so the dialog matches every other form.
  */
+import { Checkbox, Input, Select } from '@blue-design/ui';
 import { type AutoLang, t } from './i18n';
 import type { Rule } from './model';
 
@@ -62,140 +64,106 @@ interface Props {
   error: string | null;
 }
 
-const field = 'flex flex-col gap-1 text-sm';
-const input = 'rounded-md border bg-transparent px-2 py-1.5';
-
 export function RuleForm({ lang, form, onChange, commandIds, error }: Props) {
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => onChange({ ...form, [k]: v });
   return (
     <div className="flex flex-col gap-4">
-      <label className={field}>
-        {t('Automations.Rule.Name', lang)}
-        <input className={input} value={form.name} onChange={(e) => set('name', e.target.value)} />
-      </label>
+      <Input
+        label={t('Automations.Rule.Name', lang)}
+        value={form.name}
+        onChange={(e) => set('name', e.target.value)}
+      />
 
-      <label className={field}>
-        {t('Automations.Trigger.Kind', lang)}
-        <select
-          className={input}
-          value={form.triggerKind}
-          onChange={(e) => set('triggerKind', e.target.value as FormState['triggerKind'])}
-        >
-          <option value="schedule">{t('Automations.Trigger.Schedule', lang)}</option>
-          <option value="data">{t('Automations.Trigger.Data', lang)}</option>
-        </select>
-      </label>
+      <Select
+        label={t('Automations.Trigger.Kind', lang)}
+        value={form.triggerKind}
+        onChange={(e) => set('triggerKind', e.target.value as FormState['triggerKind'])}
+        options={[
+          { value: 'schedule', label: t('Automations.Trigger.Schedule', lang) },
+          { value: 'data', label: t('Automations.Trigger.Data', lang) },
+        ]}
+      />
 
       {form.triggerKind === 'schedule' && (
         <>
-          <label className={field}>
-            {t('Automations.Trigger.Mode', lang)}
-            <select
-              className={input}
-              value={form.mode}
-              onChange={(e) => set('mode', e.target.value as FormState['mode'])}
-            >
-              <option value="interval">{t('Automations.Trigger.Interval', lang)}</option>
-              <option value="daily">{t('Automations.Trigger.Daily', lang)}</option>
-            </select>
-          </label>
+          <Select
+            label={t('Automations.Trigger.Mode', lang)}
+            value={form.mode}
+            onChange={(e) => set('mode', e.target.value as FormState['mode'])}
+            options={[
+              { value: 'interval', label: t('Automations.Trigger.Interval', lang) },
+              { value: 'daily', label: t('Automations.Trigger.Daily', lang) },
+            ]}
+          />
           {form.mode === 'interval' ? (
-            <label className={field}>
-              {t('Automations.Trigger.Minutes', lang)}
-              <input
-                type="number"
-                min={1}
-                max={1440}
-                className={input}
-                value={form.minutes}
-                onChange={(e) => set('minutes', e.target.value)}
-              />
-            </label>
+            <Input
+              label={t('Automations.Trigger.Minutes', lang)}
+              type="number"
+              min={1}
+              max={1440}
+              value={form.minutes}
+              onChange={(e) => set('minutes', e.target.value)}
+            />
           ) : (
-            <label className={field}>
-              {t('Automations.Trigger.Time', lang)}
-              <input
-                className={input}
-                value={form.time}
-                onChange={(e) => set('time', e.target.value)}
-              />
-            </label>
+            <Input
+              label={t('Automations.Trigger.Time', lang)}
+              value={form.time}
+              onChange={(e) => set('time', e.target.value)}
+            />
           )}
         </>
       )}
 
       {form.triggerKind === 'data' && (
         <>
-          <label className={field}>
-            {t('Automations.Trigger.Key', lang)}
-            <input
-              className={input}
-              value={form.key}
-              onChange={(e) => set('key', e.target.value)}
-            />
-          </label>
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={form.prefix}
-              onChange={(e) => set('prefix', e.target.checked)}
-            />
-            {t('Automations.Trigger.Prefix', lang)}
-          </label>
+          <Input
+            label={t('Automations.Trigger.Key', lang)}
+            value={form.key}
+            onChange={(e) => set('key', e.target.value)}
+          />
+          <Checkbox
+            label={t('Automations.Trigger.Prefix', lang)}
+            checked={form.prefix}
+            onChange={(checked) => set('prefix', checked)}
+          />
         </>
       )}
 
-      <label className={field}>
-        {t('Automations.Action.Kind', lang)}
-        <select
-          className={input}
-          value={form.actionKind}
-          onChange={(e) => set('actionKind', e.target.value as FormState['actionKind'])}
-        >
-          <option value="notify">{t('Automations.Action.Notify', lang)}</option>
-          <option value="command">{t('Automations.Action.Command', lang)}</option>
-        </select>
-      </label>
+      <Select
+        label={t('Automations.Action.Kind', lang)}
+        value={form.actionKind}
+        onChange={(e) => set('actionKind', e.target.value as FormState['actionKind'])}
+        options={[
+          { value: 'notify', label: t('Automations.Action.Notify', lang) },
+          { value: 'command', label: t('Automations.Action.Command', lang) },
+        ]}
+      />
 
       {form.actionKind === 'command' ? (
-        <label className={field}>
-          {t('Automations.Action.CommandId', lang)}
-          <select
-            className={input}
-            value={form.commandId}
-            onChange={(e) => set('commandId', e.target.value)}
-          >
-            <option value="">-</option>
-            {commandIds.map((id) => (
-              <option key={id} value={id}>
-                {id}
-              </option>
-            ))}
-          </select>
-        </label>
+        <Select
+          label={t('Automations.Action.CommandId', lang)}
+          value={form.commandId}
+          onChange={(e) => set('commandId', e.target.value)}
+          placeholder="-"
+          options={commandIds.map((id) => ({ value: id, label: id }))}
+        />
       ) : (
         <>
-          <label className={field}>
-            {t('Automations.Action.Title', lang)}
-            <input
-              className={input}
-              value={form.title}
-              onChange={(e) => set('title', e.target.value)}
-            />
-          </label>
-          <label className={field}>
-            {t('Automations.Action.Body', lang)}
-            <input
-              className={input}
-              value={form.body}
-              onChange={(e) => set('body', e.target.value)}
-            />
-          </label>
+          <Input
+            label={t('Automations.Action.Title', lang)}
+            value={form.title}
+            onChange={(e) => set('title', e.target.value)}
+          />
+          <Input
+            label={t('Automations.Action.Body', lang)}
+            value={form.body}
+            onChange={(e) => set('body', e.target.value)}
+          />
         </>
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-bad">
           {error}
         </p>
       )}

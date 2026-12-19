@@ -8,9 +8,9 @@
  * scheduledStatus runs the same checks from the Worker's cron trigger, so the cache stays warm even with no visitors.
  */
 
+import { type StatusServiceConfig, StatusServiceConfigSchema } from '@blue-design/system-schemas';
 import type { SystemEnv } from './env';
 import { incidentsOf } from './incidents';
-import { type StatusServiceConfig, StatusServiceConfigSchema } from './schemas';
 
 export type ServiceStateValue = 'ok' | 'warn' | 'down' | 'unknown';
 export const CACHE_KEY = 'system:status:v1';

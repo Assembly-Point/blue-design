@@ -51,6 +51,7 @@ export {
 export { type FooterJob, FooterJobs, jobSummary } from './FooterJobs';
 export * from './files';
 export type { StatusLevel, StatusResult } from './footerStatus';
+export { relativeTime as timeAgo } from './footerStatus';
 export { Glass } from './Glass';
 export { Input, type InputProps } from './Input';
 export {
@@ -112,7 +113,7 @@ export {
   type SegmentedControlProps,
   type SegmentedOption,
 } from './SegmentedControl';
-export { Select, type SelectOption, type SelectProps } from './Select';
+export { Select, type SelectOption, type SelectProps, type SelectSize } from './Select';
 export { Shimmer, type ShimmerProps } from './Shimmer';
 export {
   SidePanel,
