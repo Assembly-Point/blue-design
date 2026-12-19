@@ -76,6 +76,13 @@
   fr: Champs Select et Combobox : les listes ont maintenant l’allure des champs texte, et une longue liste se filtre pendant la frappe, sans tenir compte des accents (tapez « rivi » pour trouver Trois-Rivières).
 - Tooltips and popovers: a new Tooltip shows a short explanation on hover or keyboard focus (Escape closes it), and a new Popover opens a small panel under a button. The colour picker now uses it.
   fr: Infobulles et fenêtres flottantes : une nouvelle infobulle affiche une courte explication au survol ou au focus clavier (Échap la ferme), et un nouveau panneau flottant s’ouvre sous un bouton. Le sélecteur de couleur l’utilise maintenant.
+- Status: a health check that fails to answer now shows its rows as unknown (grey), not as down (red).
+  fr: État : si la vérification de santé ne répond pas, ses lignes s’affichent comme inconnues (gris), et non en panne (rouge).
+- Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
+  fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
+
+- Charts: a period still running (this month, today) is drawn as in progress, with a dotted line, hollow points and a striped band, so a half month no longer looks like a drop.
+  fr: Graphiques : une période en cours (ce mois-ci, aujourd’hui) est dessinée comme incomplète, avec une ligne pointillée, des points creux et une bande hachurée, pour qu’un demi-mois n’ait plus l’air d’une chute.
 - Menus: the keyboard now moves into a dropdown menu. Arrows, Home and End move between items, typing a letter jumps to the next item that starts with it, and Escape or a choice puts you back on the button that opened it.
   fr: Menus : le clavier entre maintenant dans un menu déroulant. Les flèches, Début et Fin passent d’un élément à l’autre, taper une lettre saute au prochain élément qui commence par elle, et Échap ou un choix vous ramène au bouton qui l’a ouvert.
 
@@ -220,6 +227,8 @@
   fr: Les panneaux de comparaison en paires tiennent sur l’écran du téléphone : rien ne glisse latéralement sur la page des comparaisons.
 - Phones show the footer status in full: when the job pill is showing, the status text wraps onto a second line instead of cropping.
   fr: Sur téléphone, l’état du pied de page s’affiche en entier : quand la pastille des tâches est visible, le texte passe à une deuxième ligne au lieu d’être coupé.
+- The paired comparison panels fit the phone screen: nothing pans sideways on the comparisons page.
+  fr: Les panneaux de comparaison en paires tiennent sur l’écran du téléphone : rien ne glisse latéralement sur la page des comparaisons.
 - Gantt sections fold and stay folded: the fold is kept in the link, and days before today are shaded.
   fr: Les sections du diagramme de Gantt se replient et restent repliées (le lien les garde), et les jours passés sont grisés.
 
@@ -601,6 +610,9 @@
   fr: La page Comparaisons permet maintenant dâ€™activer ou de dÃ©sactiver chaque systÃ¨me de design (shadcn/ui, MUI, Chakra UI, Ant Design), pour tous les voir ou seulement ceux que vous choisissez.
 - The footer now shows the progress of the build that is running (queued, running with a time left, done or failed), and a notice appears when a newer version of the site is live.
   fr: Le pied du panneau affiche maintenant lâ€™avancement de la compilation en cours (en file, en cours avec le temps restant, terminÃ© ou Ã©chec), et un avis apparaÃ®t quand une version plus rÃ©cente du site est en ligne.
+  fr: Les sauvegardes passent par IndexedDB avec enregistrement automatique, la suppression des données affiche un reçu de ce qui a été effacé, l'écran de démarrage n'apparaît qu'à froid, chaque page a son propre texte de carte de partage, et le blogue peut s'écrire en markdown.
+- The footer now shows the progress of the build that is running (queued, running with a time left, done or failed), and a notice appears when a newer version of the site is live.
+  fr: Le pied du panneau affiche maintenant l’avancement de la compilation en cours (en file, en cours avec le temps restant, terminé ou échec), et un avis apparaît quand une version plus récente du site est en ligne.
 - The side panel's Wiki entry now unfolds into the list of wiki pages, and on a selected folder the arrow sits inside the highlighted row.
   fr: Lâ€™entrÃ©e Wiki du panneau latÃ©ral se dÃ©plie maintenant en liste des pages du wiki, et sur un dossier sÃ©lectionnÃ© la flÃ¨che est dans la ligne en surbrillance.
 
