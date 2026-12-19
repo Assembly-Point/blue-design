@@ -17,6 +17,7 @@ import {
   type LucideIcon,
   Newspaper,
   Settings,
+  ShieldCheck,
 } from 'lucide-react';
 import { DEMO_PAGES } from './demoPages';
 import { type NavItemKey, navText } from './navItems.i18n';
@@ -89,6 +90,12 @@ const DEFS: Def[] = [
     label: 'Site.Palette.Licenses.Title',
     keywords: 'Site.Palette.Licenses.Keywords',
     icon: Info,
+  },
+  {
+    to: '/privacy',
+    label: 'Site.Palette.Privacy.Title',
+    keywords: 'Site.Palette.Privacy.Keywords',
+    icon: ShieldCheck,
   },
   {
     to: '/tests',

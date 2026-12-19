@@ -30,6 +30,7 @@ export const ROUTES = {
     'about/credits',
     'about/brand',
     'about/licenses',
+    'privacy',
     'about/developer',
     'settings/experimental',
     'settings/onboarding',

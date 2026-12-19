@@ -144,6 +144,13 @@ const routeTree = rootRoute.addChildren([
     lazy(about, (m) => m.Licenses),
   ),
   page(
+    '/privacy',
+    lazy(
+      () => import('./Privacy'),
+      (m) => m.Privacy,
+    ),
+  ),
+  page(
     '/settings/appearance',
     lazy(
       () => import('./AppearanceSettings'),
