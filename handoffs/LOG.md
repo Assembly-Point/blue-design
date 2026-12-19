@@ -64,3 +64,4 @@
 2026-12-18 claude: recovered two orphaned handoffs from deleted branches and logged the worktree cleanup; handoffs/
 2026-12-19 claude: toast Open action label goes through the feedback catalog (Feedback.Toast.Open.Action); packages/feedback/src/catalog.ts, packages/feedback/src/announce.ts
 - 2026-12-19 claude: scripts/new-worktree.ps1 creates an agent worktree from origin/main and links node_modules to the main install (npm ci fails on Windows worktrees)
+2026-12-19 claude: phone demo pages lose the extra p-4 left padding and table headers go text-sm and wrap; packages/data/src/table-parts.tsx, apps/site/src/demo/{Data,Docs,Github,Gmail,Sheets}Demo.tsx, CHANGELOG.md

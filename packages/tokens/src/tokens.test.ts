@@ -185,12 +185,15 @@ describe('scrollbar theming', () => {
   const tokens = readFileSync(join(dir, 'tokens.css'), 'utf8');
   const skins = readFileSync(join(dir, 'skins.css'), 'utf8');
 
-  it('draws the keyboard focus ring as an accent outline that economy mode cannot remove', () => {
+  it('draws the keyboard focus ring in the focus colour (the accent by default), as an outline economy mode cannot remove', () => {
     const start = tokens.indexOf(':focus-visible:not(.blue-design-bare)');
     expect(start).toBeGreaterThan(-1);
     const rule = tokens.slice(start, tokens.indexOf('}', start));
-    expect(rule).toContain('outline: 2px solid var(--ap-accent) !important');
+    expect(rule).toContain('outline: 2px solid var(--ap-focus) !important');
     expect(rule).not.toMatch(/box-shadow/);
+    // Default skin keeps the accent ring; skins and custom colours override --ap-focus.
+    expect(tokens).toContain('--ap-focus: var(--ap-accent);');
+    expect(skins).toMatch(/--ap-focus:/);
   });
 
   it('styles scrollbars from tokens only, with no hard-coded colour', () => {
