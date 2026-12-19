@@ -59,6 +59,7 @@ Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps w
 - None from this swarm. Pre-existing open items stay in handoffs/OPEN.md.
 
 - Iteration 3 (2026-12-19): route split (first-load 650 to 420 KB), VolumeIcon subset, heatmap log scale and legend; V1 held back (see report).
+- Iteration 4 (2026-12-19): V1 done (skins reach button and field borders and shadows, fields floored at 1px for 3:1), C5 Scatter chart (linear, log, time; size, heat, labels, keyboard, table twin).
 
 ## Lessons
 
@@ -67,6 +68,6 @@ Make Blue Design the one UI foundation for the 10+ Assembly Point and vvd apps w
 
 ## Next tasks (top of the backlog in the report)
 
-1. C5 scatter chart (linear, log and time axes; dashboard parity).
-2. P4 second cut of the 420 KB entry: what Layout pulls in.
-3. V1 decision per skin (handoffs/OPEN.md), then control borders follow the skin.
+1. P4 second cut of the 420 KB entry: what Layout pulls in.
+2. Port the dashboard reel scatter (vvd-website-analytics interactive/app.js drawReelScatter) once the dashboard adopts APDS.
+3. Re-run the gap matrix against the dashboard and pick the next missing component.

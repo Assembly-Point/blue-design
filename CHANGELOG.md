@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+- New Scatter chart: compare items on two measures (linear, log or time axes), with point size and colour, labels that never overlap, a tooltip and arrow-key travel between points.
+  fr: Nouveau nuage de points : comparez des éléments selon deux mesures (axes linéaire, log ou temps), avec la taille et la couleur des points, des étiquettes qui ne se chevauchent jamais, une infobulle et le passage d’un point à l’autre avec les flèches.
+
 - Buttons and fields now follow the chosen skin: thicker edges in Retro bevel and Candy, a soft lift in Soft studio. Fields always keep a visible edge.
   fr: Les boutons et les champs suivent maintenant l’habillage choisi : bordures plus épaisses en Biseau rétro et Bonbon, léger relief en Studio doux. Les champs gardent toujours une bordure visible.
 
