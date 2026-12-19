@@ -63,3 +63,4 @@
 - 2026-12-18 claude: cap the Gantt ruler at 520 ticks, a far-off end date drew 51,000 and timed out CI on main; packages/data/src/gantt-model.ts, gantt-model.test.ts, CHANGELOG.md
 2026-12-18 claude: recovered two orphaned handoffs from deleted branches and logged the worktree cleanup; handoffs/
 2026-12-19 claude: toast Open action label goes through the feedback catalog (Feedback.Toast.Open.Action); packages/feedback/src/catalog.ts, packages/feedback/src/announce.ts
+- 2026-12-19 claude: scripts/new-worktree.ps1 creates an agent worktree from origin/main and links node_modules to the main install (npm ci fails on Windows worktrees)
