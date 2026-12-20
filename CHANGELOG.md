@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20
+
+- With reduced motion on, things now take their new size at once, so views that measure themselves (a canvas that fits its content, for example) no longer open at the wrong zoom.
+  fr: Avec le mouvement réduit, les éléments prennent leur nouvelle taille tout de suite. Les vues qui se mesurent (un canevas qui s’ajuste à son contenu, par exemple) ne s’ouvrent donc plus au mauvais zoom.
+
 ## 2026-12-19
 
 - Deleting your account now also erases your saved shortcuts, your saved documents and your roadmap votes, and the box for the confirmation word is visible.

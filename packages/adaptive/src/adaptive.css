@@ -17,7 +17,9 @@
   animation-duration: 0.001ms !important;
   animation-delay: 0s !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 0.001ms !important;
+  /* 0s, not a tiny time: transition-property starts as `all`, so a tiny time gives every element a
+     transition and a size read right after a change is still the old one. */
+  transition-duration: 0s !important;
   transition-delay: 0s !important;
   scroll-behavior: auto !important;
 }

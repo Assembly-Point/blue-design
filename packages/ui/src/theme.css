@@ -71,6 +71,8 @@ body {
  * Reduced motion, from the OS setting or the person's own Appearance choice.
  * A 1 ms duration alone would make infinite loops (spinners, shimmer, pulse) cycle about 1000 times a
  * second, which flickers (WCAG 2.3.1). So loops run once and stop, and everything else becomes instant.
+ * Transitions get 0s and not 1ms: transition-property starts as `all`, so any other duration makes every
+ * element on the page animate every change, and code that measures right after a change reads the old size.
  */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -78,7 +80,7 @@ body {
   *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+    transition-duration: 0s !important;
   }
 }
 :root[data-motion="reduce"] *,
@@ -86,7 +88,7 @@ body {
 :root[data-motion="reduce"] *::after {
   animation-duration: 1ms !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 1ms !important;
+  transition-duration: 0s !important;
 }
 
 /* Popup panel: nearly opaque so text stays readable over a busy page, even with blur off. */

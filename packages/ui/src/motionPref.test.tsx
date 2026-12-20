@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { motionReduced } from './motionPref';
@@ -55,4 +56,19 @@ describe('useReducedMotion', () => {
     });
     expect(result.current).toBe(true);
   });
+});
+
+describe('reduced motion css', () => {
+  // `transition-property` starts as `all`, so any duration but 0s on `*` makes the whole page animate.
+  it.each(['packages/ui/src/theme.css', 'packages/adaptive/src/adaptive.css'])(
+    'gives no element a transition it did not ask for (%s)',
+    (file) => {
+      const css = readFileSync(file, 'utf8');
+      const durations = [...css.matchAll(/transition-duration: (\S+) !important/g)].map(
+        (m) => m[1],
+      );
+      expect(durations).toContain('0s');
+      expect(durations.filter((d) => /^[\d.]+m?s$/.test(d ?? '') && d !== '0s')).toEqual([]);
+    },
+  );
 });
