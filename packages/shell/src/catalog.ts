@@ -130,7 +130,7 @@ export const shellMessages = registerCatalog(
       'Menu.Settings.Security.Delete.Action': 'Supprimer le compte',
       'Menu.Settings.Security.Delete.Title': 'Supprimer le compte',
       'Menu.Settings.Security.Delete.Description':
-        'Vos sessions et votre profil seront effacés. Cette action est définitive.',
+        'Votre profil, vos sessions, vos documents enregistrés, vos raccourcis et vos votes seront effacés. Cette action est définitive.',
       'Menu.Settings.Security.Delete.Confirm.Label': 'Tapez le mot ci-dessous pour confirmer :',
       'Menu.Settings.Security.Delete.Confirm.Action': 'Supprimer définitivement',
       'Menu.Settings.Profile.Title': 'Profil',
@@ -271,7 +271,7 @@ export const shellMessages = registerCatalog(
       'Menu.Settings.Security.Delete.Action': 'Delete account',
       'Menu.Settings.Security.Delete.Title': 'Delete account',
       'Menu.Settings.Security.Delete.Description':
-        'Your sessions and your profile will be erased. This cannot be undone.',
+        'Your profile, sessions, saved documents, shortcuts and votes will be erased. This cannot be undone.',
       'Menu.Settings.Security.Delete.Confirm.Label': 'Type the word below to confirm:',
       'Menu.Settings.Security.Delete.Confirm.Action': 'Delete permanently',
       'Menu.Settings.Profile.Title': 'Profile',

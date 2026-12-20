@@ -36,6 +36,7 @@ export function DeleteAccountDialog({ open, onClose }: { open: boolean; onClose:
             {word}
           </span>
           <input
+            className="aps-input"
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
             autoComplete="off"

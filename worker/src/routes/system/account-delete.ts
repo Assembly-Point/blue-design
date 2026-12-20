@@ -21,7 +21,8 @@ accountDeleteRouter.openapi(
     method: 'post',
     path: '/account/delete',
     tags: ['Account'],
-    summary: 'Delete the active account: its sessions and its profile are erased',
+    summary:
+      'Delete the active account: its profile, sessions, saved documents and votes are erased',
     request: { body: { required: true, ...json(DeleteAccountSchema) } },
     responses: {
       200: { description: 'Deleted', ...json(OkSchema) },

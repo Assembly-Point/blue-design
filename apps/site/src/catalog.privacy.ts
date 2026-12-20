@@ -31,7 +31,7 @@ export const privacyMessages = registerCatalog(
       'Site.Privacy.Account.Kept':
         'La connexion est facultative. Si vous vous connectez, nous gardons votre nom, votre courriel, votre photo, vos raccourcis clavier et la liste de vos appareils connectés. Une session dure 30 jours.',
       'Site.Privacy.Account.Delete':
-        'Supprimer le compte efface votre profil et vos sessions. Vos raccourcis enregistrés et vos votes restent sur le serveur.',
+        'Supprimer le compte efface votre profil, vos sessions, vos raccourcis enregistrés et vos votes.',
       'Site.Privacy.Account.Action': 'Ouvrir Sécurité',
       'Site.Privacy.Content.Title': 'Votes et vues partagées',
       'Site.Privacy.Content.Votes':
@@ -63,7 +63,7 @@ export const privacyMessages = registerCatalog(
       'Site.Privacy.Account.Kept':
         'Signing in is optional. If you sign in, we keep your name, your email, your picture, your keyboard shortcuts and the list of your signed-in devices. A session lasts 30 days.',
       'Site.Privacy.Account.Delete':
-        'Deleting the account erases your profile and your sessions. Your saved shortcuts and your votes stay on the server.',
+        'Deleting the account erases your profile, your sessions, your saved shortcuts and your votes.',
       'Site.Privacy.Account.Action': 'Open Security',
       'Site.Privacy.Content.Title': 'Votes and shared views',
       'Site.Privacy.Content.Votes':
