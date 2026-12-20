@@ -18,7 +18,7 @@
 ## Files touched
 
 - worker/src/lib/system/account-erase.ts (+ test), worker/src/routes/system/me-data.ts (+ test), account-delete.ts
-- packages/shell/src/catalog.ts, apps/site/src/catalog.privacy.ts, CHANGELOG.md
+- packages/shell/src/DeleteAccountDialog.tsx (the confirmation field had no border, so it was invisible), catalog.ts, apps/site/src/catalog.privacy.ts, CHANGELOG.md
 
 ## Changelog line
 

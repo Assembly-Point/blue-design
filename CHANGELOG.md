@@ -2,8 +2,8 @@
 
 ## 2026-12-19
 
-- Deleting your account now also erases your saved shortcuts, your saved documents and your roadmap votes.
-  fr: Supprimer votre compte efface maintenant aussi vos raccourcis enregistrés, vos documents enregistrés et vos votes sur la feuille de route.
+- Deleting your account now also erases your saved shortcuts, your saved documents and your roadmap votes, and the box for the confirmation word is visible.
+  fr: Supprimer votre compte efface maintenant aussi vos raccourcis enregistrés, vos documents enregistrés et vos votes sur la feuille de route, et le champ où taper le mot de confirmation est visible.
 - Gantt bars are easier to tap, and each triage group's header stays outside the list so screen readers announce it once.
   fr: Les barres du diagramme de Gantt sont plus faciles à toucher, et chaque en-tête de groupe de tri reste hors de la liste pour être annoncé une seule fois par les lecteurs d'écran.
 
