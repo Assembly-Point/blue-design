@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+- Pages marked as Québec French stay marked that way, so screen readers and browsers keep the right voice and spelling.
+  fr: Les pages marquées en français du Québec le restent, pour que les lecteurs d’écran et les navigateurs gardent la bonne voix et la bonne orthographe.
 - With reduced motion on, things now take their new size at once, so views that measure themselves (a canvas that fits its content, for example) no longer open at the wrong zoom.
   fr: Avec le mouvement réduit, les éléments prennent leur nouvelle taille tout de suite. Les vues qui se mesurent (un canevas qui s’ajuste à son contenu, par exemple) ne s’ouvrent donc plus au mauvais zoom.
 

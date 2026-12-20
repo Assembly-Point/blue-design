@@ -77,6 +77,13 @@ export function detectBrowserLocale(fallback: Locale = DEFAULT_LOCALE): Locale {
   });
 }
 
+/** Put the locale on <html lang>, unless a regional tag of the same language (fr-CA) is already there. */
+export function setPageLanguage(locale: Locale): void {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  if (matchLocale(root.lang) !== locale) root.lang = locale;
+}
+
 export function persistLocale(locale: Locale, url = true): void {
   if (typeof window === 'undefined') return;
   localeKey.set(locale);
@@ -85,5 +92,5 @@ export function persistLocale(locale: Locale, url = true): void {
     u.searchParams.set(URL_PARAM, locale);
     window.history.replaceState(window.history.state, '', u);
   }
-  document.documentElement.lang = locale;
+  setPageLanguage(locale);
 }

@@ -4,16 +4,16 @@ Measured on 2026-12-19 from the app repositories on Alex's PC (tracked source fi
 
 ## What the apps use today
 
-Right and, since 2026-12-19, home use Blue Design. Right does so through a git submodule (`vendor/apds`) with npm workspaces for core, i18n, tokens and ui. A search for `@blue-design` and `--ap-` in blue-list, storage, Hexalt, Cards, autobots, home, weather and YACHT found nothing when this was measured.
+Right, home (since 2026-12-19), Self and weather (both since 2026-12-20) use Blue Design. Right does so through a git submodule (`vendor/apds`) with npm workspaces for core, i18n, tokens and ui. A search for `@blue-design` and `--ap-` in blue-list, storage, Hexalt, Cards, autobots, home, weather and YACHT found nothing when this was measured.
 
 Third-party UI libraries to replace are fewer than "10+". Most apps are hand-made, so the work is mainly replacing local components, not removing packages.
 
 | App | Stack | Third-party UI to replace | Keep (no Blue Design equivalent needed) | Size |
 | --- | --- | --- | --- | --- |
 | Right | React 19, Vite, Hono | none | debate player, calm scenes | done in part: bump the submodule |
-| Self | React 19, Vite, Firebase | none | | S |
+| Self | React 19, Vite, Firebase | none | | done in part |
 | home | React 19, Vite | none (Astryx and StyleX removed 2026-12-19) | | done in part |
-| weather | React 19, Vite | none | maplibre | S to M |
+| weather | React 19, Vite | none | maplibre | done in part |
 | ranker | Next 16, React 19, Tailwind 4 | recharts, framer-motion, class-variance-authority, tailwind-merge | | M |
 | practice-pitch-perfect | React 19, Vite, Capacitor | none | audio pitch engine | M |
 | storage | React 19, Vite | `@phosphor-icons/react` | maplibre, three, barcode scan, label printing | L |
@@ -79,7 +79,7 @@ Read from the `dist` folder already on disk; nothing was rebuilt, so old dates m
 
 1. **Right: bump the submodule.** It pins `a1b109f`, 21 commits behind `main` today. Reference app for React.
 2. **home.** Small, and the only app on Astryx: it removes three packages in one move.
-3. **Self, then weather.** Small React apps with nothing to unwind.
+3. **Self, then weather.** Small React apps with nothing to unwind. Done 2026-12-20, see the ledger.
 4. **Autobots with tokens only.** Reference app for the vanilla apps, before Folding, Blue List and Chess.
 5. **ranker**, once Blue Design charts cover its recharts views.
 6. **Storage, YACHT, Laser, Cards, Hexalt** screen by screen.
@@ -92,6 +92,8 @@ An app moves to the next stage only when its screens match side by side (phone a
 | --- | --- | --- |
 | Right | partly on Blue Design | 0 |
 | home | Button, Badge, EmptyState, Skeleton, tokens and theme on Blue Design, as vendored tarballs (home `7fc194c`). Its switch, segments, sliders, dialogs and toasts are still its own. JS gzip 201 KB to 139 KB | 4 (`@astryxdesign/core`, `theme-neutral`, `cli`, `@stylexjs/stylex`) |
+| Self | 60 buttons, spinner, theme picker, tokens and theme, as vendored tarballs (Self `8c5045b`). Selects, fields, menus and dialogs are still its own. 100 pictures compared. JS gzip 185 KB to 210 KB, CSS 15 KB to 35 KB | 0, it had none |
+| weather | Button, icon button, segments, tokens and theme, as vendored tarballs (weather `9e501cf`). Rows, tiles, chips, dock and charts are still its own. 80 pictures compared. JS gzip 151 KB to 175 KB, CSS 9 KB to 29 KB | 0, it had none |
 | All others | not started | 0 |
 
 ## What the home move taught
@@ -100,9 +102,15 @@ An app moves to the next stage only when its screens match side by side (phone a
 - Without Tailwind of its own, an app needs `@tailwindcss/vite`, `@import "tailwindcss" source(none)` and one `@source` line on `@blue-design/ui/src`.
 - `--ap-*` can point at the app's own colours, so the look does not change on the day of the move.
 - Wrap the app in `I18nProvider` with its own language, or built-in words (a busy button's label) stay French.
+- An app with no UI package to remove gets about 25 KB (gzip) of script and 20 KB of CSS heavier. `ui` is one bundled file, so `@source` cannot be narrowed to the controls in use; splitting it is the fix.
+- An app with plain CSS should import Tailwind's theme and utilities without its reset, put `white-space: normal` back on buttons that hold sentences, and check its class names against Tailwind's (Self had its own `.ring`).
+- The global focus ring doubles on fields that already show focus with their border: exclude those.
+- Set `data-mode` wherever the app sets its own theme, resolved to light or dark when the choice is "system".
+- Segments are radios with arrow keys. Tests that looked for `tab` need `radio`.
+- Pack `packages/<name>/dist`, not the package folder.
 - Missing in Blue Design: a Button that waits for an async action, and a Button that is a link.
 
 ## Not checked
 
 - `vvd-*` apps other than vvd-tray, and `management`: no UI inventory yet.
-- Except for home, screens were not compared side by side; everything here comes from source files.
+- Except for home, Self and weather, screens were not compared side by side; everything here comes from source files.

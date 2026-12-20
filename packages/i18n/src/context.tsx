@@ -29,6 +29,7 @@ import {
   type Locale,
   matchLocale,
   persistLocale,
+  setPageLanguage,
 } from './locale';
 import { type Messages, translate } from './messages';
 
@@ -57,7 +58,7 @@ export function I18nProvider({ children, initialLocale, persist = true }: I18nPr
     [persist],
   );
   useEffect(() => {
-    if (typeof document !== 'undefined') document.documentElement.lang = locale;
+    setPageLanguage(locale);
   }, [locale]);
   const value = useMemo(() => ({ locale, setLocale }), [locale, setLocale]);
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
