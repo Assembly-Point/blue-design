@@ -9,9 +9,27 @@ Alex: merge every pending branch to main. Coordinator decision (2026-12-19 21:04
 - [x] Right repo: listed work already on main (b2370b7); `npm run check` passes.
 - [x] apds: check for unlanded commits per branch (`git cherry origin/main <branch>`, count of `+` commits).
 - [x] Re-apply Dec 19 branches by cherry-pick: every branch conflicts with main (old bases), all aborted, main untouched.
-- [ ] Hand-port each Dec 19 branch on current main, one at a time, resolving conflicts on the merits.
-- [ ] eager-galileo (9 commits, 47 files).
-- [ ] Tag archive/<name> for branches whose work is fully on main (none confirmed yet).
+- [x] Dec 19 branches checked one by one (2026-12-20). Result below. Nothing new needed porting.
+- [ ] Tag archive/<name> for the Dec 19 branches listed below as landed or superseded (not done; needs a decision, tags are not deletions).
+- [ ] Old (Dec 17 and 18) branches: not touched, per coordinator.
+
+## Dec 19 result (2026-12-20)
+| Branch | Result | Evidence |
+|---|---|---|
+| claude/project-thread-lvadrg | landed | its lockfile commit is on main through 88843c6 |
+| claude/apds-css-budget | superseded | main has the 38000 CSS limit, higher than 37000 |
+| agent/textarea-count, agent/textarea-count-2 | landed | main's Textarea.tsx has the same uncontrolled counter fix, and Textarea.test.tsx exists |
+| agent/meta-dedupe-alt | superseded | main has its own headDedupe.ts wired into react.tsx; the branch test imports an API main does not export |
+| claude/project-thread-4xyqop | partly landed | main already has the spinner tokens (--ap-spinner-1..5) with the same values; the effects palette token move was not ported (same values, low value) |
+| claude/project-thread-aox0uz | landed | FacetBar.tsx on main has the phone fold |
+| claude/project-thread-4huq1x | superseded | FileInput is on main under packages/ui/src/files, with tests; my port was dropped |
+| claude/project-thread-ee2poe | superseded | main has packages/system-schemas (the schema move) |
+| agent/tokens-a11y | landed | both commit subjects are on main; the files they add exist on main |
+| claude/project-thread-zptzbx | landed | the README files it adds exist on main |
+| agent/builder-fixes | landed | both commit subjects are on main; the files it adds exist on main |
+| claude/eager-galileo-0acgfy | landed | all 9 commit subjects are on main; the files it adds exist on main (PerfToolbar.tsx, the app kit study) |
+
+Caveat: "landed" uses commit-subject matches and added-file presence, not a line-by-line diff. A file that a branch edits (not adds) may still hold a small gap; check before deleting anything.
 
 ## Decisions
 - Merged cleanly to main this session: signin-look, app-skins, ecosystem-map, and the lvadrg merge commit 88843c6. Each passed `npm run check` before push.
