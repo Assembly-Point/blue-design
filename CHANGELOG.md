@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21
+
+- New StageList shows the steps of a long job with an icon and a spoken state for each, and Badge can carry an icon so a status never relies on colour alone.
+  fr: Nouvelle StageList : les étapes d’une longue tâche, chacune avec une icône et un état lu à voix haute. Badge accepte aussi une icône, pour qu’un statut ne repose jamais sur la couleur seule.
+
 ## 2026-12-20
 
 - Pages marked as Québec French stay marked that way, so screen readers and browsers keep the right voice and spelling.

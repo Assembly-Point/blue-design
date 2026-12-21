@@ -158,8 +158,16 @@ export {
   type SplashStepState,
 } from './SplashScreen';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
+export { type Stage, StageList, type StageListProps } from './StageList';
 export { Switch, type SwitchProps } from './Switch';
 export { activeLeafId } from './sidePanelState';
+export {
+  overallState,
+  type StageJobStatus,
+  type StageState,
+  stageProgress,
+  stageStates,
+} from './stageList-model';
 export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';
 export { Textarea, type TextareaProps } from './Textarea';
 export { ThemeToggle } from './ThemeToggle';
