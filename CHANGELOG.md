@@ -4,6 +4,8 @@
 
 - A score ring chart shows one score from 0 to 100 with the level written out, so the colour is never the only cue.
   fr: Un anneau de score montre une note de 0 à 100, avec le niveau écrit en toutes lettres, pour que la couleur ne soit jamais le seul indice.
+- Severity colours for a six-step scale (`--ap-tier-1` to `--ap-tier-6`, calm to worst), kept at 3:1 on every surface. Two new hooks: `useBurnInShift` drifts always-on text a few pixels each hour so it never burns into a screen, and `useFitRows` hides rows that would be cut off in a card that cannot scroll.
+  fr: Des couleurs de gravité pour une échelle à six niveaux (`--ap-tier-1` à `--ap-tier-6`, du calme au pire), gardées à 3:1 sur toutes les surfaces. Deux nouveaux hooks : `useBurnInShift` déplace de quelques pixels, chaque heure, le texte toujours affiché pour qu’il ne marque pas l’écran, et `useFitRows` masque les lignes qui seraient coupées dans une carte sans défilement.
 
 ## 2026-12-20
 

@@ -11,6 +11,7 @@ export {
   useBackdrop,
 } from './backdrop';
 export { type CrumbRole, crumbRole, findTrail } from './breadcrumbs-model';
+export { type BurnInOffset, burnInOffset } from './burnInMath';
 export { useButtonLabelFit } from './buttonLabel';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
@@ -164,6 +165,8 @@ export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } fro
 export { Textarea, type TextareaProps } from './Textarea';
 export { ThemeToggle } from './ThemeToggle';
 export { Tooltip, type TooltipProps } from './Tooltip';
+export { type BurnInShift, useBurnInShift } from './useBurnInShift';
+export { useFitRows } from './useFitRows';
 export { useFlip } from './useFlip';
 export { useReducedMotion } from './useReducedMotion';
 export { VolumeIcon, type VolumeIconProps } from './VolumeIcon';
