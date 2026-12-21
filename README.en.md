@@ -123,28 +123,28 @@ Other apps can already read the catalogue without code: [`components.json`](http
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Site and Worker together, with hot reload |
-| `npm run build` | Builds the whole site into `dist/` |
-| `npm run check` | Lint, types, tests, layers and size budgets: what the deploy requires |
-| `npm test` | Unit tests (Vitest) |
-| `npm run test:e2e` | End-to-end tests (Playwright) |
-| `npm run build:packages` | Builds every package to ESM with its types |
+| Command                  | What it does                                                          |
+| ------------------------ | --------------------------------------------------------------------- |
+| `npm run dev`            | Site and Worker together, with hot reload                             |
+| `npm run build`          | Builds the whole site into `dist/`                                    |
+| `npm run check`          | Lint, types, tests, layers and size budgets: what the deploy requires |
+| `npm test`               | Unit tests (Vitest)                                                   |
+| `npm run test:e2e`       | End-to-end tests (Playwright)                                         |
+| `npm run build:packages` | Builds every package to ESM with its types                            |
 
 ## Packages
 
 A package imports only from layers **below** its own; `scripts/check-layers.mjs` enforces it in CI. Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-| Layer | Packages | Role |
-| --- | --- | --- |
-| Foundations | [`core`](packages/core/README.en.md), [`i18n`](packages/i18n/README.en.md) | Zod schemas, offline sync, storage, translation |
-| Tokens | `tokens`, `variants` | Colours, spacing, skins and the variant registry |
-| Primitives | `ui`, `system-client`, `meta` | Buttons, dialogs, theme, fuzzy search, typed API client, share cards |
-| Features | `commands`, `audio`, `systems` | Command palette and right-click, sound, shared systems |
-| Views | `feedback`, [`data`](packages/data/README.en.md) | Notifications, inbox, tables, kanban, calendar, gantt |
-| Adaptation | [`adaptive`](packages/adaptive/README.md) | Economy mode and quality tiers |
-| Composition | `charts`, `three`, [`shell`](packages/shell/README.en.md) | Charts, 3D (React Three Fiber), the shell of every app |
+| Layer       | Packages                                                                   | Role                                                                 |
+| ----------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Foundations | [`core`](packages/core/README.en.md), [`i18n`](packages/i18n/README.en.md) | Zod schemas, offline sync, storage, translation                      |
+| Tokens      | `tokens`, `variants`                                                       | Colours, spacing, skins and the variant registry                     |
+| Primitives  | `ui`, `system-client`, `meta`                                              | Buttons, dialogs, theme, fuzzy search, typed API client, share cards |
+| Features    | `commands`, `audio`, `systems`                                             | Command palette and right-click, sound, shared systems               |
+| Views       | `feedback`, [`data`](packages/data/README.en.md)                           | Notifications, inbox, tables, kanban, calendar, gantt                |
+| Adaptation  | [`adaptive`](packages/adaptive/README.md)                                  | Economy mode and quality tiers                                       |
+| Composition | `charts`, `three`, [`shell`](packages/shell/README.en.md)                  | Charts, 3D (React Three Fiber), the shell of every app               |
 
 ## Layout
 

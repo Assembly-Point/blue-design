@@ -123,28 +123,28 @@ Les autres applications lisent déjà le catalogue sans code : [`components.jso
 
 ## Commandes
 
-| Commande | Ce qu’elle fait |
-| --- | --- |
-| `npm run dev` | Le site et le Worker ensemble, avec rechargement à chaud |
-| `npm run build` | Construit le site complet dans `dist/` |
-| `npm run check` | Lint, types, tests, couches et budgets de taille : ce que le déploiement exige |
-| `npm test` | Tests unitaires (Vitest) |
-| `npm run test:e2e` | Tests de bout en bout (Playwright) |
-| `npm run build:packages` | Construit chaque paquet en ESM avec ses types |
+| Commande                 | Ce qu’elle fait                                                                |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| `npm run dev`            | Le site et le Worker ensemble, avec rechargement à chaud                       |
+| `npm run build`          | Construit le site complet dans `dist/`                                         |
+| `npm run check`          | Lint, types, tests, couches et budgets de taille : ce que le déploiement exige |
+| `npm test`               | Tests unitaires (Vitest)                                                       |
+| `npm run test:e2e`       | Tests de bout en bout (Playwright)                                             |
+| `npm run build:packages` | Construit chaque paquet en ESM avec ses types                                  |
 
 ## Paquets
 
 Un paquet n’importe que des couches **plus basses** que la sienne; `scripts/check-layers.mjs` l’impose en CI. Détails dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-| Couche | Paquets | Rôle |
-| --- | --- | --- |
-| Fondations | [`core`](packages/core/README.md), [`i18n`](packages/i18n/README.md) | Schémas Zod, synchronisation hors ligne, stockage, traduction |
-| Jetons | `tokens`, `variants` | Couleurs, espacements, habillages et registre des variantes |
-| Primitives | `ui`, `system-client`, `meta` | Boutons, fenêtres, thème, recherche floue, client d’API typé, cartes de partage |
-| Fonctions | `commands`, `audio`, `systems` | Palette de commandes et clic droit, son, systèmes partagés |
-| Vues | `feedback`, [`data`](packages/data/README.md) | Notifications, boîte de réception, tableaux, kanban, calendrier, gantt |
-| Adaptation | [`adaptive`](packages/adaptive/README.md) | Mode économie et niveaux de qualité |
-| Composition | `charts`, `three`, [`shell`](packages/shell/README.md) | Graphiques, 3D (React Three Fiber), la coque de chaque application |
+| Couche      | Paquets                                                              | Rôle                                                                            |
+| ----------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Fondations  | [`core`](packages/core/README.md), [`i18n`](packages/i18n/README.md) | Schémas Zod, synchronisation hors ligne, stockage, traduction                   |
+| Jetons      | `tokens`, `variants`                                                 | Couleurs, espacements, habillages et registre des variantes                     |
+| Primitives  | `ui`, `system-client`, `meta`                                        | Boutons, fenêtres, thème, recherche floue, client d’API typé, cartes de partage |
+| Fonctions   | `commands`, `audio`, `systems`                                       | Palette de commandes et clic droit, son, systèmes partagés                      |
+| Vues        | `feedback`, [`data`](packages/data/README.md)                        | Notifications, boîte de réception, tableaux, kanban, calendrier, gantt          |
+| Adaptation  | [`adaptive`](packages/adaptive/README.md)                            | Mode économie et niveaux de qualité                                             |
+| Composition | `charts`, `three`, [`shell`](packages/shell/README.md)               | Graphiques, 3D (React Three Fiber), la coque de chaque application              |
 
 ## Arborescence
 
