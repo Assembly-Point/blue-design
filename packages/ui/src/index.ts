@@ -190,4 +190,13 @@ export {
   type WizardStep,
   wizardProgress,
 } from './wizardState';
+export { ZoneMeter, type ZoneMeterProps } from './ZoneMeter';
+export {
+  hasMoved,
+  type MeterLevel,
+  meterLevelOf,
+  positionOf,
+  type ZoneRange,
+  zoneBox,
+} from './zone-meter-model';
 export * from './zoom-model';
