@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21
+
+- A new live meter shows a reading on a scale with its good and warning ranges, and says the level in words as well as colour.
+  fr: Un nouvel indicateur en direct montre une mesure sur une échelle avec ses plages idéale et à surveiller, et dit le niveau en mots en plus de la couleur.
+
 ## 2026-12-20
 
 - Pages marked as Québec French stay marked that way, so screen readers and browsers keep the right voice and spelling.

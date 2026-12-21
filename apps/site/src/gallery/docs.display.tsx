@@ -17,6 +17,7 @@ import {
   Shimmer,
   Skeleton,
   Spinner,
+  ZoneMeter,
 } from '@blue-design/ui';
 import { Bug, Check, CookingPot, Snowflake, Wheat, X } from 'lucide-react';
 import { useState } from 'react';
@@ -105,6 +106,46 @@ function ProgressDemo() {
       />
       <Progress label={x('Chambre froide', 'Cold room')} value={38} max={100} status="error" />
       <Progress label={x('Tri des baies', 'Sorting berries')} />
+    </div>
+  );
+}
+
+function ZoneMeterDemo() {
+  const x = useTx();
+  return (
+    <div className="grid gap-3">
+      <ZoneMeter
+        label={x('Sucre des baies', 'Berry sugar')}
+        value={13.4}
+        valueText="13,4 °Bx"
+        min={0}
+        max={20}
+        good={[12, 16]}
+        warn={[9, 18]}
+        startedAt={8}
+      />
+      <ZoneMeter
+        label={x('Chambre froide', 'Cold room')}
+        value={6.2}
+        valueText="6,2 °C"
+        min={-5}
+        max={15}
+        good={[0, 4]}
+        warn={[-2, 7]}
+      />
+      <ZoneMeter
+        label={x('Humidité du sol', 'Soil moisture')}
+        value={91}
+        valueText="91 %"
+        good={[40, 70]}
+        warn={[25, 85]}
+      />
+      <ZoneMeter
+        label={x('Caisses cueillies', 'Crates picked')}
+        value={36}
+        valueText="36"
+        max={60}
+      />
     </div>
   );
 }
@@ -355,6 +396,35 @@ export const DISPLAY_DOCS = [
       en: 'The season harvest: 7,400 kg out of 12,000.',
     },
     Demo: ProgressDemo,
+  }),
+  doc({
+    name: 'ZoneMeter',
+    group: 'ui',
+    what: {
+      fr: 'Une mesure en direct sur une échelle, avec la plage idéale en vert, la plage à surveiller en ambre et le reste en rouge.',
+      en: 'A live reading on a scale, with the good range in green, the warning range in amber and the rest in red.',
+    },
+    use: {
+      fr: 'Pour un nombre qui n’est bon que dans une plage (température, sucre, latence). Pour une tâche qui va de 0 à terminé, utilisez Progress.',
+      en: 'For a number that is good only inside a range (temperature, sugar, latency). For a task that goes from 0 to done, use Progress.',
+    },
+    props: [
+      ['label', 'string'],
+      ['value', 'number'],
+      ['valueText', 'string'],
+      ['min', 'number', '0'],
+      ['max', 'number', '100'],
+      ['good', '[number, number]'],
+      ['warn', '[number, number]'],
+      ['startedAt', 'number'],
+    ],
+    variants: ['good', 'warn', 'bad', 'neutral'],
+    app: '/app/harvest',
+    where: {
+      fr: 'Le sucre des baies, la chambre froide et l’humidité du sol.',
+      en: 'Berry sugar, the cold room and soil moisture.',
+    },
+    Demo: ZoneMeterDemo,
   }),
   doc({
     name: 'Skeleton',
