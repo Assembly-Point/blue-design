@@ -164,7 +164,7 @@ export { activeLeafId } from './sidePanelState';
 export {
   overallState,
   type StageJobStatus,
-  type StageState,
+  type StageRunState,
   stageProgress,
   stageStates,
 } from './stageList-model';

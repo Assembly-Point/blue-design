@@ -15,12 +15,12 @@
 import { AlertTriangle, Check, Circle, CircleX, LoaderCircle, type LucideIcon } from 'lucide-react';
 import { useUiT } from './catalog';
 import { cn } from './cn';
-import type { StageState } from './stageList-model';
+import type { StageRunState } from './stageList-model';
 
 export interface Stage {
   id: string;
   label: string;
-  state: StageState;
+  state: StageRunState;
   /** Short result shown on the right, for example "12 found". */
   detail?: string;
 }
@@ -34,7 +34,7 @@ export interface StageListProps {
   className?: string;
 }
 
-const LOOK: Record<StageState, { icon: LucideIcon; color: string }> = {
+const LOOK: Record<StageRunState, { icon: LucideIcon; color: string }> = {
   todo: { icon: Circle, color: 'text-mute' },
   active: { icon: LoaderCircle, color: 'text-fg' },
   done: { icon: Check, color: 'text-ok-ink' },

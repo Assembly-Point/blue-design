@@ -6,7 +6,7 @@
  * says what each stage looks like. Kept apart so the rules are tested without drawing anything.
  */
 
-export type StageState = 'todo' | 'active' | 'done' | 'warn' | 'error';
+export type StageRunState = 'todo' | 'active' | 'done' | 'warn' | 'error';
 
 /** How the whole job is going. "partial" means it finished but something went wrong on the way. */
 export type StageJobStatus = 'pending' | 'running' | 'done' | 'partial' | 'error';
@@ -24,12 +24,12 @@ export function stageStates(
   count: number,
   current: number | undefined,
   status: StageJobStatus,
-): StageState[] {
+): StageRunState[] {
   const n = Math.max(0, Math.floor(count));
   const at = Number.isFinite(current)
     ? Math.min(Math.max(Math.floor(current as number), 0), n - 1)
     : 0;
-  return Array.from({ length: n }, (_, i): StageState => {
+  return Array.from({ length: n }, (_, i): StageRunState => {
     if (status === 'pending') return 'todo';
     if (status === 'done') return 'done';
     if (status === 'partial') return i === current && Number.isFinite(current) ? 'warn' : 'done';
@@ -40,7 +40,7 @@ export function stageStates(
 }
 
 /** The state that tells how the job as a whole is going, for a headline icon. */
-export function overallState(status: StageJobStatus): StageState {
+export function overallState(status: StageJobStatus): StageRunState {
   if (status === 'pending') return 'todo';
   if (status === 'running') return 'active';
   if (status === 'partial') return 'warn';
@@ -48,7 +48,7 @@ export function overallState(status: StageJobStatus): StageState {
 }
 
 /** Share of finished stages, 0 to 1 (an active stage counts as half done so the bar moves early). */
-export function stageProgress(states: readonly StageState[]): number {
+export function stageProgress(states: readonly StageRunState[]): number {
   if (states.length === 0) return 0;
   const sum = states.reduce(
     (acc, s) => acc + (s === 'done' || s === 'warn' ? 1 : s === 'active' ? 0.5 : 0),
