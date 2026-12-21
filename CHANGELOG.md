@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+- New TextDiff component: shows what changed between two texts, word by word, with removed words struck through and added words underlined, side by side or in the text.
+  fr: Nouveau composant TextDiff : montre ce qui change entre deux textes, mot par mot, avec les mots retirés barrés et les mots ajoutés soulignés, côte à côte ou dans le texte.
 - Pages marked as Québec French stay marked that way, so screen readers and browsers keep the right voice and spelling.
   fr: Les pages marquées en français du Québec le restent, pour que les lecteurs d’écran et les navigateurs gardent la bonne voix et la bonne orthographe.
 - With reduced motion on, things now take their new size at once, so views that measure themselves (a canvas that fits its content, for example) no longer open at the wrong zoom.
