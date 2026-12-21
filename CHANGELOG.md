@@ -2,6 +2,10 @@
 
 ## 2026-12-21
 
+- Pages can keep a filter, tab or search in the address bar with one shared rule: typing replaces the entry, a committed choice adds one, so Back undoes it.
+  fr: Les pages peuvent garder un filtre, un onglet ou une recherche dans l’adresse avec une seule règle : la saisie remplace l’entrée, un choix confirmé en ajoute une, et Retour l’annule.
+- Search lists keep the previous results on screen while new ones load, and dim them only if the answer takes longer than a moment. Search words like year:2024 can become removable chips, and checkbox trees show a mixed parent.
+  fr: Les listes de recherche gardent les résultats précédents à l’écran pendant le chargement et ne les estompent que si la réponse tarde. Les mots comme annee:2024 peuvent devenir des pastilles amovibles, et les arbres de cases à cocher affichent un parent mixte.
 - A score ring chart shows one score from 0 to 100 with the level written out, so the colour is never the only cue.
   fr: Un anneau de score montre une note de 0 à 100, avec le niveau écrit en toutes lettres, pour que la couleur ne soit jamais le seul indice.
 - Severity colours for a six-step scale (`--ap-tier-1` to `--ap-tier-6`, calm to worst), kept at 3:1 on every surface. Two new hooks: `useBurnInShift` drifts always-on text a few pixels each hour so it never burns into a screen, and `useFitRows` hides rows that would be cut off in a card that cannot scroll.
