@@ -171,6 +171,7 @@ export {
 } from './stageList-model';
 export { type LineTabItem, LineTabs, type LineTabsProps, tabId, tabPanelId } from './Tabs';
 export { Textarea, type TextareaProps } from './Textarea';
+export { TextDiff, type TextDiffLabels, type TextDiffProps } from './TextDiff';
 export { ThemeToggle } from './ThemeToggle';
 export { Tooltip, type TooltipProps } from './Tooltip';
 export {
@@ -211,4 +212,12 @@ export {
   type WizardStep,
   wizardProgress,
 } from './wizardState';
+export {
+  type DiffKind,
+  type DiffOptions,
+  type DiffSegment,
+  diffWords,
+  isSameText,
+  type WordDiff,
+} from './word-diff-model';
 export * from './zoom-model';

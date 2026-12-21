@@ -45,6 +45,9 @@
   --ap-danger-solid: light-dark(#cf222e, #cc3a36);
   --ap-on-danger: #ffffff;
   --ap-info: light-dark(#0969da, #58a6ff);
+  /* Fills behind added and removed words in a text diff (TextDiff). Body text keeps 4.5:1 on both; the shape (underline, strike) carries the meaning too. */
+  --ap-diff-add: light-dark(#c9ecd3, #1f4d33);
+  --ap-diff-del: light-dark(#f8d3d1, #5a2523);
   /* Six-step severity ladder (air quality, UV, alert level, load): 1 is calm, 6 is the worst. Steps 1, 2 and 4
      reuse ok, warn and danger so one colour never has two values. Each step keeps 3:1 on surface and bg in both
      schemes (graphics, WCAG 1.4.11). Never colour alone: pair a step with its label or icon (WCAG 1.4.1). */
