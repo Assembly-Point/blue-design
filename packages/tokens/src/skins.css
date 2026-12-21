@@ -407,6 +407,36 @@
   color-scheme: dark;
 }
 
+/* Chess: the table app's mission-control look, deep navy with a signal blue, square corners and thin
+   blue-grey lines. Values come from the Chess app's classic theme (src/ui/theme.css and src/style.css
+   in the Chess repo), light by day and navy by night. Its typefaces are not part of the skin. */
+[data-skin="chess"] {
+  --ap-scrollbar-track: light-dark(#e9eff6, #02060d);
+  --ap-scrollbar-thumb: light-dark(#b4c4d6, #2a4a6e);
+  --ap-scrollbar-thumb-hover: light-dark(#6f94b8, #4a85bd);
+  --ap-radius-sm: 3px;
+  --ap-radius-md: 4px;
+  --ap-radius-lg: 6px;
+  --ap-bg: light-dark(#e9eff6, #02060d);
+  --ap-surface: light-dark(#f6f9fc, #060f1a);
+  --ap-surface-2: light-dark(#dbe5f0, #0a1827);
+  --ap-border: light-dark(#b4c4d6, #2a4a6e);
+  --ap-border-strong: light-dark(#6f94b8, #4a85bd);
+  --ap-border-width: 1px;
+  --ap-text: light-dark(#0c1b2c, #f2f8ff);
+  --ap-text-muted: light-dark(#44586e, #bdd1e8);
+  --ap-accent: light-dark(#1769c2, #4da3ff);
+  --ap-accent-solid: light-dark(#1769c2, #4da3ff);
+  --ap-accent-text: light-dark(#ffffff, #02060d);
+  --ap-accent-soft: light-dark(#dbe8f7, #0f2742);
+  --ap-focus: light-dark(#0b4b92, #cce5ff);
+  --ap-ok: light-dark(#0f6b3c, #74f0b3);
+  --ap-warn: light-dark(#8f5500, #ffc65c);
+  --ap-danger: light-dark(#c42b3a, #ff8585);
+  --ap-danger-solid: light-dark(#c42b3a, #d9485a);
+  --ap-info: light-dark(#1769c2, #4da3ff);
+}
+
 /* Assembly Point: the galaxy site's look. Black space, warm off-white ink, hairline borders, round
    pill controls, a slow ease-in-out and a thin open focus ring. Values come from the site's own
    stylesheet (css/style.css and css/shell.css in the assembly-point repo). The accent is the mint of
@@ -509,6 +539,9 @@
 }
 [data-skin="hexalt"] {
   --ap-border-input: light-dark(#79808b, #66727f);
+}
+[data-skin="chess"] {
+  --ap-border-input: light-dark(#5f7892, #5b86b3);
 }
 
 /* Assembly Point: the galaxy site's look. Black space, warm off-white ink, hairline borders, round

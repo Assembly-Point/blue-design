@@ -4,6 +4,8 @@
 
 - New QuadEditor: drag four corners over a picture to mark an area seen in perspective, with an optional grid. Corners also move with the arrow keys (Shift for ten pixels), and a shape that cannot be used is explained.
   fr: Nouveau QuadEditor : glissez quatre coins sur une image pour marquer une zone vue en perspective, avec une grille facultative. Les coins se déplacent aussi aux flèches du clavier (Maj pour dix pixels), et une forme inutilisable est expliquée.
+- New Chess look in the theme picker: deep navy with a signal blue and square corners, in light and dark.
+  fr: Nouveau thème Échecs dans le sélecteur : bleu marine profond et bleu signal, coins carrés, en clair et en sombre.
 - Very large screens can now scale the whole interface up automatically, on top of the text size you chose.
   fr: Les très grands écrans peuvent maintenant agrandir automatiquement toute l’interface, en plus de la taille de texte choisie.
 - Screens driven from a distance can react to the keyboard and a gamepad with the same actions (up, down, select, back).
