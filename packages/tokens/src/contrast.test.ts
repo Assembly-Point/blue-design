@@ -87,6 +87,29 @@ describe('token contrast (WCAG 2.2 AA)', () => {
       }
     });
 
+    it(`every severity step keeps 3:1 on surface and bg (${scheme})`, () => {
+      for (let step = 1; step <= 6; step++) {
+        const name = `ap-tier-${step}`;
+        const alias = tokensCss.match(new RegExp(`--${name}:\\s*var\\(--([a-z0-9-]+)\\)`));
+        const colour = token(alias?.[1] ?? name, scheme);
+        for (const base of ['ap-surface', 'ap-bg']) {
+          expect(
+            contrast(colour, token(base, scheme)),
+            `--${name} on ${base}`,
+          ).toBeGreaterThanOrEqual(3);
+        }
+      }
+    });
+
+    it(`severity steps are all different colours (${scheme})`, () => {
+      const steps = [1, 2, 3, 4, 5, 6].map((step) => {
+        const name = `ap-tier-${step}`;
+        const alias = tokensCss.match(new RegExp(`--${name}:\\s*var\\(--([a-z0-9-]+)\\)`));
+        return token(alias?.[1] ?? name, scheme).toLowerCase();
+      });
+      expect(new Set(steps).size).toBe(6);
+    });
+
     it(`body and muted text pass 4.5:1 on surface (${scheme})`, () => {
       expect(
         contrast(token('ap-text', scheme), token('ap-surface', scheme)),

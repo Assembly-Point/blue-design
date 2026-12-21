@@ -109,6 +109,8 @@ for (const p of packages) {
       target: 'es2022',
       jsx: 'automatic',
       packages: 'external',
+      // tsconfig.base.json maps @blue-design/* to sibling sources; without this esbuild would bundle them in.
+      external: ['@blue-design/*'],
       sourcemap: false,
       logLevel: 'warning',
       // Assets other than css that source imports (fonts, images) are copied next to the chunk.
