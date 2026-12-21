@@ -80,3 +80,4 @@
 - 2026-12-19 claude: package-lock.json synced with workspace deps (lucide-react in ui, zod in charts, adaptive in three) so npm install and typecheck agree on main. Files: package-lock.json, handoffs/LOG.md
 2026-12-18 | claude | test: appMenu rows run with the clicked link and image (main was red: packages/commands function coverage 52.75% < 53% after #137) | packages/commands/src/appMenu.test.ts
 - 2026-12-18 claude: mobile update bar is one line, close X bottom left (packages/shell/src/Update.tsx, shell.css, CHANGELOG.md)
+- 2026-12-21 claude: typecheck and vitest resolve @blue-design/* to this checkout's packages (tsconfig paths, vitest aliases from exports), so a worktree whose node_modules links to another checkout no longer checks stale packages. Files: tsconfig.base.json, vitest.config.ts, handoffs/LOG.md

@@ -11,6 +11,25 @@
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    // Resolve workspace packages to this checkout's sources, never through node_modules: a git worktree whose
+    // node_modules links to another checkout would otherwise typecheck that checkout's (older) packages.
+    // Mirrors each package.json "exports"; exact keys first, the catch-all "@blue-design/*" last.
+    "paths": {
+      "@blue-design/automations/start": ["./packages/automations/src/start.ts"],
+      "@blue-design/meta/boot-splash": ["./packages/meta/boot-splash.d.mts"],
+      "@blue-design/meta/client": ["./packages/meta/src/index.ts"],
+      "@blue-design/shell/nav": ["./packages/shell/src/Nav.tsx"],
+      "@blue-design/systems/history": ["./packages/systems/src/history/model.ts"],
+      "@blue-design/tokens/first-paint": ["./packages/tokens/first-paint.d.mts"],
+      "@blue-design/ui/build-info": ["./packages/ui/build-info.mjs"],
+      "@blue-design/ui/stable-mode": ["./packages/ui/stable-mode.mjs"],
+      "@blue-design/ui/galaxy": ["./packages/ui/src/galaxy.ts"],
+      "@blue-design/core/*": ["./packages/core/src/*"],
+      "@blue-design/meta/*": ["./packages/meta/src/*"],
+      "@blue-design/*/variants": ["./packages/*/src/variants.ts"],
+      "@blue-design/*/core": ["./packages/*/src/core.ts"],
+      "@blue-design/*": ["./packages/*/src/index.ts"]
+    }
   }
 }
