@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21
+
+- Severity colours for a six-step scale (`--ap-tier-1` to `--ap-tier-6`, calm to worst), kept at 3:1 on every surface. Two new hooks: `useBurnInShift` drifts always-on text a few pixels each hour so it never burns into a screen, and `useFitRows` hides rows that would be cut off in a card that cannot scroll.
+  fr: Des couleurs de gravité pour une échelle à six niveaux (`--ap-tier-1` à `--ap-tier-6`, du calme au pire), gardées à 3:1 sur toutes les surfaces. Deux nouveaux hooks : `useBurnInShift` déplace de quelques pixels, chaque heure, le texte toujours affiché pour qu’il ne marque pas l’écran, et `useFitRows` masque les lignes qui seraient coupées dans une carte sans défilement.
+
 ## 2026-12-20
 
 - Pages marked as Québec French stay marked that way, so screen readers and browsers keep the right voice and spelling.
