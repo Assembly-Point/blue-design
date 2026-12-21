@@ -82,3 +82,4 @@
 - 2026-12-18 claude: mobile update bar is one line, close X bottom left (packages/shell/src/Update.tsx, shell.css, CHANGELOG.md)
 - 2026-12-21 claude: typecheck and vitest resolve @blue-design/* to this checkout's packages (tsconfig paths, vitest aliases from exports), so a worktree whose node_modules links to another checkout no longer checks stale packages. Files: tsconfig.base.json, vitest.config.ts, handoffs/LOG.md
 - 2026-12-21 claude: fix CI esbuild panic (slice bounds out of range [13:12]) in build-packages: tsconfig path "@blue-design/*/core" overlapped "@blue-design/core"; replaced with explicit adaptive/audio/i18n core keys. Files: tsconfig.base.json, handoffs/LOG.md
+- 2026-12-21 claude: fix CI package-size budget overflow: tsconfig paths made esbuild bundle sibling @blue-design/* sources into each package dist; build-packages now marks @blue-design/* external. Files: scripts/build-packages.mjs, handoffs/LOG.md
