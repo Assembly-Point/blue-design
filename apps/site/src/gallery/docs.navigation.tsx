@@ -4,13 +4,14 @@
  * Where it lives: apps/site/src/gallery. Collected by registry.ts.
  * Problem: tabs, pagers and wizards are about moving through a story, so each demo needs a small farm story.
  * What it does: Tabs, Breadcrumbs, Pager, Wizard, SplitPane, SidePanel, ThemeToggle, LanguageSwitcher, Lightbox,
- * ChessBoard, Webcam and Particles, each running with farm content.
+ * ChessBoard, Webcam, QuadEditor and Particles, each running with farm content.
  */
 import {
   Breadcrumbs,
   Button,
   ChessBoard,
   createWizard,
+  defaultQuad,
   Input,
   LanguageSwitcher,
   Lightbox,
@@ -18,9 +19,12 @@ import {
   Pager,
   Particles,
   type ParticlesHandle,
+  type Quad,
+  QuadEditor,
   SegmentedControl,
   SplitPane,
   ThemeToggle,
+  validateQuad,
   Webcam,
   Wizard,
   type WizardState,
@@ -140,6 +144,51 @@ function PagerDemo() {
         ) : null;
       }}
     />
+  );
+}
+
+function QuadEditorDemo() {
+  const x = useTx();
+  const [quad, setQuad] = useState<Quad>(() => defaultQuad(640, 400, 0.2));
+  return (
+    <div className="grid max-w-xl gap-2">
+      <QuadEditor
+        width={640}
+        height={400}
+        value={quad}
+        onChange={setQuad}
+        grid={6}
+        label={x('Contour du champ sur la photo aérienne', 'Field outline on the aerial photo')}
+      >
+        <svg
+          viewBox="0 0 640 400"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="text-mute"
+        >
+          <rect width="640" height="400" fill="currentColor" opacity="0.12" />
+          {Array.from({ length: 16 }, (_, i) => (
+            <line
+              // Fixed decoration: the order never changes.
+              // biome-ignore lint/suspicious/noArrayIndexKey: static rows
+              key={i}
+              x1={0}
+              x2={640}
+              y1={20 + i * 24}
+              y2={20 + i * 24}
+              stroke="currentColor"
+              strokeOpacity="0.35"
+              strokeWidth="6"
+            />
+          ))}
+        </svg>
+      </QuadEditor>
+      <p className="m-0 text-xs text-mute">
+        {validateQuad(quad)
+          ? x('Les coins doivent former une forme simple.', 'The corners must form a simple shape.')
+          : x('Glissez un coin, ou utilisez les flèches.', 'Drag a corner, or use the arrow keys.')}
+      </p>
+    </div>
   );
 }
 
@@ -648,6 +697,37 @@ export const NAVIGATION_DOCS = [
       en: 'The leaf scanner that spots diseases.',
     },
     Demo: WebcamDemo,
+  }),
+  doc({
+    name: 'QuadEditor',
+    group: 'ui',
+    wide: true,
+    what: {
+      fr: 'Quatre coins à glisser sur une image pour marquer une zone vue en perspective, avec une grille facultative.',
+      en: 'Four corners to drag over a picture to mark an area seen in perspective, with an optional grid.',
+    },
+    use: {
+      fr: 'Pour étalonner une zone sur une photo ou une caméra : un champ, un document, un écran. Pour un simple rectangle, un recadrage suffit.',
+      en: 'To calibrate an area on a photo or a camera: a field, a document, a screen. For a plain rectangle, a crop is enough.',
+    },
+    props: [
+      ['width', 'number'],
+      ['height', 'number'],
+      ['value', 'Quad'],
+      ['onChange', '(value: Quad) => void'],
+      ['grid', 'number', '0'],
+      ['cornerLabels', '[string, string, string, string]'],
+      ['label', 'string'],
+      ['step', 'number', '1'],
+      ['disabled', 'boolean', 'false'],
+    ],
+    states: ['disabled', 'error'],
+    app: '/app/operations',
+    where: {
+      fr: 'Ferme, champs : le contour d’un champ sur une photo aérienne.',
+      en: 'Farm, fields: the outline of a field on an aerial photo.',
+    },
+    Demo: QuadEditorDemo,
   }),
   doc({
     name: 'Particles',

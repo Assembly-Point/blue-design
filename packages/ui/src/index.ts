@@ -102,6 +102,8 @@ export {
   type PredictionOptions,
 } from './prediction';
 export * from './progress-eta';
+export { QuadEditor, type QuadEditorProps } from './QuadEditor';
+export * from './quad-model';
 export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup';
 export { RangeSlider, type RangeSliderProps } from './RangeSlider';
 export { moveRangeEnd, normalizeRange, type RangeValue } from './rangeMath';

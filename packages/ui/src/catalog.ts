@@ -96,6 +96,17 @@ export const uiControlMessages = registerCatalog(
       'Ui.MoveList.Empty.Label': 'Rien pour l’instant',
       'Ui.MoveList.WhiteTook.Label': 'Blancs ont pris',
       'Ui.MoveList.BlackTook.Label': 'Noirs ont pris',
+      'Ui.QuadEditor.Label': 'Zone à quatre coins',
+      'Ui.QuadEditor.Keys.Hint':
+        'Flèches : déplacer le coin d’un pixel. Maj et flèches : dix pixels.',
+      'Ui.QuadEditor.Corner.TopLeft.Label': 'Coin supérieur gauche',
+      'Ui.QuadEditor.Corner.TopRight.Label': 'Coin supérieur droit',
+      'Ui.QuadEditor.Corner.BottomRight.Label': 'Coin inférieur droit',
+      'Ui.QuadEditor.Corner.BottomLeft.Label': 'Coin inférieur gauche',
+      'Ui.QuadEditor.Position.Label': 'x {x}, y {y}',
+      'Ui.QuadEditor.Problem.Collinear.Error': 'Trois coins sont alignés. Écartez-en un.',
+      'Ui.QuadEditor.Problem.NotConvex.Error':
+        'Les côtés se croisent. Gardez les coins dans l’ordre autour de la zone.',
     },
     {
       'Ui.Button.Loading.Label': 'Loading',
@@ -184,6 +195,17 @@ export const uiControlMessages = registerCatalog(
       'Ui.MoveList.Empty.Label': 'Nothing yet',
       'Ui.MoveList.WhiteTook.Label': 'White took',
       'Ui.MoveList.BlackTook.Label': 'Black took',
+      'Ui.QuadEditor.Label': 'Four-corner area',
+      'Ui.QuadEditor.Keys.Hint':
+        'Arrow keys move the corner one pixel. Shift and arrow keys move it ten.',
+      'Ui.QuadEditor.Corner.TopLeft.Label': 'Top left corner',
+      'Ui.QuadEditor.Corner.TopRight.Label': 'Top right corner',
+      'Ui.QuadEditor.Corner.BottomRight.Label': 'Bottom right corner',
+      'Ui.QuadEditor.Corner.BottomLeft.Label': 'Bottom left corner',
+      'Ui.QuadEditor.Position.Label': 'x {x}, y {y}',
+      'Ui.QuadEditor.Problem.Collinear.Error': 'Three corners are in a line. Move one away.',
+      'Ui.QuadEditor.Problem.NotConvex.Error':
+        'The sides cross over. Keep the corners in order around the area.',
     },
   ),
 );
