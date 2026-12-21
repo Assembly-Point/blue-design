@@ -10,8 +10,8 @@
 Components, tokens, a wiki and a drag-and-drop visual editor. The site builds itself from its own parts.</p>
 
 <p align="center">
-  <a href="https://github.com/Assembly-Point/apds/actions/workflows/ci.yml"><img src="https://github.com/Assembly-Point/apds/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/Assembly-Point/apds/actions/workflows/deploy.yml"><img src="https://github.com/Assembly-Point/apds/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
+  <a href="https://github.com/Assembly-Point/blue-design/actions/workflows/ci.yml"><img src="https://github.com/Assembly-Point/blue-design/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Assembly-Point/blue-design/actions/workflows/deploy.yml"><img src="https://github.com/Assembly-Point/blue-design/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
   <img src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white" alt="TypeScript">
