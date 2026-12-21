@@ -2,6 +2,8 @@
 
 ## 2026-12-21
 
+- A new live meter shows a reading on a scale with its good and warning ranges, and says the level in words as well as colour.
+  fr: Un nouvel indicateur en direct montre une mesure sur une échelle avec ses plages idéale et à surveiller, et dit le niveau en mots en plus de la couleur.
 - New StageList shows the steps of a long job with an icon and a spoken state for each, and Badge can carry an icon so a status never relies on colour alone.
   fr: Nouvelle StageList : les étapes d’une longue tâche, chacune avec une icône et un état lu à voix haute. Badge accepte aussi une icône, pour qu’un statut ne repose jamais sur la couleur seule.
 - Pages can keep a filter, tab or search in the address bar with one shared rule: typing replaces the entry, a committed choice adds one, so Back undoes it.
