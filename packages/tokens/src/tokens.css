@@ -45,6 +45,9 @@
   --ap-danger-solid: light-dark(#cf222e, #cc3a36);
   --ap-on-danger: #ffffff;
   --ap-info: light-dark(#0969da, #58a6ff);
+  /* Fills behind added and removed words in a text diff (TextDiff). Body text keeps 4.5:1 on both; the shape (underline, strike) carries the meaning too. */
+  --ap-diff-add: light-dark(#c9ecd3, #1f4d33);
+  --ap-diff-del: light-dark(#f8d3d1, #5a2523);
   /* Two-sided comparisons (pink first, blue second). The fill keeps 3:1 on every surface in both
      schemes (graphics, WCAG 1.4.11); the ink keeps 4.5:1 for text. Never use the fill as text. */
   --ap-side-1: #e0559a;

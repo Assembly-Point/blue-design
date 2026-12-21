@@ -78,6 +78,15 @@ describe('token contrast (WCAG 2.2 AA)', () => {
       }
     });
 
+    it(`body text stays at least 4.5:1 on the text-diff fills (${scheme})`, () => {
+      for (const fill of ['ap-diff-add', 'ap-diff-del']) {
+        expect(
+          contrast(token('ap-text', scheme), token(fill, scheme)),
+          `--ap-text on --${fill}`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+
     it(`body and muted text pass 4.5:1 on surface (${scheme})`, () => {
       expect(
         contrast(token('ap-text', scheme), token('ap-surface', scheme)),
