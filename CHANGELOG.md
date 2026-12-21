@@ -2,6 +2,8 @@
 
 ## 2026-12-21
 
+- New StageList shows the steps of a long job with an icon and a spoken state for each, and Badge can carry an icon so a status never relies on colour alone.
+  fr: Nouvelle StageList : les étapes d’une longue tâche, chacune avec une icône et un état lu à voix haute. Badge accepte aussi une icône, pour qu’un statut ne repose jamais sur la couleur seule.
 - Pages can keep a filter, tab or search in the address bar with one shared rule: typing replaces the entry, a committed choice adds one, so Back undoes it.
   fr: Les pages peuvent garder un filtre, un onglet ou une recherche dans l’adresse avec une seule règle : la saisie remplace l’entrée, un choix confirmé en ajoute une, et Retour l’annule.
 - Search lists keep the previous results on screen while new ones load, and dim them only if the answer takes longer than a moment. Search words like year:2024 can become removable chips, and checkbox trees show a mixed parent.
