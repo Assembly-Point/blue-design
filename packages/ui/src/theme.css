@@ -50,6 +50,8 @@
   --color-bad-ink: var(--ap-danger-ink);
   --color-bad-solid: var(--ap-danger-solid);
   --color-on-bad: var(--ap-on-danger);
+  --color-diff-add: var(--ap-diff-add);
+  --color-diff-del: var(--ap-diff-del);
   --color-field: var(--ap-border-input);
   --radius-blue-design: var(--ap-radius-md);
   --radius-blue-design-sm: var(--ap-radius-sm);
