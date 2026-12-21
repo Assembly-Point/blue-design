@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21
+
+- A score ring chart shows one score from 0 to 100 with the level written out, so the colour is never the only cue.
+  fr: Un anneau de score montre une note de 0 à 100, avec le niveau écrit en toutes lettres, pour que la couleur ne soit jamais le seul indice.
+
 ## 2026-12-20
 
 - Pages marked as Québec French stay marked that way, so screen readers and browsers keep the right voice and spelling.
