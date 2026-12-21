@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-21
+
+- New QuadEditor: drag four corners over a picture to mark an area seen in perspective, with an optional grid. Corners also move with the arrow keys (Shift for ten pixels), and a shape that cannot be used is explained.
+  fr: Nouveau QuadEditor : glissez quatre coins sur une image pour marquer une zone vue en perspective, avec une grille facultative. Les coins se déplacent aussi aux flèches du clavier (Maj pour dix pixels), et une forme inutilisable est expliquée.
+- Very large screens can now scale the whole interface up automatically, on top of the text size you chose.
+  fr: Les très grands écrans peuvent maintenant agrandir automatiquement toute l’interface, en plus de la taille de texte choisie.
+- Screens driven from a distance can react to the keyboard and a gamepad with the same actions (up, down, select, back).
+  fr: Les écrans pilotés à distance peuvent réagir au clavier et à une manette avec les mêmes actions (haut, bas, choisir, retour).
+
 ## 2026-12-20
 
 - Pages marked as Québec French stay marked that way, so screen readers and browsers keep the right voice and spelling.

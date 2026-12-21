@@ -9,8 +9,8 @@ Alex: audit the Chess repo's UI/UX layer (tokens, primitives, layout, data displ
 - [x] Read Blue Design architecture (packages, i18n catalogs, gallery docs, tests, checks)
 - [x] Audit Chess src/ (vanilla TS DOM, 124 files in src/ui, one 72 KB style.css, 5 themes in src/ui/theme.css)
 - [x] Tokens: automatic large-screen scale (viewportScale)
-- [ ] Primitives: keyboard and gamepad navigation input (navInput, useNavInput)
-- [ ] Complex pattern: QuadEditor (perspective corner picker with keyboard nudging) and its projective model
+- [x] Primitives: keyboard and gamepad navigation input (navInput, useNavInput)
+- [x] Complex pattern: QuadEditor (perspective corner picker with keyboard nudging) and its projective model
 - [ ] Gallery docs, roadmap rows, changelog, PR description
 
 ## Decisions
@@ -24,10 +24,13 @@ Alex: audit the Chess repo's UI/UX layer (tokens, primitives, layout, data displ
 ## Files touched
 
 - packages/tokens/src/viewportScale.ts, viewportScale.test.ts, tokens.css, index.ts
+- packages/ui/src/navInput.ts, useNavInput.ts (+ tests), quad-model.ts, QuadEditor.tsx (+ tests), catalog.ts, index.ts
+- apps/site/src/gallery/docs.navigation.tsx (QuadEditor doc and demo)
+- CHANGELOG.md
 
 ## Changelog line
 
-See CHANGELOG.md, 2026-12-21.
+Three lines under 2026-12-21 in CHANGELOG.md (QuadEditor, large-screen scale, navigation input), each with fr.
 
 ## Retro
 
