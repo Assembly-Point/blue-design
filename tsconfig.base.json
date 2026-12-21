@@ -15,6 +15,7 @@
     // Resolve workspace packages to this checkout's sources, never through node_modules: a git worktree whose
     // node_modules links to another checkout would otherwise typecheck that checkout's (older) packages.
     // Mirrors each package.json "exports"; exact keys first, the catch-all "@blue-design/*" last.
+    // No "@blue-design/*/core" wildcard: "@blue-design/core" overlaps its prefix and suffix and panics esbuild.
     "paths": {
       "@blue-design/automations/start": ["./packages/automations/src/start.ts"],
       "@blue-design/meta/boot-splash": ["./packages/meta/boot-splash.d.mts"],
@@ -28,7 +29,9 @@
       "@blue-design/core/*": ["./packages/core/src/*"],
       "@blue-design/meta/*": ["./packages/meta/src/*"],
       "@blue-design/*/variants": ["./packages/*/src/variants.ts"],
-      "@blue-design/*/core": ["./packages/*/src/core.ts"],
+      "@blue-design/adaptive/core": ["./packages/adaptive/src/core.ts"],
+      "@blue-design/audio/core": ["./packages/audio/src/core.ts"],
+      "@blue-design/i18n/core": ["./packages/i18n/src/core.ts"],
       "@blue-design/*": ["./packages/*/src/index.ts"]
     }
   }
