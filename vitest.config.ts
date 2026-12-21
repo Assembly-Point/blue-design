@@ -8,8 +8,26 @@
  * Playwright tests in the e2e folder are not run here: they have their own config in playwright.config.ts.
  */
 
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
+
+// Resolve workspace packages to this checkout's sources from their package.json "exports", never through
+// node_modules: a git worktree whose node_modules links to another checkout would otherwise load that checkout's
+// packages, and a second copy of a module (the i18n catalog registry) splits shared state.
+const workspaceAliases = readdirSync('packages').flatMap((dir) => {
+  const pkg = JSON.parse(readFileSync(`packages/${dir}/package.json`, 'utf8')) as {
+    name: string;
+    exports: Record<string, string>;
+  };
+  return Object.entries(pkg.exports).map(([sub, target]) => ({
+    find: new RegExp(
+      `^${(pkg.name + sub.slice(1)).replace(/[.*+?^${}()|[\]\\/]/g, (c) => `\\${c}`)}(\\?.*)?$`,
+    ),
+    replacement: `${resolve('packages', dir, target)}$1`,
+  }));
+});
 
 const nodeTests = [
   'packages/**/*.test.ts',
@@ -22,6 +40,7 @@ const nodeTests = [
 
 export default defineConfig({
   plugins: [react()],
+  resolve: { alias: workspaceAliases },
   test: {
     // Repo-wide scans and barrel imports are slow on the busy self-hosted runner; 5 s flaked Deploy.
     // Per-test overrides still win; set them only where a test truly needs more.

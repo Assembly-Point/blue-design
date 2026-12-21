@@ -4,8 +4,9 @@
  *
  * Where it lives: packages/ui. Use it for a short state or count next to a title ("New", "Beta",
  * "3"). It is not interactive: use Button for anything clickable. Colour only; no hover state.
+ * Pass icon for a state that must not rest on colour alone (a check for "Done", a triangle for "Warning").
  */
-import type { HTMLAttributes } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from './cn';
 
 export type BadgeTone = 'neutral' | 'accent' | 'ok' | 'warn' | 'bad';
@@ -14,6 +15,8 @@ export type BadgeVariant = 'subtle' | 'solid' | 'outline';
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone;
   variant?: BadgeVariant;
+  /** Small icon before the text, so the state is also told by shape and not by colour alone. Decorative: the text names the state. */
+  icon?: ReactNode;
 }
 
 const STYLES: Record<BadgeVariant, Record<BadgeTone, string>> = {
@@ -40,15 +43,30 @@ const STYLES: Record<BadgeVariant, Record<BadgeTone, string>> = {
   },
 };
 
-export function Badge({ tone = 'neutral', variant = 'subtle', className, ...rest }: BadgeProps) {
+export function Badge({
+  tone = 'neutral',
+  variant = 'subtle',
+  icon,
+  className,
+  children,
+  ...rest
+}: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-block whitespace-nowrap rounded-sm px-1 text-[0.7rem] font-bold leading-normal',
+        'whitespace-nowrap rounded-sm px-1 text-[0.7rem] font-bold leading-normal',
+        icon ? 'inline-flex items-center gap-1' : 'inline-block',
         STYLES[variant][tone],
         className,
       )}
       {...rest}
-    />
+    >
+      {icon ? (
+        <span aria-hidden="true" className="inline-flex shrink-0 items-center">
+          {icon}
+        </span>
+      ) : null}
+      {children}
+    </span>
   );
 }

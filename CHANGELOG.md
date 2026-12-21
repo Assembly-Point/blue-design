@@ -4,9 +4,21 @@
 
 - A new live meter shows a reading on a scale with its good and warning ranges, and says the level in words as well as colour.
   fr: Un nouvel indicateur en direct montre une mesure sur une échelle avec ses plages idéale et à surveiller, et dit le niveau en mots en plus de la couleur.
+- New StageList shows the steps of a long job with an icon and a spoken state for each, and Badge can carry an icon so a status never relies on colour alone.
+  fr: Nouvelle StageList : les étapes d’une longue tâche, chacune avec une icône et un état lu à voix haute. Badge accepte aussi une icône, pour qu’un statut ne repose jamais sur la couleur seule.
+- Pages can keep a filter, tab or search in the address bar with one shared rule: typing replaces the entry, a committed choice adds one, so Back undoes it.
+  fr: Les pages peuvent garder un filtre, un onglet ou une recherche dans l’adresse avec une seule règle : la saisie remplace l’entrée, un choix confirmé en ajoute une, et Retour l’annule.
+- Search lists keep the previous results on screen while new ones load, and dim them only if the answer takes longer than a moment. Search words like year:2024 can become removable chips, and checkbox trees show a mixed parent.
+  fr: Les listes de recherche gardent les résultats précédents à l’écran pendant le chargement et ne les estompent que si la réponse tarde. Les mots comme annee:2024 peuvent devenir des pastilles amovibles, et les arbres de cases à cocher affichent un parent mixte.
+- A score ring chart shows one score from 0 to 100 with the level written out, so the colour is never the only cue.
+  fr: Un anneau de score montre une note de 0 à 100, avec le niveau écrit en toutes lettres, pour que la couleur ne soit jamais le seul indice.
+- Severity colours for a six-step scale (`--ap-tier-1` to `--ap-tier-6`, calm to worst), kept at 3:1 on every surface. Two new hooks: `useBurnInShift` drifts always-on text a few pixels each hour so it never burns into a screen, and `useFitRows` hides rows that would be cut off in a card that cannot scroll.
+  fr: Des couleurs de gravité pour une échelle à six niveaux (`--ap-tier-1` à `--ap-tier-6`, du calme au pire), gardées à 3:1 sur toutes les surfaces. Deux nouveaux hooks : `useBurnInShift` déplace de quelques pixels, chaque heure, le texte toujours affiché pour qu’il ne marque pas l’écran, et `useFitRows` masque les lignes qui seraient coupées dans une carte sans défilement.
 
 ## 2026-12-20
 
+- New TextDiff component: shows what changed between two texts, word by word, with removed words struck through and added words underlined, side by side or in the text.
+  fr: Nouveau composant TextDiff : montre ce qui change entre deux textes, mot par mot, avec les mots retirés barrés et les mots ajoutés soulignés, côte à côte ou dans le texte.
 - Pages marked as Québec French stay marked that way, so screen readers and browsers keep the right voice and spelling.
   fr: Les pages marquées en français du Québec le restent, pour que les lecteurs d’écran et les navigateurs gardent la bonne voix et la bonne orthographe.
 - With reduced motion on, things now take their new size at once, so views that measure themselves (a canvas that fits its content, for example) no longer open at the wrong zoom.

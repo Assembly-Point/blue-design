@@ -17,9 +17,11 @@ import {
   Shimmer,
   Skeleton,
   Spinner,
+  StageList,
+  stageStates,
   ZoneMeter,
 } from '@blue-design/ui';
-import { Bug, Check, CookingPot, Snowflake, Wheat, X } from 'lucide-react';
+import { AlertTriangle, Bug, Check, CookingPot, Snowflake, Wheat, X } from 'lucide-react';
 import { useState } from 'react';
 import { doc } from './types';
 import { useTx } from './useTx';
@@ -71,6 +73,14 @@ function BadgeDemo() {
         <Badge tone="ok">{x('Mûr', 'Ripe')}</Badge>
         <Badge tone="bad">{x('Malade', 'Diseased')}</Badge>
         <Badge tone="accent">Duke</Badge>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Badge tone="ok" icon={<Check className="size-3" />}>
+          {x('Mûr', 'Ripe')}
+        </Badge>
+        <Badge tone="warn" icon={<AlertTriangle className="size-3" />}>
+          {x('Gel possible', 'Frost risk')}
+        </Badge>
       </div>
       <div className="flex flex-wrap gap-2">
         <Badge variant="solid" tone="ok">
@@ -145,6 +155,41 @@ function ZoneMeterDemo() {
         value={36}
         valueText="36"
         max={60}
+      />
+    </div>
+  );
+}
+
+function StageListDemo() {
+  const x = useTx();
+  const names = [
+    x('Cueillette des baies', 'Picking berries'),
+    x('Tri et pesée', 'Sorting and weighing'),
+    x('Mise en caisses', 'Packing crates'),
+    x('Chambre froide', 'Cold room'),
+  ];
+  const label = x('Étapes de la récolte', 'Harvest steps');
+  const row = (current: number, status: 'running' | 'error' | 'partial', details: string[] = []) =>
+    stageStates(names.length, current, status).map((state, i) => ({
+      id: String(i),
+      label: names[i] ?? '',
+      state,
+      detail: details[i],
+    }));
+  return (
+    <div className="grid gap-5 sm:grid-cols-3">
+      <StageList
+        label={label}
+        live
+        stages={row(2, 'running', [x('36 caisses', '36 crates'), x('412 kg', '412 kg')])}
+      />
+      <StageList
+        label={label}
+        stages={row(3, 'error', ['', '', '', x('4 °C trop chaud', '4 °C too warm')])}
+      />
+      <StageList
+        label={label}
+        stages={row(1, 'partial', ['', x('2 lots à revoir', '2 lots to recheck')])}
       />
     </div>
   );
@@ -360,6 +405,7 @@ export const DISPLAY_DOCS = [
     props: [
       ['tone', "'neutral' | 'accent' | 'ok' | 'warn' | 'bad'", "'neutral'"],
       ['variant', "'subtle' | 'solid' | 'outline'", "'subtle'"],
+      ['icon', 'ReactNode'],
     ],
     variants: ['subtle', 'solid', 'outline'],
     app: '/app/operations',
@@ -425,6 +471,31 @@ export const DISPLAY_DOCS = [
       en: 'Berry sugar, the cold room and soil moisture.',
     },
     Demo: ZoneMeterDemo,
+  }),
+  doc({
+    name: 'StageList',
+    group: 'ui',
+    what: {
+      fr: 'La liste en lecture seule des étapes d’une longue tâche, chacune avec son état en icône et en texte.',
+      en: 'The read-only list of a long job’s stages, each with its state as an icon and as text.',
+    },
+    use: {
+      fr: 'Pour montrer quelle étape tourne ou a échoué, à côté d’un Progress. Rien à cliquer : pour guider une saisie, utilisez Wizard.',
+      en: 'To show which stage is running or failed, next to a Progress. Nothing to click: to guide an input, use Wizard.',
+    },
+    props: [
+      ['stages', 'Stage[]'],
+      ['label', 'string'],
+      ['live', 'boolean', 'false'],
+    ],
+    variants: ['running', 'error', 'partial'],
+    states: ['loading', 'error'],
+    app: '/app/harvest',
+    where: {
+      fr: 'Les étapes d’une journée de récolte, de la cueillette à la chambre froide.',
+      en: 'The steps of a harvest day, from picking to the cold room.',
+    },
+    Demo: StageListDemo,
   }),
   doc({
     name: 'Skeleton',
