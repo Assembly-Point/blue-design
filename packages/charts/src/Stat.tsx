@@ -39,7 +39,8 @@ export function levelFor(v: number, warn: number, bad: number): Level {
   return v >= bad ? 'bad' : v >= warn ? 'warn' : 'good';
 }
 
-const LEVEL = {
+/** Colour, word and icon of each level; shared by Meter and ScoreRing. */
+export const LEVEL = {
   good: { color: 'var(--ap-ok)', labelKey: 'Charts.Stat.Good.Label', Icon: CheckCircle2 },
   warn: { color: 'var(--ap-warn)', labelKey: 'Charts.Stat.Warn.Label', Icon: AlertTriangle },
   bad: { color: 'var(--ap-danger)', labelKey: 'Charts.Stat.Bad.Label', Icon: OctagonAlert },

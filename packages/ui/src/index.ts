@@ -11,6 +11,7 @@ export {
   useBackdrop,
 } from './backdrop';
 export { type CrumbRole, crumbRole, findTrail } from './breadcrumbs-model';
+export { type BurnInOffset, burnInOffset } from './burnInMath';
 export { useButtonLabelFit } from './buttonLabel';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
@@ -172,6 +173,8 @@ export {
   toggle as toggleTreeCheck,
 } from './treeCheck';
 export { planWrite, readParam, type UrlWriteMode, type UrlWritePlan, withParam } from './urlState';
+export { type BurnInShift, useBurnInShift } from './useBurnInShift';
+export { useFitRows } from './useFitRows';
 export { useFlip } from './useFlip';
 export { useReducedMotion } from './useReducedMotion';
 export { useStaleResults } from './useStaleResults';

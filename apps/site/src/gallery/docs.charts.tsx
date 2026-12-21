@@ -20,6 +20,7 @@ import {
   NodeEditor,
   PerfPanel,
   Scatter,
+  ScoreRing,
   Sparkline,
   StatTile,
   XYChart,
@@ -186,6 +187,17 @@ function MeterDemo() {
         bad={7}
         format={(v) => `${v} °C`}
       />
+    </div>
+  );
+}
+
+function ScoreRingDemo() {
+  const x = useTx();
+  return (
+    <div className="flex flex-wrap items-start gap-6">
+      <ScoreRing label={x('Qualité des baies', 'Berry quality')} value={91} />
+      <ScoreRing label={x('Tri du jour', 'Today’s sorting')} value={64} size={120} />
+      <ScoreRing label={x('Chambre froide', 'Cold room')} value={23} size={120} />
     </div>
   );
 }
@@ -524,6 +536,33 @@ export const CHART_DOCS = [
       en: 'The soil moisture and the cold room temperature.',
     },
     Demo: MeterDemo,
+  }),
+  doc({
+    name: 'ScoreRing',
+    group: 'charts',
+    what: {
+      fr: 'Un score de 0 à 100 dessiné en anneau, avec le chiffre au centre. L’anneau devient vert, ambre ou rouge, et le niveau est aussi écrit.',
+      en: 'A score from 0 to 100 drawn as a ring with the number in the middle. The ring turns green, amber or red, and the level is also written.',
+    },
+    use: {
+      fr: 'Pour la note principale d’une carte ou d’un en-tête de page. Pour des parts d’un tout, utilisez Donut; pour une valeur avec seuils, Meter.',
+      en: 'For the headline score of a card or a page header. For parts of a whole, use Donut; for a value with thresholds, Meter.',
+    },
+    props: [
+      ['label', 'string'],
+      ['value', 'number'],
+      ['max', 'number', '100'],
+      ['goodAt', 'number', '80% of max'],
+      ['warnAt', 'number', '50% of max'],
+      ['size', 'number', '150'],
+      ['format', '(value: number) => string'],
+    ],
+    app: '/',
+    where: {
+      fr: 'La qualité des baies au tri, sur le tableau de bord.',
+      en: 'The berry quality at sorting, on the dashboard.',
+    },
+    Demo: ScoreRingDemo,
   }),
   doc({
     name: 'Map2D',
