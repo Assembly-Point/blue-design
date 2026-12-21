@@ -1,4 +1,4 @@
-# Deploys on every push to main. Lint, typecheck, tests and the token and i18n gates already ran on the pull request (ci.yml) and run again on main in parallel, so Deploy does not repeat them. Runs on the self-hosted Windows runner, where wrangler is already signed in.
+# Deploys on every push to main. Lint, typecheck, tests and the token and i18n gates already ran on the pull request (ci.yml) and run again on main in parallel, so Deploy does not repeat them. Runs on a GitHub-hosted Windows runner; wrangler reads the CLOUDFLARE_API_TOKEN repo secret.
 name: Deploy
 on:
   push:
@@ -9,15 +9,17 @@ concurrency: { group: deploy, cancel-in-progress: false }
 defaults: { run: { shell: bash } }
 jobs:
   deploy:
-    runs-on: [self-hosted, windows]
+    runs-on: windows-latest
     timeout-minutes: 10
     steps:
+      # Biome wants LF; hosted Windows runners check out CRLF by default.
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
-      # The persistent Windows runner keeps CRLF files from older checkouts; Biome wants LF.
-      - run: git config core.autocrlf false && git rm -rq --cached . && git reset -q --hard
       - run: npm ci
       - run: node scripts/build.mjs
       - run: npm run test:report
       # Stamp the build so /design/api/build (the CI pill and the new-build notice) knows what is live.
       - run: npx --yes wrangler@4 deploy --var "BUILD_COMMIT:${GITHUB_SHA:0:7}" --var "BUILD_VERSION:$(node -p "require('./package.json').version")"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
