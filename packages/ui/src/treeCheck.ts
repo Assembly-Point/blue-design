@@ -8,19 +8,19 @@
  * the new selection after a click (a mixed parent selects everything, like native tri-state boxes).
  * Gotcha: the selection holds leaf ids only; parents are always derived, never stored.
  */
-export interface TreeNode {
+export interface CheckTreeNode {
   id: string;
-  children?: TreeNode[];
+  children?: CheckTreeNode[];
 }
 export type CheckState = 'checked' | 'unchecked' | 'mixed';
 
 /** Ids of every leaf under (and including) a node. */
-export function leafIds(node: TreeNode): string[] {
+export function leafIds(node: CheckTreeNode): string[] {
   if (!node.children?.length) return [node.id];
   return node.children.flatMap(leafIds);
 }
 
-export function stateOf(node: TreeNode, selected: ReadonlySet<string>): CheckState {
+export function stateOf(node: CheckTreeNode, selected: ReadonlySet<string>): CheckState {
   const leaves = leafIds(node);
   const on = leaves.filter((id) => selected.has(id)).length;
   if (on === 0) return 'unchecked';
@@ -28,7 +28,7 @@ export function stateOf(node: TreeNode, selected: ReadonlySet<string>): CheckSta
 }
 
 /** New selection after a click on `node`: checked clears its leaves, anything else selects them. */
-export function toggle(node: TreeNode, selected: ReadonlySet<string>): Set<string> {
+export function toggle(node: CheckTreeNode, selected: ReadonlySet<string>): Set<string> {
   const next = new Set(selected);
   const leaves = leafIds(node);
   if (stateOf(node, selected) === 'checked') for (const id of leaves) next.delete(id);

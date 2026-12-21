@@ -166,9 +166,9 @@ export { ThemeToggle } from './ThemeToggle';
 export { Tooltip, type TooltipProps } from './Tooltip';
 export {
   type CheckState,
+  type CheckTreeNode,
   leafIds,
   stateOf as treeCheckState,
-  type TreeNode,
   toggle as toggleTreeCheck,
 } from './treeCheck';
 export { planWrite, readParam, type UrlWriteMode, type UrlWritePlan, withParam } from './urlState';

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { stateOf, type TreeNode, toggle } from './treeCheck';
+import { type CheckTreeNode, stateOf, toggle } from './treeCheck';
 
-const places: TreeNode = {
+const places: CheckTreeNode = {
   id: 'places',
   children: [{ id: 'mtl' }, { id: 'qc' }, { id: 'sub', children: [{ id: 'a' }, { id: 'b' }] }],
 };
@@ -11,7 +11,7 @@ describe('treeCheck', () => {
     expect(stateOf(places, new Set())).toBe('unchecked');
     expect(stateOf(places, new Set(['mtl']))).toBe('mixed');
     expect(stateOf(places, new Set(['mtl', 'qc', 'a', 'b']))).toBe('checked');
-    expect(stateOf(places.children?.[2] as TreeNode, new Set(['a']))).toBe('mixed');
+    expect(stateOf(places.children?.[2] as CheckTreeNode, new Set(['a']))).toBe('mixed');
   });
 
   it('selects every leaf when a mixed or empty parent is clicked', () => {
