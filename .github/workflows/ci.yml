@@ -1,5 +1,5 @@
 # Lint, typecheck and unit tests on every push and pull request. Deploy stays in deploy.yml.
-# Runs on the self-hosted Windows runners (setup-github-runners.bat), like Deploy: same machine type, no GitHub-hosted minutes.
+# The repo is public, so jobs run on GitHub-hosted runners (free here): a fork PR must never reach our own machines.
 name: CI
 on:
   push:
@@ -13,9 +13,11 @@ concurrency:
 defaults: { run: { shell: bash } }
 jobs:
   check:
-    runs-on: [self-hosted, windows]
+    runs-on: windows-latest
     timeout-minutes: 15
     steps:
+      # Biome wants LF; hosted Windows runners check out CRLF by default.
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@v5
       # No `cache: npm`: the runner keeps its own npm cache on disk, and saving a copy to GitHub only slows the job.
       - uses: actions/setup-node@v5
