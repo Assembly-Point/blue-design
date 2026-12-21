@@ -31,6 +31,7 @@ export const SKINS = [
   'storage',
   'bluelist',
   'hexalt',
+  'chess',
   'assembly-point',
 ] as const;
 export type Skin = (typeof SKINS)[number];

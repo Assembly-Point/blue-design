@@ -201,38 +201,39 @@
   color-scheme: dark;
 }
 
-/* UI scale: rem-based sizes follow the root font size */
+/* UI scale: rem-based sizes follow the root font size. --ap-viewport-scale (viewportScale.ts) multiplies it
+   on very large screens; it is unset, so 1, unless an app calls installViewportScale. */
 :root,
 :root[data-scale="100"] {
-  font-size: 100%;
+  font-size: calc(100% * var(--ap-viewport-scale, 1));
 }
 
 :root[data-scale="50"] {
-  font-size: 50%;
+  font-size: calc(50% * var(--ap-viewport-scale, 1));
 }
 
 :root[data-scale="60"] {
-  font-size: 60%;
+  font-size: calc(60% * var(--ap-viewport-scale, 1));
 }
 
 :root[data-scale="70"] {
-  font-size: 70%;
+  font-size: calc(70% * var(--ap-viewport-scale, 1));
 }
 
 :root[data-scale="80"] {
-  font-size: 80%;
+  font-size: calc(80% * var(--ap-viewport-scale, 1));
 }
 
 :root[data-scale="90"] {
-  font-size: 90%;
+  font-size: calc(90% * var(--ap-viewport-scale, 1));
 }
 
 :root[data-scale="115"] {
-  font-size: 115%;
+  font-size: calc(115% * var(--ap-viewport-scale, 1));
 }
 
 :root[data-scale="130"] {
-  font-size: 130%;
+  font-size: calc(130% * var(--ap-viewport-scale, 1));
 }
 
 /* Controls take more width before they take a second line: a label never wraps under its icon or

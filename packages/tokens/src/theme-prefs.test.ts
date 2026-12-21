@@ -35,3 +35,13 @@ describe('motion and density preferences', () => {
     expect(target.attrs.has('data-density')).toBe(false);
   });
 });
+
+describe('app skins', () => {
+  it('keeps the chess skin and writes it to data-skin', () => {
+    const t = normalizeTheme({ skin: 'chess', mode: 'dark' });
+    expect(t.skin).toBe('chess');
+    const target = fakeTarget();
+    applyTheme(target, t);
+    expect(target.attrs.get('data-skin')).toBe('chess');
+  });
+});

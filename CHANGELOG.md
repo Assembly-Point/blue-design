@@ -2,6 +2,14 @@
 
 ## 2026-12-21
 
+- New QuadEditor: drag four corners over a picture to mark an area seen in perspective, with an optional grid. Corners also move with the arrow keys (Shift for ten pixels), and a shape that cannot be used is explained.
+  fr: Nouveau QuadEditor : glissez quatre coins sur une image pour marquer une zone vue en perspective, avec une grille facultative. Les coins se déplacent aussi aux flèches du clavier (Maj pour dix pixels), et une forme inutilisable est expliquée.
+- New Chess look in the theme picker: deep navy with a signal blue and square corners, in light and dark.
+  fr: Nouveau thème Échecs dans le sélecteur : bleu marine profond et bleu signal, coins carrés, en clair et en sombre.
+- Very large screens can now scale the whole interface up automatically, on top of the text size you chose.
+  fr: Les très grands écrans peuvent maintenant agrandir automatiquement toute l’interface, en plus de la taille de texte choisie.
+- Screens driven from a distance can react to the keyboard and a gamepad with the same actions (up, down, select, back).
+  fr: Les écrans pilotés à distance peuvent réagir au clavier et à une manette avec les mêmes actions (haut, bas, choisir, retour).
 - A new live meter shows a reading on a scale with its good and warning ranges, and says the level in words as well as colour.
   fr: Un nouvel indicateur en direct montre une mesure sur une échelle avec ses plages idéale et à surveiller, et dit le niveau en mots en plus de la couleur.
 - New StageList shows the steps of a long job with an icon and a spoken state for each, and Badge can carry an icon so a status never relies on colour alone.

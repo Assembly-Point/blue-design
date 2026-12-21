@@ -6,7 +6,7 @@
  * and do not reach into src/ files, so this barrel is the contract they see.
  * What it exports: the blue-light filter and its rules, the first-paint script (to apply the saved
  * theme before the page draws), the message table, the theme and unit hooks and stores, the
- * ThemePicker and the timescale control, and the variants list for the builder.
+ * ThemePicker and the timescale control, the automatic large-screen scale (viewportScale), and the variants list for the builder.
  * Gotcha: a new public symbol must be re-exported here, or no app can import it.
  */
 export { BlueLightFilter } from './BlueLightFilter';
@@ -20,3 +20,4 @@ export * from './theme';
 export * from './timescale';
 export * from './units';
 export { type VariantMeta, variants } from './variants';
+export * from './viewportScale';

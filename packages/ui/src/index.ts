@@ -64,6 +64,7 @@ export { LoadingView, type LoadingViewProps } from './LoadingView';
 export { type LoadPhase, type LoadState, resolveLoadPhase, useLastValue } from './loadPhase';
 export { MoveList, type MoveListProps, type MoveListTook } from './MoveList';
 export { motionReduced } from './motionPref';
+export * from './navInput';
 export { Outline, type OutlineProps } from './Outline';
 export { Pager, type PagerProps } from './Pager';
 export { Particles, type ParticlesHandle, type ParticlesProps } from './ParticlesCanvas';
@@ -102,6 +103,8 @@ export {
   type PredictionOptions,
 } from './prediction';
 export * from './progress-eta';
+export { QuadEditor, type QuadEditorProps } from './QuadEditor';
+export * from './quad-model';
 export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup';
 export { RangeSlider, type RangeSliderProps } from './RangeSlider';
 export { moveRangeEnd, normalizeRange, type RangeValue } from './rangeMath';
@@ -185,6 +188,7 @@ export { planWrite, readParam, type UrlWriteMode, type UrlWritePlan, withParam }
 export { type BurnInShift, useBurnInShift } from './useBurnInShift';
 export { useFitRows } from './useFitRows';
 export { useFlip } from './useFlip';
+export { type NavSource, type UseNavInputOptions, useNavInput } from './useNavInput';
 export { useReducedMotion } from './useReducedMotion';
 export { useStaleResults } from './useStaleResults';
 export { useUrlState } from './useUrlState';
