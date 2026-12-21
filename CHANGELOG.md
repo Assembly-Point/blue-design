@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21
+
+- Pages can keep a filter, tab or search in the address bar with one shared rule: typing replaces the entry, a committed choice adds one, so Back undoes it.
+  fr: Les pages peuvent garder un filtre, un onglet ou une recherche dans l’adresse avec une seule règle : la saisie remplace l’entrée, un choix confirmé en ajoute une, et Retour l’annule.
+- Search lists keep the previous results on screen while new ones load, and dim them only if the answer takes longer than a moment. Search words like year:2024 can become removable chips, and checkbox trees show a mixed parent.
+  fr: Les listes de recherche gardent les résultats précédents à l’écran pendant le chargement et ne les estompent que si la réponse tarde. Les mots comme annee:2024 peuvent devenir des pastilles amovibles, et les arbres de cases à cocher affichent un parent mixte.
+
 ## 2026-12-20
 
 - Pages marked as Québec French stay marked that way, so screen readers and browsers keep the right voice and spelling.
