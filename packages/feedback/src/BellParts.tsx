@@ -45,19 +45,24 @@ export function ChipIcon({ level, on }: { level: Level; on: boolean }) {
   );
 }
 
+/** A filter toggle. With `label` and no children it is an icon-only circle named by the label. */
 export function Chip({
   on,
   icon,
+  label,
   children,
   ...rest
-}: { on: boolean; icon: React.ReactNode } & React.ComponentProps<'button'>) {
+}: { on: boolean; icon: React.ReactNode; label?: string } & React.ComponentProps<'button'>) {
   return (
     <button
       type="button"
       aria-pressed={on}
+      aria-label={label}
+      title={label}
       {...rest}
       className={cx(
-        'inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium',
+        'inline-flex min-h-8 shrink-0 items-center justify-center gap-1.5 rounded-full border text-xs font-medium',
+        children ? 'px-3' : 'w-8',
         'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ap-accent)]',
         on
           ? 'border-transparent bg-[var(--ap-accent-solid)] text-[var(--ap-accent-text)]'
@@ -91,18 +96,30 @@ export function BellRow({
   onRowKey: (e: KeyboardEvent, n: Notification) => void;
   dismiss: (n: Notification) => void;
 }) {
+  const link = !!(n.href || n.onOpen);
+  const toggleRead = () => (n.read ? store.markUnread(n.id) : store.markRead(n.id));
+  const readLabel = n.read
+    ? t('Feedback.Bell.MarkUnread.Action')
+    : t('Feedback.Bell.MarkRead.Action');
+  /** Quiet until the row is pointed at or focused; always shown on touch screens. */
+  const action =
+    'min-h-8 min-w-8 border-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100';
   return (
     <li
       key={n.id}
-      className="flex items-start gap-1 border-b border-[var(--ap-border)] pr-1 last:border-b-0"
+      className={cx(
+        'group mx-1.5 flex items-start rounded-lg pr-1',
+        !n.read && 'bg-[color-mix(in_srgb,var(--ap-accent)_9%,transparent)]',
+      )}
     >
       <button
         type="button"
         data-row-main
-        onClick={() => openItem(n)}
+        // A link follows it; anything else just flips read, so the inbox stays open.
+        onClick={() => (link ? openItem(n) : toggleRead())}
         onKeyDown={(e) => onRowKey(e, n)}
         className={cx(
-          'flex min-w-0 flex-1 items-start gap-3 p-3 text-left',
+          'flex min-w-0 flex-1 items-start gap-3 rounded-lg p-2.5 text-left',
           hoverBg,
           'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--ap-accent)]',
         )}
@@ -114,15 +131,19 @@ export function BellRow({
             {n.count > 1 && (
               <span className="ml-1.5 font-normal tabular-nums opacity-70">({n.count})</span>
             )}
+            {link && (
+              <ExternalLink
+                className="ml-1.5 inline size-3.5 align-[-2px] opacity-70"
+                aria-hidden
+              />
+            )}
           </span>
           {n.body && <span className={cx('block text-sm break-words', muted)}>{n.body}</span>}
-          <span className={cx('mt-0.5 flex flex-wrap items-center gap-x-2 text-xs', muted)}>
-            {n.source && (
-              <span className="rounded border border-[var(--ap-border)] px-1.5">{n.source}</span>
-            )}
+          <span className={cx('mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs', muted)}>
             <time dateTime={new Date(n.at).toISOString()} title={fullDate(n.at, lang)}>
               {relativeTime(n.at, now, lang)}
             </time>
+            {n.source && <span>· {n.source}</span>}
           </span>
         </span>
         {!n.read && (
@@ -133,24 +154,20 @@ export function BellRow({
           />
         )}
       </button>
-      <span className="flex shrink-0 flex-row gap-0.5 py-1.5">
-        {(n.href || n.onOpen) && (
-          <Btn
-            iconOnly
-            aria-label={t('Feedback.Bell.Open.Action')}
-            title={t('Feedback.Bell.Open.Action')}
-            className="min-h-8 min-w-8 border-transparent"
-            icon={<ExternalLink className="size-4" aria-hidden />}
-            onClick={() => openItem(n)}
-          />
-        )}
+      <span className="flex shrink-0 flex-col py-1">
         <Btn
           iconOnly
-          aria-label={
-            n.read ? t('Feedback.Bell.MarkUnread.Action') : t('Feedback.Bell.MarkRead.Action')
-          }
-          title={n.read ? t('Feedback.Bell.MarkUnread.Action') : t('Feedback.Bell.MarkRead.Action')}
-          className="min-h-8 min-w-8 border-transparent"
+          aria-label={t('Feedback.Bell.Dismiss.Action')}
+          title={t('Feedback.Bell.Dismiss.Action')}
+          className={action}
+          icon={<X className="size-4" aria-hidden />}
+          onClick={() => dismiss(n)}
+        />
+        <Btn
+          iconOnly
+          aria-label={readLabel}
+          title={readLabel}
+          className={action}
           icon={
             n.read ? (
               <Mail className="size-4" aria-hidden />
@@ -158,15 +175,7 @@ export function BellRow({
               <MailOpen className="size-4" aria-hidden />
             )
           }
-          onClick={() => (n.read ? store.markUnread(n.id) : store.markRead(n.id))}
-        />
-        <Btn
-          iconOnly
-          aria-label={t('Feedback.Bell.Dismiss.Action')}
-          title={t('Feedback.Bell.Dismiss.Action')}
-          className="min-h-8 min-w-8 border-transparent"
-          icon={<X className="size-4" aria-hidden />}
-          onClick={() => dismiss(n)}
+          onClick={toggleRead}
         />
       </span>
     </li>

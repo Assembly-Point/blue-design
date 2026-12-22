@@ -8,9 +8,12 @@ import {
   useRef,
   useState,
 } from 'react';
+import { useHeldKeys } from './heldKeys';
 import type { MenuItem } from './logic';
 import { comboParts, isMac } from './shortcuts';
 import { font, kbdStyle, panelStyle, T } from './tokens';
+
+const kbdDown: CSSProperties = { background: T.acc, borderColor: T.acc, color: T.bg };
 
 const rowStyle = (active: boolean, danger?: boolean, disabled?: boolean): CSSProperties => ({
   ...font,
@@ -31,11 +34,17 @@ const rowStyle = (active: boolean, danger?: boolean, disabled?: boolean): CSSPro
   cursor: disabled ? 'default' : 'pointer',
 });
 
+/** Key caps of a shortcut. Each cap takes the accent colour while its key is held down. */
 export function Kbd({ combo }: { combo: string }) {
+  const held = useHeldKeys();
   return (
     <span style={{ display: 'inline-flex', gap: 3 }}>
       {comboParts(combo, isMac()).map((p) => (
-        <kbd key={p} style={kbdStyle}>
+        <kbd
+          key={p}
+          data-down={held.has(p) || undefined}
+          style={held.has(p) ? { ...kbdStyle, ...kbdDown } : kbdStyle}
+        >
           {p}
         </kbd>
       ))}

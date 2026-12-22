@@ -2,6 +2,10 @@
 
 ## 2026-12-22
 
+- Keyboard key caps light up while you hold the matching key.
+  fr: Les touches affichées s’illuminent pendant que vous les enfoncez au clavier.
+- Calmer notifications: a one-line header, compact filters, quieter rows, and clicking a notification marks it read without closing the list.
+  fr: Notifications plus simples : en-tête sur une ligne, filtres compacts, rangées allégées, et un clic marque la notification comme lue sans fermer la liste.
 - The side menu now turns into icons when you drag its edge far enough in, and opens again when you drag it back out. The Home and left arrow keys do the same.
   fr: Le menu latéral se réduit maintenant en icônes quand vous glissez son bord assez loin, et se rouvre quand vous le tirez vers l’extérieur. Les touches Début et flèche gauche font de même.
 - Compare values on every graph: click or tap two or more bars, points, slices, cells, regions or nodes to see them side by side with the difference. Escape clears.

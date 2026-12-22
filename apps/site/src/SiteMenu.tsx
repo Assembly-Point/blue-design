@@ -11,7 +11,7 @@
  * language and economy; the theme and lens buttons live in the phone header, so the drawer hides its copies.
  */
 import { EconomyButton } from '@blue-design/adaptive';
-import { openCommandPalette } from '@blue-design/commands';
+import { Kbd, openCommandPalette } from '@blue-design/commands';
 import { NotificationBell } from '@blue-design/feedback';
 import { useLocale } from '@blue-design/i18n';
 import { BuildCi } from '@blue-design/shell';
@@ -109,9 +109,9 @@ export function SiteMenu({
             {!rail && (
               <>
                 <span className="min-w-0 flex-1 truncate text-left">{t('Site.Search.Label')}</span>
-                <kbd className="rounded-blue-design-sm border border-line px-1 font-mono text-[0.68rem] pointer-coarse:hidden">
-                  {'Ctrl+K' /* i18n-ignore: key name */}
-                </kbd>
+                <span className="pointer-coarse:hidden">
+                  <Kbd combo="mod+k" />
+                </span>
               </>
             )}
           </button>
