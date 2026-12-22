@@ -81,6 +81,8 @@ describe('SidePanel', () => {
   it('turns into icons when dragged small and reopens when dragged out', () => {
     render(panel('/app/orchard'));
     const handle = screen.getByRole('separator');
+    // The test DOM has no active pointer to capture.
+    handle.setPointerCapture = () => {};
     const at = (type: string, clientX = 0) =>
       fireEvent(handle, new MouseEvent(type, { bubbles: true, clientX }));
     const width = () => handle.getAttribute('aria-valuenow');
