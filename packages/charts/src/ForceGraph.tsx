@@ -12,7 +12,7 @@
 // biome-ignore-all lint/a11y: SVG marks carry explicit roles, labels and keyboard handlers
 import { motionReduced } from '@blue-design/ui';
 import { List, Network } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useT } from './catalog';
 import { ComparePanel, useCompare } from './compare';
 import { DataTable } from './DataTable';
@@ -79,7 +79,8 @@ export function ForceGraph({
     return () => cancelAnimationFrame(raf);
   }, [nodes, links, w, height, view]);
 
-  const pos = useMemo(() => new Map(bodies.current.map((b) => [b.id, b])), []);
+  // Read every render: the bodies are created in the effect above and move on each tick.
+  const pos = new Map(bodies.current.map((b) => [b.id, b]));
   const near = hot ? new Set([hot, ...neighbours(links, hot)]) : null;
   const rows = nodes.map((n) => ({
     name: n.label,
