@@ -11,9 +11,11 @@
  * from that index on, and "(in progress)" in the tooltip and table.
  * Gotcha: when zoomable is false the window stays at full extent, and the zoom gestures are off.
  */
-import { useId, useMemo, useState } from 'react';
+// biome-ignore-all lint/a11y: the chart is keyboard driven through ZoomPan (arrows, Enter, Escape)
+import { useId, useMemo, useRef, useState } from 'react';
 import { ChartShell, Legend, MarkerGlyph } from './ChartShell';
 import { useT } from './catalog';
+import { ComparePanel, useCompare } from './compare';
 import { useResizeObserver } from './hooks';
 import { keepInside } from './labelFit';
 import { seriesColor } from './palette';
@@ -43,6 +45,9 @@ export function XYChart({
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [cursor, setCursor] = useState<number | null>(null);
+  const compare = useCompare();
+  /** Where the press began, so panning does not also pick a point. */
+  const press = useRef<number | null>(null);
   const full = useMemo<[number, number]>(() => extent(data.xs), [data.xs]);
   const [win, setWin] = useState<[number, number]>(full);
   const xLabel = data.xLabel ?? ((x: number) => String(x));
@@ -96,10 +101,12 @@ export function XYChart({
     return top.length ? `M${top.join('L')}L${bot.join('L')}Z` : '';
   };
 
-  const setFromPointer = (clientX: number, el: Element) => {
+  const indexAt = (clientX: number, el: Element) => {
     const r = el.getBoundingClientRect();
-    const px = clamp(clientX - r.left, M.l, M.l + pw);
-    const idx = nearestIndex(data.xs, x.invert(px));
+    return nearestIndex(data.xs, x.invert(clamp(clientX - r.left, M.l, M.l + pw)));
+  };
+  const setFromPointer = (clientX: number, el: Element) => {
+    const idx = indexAt(clientX, el);
     setCursor(idx >= 0 ? idx : null);
   };
   const zoomed = win[0] > full[0] || win[1] < full[1];
@@ -120,6 +127,20 @@ export function XYChart({
   return (
     <ChartShell
       title={data.title}
+      compare={
+        <ComparePanel
+          compare={compare}
+          items={data.xs.map((_, i) => ({
+            id: String(i),
+            label: xText(i),
+            metrics: shown.map(({ s }) => ({
+              name: s.name,
+              value: s.values[i] ?? 0,
+              format: yLabel,
+            })),
+          }))}
+        />
+      }
       table={table}
       legend={
         <Legend
@@ -148,7 +169,12 @@ export function XYChart({
             );
             return true;
           }
+          if (cursor !== null && (e.key === 'Enter' || e.key === ' ')) {
+            compare.toggle(String(cursor));
+            return true;
+          }
           if (e.key === 'Escape') {
+            compare.clear();
             setCursor(null);
             return true;
           }
@@ -171,6 +197,14 @@ export function XYChart({
               })}
               onPointerMove={(e) => setFromPointer(e.clientX, e.currentTarget)}
               onPointerLeave={() => setCursor(null)}
+              onPointerDown={(e) => {
+                press.current = e.clientX;
+              }}
+              onClick={(e) => {
+                if (press.current !== null && Math.abs(e.clientX - press.current) > 5) return;
+                const i = indexAt(e.clientX, e.currentTarget);
+                if (i >= 0) compare.toggle(String(i));
+              }}
             >
               <defs>
                 <clipPath id={`clip-${data.title.replace(/\W/g, '')}`}>
@@ -276,6 +310,26 @@ export function XYChart({
                       />
                     )),
                 )}
+              {compare.picked.map((id, n) => {
+                const at = data.xs[Number(id)];
+                if (at === undefined || at < win[0] || at > win[1]) return null;
+                return (
+                  <g key={id} pointerEvents="none">
+                    <line
+                      x1={x(at)}
+                      x2={x(at)}
+                      y1={M.t}
+                      y2={M.t + ph}
+                      stroke="var(--ap-text)"
+                      strokeWidth={1.5}
+                      strokeDasharray="3 3"
+                    />
+                    <text x={x(at) + 4} y={M.t + 10} fontWeight={600}>
+                      {n + 1}
+                    </text>
+                  </g>
+                );
+              })}
               {cx !== null && cursor !== null && (
                 <g pointerEvents="none">
                   <line className="apc-axis" x1={cx} x2={cx} y1={M.t} y2={M.t + ph} />

@@ -14,6 +14,7 @@
 import { useMemo, useState } from 'react';
 import { ChartShell } from './ChartShell';
 import { useT } from './catalog';
+import { ComparePanel, useCompare } from './compare';
 import { type MapRegion, projectRegions } from './map2dModel';
 import { heatColor } from './palette';
 
@@ -50,11 +51,22 @@ export function Map2D({
   };
   const shapes = useMemo(() => projectRegions(regions, width, height), [regions, width, height]);
   const [hot, setHot] = useState<string | null>(null);
+  const compare = useCompare();
   const current = shapes.find((s) => s.id === hot);
 
   return (
     <ChartShell
       title={title}
+      compare={
+        <ComparePanel
+          compare={compare}
+          items={regions.map((r) => ({
+            id: r.id,
+            label: r.name,
+            metrics: [{ name: columnLabels.value, value: r.value, format: (v) => `${v}${unit}` }],
+          }))}
+        />
+      }
       table={{
         columns: [
           { key: 'name', label: columnLabels.region },
@@ -67,7 +79,7 @@ export function Map2D({
         <svg
           className="apc-svg block w-full"
           viewBox={`0 0 ${width} ${height}`}
-          role="img"
+          role="group"
           aria-label={title}
         >
           {shapes.map((s) => (
@@ -76,10 +88,11 @@ export function Map2D({
               d={s.d}
               fillRule="evenodd"
               fill={heatColor(0.15 + s.t * 0.85)}
-              stroke={hot === s.id ? 'var(--ap-text)' : 'var(--ap-border)'}
-              strokeWidth={hot === s.id ? 2 : 1}
+              stroke={hot === s.id || compare.has(s.id) ? 'var(--ap-text)' : 'var(--ap-border)'}
+              strokeWidth={hot === s.id || compare.has(s.id) ? 2 : 1}
+              opacity={compare.opacity(s.id)}
               tabIndex={0}
-              role="img"
+              {...compare.mark(s.id)}
               aria-label={t('Charts.Map.Area.Label', { name: s.name, value: s.value, unit })}
               onPointerEnter={() => setHot(s.id)}
               onPointerLeave={() => setHot(null)}

@@ -108,12 +108,15 @@ export function ChartShell({
   children,
   table,
   className,
+  compare,
 }: {
   title: string;
   legend?: ReactNode;
   children: ReactNode;
   table?: { columns: Column[]; rows: Array<Record<string, Cell>> };
   className?: string;
+  /** The comparison panel of the picked marks, under the chart. */
+  compare?: ReactNode;
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -140,6 +143,7 @@ export function ChartShell({
       </div>
       {legend}
       <div className="relative">{children}</div>
+      {compare}
       {table && (
         <div id={id} hidden={!open}>
           {open && <DataTable caption={title} columns={table.columns} rows={table.rows} />}

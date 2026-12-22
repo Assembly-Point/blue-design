@@ -17,6 +17,7 @@
 import { useId, useState } from 'react';
 import { ChartShell } from './ChartShell';
 import { useT } from './catalog';
+import { ComparePanel, useCompare } from './compare';
 import { useResizeObserver } from './hooks';
 import { LABEL_LINE_PX, labelWidth, wrapLabel } from './labelFit';
 import { bandScale, formatCompact, linearScale, niceTicks } from './scale';
@@ -39,6 +40,14 @@ function tableOf(t: T, title: string, data: Datum[]) {
     ],
     rows: data.map((d) => ({ label: labelOf(t, d), value: d.value })),
   };
+}
+
+function compareOf(t: T, data: Datum[], format: (v: number) => string) {
+  return data.map((d) => ({
+    id: d.id,
+    label: labelOf(t, d),
+    metrics: [{ name: t('Charts.Bar.Value.Label'), value: d.value, format }],
+  }));
 }
 
 /** Diagonal hatch in the bar colour, for bars whose period is still running. */
@@ -72,6 +81,7 @@ export function BarChart({
   const t = useT();
   const [ref, size] = useResizeObserver<HTMLDivElement>();
   const [hot, setHot] = useState<number | null>(null);
+  const compare = useCompare();
   const hatch = `apc-hatch-${useId().replace(/:/g, '')}`;
   const w = size.width;
   const band = bandScale(data.length, M.l, w - M.r, 0.3);
@@ -91,10 +101,14 @@ export function BarChart({
   const y = linearScale(0, top, M.t + ph, M.t);
   const d = hot !== null ? data[hot] : undefined;
   return (
-    <ChartShell title={title} table={tableOf(t, title, data)}>
+    <ChartShell
+      title={title}
+      table={tableOf(t, title, data)}
+      compare={<ComparePanel compare={compare} items={compareOf(t, data, format)} />}
+    >
       <div ref={ref} className="relative w-full" style={{ height }}>
         {w > 0 && (
-          <svg className="apc-svg block" width={w} height={height} role="img" aria-label={title}>
+          <svg className="apc-svg block" width={w} height={height} role="group" aria-label={title}>
             {data.some((b) => b.partial) && (
               <defs>
                 <Hatch id={hatch} />
@@ -123,7 +137,13 @@ export function BarChart({
                     fill={b.partial ? `url(#${hatch})` : 'var(--ap-chart-1)'}
                     stroke={b.partial ? 'var(--ap-chart-1)' : undefined}
                     strokeDasharray={b.partial ? '3 2' : undefined}
-                    opacity={hot === null || hot === i ? 1 : 0.55}
+                    opacity={
+                      compare.picked.length
+                        ? compare.opacity(b.id)
+                        : hot === null || hot === i
+                          ? 1
+                          : 0.55
+                    }
                   />
                   {/* hit target wider than the mark */}
                   <rect
@@ -133,8 +153,8 @@ export function BarChart({
                     height={ph}
                     fill="transparent"
                     tabIndex={0}
-                    role="img"
-                    className="apc-focus"
+                    {...compare.mark(b.id)}
+                    className="apc-focus cursor-pointer"
                     aria-label={itemLabel}
                     onPointerEnter={() => setHot(i)}
                     onPointerLeave={() => setHot(null)}
@@ -197,31 +217,43 @@ export function BarList({
 }) {
   const t = useT();
   const max = Math.max(...data.map((d) => d.value), 1);
+  const compare = useCompare();
   return (
-    <ChartShell title={title} table={tableOf(t, title, data)}>
+    <ChartShell
+      title={title}
+      table={tableOf(t, title, data)}
+      compare={<ComparePanel compare={compare} items={compareOf(t, data, format)} />}
+    >
       <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
         {data.map((d) => (
-          <li key={d.id} className="flex flex-col gap-0.5 text-xs">
-            <div className="flex items-baseline justify-between gap-2 text-[var(--ap-text)]">
-              <span>{labelOf(t, d)}</span>
-              <span className="tabular-nums text-[var(--ap-text-muted)]">{format(d.value)}</span>
-            </div>
-            <div
-              role="img"
+          <li key={d.id} style={{ opacity: compare.opacity(d.id) }}>
+            <button
+              type="button"
+              aria-pressed={compare.has(d.id)}
               aria-label={t('Charts.Bar.Item.Label', {
                 label: labelOf(t, d),
                 value: format(d.value),
               })}
-              className="h-2 rounded-[4px]"
-              style={{
-                width: `${(d.value / max) * 100}%`,
-                minWidth: d.value > 0 ? 4 : 0,
-                background: d.partial
-                  ? 'repeating-linear-gradient(135deg, var(--ap-chart-1) 0 3px, transparent 3px 6px)'
-                  : 'var(--ap-chart-1)',
-                outline: d.partial ? '1px dashed var(--ap-chart-1)' : undefined,
-              }}
-            />
+              onClick={() => compare.toggle(d.id)}
+              onKeyDown={(e) => e.key === 'Escape' && compare.clear()}
+              className="apc-focus flex w-full cursor-pointer flex-col gap-0.5 rounded border-0 bg-transparent p-0 text-left text-xs hover:bg-[var(--ap-hover)] active:bg-[var(--ap-press)]"
+            >
+              <span className="flex w-full items-baseline justify-between gap-2 text-[var(--ap-text)]">
+                <span>{labelOf(t, d)}</span>
+                <span className="tabular-nums text-[var(--ap-text-muted)]">{format(d.value)}</span>
+              </span>
+              <span
+                className="block h-2 rounded-[4px]"
+                style={{
+                  width: `${(d.value / max) * 100}%`,
+                  minWidth: d.value > 0 ? 4 : 0,
+                  background: d.partial
+                    ? 'repeating-linear-gradient(135deg, var(--ap-chart-1) 0 3px, transparent 3px 6px)'
+                    : 'var(--ap-chart-1)',
+                  outline: d.partial ? '1px dashed var(--ap-chart-1)' : undefined,
+                }}
+              />
+            </button>
           </li>
         ))}
       </ul>

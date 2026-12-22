@@ -36,7 +36,7 @@ describe('Scatter', () => {
         yScale="log"
       />,
     );
-    const marks = [...container.querySelectorAll('circle[role="img"]')];
+    const marks = [...container.querySelectorAll('circle[role="button"]')];
     expect(marks).toHaveLength(3);
     // size 4 is the max: R_MAX 14; size 1 is a quarter of the area: 3 + 0.5 * 11.
     expect(marks[1]?.getAttribute('r')).toBe('14');
@@ -48,7 +48,7 @@ describe('Scatter', () => {
     const { container } = render(
       <Scatter title="Posts" points={points} xTitle="Reach" yTitle="Likes" xScale="log" />,
     );
-    const cx = [...container.querySelectorAll('circle[role="img"]')].map((m) =>
+    const cx = [...container.querySelectorAll('circle[role="button"]')].map((m) =>
       Number(m.getAttribute('cx')),
     );
     // A=10, B=100, C=1000 on a 10..1000 domain: left edge, middle, right edge.
@@ -59,7 +59,7 @@ describe('Scatter', () => {
     const { container } = render(
       <Scatter title="Posts" points={points} xTitle="Reach" yTitle="Likes" xScale="log" />,
     );
-    const marks = [...container.querySelectorAll<SVGCircleElement>('circle[role="img"]')];
+    const marks = [...container.querySelectorAll<SVGCircleElement>('circle[role="button"]')];
     // Reading order is A (index 1), B (0), C (2).
     marks[1]?.focus();
     fireEvent.keyDown(marks[1] as Element, { key: 'ArrowRight' });

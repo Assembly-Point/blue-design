@@ -15,7 +15,7 @@ const entry = (label: string) =>
 describe('Donut linked highlight', () => {
   it('dims the other legend entries while a slice is hovered', () => {
     const { container } = render(<Donut title="Sources" data={data} />);
-    const slices = container.querySelectorAll('svg[role="img"] path');
+    const slices = container.querySelectorAll('svg.apc-svg path');
     fireEvent.pointerEnter(slices[2] as Element);
     expect(entry('Autre').dataset.dimmed).toBeUndefined();
     expect(entry('Direct').dataset.dimmed).toBe('true');
@@ -27,10 +27,10 @@ describe('Donut linked highlight', () => {
   it('dims the other slices while a legend entry is hovered, and shows its value in the centre', () => {
     const { container } = render(<Donut title="Sources" data={data} />);
     fireEvent.pointerEnter(entry('Recherche'));
-    const slices = container.querySelectorAll('svg[role="img"] path');
+    const slices = container.querySelectorAll('svg.apc-svg path');
     expect(slices[1]?.getAttribute('opacity')).toBe('1');
     expect(slices[0]?.getAttribute('opacity')).not.toBe('1');
     expect(slices[2]?.getAttribute('opacity')).not.toBe('1');
-    expect(container.querySelector('svg[role="img"]')?.textContent).toContain('30');
+    expect(container.querySelector('svg.apc-svg')?.textContent).toContain('30');
   });
 });
