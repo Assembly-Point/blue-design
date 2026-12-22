@@ -238,25 +238,21 @@ export function NotificationBell({
       }
     >
       <header className="flex items-center gap-2 border-b border-[var(--ap-border)] p-2">
-        <h2 className="flex-1 px-1 text-sm font-semibold">
-          {t('Feedback.Bell.Title')}
-          {unread > 0 && (
-            <span className={cx('ml-2 text-xs font-normal', muted)}>
-              {unread} {t('Feedback.Bell.Unread.Label')}
-            </span>
-          )}
-        </h2>
+        <h2 className="min-w-0 flex-1 px-1.5 text-sm font-semibold">{t('Feedback.Bell.Title')}</h2>
         <Btn
+          iconOnly
+          aria-label={t('Feedback.Bell.MarkAllRead.Action')}
+          title={t('Feedback.Bell.MarkAllRead.Action')}
+          className="border-transparent"
           icon={<CheckCheck className="size-4" aria-hidden />}
           disabled={!unread}
           onClick={() => store.markAllRead()}
-        >
-          <span className="max-sm:sr-only">{t('Feedback.Bell.MarkAllRead.Action')}</span>
-        </Btn>
+        />
         <Btn
           iconOnly
           aria-label={t('Feedback.Bell.ClearAll.Action')}
           title={t('Feedback.Bell.ClearAll.Action')}
+          className="border-transparent"
           icon={<Trash2 className="size-4" aria-hidden />}
           disabled={!list.length}
           onClick={clearAll}
@@ -266,7 +262,7 @@ export function NotificationBell({
           aria-label={t('Feedback.Bell.Close.Label')}
           title={t('Feedback.Bell.Close.Label')}
           icon={<X className="size-4" aria-hidden />}
-          className={variant === 'popover' ? 'sm:hidden' : undefined}
+          className={cx('border-transparent', variant === 'popover' && 'sm:hidden')}
           onClick={close}
         />
       </header>
@@ -307,7 +303,7 @@ export function NotificationBell({
               </button>
             )}
           </label>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap items-center gap-1">
             <Chip
               on={filter.level === 'all' && !filter.unreadOnly}
               icon={<ListFilter className="size-3.5" aria-hidden />}
@@ -321,16 +317,17 @@ export function NotificationBell({
               onClick={() => set({ unreadOnly: !filter.unreadOnly })}
             >
               {t('Feedback.Bell.Filter.UnreadOnly')}
+              {unread > 0 && <span className="tabular-nums">{unread}</span>}
             </Chip>
+            <span className="flex-1" />
             {levels.map((l) => (
               <Chip
                 key={l}
                 on={filter.level === l}
+                label={t(LEVEL_LABEL[l])}
                 icon={<ChipIcon level={l} on={filter.level === l} />}
                 onClick={() => set({ level: filter.level === l ? 'all' : l })}
-              >
-                {t(LEVEL_LABEL[l])}
-              </Chip>
+              />
             ))}
           </div>
         </div>
@@ -362,7 +359,7 @@ export function NotificationBell({
               <h3 className={cx('px-3 pt-3 pb-1 text-xs font-semibold tracking-wide', muted)}>
                 {t(GROUP_TITLE[g.key])}
               </h3>
-              <ul>
+              <ul className="flex flex-col gap-0.5 pb-1">
                 {g.rows.map(({ item: n, titleHits }) => (
                   <BellRow
                     key={n.id}
