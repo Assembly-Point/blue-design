@@ -18,11 +18,11 @@ import { type Advice, QualityAdvisor } from './advisor';
 import { useT } from './catalog';
 import { DataTable } from './DataTable';
 import { useResizeObserver } from './hooks';
+import { type PerfRow, PerfTable } from './PerfTable';
 import { PerfToolbar } from './PerfToolbar';
 import { seriesColor } from './palette';
 import { type FrameRecord, layoutFlame, selfTimes, summarize } from './perf';
 import { perfReport, toChromeTrace, watchLongTasks } from './perfExport';
-import { Meter, StatTile } from './Stat';
 import { linearScale } from './scale';
 
 const BUDGET = 1000 / 60;
@@ -231,26 +231,29 @@ export function PerfPanel({
     }
   }, [s.fps, s.frames]);
 
-  const kpis = (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-      <StatTile
-        label={t('Charts.Perf.Fps.Label')}
-        value={s.fps.toFixed(0)}
-        trend={frames.slice(-40).map((f) => 1000 / f.ms)}
-      />
-      <StatTile label={t('Charts.Perf.FrameAvg.Label')} value={s.avgMs.toFixed(1)} unit="ms" />
-      <StatTile label={t('Charts.Perf.FrameP95.Label')} value={s.p95Ms.toFixed(1)} unit="ms" />
-      <StatTile label={t('Charts.Perf.Worst.Label')} value={s.worstMs.toFixed(1)} unit="ms" />
-      <StatTile
-        label={t('Charts.Perf.OverBudget.Label')}
-        value={(s.overBudget * 100).toFixed(0)}
-        unit="%"
-      />
-      {longTasks !== null && (
-        <StatTile label={t('Charts.Perf.LongTasks.Label')} value={String(longTasks)} />
-      )}
-    </div>
-  );
+  const fpsRow: PerfRow = {
+    label: t('Charts.Perf.Fps.Label'),
+    value: s.fps,
+    max: 120,
+    text: `${Math.round(s.fps)} fps`,
+  };
+  const overRow: PerfRow = {
+    label: t('Charts.Perf.OverBudget.Label'),
+    value: s.overBudget * 100,
+    max: 100,
+    warn: 10,
+    bad: 30,
+    text: `${Math.round(s.overBudget * 100)}%`,
+  };
+  const msRow = (label: string, ms: number): PerfRow => ({
+    label,
+    value: ms,
+    max: 100,
+    warn: 33,
+    bad: 50,
+    text: `${ms.toFixed(1)} ms`,
+  });
+  const worstRow = msRow(t('Charts.Perf.WorstFrame.Label'), s.worstMs);
   const banner = notice && (
     <div
       role="status"
@@ -289,27 +292,7 @@ export function PerfPanel({
         className="flex flex-col gap-2 rounded-[var(--ap-radius-md)] border border-[var(--ap-border)] bg-[var(--ap-surface)] p-3"
       >
         {banner}
-        <Meter
-          label={t('Charts.Perf.Fps.Label')}
-          value={s.fps}
-          max={120}
-          format={(v) => `${Math.round(v)} fps`}
-        />
-        <Meter
-          label={t('Charts.Perf.OverBudget.Label')}
-          value={s.overBudget * 100}
-          warn={10}
-          bad={30}
-          format={(v) => `${Math.round(v)}%`}
-        />
-        <Meter
-          label={t('Charts.Perf.WorstFrame.Label')}
-          value={s.worstMs}
-          max={100}
-          warn={33}
-          bad={50}
-          format={(v) => `${v.toFixed(1)} ms`}
-        />
+        <PerfTable rows={[fpsRow, overRow, worstRow]} />
       </section>
     );
   }
@@ -338,7 +321,25 @@ export function PerfPanel({
         }
         trace={() => toChromeTrace(frames, appName)}
       />
-      {kpis}
+      <PerfTable
+        rows={[
+          fpsRow,
+          msRow(t('Charts.Perf.FrameAvg.Label'), s.avgMs),
+          msRow(t('Charts.Perf.FrameP95.Label'), s.p95Ms),
+          worstRow,
+          overRow,
+          ...(longTasks === null
+            ? []
+            : [
+                {
+                  label: t('Charts.Perf.LongTasks.Label'),
+                  value: longTasks,
+                  max: Math.max(10, longTasks),
+                  text: String(longTasks),
+                },
+              ]),
+        ]}
+      />
       <Timeline frames={frames} selected={idx} onSelect={setPick} />
       <div className="text-xs text-[var(--ap-text-muted)]">
         {t('Charts.Perf.Frame.Position', {

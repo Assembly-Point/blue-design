@@ -2,6 +2,10 @@
 
 ## 2026-12-22
 
+- The force graph draws again instead of staying blank.
+  fr: Le graphe de forces s’affiche de nouveau au lieu de rester vide.
+- The performance panel is now one table, one measure per row; point at a bar to read its value.
+  fr: Le panneau de performance est maintenant un tableau, une mesure par rangée; pointez une barre pour lire sa valeur.
 - Keyboard key caps light up while you hold the matching key.
   fr: Les touches affichées s’illuminent pendant que vous les enfoncez au clavier.
 - Calmer notifications: a one-line header, compact filters, quieter rows, and clicking a notification marks it read without closing the list.
