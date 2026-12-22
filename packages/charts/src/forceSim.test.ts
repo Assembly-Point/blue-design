@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initBodies, neighbours, settle, step } from './forceSim';
+import { initBodies, neighbours, settle, spacing, step } from './forceSim';
 
 const nodes = ['a', 'b', 'c', 'd'].map((id) => ({ id, label: id }));
 const links = [
@@ -30,8 +30,18 @@ describe('force sim', () => {
     ];
     const b = settle(initBodies(pair, 400, 300), [{ source: 'a', target: 'b' }], 400, 300);
     const d = Math.hypot((b[0]?.x ?? 0) - (b[1]?.x ?? 0), (b[0]?.y ?? 0) - (b[1]?.y ?? 0));
-    expect(d).toBeGreaterThan(40);
-    expect(d).toBeLessThan(110);
+    const rest = spacing(2, 400, 300);
+    expect(d).toBeGreaterThan(rest * 0.6);
+    expect(d).toBeLessThan(rest * 1.6);
+  });
+  it('spreads nodes apart and keeps them inside the box', () => {
+    const many = Array.from({ length: 8 }, (_, i) => ({ id: `${i}`, label: `${i}` }));
+    const web = many.slice(1).map((n, i) => ({ source: `${Math.floor(i / 2)}`, target: n.id }));
+    const b = settle(initBodies(many, 600, 320), web, 600, 320);
+    for (const [i, a] of b.entries()) {
+      expect(a.x >= 0 && a.x <= 600 && a.y >= 0 && a.y <= 320).toBe(true);
+      for (const o of b.slice(i + 1)) expect(Math.hypot(a.x - o.x, a.y - o.y)).toBeGreaterThan(60);
+    }
   });
   it('never moves pinned bodies and survives overlapping starts', () => {
     const b = [

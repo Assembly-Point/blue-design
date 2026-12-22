@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+- The force graph spreads its nodes over the whole card, so names no longer overlap.
+  fr: Le graphe de forces répartit ses nœuds sur toute la carte, les noms ne se chevauchent plus.
 - The force graph draws again instead of staying blank.
   fr: Le graphe de forces s’affiche de nouveau au lieu de rester vide.
 - The performance panel is now one table, one measure per row; point at a bar to read its value.

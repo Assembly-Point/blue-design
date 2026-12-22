@@ -9,6 +9,8 @@
  * and neighbours (the ids linked to a node, used for highlighting).
  * Why deterministic: the same input always gives the same picture, which keeps demos, tests and
  * screenshots stable. No DOM is touched, so the file runs in tests and in a worker.
+ * The spacing follows the room available (spacing()), so a few nodes fill a wide card instead of
+ * bunching in its middle, and every body stays inside the box with room for its label.
  * Gotcha: a pinned body (fixed) keeps its position while being dragged.
  */
 /** Small deterministic force simulation: repulsion, springs, centring, damping. No DOM. */
@@ -40,14 +42,27 @@ export function initBodies(nodes: FNode[], w: number, h: number): Body[] {
   });
 }
 
-export function step(
-  bodies: Body[],
-  links: FLink[],
-  w: number,
-  h: number,
-  alpha: number,
-  opts = { repulsion: 900, spring: 0.04, rest: 70, gravity: 0.02, damping: 0.82 },
-): number {
+/** The link length that suits `count` nodes in a w by h box. */
+export const spacing = (count: number, w: number, h: number) =>
+  Math.min(150, Math.max(70, 0.7 * Math.sqrt((w * h) / Math.max(1, count))));
+
+/** Margins that keep a node and the label above it inside the box. */
+const PAD = { x: 56, top: 32, bottom: 20 };
+const within = (v: number, lo: number, hi: number) =>
+  hi < lo ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v));
+
+export function step(bodies: Body[], links: FLink[], w: number, h: number, alpha: number): number {
+  const rest = spacing(bodies.length, w, h);
+  // 1300 suits a 70 px link; repulsion falls with distance squared, so it grows with the cube.
+  const opts = {
+    repulsion: 1300 * (rest / 70) ** 3,
+    spring: 0.04,
+    rest,
+    gravity: 0.01,
+    damping: 0.82,
+  };
+  // Weaker sideways pull in a wide box, so the picture takes its shape.
+  const gravityX = opts.gravity * Math.min(1, h / w);
   const idx = new Map(bodies.map((b, i) => [b.id, i]));
   for (let i = 0; i < bodies.length; i++) {
     const a = bodies[i] as Body;
@@ -84,13 +99,13 @@ export function step(
   }
   let kinetic = 0;
   for (const b of bodies) {
-    b.vx += (w / 2 - b.x) * opts.gravity * alpha;
+    b.vx += (w / 2 - b.x) * gravityX * alpha;
     b.vy += (h / 2 - b.y) * opts.gravity * alpha;
     b.vx *= opts.damping;
     b.vy *= opts.damping;
     if (!b.fixed) {
-      b.x += b.vx;
-      b.y += b.vy;
+      b.x = within(b.x + b.vx, PAD.x, w - PAD.x);
+      b.y = within(b.y + b.vy, PAD.top, h - PAD.bottom);
     }
     kinetic += b.vx * b.vx + b.vy * b.vy;
   }
