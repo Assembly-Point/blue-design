@@ -8,7 +8,8 @@
  * What it gives you: usePanelState(id) returns the saved state for one panel and its setters,
  * keyed by id, so two panels never share a layout. ordered() sorts sibling nodes by a saved
  * order list, and moveBefore() computes the new order after a drag. PANEL_LIMITS holds the
- * width rules (180 to 440 px, default 256, rail 56), and clampWidth() enforces them.
+ * width rules (180 to 440 px, default 256, rail 72), and clampWidth() enforces them. resizeTo()
+ * and keyResize() turn a drag or a key into a width, collapsing to the icon rail when dragged small.
  *
  * Which page is current is not saved: activeLeafId() finds the best matching leaf for a path and
  * trailIds() lists the sections above it, so the panel can open only the section that holds the page.
@@ -59,6 +60,28 @@ const EMPTY: PanelState = {
 };
 
 export const clampWidth = (n: number) => Math.min(PANEL_LIMITS.max, Math.max(PANEL_LIMITS.min, n));
+
+/** Below this dragged width (halfway from the minimum to the rail) the panel turns into icons. */
+const SNAP = (PANEL_LIMITS.min + PANEL_LIMITS.rail) / 2;
+
+/** The change for a divider dragged to `x` px. `from` is the width to reopen at after collapsing. */
+export const resizeTo = (x: number, from: number): Partial<PanelState> =>
+  x < SNAP ? { collapsed: true, width: from } : { collapsed: false, width: clampWidth(x) };
+
+/** The change for a key pressed on the divider, or null when the key is not one of its own. */
+export function keyResize(key: string, shift: boolean, s: PanelState): Partial<PanelState> | null {
+  const step = shift ? 48 : 12;
+  if (key === 'Home') return { collapsed: true };
+  if (key === 'End') return { collapsed: false, width: PANEL_LIMITS.max };
+  if (key === 'ArrowLeft') {
+    if (s.collapsed || s.width <= PANEL_LIMITS.min) return { collapsed: true };
+    return { width: clampWidth(s.width - step) };
+  }
+  if (key === 'ArrowRight') {
+    return s.collapsed ? { collapsed: false } : { width: clampWidth(s.width + step) };
+  }
+  return null;
+}
 
 function load(id: string): PanelState {
   try {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22
+
+- The side menu now turns into icons when you drag its edge far enough in, and opens again when you drag it back out. The Home and left arrow keys do the same.
+  fr: Le menu latéral se réduit maintenant en icônes quand vous glissez son bord assez loin, et se rouvre quand vous le tirez vers l’extérieur. Les touches Début et flèche gauche font de même.
+
 ## 2026-12-21
 
 - New QuadEditor: drag four corners over a picture to mark an area seen in perspective, with an optional grid. Corners also move with the arrow keys (Shift for ten pixels), and a shape that cannot be used is explained.

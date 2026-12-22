@@ -78,6 +78,42 @@ describe('SidePanel', () => {
     expect(link('Orchard')).toBeNull();
   });
 
+  it('turns into icons when dragged small and reopens when dragged out', () => {
+    render(panel('/app/orchard'));
+    const handle = screen.getByRole('separator');
+    // The test DOM has no active pointer to capture.
+    handle.setPointerCapture = () => {};
+    const at = (type: string, clientX = 0) =>
+      fireEvent(handle, new MouseEvent(type, { bubbles: true, clientX }));
+    const width = () => handle.getAttribute('aria-valuenow');
+    at('pointerdown', 256);
+    at('pointermove', 150);
+    expect(width()).toBe('180');
+    at('pointermove', 90);
+    expect(width()).toBe('72');
+    expect(screen.queryByText('Orchard')).toBeNull();
+    at('pointerup', 90);
+    fireEvent.click(screen.getByRole('button', { name: 'Expand the panel' }));
+    expect(width()).toBe('256');
+    at('pointerdown', 256);
+    at('pointermove', 80);
+    at('pointerup', 80);
+    at('pointerdown', 72);
+    at('pointermove', 300);
+    expect(width()).toBe('300');
+  });
+
+  it('collapses and reopens from the keyboard', () => {
+    localStorage.clear();
+    render(panel('/app/orchard'));
+    const handle = screen.getByRole('separator');
+    const press = (key: string) => fireEvent.keyDown(handle, { key });
+    press('Home');
+    expect(handle.getAttribute('aria-valuenow')).toBe('72');
+    press('ArrowRight');
+    expect(handle.getAttribute('aria-valuenow')).toBe('256');
+  });
+
   it('keeps the header and the footer outside the scrolling list', () => {
     render(panel('/'));
     const list = screen.getByText('Dashboard').closest('.overflow-y-auto');

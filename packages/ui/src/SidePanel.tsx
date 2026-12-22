@@ -13,9 +13,9 @@ import {
 } from 'lucide-react';
 import { type ReactNode, type Ref, useEffect, useId, useRef, useState } from 'react';
 import { cn } from './cn';
+import { SidePanelHandle } from './SidePanelHandle';
 import {
   activeLeafId,
-  clampWidth,
   moveBefore,
   ordered,
   PANEL_LIMITS,
@@ -423,44 +423,15 @@ export function SidePanel({
           </button>
         </div>
       </div>
-      <div
-        role="separator"
-        aria-orientation="vertical"
-        aria-label={L.resize}
-        aria-valuemin={PANEL_LIMITS.min}
-        aria-valuemax={PANEL_LIMITS.max}
-        aria-valuenow={state.width}
-        tabIndex={rail ? -1 : 0}
-        className={cn(
-          'group absolute inset-y-0 -right-1.5 z-10 hidden w-3 cursor-col-resize touch-none select-none justify-center outline-none',
-          !rail && 'md:flex',
-        )}
-        onPointerDown={(e) => {
-          drag.current = true;
-          e.currentTarget.setPointerCapture(e.pointerId);
+      <SidePanelHandle
+        label={L.resize}
+        state={state}
+        rail={rail}
+        patch={patch}
+        onDrag={(on) => {
+          drag.current = on;
         }}
-        onPointerMove={(e) => {
-          if (!drag.current) return;
-          const left = e.currentTarget.parentElement?.getBoundingClientRect().left ?? 0;
-          patch({ width: clampWidth(e.clientX - left) });
-        }}
-        onPointerUp={(e) => {
-          drag.current = false;
-          e.currentTarget.releasePointerCapture(e.pointerId);
-        }}
-        onDoubleClick={() => patch({ width: PANEL_LIMITS.default })}
-        onKeyDown={(e) => {
-          const step = e.shiftKey ? 48 : 12;
-          if (e.key === 'ArrowLeft') patch((s) => ({ width: clampWidth(s.width - step) }));
-          else if (e.key === 'ArrowRight') patch((s) => ({ width: clampWidth(s.width + step) }));
-          else if (e.key === 'Home') patch({ width: PANEL_LIMITS.min });
-          else if (e.key === 'End') patch({ width: PANEL_LIMITS.max });
-          else return;
-          e.preventDefault();
-        }}
-      >
-        <span className="h-full w-0.5 bg-transparent transition-colors group-hover:bg-acc group-focus-visible:bg-acc group-active:bg-acc" />
-      </div>
+      />
     </nav>
   );
 }
