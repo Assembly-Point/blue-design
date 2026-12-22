@@ -15,6 +15,7 @@
 import { type KeyboardEvent, useRef, useState } from 'react';
 import { ChartShell } from './ChartShell';
 import { type ChartsMsgKey, useT } from './catalog';
+import { ComparePanel, useCompare } from './compare';
 import { heatColor } from './palette';
 import { clamp } from './zoom';
 
@@ -67,6 +68,7 @@ export function Heatmap({
   const t = useT();
   const norm = normaliseGrid(grid, scale);
   const [hot, setHot] = useState<[number, number] | null>(null);
+  const compare = useCompare();
   const refs = useRef(new Map<string, SVGRectElement>());
   const L = 34;
   const T = 4;
@@ -77,6 +79,7 @@ export function Heatmap({
   const peak = peakCell(grid);
 
   const onKey = (e: KeyboardEvent, d: number, h: number) => {
+    if (compare.key(e, `${d}-${h}`)) return;
     const m: Record<string, [number, number]> = {
       ArrowLeft: [0, -1],
       ArrowRight: [0, 1],
@@ -94,6 +97,18 @@ export function Heatmap({
   return (
     <ChartShell
       title={title}
+      compare={
+        <ComparePanel
+          compare={compare}
+          items={grid.flatMap((row, d) =>
+            row.map((value, h) => ({
+              id: `${d}-${h}`,
+              label: t('Charts.Heatmap.Tip.Title', { day: t(dayKey(d)), hour: hh(h) }),
+              metrics: [{ name: title, value, format: (v: number) => `${v}${unit}` }],
+            })),
+          )}
+        />
+      }
       table={{
         columns: [
           { key: 'day', label: t('Charts.Heatmap.Day.Label') },
@@ -109,7 +124,7 @@ export function Heatmap({
         <svg
           className="apc-svg block w-full"
           viewBox={`0 0 ${W} ${H}`}
-          role="img"
+          role="group"
           aria-label={
             peak
               ? t('Charts.Heatmap.Peak.Label', {
@@ -137,7 +152,7 @@ export function Heatmap({
               const active = hot?.[0] === d && hot[1] === h;
               return (
                 // biome-ignore lint/suspicious/noArrayIndexKey: fixed 7x24 grid, position is the identity
-                <g key={`${d}-${h}`}>
+                <g key={`${d}-${h}`} opacity={compare.opacity(`${d}-${h}`)}>
                   {variant === 'cells' ? (
                     <rect
                       x={x + 1}
@@ -165,10 +180,12 @@ export function Heatmap({
                     width={cw}
                     height={ch}
                     fill="transparent"
-                    stroke={active ? 'var(--ap-text)' : 'none'}
+                    stroke={active || compare.has(`${d}-${h}`) ? 'var(--ap-text)' : 'none'}
                     strokeWidth={2}
                     tabIndex={d === 0 && h === 0 ? 0 : -1}
-                    role="img"
+                    role="button"
+                    aria-pressed={compare.has(`${d}-${h}`)}
+                    onClick={() => compare.toggle(`${d}-${h}`)}
                     aria-label={t('Charts.Heatmap.Cell.Label', {
                       day: t(dayKey(d)),
                       hour: hh(h),
@@ -180,7 +197,7 @@ export function Heatmap({
                     onFocus={() => setHot([d, h])}
                     onBlur={() => setHot(null)}
                     onKeyDown={(e) => onKey(e, d, h)}
-                    className="apc-focus"
+                    className="apc-focus cursor-pointer"
                   />
                 </g>
               );

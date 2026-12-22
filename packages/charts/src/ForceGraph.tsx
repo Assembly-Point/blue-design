@@ -14,6 +14,7 @@ import { motionReduced } from '@blue-design/ui';
 import { List, Network } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from './catalog';
+import { ComparePanel, useCompare } from './compare';
 import { DataTable } from './DataTable';
 import {
   type Body,
@@ -50,6 +51,9 @@ export function ForceGraph({
   const [view, setView] = useState<'graph' | 'list'>(defaultView);
   const [, tick] = useState(0);
   const [hot, setHot] = useState<string | null>(null);
+  const compare = useCompare();
+  /** Where the press began, so a drag does not also pick the node. */
+  const press = useRef({ x: 0, y: 0 });
   const bodies = useRef<Body[]>([]);
   const alpha = useRef(1);
   const dragging = useRef<string | null>(null);
@@ -185,7 +189,18 @@ export function ForceGraph({
                       count: deg,
                     })}
                     className="apc-focus"
-                    opacity={dim ? 0.3 : 1}
+                    opacity={dim ? 0.3 : hot ? 1 : compare.opacity(n.id)}
+                    aria-pressed={compare.has(n.id)}
+                    onClick={(e) => {
+                      const moved = Math.hypot(
+                        e.clientX - press.current.x,
+                        e.clientY - press.current.y,
+                      );
+                      if (moved < 5) compare.toggle(n.id);
+                    }}
+                    onKeyDown={(e) => {
+                      compare.key(e, n.id);
+                    }}
                     onPointerEnter={() => setHot(n.id)}
                     onPointerLeave={() => dragging.current !== n.id && setHot(null)}
                     onFocus={() => setHot(n.id)}
@@ -193,6 +208,7 @@ export function ForceGraph({
                     onPointerDown={(e) => {
                       e.currentTarget.setPointerCapture(e.pointerId);
                       dragging.current = n.id;
+                      press.current = { x: e.clientX, y: e.clientY };
                       b.fixed = true;
                     }}
                     onPointerMove={(e) => move(e, n.id)}
@@ -204,7 +220,7 @@ export function ForceGraph({
                     <circle
                       r={6 + Math.min(8, deg * 1.5)}
                       fill={seriesColor(n.group ?? 0)}
-                      stroke="var(--ap-surface)"
+                      stroke={compare.has(n.id) ? 'var(--ap-text)' : 'var(--ap-surface)'}
                       strokeWidth={2}
                     />
                     <text y={-12 - Math.min(8, deg * 1.5)} textAnchor="middle" className="apc-ink">
@@ -217,6 +233,19 @@ export function ForceGraph({
           )}
         </div>
       )}
+      <ComparePanel
+        compare={compare}
+        items={nodes.map((n) => ({
+          id: n.id,
+          label: n.label,
+          metrics: [
+            {
+              name: t('Charts.ForceGraph.Table.Links.Label'),
+              value: neighbours(links, n.id).length,
+            },
+          ],
+        }))}
+      />
     </section>
   );
 }

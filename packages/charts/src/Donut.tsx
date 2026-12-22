@@ -15,6 +15,7 @@
 import { useState } from 'react';
 import { ChartShell, LEGEND_DIM, Legend } from './ChartShell';
 import { useT } from './catalog';
+import { ComparePanel, useCompare } from './compare';
 import { seriesColor } from './palette';
 import { arcPath } from './scale';
 import type { Datum } from './types';
@@ -47,6 +48,7 @@ export function Donut({
 }) {
   const t = useT();
   const [hot, setHot] = useState<string | null>(null);
+  const compare = useCompare();
   const total = data.reduce((a, d) => a + d.value, 0);
   const R = size / 2 - 4;
   const r = R * 0.62;
@@ -57,6 +59,16 @@ export function Donut({
   return (
     <ChartShell
       title={title}
+      compare={
+        <ComparePanel
+          compare={compare}
+          items={data.map((d) => ({
+            id: d.id,
+            label: d.label,
+            metrics: [{ name: t('Charts.Donut.Value.Label'), value: d.value }],
+          }))}
+        />
+      }
       legend={
         <Legend
           items={data.map((d, i) => ({ id: d.id, name: d.label, color: seriesColor(i) }))}
@@ -81,7 +93,7 @@ export function Donut({
         className="apc-svg mx-auto block"
         width={size}
         height={half ? size / 2 + 8 : size}
-        role="img"
+        role="group"
         aria-label={t('Charts.Donut.Summary.Label', {
           title,
           values: data.map((d) => `${d.label} ${d.value}`).join(', '),
@@ -95,10 +107,10 @@ export function Donut({
               key={d.id}
               d={arcPath(size / 2, size / 2, r, R, a0 * k + off, a1 * k + off)}
               fill={seriesColor(i)}
-              opacity={hot && hot !== d.id ? LEGEND_DIM : 1}
+              opacity={hot && hot !== d.id ? LEGEND_DIM : compare.opacity(d.id)}
               tabIndex={0}
-              className="apc-focus transition-opacity duration-150 motion-reduce:transition-none"
-              role="img"
+              className="apc-focus cursor-pointer transition-opacity duration-150 motion-reduce:transition-none"
+              {...compare.mark(d.id)}
               aria-label={t('Charts.Donut.Slice.Label', { label: d.label, value: d.value })}
               onPointerEnter={() => setHot(d.id)}
               onPointerLeave={() => setHot(null)}

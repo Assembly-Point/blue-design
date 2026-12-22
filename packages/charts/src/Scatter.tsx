@@ -13,6 +13,7 @@
 import { type KeyboardEvent, useMemo, useRef, useState } from 'react';
 import { ChartShell } from './ChartShell';
 import { useT } from './catalog';
+import { ComparePanel, useCompare } from './compare';
 import { useResizeObserver } from './hooks';
 import { heatColor, seriesColor } from './palette';
 import { formatCompact } from './scale';
@@ -86,6 +87,7 @@ export function Scatter({
   const [ref, { width: w }] = useResizeObserver<HTMLDivElement>();
   const [hot, setHot] = useState<number | null>(null);
   const [rover, setRover] = useState(0);
+  const compare = useCompare();
   const marks = useRef(new Map<number, SVGCircleElement>());
 
   const fx = xFormat ?? (xScale === 'time' ? shortDate : formatCompact);
@@ -146,6 +148,7 @@ export function Scatter({
       ArrowLeft: -1,
       ArrowUp: -1,
     };
+    if (compare.key(e, String(i))) return;
     if (e.key === 'Escape') {
       setHot(null);
       (e.currentTarget as SVGElement).blur();
@@ -168,6 +171,22 @@ export function Scatter({
   return (
     <ChartShell
       title={title}
+      compare={
+        <ComparePanel
+          compare={compare}
+          items={points.map((p, i) => ({
+            id: String(i),
+            label: p.label,
+            metrics: [
+              { name: xTitle, value: p.x, format: fx },
+              { name: yTitle, value: p.y, format: fy },
+              ...(maxSize > 0
+                ? [{ name: t('Charts.Scatter.Size.Label'), value: p.size ?? 0 }]
+                : []),
+            ],
+          }))}
+        />
+      }
       table={{
         columns: [
           { key: 'label', label: t('Charts.Scatter.Name.Label') },
@@ -255,13 +274,19 @@ export function Scatter({
                 cy={y(p.y)}
                 r={r(p)}
                 fill={fill(p)}
-                fillOpacity={hot == null || hot === i ? 0.82 : 0.35}
-                stroke={hot === i ? 'var(--ap-text)' : 'var(--ap-surface)'}
-                strokeWidth={hot === i ? 2 : 0.75}
+                fillOpacity={
+                  (hot == null ? compare.opacity(String(i)) === 1 : hot === i) ? 0.82 : 0.35
+                }
+                stroke={
+                  hot === i || compare.has(String(i)) ? 'var(--ap-text)' : 'var(--ap-surface)'
+                }
+                strokeWidth={hot === i || compare.has(String(i)) ? 2 : 0.75}
                 tabIndex={i === rover ? 0 : -1}
-                role="img"
+                role="button"
+                aria-pressed={compare.has(String(i))}
+                onClick={() => compare.toggle(String(i))}
                 aria-label={pointName(p)}
-                className="apc-focus"
+                className="apc-focus cursor-pointer"
                 onPointerEnter={() => setHot(i)}
                 onPointerLeave={() => setHot(null)}
                 onFocus={() => {

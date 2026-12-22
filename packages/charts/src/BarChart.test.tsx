@@ -43,13 +43,13 @@ describe('BarChart per-bar title and accessible name', () => {
       container.querySelectorAll('svg rect > title')[0]?.textContent,
     );
     expect(
-      screen.getAllByRole('img').some((n) => n.getAttribute('aria-label')?.includes('350')),
+      screen.getAllByRole('button').some((n) => n.getAttribute('aria-label')?.includes('350')),
     ).toBe(true);
   });
 
   it('labels the whole chart with its title as a summary image', () => {
     const { container } = render(<BarChart title="Visites" data={data} />);
-    const svg = container.querySelector('svg[role="img"]');
+    const svg = container.querySelector('svg.apc-svg');
     expect(svg?.getAttribute('aria-label')).toBe('Visites');
   });
 });

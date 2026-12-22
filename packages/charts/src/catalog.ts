@@ -227,6 +227,10 @@ export const chartsMessages = registerCatalog(
       'Charts.Donut.Summary.Label': '{title} : {values}',
       'Charts.Donut.Slice.Label': '{label} : {value}',
       'Charts.Donut.Total.Label': 'Total',
+      'Charts.Compare.Panel.Label': 'Comparaison',
+      'Charts.Compare.Clear.Action': 'Effacer la sélection',
+      'Charts.Compare.Remove.Action': 'Retirer {label}',
+      'Charts.Compare.Percent.Label': '{value} %',
 
       'Charts.Heatmap.Day.Label': 'Jour',
       'Charts.Heatmap.Day.Mon': 'lun',
@@ -549,6 +553,10 @@ export const chartsMessages = registerCatalog(
       'Charts.Donut.Summary.Label': '{title}: {values}',
       'Charts.Donut.Slice.Label': '{label}: {value}',
       'Charts.Donut.Total.Label': 'Total',
+      'Charts.Compare.Panel.Label': 'Comparison',
+      'Charts.Compare.Clear.Action': 'Clear selection',
+      'Charts.Compare.Remove.Action': 'Remove {label}',
+      'Charts.Compare.Percent.Label': '{value}%',
 
       'Charts.Heatmap.Day.Label': 'Day',
       'Charts.Heatmap.Day.Mon': 'Mon',

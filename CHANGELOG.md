@@ -4,6 +4,8 @@
 
 - The side menu now turns into icons when you drag its edge far enough in, and opens again when you drag it back out. The Home and left arrow keys do the same.
   fr: Le menu latéral se réduit maintenant en icônes quand vous glissez son bord assez loin, et se rouvre quand vous le tirez vers l’extérieur. Les touches Début et flèche gauche font de même.
+- Compare values on every graph: click or tap two or more bars, points, slices, cells, regions or nodes to see them side by side with the difference. Escape clears.
+  fr: Comparez des valeurs sur tous les graphiques : cliquez ou touchez deux barres, points, secteurs, cases, régions ou nœuds (ou plus) pour les voir côte à côte avec l’écart. Échap efface.
 
 ## 2026-12-21
 
