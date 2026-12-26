@@ -1,5 +1,6 @@
 export { Accordion, type AccordionItem, type AccordionProps, nextOpen } from './Accordion';
 export { Alert, type AlertProps, type AlertTone } from './Alert';
+export { AppBrand, type AppBrandProps } from './AppBrand';
 export { Badge, type BadgeProps, type BadgeTone, type BadgeVariant } from './Badge';
 export { Breadcrumbs, type BreadcrumbsProps, type Crumb } from './Breadcrumbs';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
@@ -16,6 +17,7 @@ export { useButtonLabelFit } from './buttonLabel';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { ChessBoard, type ChessBoardProps, type ChessMove } from './ChessBoard';
 export { Chip, ChipGroup, type ChipGroupProps, type ChipProps } from './Chip';
+export { CloseButton, type CloseButtonProps } from './CloseButton';
 export { ColorPicker, type ColorPickerProps } from './ColorPicker';
 export {
   Combobox,
@@ -84,6 +86,7 @@ export * from './files';
 export type { StatusLevel, StatusResult } from './footerStatus';
 export { relativeTime as timeAgo } from './footerStatus';
 export { Glass } from './Glass';
+export { HOLD_MS, HoldButton, type HoldButtonProps } from './HoldButton';
 export { Input, type InputProps } from './Input';
 export {
   LanguageSwitcher,
@@ -195,6 +198,7 @@ export {
 } from './SplashScreen';
 export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { type Stage, StageList, type StageListProps } from './StageList';
+export { StatusPill, type StatusPillProps, type StatusTone } from './StatusPill';
 export { Switch, type SwitchProps } from './Switch';
 export { activeLeafId } from './sidePanelState';
 export {
