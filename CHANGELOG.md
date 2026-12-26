@@ -4,6 +4,10 @@
 
 - New shared pieces: an app logo header with a large icon, a clickable status pill, one close button everywhere in popups, and a press-and-hold button for actions that cannot be undone.
   fr: Nouveaux éléments partagés : un en-tête à grande icône, une pastille d’état cliquable, un même bouton de fermeture dans toutes les fenêtres et un bouton à maintenir pour les actions irréversibles.
+- New editor pieces on the Components page: tool palette, number fields you can drag, status bar, live drag value and a 3D view cube, with a full design page example.
+  fr: Nouvelles pièces d’éditeur dans la page Composants : palette d’outils, champs numériques à glisser, barre d’état, valeur affichée pendant un glissement et cube de vue 3D, avec un exemple de page de conception.
+- In the outline tree, F2 renames a row.
+  fr: Dans l’arbre, F2 renomme une rangée.
 
 ## 2026-12-22
 

@@ -43,6 +43,38 @@ export { Dialog, type DialogProps } from './Dialog';
 export { Dropdown, type DropdownItem, type DropdownProps } from './Dropdown';
 export { EmptyState, type EmptyStateAction, type EmptyStateProps } from './EmptyState';
 export {
+  buildPanelPath,
+  createPanelRouter,
+  type PanelRouter,
+  type PanelRouterOptions,
+  type ParsedPath,
+  parsePanelPath,
+} from './editor/panel-route';
+export { ScrubField, type ScrubFieldProps } from './editor/ScrubField';
+export {
+  type ChipTone,
+  DragReadout,
+  type DragReadoutProps,
+  StatusBar,
+  type StatusBarProps,
+  type StatusItem,
+} from './editor/StatusBar';
+export { arrowValue, type ScrubInput, scrubbedValue, snapToStep } from './editor/scrub-model';
+export {
+  ToolOptionsBar,
+  type ToolOptionsBarProps,
+  ToolRail,
+  type ToolRailProps,
+} from './editor/ToolRail';
+export {
+  isGroup,
+  pressGroup,
+  type RailItem,
+  slotTool,
+  type ToolEntry,
+  type ToolGroupEntry,
+} from './editor/tool-rail-model';
+export {
   Footer,
   type FooterLink,
   type FooterProps,

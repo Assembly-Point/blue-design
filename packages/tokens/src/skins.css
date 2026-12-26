@@ -254,13 +254,16 @@
   --ap-radius-lg: 10px;
   --ap-bg: light-dark(#eef1f5, #0d1117);
   --ap-surface: light-dark(#ffffff, #161b22);
-  --ap-surface-2: light-dark(#eaeef2, #21262d);
+  --ap-surface-2: light-dark(#f6f8fa, #1c2129);
+  --ap-hover: light-dark(#e1e6ec, #262c36);
+  /* Icon of the selected row or tool, on the --ap-accent-soft fill. */
+  --ap-selected-ink: light-dark(#0969da, #9ec5ff);
   --ap-border: light-dark(#cfd7df, #30363d);
   --ap-border-strong: light-dark(#9aa5b1, #484f58);
   --ap-border-width: 1px;
   --ap-text: light-dark(#000000, #e6edf3);
   --ap-text-muted: light-dark(#505a64, #9da7b3);
-  --ap-accent: light-dark(#0860c4, #58a6ff);
+  --ap-accent: light-dark(#0860c4, #2f81f7);
   --ap-accent-solid: light-dark(#0860c4, #1f6feb);
   --ap-accent-text: #ffffff;
   --ap-accent-soft: light-dark(#d6e6fb, #1f3b66);

@@ -11,6 +11,8 @@ export const uiControlMessages = registerCatalog(
   defineMessages(
     {
       'Ui.Button.Loading.Label': 'Chargement',
+      'Ui.ScrubField.Reset.Action': 'Réinitialiser {label}',
+      'Ui.ToolRail.Label': 'Outils',
       'Ui.Skeleton.Loading.Label': 'Chargement du contenu',
       'Ui.Skeleton.Gallery.Toggle.Label': 'Afficher le contenu',
       'Ui.SplitPane.Resize.Label': 'Redimensionner les panneaux',
@@ -118,6 +120,8 @@ export const uiControlMessages = registerCatalog(
     },
     {
       'Ui.Button.Loading.Label': 'Loading',
+      'Ui.ScrubField.Reset.Action': 'Reset {label}',
+      'Ui.ToolRail.Label': 'Tools',
       'Ui.Skeleton.Loading.Label': 'Loading content',
       'Ui.Skeleton.Gallery.Toggle.Label': 'Show content',
       'Ui.SplitPane.Resize.Label': 'Resize panels',

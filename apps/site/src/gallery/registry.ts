@@ -13,6 +13,7 @@ import { CHART_DOCS } from './docs.charts';
 import { CONTROL_DOCS } from './docs.controls';
 import { DIFF_DOCS } from './docs.diff';
 import { DISPLAY_DOCS } from './docs.display';
+import { EDITOR_DOCS } from './docs.editor';
 import { FIELD_DOCS } from './docs.fields';
 import { LAYOUT_DOCS } from './docs.layout';
 import { MORE_DOCS } from './docs.more';
@@ -28,6 +29,7 @@ export const DOCS: readonly ComponentDoc[] = [
   ...DISPLAY_DOCS,
   ...DIFF_DOCS,
   ...LAYOUT_DOCS,
+  ...EDITOR_DOCS,
   ...NAVIGATION_DOCS,
   ...TABLE_DOCS,
   ...BOARD_DOCS,
