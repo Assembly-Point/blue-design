@@ -37,7 +37,7 @@ Card Studio has **not** been migrated; its code is unchanged. The bar for the mi
 | Toasts, `main-toast.ts` | `ToastHost` | Partial | Card Studio shows one toast at a time |
 | Tooltips, skeletons, empty states | `Tooltip`, `Skeleton*`, `EmptyState` | Ready | |
 | Shortcuts, `shortcuts/registry.ts` | commands shortcut panels | Partial | Port the definitions |
-| Header and app icon | shared app header (owned by the Laser redesign work) | Pending | The app icon is larger than the logotype |
+| Header and app icon | `AppBrand` in @blue-design/ui | Ready | The app icon is larger than the logotype |
 
 ## Suggested order
 
