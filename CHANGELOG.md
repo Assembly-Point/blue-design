@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26
+
+- New shared pieces: an app logo header with a large icon, a clickable status pill, one close button everywhere in popups, and a press-and-hold button for actions that cannot be undone.
+  fr: Nouveaux éléments partagés : un en-tête à grande icône, une pastille d’état cliquable, un même bouton de fermeture dans toutes les fenêtres et un bouton à maintenir pour les actions irréversibles.
+
 ## 2026-12-22
 
 - The force graph spreads its nodes over the whole card, so names no longer overlap.

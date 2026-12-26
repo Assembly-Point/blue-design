@@ -11,9 +11,8 @@
  * Worth knowing: ui cannot import @blue-design/i18n (i18n depends on ui), so the close button's
  * accessible name comes from the page's <html lang> when closeLabel is not given.
  */
-import { X } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useEffect, useRef } from 'react';
-import { Button } from './Button';
+import { CloseButton, defaultCloseLabel } from './CloseButton';
 import { cn } from './cn';
 
 export interface DialogProps {
@@ -30,12 +29,6 @@ export interface DialogProps {
   wide?: boolean;
   /** Keys pressed anywhere inside the popup, including its header and footer buttons. */
   onKeyDown?: (event: KeyboardEvent<HTMLDialogElement>) => void;
-}
-
-/** The ui package cannot import @blue-design/i18n (it depends on ui), so the default follows `<html lang>`. */
-function defaultCloseLabel(): string {
-  if (typeof document === 'undefined') return 'Close';
-  return document.documentElement.lang.toLowerCase().startsWith('fr') ? 'Fermer' : 'Close';
 }
 
 /** Popup over the page (native <dialog>: focus trap, Escape and backdrop come for free). */
@@ -99,13 +92,7 @@ export function Dialog({
         <div className="p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="m-0 text-lg font-semibold">{title}</h2>
-            <Button
-              variant="ghost"
-              icon={<X className="size-4" />}
-              aria-label={label}
-              title={label}
-              onClick={onClose}
-            />
+            <CloseButton label={label} onClick={onClose} />
           </div>
           {children}
           {footer ? <div className="mt-6 flex flex-wrap justify-end gap-2">{footer}</div> : null}
