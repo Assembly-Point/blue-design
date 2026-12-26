@@ -48,6 +48,8 @@ export interface TreeProps {
   onSelect?: (id: string, e?: React.MouseEvent) => void;
   /** When set, double-clicking a row's label edits it inline; the new label is passed here. */
   onRename?: (id: string, label: string) => void;
+  /** When set, Delete and Ctrl+D (Cmd+D) on a focused row are reported here. F2 renames. */
+  onCommand?: (command: 'delete' | 'duplicate', id: string) => void;
   /** outline: indented list, toggles on the right. layers: toggles on the left, guide lines, grip handles. */
   variant?: 'outline' | 'layers';
 }
@@ -60,6 +62,7 @@ export function Tree({
   selectedId = null,
   onSelect,
   onRename,
+  onCommand,
   variant = 'outline',
 }: TreeProps) {
   const t = useDataT();
@@ -106,6 +109,21 @@ export function Tree({
         )?.focus();
       }
     };
+    const locked = row.node.locked || row.inheritedLocked;
+    if (e.key === 'F2' && onRename) {
+      e.preventDefault();
+      editDone.current = false;
+      setEditing({ id: row.node.id, value: row.node.label });
+      return;
+    }
+    if (onCommand && !locked) {
+      const duplicate = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd';
+      if (duplicate || e.key === 'Delete') {
+        e.preventDefault();
+        onCommand(duplicate ? 'duplicate' : 'delete', row.node.id);
+        return;
+      }
+    }
     if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
       e.preventDefault();
       const sib = rows[index + (e.key === 'ArrowUp' ? -1 : 1)];
